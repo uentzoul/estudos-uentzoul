@@ -47,16 +47,17 @@ test('Extras segue o Caderno: celular bloqueado, tablet e PC liberados',()=>{
  }
 });
 
-test('Extras é acessível a contas conectadas, com TetrisZoul exclusivo de administradores',()=>{
+test('Extras é acessível a contas conectadas, com TetrisZoul exclusivo de contas autorizadas',()=>{
  assert.match(index,/id="navExtrasGames"/);
  assert.doesNotMatch(index,/id="navExtrasSoon"/);
  assert.ok(index.indexOf('id="navExtrasGames"')<index.indexOf('id="navAdminConfig"'));
  assert.match(index,/case 'extras':body='<div class="psico-extras-embed">/);
  assert.match(page,/id="extrasGate"/);
  assert.match(script,/isAdmin=!role\?\.error&&role\?\.data===true/);
- assert.match(script,/if\(b.dataset.game==="tetris"\)b.hidden=!isAdmin/);
- assert.match(script,/game==="tetris"&&!isAdmin/);
- assert.match(read('tetriszoul.html'),/rpc\("uentzoul_is_admin"\)/);
+ assert.match(script,/canPlayTetris=isAdmin\|\|\(!tetrisRole\?\.error&&tetrisRole\?\.data===true\)/);
+ assert.match(script,/if\(b.dataset.game==="tetris"\)b.hidden=!canPlayTetris/);
+ assert.match(script,/game==="tetris"&&!canPlayTetris/);
+ assert.match(read('tetriszoul.html'),/rpc\("uentzoul_can_play_tetris"\)/);
  assert.doesNotMatch(read('admin-config.js'),/admin-tetriszoul-link/);
  for(const game of ['tetris','psico','conexo','contexto'])assert.match(page,new RegExp('data-game="'+game+'"'));
 });
@@ -576,9 +577,9 @@ test('Extras não interrompe a abertura aguardando consulta de permissões ou pr
  assert.match(s,/if\(event==="SIGNED_OUT"\)/,'sem tratar INITIAL_SESSION como logout');
 });
 
-test('Iframe de conta autenticada abre Extras imediatamente com sessão do site, sem outra janela de login',async()=>{
+for(const [label,admin,tetris] of [['admin',true,true],['conta autorizada',false,true],['conta comum',false,false]])test('Iframe abre Extras com sessão do site e permissão separada: '+label,async()=>{
  const expanded=script.replace(/\nstart\(\);\n\}\)\(\);\s*$/,
-  '\nwindow.__authHarness={start,approved:()=>approved,client:()=>client,isAdmin:()=>isAdmin,uid:()=>uid};\n})();');
+  '\nwindow.__authHarness={start,approved:()=>approved,client:()=>client,isAdmin:()=>isAdmin,canPlayTetris:()=>canPlayTetris,uid:()=>uid};\n})();');
  assert.notEqual(expanded,script);
  let madeClient=0,requestedUser=0,resolveRole,authListener;
  const rolePromise=new Promise(resolve=>{resolveRole=resolve});
@@ -588,7 +589,7 @@ test('Iframe de conta autenticada abre Extras imediatamente com sessão do site,
    onAuthStateChange(fn){authListener=fn;return {data:{subscription:{unsubscribe(){}}}};}
   },
   // Retorno Supabase PostgrestBuilder: thenable sem metodo .catch.
-  rpc:()=>({then:(resolve,reject)=>rolePromise.then(resolve,reject)}),
+  rpc:name=>({then:(resolve,reject)=>rolePromise.then(()=>resolve({data:name==='uentzoul_is_admin'?admin:tetris,error:null}),reject)}),
   from:()=>({select:()=>({eq(){return this},order(){return this},limit:async()=>({data:[],error:null})})})
  };
  const els=new Map();
@@ -632,7 +633,8 @@ test('Iframe de conta autenticada abre Extras imediatamente com sessão do site,
  assert.equal(node('extrasApp').hidden,false,'evento inicial sem payload não é logout');
  resolveRole({data:true,error:null});
  await loading;
- assert.equal(win.__authHarness.isAdmin(),true);
+ assert.equal(win.__authHarness.isAdmin(),admin);
+ assert.equal(win.__authHarness.canPlayTetris(),admin||tetris);
  assert.equal(node('extrasApp').hidden,false,'RPC thenable não fecha a tela dos jogos');
  assert.equal(node('extrasGate').hidden,true,'RPC thenable não mostra painel de erro');
 });
