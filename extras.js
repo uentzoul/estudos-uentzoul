@@ -440,8 +440,8 @@ function renderGame(){
  if(!host||!approved)return;
  if(active==="tetris"&&canPlayTetris){
   host.innerHTML='<div class="game-panel tetris-game-panel"><div class="game-head"><div><span class="game-tag">Sprint · 40 Lines</span><h2>TetrisZoul</h2></div><span class="game-stat">40 linhas</span></div>'+
-   '<div class="tetris-tools"><a href="./tetriszoul.html?v=20261129-access-v1" target="_blank" rel="noopener noreferrer">Abrir jogo em tela própria ↗</a></div>'+
-   '<iframe class="tetris-frame" id="extrasTetrisFrame" src="./tetriszoul.html?v=20261129-access-v1" title="TetrisZoul — 40 linhas" loading="lazy" allow="fullscreen"></iframe></div>';
+   '<div class="tetris-tools"><a href="./tetriszoul.html?v=20261129-members-v2" target="_blank" rel="noopener noreferrer">Abrir jogo em tela própria ↗</a></div>'+
+   '<iframe class="tetris-frame" id="extrasTetrisFrame" src="./tetriszoul.html?v=20261129-members-v2" title="TetrisZoul — 40 linhas" loading="lazy" allow="fullscreen"></iframe></div>';
  }else if(active==="psico")renderPsico();
  else if(active==="conexo")renderConexo();
  else if(active==="contexto")renderContexto();
@@ -1075,7 +1075,7 @@ async function start(){
   initializeDay();
   // Mostrar os jogos assim que a sessão principal estiver disponível.
   // Consulta de banco e permissão administrativa não podem bloquear a tela inteira.
-  isAdmin=false;canPlayTetris=false;
+  isAdmin=false;canPlayTetris=true;
   approved=true;
   installExtrasWideHost();
   document.documentElement.classList.remove("extras-booting");
@@ -1097,15 +1097,13 @@ async function start(){
   const enteredDay=day,enteredUid=uid;
   // O jogo abre mesmo quando o banco demora a responder; a sincronização
   // atualiza apenas se a conta e o dia ainda coincidirem.
-  const [role,tetrisRole]=await Promise.all([
+  const [role]=await Promise.all([
    Promise.resolve(client.rpc("uentzoul_is_admin")).catch(e=>({error:e})),
-   Promise.resolve(client.rpc("uentzoul_can_play_tetris")).catch(e=>({error:e})),
    loadWordBank(),
    loadCloud(enteredDay)
   ]);
   if(!approved||enteredUid!==uid||enteredDay!==day)return;
   isAdmin=!role?.error&&role?.data===true;
-  canPlayTetris=isAdmin||(!tetrisRole?.error&&tetrisRole?.data===true);
   initConnections();initContexto();
   if(requested==="tetris"&&canPlayTetris)switchGame("tetris");
   else{renderTabs();updateArchiveControls();renderGame();}
