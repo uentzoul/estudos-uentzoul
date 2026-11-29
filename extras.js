@@ -53,7 +53,7 @@ const NEAR={
  comportamento:["resposta","estimulo","reforco","aprendizagem"],
  democracia:["libertacao","poder","desigualdade","sociedade"]
 };
-let client=null,uid=null,approved=false,isAdmin=false,day="",ordinal=0,active="psico",states={};
+let client=null,uid=null,approved=false,isAdmin=false,canPlayTetris=false,day="",ordinal=0,active="psico",states={};
 let calendarViewMonth="",calendarOpen=false,conexoMarkMode=false,conexoDrag=null,suppressConexoClick=false;
 let archiveLoadToken=0, psicoFlippingRow=-1, psicoMode="classico",adminAnswersOpen=false;
 const PSICO_MODES={classico:{label:"Clássico",boards:1,attempts:6},duplo:{label:"Duplo",boards:2,attempts:7},quadruplo:{label:"Quádruplo",boards:4,attempts:9}};
@@ -369,10 +369,10 @@ function setFeedback(game,message,kind=""){
 }
 function renderTabs(){
  document.querySelectorAll("[data-game]").forEach(b=>{
-  if(b.dataset.game==="tetris")b.hidden=!isAdmin;
+  if(b.dataset.game==="tetris")b.hidden=!canPlayTetris;
   b.setAttribute("aria-selected",String(b.dataset.game===active));
  });
- document.querySelector(".extras-tabs")?.classList.toggle("three-games",!isAdmin);
+ document.querySelector(".extras-tabs")?.classList.toggle("three-games",!canPlayTetris);
 }
 // Envia somente o identificador fixo do jogo, nunca palpites ou respostas.
 function reportGame(game,played=false){
@@ -382,7 +382,7 @@ function reportGame(game,played=false){
  }catch(_){}
 }
 function switchGame(game){
- if(!approved||!GAMES.includes(game)||(game==="tetris"&&!isAdmin))return;
+ if(!approved||!GAMES.includes(game)||(game==="tetris"&&!canPlayTetris))return;
  active=game;
  reportGame(game);
  renderTabs();updateArchiveControls();renderGame();
@@ -438,10 +438,10 @@ function updateAdminAnswers(){
 function renderGame(){
  const host=$("gameHost");
  if(!host||!approved)return;
- if(active==="tetris"&&isAdmin){
+ if(active==="tetris"&&canPlayTetris){
   host.innerHTML='<div class="game-panel tetris-game-panel"><div class="game-head"><div><span class="game-tag">Sprint · 40 Lines</span><h2>TetrisZoul</h2></div><span class="game-stat">40 linhas</span></div>'+
-   '<div class="tetris-tools"><a href="./tetriszoul.html?v=20261125-jstris-pixel-v1" target="_blank" rel="noopener noreferrer">Abrir jogo em tela própria ↗</a></div>'+
-   '<iframe class="tetris-frame" id="extrasTetrisFrame" src="./tetriszoul.html?v=20261125-jstris-pixel-v1" title="TetrisZoul — 40 linhas" loading="lazy" allow="fullscreen"></iframe></div>';
+   '<div class="tetris-tools"><a href="./tetriszoul.html?v=20261129-access-v1" target="_blank" rel="noopener noreferrer">Abrir jogo em tela própria ↗</a></div>'+
+   '<iframe class="tetris-frame" id="extrasTetrisFrame" src="./tetriszoul.html?v=20261129-access-v1" title="TetrisZoul — 40 linhas" loading="lazy" allow="fullscreen"></iframe></div>';
  }else if(active==="psico")renderPsico();
  else if(active==="conexo")renderConexo();
  else if(active==="contexto")renderContexto();
@@ -1075,6 +1075,7 @@ async function start(){
   initializeDay();
   // Mostrar os jogos assim que a sessão principal estiver disponível.
   // Consulta de banco e permissão administrativa não podem bloquear a tela inteira.
+  isAdmin=false;canPlayTetris=false;
   approved=true;
   installExtrasWideHost();
   document.documentElement.classList.remove("extras-booting");
@@ -1096,15 +1097,17 @@ async function start(){
   const enteredDay=day,enteredUid=uid;
   // O jogo abre mesmo quando o banco demora a responder; a sincronização
   // atualiza apenas se a conta e o dia ainda coincidirem.
-  const [role]=await Promise.all([
+  const [role,tetrisRole]=await Promise.all([
    Promise.resolve(client.rpc("uentzoul_is_admin")).catch(e=>({error:e})),
+   Promise.resolve(client.rpc("uentzoul_can_play_tetris")).catch(e=>({error:e})),
    loadWordBank(),
    loadCloud(enteredDay)
   ]);
   if(!approved||enteredUid!==uid||enteredDay!==day)return;
   isAdmin=!role?.error&&role?.data===true;
+  canPlayTetris=isAdmin||(!tetrisRole?.error&&tetrisRole?.data===true);
   initConnections();initContexto();
-  if(requested==="tetris"&&isAdmin)switchGame("tetris");
+  if(requested==="tetris"&&canPlayTetris)switchGame("tetris");
   else{renderTabs();updateArchiveControls();renderGame();}
   requestHeight();
  }catch(e){
