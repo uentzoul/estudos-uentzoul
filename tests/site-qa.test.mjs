@@ -1060,7 +1060,10 @@ test('Auditoria de atualização protege estudo, modais e leitura do primeiro se
  assert.ok(geBlock.includes('userReading'),'modal, detalhes e edição preservados');
  assert.ok(html.includes("geLoad(true);return"),'botão atualizar simulados continua funcional');
  assert.ok(course.includes('if(subjectsChanged)bridge()?.applyExtraSubjects?.(additional)'),'catálogo sem alterações não remonta o primeiro semestre');
- assert.ok(study.includes("node.querySelector('details[open],input:focus,textarea:focus')"),'estudo dirigido aberto não é substituído ao sincronizar');
+ // O contêiner sd-guide já nasce aberto; apenas respostas abertas e foco do usuário devem impedir a sincronização.
+ assert.ok(study.includes("node.contains(document.activeElement)||node.querySelector('.sd-answer-toggle[open],input:focus,textarea:focus')"),'estudo dirigido com resposta aberta ou foco não é substituído ao sincronizar');
+ assert.ok(study.includes('<details class="sd-answer-toggle">'),'a proteção corresponde ao elemento real da resposta');
+ assert.ok(study.includes('<details class="sd-guide" open>'),'o contêiner padrão aberto não impede a atualização de dados');
  assert.ok(library.includes('if(needsInitialPaint&&!reviewed.length)paint()'),'sincronização da biblioteca não descarta formulários de upload em andamento');
 });
 
