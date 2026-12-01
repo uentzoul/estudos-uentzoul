@@ -34,7 +34,6 @@ function setup(){
    nav.querySelector('[data-page="calendar"]'),
    nav.querySelector('[aria-label="Biblioteca — em breve"]'),
    nav.querySelector('#navBookLibraryAdmin'),
-   nav.querySelector('[data-page="exams"]'),
    nav.querySelector('#navCadernoPreview'),
    nav.querySelector('[data-page="workspace"]'),
    nav.querySelector('[data-page="messages"]'),
@@ -403,7 +402,7 @@ setTimeout(check,15000);
    button.addEventListener('click',openPreview);
    button.dataset.nbBound='true';
   }
-  const exam=el.querySelector('[data-page="exams"]');
+  const exam=el.querySelector('[data-page="workspace"]');
   if(button.parentNode!==el||exam?.nextElementSibling!==button){
    if(exam)exam.after(button);else el.appendChild(button);
   }
