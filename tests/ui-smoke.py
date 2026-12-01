@@ -80,12 +80,29 @@ def run_case(browser,device,settings,semester):
         n_cards=page.locator(".course-card").count()
         if n_cards<6:
             issues.append("Quantidade inesperada de cartões: "+str(n_cards))
-        if page.evaluate("innerWidth>=1021") and n_cards==6:
-            geometry=page.locator("#homeCourses .course-card").evaluate_all("""cards=>cards.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width}})""")
-            if len(geometry)==6:
-                a,b,c,d,e,f=geometry
-                if max(x["y"] for x in [a,b,c,d])-min(x["y"] for x in [a,b,c,d])>2 or e["y"]<=a["y"] or abs(e["y"]-f["y"])>2 or abs(e["x"]-b["x"])>2 or abs(f["x"]-c["x"])>2 or max(x["w"] for x in geometry)-min(x["w"] for x in geometry)>2:
-                    issues.append("Grade de disciplinas não forma 4 + 2 centralizados: "+str(geometry))
+        if page.evaluate("innerWidth>=1021") and n_cards:
+            layout=page.evaluate("""() => {
+                const grid=document.querySelector('#homeCourses .course-grid');
+                if(!grid)return null;
+                const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,right:r.right}};
+                const main=grid.closest('main'),m=getComputedStyle(main);
+                return {grid:rect(grid),main:rect(main),paddingLeft:parseFloat(m.paddingLeft),paddingRight:parseFloat(m.paddingRight),cards:[...grid.querySelectorAll(':scope > .course-card')].map(rect)};
+            }""")
+            if layout:
+                cards=layout["cards"]
+                g=layout["grid"]
+                m=layout["main"]
+                if abs(g["x"]-(m["x"]+layout["paddingLeft"]))>2 or abs(g["right"]-(m["right"]-layout["paddingRight"]))>2:
+                    issues.append("Grade não ocupa toda a largura útil: "+str(layout))
+                if cards:
+                    for start in range(0,len(cards),4):
+                        row=cards[start:start+4]
+                        if max(c["y"] for c in row)-min(c["y"] for c in row)>2 or (start and row[0]["y"]<=cards[start-1]["y"]):
+                            issues.append("Linha de disciplinas incorreta: "+str(cards))
+                        if abs((row[0]["x"]+row[-1]["right"])/2-(g["x"]+g["right"])/2)>2:
+                            issues.append("Linha de disciplinas não centralizada: "+str(cards))
+                    if max(c["w"] for c in cards)-min(c["w"] for c in cards)>2:
+                        issues.append("Cartões com larguras diferentes: "+str(cards))
         if page.locator(".course-toolbar").count():
             issues.append("Barra oval antiga voltou ao DOM")
         if page.locator("#libraryCourseSearch,#libraryCourseOrder,#libraryCourseMode").count():

@@ -1492,9 +1492,12 @@ test('Retorno do Caderno sempre abre Meu Espaço, mesmo quando histórico aponta
  assert.match(html,/event\.state\?\.screen\?\.page!=='notebook'\)\{\s*window\.uentzoulReturnWorkspace\(\);return;/);
  assert.match(html,/if\(page==='notebook'\)pmNavSave\(previousScroll\);\s*try\{render\(\)/);
 });
-test('Home desktop com seis disciplinas usa quatro cartões e dois centrados',()=>{
- assert.match(html,/grid-template-columns:repeat\(8,minmax\(0,1fr\)\);gap:18px/);
- assert.match(html,/\.course-card:nth-child\(5\)\{grid-column:3\/span 2;grid-row:2\}/);
- assert.match(html,/\.course-card:nth-child\(6\)\{grid-column:5\/span 2;grid-row:2\}/);
+test('Home desktop: todos os semestres usam quatro cartões por linha e centralizam o restante',()=>{
  assert.match(html,/@media\(min-width:1021px\)\{\s*#homeCourses/);
+ assert.match(html,/#homeCourses \.library-page\{width:100%;max-width:none!important/);
+ assert.match(html,/\.course-grid:not\(\.is-list\)\{\s*display:grid;grid-template-columns:repeat\(8,minmax\(0,1fr\)\);gap:18px/);
+ assert.match(html,/\.course-grid:not\(\.is-list\)>\.course-card\{grid-column:span 2;min-width:0\}/);
+ for(const [remainder,child,column] of [[1,'last-child',4],[2,'nth-last-child(2)',3],[2,'last-child',5],[3,'nth-last-child(3)',2],[3,'nth-last-child(2)',4],[3,'last-child',6]]){
+  assert.ok(html.includes(':has(>.course-card:nth-child(4n+'+remainder+'):last-child)>.course-card:'+child+'{grid-column:'+column+'/span 2}'), 'resto '+remainder+' '+child);
+ }
 });

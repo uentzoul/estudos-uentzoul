@@ -2696,19 +2696,24 @@ html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!importan
 @media(min-width:761px){.sidebar .logo .brand strong{font-size:16px;line-height:1.18;white-space:nowrap}}
 
 
-/* Home: seis disciplinas em quatro cartões na primeira linha e dois centrados,
-   aproveitando toda a área útil após o menu lateral, inclusive em notebooks. */
+/* Home: até quatro disciplinas por linha, em todos os semestres.
+   A última linha incompleta fica centrada, usando toda a largura útil. */
 @media(min-width:1021px){
  #homeCourses{display:block;width:100%;max-width:none!important;margin-inline:0;min-width:0}
  html .app>.main:has(>#homeCourses){max-width:none!important;margin-inline:0;padding-inline:16px!important}
  #homeCourses .library-page{width:100%;max-width:none!important;margin-inline:0;min-width:0}
- #homeCourses .library-page .course-grid:has(> .course-card:nth-child(6):last-child){
+ #homeCourses .library-page .course-grid:not(.is-list){
   display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:18px;align-items:stretch;
   width:100%;max-width:none!important;margin-inline:0;justify-items:stretch;column-gap:14px;
  }
- #homeCourses .library-page .course-grid:has(> .course-card:nth-child(6):last-child)>.course-card{grid-column:span 2;min-width:0}
- #homeCourses .library-page .course-grid:has(> .course-card:nth-child(6):last-child)>.course-card:nth-child(5){grid-column:3/span 2;grid-row:2}
- #homeCourses .library-page .course-grid:has(> .course-card:nth-child(6):last-child)>.course-card:nth-child(6){grid-column:5/span 2;grid-row:2}
+ #homeCourses .library-page .course-grid:not(.is-list)>.course-card{grid-column:span 2;min-width:0}
+ /* Resto de 1, 2 ou 3 cartões: distribua o espaço simetricamente sem alterar a largura. */
+ #homeCourses .library-page .course-grid:not(.is-list):has(>.course-card:nth-child(4n+1):last-child)>.course-card:last-child{grid-column:4/span 2}
+ #homeCourses .library-page .course-grid:not(.is-list):has(>.course-card:nth-child(4n+2):last-child)>.course-card:nth-last-child(2){grid-column:3/span 2}
+ #homeCourses .library-page .course-grid:not(.is-list):has(>.course-card:nth-child(4n+2):last-child)>.course-card:last-child{grid-column:5/span 2}
+ #homeCourses .library-page .course-grid:not(.is-list):has(>.course-card:nth-child(4n+3):last-child)>.course-card:nth-last-child(3){grid-column:2/span 2}
+ #homeCourses .library-page .course-grid:not(.is-list):has(>.course-card:nth-child(4n+3):last-child)>.course-card:nth-last-child(2){grid-column:4/span 2}
+ #homeCourses .library-page .course-grid:not(.is-list):has(>.course-card:nth-child(4n+3):last-child)>.course-card:last-child{grid-column:6/span 2}
  #homeCourses .course-card-button{height:100%;display:flex;flex-direction:column}
  #homeCourses .course-card-button .course-cover{width:100%;flex:none}
  #homeCourses .course-card-content{flex:1;display:flex;flex-direction:column;width:100%;min-width:0;padding:16px 14px}
