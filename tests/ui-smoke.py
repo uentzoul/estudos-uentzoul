@@ -80,6 +80,12 @@ def run_case(browser,device,settings,semester):
         n_cards=page.locator(".course-card").count()
         if n_cards<6:
             issues.append("Quantidade inesperada de cartões: "+str(n_cards))
+        if page.evaluate("innerWidth>=1021") and n_cards==6:
+            geometry=page.locator("#homeCourses .course-card").evaluate_all("""cards=>cards.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width}})""")
+            if len(geometry)==6:
+                a,b,c,d,e,f=geometry
+                if max(x["y"] for x in [a,b,c,d])-min(x["y"] for x in [a,b,c,d])>2 or e["y"]<=a["y"] or abs(e["y"]-f["y"])>2 or abs(e["x"]-b["x"])>2 or abs(f["x"]-c["x"])>2 or max(x["w"] for x in geometry)-min(x["w"] for x in geometry)>2:
+                    issues.append("Grade de disciplinas não forma 4 + 2 centralizados: "+str(geometry))
         if page.locator(".course-toolbar").count():
             issues.append("Barra oval antiga voltou ao DOM")
         if page.locator("#libraryCourseSearch,#libraryCourseOrder,#libraryCourseMode").count():

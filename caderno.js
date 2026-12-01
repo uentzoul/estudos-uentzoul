@@ -2020,7 +2020,12 @@ function closeDrawer(){drawerOpen=false;$('nbDrawer').hidden=true;root.classList
 function returnWorkspace(){
  if(editing)saveEditor(false);
  persistNow();
- try{if(window.parent!==window&&typeof window.parent.uentzoulReturnWorkspace==='function'){window.parent.uentzoulReturnWorkspace();return true}}catch(_){}
+ try{
+  if(window.parent!==window){
+   if(typeof window.parent.uentzoulReturnWorkspace==='function'){window.parent.uentzoulReturnWorkspace();return true}
+   const target=window.parent.document.getElementById('navWorkspace');if(target){target.click();return true}
+  }
+ }catch(_){}
  return false;
 }
 function backToBooks(){
@@ -2053,15 +2058,20 @@ function sideBack(event){
  }
  event.preventDefault();event.stopPropagation();
  if(typeof event.stopImmediatePropagation==='function')event.stopImmediatePropagation();
+ // Na estante, espere a soltura do botão para não desmontar o iframe antes
+ // de cancelar o mouseup nativo (o que podia executar um segundo Voltar).
+ if(shelfOpen&&(event.type==='pointerdown'||event.type==='mousedown'))return true;
  const now=performance.now();
- if(now-lastHardwareBack>330){lastHardwareBack=now;navigateBackInside()}
+ if(now-lastHardwareBack>330){
+  lastHardwareBack=now;
+  if(shelfOpen)setTimeout(()=>{if(shelfOpen)returnWorkspace()},0);
+  else navigateBackInside();
+ }
  return true;
 }
 root.addEventListener('auxclick',sideBack,true);
 window.addEventListener('mousedown',sideBack,true);
-window.addEventListener('mouseup',event=>{
- if(event.button===3&&!shelfOpen){event.preventDefault();event.stopPropagation()}
-},true);
+window.addEventListener('mouseup',sideBack,true);
 function toggleDrawer(){
  drawerOpen=!drawerOpen;
  if(drawerOpen){toolPaletteOpen=false;renderStickyPalette();renderDrawer()}

@@ -2695,6 +2695,21 @@ html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!importan
 .psb-cover-mark>svg{display:block;width:1em;height:1em;flex:none}
 @media(min-width:761px){.sidebar .logo .brand strong{font-size:16px;line-height:1.18;white-space:nowrap}}
 
+
+/* Home: seis disciplinas em quatro cartões na primeira linha e dois centrados. */
+@media(min-width:1021px){
+ #homeCourses .library-page .course-grid:has(> .course-card:nth-child(6):last-child){
+  display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:18px;align-items:stretch;
+ }
+ #homeCourses .library-page .course-grid:has(> .course-card:nth-child(6):last-child)>.course-card{grid-column:span 2;min-width:0}
+ #homeCourses .library-page .course-grid:has(> .course-card:nth-child(6):last-child)>.course-card:nth-child(5){grid-column:3/span 2;grid-row:2}
+ #homeCourses .library-page .course-grid:has(> .course-card:nth-child(6):last-child)>.course-card:nth-child(6){grid-column:5/span 2;grid-row:2}
+ #homeCourses .course-card-button{height:100%;display:flex;flex-direction:column}
+ #homeCourses .course-card-button .course-cover{width:100%;flex:none}
+ #homeCourses .course-card-content{flex:1;display:flex;flex-direction:column;width:100%;min-width:0;padding:16px 14px}
+ #homeCourses .course-card-footer{margin-top:auto;padding-top:13px;flex-wrap:wrap}
+}
+
 /* A mesma marca canônica do cabeçalho no banner de todos os semestres. */
 .dashboard-hero.slogan-hero .slogan-logo{background:transparent;border:0;box-shadow:none;text-shadow:none;border-radius:0}
 .dashboard-hero.slogan-hero .slogan-logo:after{content:none;display:none}
@@ -3280,7 +3295,14 @@ window.uentzoulNavigationSync=()=>{
  }
  pmNavSave(window.scrollY||0);
 };
-window.addEventListener('popstate',event=>pmNavRestore(event.state));
+window.addEventListener('popstate',event=>{
+ // O histórico conjunto do iframe pode saltar a entrada intermediária do Meu Espaço.
+ // Ao sair do Caderno por Voltar, o destino é sempre a central de ferramentas.
+ if((current.page==='notebook'||window.PSICO_NOTEBOOK_ACTIVE?.())&&event.state?.screen?.page!=='notebook'){
+  window.uentzoulReturnWorkspace();return;
+ }
+ pmNavRestore(event.state);
+});
 // Não depende de recarregar a página para mudar a vigência no horário de Brasília.
 setInterval(refreshAgendaAvailability,60000);
 window.addEventListener('focus',refreshAgendaAvailability);
@@ -3322,9 +3344,11 @@ const go=(page,extra={})=>{
  current={...current,...extra,page};
  // Navegação solicitada pelo usuário pode trocar a tela do Caderno.
  window.PSICO_NOTEBOOK_CLOSE?.();
+ // Registre a rota do Caderno antes de trocar o iframe do Meu Espaço.
+ if(page==='notebook')pmNavSave(previousScroll);
  try{render()}catch(e){console.error('Erro ao abrir seção',e);toast('Não foi possível abrir esta seção. Tente novamente no Safari/Chrome.');return}
  window.dispatchEvent(new CustomEvent('uentzoul:route',{detail:window.uentzoulCurrentRoute()}));
- pmNavSave(previousScroll);
+ if(page!=='notebook')pmNavSave(previousScroll);
  try{window.scrollTo({top:0,behavior:'instant'})}catch(e){try{window.scrollTo(0,0)}catch(_){}}
 };
 window.uentzoulOpenNotebook=()=>{
@@ -3333,8 +3357,13 @@ window.uentzoulOpenNotebook=()=>{
  go('notebook');
 };
 window.uentzoulReturnWorkspace=()=>{
- if(current.page==='notebook'&&history.state?.notebookReturn){history.back();return;}
- go('workspace');
+ // Não chamar history.back(): o histórico do iframe pode apontar para Início.
+ // Navegar diretamente, sem criar outra entrada que reabra o Caderno ao voltar.
+ const wasRestoring=navRestoring;navRestoring=true;
+ try{
+  go('workspace');
+  history.replaceState(pmNavSnapshot(),'','#workspace');
+ }finally{navRestoring=wasRestoring;}
 };
 window.uentzoulOpenMessages=(peerId)=>go('messages',{peerId:peerId||null});
 // Miniplayer: retorna à página de podcasts sem criar ou reiniciar outro áudio.
@@ -5235,7 +5264,7 @@ function render(){
   return;
  }
  if(current.page==='workspace'){
-  if(!document.getElementById('psicoWorkspaceFrame'))$('main').innerHTML='<iframe id="psicoWorkspaceFrame" src="./meu-espaco.html?v=20261201-caderno-rota-1" title="Meu Espaço · Docs, Apresentações e Caderno" loading="eager" referrerpolicy="same-origin"></iframe>';
+  if(!document.getElementById('psicoWorkspaceFrame'))$('main').innerHTML='<iframe id="psicoWorkspaceFrame" src="./meu-espaco.html?v=20261201-retorno-grade-2" title="Meu Espaço · Docs, Apresentações e Caderno" loading="eager" referrerpolicy="same-origin"></iframe>';
   return;
  }
  if((semester==='2027/1'||semester==='2026/1')&&!['ai','messages','admin','extras','books','audiobooks','exams','test'].includes(current.page)){
@@ -8913,7 +8942,7 @@ window.addEventListener('message',function(event){
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <script id="pm-tutorial-script" src="spotlight-tour.js?v=20261201-comunicacao-1" defer></script>
 <script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261114-podcast-mini-v2" defer></script>
-<script src="site-version.js?v=20261201-caderno-rota-1"></script>
+<script src="site-version.js?v=20261201-retorno-grade-2"></script>
 <script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261116-pacotes-pessoais-v1" defer></script>
 
 <script>

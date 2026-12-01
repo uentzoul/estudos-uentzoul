@@ -1414,7 +1414,7 @@ test('Meu Espaço é um lançador e cada editor tem uma biblioteca independente'
  assert.match(library,/Apresentações recentes/);
  assert.match(source,/window\.history\.pushState\(state,'',url\)/);assert.match(source,/window\.addEventListener\('popstate',e=>applyWorkspaceRoute/);assert.match(source,/window\.history\.back\(\)/);
  assert.match(source,/psicoteca_workspace_v1:/,'chave de arquivos existentes preservada');
- assert.match(html,/meu-espaco\.html\?v=20261201-caderno-rota-1/);
+ assert.match(html,/meu-espaco\.html\?v=20261201-retorno-grade-2/);
  const fn=source.slice(source.indexOf('function libraryResults('),source.indexOf('function previewDoc('));
  const results=vm.runInNewContext(fn+';libraryResults');
  const fixtures=[{id:'d1',kind:'doc',title:'Resumo',updated:1},{id:'s1',kind:'deck',title:'Resumo',updated:9},{id:'d2',kind:'doc',title:'Aula',updated:4}];
@@ -1481,4 +1481,20 @@ test('Meu Espaço no celular encaminha gestos de borda e editores têm layouts p
  assert.match(source,/deck-move-handle/);
  assert.match(source,/\.deck-studio \.deck-inspector\{display:none;position:absolute;left:0;right:0/);
  assert.doesNotThrow(()=>new vm.Script(source.slice(source.indexOf('<script>')+8,source.lastIndexOf('</script>'))));
+});
+
+test('Retorno do Caderno sempre abre Meu Espaço, mesmo quando histórico aponta ao Início',()=>{
+ const begin=html.indexOf('window.uentzoulReturnWorkspace=()=>{'),end=html.indexOf('window.uentzoulOpenMessages=',begin);
+ const source=html.slice(begin,end);let route='notebook',lastHash='',calls=[];
+ const context={window:{},navRestoring:false,go:page=>{calls.push(page);route=page},history:{state:{screen:{page:'home'},notebookReturn:true},back:()=>{throw Error('Voltar não pode depender do histórico do iframe')},replaceState:(state,unused,hash)=>{lastHash=hash;assert.equal(state.screen.page,'workspace')}},pmNavSnapshot:()=>({screen:{page:route}})};
+ vm.runInNewContext(source,context);context.window.uentzoulReturnWorkspace();
+ assert.deepEqual(calls,['workspace']);assert.equal(lastHash,'#workspace');assert.equal(context.navRestoring,false);
+ assert.match(html,/event\.state\?\.screen\?\.page!=='notebook'\)\{\s*window\.uentzoulReturnWorkspace\(\);return;/);
+ assert.match(html,/if\(page==='notebook'\)pmNavSave\(previousScroll\);\s*try\{render\(\)/);
+});
+test('Home desktop com seis disciplinas usa quatro cartões e dois centrados',()=>{
+ assert.match(html,/grid-template-columns:repeat\(8,minmax\(0,1fr\)\);gap:18px/);
+ assert.match(html,/\.course-card:nth-child\(5\)\{grid-column:3\/span 2;grid-row:2\}/);
+ assert.match(html,/\.course-card:nth-child\(6\)\{grid-column:5\/span 2;grid-row:2\}/);
+ assert.match(html,/@media\(min-width:1021px\)\{\s*#homeCourses/);
 });
