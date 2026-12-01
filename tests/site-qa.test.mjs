@@ -1399,3 +1399,26 @@ test('PsicoTeca mantém simulados nas disciplinas e renomeia ferramentas',()=>{
  assert.match(space,/>Docs</);
  assert.match(space,/>Apresentações</);
 });
+
+test('Meu Espaço é um lançador e cada editor tem uma biblioteca independente',()=>{
+ const source=read('meu-espaco.html');
+ const hub=source.slice(source.indexOf('function home(){'),source.indexOf('function library(kind)'));
+ assert.match(hub,/data-do="library-doc"/);
+ assert.match(hub,/data-do="library-deck"/);
+ assert.doesNotMatch(hub,/id="filelist"|data-do="new-doc"|data-do="new-deck"/);
+ const library=source.slice(source.indexOf('function library(kind)'),source.indexOf('function libraryResults('));
+ assert.match(library,/Documento em branco/);
+ assert.match(library,/Apresentação em branco/);
+ assert.match(library,/Documentos recentes/);
+ assert.match(library,/Apresentações recentes/);
+ assert.match(source,/const kind=active\?\.kind\|\|libraryKind;flush\(\);kind\?library\(kind\):home\(\)/);
+ assert.match(source,/psicoteca_workspace_v1:/,'chave de arquivos existentes preservada');
+ assert.match(html,/meu-espaco\.html\?v=20261201-bibliotecas-1/);
+ const fn=source.slice(source.indexOf('function libraryResults('),source.indexOf('function previewDoc('));
+ const results=vm.runInNewContext(fn+';libraryResults');
+ const fixtures=[{id:'d1',kind:'doc',title:'Resumo',updated:1},{id:'s1',kind:'deck',title:'Resumo',updated:9},{id:'d2',kind:'doc',title:'Aula',updated:4}];
+ assert.deepEqual(Array.from(results(fixtures,'doc','','recent'),x=>x.id),['d2','d1']);
+ assert.deepEqual(Array.from(results(fixtures,'deck','resumo','recent'),x=>x.id),['s1']);
+ assert.deepEqual(Array.from(results(fixtures,'doc','RESUMO','name'),x=>x.id),['d1']);
+ assert.deepEqual(Array.from(results(fixtures,'doc','','name'),x=>x.id),['d2','d1']);
+});
