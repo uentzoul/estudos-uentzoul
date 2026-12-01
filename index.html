@@ -2696,11 +2696,11 @@ html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!importan
 @media(min-width:761px){.sidebar .logo .brand strong{font-size:16px;line-height:1.18;white-space:nowrap}}
 
 
-/* Home: seis disciplinas em quatro cartões na primeira linha e dois centrados. */
+/* Home: seis disciplinas em quatro cartões na primeira linha e dois centrados,
+   aproveitando toda a área útil após o menu lateral, inclusive em notebooks. */
 @media(min-width:1021px){
- /* A grade deve aproveitar toda a área útil após o menu lateral, inclusive em notebooks. */
- html .app>.main:has(>#homeCourses){max-width:none!important;margin-inline:0;padding-inline:16px!important}
  #homeCourses{display:block;width:100%;max-width:none!important;margin-inline:0;min-width:0}
+ html .app>.main:has(>#homeCourses){max-width:none!important;margin-inline:0;padding-inline:16px!important}
  #homeCourses .library-page{width:100%;max-width:none!important;margin-inline:0;min-width:0}
  #homeCourses .library-page .course-grid:has(> .course-card:nth-child(6):last-child){
   display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:18px;align-items:stretch;
