@@ -1934,16 +1934,7 @@ html[data-theme="dark"] .tz-shell .tz-new-chat{background:#292640;border-color:#
 html[data-theme="dark"] .tz-pending-icon{background:#40375e;color:#d6c4ff}
 @media(max-width:760px){.tz-shell .tz-upload-btn{flex-basis:28px;width:28px;height:31px}.tz-shell .tz-upload-btn svg{width:17px;height:17px}.tz-pending-item{max-width:170px}.tz-pending-label{max-width:85px}}
 
-/* Right sidebar hide/show is desktop-only; mobile participants drawer is unchanged. */
-@media(min-width:761px){
- .pm-right-handle{position:fixed;right:252px;top:50%;transform:translateY(-50%);z-index:60;width:28px;height:62px;padding:0;border:1px solid var(--line);border-right:0;border-radius:9px 0 0 9px;background:var(--paper);color:var(--ink);box-shadow:0 2px 10px #0002;font-size:21px;display:flex;align-items:center;justify-content:center;cursor:pointer}
- .pm-right-handle:hover{background:var(--soft)}
- html.pm-right-closed .app>#profileSidebar{display:none!important}
- html.pm-right-closed .pm-right-handle{right:0}
-}
-/* Keep the desktop collapse handle flush against the actual 205px tablet/laptop sidebar. */
-@media(min-width:761px) and (max-width:1190px){html:not(.pm-right-closed) .pm-right-handle{right:205px}}
-@media(max-width:760px){.pm-right-handle{display:none!important}}
+/* Participantes permanecem fixos em Mensagens; sem controle de recolhimento. */
 
 /* Agenda exclusivamente do semestre acadêmico vigente.
    Botão bloqueado em primeiro/terceiro até a mudança oficial da vigência. */
@@ -2614,8 +2605,8 @@ html .dashboard-hero.slogan-hero .hero-kicker{color:var(--muted);font-size:10px;
 html .dashboard-hero.slogan-hero .slogan-kicker-dot{color:inherit;padding:0 3px}
 html .dashboard-hero.slogan-hero .slogan-title{font-size:clamp(28px,3vw,37px);line-height:1.08;color:var(--ink);letter-spacing:-.05em}
 html .dashboard-hero.slogan-hero .slogan-title-accent{color:var(--blue)}
-.home-daily{display:grid;gap:11px;margin-bottom:20px;min-width:0}
-.home-day-panel{min-width:0;padding:15px 18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius,15px)}
+.home-daily{display:grid;gap:22px;margin-bottom:24px;min-width:0}
+.home-day-panel{min-width:0;padding:4px 0;background:transparent;border:0;border-radius:0;box-shadow:none}
 .home-day-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;margin-bottom:12px}
 .home-day-head>div{min-width:0}
 .home-day-head h2{font-size:17px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.03em}
@@ -2633,7 +2624,7 @@ html .dashboard-hero.slogan-hero .slogan-title-accent{color:var(--blue)}
 .home-day-empty{color:var(--muted);font-size:13px;margin:4px 0 0}
 .home-reading .home-day-head{margin-bottom:9px}
 .home-reading-row{width:100%;min-width:0;display:flex;align-items:center;gap:11px;padding:10px 0;text-align:left;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font:inherit}
-.home-reading-icon{flex:0 0 34px;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--soft);color:var(--blue)}
+.home-reading-icon{flex:0 0 34px;width:34px;height:34px;border-radius:0;display:grid;place-items:center;background:transparent;color:var(--blue)}
 .home-reading-icon svg{width:19px;height:19px}
 .home-reading-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
 .home-reading-copy strong{font-size:13px;line-height:1.35}
@@ -2651,12 +2642,31 @@ html:not([data-pm-route="messages"]) #profileSidebar,html:not([data-pm-route="me
 @media(max-width:760px){
  html .dashboard-hero.slogan-hero .slogan-logo{flex-basis:38px;width:38px;height:38px}
  html .dashboard-hero.slogan-hero .slogan-title{font-size:29px}
- .home-day-panel{padding:12px 13px}
+ .home-day-panel{padding:3px 0}
  .home-day-head h2{font-size:16px}
  .home-day-head .plainlink{font-size:11px}
  .home-reading-row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:5px 9px}
  .home-reading-icon{grid-row:1 / 3;width:30px;height:30px}
  .home-reading-link{grid-column:2;font-size:11px}
+}
+
+
+/* Lista de usuários permanente apenas em Mensagens. */
+html #pmRightHandle,html #mobileParticipantsToggle,html #membersBackdrop,html .members-drawer-head,html .members-drawer-close,html .members-drawer-handle{display:none!important}
+@media(min-width:761px){
+ html[data-pm-route="messages"] .app>#profileSidebar{display:block!important;position:sticky!important;top:0!important;height:100dvh!important;overflow-y:auto!important;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important}
+ html[data-pm-route="messages"] .app>.main{flex:1 1 0;min-width:0}
+}
+@media(max-width:760px){
+ html[data-pm-route="messages"] .app{display:flex!important;flex-direction:column;min-width:0}
+ html[data-pm-route="messages"] .app>.sidebar{order:0;flex:none}
+ html[data-pm-route="messages"] .app>#profileSidebar{order:1;position:relative!important;inset:auto!important;z-index:auto!important;display:block!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;flex:none!important;overflow:visible!important;padding:8px 13px!important;margin:0!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;transform:none!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;transition:none!important}
+ html[data-pm-route="messages"] #profileSidebar .profile-panel{display:none}
+ html[data-pm-route="messages"] #profileSidebar .members-panel{padding:0;margin:0;background:transparent;border:0;box-shadow:none}
+ html[data-pm-route="messages"] #profileSidebar .member-list-heading{margin-bottom:5px}
+ html[data-pm-route="messages"] #profileSidebar .rank-list{display:flex;flex-direction:row;overflow-x:auto;max-width:100%;gap:6px;padding-bottom:4px;scrollbar-width:thin}
+ html[data-pm-route="messages"] #profileSidebar .rank-entry{flex:0 0 auto;max-width:200px;padding:5px 7px}
+ html[data-pm-route="messages"] .app>.main{order:2;width:100%;min-width:0}
 }
 
 /* Marca isolada: dimensões do cabeçalho existentes, sem a moldura do símbolo anterior. */
@@ -2759,10 +2769,10 @@ html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!importan
   <button type="button" id="mobileNavMoreToggle" class="mobile-nav-more" aria-controls="nav" aria-expanded="false" aria-label="Mostrar mais atalhos" title="Mostrar mais atalhos">
     <span>Mais opções</span><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg><span id="dmMobileUnread" class="dm-mobile-unread" hidden></span>
   </button>
-  <div class="mobile-secondary-actions"><button type="button" class="mobile-report-button" data-report-open aria-label="Relatar erro" title="Relatar erro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14v11H9l-4 4V4.5z"/><path d="M9 9h6M9 12h4"/></svg><span>Relatar erro</span></button><button type="button" id="mobileParticipantsToggle" class="members-sidebar-toggle mobile-members-toggle" data-members-toggle aria-controls="profileSidebar" aria-expanded="false" aria-label="Abrir participantes" title="Abrir participantes"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2c0-3 2-5 6-5s6 2 6 5v2"/><path d="M17 5c2 0 3 1.4 3 3s-1 3-3 3M17 13c2.5.4 4 1.8 4 4v2"/></svg><span>Participantes</span></button></div>
+  <div class="mobile-secondary-actions"><button type="button" class="mobile-report-button" data-report-open aria-label="Relatar erro" title="Relatar erro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14v11H9l-4 4V4.5z"/><path d="M9 9h6M9 12h4"/></svg><span>Relatar erro</span></button></div>
   <div class="navlbl">Disciplinas</div><nav class="menu" id="subjectNav"></nav>
   <div class="sidebarfoot sidebar-report"><button type="button" class="report-launch sidebar-report-button" data-report-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14v11H9l-4 4V4.5z"/><path d="M9 9h6M9 12h4"/></svg><span>Relatar erro</span></button></div>
-</aside><main class="main" id="main" aria-live="polite"></main><div id="membersBackdrop" class="members-backdrop" hidden aria-hidden="true"></div><button type="button" id="pmRightHandle" class="pm-right-handle" aria-controls="profileSidebar" aria-expanded="true" aria-label="Ocultar barra lateral direita" title="Ocultar barra lateral direita">›</button><aside class="profile-sidebar" id="profileSidebar" aria-label="Meu perfil e participantes da turma"><div class="rank-empty">Carregando perfis...</div></aside></div>
+</aside><main class="main" id="main" aria-live="polite"></main><div id="membersBackdrop" class="members-backdrop" hidden aria-hidden="true"></div><aside class="profile-sidebar" id="profileSidebar" aria-label="Meu perfil e participantes da turma"><div class="rank-empty">Carregando perfis...</div></aside></div>
 <div class="report-overlay" id="errorReportOverlay" hidden><section class="report-dialog" role="dialog" aria-modal="true" aria-labelledby="reportDialogTitle"><div class="report-dialog-head"><h2 id="reportDialogTitle">Relatar erro</h2><button type="button" class="report-dialog-close" data-report-close aria-label="Fechar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><p>Descreva o erro ou uma sugestão de melhoria. O relato chegará anonimamente à administração, sem identificar quem enviou.</p><form id="errorReportForm"><label for="errorReportBody">Descreva o problema</label><textarea id="errorReportBody" maxlength="3000" minlength="15" required placeholder="Explique o que aconteceu, em qual página e como reproduzir o problema."></textarea><div class="report-dialog-foot"><small id="reportCharCount">0 / 3000</small><button type="submit" class="report-submit" id="reportSubmit">Enviar relato</button></div><p class="report-status" id="reportStatus" role="status"></p></form></section></div>
 <div class="dm-profile-overlay" id="dmProfileOverlay" hidden><section class="dm-profile-dialog" role="dialog" aria-modal="true" aria-labelledby="dmProfileHeading"><button type="button" class="dm-profile-close" data-dm-close-profile aria-label="Fechar perfil"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="dmProfileContent"></div></section></div>
 <div class="profile-overlay" id="profileOverlay" hidden>
@@ -5712,8 +5722,7 @@ function renderAside(){
   avatar(x.display_name,x.avatar_url,true)+'<span class="rank-person"><strong>'+esc(x.display_name)+'</strong><span>'+
   (p?.id===x.user_id?'Meu perfil':'Ver perfil e conversar')+'</span></span></button></div>').join(''):
   '<div class="rank-empty">'+(logged?(rankError?esc(rankError):rankBusy?'Carregando participantes…':'Ainda não há perfis cadastrados.'):'Entre na conta para visualizar a lista de participantes.')+'</div>';
- el.innerHTML='<div class="members-drawer-head"><strong>Participantes</strong><button type="button" class="members-drawer-close" data-members-close aria-label="Fechar participantes">×</button></div>'+
- '<section class="profile-panel"><div class="profile-panel-top">'+avatar(p?.name||'Visitante',p?.avatar)+
+ el.innerHTML='<section class="profile-panel"><div class="profile-panel-top">'+avatar(p?.name||'Visitante',p?.avatar)+
  '<div class="profile-panel-info"><strong>'+esc(p?.name||'Visitante')+'</strong>'+
  (window.uentzoulAdminConfig?.isAdmin?.()?'<span class="admin-mini-label">Administrador</span>':'')+
  '<span>'+(p?'Conta conectada':'Não conectado')+'</span></div></div>'+
@@ -8784,69 +8793,20 @@ renderAside();initCloud();
 
 </script><script>
 
-/* Participantes: lateral estável no desktop e drawer no celular. */
+/* Participantes: visibilidade determinada somente pela página ativa. */
 (()=>{
- const root=document.documentElement;
- const aside=document.getElementById('profileSidebar');
- const backdrop=document.getElementById('membersBackdrop');
- const button=document.getElementById('mobileParticipantsToggle');
- const mobile=window.matchMedia('(max-width:760px)');
- let opened=false,lastFocus=null;
+ const root=document.documentElement,aside=document.getElementById('profileSidebar'),backdrop=document.getElementById('membersBackdrop');
  function sync(){
-  const isMobile=mobile.matches,routeAllowed=root.dataset.pmRoute==='messages';
-  if(!isMobile||!routeAllowed)opened=false;
-  root.classList.toggle('members-drawer-open',isMobile&&opened);
-  if(aside){
-   aside.inert=!routeAllowed||(isMobile&&!opened);
-   aside.setAttribute('aria-hidden',String(!routeAllowed||(isMobile&&!opened)));
-   if(isMobile&&opened){
-    aside.setAttribute('role','dialog');
-    aside.setAttribute('aria-modal','true');
-    aside.setAttribute('aria-label','Participantes da turma');
-   }else{
-    aside.removeAttribute('role');aside.removeAttribute('aria-modal');
-    aside.setAttribute('aria-label','Meu perfil e participantes da turma');
-   }
-  }
-  if(backdrop)backdrop.hidden=!isMobile||!opened;
-  if(button){
-   button.setAttribute('aria-expanded',String(isMobile&&opened));
-   button.setAttribute('aria-label',opened?'Fechar participantes':'Abrir participantes');
-   button.title=opened?'Fechar participantes':'Abrir participantes';
-  }
+  const allowed=root.dataset.pmRoute==='messages';
+  root.classList.remove('members-drawer-open','pm-right-closed');
+  if(aside){aside.inert=!allowed;aside.setAttribute('aria-hidden',String(!allowed));aside.removeAttribute('role');aside.removeAttribute('aria-modal');}
+  if(backdrop)backdrop.hidden=true;
  }
- function open(){
-  if(!mobile.matches||root.dataset.pmRoute!=='messages')return;
-  lastFocus=document.activeElement;opened=true;sync();
-  aside?.querySelector('[data-members-close]')?.focus({preventScroll:true});
-  window.uentzoulRefreshParticipants?.();
- }
- function close(){
-  if(!opened)return;
-  opened=false;sync();
-  if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
- }
- document.addEventListener('click',e=>{
-  if(e.target.closest('[data-members-toggle]')){e.preventDefault();opened?close():open();return;}
-  if(e.target.closest('[data-members-close]')||e.target===backdrop){e.preventDefault();close();return;}
-  if(e.target.closest('[data-members-refresh]')){e.preventDefault();window.uentzoulRefreshParticipants?.();return;}
-  if(e.target.closest('#profileSidebar [data-dm-profile], #profileSidebar [data-account-action]'))close();
- });
- document.addEventListener('keydown',e=>{
-  if(!mobile.matches||!opened)return;
-  if(e.key==='Escape'){e.preventDefault();close();return;}
-  if(e.key!=='Tab')return;
-  const focusable=[...aside.querySelectorAll('button:not([disabled]),a[href],input:not([disabled])')];
-  if(!focusable.length)return;
-  const first=focusable[0],last=focusable[focusable.length-1];
-  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-  if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
- },true);
- if(mobile.addEventListener)mobile.addEventListener('change',sync);
- else window.addEventListener('resize',sync);
+ try{localStorage.removeItem('psicomoodle_right_sidebar_collapsed')}catch(e){}
+ document.addEventListener('click',e=>{if(e.target.closest('[data-members-refresh]')){e.preventDefault();window.uentzoulRefreshParticipants?.();}});
  window.pmSyncParticipantsRoute=sync;
  sync();
-})();;
+})();
 </script><script>
 (function(){const key="uentzoul_theme_v1";let theme=document.documentElement.dataset.theme==="dark"?"dark":"light";
 function apply(){document.documentElement.dataset.theme=theme;document.querySelectorAll("[data-theme-toggle]").forEach(b=>{b.innerHTML=theme==="dark"?'☀ <span class="theme-toggle-text">Modo claro</span>':'☾ <span class="theme-toggle-text">Modo escuro</span>';b.setAttribute("aria-label",theme==="dark"?"Ativar modo claro":"Ativar modo escuro");b.setAttribute("aria-pressed",theme==="dark"?"true":"false");b.title=theme==="dark"?"Ativar modo claro":"Ativar modo escuro"})}
@@ -8946,26 +8906,7 @@ window.addEventListener('message',function(event){
  window.addEventListener('resize',place,{passive:true});
 })();
 </script>
-<script>
-(function(){
- const button=document.getElementById('pmRightHandle');if(!button)return;
- const root=document.documentElement;
- function sync(){
-  const closed=root.classList.contains('pm-right-closed');
-  button.textContent=closed?'‹':'›';
-  button.setAttribute('aria-expanded',String(!closed));
-  button.setAttribute('aria-label',closed?'Mostrar barra lateral direita':'Ocultar barra lateral direita');
-  button.title=button.getAttribute('aria-label');
- }
- button.addEventListener('click',function(){
-  root.classList.toggle('pm-right-closed');
-  try{localStorage.setItem('psicomoodle_right_sidebar_collapsed',String(root.classList.contains('pm-right-closed')))}catch(e){}
-  sync();
- });
- try{if(localStorage.getItem('psicomoodle_right_sidebar_collapsed')==='true')root.classList.add('pm-right-closed')}catch(e){}
- sync();
-})();
-</script>
+
 <script>
 /* Limpeza pontual: descarta apenas os rascunhos locais da funcionalidade descontinuada. */
 (()=>{try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith('psicomoodle_trabalhos_v1_'))localStorage.removeItem(k)}}catch(_){}try{indexedDB?.deleteDatabase?.('psicomoodle_trabalhos_anexos_v1')}catch(_){}})();
