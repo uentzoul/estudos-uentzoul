@@ -338,7 +338,7 @@ test('Tutorial de férias cobre os dois semestres e não muda à força para o p
  assert.match(tour,/A revisão do 1º e do 2º semestres está liberada/);
  assert.doesNotMatch(tour,/27\/11|segundo ainda está em preparação|temporaryVacationSemester/);
  assert.match(tour,/currentSemester\?\.\(\)===1\?3:8/);
- assert.match(loader,/spotlight-tour\.js\?v=20261201-psicoteca-identidade-v1/);
+ assert.match(loader,/spotlight-tour\.js\?v=20261201-inicio-v1/);
  assert.match(vacation,/const MONTHS=\{1:\[3,4,5,6\],2:\[8,9,10,11\]\}/);
 });
 
@@ -439,7 +439,7 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  const tour=read('spotlight-tour.js');
  const vacation=read('revisao-ferias.js');
  const loader=read('site-version.js');
- const currentScript='spotlight-tour.js?v=20261201-psicoteca-identidade-v1';
+ const currentScript='spotlight-tour.js?v=20261201-inicio-v1';
  const currentCSS='spotlight-tour.css?v=20261115-smooth-mobile-v29';
  assert.ok(html.includes(currentScript),'HTML precisa carregar o tutorial corrigido');
  assert.ok(html.includes(currentCSS),'HTML deve usar a mesma versão dos estilos');
@@ -1355,4 +1355,34 @@ test('Banner inicial exibe PsicoTeca e a marca canônica em todos os semestres',
  assert.doesNotMatch(html,/<span class="slogan-logo" aria-hidden="true">Ψ<\/span>/);
  assert.doesNotMatch(html,/class="slogan-title-accent">Moodle<\/span>/);
  assert.match(html,/\.slogan-logo>svg\{[^}]*width:100%;height:100%/);
+});
+
+
+test('Início usa períodos originais, sem juntar aulas consecutivas, e abre capítulo verificado',()=>{
+ const calc=html.match(/function homeClassTimeline\(lessons,periods\)\{[\s\S]*?\n\}/);
+ assert.ok(calc);
+ const ctx={};vm.createContext(ctx);
+ vm.runInContext(calc[0]+';this.calc=homeClassTimeline',ctx);
+ const data=JSON.parse(JSON.stringify(ctx.calc([{subject:'avaliacao'},{subject:'grupos'},{subject:'grupos'}],[{start:'14:00',end:'15:30'},{start:'15:45',end:'17:15'},{start:'17:30',end:'19:00'}])));
+ assert.equal(data.start,780);assert.equal(data.end,1200);
+ assert.deepEqual(data.blocks.map(b=>[b.subject,b.start,b.end]),[['avaliacao',840,930],['grupos',945,1035],['grupos',1050,1140]]);
+ assert.equal(ctx.calc([],[]),null);
+ assert.equal((html.match(/renderHomeToday\(\)\+/g)||[]).length,2,'todos os renderizadores iniciais');
+ assert.doesNotMatch(html,/<div class="hero-status"><span>Progresso do semestre/);
+ assert.match(html,/Meu progresso/);
+ assert.match(html,/document\.documentElement\.dataset\.pmRoute=current\.page/);
+ assert.match(html,/html:not\(\[data-pm-route="messages"\]\) #profileSidebar/);
+ assert.match(html,/go\('books'\);\s*void window\.PSICO_BOOK_LIBRARY\.openChapter\(item\.book,item\.chapter\)/);
+ const reader=read('biblioteca-livros.js');
+ const helper=reader.match(/function chapterLeafIndex\(map,entry\)\{[\s\S]*?\n\}/);
+ assert.ok(helper);vm.runInContext(helper[0]+';this.find=chapterLeafIndex',ctx);
+ assert.equal(ctx.find([{source:7,index:0},{source:7,index:1}],{source:7,index:1}),1);
+ assert.equal(ctx.find([{source:7,index:0}],{source:7,index:1}),-1);
+ assert.equal(ctx.find([{source:7,index:0}],{source:7,missing:true}),-1);
+ assert.match(reader,/page=requestedPage\?\?Math\.min\(bookPageCount\(\),getSavedPage\(b\)\)/);
+ const toc=read('biblioteca-capitulos-revisados.js');
+ const catalog=html.match(/const HOME_READING_CHAPTERS=\{[\s\S]*?\n\};/);
+ assert.ok(catalog);
+ vm.runInContext(catalog[0]+';this.chapters=HOME_READING_CHAPTERS;this.window={};'+toc,ctx);
+ for(const item of Object.values(ctx.chapters))assert.ok(ctx.window.PSICO_BOOK_VERIFIED_TOC[item.book]?.some(e=>e.title===item.chapter&&!e.missing),item.book);
 });

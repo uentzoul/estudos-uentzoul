@@ -2604,6 +2604,61 @@ html[data-theme="dark"]{
 @media(max-width:600px){.p3-podcast-update{flex-wrap:wrap;gap:11px;padding:14px;margin:14px 0 16px}.p3-podcast-update-icon{flex-basis:38px;width:38px;height:38px;font-size:20px}.p3-podcast-update-copy strong{font-size:16px}.p3-podcast-update-link{margin-left:49px}}
 </style>
 <style id="psicoteca-brand-style">
+/* Início compacto, sem replicar o progresso geral. */
+html .dashboard-hero.slogan-hero{background:transparent!important;border:0!important;box-shadow:none!important;padding:5px 0 11px!important;margin:0 0 12px!important;min-height:0!important;display:block;overflow:visible}
+html .dashboard-hero.slogan-hero:before,html .dashboard-hero.slogan-hero:after{display:none!important}
+html .dashboard-hero.slogan-hero .slogan-lockup{gap:12px;align-items:center}
+html .dashboard-hero.slogan-hero .slogan-logo{flex:0 0 48px;width:48px;height:48px;color:var(--ink);margin:0}
+html .dashboard-hero.slogan-hero .slogan-identity{gap:3px}
+html .dashboard-hero.slogan-hero .hero-kicker{color:var(--muted);font-size:10px;letter-spacing:.11em}
+html .dashboard-hero.slogan-hero .slogan-kicker-dot{color:inherit;padding:0 3px}
+html .dashboard-hero.slogan-hero .slogan-title{font-size:clamp(28px,3vw,37px);line-height:1.08;color:var(--ink);letter-spacing:-.05em}
+html .dashboard-hero.slogan-hero .slogan-title-accent{color:var(--blue)}
+.home-daily{display:grid;gap:11px;margin-bottom:20px;min-width:0}
+.home-day-panel{min-width:0;padding:15px 18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius,15px)}
+.home-day-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;margin-bottom:12px}
+.home-day-head>div{min-width:0}
+.home-day-head h2{font-size:17px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.03em}
+.home-day-head p{font-size:11.5px;color:var(--muted);margin:2px 0 0;line-height:1.4}
+.home-day-head .plainlink{flex:none;white-space:nowrap}
+.home-time-plot{height:104px;position:relative;margin:0 17px;isolation:isolate}
+.home-time-tick{position:absolute;top:0;bottom:0;left:var(--pos);width:0;pointer-events:none}
+.home-time-tick:after{content:"";position:absolute;top:23px;bottom:0;width:1px;background:var(--line)}
+.home-time-tick time{position:absolute;top:0;left:0;transform:translateX(-50%);font-size:10px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.home-class-block{position:absolute;top:27px;left:var(--start);width:var(--duration);height:70px;min-width:0;padding:8px 9px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;text-align:left;border:1px solid var(--class-color);border-left:4px solid var(--class-color);border-radius:9px;background:var(--paper);background:color-mix(in srgb,var(--class-color) 13%,var(--paper));color:var(--ink);overflow:hidden;font:inherit}
+.home-class-block strong{font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+.home-class-block time{font-size:10.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.home-class-block:focus-visible,.home-reading-row:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.home-class-block:hover,.home-reading-row:hover{background:var(--soft)}
+.home-day-empty{color:var(--muted);font-size:13px;margin:4px 0 0}
+.home-reading .home-day-head{margin-bottom:9px}
+.home-reading-row{width:100%;min-width:0;display:flex;align-items:center;gap:11px;padding:10px 0;text-align:left;border:0;border-top:1px solid var(--line);background:transparent;color:var(--ink);font:inherit}
+.home-reading-icon{flex:0 0 34px;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--soft);color:var(--blue)}
+.home-reading-icon svg{width:19px;height:19px}
+.home-reading-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.home-reading-copy strong{font-size:13px;line-height:1.35}
+.home-reading-copy>span{font-size:12px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.home-reading-link{flex:none;color:var(--blue);font-weight:700;font-size:12px}
+html:not([data-pm-route="messages"]) #profileSidebar,html:not([data-pm-route="messages"]) #pmRightHandle,html:not([data-pm-route="messages"]) #membersBackdrop,html:not([data-pm-route="messages"]) #mobileParticipantsToggle,html:not([data-pm-route="messages"]) .members-drawer-handle{display:none!important}
+@media(min-width:761px){html:not([data-pm-route="messages"]) .app>.main{max-width:none!important;flex:1 1 0;min-width:0}}
+@media(max-width:1120px){
+ .home-time-plot{height:calc(var(--hours)*46px);margin:8px 1px 6px 43px}
+ .home-time-tick{left:0;right:0;top:var(--pos);bottom:auto;width:auto;height:0}
+ .home-time-tick:after{left:0;right:0;top:0;bottom:auto;width:auto;height:1px}
+ .home-time-tick time{left:-9px;top:0;transform:translate(-100%,-50%)}
+ .home-class-block{left:0;top:var(--start);width:100%;height:var(--duration);padding:6px 10px}
+}
+@media(max-width:760px){
+ html .dashboard-hero.slogan-hero .slogan-logo{flex-basis:38px;width:38px;height:38px}
+ html .dashboard-hero.slogan-hero .slogan-title{font-size:29px}
+ .home-day-panel{padding:12px 13px}
+ .home-day-head h2{font-size:16px}
+ .home-day-head .plainlink{font-size:11px}
+ .home-reading-row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:5px 9px}
+ .home-reading-icon{grid-row:1 / 3;width:30px;height:30px}
+ .home-reading-link{grid-column:2;font-size:11px}
+}
+
 /* Marca isolada: dimensões do cabeçalho existentes, sem a moldura do símbolo anterior. */
 html .psychology-mark.psicoteca-brand-mark{box-sizing:border-box;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;color:var(--ink,#24372e)!important;letter-spacing:normal!important;padding:0!important;flex-shrink:0}
 html .psychology-mark.psicoteca-brand-mark>svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;overflow:visible;flex:none}
@@ -3261,6 +3316,8 @@ function subjectCard(id){
  '<span class="cardbase"><span class="pill">'+progress.pct+'% concluído</span><span class="card-open-indicator" aria-hidden="true">↗</span></span></button>';
 }
 function renderNav(){
+ document.documentElement.dataset.pmRoute=current.page;
+ window.pmSyncParticipantsRoute?.();
  document.documentElement.dataset.examFocus=semester==='2026/2'?'2026/2':'none';
  document.querySelectorAll('[data-semester]').forEach(b=>{const active=b.dataset.semester===semester;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
  const currentLabel=$('semesterCurrentLabel');if(currentLabel)currentLabel.textContent=semesterLabel(semester);
@@ -3312,6 +3369,57 @@ function renderNav(){
  }
 }
 function head(k,h,sub){return `<div class="eyebrow">${esc(k)}</div><h1 class="h1">${esc(h)}</h1>${sub?`<p class="lead">${esc(sub)}</p>`:''}`}
+
+// Rotina do dia: usa a grade cadastrada, sem fundir períodos consecutivos.
+const HOME_READING_CHAPTERS={
+ familia:{book:'aries-crianca-familia',title:'História social da criança e da família',chapter:'2. A descoberta da infância'},
+ grupos:{book:'zimerman-grupos',title:'Como trabalhamos com grupos',chapter:'1. Fundamentos teóricos'},
+ social:{book:'hall-identidade',title:'A identidade cultural na pós-modernidade',chapter:'A identidade em questão'},
+ avaliacao:{book:'censo-2',title:'Censo da Psicologia Brasileira — Volume 2',chapter:'Capítulo 16 — Práticas de avaliação psicológica'},
+ meta:{book:'macedo-neurose',title:'Neurose: leituras psicanalíticas',chapter:'4. Pulsão: entrelaçamentos entre sujeito, vida e morte'}
+};
+const HOME_SHORT_SUBJECT={avaliacao:'Avaliação Psicológica',familia:'Psicologia da Família',grupos:'Psicologia de Grupos',meta:'Metapsicologia',social:'Psicologia Social',tcc:'TCC'};
+let homeRenderedDate='';
+function homeLocalDate(now=new Date()){
+ const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(p=>[p.type,p.value]));
+ return parts.year+'-'+parts.month+'-'+parts.day;
+}
+function homeClassTimeline(lessons,periods){
+ const minutes=s=>{const [h,m]=String(s).split(':').map(Number);return h*60+m};
+ const blocks=lessons.map((item,i)=>({subject:item.subject,start:minutes(periods[i]?.start),end:minutes(periods[i]?.end),startLabel:periods[i]?.start,endLabel:periods[i]?.end})).filter(x=>Number.isFinite(x.start)&&Number.isFinite(x.end)&&x.end>x.start);
+ if(!blocks.length)return null;
+ const start=Math.max(0,Math.min(...blocks.map(b=>b.start))-60),end=Math.min(1440,Math.max(...blocks.map(b=>b.end))+60);
+ const ticks=[];for(let t=start;t<=end;t+=60)ticks.push(t);if(ticks[ticks.length-1]!==end)ticks.push(end);
+ return {start,end,blocks,ticks};
+}
+function homeReadingChoice(date,day,lessons,exams){
+ const official=lessons.filter(e=>e.d===date&&!exams.some(x=>x.s===e.s&&x.d===date)).flatMap(e=>e.r.filter(r=>!r.u).map(r=>{
+  const exact=/Neurose: leituras psicanalíticas/i.test(r.n)&&/^Cap\. 4\b/.test(r.c);
+  return {title:exact?HOME_READING_CHAPTERS.meta.title:r.n,chapter:exact?HOME_READING_CHAPTERS.meta.chapter:r.c,key:exact?'meta':null,official:true};
+ }));
+ if(official.length)return official;
+ const key={1:'familia',2:'grupos',3:'social',4:'avaliacao',5:'meta'}[day];
+ return key?[{...HOME_READING_CHAPTERS[key],key,official:false}]:[];
+}
+function renderHomeToday(){
+ const date=homeLocalDate();homeRenderedDate=date;
+ const weekday=new Date(date+'T12:00:00-03:00').getUTCDay();
+ const dateLabel=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Sao_Paulo'}).format(new Date(date+'T12:00:00-03:00'));
+ const known=semester==='2026/2';
+ const timeline=known?homeClassTimeline(CLASS_WEEK_2026_2[weekday]||[],CLASS_PERIODS_2026_2):null;
+ const pos=n=>((n-timeline.start)/(timeline.end-timeline.start)*100).toFixed(5)+'%';
+ const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+ const schedule=timeline?'<div class="home-time-plot" style="--hours:'+((timeline.end-timeline.start)/60)+'">'+timeline.ticks.map((t,i)=>'<div class="home-time-tick'+(i===0?' is-first':'')+(i===timeline.ticks.length-1?' is-last':'')+'" style="--pos:'+pos(t)+'"><time>'+clock(t)+'</time></div>').join('')+timeline.blocks.map(b=>{
+  const name=DB.subjects[b.subject]?.name||b.subject;
+  return '<button type="button" class="home-class-block" style="--start:'+pos(b.start)+';--duration:'+((b.end-b.start)/(timeline.end-timeline.start)*100).toFixed(5)+'%;--class-color:'+esc(color(b.subject))+'" data-action="subject:'+esc(b.subject)+'" aria-label="'+esc(name+', '+b.startLabel+' às '+b.endLabel)+'" title="'+esc(name)+'"><strong>'+esc(HOME_SHORT_SUBJECT[b.subject]||name)+'</strong><time>'+esc(b.startLabel)+'–'+esc(b.endLabel)+'</time></button>';
+ }).join('')+'</div>':'<p class="home-day-empty">'+(known?'Nenhuma aula na grade semanal para este dia.':'Ainda não há horários cadastrados para este semestre.')+'</p>';
+ const readings=known?homeReadingChoice(date,weekday,AGENDA_LESSONS_2026_2,Object.keys(DB.subjects).map(s=>({s,d:DB.subjects[s].date})).concat(AGENDA_EXTRA_EXAMS_2026_2.filter(e=>e.kind!=='original'))):[];
+ const readingRows=readings.map(r=>'<button type="button" class="home-reading-row" '+(r.key?'data-action="home-reading:'+r.key+'"':'data-action="agenda-tab:conteudos"'+(!agendaAvailable()?' disabled':''))+'><span class="home-reading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg></span><span class="home-reading-copy"><strong>'+esc(r.title)+'</strong><span>'+esc(r.chapter)+'</span></span><span class="home-reading-link">'+(r.key?'Abrir capítulo':'Ver referência')+' <span aria-hidden="true">↗</span></span></button>').join('');
+ return '<div class="home-daily"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading"><div class="home-day-head"><div><h2 id="homeDayHeading">Aulas de hoje</h2><p>'+esc(dateLabel)+' · Horário habitual da grade</p></div>'+(agendaAvailable()?'<button class="plainlink" type="button" data-action="agenda-tab:horarios">Ver horários →</button>':'')+'</div>'+schedule+'</section>'+
+ '<section class="home-day-panel home-reading" aria-labelledby="homeReadingHeading"><div class="home-day-head"><div><h2 id="homeReadingHeading">Leitura do dia</h2><p>'+ (readings.some(r=>r.official)?'Referência do cronograma':readings.length?'Sugestão de revisão · sem leitura indicada hoje':'Nenhuma leitura indicada para este dia')+'</p></div><button class="plainlink" type="button" data-action="page:books">Biblioteca →</button></div>'+ (readingRows||'<p class="home-day-empty">Os livros continuam disponíveis na Biblioteca.</p>')+'</section></div>';
+}
+setInterval(()=>{if(current.page==='home'&&homeRenderedDate&&homeRenderedDate!==homeLocalDate())render()},60000);
+
 function renderHome(){
  const order=Object.keys(DB.subjects).sort((a,b)=>getSubject(a).date.localeCompare(getSubject(b).date));
  const publishedExams=Object.keys(DB.subjects).flatMap(id=>readyExamsFor(id));
@@ -3322,7 +3430,7 @@ function renderHome(){
  const topicsDone=Object.keys(DB.topics).reduce((n,k)=>n+doneCount(DB.topics[k].map((_,i)=>topicProgressKey(k,i))),0);
  const pct=progress.pct;
  return '<header class="dashboard-hero slogan-hero" aria-label="Resumo do semestre"><div class="hero-copy"><div class="slogan-lockup"><span class="slogan-logo" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 5H32C47 5 56 14 56 28C56 42 46 49 32 49H20V59H9Z M21 39C21 31 21 24 25 20C30 15 38 16 44 12V34C35 33 26 35 21 39Z M21 43C27 37 35 35 44 37V40C35 39 27 40 21 43Z"/></svg></span><div class="slogan-identity"><span class="hero-kicker">Psicologia PUCRS <span class="slogan-kicker-dot">·</span> '+esc(semester)+'</span><h1 class="slogan-title"><span>Psico</span><span class="slogan-title-accent">Teca</span></h1></div></div></div>'+
- '<div class="hero-status"><span>Progresso do semestre</span><strong>'+pct+'%</strong><div class="hero-bar"><b style="width:'+pct+'%"></b></div><span class="hero-label">'+total+' de '+progress.total+' atividades</span></div></header>'+
+ '</header>'+renderHomeToday()+
 
  '<section class="section home-course-section" id="homeCourses">'+renderLibrary(true)+'</section>'+
  '<section class="section"><div class="two"><div class="panel"><div class="sectiontop"><h2>Agenda de avaliações</h2><button class="plainlink" data-action="page:calendar">Ver agenda →</button></div>'+
@@ -4963,7 +5071,7 @@ function renderThirdSemester(){
    '</div>';
  if(current.page==='home'||current.page==='library'){
   return '<header class="dashboard-hero slogan-hero" aria-label="'+ordinal+' semestre"><div class="hero-copy"><div class="slogan-lockup"><span class="slogan-logo" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 5H32C47 5 56 14 56 28C56 42 46 49 32 49H20V59H9Z M21 39C21 31 21 24 25 20C30 15 38 16 44 12V34C35 33 26 35 21 39Z M21 43C27 37 35 35 44 37V40C35 39 27 40 21 43Z"/></svg></span><div class="slogan-identity"><span class="hero-kicker">Psicologia PUCRS · '+period+'</span><h1 class="slogan-title"><span>Psico</span><span class="slogan-title-accent">Teca</span></h1></div></div></div>'+
-   '<div class="hero-status"><span>Progresso do semestre</span><strong>'+pct+'%</strong><div class="hero-bar"><b style="width:'+pct+'%"></b></div><span class="hero-label">'+completed+' de '+progress.total+' atividades</span></div></header>'+
+   '</header>'+renderHomeToday()+
    '<section class="section home-course-section" id="homeCourses">'+courseCards()+'</section>'+
    '<p class="footer">Para diagnóstico do uso, registramos horários e seções acessadas, sem armazenar textos digitados, mensagens ou respostas.</p>';
  }
@@ -5292,6 +5400,14 @@ function downloadEpisodeAction(k,i){if(!DB.audio[k]||!Number.isInteger(i)||i<0||
 /* Recuperar os episódios baixados quando o site é aberto novamente. */
 const podcastDBOpening=openPodcastDB().then(()=>{const tx=podcastDB.transaction(POD_DB_STORE,'readonly'),req=tx.objectStore(POD_DB_STORE).getAllKeys();req.onsuccess=()=>{req.result.forEach(key=>episodeReady.add(key));if(isPodcastView())updatePickedAudioLabels()};return podcastDB}).catch(e=>{console.warn('Cache local indisponível',e);return null;});
 function onAction(act){
+ if(act.startsWith('home-reading:')){
+  const item=HOME_READING_CHAPTERS[act.slice('home-reading:'.length)];
+  if(!item)return;
+  if(!window.PSICO_BOOK_LIBRARY?.openChapter){toast('Biblioteca ainda carregando. Tente novamente.');return;}
+  go('books');
+  void window.PSICO_BOOK_LIBRARY.openChapter(item.book,item.chapter);
+  return;
+ }
  if(act.startsWith('trailAudio:')){
   const parts=act.split(':'),subject=parts[1],num=Number(parts[2]);
   const episodes=audioEpisodes(subject),i=episodes.findIndex(e=>Number(e.n)===num);
@@ -8677,12 +8793,12 @@ renderAside();initCloud();
  const mobile=window.matchMedia('(max-width:760px)');
  let opened=false,lastFocus=null;
  function sync(){
-  const isMobile=mobile.matches;
-  if(!isMobile)opened=false;
+  const isMobile=mobile.matches,routeAllowed=root.dataset.pmRoute==='messages';
+  if(!isMobile||!routeAllowed)opened=false;
   root.classList.toggle('members-drawer-open',isMobile&&opened);
   if(aside){
-   aside.inert=isMobile&&!opened;
-   aside.setAttribute('aria-hidden',String(isMobile&&!opened));
+   aside.inert=!routeAllowed||(isMobile&&!opened);
+   aside.setAttribute('aria-hidden',String(!routeAllowed||(isMobile&&!opened)));
    if(isMobile&&opened){
     aside.setAttribute('role','dialog');
     aside.setAttribute('aria-modal','true');
@@ -8700,7 +8816,7 @@ renderAside();initCloud();
   }
  }
  function open(){
-  if(!mobile.matches)return;
+  if(!mobile.matches||root.dataset.pmRoute!=='messages')return;
   lastFocus=document.activeElement;opened=true;sync();
   aside?.querySelector('[data-members-close]')?.focus({preventScroll:true});
   window.uentzoulRefreshParticipants?.();
@@ -8728,6 +8844,7 @@ renderAside();initCloud();
  },true);
  if(mobile.addEventListener)mobile.addEventListener('change',sync);
  else window.addEventListener('resize',sync);
+ window.pmSyncParticipantsRoute=sync;
  sync();
 })();;
 </script><script>
@@ -8783,16 +8900,16 @@ window.addEventListener('message',function(event){
 <script src="visit-path.js?v=20261123-notebook-log-v1" defer></script>
 <script src="biblioteca-review.js?v=20261120-review-v1" defer></script>
 <script src="biblioteca-upload.js?v=20261120-member-release-v1" defer></script>
-<script src="biblioteca-livros.js?v=20261201-psicoteca-identidade-v1" defer></script>
+<script src="biblioteca-livros.js?v=20261201-inicio-v1" defer></script>
 <script src="biblioteca-audiobooks.js?v=20261120-members-v1" defer></script>
 <script id="pm-mobile-drawer-js" src="mobile-drawer.js?v=20261114-smooth-locked-v18" defer></script>
 <script id="pm-chat-mobile-js" src="chat-mobile-viewport.js?v=20261117-group-call-v5" defer></script>
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
-<script id="pm-tutorial-script" src="spotlight-tour.js?v=20261201-psicoteca-identidade-v1" defer></script>
+<script id="pm-tutorial-script" src="spotlight-tour.js?v=20261201-inicio-v1" defer></script>
 <script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261114-podcast-mini-v2" defer></script>
-<script src="site-version.js?v=20261201-psicoteca-identidade-v1"></script>
+<script src="site-version.js?v=20261201-inicio-v1"></script>
 <script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261116-pacotes-pessoais-v1" defer></script>
 
 <script>

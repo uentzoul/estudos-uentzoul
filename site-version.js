@@ -106,7 +106,7 @@ function setup(){
  if(!document.getElementById('pm-tutorial-script')){
   const script=document.createElement('script');
   script.id='pm-tutorial-script';
-  script.src='spotlight-tour.js?v=20261201-psicoteca-identidade-v1';
+  script.src='spotlight-tour.js?v=20261201-inicio-v1';
   script.async=true;
   document.head.appendChild(script);
  }
@@ -293,7 +293,7 @@ setTimeout(check,15000);
   }
   return semesters.includes(value)?value:'2026/2';
  }
- const notebookUrl=()=>('./caderno.html?v=20261201-psicoteca-identidade-v1&semester='+
+ const notebookUrl=()=>('./caderno.html?v=20261201-inicio-v1&semester='+
    encodeURIComponent(selectedSemester()));
  function addStyles(){
   if(document.getElementById(STYLE_ID))return;

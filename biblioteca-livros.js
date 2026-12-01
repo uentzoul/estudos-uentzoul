@@ -422,7 +422,11 @@ function virtualDocument(docs){
   destroy:()=>Promise.all(docs.map(x=>x.destroy().catch(()=>{})))
  };
 }
-async function openBook(id){
+function chapterLeafIndex(map,entry){
+ if(!entry||entry.missing===true||!Number.isInteger(entry.source))return -1;
+ return map.findIndex(leaf=>leaf.source===entry.source&&(!Number.isInteger(entry.index)||leaf.index===entry.index));
+}
+async function openBook(id,targetChapter=null){
  if(!allowed()||readerBusy)return;
  const b=allBooks().find(x=>x.id===id);if(!b||b.pending||(!b.path&&!b.paths?.length))return;
  readerBusy=true;lastError='';downloadPct=0;cachedForActive=false;
@@ -441,8 +445,17 @@ async function openBook(id){
   if(myToken!==openToken||!allowed()){await next.destroy().catch(()=>{});return;}
   const newMap=await mapBookPages(next,b,myToken);
    if(myToken!==openToken||!allowed()||!newMap){await next.destroy().catch(()=>{});return;}
+   let requestedPage=null;
+   if(targetChapter!==null){
+    await ensureTocModule();
+    if(myToken!==openToken||!allowed()){await next.destroy().catch(()=>{});return;}
+    const chapter=window.PSICO_BOOK_VERIFIED_TOC?.[b.id]?.find(e=>e.title===targetChapter);
+    const at=chapterLeafIndex(newMap,chapter);
+    if(at<0){await next.destroy().catch(()=>{});throw Error('Não foi possível localizar este capítulo no exemplar. Consulte o sumário do livro.');}
+    requestedPage=at+1;
+   }
    documentPDF=next;documentBlob=multiple?null:blobs[0];documentBlobs=blobs;activeBook=b;leafMap=newMap;lastBookId=b.id;
-   b.pages=bookPageCount();page=Math.min(bookPageCount(),getSavedPage(b));zoom=1;
+   b.pages=bookPageCount();page=requestedPage??Math.min(bookPageCount(),getSavedPage(b));zoom=1;
   const card=document.querySelector('#psbLibrary [data-psb-book-card="'+b.id+'"]');
   if(card){card.classList.add('is-opening');await new Promise(r=>setTimeout(r,310));}
   if(myToken!==openToken||!allowed())return;
@@ -663,5 +676,5 @@ document.addEventListener('fullscreenchange',()=>{
 window.addEventListener('uentzoul:auth',()=>{
  if(!allowed()&&activeBook)closeBook(true);
 });
-window.PSICO_BOOK_LIBRARY={render,afterRender,hasAccess:allowed,books:()=>allBooks().map(({id,title,author,subject,pages,part,cover,colors,pending})=>({id,title,author,subject,pages,part,cover,colors,pending:!!pending})),isOpen:()=>!!activeBook,getReaderContext:()=>allowed()&&documentPDF&&activeBook?{pdf:documentPDF,book:activeBook,leafMap,total:bookPageCount(),currentPage:()=>page,goPage}:null,reset:()=>{closeBook(true);activeShelf='home';query='';}};
+window.PSICO_BOOK_LIBRARY={render,afterRender,openChapter:(id,title)=>{if(!allowed()||readerBusy)return;activeShelf='books';query='';lastError='';requestRender();return openBook(id,title);},hasAccess:allowed,books:()=>allBooks().map(({id,title,author,subject,pages,part,cover,colors,pending})=>({id,title,author,subject,pages,part,cover,colors,pending:!!pending})),isOpen:()=>!!activeBook,getReaderContext:()=>allowed()&&documentPDF&&activeBook?{pdf:documentPDF,book:activeBook,leafMap,total:bookPageCount(),currentPage:()=>page,goPage}:null,reset:()=>{closeBook(true);activeShelf='home';query='';}};
 })();

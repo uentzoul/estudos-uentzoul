@@ -53,6 +53,13 @@ def run_case(browser,device,settings,semester):
             issues.append("Marca PsicoTeca não encontrada no cabeçalho visível")
         elif brand["name"]!="PsicoTeca" or abs(brand["svgWidth"]-brand["svgHeight"])>1 or brand["wordLeft"]<brand["markRight"]-1 or brand["wordRight"]>min(brand["containerRight"],brand["viewport"])+1:
             issues.append("Marca cortada, sobreposta ou deformada: "+str(brand))
+        # Início: áreas diárias, sem participantes ou progresso no banner.
+        if page.locator(".home-schedule").count()!=1 or page.locator(".home-reading").count()!=1:
+            issues.append("Áreas diárias ausentes")
+        if page.locator(".slogan-hero .hero-status").count():
+            issues.append("Progresso duplicado no cabeçalho")
+        if page.locator("#profileSidebar").is_visible() or page.locator("#pmRightHandle").is_visible():
+            issues.append("Barra direita apareceu fora de Mensagens")
         # O Caderno permanece na navegação, cinza e sem clique no telefone.
         notebook=page.locator("#navCadernoPreview")
         if notebook.count():
