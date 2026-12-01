@@ -440,8 +440,8 @@ function renderGame(){
  if(!host||!approved)return;
  if(active==="tetris"&&canPlayTetris){
   host.innerHTML='<div class="game-panel tetris-game-panel"><div class="game-head"><div><span class="game-tag">Sprint · 40 Lines</span><h2>TetrisZoul</h2></div><span class="game-stat">40 linhas</span></div>'+
-   '<div class="tetris-tools"><a href="./tetriszoul.html?v=20261129-members-v2" target="_blank" rel="noopener noreferrer">Abrir jogo em tela própria ↗</a></div>'+
-   '<iframe class="tetris-frame" id="extrasTetrisFrame" src="./tetriszoul.html?v=20261129-members-v2" title="TetrisZoul — 40 linhas" loading="lazy" allow="fullscreen"></iframe></div>';
+   '<div class="tetris-tools"><a href="./tetriszoul.html?v=20261201-psicoteca-identidade-v1" target="_blank" rel="noopener noreferrer">Abrir jogo em tela própria ↗</a></div>'+
+   '<iframe class="tetris-frame" id="extrasTetrisFrame" src="./tetriszoul.html?v=20261201-psicoteca-identidade-v1" title="TetrisZoul — 40 linhas" loading="lazy" allow="fullscreen"></iframe></div>';
  }else if(active==="psico")renderPsico();
  else if(active==="conexo")renderConexo();
  else if(active==="contexto")renderContexto();
@@ -1071,7 +1071,7 @@ async function start(){
    const result=await client.auth.getUser();
    uid=result.error?null:result.data?.user?.id||null;
   }
-  if(!uid)throw Error("Abre tua conta no PsicoMoodle para acessar os jogos.");
+  if(!uid)throw Error("Abre tua conta no PsicoTeca para acessar os jogos.");
   initializeDay();
   // Mostrar os jogos assim que a sessão principal estiver disponível.
   // Consulta de banco e permissão administrativa não podem bloquear a tela inteira.
@@ -1089,7 +1089,7 @@ async function start(){
   client.auth.onAuthStateChange((event,session)=>{
    if(event==="SIGNED_OUT"){
     if(host&&host.auth.user?.()?.id===uid)return;
-    showAuthError("A sessão foi encerrada. Entra novamente pelo PsicoMoodle.");
+    showAuthError("A sessão foi encerrada. Entra novamente pelo PsicoTeca.");
    }else if(event==="SIGNED_IN"&&session?.user?.id&&session.user.id!==uid){
     approved=false;uid=null;void start();
    }

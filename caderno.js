@@ -37,7 +37,7 @@ try{
 if(!userId){
  root.className='nb-guard';
  root.innerHTML='<section role="status"><strong>Entre na sua conta.</strong>'+
-  '<p>Para abrir e salvar seus cadernos é necessário entrar ou criar uma conta no PsicoMoodle.</p></section>';
+  '<p>Para abrir e salvar seus cadernos é necessário entrar ou criar uma conta no PsicoTeca.</p></section>';
  return;
 }
 const W=780,H=1240,L=34,START=28,ROWS=30,FIRST_LINE=3,BINDER_SAFE=58;
@@ -245,7 +245,7 @@ function renderShelf(){
   '<button type="button" id="nbGrammarRetry" class="nb-shelf-tutorial-button nb-grammar-retry" data-nb-grammar-retry>Revisar anotações</button>'+
   '<button type="button" class="nb-shelf-tutorial-button" data-nb-import>Importar caderno (JSON)</button>'+
   '<button type="button" class="nb-shelf-tutorial-button" data-nb-tour-start aria-label="Abrir tutorial do Caderno">ⓘ Tutorial</button></div>'+
-  '<div class="nb-shelf-heading"><span class="nb-shelf-eyebrow">PSICOMOODLE · '+SEMESTER_LABEL.toUpperCase()+'</span>'+
+  '<div class="nb-shelf-heading"><span class="nb-shelf-eyebrow">PSICOTECA · '+SEMESTER_LABEL.toUpperCase()+'</span>'+
   '<h2>Meus cadernos</h2><p>Escolhe uma matéria para abrir o caderno e folhear suas páginas. Anotações sincronizadas com a sua conta.</p></div>'+
   '<div id="nbImportNotice" class="nb-import-notice" hidden role="status" aria-live="polite"></div>'+
   '<div class="nb-shelf-grid">'+data.books.map((book,i)=>
@@ -253,7 +253,7 @@ function renderShelf(){
     '<span class="nb-shelf-cover" style="--nb-book-cover:'+bookColor(book)+'" data-cover="'+i%6+'">'+
      '<span class="nb-shelf-spine" aria-hidden="true"></span><span class="nb-shelf-cover-border" aria-hidden="true"></span>'+
      '<span class="nb-shelf-title">'+esc(book.name)+'</span>'+
-     '<span class="nb-shelf-mark">PSICOMOODLE</span></span>'+
+     '<span class="nb-shelf-mark">PSICOTECA</span></span>'+
     '<span class="nb-shelf-book-meta"><strong>'+esc(book.name)+'</strong><small>'+book.pages.length+
      (book.pages.length===1?' folha salva':' folhas salvas')+'</small></span></button>'
   ).join('')+'</div>';
@@ -1878,7 +1878,7 @@ function renderDrawer(){
   '<div class="nb-book-list">'+data.books.map((book,i)=>
     '<button class="nb-book-row '+(book.id===data.bookId?'active':'')+'" data-nb-book="'+esc(book.id)+'" aria-label="Abrir caderno '+esc(book.name)+'">'+
      '<span class="nb-book-cover" data-cover="'+(i%6)+'" style="--nb-book-cover:'+bookColor(book)+'"><span class="nb-cover-spine" aria-hidden="true"></span>'+
-     '<span class="nb-cover-title">'+esc(book.name)+'</span><span class="nb-cover-foot">PSICOMOODLE</span></span>'+
+     '<span class="nb-cover-title">'+esc(book.name)+'</span><span class="nb-cover-foot">PSICOTECA</span></span>'+
      '<span class="nb-book-details"><strong>'+esc(book.name)+'</strong><small>'+book.pages.length+' '+
      (book.pages.length===1?'folha salva':'folhas salvas')+'</small></span></button>'
    ).join('')+'</div>'+

@@ -475,12 +475,12 @@ test('Miniatura reutiliza letra, geometria, desenho, data e post-it da folha',()
  assert.match(style,/\.nb-snapshot-sheet\{[\s\S]*?transform:scale\(var\(--nb-snapshot-scale/);
  assert.match(style,/aspect-ratio:780 \/ 1240!important/);
 });
-test('Marca exibida é PsicoMoodle e texto corrigido jamais reabre como rascunho',()=>{
+test('Marca exibida é PsicoTeca e texto corrigido jamais reabre como rascunho',()=>{
  const pdf=read('caderno-pdf.js'),guide=read('README.md');
- assert.match(script,/nb-cover-foot">PSICOMOODLE/);
+ assert.match(script,/nb-cover-foot">PSICOTECA/);
  assert.doesNotMatch(script,/>ESTUDOS UENTZOUL</);
- assert.match(pdf,/PsicoMoodle\.pdf/);
- assert.match(guide,/# PsicoMoodle/);
+ assert.match(pdf,/PsicoTeca\.pdf/);
+ assert.match(guide,/# PsicoTeca/);
  assert.match(script,/draft:existing\?\.text\|\|\(data\.listStyle/);
  assert.doesNotMatch(script,/draft:existing\?\.original/);
  assert.match(script,/delete n\.original/);

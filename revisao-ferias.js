@@ -137,7 +137,7 @@ function hero(){
   'Aproveite as férias para revisar os conteúdos mais importantes estudados no segundo semestre. Relembre os principais assuntos pela linha do tempo e consulte os materiais relacionados. Para explorar as revisões de outros semestres, use o seletor de semestres e confira os que já estiverem disponíveis.';
  return '<header class="vr-hero">'+
   '<div class="vr-hero-grid"><div class="vr-hero-main">'+
-  '<div class="vr-overline"><span class="vr-dot-kicker" aria-hidden="true"></span> PSICOMOODLE / ARQUIVO DE APRENDIZAGENS</div>'+
+  '<div class="vr-overline"><span class="vr-dot-kicker" aria-hidden="true"></span> PSICOTECA / ARQUIVO DE APRENDIZAGENS</div>'+
   '<span class="vr-hero-eyebrow">Revisão de Férias · 2026</span>'+
   '<h1>O que vale<br><em>levar adiante.</em></h1>'+
   '<p>'+intro+'</p>'+

@@ -210,7 +210,7 @@
    const pdf=assemblePdf(images),url=URL.createObjectURL(pdf),a=document.createElement('a');
    a.href=url;
    const cleanName=String(book.name||'Caderno').replace(/[^\p{L}\p{N}_ -]/gu,'').trim().slice(0,65)||'Caderno';
-   a.download=cleanName+' - PsicoMoodle.pdf';
+   a.download=cleanName+' - PsicoTeca.pdf';
    document.body.appendChild(a);a.click();a.remove();
    setTimeout(()=>URL.revokeObjectURL(url),60000);
    notify?.('PDF criado com '+pages.length+' '+(pages.length===1?'folha.':'folhas.'),'success');

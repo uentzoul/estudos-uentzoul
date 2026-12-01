@@ -1,4 +1,4 @@
-# PsicoMoodle
+# PsicoTeca
 Central de estudos de Psicologia 2026/2, responsiva para desktop, Android e iOS.
 
 ## Conteúdo do site
@@ -18,7 +18,7 @@ Workflow de publicação em `.github/workflows/pages.yml`. Em **Settings → Pag
 
 ## Acesso às contas
 
-O acesso ao site é feito por e-mail e senha usando o cadastro próprio do PsicoMoodle. As contas atuais continuam válidas.
+O acesso ao site é feito por e-mail e senha usando o cadastro próprio do PsicoTeca. As contas atuais continuam válidas.
 
 ## IA Tzoul e simulados personalizados
 
@@ -124,7 +124,7 @@ Para a futura implementação, a proposta é centralizar os trabalhos acadêmico
 
 ## Fundo do chat — licença
 
-O fundo padrão das mensagens usa a estampa **Topography**, de **Steve Schoger / Hero Patterns**, distribuída sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Fonte: https://heropatterns.com/ (repositório: https://github.com/sschoger/hero-patterns). A estampa foi recolorida e teve sua opacidade ajustada para os temas claro e escuro do PsicoMoodle. Os arquivos estão em `assets/chat-topography-light.svg` e `assets/chat-topography-dark.svg`. Créditos mantidos também no CSS e nos SVGs.
+O fundo padrão das mensagens usa a estampa **Topography**, de **Steve Schoger / Hero Patterns**, distribuída sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Fonte: https://heropatterns.com/ (repositório: https://github.com/sschoger/hero-patterns). A estampa foi recolorida e teve sua opacidade ajustada para os temas claro e escuro do PsicoTeca. Os arquivos estão em `assets/chat-topography-light.svg` e `assets/chat-topography-dark.svg`. Créditos mantidos também no CSS e nos SVGs.
 
 
 ## Chamadas em grupos e conversas privadas — 17/11/2026

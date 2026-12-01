@@ -1995,7 +1995,7 @@ html[data-theme="dark"] .tz-pending-icon{background:#40375e;color:#d6c4ff}
 .agenda-reading-unavailable{display:block;font-size:11px;color:var(--muted);margin-top:8px}
 </style>
 <link id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261116-static-nav-no-flash-v6">
-<script id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261116-review-click-stable-v7" defer></script>
+<script id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261201-psicoteca-identidade-v1" defer></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cstyle%3Esvg%7Bcolor%3A%2324372e%7D%40media(prefers-color-scheme%3Adark)%7Bsvg%7Bcolor%3A%23d5e1d1%7D%7D%3C%2Fstyle%3E%3Cpath%20fill%3D%22currentColor%22%20fill-rule%3D%22evenodd%22%20d%3D%22M9%205H32C47%205%2056%2014%2056%2028C56%2042%2046%2049%2032%2049H20V59H9Z%20M21%2039C21%2031%2021%2024%2025%2020C30%2015%2038%2016%2044%2012V34C35%2033%2026%2035%2021%2039Z%20M21%2043C27%2037%2035%2035%2044%2037V40C35%2039%2027%2040%2021%2043Z%22%2F%3E%3C%2Fsvg%3E">
 <link rel="stylesheet" href="library-manager.css?v=20261114-batch-recovery-v1">
 <link rel="stylesheet" href="biblioteca-livros.css?v=20261120-soon-v1">
@@ -2604,10 +2604,13 @@ html[data-theme="dark"]{
 @media(max-width:600px){.p3-podcast-update{flex-wrap:wrap;gap:11px;padding:14px;margin:14px 0 16px}.p3-podcast-update-icon{flex-basis:38px;width:38px;height:38px;font-size:20px}.p3-podcast-update-copy strong{font-size:16px}.p3-podcast-update-link{margin-left:49px}}
 </style>
 <style id="psicoteca-brand-style">
-.psychology-mark.psicoteca-brand-mark{background:none!important;box-shadow:none!important;border-radius:0!important;color:var(--ink,#192d44)!important;letter-spacing:normal!important}
-.psychology-mark.psicoteca-brand-mark>svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;overflow:visible;flex:none}
-.static-fallback .offline-mark:has(.psicoteca-brand-mark){background:transparent}
-.static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!important}
+/* Marca isolada: dimensões do cabeçalho existentes, sem a moldura do símbolo anterior. */
+html .psychology-mark.psicoteca-brand-mark{box-sizing:border-box;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;color:var(--ink,#24372e)!important;letter-spacing:normal!important;padding:0!important;flex-shrink:0}
+html .psychology-mark.psicoteca-brand-mark>svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;overflow:visible;flex:none}
+html .static-fallback .offline-mark{background:transparent!important}
+html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!important}
+.psb-cover-mark>svg{display:block;width:1em;height:1em;flex:none}
+@media(min-width:761px){.sidebar .logo .brand strong{font-size:16px;line-height:1.18;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -5078,7 +5081,7 @@ function render(){
   return;
  }
  let body='';switch(current.page){case 'home':body=renderHome();break;case 'subject':body=renderSubject(current.subject);break;case 'exams':body=renderExams();break;case 'test':body=renderTest(current.exam);break;case 'library':body=renderHome();break;case 'audio':body=renderAudio();break;case 'calendar':body=renderCalendar();break;case 'ai':body=renderHome();break;case 'messages':body=window.uentzoulMessenger?.render()||'<section class="panel">Carregando mensagens…</section>';break;case 'books':body=window.PSICO_BOOK_LIBRARY?.render()||'<section class="panel">Carregando Biblioteca…</section>';break;
-case 'audiobooks':body='<div class="psb-library" id="psbLibrary">'+(window.PSICO_AUDIO_LIBRARY?.render?.()||'<p>Carregando audiobooks…</p>')+'</div>';break;case 'extras':body='<div class="psico-extras-embed"><iframe id="psicoExtrasFrame" src="./extras.html?v=20261123-visit-path-v1" title="Extras · jogos de Psicologia" loading="eager" allow="fullscreen"></iframe></div>';break;
+case 'audiobooks':body='<div class="psb-library" id="psbLibrary">'+(window.PSICO_AUDIO_LIBRARY?.render?.()||'<p>Carregando audiobooks…</p>')+'</div>';break;case 'extras':body='<div class="psico-extras-embed"><iframe id="psicoExtrasFrame" src="./extras.html?v=20261201-psicoteca-identidade-v1" title="Extras · jogos de Psicologia" loading="eager" allow="fullscreen"></iframe></div>';break;
  case 'admin':body=window.uentzoulAdminConfig?.render()||'<section class="panel">Acesso restrito.</section>';break;default:body=renderHome()};if(psAudioElement&&psAudioElement.isConnected&&$('main').contains(psAudioElement))document.body.appendChild(psAudioElement);
  $('main').innerHTML=body;if(current.page==='ai')queueMicrotask(tzHydrateThumbnails);if(isPodcastView())setupAudio();if(current.page==='messages')window.uentzoulMessenger?.afterRender(current.peerId||null);if(current.page==='admin')window.uentzoulAdminConfig?.afterRender();if(current.page==='books')queueMicrotask(()=>window.PSICO_BOOK_LIBRARY?.afterRender?.());if(current.page==='audiobooks')queueMicrotask(()=>window.PSICO_AUDIO_LIBRARY?.afterRender?.());}
 /* A camada de organização só altera categorias e posições, nunca os arquivos. */
@@ -8150,7 +8153,7 @@ window.uentzoulAIAuth={user:()=>onlineUser,client:()=>client,getSession:async()=
 bridge.switchTo('guest-session',{answers:{},results:{},bookmarks:{},completed:{}});
 /* Módulos do chat integrados no mesmo escopo da sessão autenticada. */
 /* Fonte: chat-admin-maintenance.js */
-/* PsicoTeca — anotações de manutenção, só do administrador. */
+/* PsicoMoodle — anotações de manutenção, só do administrador. */
 (function(){
 'use strict';
 if(window.__pmMaintChatLoaded||!window.uentzoulMessenger||typeof dm==='undefined')return;
@@ -8316,7 +8319,7 @@ queueMicrotask(()=>{if(onlineUser)void verifyAdmin()});
 })();
 
 /* Fonte: chat-stickers.js */
-/* PsicoTeca — pacotes de figurinhas, recentes e favoritas.
+/* PsicoMoodle — pacotes de figurinhas, recentes e favoritas.
    Envio por um toque com prévia otimista; nunca armazena binários no histórico.
    Os arquivos dos pacotes são publicados pelo administrador, não pelos alunos. */
 (function () {
@@ -8614,7 +8617,7 @@ window.uentzoulStickerPacks={refresh:()=>retrieve(true),panel:drawer,getSticker:
 })();
 
 /* Fonte: chat-message-visibility.js */
-/* PsicoTeca — exclusão individual de mensagens (visão do próprio usuário). */
+/* PsicoMoodle — exclusão individual de mensagens (visão do próprio usuário). */
 (function(){
 'use strict';
 if(window.__pmHideOnlyMeReady || !window.uentzoulMessenger || typeof dm === 'undefined')return;
@@ -8775,16 +8778,16 @@ window.addEventListener('message',function(event){
 <script src="visit-path.js?v=20261123-notebook-log-v1" defer></script>
 <script src="biblioteca-review.js?v=20261120-review-v1" defer></script>
 <script src="biblioteca-upload.js?v=20261120-member-release-v1" defer></script>
-<script src="biblioteca-livros.js?v=20261120-audiobooks-locked-v1" defer></script>
+<script src="biblioteca-livros.js?v=20261201-psicoteca-identidade-v1" defer></script>
 <script src="biblioteca-audiobooks.js?v=20261120-members-v1" defer></script>
 <script id="pm-mobile-drawer-js" src="mobile-drawer.js?v=20261114-smooth-locked-v18" defer></script>
 <script id="pm-chat-mobile-js" src="chat-mobile-viewport.js?v=20261117-group-call-v5" defer></script>
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
-<script id="pm-tutorial-script" src="spotlight-tour.js?v=20261116-flicker-fixed-v33" defer></script>
+<script id="pm-tutorial-script" src="spotlight-tour.js?v=20261201-psicoteca-identidade-v1" defer></script>
 <script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261114-podcast-mini-v2" defer></script>
-<script src="site-version.js?v=20261123-notebook-log-v1"></script>
+<script src="site-version.js?v=20261201-psicoteca-identidade-v1"></script>
 <script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261116-pacotes-pessoais-v1" defer></script>
 
 <script>
