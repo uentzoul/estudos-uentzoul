@@ -86,3 +86,8 @@
 .ps-connection-status{font-size:12px;color:var(--muted);white-space:nowrap}
 @media(max-width:580px){.dashboard-hero.slogan-hero:has(.ps-home-account-slot){display:flex;flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}.dashboard-hero.slogan-hero .ps-home-account-slot{margin-left:auto}.dashboard-hero.slogan-hero:has(.ps-home-account-slot) .hero-copy{width:auto;flex:1 1 150px}.ps-home-account{padding:7px 10px;gap:6px;font-size:12px}.ps-home-account>svg:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){.ps-home-account{transition:none}}
+
+/* A regra do cabeçalho compacto no HTML usa display:block; esta variante tem prioridade quando há acesso à conta. */
+html .dashboard-hero.slogan-hero:has(.ps-home-account-slot){display:flex;flex-direction:row;align-items:center;gap:16px;flex-wrap:wrap}
+html .dashboard-hero.slogan-hero:has(.ps-home-account-slot) .hero-copy{flex:1 1 170px;min-width:0;width:auto}
+@media(max-width:580px){html .dashboard-hero.slogan-hero:has(.ps-home-account-slot){gap:8px}html .dashboard-hero.slogan-hero:has(.ps-home-account-slot) .hero-copy{flex-basis:150px}}
