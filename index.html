@@ -3482,6 +3482,8 @@ function homeReadingChoice(date,day,lessons,exams){
  return key?[{...HOME_READING_CHAPTERS[key],key,official:false}]:[];
 }
 function renderHomeToday(){
+ // Rotina diária exclusiva do terceiro semestre; não renderizar nem reservar espaço nos anteriores.
+ if(semester!=='2027/1'){homeRenderedDate='';return '';}
  const date=homeLocalDate();homeRenderedDate=date;
  const weekday=new Date(date+'T12:00:00-03:00').getUTCDay();
  const dateLabel=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Sao_Paulo'}).format(new Date(date+'T12:00:00-03:00'));

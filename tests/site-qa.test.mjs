@@ -1370,6 +1370,21 @@ test('Início usa períodos originais, sem juntar aulas consecutivas, e abre cap
  assert.deepEqual(data.blocks.map(b=>[b.subject,b.start,b.end]),[['avaliacao',840,930],['grupos',945,1035],['grupos',1050,1140]]);
  assert.equal(ctx.calc([],[]),null);
  assert.equal((html.match(/renderHomeToday\(\)\+/g)||[]).length,2,'todos os renderizadores iniciais');
+ const daily=html.match(/function renderHomeToday\(\)\{[\s\S]*?\n\}/);
+ assert.ok(daily);
+ const dailyCtx={semester:'2026/1',homeRenderedDate:'old',homeLocalDate:()=> '2026-12-01',esc:x=>String(x),agendaAvailable:()=>false};
+ vm.createContext(dailyCtx);
+ vm.runInContext(daily[0]+';this.daily=renderHomeToday',dailyCtx);
+ for(const semester of ['2026/1','2026/2']){
+  dailyCtx.semester=semester;dailyCtx.homeRenderedDate='old';
+  assert.equal(dailyCtx.daily(),'');assert.equal(dailyCtx.homeRenderedDate,'');
+ }
+ dailyCtx.semester='2027/1';
+ const third=dailyCtx.daily();
+ assert.match(third,/class="home-day-panel home-schedule"/);
+ assert.match(third,/class="home-day-panel home-reading"/);
+ assert.equal(dailyCtx.homeRenderedDate,'2026-12-01');
+
  assert.doesNotMatch(html,/<div class="hero-status"><span>Progresso do semestre/);
  assert.match(html,/Meu progresso/);
  assert.match(html,/document\.documentElement\.dataset\.pmRoute=current\.page/);
