@@ -2698,12 +2698,13 @@ html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!importan
 
 /* Home: seis disciplinas em quatro cartões na primeira linha e dois centrados. */
 @media(min-width:1021px){
- /* A grade deve aproveitar toda a área útil após o menu lateral. */
- #homeCourses{width:100%;max-width:none;margin-inline:0;min-width:0}
- #homeCourses .library-page{width:100%;max-width:none;margin-inline:0;min-width:0}
+ /* A grade deve aproveitar toda a área útil após o menu lateral, inclusive em notebooks. */
+ html .app>.main:has(>#homeCourses){max-width:none!important;margin-inline:0;padding-inline:16px!important}
+ #homeCourses{display:block;width:100%;max-width:none!important;margin-inline:0;min-width:0}
+ #homeCourses .library-page{width:100%;max-width:none!important;margin-inline:0;min-width:0}
  #homeCourses .library-page .course-grid:has(> .course-card:nth-child(6):last-child){
   display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:18px;align-items:stretch;
-  width:100%;max-width:none;margin-inline:0;justify-items:stretch;
+  width:100%;max-width:none!important;margin-inline:0;justify-items:stretch;column-gap:14px;
  }
  #homeCourses .library-page .course-grid:has(> .course-card:nth-child(6):last-child)>.course-card{grid-column:span 2;min-width:0}
  #homeCourses .library-page .course-grid:has(> .course-card:nth-child(6):last-child)>.course-card:nth-child(5){grid-column:3/span 2;grid-row:2}
