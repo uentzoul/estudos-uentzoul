@@ -51,7 +51,7 @@ function setup(){
   identity.classList.add('pm-home-brand-link');
   identity.setAttribute('role','link');
   identity.setAttribute('tabindex','0');
-  identity.setAttribute('aria-label','Ir para o Início do PsicoMoodle');
+  identity.setAttribute('aria-label','Ir para o Início do PsicoTeca');
   const goHome=()=>{
    const home=document.querySelector('#nav [data-page="home"]');
    if(!home)return;
