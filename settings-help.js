@@ -109,11 +109,11 @@ document.addEventListener('input',e=>{
 });
 
 /* OAuth: habilitar somente após configuração e teste de identidades no Supabase. */
-const oauthFlags={google:false,azure:false,manualLinking:false,loaded:false};
+const oauthFlags={google:true,azure:false,manualLinking:null,loaded:false};
 let identityProviders=[],integrationFlags={drive:false,spotify:false},externalConnections=[],connectionMessage='',connectionOwner=null,connectionBusy=false;
 const externalLabels={drive:'Google Drive',spotify:'Spotify'};
 function resetConnections(){identityProviders=[];externalConnections=[];connectionMessage='';connectionOwner=null;}
-function applyAuthFlags(data){if(!data)return false;const next={google:data.google===true,azure:data.azure===true,manualLinking:typeof data.manualLinking==='boolean'?data.manualLinking:oauthFlags.manualLinking,loaded:true};const changed=Object.keys(next).some(k=>oauthFlags[k]!==next[k]);Object.assign(oauthFlags,next);return changed;}
+function applyAuthFlags(data){if(!data)return false;const next={google:typeof data.google==='boolean'?data.google:oauthFlags.google,azure:typeof data.azure==='boolean'?data.azure:oauthFlags.azure,manualLinking:typeof data.manualLinking==='boolean'?data.manualLinking:oauthFlags.manualLinking,loaded:true};const changed=Object.keys(next).some(k=>oauthFlags[k]!==next[k]);Object.assign(oauthFlags,next);return changed;}
 async function loadAuthFlags(client){
  try{const res=await fetch(client.supabaseUrl+'/auth/v1/settings',{headers:{apikey:client.supabaseKey},cache:'no-store'});if(!res.ok)return false;const d=await res.json();return applyAuthFlags({google:d.external?.google,azure:d.external?.azure,manualLinking:d.security_manual_linking_enabled});}catch{return false}
 }
@@ -130,12 +130,15 @@ async function refreshConnections(){
  if(!client)return;
  const {data}=await client.auth.getUser().catch(()=>({data:null}));
  if(window.uentzoulAIAuth?.user?.()?.id!==uid)return;
- identityProviders=(data?.user?.identities||[]).map(i=>i.provider);
+ identityProviders=(data?.user?.identities||account.identities||[]).map(i=>i.provider);
+ await loadAuthFlags(client);
+ if(window.uentzoulAIAuth?.user?.()?.id!==uid)return;
+ window.uentzoulSettingsRefresh?.();
  try{
   const result=await invokeConnection('status');
   if(window.uentzoulAIAuth?.user?.()?.id!==uid)return;
   // The Auth endpoint is authoritative for provider flags; manual linking is checked by Auth.
-  if(result.auth)applyAuthFlags(result.auth);
+  if(result.auth)applyAuthFlags({google:result.auth.google,azure:result.auth.azure});
   integrationFlags={drive:result.integrations?.drive===true,spotify:result.integrations?.spotify===true};
   externalConnections=Array.isArray(result.connections)?result.connections:[];
  }catch{connectionMessage='Não foi possível consultar as integrações. Atualize a página para tentar novamente.'}
@@ -195,8 +198,8 @@ function connections(logged){
  const status=text=>'<span class="ps-connection-status">'+esc(text)+'</span>';
  const revoke={drive:'https://myaccount.google.com/connections',spotify:'https://www.spotify.com/account/apps/'};
  const connectionRows=Object.entries(providers).map(([key,p])=>{
-  const linked=logged&&identityProviders.includes(key);
-  return row(p.label,'Método de acesso à mesma conta; não concede acesso a arquivos.',linked?status('Vinculado'):logged&&oauthFlags[key]&&oauthFlags.manualLinking?button('data-account-action="link-'+key+'"','Vincular conta'):status(logged?'Configuração necessária':'Entre para vincular'));
+  const linked=logged&&(identityProviders.includes(key)||window.uentzoulAIAuth?.user?.()?.identities?.some(i=>i.provider===key));
+  return row(p.label,'Método de acesso à mesma conta; não concede acesso a arquivos.',linked?status('Vinculado'):logged&&oauthFlags[key]?button('data-account-action="link-'+key+'"','Vincular conta'):status(logged?'Configuração necessária':'Entre para vincular'));
  }).join('');
  const integrations=Object.entries(externalLabels).map(([key,label])=>{
   const linked=logged&&externalConnections.find(c=>c.provider===key);
