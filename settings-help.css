@@ -91,3 +91,6 @@
 html .dashboard-hero.slogan-hero:has(.ps-home-account-slot){display:flex;flex-direction:row;align-items:center;gap:16px;flex-wrap:wrap}
 html .dashboard-hero.slogan-hero:has(.ps-home-account-slot) .hero-copy{flex:1 1 170px;min-width:0;width:auto}
 @media(max-width:580px){html .dashboard-hero.slogan-hero:has(.ps-home-account-slot){gap:8px}html .dashboard-hero.slogan-hero:has(.ps-home-account-slot) .hero-copy{flex-basis:150px}}
+
+.ps-integration-actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end}.ps-integration-actions a{font-size:11px;color:var(--muted);text-decoration:underline}.ps-integration-actions .sh-action{margin:0}
+@media(max-width:580px){.ps-integration-actions{align-items:flex-start}}
