@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {webcrypto} from 'node:crypto';
+import {encryptAttachment,decryptAttachment} from './attachment-crypto.mjs';
+const context={roomId:'synthetic-room',messageId:'synthetic-message'};
+const payload=new TextEncoder().encode('synthetic file — not user content');
+const seal=()=>encryptAttachment(payload,context,webcrypto);
+test('round trip and ciphertext differs from plaintext',async()=>{const e=await seal();assert.notDeepEqual(e.ciphertext,payload);assert.deepEqual(await decryptAttachment(e,context,webcrypto),payload)});
+test('wrong key cannot decrypt',async()=>{const e=await seal();await assert.rejects(decryptAttachment({...e,keyBytes:(await seal()).keyBytes},context,webcrypto))});
+test('tampered bytes cannot decrypt',async()=>{const e=await seal();e.ciphertext[0]^=1;await assert.rejects(decryptAttachment(e,context,webcrypto))});
+test('wrong message or room cannot decrypt',async()=>{const e=await seal();await assert.rejects(decryptAttachment(e,{...context,messageId:'other'},webcrypto));await assert.rejects(decryptAttachment(e,{...context,roomId:'other'},webcrypto))});
+test('fresh key and IV for every file',async()=>{const a=await seal(),b=await seal();assert.notDeepEqual(a.keyBytes,b.keyBytes);assert.notDeepEqual(a.iv,b.iv);assert.notDeepEqual(a.ciphertext,b.ciphertext)});
+test('invalid binding or malformed key rejected',async()=>{await assert.rejects(encryptAttachment(payload,{},webcrypto));const e=await seal();await assert.rejects(decryptAttachment({...e,keyBytes:new Uint8Array(16)},context,webcrypto))});
