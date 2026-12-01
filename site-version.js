@@ -33,9 +33,9 @@ function setup(){
   const items=[
    nav.querySelector('[data-page="home"]'),
    nav.querySelector('[data-page="calendar"]'),
+   nav.querySelector('[data-page="workspace"]'),
    nav.querySelector('[aria-label="Biblioteca — em breve"]'),
    nav.querySelector('#navBookLibraryAdmin'),
-   nav.querySelector('[data-page="workspace"]'),
    nav.querySelector('#navCadernoPreview'),
    nav.querySelector('[data-page="messages"]'),
    nav.querySelector('#navVacationReview')
@@ -294,7 +294,7 @@ setTimeout(check,15000);
   }
   return semesters.includes(value)?value:'2026/2';
  }
- const notebookUrl=()=>('./caderno.html?v=20261201-comunicacao-1&semester='+
+ const notebookUrl=()=>('./caderno.html?v=20261201-caderno-rota-1&semester='+
    encodeURIComponent(selectedSemester()));
  function addStyles(){
   if(document.getElementById(STYLE_ID))return;
@@ -334,24 +334,27 @@ setTimeout(check,15000);
   if(!previewOpen||document.getElementById(FRAME_ID))return;
   if(performance.now()-lastExplicitNav<1500){deactivate();return;}
   // Atualização de outro painel não pode substituir silenciosamente o Caderno.
-  if(loggedIn())openPreview();
+  if(loggedIn())openPreview(true);
   else if(main()){
    main().classList.add('nb-shell-active');
    main().innerHTML='<section role="status" style="padding:34px">Sessão temporariamente indisponível. Entre novamente para abrir o Caderno.</section>';
   }
  }
- function openPreview(){
+ function openPreview(renderOnly=false){
   // Acesso negado ao Caderno acadêmico para contas exclusivas de Concursos.
-  if(contestLocked()){pendingOpenAfterLogin=false;deactivate();return;}
+  if(contestLocked()){pendingOpenAfterLogin=false;deactivate();return false;}
   // Bloqueio efetivo, inclusive após autenticação ou chamadas diretas.
-  if(isNotebookPhone())return;
+  if(isNotebookPhone()){if(renderOnly===true)return false;return;}
   if(!loggedIn()){
+   if(renderOnly===true)return false;
    pendingOpenAfterLogin=true;
    window.uentzoulAIAuth?.openLogin?.();
    return;
   }
   pendingOpenAfterLogin=false;
-  const target=main();if(!target)return;
+  if(renderOnly!==true&&window.uentzoulOpenNotebook){window.uentzoulOpenNotebook();return true;}
+  const target=main();if(!target)return false;
+  if(previewOpen&&document.getElementById(FRAME_ID))return true;
   previewOpen=true;permissionLostSince=0;addStyles();
   target.classList.add('nb-shell-active');
   target.innerHTML='<iframe id="'+FRAME_ID+'" title="Caderno de aula — anotações privadas" src="'+notebookUrl()+'" data-nb-semester="'+selectedSemester()+'" loading="eager" referrerpolicy="same-origin"></iframe>';
@@ -374,7 +377,10 @@ setTimeout(check,15000);
   try{window.scrollTo({top:0,behavior:'instant'})}catch(_){}
   requestAnimationFrame(fitNotebookHeight);
   setTimeout(fitNotebookHeight,180);
+  return true;
  }
+ window.PSICO_NOTEBOOK_OPEN=()=>openPreview();
+ window.PSICO_NOTEBOOK_RENDER=()=>openPreview(true);
  function harmonizeUpcoming(){
   // Biblioteca deve manter o selo "Em breve", sem alterar a navegação.
   document.querySelectorAll('#nav .nav-upcoming').forEach(item=>{
@@ -403,9 +409,9 @@ setTimeout(check,15000);
    button.addEventListener('click',openPreview);
    button.dataset.nbBound='true';
   }
-  const exam=el.querySelector('[data-page="workspace"]');
-  if(button.parentNode!==el||exam?.nextElementSibling!==button){
-   if(exam)exam.after(button);else el.appendChild(button);
+  const anchor=el.querySelector('#navBookLibraryAdmin')||el.querySelector('[data-page="workspace"]');
+  if(button.parentNode!==el||anchor?.nextElementSibling!==button){
+   if(anchor)anchor.after(button);else el.appendChild(button);
   }
   const phone=isNotebookPhone(),locked=contestLocked(),unavailable=phone||locked;
   document.documentElement.dataset.pmNotebookPhone=String(phone);
@@ -445,13 +451,14 @@ setTimeout(check,15000);
   }else if(previewOpen){
    permissionLostSince=0;
    const frame=document.getElementById(FRAME_ID);
-   if(frame?.dataset.nbLocked==='true')openPreview();
+   if(frame?.dataset.nbLocked==='true'){deactivate();openPreview(true);}
    else if(!frame)requestAnimationFrame(restoreNotebookIfStolen);
   }
  }
  function setup(){
   if(!nav()||!main())return;
   sync();
+  if(window.uentzoulCurrentRoute?.()?.page==='notebook')openPreview(true);
   const observer=new MutationObserver(()=>{
    if(previewOpen&&!document.getElementById(FRAME_ID))requestAnimationFrame(restoreNotebookIfStolen);
   });
@@ -464,7 +471,7 @@ setTimeout(check,15000);
    }
   },true);
   window.addEventListener('popstate',()=>{
-   if(previewOpen){lastExplicitNav=performance.now();deactivate();}
+   if(previewOpen&&window.uentzoulCurrentRoute?.()?.page!=='notebook'){lastExplicitNav=performance.now();deactivate();}
   });
   window.addEventListener('uentzoul:auth',()=>{
    sync();setTimeout(()=>{

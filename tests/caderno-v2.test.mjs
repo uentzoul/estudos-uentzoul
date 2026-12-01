@@ -584,12 +584,14 @@ test('Somente leitura exige Editar antes de qualquer alteração',()=>{
  assert.match(script,/root\.classList\.toggle\('nb-reading'/);
  assert.match(style,/\.nb-reading #nbTools/);
 });
-test('Voltar do mouse e navegador retorna dentro do Caderno e mantém a estante',()=>{
+test('Voltar do mouse e navegador retorna à estante e permite voltar ao Meu Espaço',()=>{
  assert.match(script,/function navigateBackInside\(\)/);
  assert.match(script,/function sideBack\(event\)/);
  assert.match(script,/if\(event\.button!==3\)return false/);
  assert.match(script,/window\.addEventListener\('popstate'/);
- assert.match(script,/history\.pushState\(\{psicomoodleCaderno:'protected'\}/);
+ assert.match(script,/history\.pushState\(\{psicomoodleCaderno:'book',bookId\}/);
+ assert.doesNotMatch(script,/psicomoodleCaderno:'protected'/);
+ assert.match(script,/data-nb-action="backToWorkspace"/);
  assert.match(script,/function animateShelfTransition\(kind,change,from,to\)/);
  assert.match(style,/@keyframes nb-book-cover-open/);
  assert.match(style,/prefers-reduced-motion:reduce/);
@@ -602,7 +604,7 @@ test('Caderno permite computador e tablet, mas bloqueia telefone mesmo autentica
  assert.match(nav,/window\.uentzoulAIAuth\?\.openLogin\?\.\(\)/);
  assert.match(nav,/button\.disabled=unavailable/);
  assert.match(nav,/const phone=isNotebookPhone\(\),locked=contestLocked\(\),unavailable=phone\|\|locked/);
- assert.match(nav,/if\(isNotebookPhone\(\)\)return;/);
+ assert.match(nav,/if\(isNotebookPhone\(\)\)\{if\(renderOnly===true\)return false;return;\}/);
  assert.match(nav,/nb-phone-locked/);
  assert.match(script,/if\(isNotebookPhone\(\)\)\{/);
  assert.match(script,/Caderno indisponível no celular/);
@@ -681,9 +683,9 @@ test('Dupla folha tem a mesma ferramenta ativa imediatamente em qualquer lado co
 test('Caderno já está no HTML da navegação antes da autenticação, sem inserir novo botão visível',()=>{
  const index=read('index.html'),start=index.indexOf('<nav class="menu" id="nav">');
  assert.ok(start>=0);
- const exam=index.indexOf('data-page="exams"',start),notebook=index.indexOf('id="navCadernoPreview"',start),
-  calendar=index.indexOf('data-page="calendar"',start);
- assert.ok(calendar<exam&&exam<notebook,'Caderno estático fica após Simulados no menu já ordenado');
+ const workspace=index.indexOf('data-page="workspace"',start),notebook=index.indexOf('id="navCadernoPreview"',start),
+  calendar=index.indexOf('data-page="calendar"',start),library=index.indexOf('id="navBookLibraryAdmin"',start);
+ assert.ok(calendar<workspace&&workspace<library&&library<notebook,'Meu Espaço acima de Biblioteca; atalho legado do Caderno preservado');
  assert.equal((index.match(/id="navCadernoPreview"/g)||[]).length,1);
  assert.match(index,/id="navCadernoPreview"\s+aria-label="Caderno/);
  assert.doesNotMatch(index,/id="navCadernoPreview"\s+disabled/);

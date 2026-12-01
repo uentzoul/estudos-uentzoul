@@ -14,8 +14,9 @@ test('A Biblioteca aparece para todos sem restaurar Trabalhos',()=>{
  const nav=html.slice(html.indexOf('<nav class="menu" id="nav">'),html.indexOf('</nav>',html.indexOf('<nav class="menu" id="nav">')));
  const agenda=nav.indexOf('data-page="calendar"');
  const books=nav.indexOf('id="navBookLibraryAdmin"');
+ const workspace=nav.indexOf('id="navWorkspace"');
  const exams=nav.indexOf('data-page="exams"');
- assert.ok(agenda>=0&&books>agenda&&exams===-1,'Biblioteca após Agenda; Simulados somente nas disciplinas');
+ assert.ok(agenda>=0&&workspace>agenda&&books>workspace&&exams===-1,'Biblioteca após Agenda; Simulados somente nas disciplinas');
  assert.match(nav,/id="navBookLibraryAdmin" data-page="books" aria-label="Biblioteca — livros"/);
  assert.doesNotMatch(nav,/aria-label="Biblioteca — em breve"|<small class="psb-admin-mini">/);
  assert.doesNotMatch(html,/if\(page==='books'&&!window\.uentzoulAIAuth\?\.user\?\.\(\)\)/);

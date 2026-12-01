@@ -2764,11 +2764,12 @@ html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!importan
 
 <button class="sidebtn" data-page="calendar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h5"/></svg><span class="nav-label nav-label-full">Agenda e Horários</span><span class="nav-label nav-label-short" aria-hidden="true">Agenda</span></button>
 
+<button class="sidebtn" data-page="workspace" id="navWorkspace"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h7l2-3h9v16H3zM7 12h10M7 16h7"/></svg><span class="nav-label">Meu Espaço</span></button>
 <button type="button" class="sidebtn" id="navBookLibraryAdmin" data-page="books" aria-label="Biblioteca — livros"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2.5-1.7-5.7-2-9-1v14c3.3-1 6.5-.7 9 1V6Zm0 0c2.5-1.7 5.7-2 9-1v14c-3.3-1-6.5-.7-9 1V6Z"/></svg><span class="nav-label">Biblioteca</span></button>
 
 
 
-<button class="sidebtn" data-page="workspace" id="navWorkspace"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h7l2-3h9v16H3zM7 12h10M7 16h7"/></svg><span class="nav-label">Meu Espaço</span></button>
+
 <button type="button" class="sidebtn nav-caderno" id="navCadernoPreview"
  aria-label="Caderno — entre na sua conta para salvar suas anotações"
  title="Caderno · suas anotações"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4M12 16h4"/></svg><span class="nav-label">Caderno</span></button>
@@ -3230,6 +3231,7 @@ function pmNavSave(previousScroll){
   const p=current.page;
   const anchor=p==='subject'?(current.subject||'home'):p==='test'?(current.exam||'exams'):p||'home';
   next.scrollY=0;
+  if(p==='notebook'&&previous?.screen?.page==='workspace')next.notebookReturn=true;
   history.pushState(next,'','#'+encodeURIComponent(anchor));
  }catch(e){console.warn('Histórico interno indisponível',e);}
 }
@@ -3251,7 +3253,7 @@ function pmNavRestore(state){
   const screen=state.screen||{};
   if(current.page==='books'&&screen.page!=='books')window.PSICO_BOOK_LIBRARY?.reset?.();
   current={...current,...screen};
-  if(!['home','subject','test','exams','calendar','audio','audiobooks','messages','admin','extras','books','workspace'].includes(current.page))current.page='home';
+  if(!['home','subject','test','exams','calendar','audio','audiobooks','messages','admin','extras','books','workspace','notebook'].includes(current.page))current.page='home';
   if(current.page==='subject'&&!DB.subjects[current.subject])current.page='home';
   if(current.page==='test'&&!DB.exams.some(x=>x.id===current.exam))current.page='exams';
   if(current.page==='admin'&&!window.uentzoulAdminConfig?.isAdmin?.())current.page='home';
@@ -3324,6 +3326,15 @@ const go=(page,extra={})=>{
  window.dispatchEvent(new CustomEvent('uentzoul:route',{detail:window.uentzoulCurrentRoute()}));
  pmNavSave(previousScroll);
  try{window.scrollTo({top:0,behavior:'instant'})}catch(e){try{window.scrollTo(0,0)}catch(_){}}
+};
+window.uentzoulOpenNotebook=()=>{
+ if(current.page==='notebook'){render();return;}
+ if(current.page!=='workspace')go('workspace');
+ go('notebook');
+};
+window.uentzoulReturnWorkspace=()=>{
+ if(current.page==='notebook'&&history.state?.notebookReturn){history.back();return;}
+ go('workspace');
 };
 window.uentzoulOpenMessages=(peerId)=>go('messages',{peerId:peerId||null});
 // Miniplayer: retorna à página de podcasts sem criar ou reiniciar outro áudio.
@@ -5218,8 +5229,13 @@ function render(){
  // Evita desmontar as páginas do livro durante atualizações de outras áreas.
  if(current.page==='books'&&window.PSICO_BOOK_LIBRARY?.isOpen?.()&&document.getElementById('psbReader')){renderNav();return;}
  renderNav();
+ if(current.page==='notebook'){
+  if(window.PSICO_NOTEBOOK_RENDER){if(window.PSICO_NOTEBOOK_RENDER()===false){current.page='workspace';render();}}
+  else $('main').innerHTML='<section role="status" style="padding:24px">Carregando seus cadernos…</section>';
+  return;
+ }
  if(current.page==='workspace'){
-  if(!document.getElementById('psicoWorkspaceFrame'))$('main').innerHTML='<iframe id="psicoWorkspaceFrame" src="./meu-espaco.html?v=20261201-collab-1" title="Meu Espaço · Docs, Apresentações e Caderno" loading="eager" referrerpolicy="same-origin"></iframe>';
+  if(!document.getElementById('psicoWorkspaceFrame'))$('main').innerHTML='<iframe id="psicoWorkspaceFrame" src="./meu-espaco.html?v=20261201-caderno-rota-1" title="Meu Espaço · Docs, Apresentações e Caderno" loading="eager" referrerpolicy="same-origin"></iframe>';
   return;
  }
  if((semester==='2027/1'||semester==='2026/1')&&!['ai','messages','admin','extras','books','audiobooks','exams','test'].includes(current.page)){
@@ -8897,7 +8913,7 @@ window.addEventListener('message',function(event){
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <script id="pm-tutorial-script" src="spotlight-tour.js?v=20261201-comunicacao-1" defer></script>
 <script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261114-podcast-mini-v2" defer></script>
-<script src="site-version.js?v=20261201-comunicacao-1"></script>
+<script src="site-version.js?v=20261201-caderno-rota-1"></script>
 <script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261116-pacotes-pessoais-v1" defer></script>
 
 <script>

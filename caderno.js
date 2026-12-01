@@ -241,7 +241,7 @@ function updateGrammarProgress(){
 }
 function renderShelf(){
  const host=$('nbShelf');if(!host)return;
- host.innerHTML='<div class="nb-shelf-tutorial-bar"><span id="nbGrammarProgress" class="nb-grammar-progress" role="status" aria-live="polite"></span>'+
+ host.innerHTML='<div class="nb-shelf-tutorial-bar"><button type="button" class="nb-shelf-tutorial-button nb-workspace-back" data-nb-action="backToWorkspace" aria-label="Voltar ao Meu Espaço">‹ Meu Espaço</button><span id="nbGrammarProgress" class="nb-grammar-progress" role="status" aria-live="polite"></span>'+
   '<button type="button" id="nbGrammarRetry" class="nb-shelf-tutorial-button nb-grammar-retry" data-nb-grammar-retry>Revisar anotações</button>'+
   '<button type="button" class="nb-shelf-tutorial-button" data-nb-import>Importar caderno (JSON)</button>'+
   '<button type="button" class="nb-shelf-tutorial-button" data-nb-tour-start aria-label="Abrir tutorial do Caderno">ⓘ Tutorial</button></div>'+
@@ -328,10 +328,11 @@ function showShelf(animate=true){
   ()=>root.querySelector('.nb-shelf-book[data-nb-shelf-book="'+data.bookId+'"] .nb-shelf-cover'));
  else update();
 }
-function openShelfBook(bookId,button){
+function openShelfBook(bookId,button,record=true){
  if(!data.books.some(b=>b.id===bookId))return;
  const from=button?.querySelector('.nb-shelf-cover');
  const update=()=>{
+  if(record&&shelfOpen){try{history.pushState({psicomoodleCaderno:'book',bookId},'','#caderno-livro')}catch(_){}}
   shelfOpen=false;editEnabled=false;data.mode='none';
   switchBook(bookId);
   // Cadernos sem nenhuma anotação, data, desenho ou post-it abrem prontos para editar.
@@ -2016,9 +2017,18 @@ function goRailPage(index){
 function closePageRail(){railOpen=false;renderPageRail();}
 function togglePageRail(){railOpen=!railOpen;renderPageRail();}
 function closeDrawer(){drawerOpen=false;$('nbDrawer').hidden=true;root.classList.remove('nb-drawer-open');}
-function backToBooks(){showShelf();}
+function returnWorkspace(){
+ if(editing)saveEditor(false);
+ persistNow();
+ try{if(window.parent!==window&&typeof window.parent.uentzoulReturnWorkspace==='function'){window.parent.uentzoulReturnWorkspace();return true}}catch(_){}
+ return false;
+}
+function backToBooks(){
+ if(history.state?.psicomoodleCaderno==='book'){history.back();return;}
+ showShelf();
+}
 function navigateBackInside(){
- if(shelfOpen)return;
+ if(shelfOpen){returnWorkspace();return;}
  if(galleryOpen){hideGallery();return}
  if(editEnabled){setEditEnabled(false);return}
  if(data.page>0){
@@ -2026,21 +2036,21 @@ function navigateBackInside(){
   else flip(-1);
   return;
  }
- showShelf();
+ backToBooks();
 }
-// O histórico do iframe permanece dentro do Caderno mesmo usando o botão
-// lateral do mouse ou o Voltar nativo do navegador.
-window.addEventListener('popstate',()=>{
- navigateBackInside();
- try{history.pushState({psicomoodleCaderno:'protected'},'','#caderno-interno')}catch(_){}
+// Uma entrada real por livro aberto; a estante não aprisiona o histórico.
+window.addEventListener('popstate',event=>{
+ if(event.state?.psicomoodleCaderno==='book'&&event.state.bookId){
+  openShelfBook(event.state.bookId,null,false);
+ }else if(!shelfOpen)showShelf(false);
 });
-try{
- history.replaceState({psicomoodleCaderno:'base'},'',location.href);
- history.pushState({psicomoodleCaderno:'protected'},'','#caderno-interno');
-}catch(_){}
+try{history.replaceState({psicomoodleCaderno:'shelf'},'',location.pathname+location.search)}catch(_){}
 let lastHardwareBack=0;
 function sideBack(event){
  if(event.button!==3)return false;
+ if(shelfOpen){
+  try{if(window.parent===window||typeof window.parent.uentzoulReturnWorkspace!=='function')return false}catch(_){return false}
+ }
  event.preventDefault();event.stopPropagation();
  if(typeof event.stopImmediatePropagation==='function')event.stopImmediatePropagation();
  const now=performance.now();
@@ -2050,7 +2060,7 @@ function sideBack(event){
 root.addEventListener('auxclick',sideBack,true);
 window.addEventListener('mousedown',sideBack,true);
 window.addEventListener('mouseup',event=>{
- if(event.button===3){event.preventDefault();event.stopPropagation()}
+ if(event.button===3&&!shelfOpen){event.preventDefault();event.stopPropagation()}
 },true);
 function toggleDrawer(){
  drawerOpen=!drawerOpen;
@@ -2489,7 +2499,8 @@ function bindShortcut(event){
 }
 function act(action){
  if(action==='toggleEdit'){setEditEnabled(!editEnabled);return}
- if(action==='backToBooks'){showShelf();return}
+ if(action==='backToWorkspace'){returnWorkspace();return}
+ if(action==='backToBooks'){backToBooks();return}
  if(action==='drawer'&&shelfOpen)return;
  const allowedReadOnly=['prev','next','gallery','closeGallery','galleryPrev','galleryNext',
   'toggleRail','zoomIn','zoomOut','export','drawer','closeDrawer'];

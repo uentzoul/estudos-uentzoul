@@ -76,7 +76,7 @@ test('Carregador mantém Biblioteca abaixo de Agenda e não recria áreas descon
   insertBefore(node,before){const old=children.indexOf(node);if(old>=0)children.splice(old,1);const index=before?children.indexOf(before):-1;children.splice(index<0?children.length:index,0,node)}
  };
  vm.runInNewContext(loader.slice(begin,finish),{document:{getElementById:id=>id==='nav'?nav:null}});
- assert.deepEqual(children.map(n=>n.name),['home','calendar','biblioteca','bibliotecaAdmin','workspace','caderno','messages','vacation','extras'],'menu estável após carregar scripts e login');
+ assert.deepEqual(children.map(n=>n.name),['home','calendar','workspace','biblioteca','bibliotecaAdmin','caderno','messages','vacation','extras'],'menu estável após carregar scripts e login');
 
  const badgeBegin=loader.indexOf(' function harmonizeUpcoming(){');
  const badgeEnd=loader.indexOf('\n function sync(){',badgeBegin);
@@ -104,13 +104,14 @@ test('Biblioteca liberada após Agenda, sem reintroduzir Trabalhos',()=>{
  const nav=html.slice(navStart,navEnd);
  const agenda=nav.indexOf('data-page="calendar"');
  const biblioteca=nav.indexOf('id="navBookLibraryAdmin"');
+ const workspace=nav.indexOf('id="navWorkspace"');
  const simulados=nav.indexOf('data-page="exams"');
  const caderno=nav.indexOf('id="navCadernoPreview"');
  const mensagens=nav.indexOf('data-page="messages"');
  const ferias=nav.indexOf('id="navVacationReview"');
  const extras=nav.indexOf('id="navExtrasGames"');
  const admin=nav.indexOf('id="navAdminConfig"');
- assert.ok(agenda>=0&&biblioteca>agenda&&simulados===-1&&caderno>biblioteca&&mensagens>caderno&&ferias>mensagens&&extras>ferias&&admin>extras,'ordem preservada');
+ assert.ok(agenda>=0&&workspace>agenda&&biblioteca>workspace&&simulados===-1&&caderno>biblioteca&&mensagens>caderno&&ferias>mensagens&&extras>ferias&&admin>extras,'ordem preservada');
  assert.match(nav,/id="navBookLibraryAdmin" data-page="books" aria-label="Biblioteca — livros"/);
  assert.doesNotMatch(nav,/aria-label="Biblioteca — em breve"|class="sidebtn nav-upcoming"/);
  assert.doesNotMatch(nav,/Trabalhos|trabalhos|data-page="works"/,'nenhum botão da antiga funcionalidade');
@@ -1413,7 +1414,7 @@ test('Meu Espaço é um lançador e cada editor tem uma biblioteca independente'
  assert.match(library,/Apresentações recentes/);
  assert.match(source,/window\.history\.pushState\(state,'',url\)/);assert.match(source,/window\.addEventListener\('popstate',e=>applyWorkspaceRoute/);assert.match(source,/window\.history\.back\(\)/);
  assert.match(source,/psicoteca_workspace_v1:/,'chave de arquivos existentes preservada');
- assert.match(html,/meu-espaco\.html\?v=20261201-collab-1/);
+ assert.match(html,/meu-espaco\.html\?v=20261201-caderno-rota-1/);
  const fn=source.slice(source.indexOf('function libraryResults('),source.indexOf('function previewDoc('));
  const results=vm.runInNewContext(fn+';libraryResults');
  const fixtures=[{id:'d1',kind:'doc',title:'Resumo',updated:1},{id:'s1',kind:'deck',title:'Resumo',updated:9},{id:'d2',kind:'doc',title:'Aula',updated:4}];
@@ -1449,5 +1450,35 @@ test('Compartilhamento privado usa revisões e preserva edições não sobrepost
  const merge=vm.runInNewContext(fn+';({wsMergeList,wsMergeScalar,wsMergeSlide})',context);
  assert.deepEqual(Array.from(merge.wsMergeList(['a','b'],['A','b'],['a','B'],merge.wsMergeScalar)),['A','B']);
  assert.throws(()=>merge.wsMergeList(['a'],['A'],['B'],merge.wsMergeScalar));
+ assert.doesNotThrow(()=>new vm.Script(source.slice(source.indexOf('<script>')+8,source.lastIndexOf('</script>'))));
+});
+
+test('Caderno tem rota própria e retorno ao Meu Espaço sem armadilha no histórico',()=>{
+ const loader=read('site-version.js'),notebook=read('caderno.js'),workspace=read('meu-espaco.html');
+ assert.match(html,/window\.uentzoulOpenNotebook=\(\)=>/);
+ assert.match(html,/if\(current\.page!=='workspace'\)go\('workspace'\);\s*go\('notebook'\)/);
+ assert.match(html,/if\(p==='notebook'&&previous\?\.screen\?\.page==='workspace'\)next\.notebookReturn=true/);
+ assert.match(html,/window\.uentzoulReturnWorkspace=\(\)=>/);
+ assert.match(loader,/window\.PSICO_NOTEBOOK_RENDER=\(\)=>openPreview\(true\)/);
+ assert.match(workspace,/h\.PSICO_NOTEBOOK_OPEN\(\)/);
+ assert.match(notebook,/data-nb-action="backToWorkspace"/);
+ assert.match(notebook,/history\.replaceState\(\{psicomoodleCaderno:'shelf'\}/);
+ assert.doesNotMatch(notebook,/psicomoodleCaderno:'protected'/);
+ assert.match(notebook,/history\.pushState\(\{psicomoodleCaderno:'book',bookId\}/);
+ assert.match(notebook,/if\(shelfOpen\)\{returnWorkspace\(\);return;\}/);
+ assert.doesNotThrow(()=>new vm.Script(loader));
+ assert.doesNotThrow(()=>new vm.Script(notebook));
+});
+test('Meu Espaço no celular encaminha gestos de borda e editores têm layouts próprios',()=>{
+ const source=read('meu-espaco.html');
+ assert.match(source,/host\(\)\?\.pmMobileDrawer\?\.open\?\.\(\)/);
+ assert.match(source,/if\(active&&t\.clientX>26\)return/);
+ assert.match(source,/g\.claimed&&dx>=58/);
+ assert.match(source,/\.verso:not\(\.v-mobile-print\) \.v-sheet/);
+ assert.match(source,/data-v="mobile-print"/);
+ assert.match(source,/\.deck-studio \.deckarea\{display:flex;flex:1;flex-direction:column/);
+ assert.match(source,/\.deck-studio \.rail\{order:2;display:flex/);
+ assert.match(source,/deck-move-handle/);
+ assert.match(source,/\.deck-studio \.deck-inspector\{display:none;position:absolute;left:0;right:0/);
  assert.doesNotThrow(()=>new vm.Script(source.slice(source.indexOf('<script>')+8,source.lastIndexOf('</script>'))));
 });
