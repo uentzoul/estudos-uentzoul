@@ -36,6 +36,7 @@ function setup(){
    nav.querySelector('#navBookLibraryAdmin'),
    nav.querySelector('[data-page="exams"]'),
    nav.querySelector('#navCadernoPreview'),
+   nav.querySelector('[data-page="workspace"]'),
    nav.querySelector('[data-page="messages"]'),
    nav.querySelector('#navVacationReview')
   ].filter(Boolean);
