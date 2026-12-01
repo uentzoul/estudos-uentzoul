@@ -1,0 +1,11 @@
+{
+  "name": "psicoteca-e2ee-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test *.test.mjs"
+  },
+  "dependencies": {
+    "openpgp": "6.3.3"
+  }
+}
