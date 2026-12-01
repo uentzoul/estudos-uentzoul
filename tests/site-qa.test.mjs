@@ -1344,3 +1344,15 @@ test('Identidade PsicoTeca preserva a mesma marca em desktop, celular e favicon'
  assert.match(read('spotlight-tour.js'),/TOUR PELA PSICOTECA/);
  assert.ok(name);
 });
+
+
+test('Banner inicial exibe PsicoTeca e a marca canônica em todos os semestres',()=>{
+ const logo=[...html.matchAll(/<span class="slogan-logo" aria-hidden="true">(<svg[\s\S]*?<\/svg>)<\/span>/g)];
+ const title=[...html.matchAll(/<h1 class="slogan-title"><span>Psico<\/span><span class="slogan-title-accent">Teca<\/span><\/h1>/g)];
+ assert.equal(logo.length,2,'renderizadores de início dos semestres');
+ assert.equal(title.length,2,'nome completo nos dois renderizadores');
+ for(const entry of logo)assert.ok(entry[1].includes('M9 5H32C47 5 56 14 56 28C56 42 46 49 32 49H20V59H9Z M21 39C21 31 21 24 25 20C30 15 38 16 44 12V34C35 33 26 35 21 39Z M21 43C27 37 35 35 44 37V40C35 39 27 40 21 43Z'),'mesmo desenho do cabeçalho');
+ assert.doesNotMatch(html,/<span class="slogan-logo" aria-hidden="true">Ψ<\/span>/);
+ assert.doesNotMatch(html,/class="slogan-title-accent">Moodle<\/span>/);
+ assert.match(html,/\.slogan-logo>svg\{[^}]*width:100%;height:100%/);
+});

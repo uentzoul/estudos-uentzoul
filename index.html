@@ -2611,6 +2611,11 @@ html .static-fallback .offline-mark{background:transparent!important}
 html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!important}
 .psb-cover-mark>svg{display:block;width:1em;height:1em;flex:none}
 @media(min-width:761px){.sidebar .logo .brand strong{font-size:16px;line-height:1.18;white-space:nowrap}}
+
+/* A mesma marca canônica do cabeçalho no banner de todos os semestres. */
+.dashboard-hero.slogan-hero .slogan-logo{background:transparent;border:0;box-shadow:none;text-shadow:none;border-radius:0}
+.dashboard-hero.slogan-hero .slogan-logo:after{content:none;display:none}
+.dashboard-hero.slogan-hero .slogan-logo>svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;flex:none}
 </style>
 </head>
 <body>
@@ -3316,7 +3321,7 @@ function renderHome(){
  const topics=Object.keys(DB.topics).reduce((n,k)=>n+DB.topics[k].length,0);
  const topicsDone=Object.keys(DB.topics).reduce((n,k)=>n+doneCount(DB.topics[k].map((_,i)=>topicProgressKey(k,i))),0);
  const pct=progress.pct;
- return '<header class="dashboard-hero slogan-hero" aria-label="Resumo do semestre"><div class="hero-copy"><div class="slogan-lockup"><span class="slogan-logo" aria-hidden="true">Ψ</span><div class="slogan-identity"><span class="hero-kicker">Psicologia PUCRS <span class="slogan-kicker-dot">·</span> '+esc(semester)+'</span><h1 class="slogan-title"><span>Psico</span><span class="slogan-title-accent">Moodle</span></h1></div></div></div>'+
+ return '<header class="dashboard-hero slogan-hero" aria-label="Resumo do semestre"><div class="hero-copy"><div class="slogan-lockup"><span class="slogan-logo" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 5H32C47 5 56 14 56 28C56 42 46 49 32 49H20V59H9Z M21 39C21 31 21 24 25 20C30 15 38 16 44 12V34C35 33 26 35 21 39Z M21 43C27 37 35 35 44 37V40C35 39 27 40 21 43Z"/></svg></span><div class="slogan-identity"><span class="hero-kicker">Psicologia PUCRS <span class="slogan-kicker-dot">·</span> '+esc(semester)+'</span><h1 class="slogan-title"><span>Psico</span><span class="slogan-title-accent">Teca</span></h1></div></div></div>'+
  '<div class="hero-status"><span>Progresso do semestre</span><strong>'+pct+'%</strong><div class="hero-bar"><b style="width:'+pct+'%"></b></div><span class="hero-label">'+total+' de '+progress.total+' atividades</span></div></header>'+
 
  '<section class="section home-course-section" id="homeCourses">'+renderLibrary(true)+'</section>'+
@@ -4957,7 +4962,7 @@ function renderThirdSemester(){
    }).join('')+'</div>'+
    '</div>';
  if(current.page==='home'||current.page==='library'){
-  return '<header class="dashboard-hero slogan-hero" aria-label="'+ordinal+' semestre"><div class="hero-copy"><div class="slogan-lockup"><span class="slogan-logo" aria-hidden="true">Ψ</span><div class="slogan-identity"><span class="hero-kicker">Psicologia PUCRS · '+period+'</span><h1 class="slogan-title"><span>Psico</span><span class="slogan-title-accent">Moodle</span></h1></div></div></div>'+
+  return '<header class="dashboard-hero slogan-hero" aria-label="'+ordinal+' semestre"><div class="hero-copy"><div class="slogan-lockup"><span class="slogan-logo" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 5H32C47 5 56 14 56 28C56 42 46 49 32 49H20V59H9Z M21 39C21 31 21 24 25 20C30 15 38 16 44 12V34C35 33 26 35 21 39Z M21 43C27 37 35 35 44 37V40C35 39 27 40 21 43Z"/></svg></span><div class="slogan-identity"><span class="hero-kicker">Psicologia PUCRS · '+period+'</span><h1 class="slogan-title"><span>Psico</span><span class="slogan-title-accent">Teca</span></h1></div></div></div>'+
    '<div class="hero-status"><span>Progresso do semestre</span><strong>'+pct+'%</strong><div class="hero-bar"><b style="width:'+pct+'%"></b></div><span class="hero-label">'+completed+' de '+progress.total+' atividades</span></div></header>'+
    '<section class="section home-course-section" id="homeCourses">'+courseCards()+'</section>'+
    '<p class="footer">Para diagnóstico do uso, registramos horários e seções acessadas, sem armazenar textos digitados, mensagens ou respostas.</p>';
