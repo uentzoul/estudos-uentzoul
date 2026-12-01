@@ -2767,14 +2767,13 @@ html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!importan
 <button type="button" class="sidebtn" id="navBookLibraryAdmin" data-page="books" aria-label="Biblioteca — livros"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2.5-1.7-5.7-2-9-1v14c3.3-1 6.5-.7 9 1V6Zm0 0c2.5-1.7 5.7-2 9-1v14c-3.3-1-6.5-.7-9 1V6Z"/></svg><span class="nav-label">Biblioteca</span></button>
 
 
-<button class="sidebtn" data-page="exams"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span class="nav-label">Simulados</span></button>
 
 <button class="sidebtn" data-page="workspace" id="navWorkspace"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h7l2-3h9v16H3zM7 12h10M7 16h7"/></svg><span class="nav-label">Meu Espaço</span></button>
 <button type="button" class="sidebtn nav-caderno" id="navCadernoPreview"
  aria-label="Caderno — entre na sua conta para salvar suas anotações"
  title="Caderno · suas anotações"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4M12 16h4"/></svg><span class="nav-label">Caderno</span></button>
 
-<button class="sidebtn" data-page="messages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3.1-.4-4.4-1.1L3 20l1.2-4.9A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11.5h8M8 14.5h5"/></svg><span class="nav-label">Mensagens</span> <span class="dm-nav-badge" id="dmNavBadge" hidden></span></button>
+<button class="sidebtn" data-page="messages"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3.1-.4-4.4-1.1L3 20l1.2-4.9A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11.5h8M8 14.5h5"/></svg><span class="nav-label">Comunicação</span> <span class="dm-nav-badge" id="dmNavBadge" hidden></span></button>
 
 
 
@@ -3300,6 +3299,8 @@ function isExtrasPhone(){
  return !!(window.matchMedia?.('(pointer: coarse)')?.matches&&touches>0&&shortSide>0&&shortSide<600);
 }
 const go=(page,extra={})=>{
+ if(page==='exams'){page='home';}
+ if(typeof ge!=='undefined'&&(page!=='subject'||extra.subjectArea!=='tests'||extra.subject!==current.subject))ge.creatingSubject=null;
  if(page==='ai')page='home';
  if(page==='personal')page='home'; // Funcionalidade suspensa, sem apagar dados
  if(page==='library')page='home';
@@ -3834,7 +3835,7 @@ function getAnswers(id){return store.answers[id]||{};}
 function renderTest(id){const exam=DB.exams.find(e=>e.id===id);if(!exam)return renderHome();const subj=getSubject(exam.subject),ans=getAnswers(id),r=store.results[id];const answered=exam.questions.filter(q=>String(ans[q.id]??'').trim()!=='').length;return `<button class="back" data-action="subjectTests:${exam.subject}">← Voltar para ${esc(subj.name)}</button><div class="panel" style="border-top:3px solid ${color(exam.subject)}"><div class="eyebrow">${esc(subj.name)} · ${esc(exam.title)}</div><h1 class="h1">Simulado ${exam.model}</h1><div class="exam-test-difficulty">${exam.sameDifficulty?'Padrão de dificuldade equivalente à prova':difficultyStars(difficultyStep(exam))+' <span>'+esc(DIFFICULTY_STEPS[difficultyStep(exam)-1].label)+'</span>'}</div><div style="margin:10px 0 14px">${doneBox(`sim:${id}`)}</div><p class="lead">${exam.subject==="grupos"&&exam.revision===window.PSICO_FINAL_EXAMS?.groupVersion?"Relacione cenas de Escritores da Liberdade aos conceitos de Moreno e Carl Rogers. Justifique cada análise. Este simulado tem cinco questões dissertativas, com critérios e respostas orientativas após a entrega.":esc(subj.style)}</p><div class="statline"><span>${answered} de ${exam.questions.length} respondidas</span><span>${r?'Correção liberada':'Em andamento'}</span></div><div class="progressline"><div style="width:${answered/exam.questions.length*100}%"></div></div></div>
 ${r?`<section class="section"><div class="panel"><h2 style="margin:0 0 12px">Resultado da tentativa</h2><div class="resultstats"><div class="resultstat"><strong>${r.total===0?exam.questions.length:[r.correct,r.total].join("/")}</strong><span class="small">${r.total===0?"Dissertativas entregues":"Objetivas / V-F"}</span></div><div class="resultstat"><strong>${r.total===0?"—":Math.round(100*r.correct/(r.total||1))+"%"}</strong><span class="small">${r.total===0?"Revisão orientativa":"Aproveitamento objetivo"}</span></div><div class="resultstat"><strong>${exam.questions.filter(q=>q.type==='essay').length}</strong><span class="small">Dissertativas para revisar</span></div></div><p class="small muted" style="margin-top:12px">Dissertativas: consulte os critérios e a resposta orientativa para revisar.</p><div class="actions" style="margin-top:14px">${button('Imprimir correção','print','btn ghost')}</div></div></section>`:''}
 <section class="section">${exam.questions.map((q,i)=>questionHTML(q,i,ans[q.id],!!r)).join('')}</section>
-<div class="panel" style="display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap"><span class="small">${answered}/${exam.questions.length} questões respondidas · ${exam.questions.filter(q=>q.type==='essay').length} dissertativas</span><div class="actions">${button('Salvar andamento','save','btn ghost')}${button(r?'Voltar aos simulados':'Entregar e corrigir',r?'page:exams':`submit:${id}`,'btn')}</div></div><div class="footer">As correções objetivas explicam todas as opções. As respostas dissertativas exigem julgamento contextual, por isso disponibilizamos critérios e avaliação via ChatGPT em etapa manual.</div>`}
+<div class="panel" style="display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap"><span class="small">${answered}/${exam.questions.length} questões respondidas · ${exam.questions.filter(q=>q.type==='essay').length} dissertativas</span><div class="actions">${button('Salvar andamento','save','btn ghost')}${button(r?'Voltar aos simulados':'Entregar e corrigir',r?`subjectTests:${exam.subject}`:`submit:${id}`,'btn')}</div></div><div class="footer">As correções objetivas explicam todas as opções. As respostas dissertativas exigem julgamento contextual, por isso disponibilizamos critérios e avaliação via ChatGPT em etapa manual.</div>`}
 function questionHTML(q,i,answer,review){let body='';const disabled=review?'disabled':'';if(q.type==='choice'||q.type==='combo'){
  if(q.type==='combo')body+=`<ol class="assertions" type="I">${q.assertions.map(s=>`<li>${esc(s.text)}</li>`).join('')}</ol>`;
  const opts=q.type==='choice'?q.options:q.options.map(x=>({text:x}));body+=opts.map((o,j)=>`<label class="qopt"><input type="radio" name="${q.id}" value="${j}" data-qid="${q.id}" ${String(answer)===String(j)?'checked':''} ${disabled}><span><strong>${'ABCDE'[j]}.</strong> ${esc(examClean(o.text))}</span></label>`).join('');
@@ -4641,14 +4642,15 @@ function geExamCard(exam){
   (sent.length?'<p class="small">Convites enviados: '+sent.length+'.</p>':'')+'</div>':'')+
   '</article>';
 }
-function geRenderList(){
+function geRenderList(subjectScope=null){
  // Mesmo layout para todos os semestres, com disciplinas do período ativo.
  if(!DB.subjects[ge.subject])ge.subject=Object.keys(DB.subjects)[0]||'';
  const logged=!!geUser();
  if(logged&&!ge.loaded&&!ge.loading)queueMicrotask(geLoad);
  if(!logged)return head('Simulados','Criar simulados personalizados','A IA gera uma prova nova para cada solicitação, baseada no conteúdo da disciplina e no estilo do professor.')+
   '<section class="panel ge-panel"><h2>Entre na sua conta</h2><p>Para gerar, guardar e compartilhar provas, é necessário entrar na conta do site.</p><button class="btn" data-action="tz-login">Entrar / Cadastrar</button></section>';
- const subjects=Object.entries(DB.subjects);
+ const subjects=Object.entries(DB.subjects).filter(([id])=>!subjectScope||id===subjectScope);
+ if(subjectScope&&DB.subjects[subjectScope])ge.subject=subjectScope;
  const supportedGenerator=['2026/1','2026/2'].includes(semester);
  const form=subjects.length?'<div class="ge-generator"><div><span class="eyebrow">NOVO SIMULADO</span><h2>Uma prova inédita para estudar</h2><p>'+(ge.subject==='grupos'?'Para Psicologia de Grupos, os simulados gerados têm cinco questões dissertativas sobre cenas de Escritores da Liberdade, relacionadas a Moreno e Carl Rogers. As respostas orientativas ficam disponíveis após a entrega.':'Escolha a disciplina, a dificuldade e a quantidade total de questões. Se desejar, inclua duas questões dissertativas dentro da quantidade escolhida. O gabarito e os critérios ficam disponíveis após a entrega.')+'</p></div>'+
   '<div class="ge-fields"><label>Disciplina<select id="geSubject">'+subjects.map(([id,v])=>'<option value="'+esc(id)+'" '+(ge.subject===id?'selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select></label>'+
@@ -4658,8 +4660,8 @@ function geRenderList(){
   '<button type="button" class="btn ge-primary" data-ge-create '+(ge.busy||!supportedGenerator?'disabled':'')+'>'+(ge.busy?'Preparando o simulado…':supportedGenerator?'Gerar novo simulado':'Aguardando os conteúdos deste semestre')+'</button>'+
  (!supportedGenerator?'<p class="ge-muted">A interface já está preparada. A criação de questões será liberada quando os conteúdos deste semestre forem cadastrados.</p>':'')+'</div></div>':
   '<div class="ge-generator"><h2>Sem disciplinas cadastradas em '+esc(semester)+'</h2><p>Assim que as matérias e os respectivos materiais forem publicados, esta mesma tela poderá ser usada para criar provas.</p></div>';
- const visible=ge.exams.filter(e=>e.semester===semester&&!ge.hidden.some(h=>h.exam_id===e.id));
- const semesterHidden=ge.hidden.filter(h=>ge.exams.some(exam=>exam.id===h.exam_id&&exam.semester===semester));
+ const visible=ge.exams.filter(e=>e.semester===semester&&(!subjectScope||e.subject===subjectScope)&&!ge.hidden.some(h=>h.exam_id===e.id));
+ const semesterHidden=ge.hidden.filter(h=>ge.exams.some(exam=>exam.id===h.exam_id&&exam.semester===semester&&(!subjectScope||exam.subject===subjectScope)));
  const owned=visible.filter(e=>e.creator_id===geUser().id);
  const received=visible.filter(e=>e.creator_id!==geUser().id&&ge.shares.some(x=>x.exam_id===e.id&&x.recipient_id===geUser().id));
  const section=(title,rows,empty)=>'<section class="section ge-section"><div class="sectiontop"><h2>'+title+'</h2><small>'+rows.length+' provas</small></div>'+
@@ -4739,7 +4741,7 @@ async function geLoad(forceRender=false){
  }catch(e){ge.error='Não foi possível carregar os simulados: '+(e?.message||'erro de conexão');ge.loaded=true}
  finally{
   ge.loading=false;ge.lastFetch=Date.now();
-  const showGeneratedList=current.page==='exams'&&semester!=='2026/1'&&ge.tab==='ai'&&!ge.selected;
+  const showGeneratedList=(current.page==='exams'&&ge.tab==='ai'||current.page==='subject'&&current.subjectArea==='tests')&&!ge.selected;
   const userReading=document.activeElement?.matches('input,textarea,select,[contenteditable="true"]')||
    document.querySelector('#main dialog[open],#main [role="dialog"]:not([hidden]),#main details[open]');
   if(geUser()?.id===userId&&showGeneratedList&&(forceRender||!wasLoaded)&&!userReading)render();
@@ -4773,7 +4775,7 @@ async function geCreate(){
    ge.notice='';
   }
   ge.busy=false;
-  if(current.page==='exams')render();
+  if(current.page==='exams'||current.page==='subject'&&current.subjectArea==='tests'&&current.subject===requestedSubject)render();
   if(ge.pending){ge.pending=false;queueMicrotask(geLoad);}
  };
  // A resposta HTTP pode ficar pendente mesmo depois da gravação no banco.
@@ -4872,6 +4874,8 @@ renderSubject=function(k){
   return html.slice(0,start)+'<section class="section subject-sim-view" id="tests">'+geRenderExam()+'</section>'+
    html.slice(end+'</section>'.length);
  }
+ if(ge.creatingSubject===k){return html.slice(0,start)+'<section class="section" id="tests"><button type="button" class="back" data-ge-cancel-create>← Voltar aos simulados da disciplina</button>'+geRenderList(k)+'</section>'+html.slice(end+'</section>'.length);}
+ const archived=DB.exams.filter(e=>e.subject===k&&!ready.some(item=>item.id===e.id)&&store.results[e.id]);
  const readyGroup='<div class="subject-sim-group"><div class="subject-sim-heading"><div><h3>Simulados prontos</h3>'+
   '<p>Provas já preparadas para praticar e revisar o conteúdo.</p></div>'+
   '<span class="subject-sim-count">'+ready.length+' '+(ready.length===1?'simulado':'simulados')+'</span></div>'+
@@ -4889,7 +4893,7 @@ renderSubject=function(k){
   (user?'<button type="button" class="subject-sim-create" data-action="subjectCreateExam">+ Criar simulado</button>':'')+
   '</div>'+created+'</div>';
  const section='<section class="section" id="tests"><div class="sectiontop"><h2>Simulados</h2></div>'+geOriginDetails()+
-  '<div class="subject-sim-groups">'+readyGroup+createdGroup+'</div></section>';
+  '<div class="subject-sim-groups">'+readyGroup+createdGroup+'</div>'+(archived.length?'<details class="ge-old-archive"><summary>Simulados anteriores concluídos · consultar correções</summary><div class="examgrid">'+archived.map(examCard).join('')+'</div></details>':'')+'</section>';
  return html.slice(0,start)+section+html.slice(end+'</section>'.length);
 };
 function geOriginDetails(){
@@ -4948,7 +4952,7 @@ async function geHideExam(id){
 }
 async function geRestoreHidden(){
  if(!geUser()||ge.busy)return;
- const ids=ge.hidden.filter(h=>ge.exams.some(e=>e.id===h.exam_id&&e.semester===semester)).map(h=>h.exam_id);
+ const ids=ge.hidden.filter(h=>ge.exams.some(e=>e.id===h.exam_id&&e.semester===semester&&(current.page!=='subject'||e.subject===current.subject))).map(h=>h.exam_id);
  if(!ids.length)return;
  ge.busy=true;
  try{
@@ -4983,7 +4987,8 @@ document.addEventListener('click',e=>{
  b=e.target.closest('[data-ge-hide]');if(b){geHideExam(b.dataset.geHide);return}
  if(e.target.closest('[data-ge-restore]')){geRestoreHidden();return}
  b=e.target.closest('[data-ge-open]');if(b){ge.tab='ai';ge.selected=b.dataset.geOpen;ge.shareExamId=null;ge.error='';render();return}
- if(e.target.closest('[data-ge-back]')){ge.selected=null;ge.error='';render();return}
+ if(e.target.closest('[data-ge-cancel-create]')){ge.creatingSubject=null;ge.selected=null;ge.error='';render();return}
+ if(e.target.closest('[data-ge-back]')){ge.selected=null;ge.creatingSubject=null;ge.error='';render();return}
  if(e.target.closest('[data-ge-create]')){geCreate();return}
  if(e.target.closest('[data-ge-submit]')){geSubmit();return}
  if(e.target.closest('[data-ge-share]')){geShare();return}
@@ -5039,7 +5044,7 @@ window.addEventListener('uentzoul:auth',()=>{
  if(geUser())queueMicrotask(geLoad);
 });
 window.addEventListener('uentzoul:semester',()=>{
- ge.selected=null;ge.shareExamId=null;ge.error='';ge.notice='';
+ ge.selected=null;ge.creatingSubject=null;ge.shareExamId=null;ge.error='';ge.notice='';
  if(!DB.subjects[ge.subject])ge.subject=Object.keys(DB.subjects)[0]||'';
  if(current.page==='exams')render();
 });
@@ -5201,7 +5206,7 @@ window.PSICO_LIBRARY_RENDER_DIAGNOSTICS=()=>({replacements:docsRefreshCount,pend
 window.uentzoulAudioRefresh=()=>{if(current.page==='audiobooks')render()};
 window.uentzoulAudioGoHome=()=>go('home');
 function render(){
- if(current.page==='ai')current.page='home';
+ if(current.page==='ai'||current.page==='exams')current.page='home';
  if(current.page==='extras'&&isExtrasPhone())current.page='home';
   // Não desmontar o iframe do Caderno quando outras seções atualizarem em segundo plano.
  if(window.PSICO_NOTEBOOK_ACTIVE?.()&&document.getElementById('uentzoulCadernoFrame'))return;
@@ -5214,7 +5219,7 @@ function render(){
  if(current.page==='books'&&window.PSICO_BOOK_LIBRARY?.isOpen?.()&&document.getElementById('psbReader')){renderNav();return;}
  renderNav();
  if(current.page==='workspace'){
-  if(!document.getElementById('psicoWorkspaceFrame'))$('main').innerHTML='<iframe id="psicoWorkspaceFrame" src="./meu-espaco.html?v=20261201-verso-compact-3" title="Meu Espaço · Verso, Lume e Caderno" loading="eager" referrerpolicy="same-origin"></iframe>';
+  if(!document.getElementById('psicoWorkspaceFrame'))$('main').innerHTML='<iframe id="psicoWorkspaceFrame" src="./meu-espaco.html?v=20261201-docs-nomes-4" title="Meu Espaço · Docs, Apresentações e Caderno" loading="eager" referrerpolicy="same-origin"></iframe>';
   return;
  }
  if((semester==='2027/1'||semester==='2026/1')&&!['ai','messages','admin','extras','books','audiobooks','exams','test'].includes(current.page)){
@@ -5467,7 +5472,7 @@ function onAction(act){
   const el=document.querySelectorAll('#topics details.topic')[index];
   if(el){el.open=true;requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth',block:'start'}))}
   return;
- }if(act.startsWith('download:')){const [k,i]=act.slice(9).split(':');downloadEpisodeAction(k,Number(i));return;}if(act==='libraryBack'){current.libraryCourse=null;render();requestAnimationFrame(()=>document.getElementById('homeCourses')?.scrollIntoView({block:'start',behavior:'auto'}));return}if(act.startsWith('libraryCourse:')){const id=act.slice(14);if(DB.subjects[id])return go('subject',{subject:id,subjectArea:null});return}if(act.startsWith('page:'))return go(act.slice(5));if(act.startsWith('subjectArea:')){const area=act.slice('subjectArea:'.length);if(area==='home'||['trail','topics','docs','tests','podcasts','guided','flash','cases'].includes(area)){if(area==='podcasts')current.audioSubject=current.subject;go('subject',{subject:current.subject,subjectArea:area==='home'?null:area});}return}if(act.startsWith('subject:'))return go('subject',{subject:act.slice(8),subjectArea:null});if(act==='subjectCreateExam'){ge.subject=current.subject||ge.subject;ge.tab='ai';ge.selected=null;return go('exams')}if(act.startsWith('subjectTests:'))return go('subject',{subject:act.slice('subjectTests:'.length),subjectArea:'tests'});if(act.startsWith('test:'))return go('test',{exam:act.slice(5)});if(act.startsWith('audioFor:')){const k=act.slice(9);if(!DB.audio[k])return;current.audioSubject=k;currentEpisode=0;currentChapter=0; if(manualAudioUrl){URL.revokeObjectURL(manualAudioUrl);manualAudioUrl=null;manualAudioName='';}return go('audio');}if(act.startsWith('filter:')){current.filter=act.slice(7);let v=$('matSearch')?.value||current.search;current.search=v;render();return}if(act.startsWith('scroll:'))return document.getElementById(act.slice(7))?.scrollIntoView({behavior:'smooth'});if(act==='save'){persist();return toast('Respostas salvas neste navegador.')}if(act==='export'){const b=new Blob([JSON.stringify(store,null,2)],{type:'application/json'});let u=URL.createObjectURL(b);let a=document.createElement('a');a.href=u;a.download='meu_progresso_psicologia.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);return toast('Progresso exportado. Guarde o arquivo para a próxima versão.')}if(act==='import'){document.getElementById('importProgress')?.click();return}if(act==='print')return window.print();if(act.startsWith('submit:'))return submit(act.slice(7));if(act.startsWith('redo:')){toast('Este simulado já foi entregue e não pode ser refeito.');return}
+ }if(act.startsWith('download:')){const [k,i]=act.slice(9).split(':');downloadEpisodeAction(k,Number(i));return;}if(act==='libraryBack'){current.libraryCourse=null;render();requestAnimationFrame(()=>document.getElementById('homeCourses')?.scrollIntoView({block:'start',behavior:'auto'}));return}if(act.startsWith('libraryCourse:')){const id=act.slice(14);if(DB.subjects[id])return go('subject',{subject:id,subjectArea:null});return}if(act.startsWith('page:'))return go(act.slice(5));if(act.startsWith('subjectArea:')){const area=act.slice('subjectArea:'.length);if(area==='home'||['trail','topics','docs','tests','podcasts','guided','flash','cases'].includes(area)){if(area==='podcasts')current.audioSubject=current.subject;go('subject',{subject:current.subject,subjectArea:area==='home'?null:area});}return}if(act.startsWith('subject:'))return go('subject',{subject:act.slice(8),subjectArea:null});if(act==='subjectCreateExam'){ge.subject=current.subject;ge.creatingSubject=current.subject;ge.tab='ai';ge.selected=null;ge.error='';if(ge.subject==='grupos'){ge.questionCount=5;ge.includeEssays=true;}render();return;}if(act.startsWith('subjectTests:'))return go('subject',{subject:act.slice('subjectTests:'.length),subjectArea:'tests'});if(act.startsWith('test:'))return go('test',{exam:act.slice(5)});if(act.startsWith('audioFor:')){const k=act.slice(9);if(!DB.audio[k])return;current.audioSubject=k;currentEpisode=0;currentChapter=0; if(manualAudioUrl){URL.revokeObjectURL(manualAudioUrl);manualAudioUrl=null;manualAudioName='';}return go('audio');}if(act.startsWith('filter:')){current.filter=act.slice(7);let v=$('matSearch')?.value||current.search;current.search=v;render();return}if(act.startsWith('scroll:'))return document.getElementById(act.slice(7))?.scrollIntoView({behavior:'smooth'});if(act==='save'){persist();return toast('Respostas salvas neste navegador.')}if(act==='export'){const b=new Blob([JSON.stringify(store,null,2)],{type:'application/json'});let u=URL.createObjectURL(b);let a=document.createElement('a');a.href=u;a.download='meu_progresso_psicologia.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);return toast('Progresso exportado. Guarde o arquivo para a próxima versão.')}if(act==='import'){document.getElementById('importProgress')?.click();return}if(act==='print')return window.print();if(act.startsWith('submit:'))return submit(act.slice(7));if(act.startsWith('redo:')){toast('Este simulado já foi entregue e não pode ser refeito.');return}
  if(act==='resetAudio'){const a=$('audioPlayer');if(a){a.pause();a.currentTime=podcastPlayerKey==='tcc:1'?1:0;}toast('Reprodutor reiniciado.');return;}
  if(act.startsWith('chapter:'))return openChapter(+act.slice(8));
  if(act.startsWith('episode:'))return openEpisode(+act.slice(8));
@@ -5655,7 +5660,7 @@ window.uentzoulShareCatalog={
    const user=geUser?.();
    const accessible=exam&&user&&(exam.creator_id===user.id||ge.shares.some(x=>x.exam_id===exam.id&&x.recipient_id===user.id));
    if(!accessible){toast('Este simulado precisa ser aceito no convite antes de abrir.');return}
-   ge.tab='ai';ge.selected=exam.id;ge.shareExamId=null;go('exams');return;
+   ge.tab='ai';ge.selected=exam.id;ge.shareExamId=null;ge.creatingSubject=null;go('subject',{subject:exam.subject,subjectArea:'tests'});return;
   }
   if(!item){toast('Esse conteúdo foi removido da biblioteca disponível.');return}
   if(item.type==='exam'){go('test',{exam:item.id});return}
@@ -6256,10 +6261,10 @@ function dmReportList(){
  (rows.length?rows.map(r=>'<article class="report-message"><div class="report-meta"><strong>Relato anônimo</strong><time>'+esc(new Date(r.created_at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}))+'</time></div><p>'+esc(r.body)+'</p></article>').join(''):'<p class="report-empty">Nenhum relato recebido ainda.</p>');
 }
 function dmRender(){
- if(!onlineUser)return '<section class="dm-login-panel"><h1>Mensagens</h1><p>Entre na sua conta para conversar com outros estudantes do site.</p><button type="button" data-account-action="open" class="profile-action">Entrar / Cadastrar</button></section>';
+ if(!onlineUser)return '<section class="dm-login-panel"><h1>Comunicação</h1><p>Entre na sua conta para conversar com outros estudantes do site.</p><button type="button" data-account-action="open" class="profile-action">Entrar / Cadastrar</button></section>';
  if(dm.tab==='reports'&&dm.isAdmin){
   const tabs=[['private','Privadas'],['groups','Grupos'],['global','Geral'],['reports','Report de Erros']];
-  return '<section class="dm-shell"><div class="dm-list"><header class="dm-list-head"><div><h1>Mensagens</h1><p>Central de mensagens</p></div></header><nav class="dm-channel-tabs has-admin">'+tabs.map(t=>'<button type="button" data-dm-tab="'+t[0]+'" class="'+(dm.tab===t[0]?'selected':'')+'">'+t[1]+'</button>').join('')+'</nav><p class="report-menu-note">Caixa exclusiva da administração</p></div><div class="dm-main"><header class="dm-chat-head"><span class="dm-room-heading"><strong>Report de Erros</strong><small>Relatos anônimos · '+dm.reports.length+'</small></span></header><div class="dm-messages report-thread" id="dmMessages">'+dmReportList()+'</div></div></section>';
+  return '<section class="dm-shell"><div class="dm-list"><header class="dm-list-head"><div><h1>Comunicação</h1><p>Central de comunicação</p></div></header><nav class="dm-channel-tabs has-admin">'+tabs.map(t=>'<button type="button" data-dm-tab="'+t[0]+'" class="'+(dm.tab===t[0]?'selected':'')+'">'+t[1]+'</button>').join('')+'</nav><p class="report-menu-note">Caixa exclusiva da administração</p></div><div class="dm-main"><header class="dm-chat-head"><span class="dm-room-heading"><strong>Report de Erros</strong><small>Relatos anônimos · '+dm.reports.length+'</small></span></header><div class="dm-messages report-thread" id="dmMessages">'+dmReportList()+'</div></div></section>';
  }
  const selected=dm.tab==='private'?dm.peerId:dm.tab==='global'?DM_GLOBAL_ROOM:dm.roomId;
  const peer=dm.tab==='private'&&selected?dmPrettyPerson(selected):null;
@@ -6268,7 +6273,7 @@ function dmRender(){
  const list=dm.tab==='private'?'<label class="dm-search-label"><span>Encontrar pessoas</span><input id="dmUserSearch" type="search" placeholder="Buscar estudante pelo nome" value="'+esc(dm.search)+'" autocomplete="off"></label><div class="dm-contacts" id="dmContacts">'+dmContactRows()+'</div>':
   dm.tab==='groups'?'<div class="dm-contacts dm-room-contacts">'+dmRoomList()+'</div>':'<div class="dm-global-info"><span>🌍</span><h3>Chat Geral do app</h3><p>Um espaço de conversa para todas as pessoas do site. Respeitem os colegas e evitem compartilhar dados pessoais.</p></div>';
  return '<section class="dm-shell"><div class="dm-list">'+
- '<header class="dm-list-head"><div><h1>Mensagens</h1><p>Conversas entre estudantes</p></div><span class="dm-online-dot"></span></header>'+
+ '<header class="dm-list-head"><div><h1>Comunicação</h1><p>Conversas entre estudantes</p></div><span class="dm-online-dot"></span></header>'+
  '<nav class="dm-channel-tabs '+(dm.isAdmin?'has-admin':'')+'" aria-label="Tipos de conversa">'+
  [['private','Privadas'],['groups','Grupos'],['global','Geral'],].map(t=>'<button type="button" data-dm-tab="'+t[0]+'" class="'+(dm.tab===t[0]?'selected':'')+'" aria-pressed="'+(dm.tab===t[0])+'">'+t[1]+'</button>').join('')+'</nav>'+
  list+'</div><div class="dm-main"><header class="dm-chat-head">'+heading+'<button type="button" class="dm-back" data-dm-back>Conversas</button></header>'+
@@ -6732,8 +6737,8 @@ dmComposer=function(){
  tools+'</form>';
 };
 dmRender=function(){
- if(!onlineUser)return '<section class="dm-login-panel"><h1>Mensagens</h1><p>Entre na sua conta para conversar com os usuários.</p><button data-account-action="open" class="profile-action">Entrar / Cadastrar</button></section>';
- if(dm.tab==='reports'&&dm.isAdmin)return '<section class="dm-shell has-conversation"><div class="dm-list"><header class="dm-list-head"><h1>Mensagens</h1><button type="button" class="dm-soft-button" data-dmw-reports-back>← Voltar</button></header></div><div class="dm-main"><header class="dm-chat-head"><button type="button" class="dm-back" data-dmw-reports-back>‹ Voltar</button><strong>Report de Erros</strong></header><div class="dm-messages" id="dmMessages">'+dmReportList()+'</div></div></section>';
+ if(!onlineUser)return '<section class="dm-login-panel"><h1>Comunicação</h1><p>Entre na sua conta para conversar com os usuários.</p><button data-account-action="open" class="profile-action">Entrar / Cadastrar</button></section>';
+ if(dm.tab==='reports'&&dm.isAdmin)return '<section class="dm-shell has-conversation"><div class="dm-list"><header class="dm-list-head"><h1>Comunicação</h1><button type="button" class="dm-soft-button" data-dmw-reports-back>← Voltar</button></header></div><div class="dm-main"><header class="dm-chat-head"><button type="button" class="dm-back" data-dmw-reports-back>‹ Voltar</button><strong>Report de Erros</strong></header><div class="dm-messages" id="dmMessages">'+dmReportList()+'</div></div></section>';
  const selected=dmWSelected(),group=dm.tab==='groups',room=group?dmWRoom():null,peer=dm.tab==='private'&&selected?dmPrettyPerson(selected):null;
  const heading=peer?avatar(peer.display_name,peer.avatar_url,true)+'<span><strong>'+esc(peer.display_name)+'</strong><small>Ver perfil</small></span>':
   dm.tab==='global'?'<span class="dm-global-avatar small" aria-hidden="true">🌍</span><span><strong>Chat Geral</strong><small>Todos os usuários</small></span>':
@@ -6741,7 +6746,7 @@ dmRender=function(){
   '<span><strong>Suas mensagens</strong><small>Escolha uma conversa</small></span>';
  const wallpapers=dmW.wallpaper?'<div class="dm-wallpaper-picker">'+[['default','Padrão'],['plain','Sem textura'],['lilac','Lilás'],['mint','Verde suave'],['rose','Rosado'],['slate','Azulado']].map(x=>'<button type="button" data-dmw-bg="'+x[0]+'" aria-pressed="'+(dmWWallpaper()===x[0])+'">'+x[1]+'</button>').join('')+'</div>':'';
  return '<section class="dm-shell '+(selected?'has-conversation':'')+'"><div class="dm-list">'+
- '<header class="dm-list-head"><div><h1>Mensagens</h1><p>Conversas e grupos</p></div><div class="dm-list-actions"><button type="button" class="dm-soft-button" title="Criar grupo" data-dm-new-group>＋</button>'+
+ '<header class="dm-list-head"><div><h1>Comunicação</h1><p>Conversas e grupos</p></div><div class="dm-list-actions"><button type="button" class="dm-soft-button" title="Criar grupo" data-dm-new-group>＋</button>'+
  (dm.isAdmin?'<button type="button" class="dm-soft-button" data-dmw-reports title="Relatos">⚑</button>':'')+'</div></header>'+
  '<label class="dm-search-label"><input type="search" id="dmUserSearch" value="'+esc(dm.search)+'" placeholder="Pesquisar conversas"></label>'+
  '<div class="dm-contacts" id="dmContacts">'+dmContactRows()+'</div></div>'+
@@ -8366,7 +8371,7 @@ function messages(){
 function notesPage(){
  const who=esc(dmPrettyPerson(onlineUser.id).display_name||'Administrador');
  return '<section class="dm-shell has-conversation pm-maintenance-shell"><div class="dm-list">'+
- '<header class="dm-list-head"><div><h1>Mensagens</h1><p>Conversas e grupos</p></div></header>'+
+ '<header class="dm-list-head"><div><h1>Comunicação</h1><p>Conversas e grupos</p></div></header>'+
  '<label class="dm-search-label"><input id="dmUserSearch" type="search" placeholder="Pesquisar conversas" value="'+esc(dm.search)+'"></label>'+
  '<div class="dm-contacts" id="dmContacts">'+dmContactRows()+'</div></div><div class="dm-main">'+
  '<header class="dm-chat-head"><button type="button" class="dm-back" data-pm-maintenance-back>‹ Voltar</button>'+
@@ -8890,9 +8895,9 @@ window.addEventListener('message',function(event){
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
-<script id="pm-tutorial-script" src="spotlight-tour.js?v=20261201-inicio-v1" defer></script>
+<script id="pm-tutorial-script" src="spotlight-tour.js?v=20261201-comunicacao-1" defer></script>
 <script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261114-podcast-mini-v2" defer></script>
-<script src="site-version.js?v=20261201-inicio-v1"></script>
+<script src="site-version.js?v=20261201-comunicacao-1"></script>
 <script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261116-pacotes-pessoais-v1" defer></script>
 
 <script>
