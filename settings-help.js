@@ -38,6 +38,7 @@ function settings(account,admin,theme){
  section('account','Minha conta',identity+row(logged?'Perfil':'Entrar ou criar conta',logged?'Altere seu nome, foto e informações acadêmicas.':'Use uma conta para sincronizar seus estudos e acessar os recursos pessoais.',button('data-account-action="open"',logged?'Editar perfil':'Acessar conta')))+
  section('lock','Segurança da conta',row(logged?'Senha':'Recuperação de senha','Receba um link no seu e-mail cadastrado para definir uma nova senha.',button('data-account-action="settings-recovery"','Redefinir senha'))+
  (logged?row('Sessão neste navegador','Encerre a sessão ao terminar de usar um computador compartilhado.',button('data-account-action="settings-logout"','Sair da conta','sh-danger'))+'<p id="settingsSessionStatus" class="sh-status" role="status"></p>':''))+
+ connections(logged)+
  section('shield','Privacidade',row('Informações visíveis no perfil','Seu nome, foto e data de cadastro podem aparecer para outros participantes. Bio, semestre e turno são opcionais. O e-mail é usado para acesso à conta.',logged?button('data-account-action="open"','Editar informações públicas'):'')+
  (logged?'<div class="sh-field-list" aria-label="Informações opcionais do perfil">'+publicFields+'</div>':'')+
  row('Controle das informações opcionais','Para deixar de exibir a bio, apague o texto no editor de perfil. Para ocultar semestre ou turno, selecione “Não informar” e salve.')+
@@ -106,5 +107,34 @@ document.addEventListener('input',e=>{
  if(status)status.textContent=words.length?count+' '+(count===1?'resposta encontrada':'respostas encontradas'):'';
  if(empty)empty.hidden=count!==0;
 });
-window.PSICO_SETTINGS_HELP={settings,help,syncAdmin};
+
+/* OAuth: habilitar somente após configuração e teste de identidades no Supabase. */
+const oauthFlags=Object.freeze({google:false,azure:false,manualLinking:false});
+const providers={google:{label:'Google',mark:'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.61l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.1-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.76 7.18l7.73 6C44.43 38 46.98 31.84 46.98 24.55Z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.5 24c0-1.59.27-3.13.76-4.59l-7.7-6.19A23.8 23.8 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78Z"/><path fill="#34A853" d="M24 48c6.48 0 11.92-2.13 15.9-5.8l-7.72-6C30.04 37.64 27.27 38.5 24 38.5c-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/></svg>'},azure:{label:'Microsoft / Outlook',mark:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M13 1h10v10H13z"/><path fill="#00a4ef" d="M1 13h10v10H1z"/><path fill="#ffb900" d="M13 13h10v10H13z"/></svg>'}};
+function homeAccount(){
+ const account=window.uentzoulSettingsAccount?.(), name=account?.name||'Minha conta';
+ const initials=esc(name.trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase());
+ const face=account?'<span class="ps-home-account-avatar">'+(/^https:\/\//i.test(account.avatar||'')?'<img src="'+esc(account.avatar)+'" alt="" referrerpolicy="no-referrer">':initials)+'</span>':icon('account');
+ return '<button type="button" class="ps-home-account" data-account-action="open" aria-label="'+(account?'Abrir minha conta':'Entrar ou criar conta')+'">'+face+'<span>'+(account?'Minha conta':'Entrar')+'</span>'+arrow+'</button>';
+}
+function syncHomeAccount(){
+ document.querySelectorAll('.ps-home-account-slot').forEach(slot=>{
+  const markup=homeAccount();if(slot.dataset.accountMarkup!==markup){slot.innerHTML=markup;slot.dataset.accountMarkup=markup}
+ });
+}
+function oauthMarkup(){
+ return '<div class="ps-social-auth"><div class="ps-social-divider"><span>Ou continue com</span></div>'+Object.entries(providers).map(([key,p])=>'<button type="button" class="ps-provider" data-account-action="oauth-'+key+'" '+(oauthFlags[key]?'':'disabled aria-describedby="ps-oauth-note"')+'>'+p.mark+'<span>Continuar com '+p.label+'</span></button>').join('')+(!oauthFlags.google||!oauthFlags.azure?'<p id="ps-oauth-note" class="ps-oauth-note">Acesso social em preparação. O login atual continua disponível.</p>':'')+'</div>';
+}
+function connections(logged){
+ return section('lock','Conexões de conta',Object.entries(providers).map(([key,p])=>row(p.label,'Método de acesso à mesma conta; não concede acesso a arquivos.',logged&&oauthFlags[key]&&oauthFlags.manualLinking?button('data-account-action="link-'+key+'"','Vincular conta'):'<span class="ps-connection-status">Em preparação</span>')).join('')+'<p id="psConnectionStatus" role="status" class="sh-status"></p>')+
+ section('account','Integrações',row('Google Drive','Conexão opcional para selecionar arquivos, separada do login.','<span class="ps-connection-status">Em breve</span>')+row('Spotify','Conexão opcional para recursos de música, separada do login.','<span class="ps-connection-status">Em breve</span>'));
+}
+function oauthOptions(provider,redirectTo){
+ if(!Object.hasOwn(providers,provider))throw Error('Provedor inválido.');
+ const url=new URL(redirectTo);if(url.origin!==location.origin||url.protocol!=='https:')throw Error('Endereço de retorno inválido.');
+ return {redirectTo:url.href, ...(provider==='azure'?{scopes:'email'}:{}),queryParams:{prompt:'select_account'}};
+}
+window.addEventListener('uentzoul:auth',syncHomeAccount);
+
+window.PSICO_SETTINGS_HELP={settings,help,syncAdmin,homeAccount,syncHomeAccount,oauthMarkup,oauthOptions,oauthFlags};
 })();
