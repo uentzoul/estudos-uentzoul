@@ -1,0 +1,71 @@
+/* Configurações e Ajuda: superfície contínua, mesma tipografia e tokens do site. */
+.sh-page{width:min(100%,980px);margin:4px auto 48px;min-width:0;color:var(--ink)}
+.sh-header{padding:12px 0 28px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.sh-kicker{font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--muted)}
+.sh-header h1{font-size:clamp(28px,3.1vw,39px);font-weight:760;letter-spacing:-.055em;line-height:1.14;margin:8px 0 8px}
+.sh-header p{font-size:14px;line-height:1.6;color:var(--muted);margin:0;max-width:650px}
+.sh-section{padding:25px 0 5px;border-bottom:1px solid var(--line);min-width:0}
+.sh-section h2{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:780;letter-spacing:-.02em;margin:0 0 10px}
+.sh-icon{width:21px;height:21px;flex:none;color:var(--blue)}
+.sh-section-body{padding-left:31px;min-width:0}
+.sh-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:17px 0;min-width:0}
+.sh-row+.sh-row{border-top:1px solid var(--line)}
+.sh-row-copy{flex:1;min-width:0}
+.sh-row strong{display:block;font-size:14px;font-weight:730;line-height:1.4}
+.sh-row p,.sh-contact p{margin:5px 0 0;color:var(--muted);font-size:12.5px;line-height:1.65;overflow-wrap:anywhere}
+.sh-action,.sh-back{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:inherit;font-size:12px;font-weight:720;line-height:1.35;text-align:left;cursor:pointer;flex:none}
+.sh-action svg{width:15px;height:15px;flex:none}
+.sh-action:hover,.sh-back:hover{border-color:var(--blue);color:var(--blue)}
+.sh-action:focus-visible,.sh-back:focus-visible,.sh-faq summary:focus-visible,.sh-search input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.sh-danger{color:var(--red)}
+.sh-identity{display:flex;align-items:center;gap:15px;padding:13px 0 19px;border-bottom:1px solid var(--line);min-width:0}
+.sh-avatar{display:grid;place-items:center;width:57px;height:57px;flex:0 0 57px;border-radius:50%;background:var(--soft);color:var(--blue);font-size:20px;font-weight:750;overflow:hidden}
+.sh-avatar img{width:100%;height:100%;object-fit:cover}
+.sh-avatar .sh-icon{width:27px;height:27px}
+.sh-person{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
+.sh-person strong{font-size:16px;font-weight:780;line-height:1.4}
+.sh-person span,.sh-person small{font-size:12px;color:var(--muted);line-height:1.5}
+.sh-session{font-size:11px;color:var(--muted);padding:4px 8px;border:1px solid var(--line);border-radius:8px;flex:none}
+.sh-field-list{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 13px}
+.sh-field-list span{font-size:11px;padding:5px 8px;background:var(--soft);color:var(--muted);border-radius:6px}
+.sh-status:empty,.sh-search-count:empty{display:none}
+.sh-status{color:var(--red);font-size:12px}
+.sh-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:21px 0;color:var(--muted);font-size:12px}
+.sh-back{margin:0 0 13px}
+.sh-search{margin:24px 0 18px}
+.sh-search label{display:block;font-size:12px;font-weight:720;margin:0 0 8px}
+.sh-search>div{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:0 13px}
+.sh-search>div:focus-within{border-color:var(--blue)}
+.sh-search svg{width:19px;height:19px;color:var(--muted);flex:none}
+.sh-search input{width:100%;min-width:0;min-height:45px;border:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);padding:10px 0}
+.sh-search input:focus-visible{outline:none}
+.sh-search-count{font-size:12px;color:var(--muted)}
+.sh-faq-group{padding:18px 0 8px}
+.sh-faq-group h2{font-size:16px;font-weight:780;margin:0 0 9px}
+.sh-faq{border-top:1px solid var(--line);min-width:0}
+.sh-faq:last-child{border-bottom:1px solid var(--line)}
+.sh-faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font-size:13.5px;font-weight:700;line-height:1.5;padding:15px 0;list-style:none}
+.sh-faq summary::-webkit-details-marker{display:none}
+.sh-faq summary svg{width:17px;height:17px;flex:none;color:var(--muted);transition:transform .18s}
+.sh-faq[open] summary svg{transform:rotate(90deg)}
+.sh-faq p{font-size:13px;color:var(--muted);line-height:1.7;max-width:760px;margin:0 24px 17px 0;overflow-wrap:anywhere}
+.sh-empty{font-size:13px;color:var(--muted);padding:18px 0}
+.sh-contact{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:26px;padding:20px 0;border-top:1px solid var(--line)}
+.sh-contact h2{font-size:16px;margin:0}
+.sh-page [hidden]{display:none!important}
+@media(max-width:760px){
+ .sh-page{margin:0 auto 24px}
+ .sh-header{padding:4px 0 21px}
+ .sh-header p{font-size:13px}
+ .sh-section{padding-top:19px}
+ .sh-section-body{padding-left:0}
+ .sh-row{align-items:flex-start;flex-direction:column;gap:10px;padding:14px 0}
+ .sh-action,.sh-back{min-height:44px;max-width:100%}
+ .sh-identity{gap:10px;flex-wrap:wrap}
+ .sh-avatar{width:49px;height:49px;flex-basis:49px}
+ .sh-session{font-size:10px}
+ .sh-footer,.sh-contact{align-items:flex-start;flex-direction:column;gap:10px}
+ .sh-faq summary{min-height:48px;font-size:13.5px}
+ .sh-faq p{margin-right:0}
+}
+@media(prefers-reduced-motion:reduce){.sh-faq summary svg{transition:none}}

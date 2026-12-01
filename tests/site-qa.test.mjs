@@ -110,8 +110,9 @@ test('Biblioteca liberada após Agenda, sem reintroduzir Trabalhos',()=>{
  const mensagens=nav.indexOf('data-page="messages"');
  const ferias=nav.indexOf('id="navVacationReview"');
  const extras=nav.indexOf('id="navExtrasGames"');
- const admin=nav.indexOf('id="navAdminConfig"');
- assert.ok(agenda>=0&&workspace>agenda&&biblioteca>workspace&&simulados===-1&&caderno>biblioteca&&mensagens>caderno&&ferias>mensagens&&extras>ferias&&admin>extras,'ordem preservada');
+ const settings=nav.indexOf('id="navSettings"'),help=nav.indexOf('id="navHelp"');
+ assert.ok(agenda>=0&&workspace>agenda&&biblioteca>workspace&&simulados===-1&&caderno>biblioteca&&mensagens>caderno&&ferias>mensagens&&extras>ferias&&settings>extras&&help>settings,'ordem preservada');
+ assert.doesNotMatch(nav,/data-page="admin"|navAdminConfig/);
  assert.match(nav,/id="navBookLibraryAdmin" data-page="books" aria-label="Biblioteca — livros"/);
  assert.doesNotMatch(nav,/aria-label="Biblioteca — em breve"|class="sidebtn nav-upcoming"/);
  assert.doesNotMatch(nav,/Trabalhos|trabalhos|data-page="works"/,'nenhum botão da antiga funcionalidade');
@@ -1515,4 +1516,26 @@ test('Home desktop: todos os semestres usam quatro cartões por linha e centrali
  for(const [remainder,child,column] of [[1,'last-child',4],[2,'nth-last-child(2)',3],[2,'last-child',5],[3,'nth-last-child(3)',2],[3,'nth-last-child(2)',4],[3,'last-child',6]]){
   assert.ok(html.includes(':has(>.course-card:nth-child(4n+'+remainder+'):last-child)>.course-card:'+child+'{grid-column:'+column+'/span 2}'), 'resto '+remainder+' '+child);
  }
+});
+
+test('Configurações e Ajuda são acessíveis em todos os semestres; painel administrativo exige autorização',()=>{
+ const source=read('settings-help.js');
+ const context={window:{},document:{addEventListener(){},getElementById(){return null}},Intl,Date};
+ vm.runInNewContext(source,context);
+ const ui=context.window.PSICO_SETTINGS_HELP;
+ const visitor=ui.settings(null,false,'light');
+ assert.match(visitor,/Minha conta/);assert.match(visitor,/Privacidade/);assert.match(visitor,/data-account-action="settings-recovery"/);
+ assert.doesNotMatch(visitor,/data-page="admin"|Admin Config|settings-logout/);
+ const member=ui.settings({name:'<teste>',email:'me@example.test',bio:'oi',studySemester:2,studyShift:'tarde'},false,'dark');
+ assert.match(member,/&lt;teste&gt;/);assert.match(member,/me@example\.test/);assert.match(member,/data-account-action="settings-logout"/);
+ assert.doesNotMatch(member,/data-page="admin"|Admin Config/);
+ const admin=ui.settings({name:'Admin'},true,'light');
+ assert.match(admin,/data-page="admin"/);
+ const help=ui.help();
+ assert.match(help,/id="helpSearch"/);assert.match(help,/<details class="sh-faq">/);assert.match(help,/data-report-open/);
+ assert.doesNotMatch(help,/Admin Config|logs secretos|decisões de projeto/);
+ assert.match(html,/if\(current\.page==='settings'\|\|current\.page==='help'\)/);
+ assert.match(html,/if\(page==='admin'&&!window\.uentzoulAdminConfig\?\.isAdmin\?\.\(\)\)page='home'/);
+ assert.match(html,/if\(current\.page==='admin'&&!window\.uentzoulAdminConfig\?\.isAdmin\?\.\(\)\)current\.page='home'/);
+ assert.match(html,/window\.PSICO_SETTINGS_HELP\?\.syncAdmin/);
 });

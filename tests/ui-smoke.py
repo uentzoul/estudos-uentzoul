@@ -58,6 +58,10 @@ def run_case(browser,device,settings,semester):
         for selector in (".home-daily",".home-schedule",".home-reading"):
             if page.locator(selector).count()!=expected_daily:
                 issues.append("Visibilidade incorreta da rotina diária em "+semester+": "+selector)
+        if page.locator('#nav [data-page="settings"]').count()!=1 or page.locator('#nav [data-page="help"]').count()!=1:
+            issues.append("Configurações ou Ajuda ausente do menu")
+        if page.locator('#nav [data-page="admin"]').count():
+            issues.append("Admin Config apareceu no menu lateral")
         if page.locator(".slogan-hero .hero-status").count():
             issues.append("Progresso duplicado no cabeçalho")
         if page.locator("#profileSidebar").is_visible() or page.locator("#pmRightHandle").is_visible():
