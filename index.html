@@ -4741,7 +4741,7 @@ async function geLoad(forceRender=false){
  }catch(e){ge.error='Não foi possível carregar os simulados: '+(e?.message||'erro de conexão');ge.loaded=true}
  finally{
   ge.loading=false;ge.lastFetch=Date.now();
-  const showGeneratedList=(current.page==='exams'&&ge.tab==='ai'||current.page==='subject'&&current.subjectArea==='tests')&&!ge.selected;
+  const showGeneratedList=current.page==='subject'&&current.subjectArea==='tests'&&!ge.selected;
   const userReading=document.activeElement?.matches('input,textarea,select,[contenteditable="true"]')||
    document.querySelector('#main dialog[open],#main [role="dialog"]:not([hidden]),#main details[open]');
   if(geUser()?.id===userId&&showGeneratedList&&(forceRender||!wasLoaded)&&!userReading)render();

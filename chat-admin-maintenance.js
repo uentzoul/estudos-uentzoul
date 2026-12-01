@@ -58,7 +58,7 @@ function messages(){
 function notesPage(){
  const who=esc(dmPrettyPerson(onlineUser.id).display_name||'Administrador');
  return '<section class="dm-shell has-conversation pm-maintenance-shell"><div class="dm-list">'+
- '<header class="dm-list-head"><div><h1>Mensagens</h1><p>Conversas e grupos</p></div></header>'+
+ '<header class="dm-list-head"><div><h1>Comunicação</h1><p>Conversas e grupos</p></div></header>'+
  '<label class="dm-search-label"><input id="dmUserSearch" type="search" placeholder="Pesquisar conversas" value="'+esc(dm.search)+'"></label>'+
  '<div class="dm-contacts" id="dmContacts">'+dmContactRows()+'</div></div><div class="dm-main">'+
  '<header class="dm-chat-head"><button type="button" class="dm-back" data-pm-maintenance-back>‹ Voltar</button>'+

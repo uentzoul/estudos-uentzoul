@@ -36,8 +36,8 @@ test('IA Tzoul está pausada na navegação e não é restaurada por histórico 
  assert.doesNotMatch(html,/data-page="ai"/,'aba de IA ausente da barra lateral');
  assert.doesNotMatch(html,/data-pc-tab="ai"/,'atalho de IA ausente do Espaço Pessoal');
  assert.doesNotMatch(html,/\['ai','IA \/ Documentos'\]/,'aba de IA removida do menu pessoal');
- assert.match(html,/const go=\(page,extra=\{\}\)=>\{\s*if\(page==='ai'\)page='home';/,'rotas diretas redirecionam para a página inicial');
- assert.match(html,/function render\(\)\{\s*if\(current\.page==='ai'\)current\.page='home';/,'estado antigo não consegue reabrir IA');
+ assert.match(html,/const go=\(page,extra=\{\}\)=>\{[\s\S]{0,400}?if\(page==='ai'\)page='home';/,'rotas diretas redirecionam para a página inicial');
+ assert.match(html,/function render\(\)\{\s*if\(current\.page==='ai'\|\|current\.page==='exams'\)current\.page='home';/,'estado antigo não consegue reabrir IA');
  assert.doesNotMatch(html,/case 'ai':body=renderAI\(\)/,'renderizador de IA não está ativo');
  assert.match(html,/data-page="extras"/,'jogos Extras continuam disponíveis');
  assert.match(html,/data-page="messages"/,'Mensagens continua disponível');
@@ -58,12 +58,13 @@ test('Carregador mantém Biblioteca abaixo de Agenda e não recria áreas descon
  const begin=loader.indexOf(" const nav=document.getElementById('nav');");
  const finish=loader.indexOf(' // Marca e nome:',begin);
  assert.ok(begin>=0&&finish>begin,'rotina de ordenação do menu');
- const initial=['home','calendar','exams','caderno','messages','vacation','biblioteca','bibliotecaAdmin','extras'];
+ const initial=['home','calendar','exams','workspace','caderno','messages','vacation','biblioteca','bibliotecaAdmin','extras'];
  const nodes=Object.fromEntries(initial.map(name=>[name,{name}]));
  const children=initial.map(name=>nodes[name]);
+ for(const node of children)node.remove=()=>{const i=children.indexOf(node);if(i>=0)children.splice(i,1);};
  const selectorMap={
   '[data-page="home"]':'home','[data-page="calendar"]':'calendar','[data-page="exams"]':'exams',
-  '#navCadernoPreview':'caderno','[aria-label="Biblioteca — em breve"]':'biblioteca',
+  '#navCadernoPreview':'caderno','[data-page="workspace"]':'workspace','[aria-label="Biblioteca — em breve"]':'biblioteca',
   '[data-page="messages"]':'messages','#navVacationReview':'vacation',
   '#navBookLibraryAdmin':'bibliotecaAdmin','[data-page="extras"]':'extras','[data-page="admin"]':null
  };
@@ -75,7 +76,7 @@ test('Carregador mantém Biblioteca abaixo de Agenda e não recria áreas descon
   insertBefore(node,before){const old=children.indexOf(node);if(old>=0)children.splice(old,1);const index=before?children.indexOf(before):-1;children.splice(index<0?children.length:index,0,node)}
  };
  vm.runInNewContext(loader.slice(begin,finish),{document:{getElementById:id=>id==='nav'?nav:null}});
- assert.deepEqual(children.map(n=>n.name),['home','calendar','biblioteca','bibliotecaAdmin','exams','caderno','messages','vacation','extras'],'menu estável após carregar scripts e login');
+ assert.deepEqual(children.map(n=>n.name),['home','calendar','biblioteca','bibliotecaAdmin','workspace','caderno','messages','vacation','extras'],'menu estável após carregar scripts e login');
 
  const badgeBegin=loader.indexOf(' function harmonizeUpcoming(){');
  const badgeEnd=loader.indexOf('\n function sync(){',badgeBegin);
@@ -109,7 +110,7 @@ test('Biblioteca liberada após Agenda, sem reintroduzir Trabalhos',()=>{
  const ferias=nav.indexOf('id="navVacationReview"');
  const extras=nav.indexOf('id="navExtrasGames"');
  const admin=nav.indexOf('id="navAdminConfig"');
- assert.ok(agenda>=0&&biblioteca>agenda&&simulados>biblioteca&&caderno>simulados&&mensagens>caderno&&ferias>mensagens&&extras>ferias&&admin>extras,'ordem preservada');
+ assert.ok(agenda>=0&&biblioteca>agenda&&simulados===-1&&caderno>biblioteca&&mensagens>caderno&&ferias>mensagens&&extras>ferias&&admin>extras,'ordem preservada');
  assert.match(nav,/id="navBookLibraryAdmin" data-page="books" aria-label="Biblioteca — livros"/);
  assert.doesNotMatch(nav,/aria-label="Biblioteca — em breve"|class="sidebtn nav-upcoming"/);
  assert.doesNotMatch(nav,/Trabalhos|trabalhos|data-page="works"/,'nenhum botão da antiga funcionalidade');
@@ -338,7 +339,7 @@ test('Tutorial de férias cobre os dois semestres e não muda à força para o p
  assert.match(tour,/A revisão do 1º e do 2º semestres está liberada/);
  assert.doesNotMatch(tour,/27\/11|segundo ainda está em preparação|temporaryVacationSemester/);
  assert.match(tour,/currentSemester\?\.\(\)===1\?3:8/);
- assert.match(loader,/spotlight-tour\.js\?v=20261201-inicio-v1/);
+ assert.match(loader,/spotlight-tour\.js\?v=20261201-comunicacao-1/);
  assert.match(vacation,/const MONTHS=\{1:\[3,4,5,6\],2:\[8,9,10,11\]\}/);
 });
 
@@ -439,7 +440,7 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  const tour=read('spotlight-tour.js');
  const vacation=read('revisao-ferias.js');
  const loader=read('site-version.js');
- const currentScript='spotlight-tour.js?v=20261201-inicio-v1';
+ const currentScript='spotlight-tour.js?v=20261201-comunicacao-1';
  const currentCSS='spotlight-tour.css?v=20261115-smooth-mobile-v29';
  assert.ok(html.includes(currentScript),'HTML precisa carregar o tutorial corrigido');
  assert.ok(html.includes(currentCSS),'HTML deve usar a mesma versão dos estilos');
@@ -494,7 +495,7 @@ test('Caderno abre para contas registradas e mantém anotações privadas',()=>{
   assert.doesNotMatch(siteMarkup,/id="navCadernoPreview"\s+disabled/,'visitantes podem clicar para entrar ou cadastrar');
   assert.doesNotMatch(siteMarkup,/<span class="nav-label">Caderno<\/span><span class="nb-preview-label">Em breve<\/span>/);
  assert.doesNotMatch(siteMarkup,/id="navCadernoPreview"\s+style="visibility:hidden"/);
- assert.match(loader,/data-page="exams"/);
+ assert.match(loader,/data-page="workspace"/);
  assert.match(loader,/caderno\.html\?v=/);
  assert.match(markup,/name="robots" content="noindex, nofollow"/);
  assert.match(markup,/src="caderno\.js\?v=/);
@@ -1055,7 +1056,7 @@ test('Auditoria de atualização protege estudo, modais e leitura do primeiro se
  assert.ok(geStart>0&&geEnd>geStart,'função de sincronização dos simulados encontrada');
  const geBlock=html.slice(geStart,geEnd);
  assert.ok(!geBlock.includes("if(current.page==='exams'||current.page==='subject')render()"),'sem redraw no início da sincronização');
- assert.ok(geBlock.includes("semester!=='2026/1'"),'explicações do primeiro semestre protegidas');
+ assert.ok(geBlock.includes("current.page==='subject'&&current.subjectArea==='tests'&&!ge.selected"),'sincronização limitada à lista de simulados da disciplina, sem remontar explicações');
  assert.ok(geBlock.includes('(forceRender||!wasLoaded)'),'atualizações periódicas só atualizam dados');
  assert.ok(geBlock.includes('userReading'),'modal, detalhes e edição preservados');
  assert.ok(html.includes("geLoad(true);return"),'botão atualizar simulados continua funcional');
@@ -1385,4 +1386,16 @@ test('Início usa períodos originais, sem juntar aulas consecutivas, e abre cap
  assert.ok(catalog);
  vm.runInContext(catalog[0]+';this.chapters=HOME_READING_CHAPTERS;this.window={};'+toc,ctx);
  for(const item of Object.values(ctx.chapters))assert.ok(ctx.window.PSICO_BOOK_VERIFIED_TOC[item.book]?.some(e=>e.title===item.chapter&&!e.missing),item.book);
+});
+
+
+test('PsicoTeca mantém simulados nas disciplinas e renomeia ferramentas',()=>{
+ const nav=html.slice(html.indexOf('<nav class="menu" id="nav">'),html.indexOf('</nav>',html.indexOf('<nav class="menu" id="nav">')));
+ assert.doesNotMatch(nav,/data-page="exams"/);
+ assert.match(nav,/<span class="nav-label">Comunicação<\/span>/);
+ assert.ok(html.includes('data-action="subjectCreateExam"'));
+ assert.ok(html.includes('geRenderList(k)'));
+ const space=read('meu-espaco.html');
+ assert.match(space,/>Docs</);
+ assert.match(space,/>Apresentações</);
 });

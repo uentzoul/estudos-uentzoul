@@ -13,8 +13,8 @@ const steps=[
  {page:'calendar',tab:'provas',find:'.agenda-calendar-layout',fallback:'[data-action="agenda-tab:provas"]',title:'Provas e avaliações',body:'Veja as datas das provas no calendário, confira a disciplina correspondente e consulte informações sobre avaliações e substitutivas.',tip:'As datas podem mudar. Confirme eventuais alterações no Moodle oficial.'},
  {page:'calendar',tab:'horarios',find:'.schedule-day',fallback:'[data-action="agenda-tab:horarios"]',title:'Horários das aulas',body:'Esta visão mostra os dias da semana, as disciplinas e os respectivos horários. Consulte-a para organizar a rotina de aulas.',tip:'Use as abas acima para alternar entre as diferentes visões da agenda.'},
  {page:'calendar',tab:'conteudos',find:'.agenda-daygroup[data-agenda-date="2026-11-16"]',fallback:'.agenda-daygroup, [data-action="agenda-tab:conteudos"]',title:'Conteúdo de cada dia',body:'Confira os assuntos previstos nas aulas e as leituras indicadas nos cronogramas. Quando houver uma revisão correspondente no site, você poderá abri-la por aqui.',tip:'Use “Incluir aulas anteriores” para consultar os registros já passados.'},
- {page:'exams',tab:'ready',find:'.ge-ready-subject .examcard',fallback:'[data-ge-tab="ready"]',title:'Cinco simulados para cada prova',body:'Na aba Simulados prontos, cada disciplina reúne cinco modelos para treinar. Responda às questões, entregue sua tentativa e consulte a correção para descobrir o que precisa revisar.'},
- {page:'exams',tab:'ai',find:'.ge-generator',fallback:'[data-ge-tab="ai"]',title:'Crie seu próprio simulado',body:'Na aba Criar simulado, escolha a disciplina, a dificuldade normal ou difícil, a quantidade de questões e se deseja incluir dissertativas. Depois, acesse a correção e o histórico das suas provas.',tip:'A criação e o compartilhamento de simulados personalizados exigem uma conta conectada.'},
+ {page:'subject',tab:'tests',find:'.subject-sim-ready .examcard',fallback:'.subject-sim-ready, #tests',title:'Cinco simulados para cada prova',body:'Na aba Simulados prontos, cada disciplina reúne cinco modelos para treinar. Responda às questões, entregue sua tentativa e consulte a correção para descobrir o que precisa revisar.'},
+ {page:'subject',tab:'tests',find:'.subject-sim-create',fallback:'.subject-sim-created, #tests',title:'Crie seu próprio simulado',body:'Dentro da disciplina, use Criar simulado e escolha a dificuldade normal ou difícil, a quantidade de questões e se deseja incluir dissertativas. Depois, acesse a correção e o histórico das suas provas.',tip:'A criação e o compartilhamento de simulados personalizados exigem uma conta conectada.'},
  {page:'messages',tab:'private',find:'#dmUserSearch',fallback:'.dm-channel-tabs [data-dm-tab="private"]',title:'Converse em particular',body:'Na lista de conversas, pesquise um colega pelo nome e inicie uma conversa direta para tirar dúvidas, combinar estudos e trocar materiais.',login:'Entre na sua conta para acessar as conversas privadas e as demais funções de Comunicação.'},
  {page:'messages',tab:'groups',find:'[data-dm-new-group]',fallback:'.dm-channel-tabs [data-dm-tab="groups"]',title:'Crie um grupo de estudos',body:'Em Comunicação, use o botão Criar grupo, escolha um nome e convide os colegas. É um espaço para organizar trabalhos, discutir questões e estudar em conjunto.',login:'Depois de entrar na conta, use Criar grupo para iniciar uma conversa com seus colegas.'},
  {page:'messages',tab:'global',find:'#dmContacts [data-dmw-global]',fallback:'#dmContacts .dm-global',title:'Participe do chat geral',body:'Na lista de conversas, selecione Chat Geral, logo abaixo de Pesquisar conversas. Esse espaço reúne os estudantes cadastrados para trocar informações, tirar dúvidas e conversar com a turma.',login:'O chat geral fica disponível para estudantes conectados à conta.'},
@@ -90,7 +90,7 @@ const desktopGuestSteps=[
 const mobileGuestSteps=[
  ...mobileSteps.slice(0,12),
  {...guestMessageStep,
-  title:'Comunicação exigem uma conta',
+  title:'Comunicação exige uma conta',
   body:'Para conversar com a turma, participar de grupos e compartilhar materiais, primeiro entre ou cadastre-se. Este é o botão de acesso.'},
  {...guestAIStep,find:'.tz-shell .tz-empty h2',fallback:'.tz-shell .tz-login, .tz-shell .tz-chat',
    title:'IA Tzoul exige login',
@@ -228,6 +228,8 @@ function prep(step){
    if(page()!=='subject')chooseSubject();
    const docs=q('#main .subject-hub-menu [data-action="subjectArea:docs"]');
    if(docs)docs.click();
+  }else if(step.tab==='tests'){
+   if(!q('#main #tests .subject-sim-groups')){chooseSubject();q('#main [data-action="subjectArea:tests"]')?.click();}
   }else chooseSubject();
  }else navigate(step.page);
  // "Chat Geral" é um contato fixo logo abaixo da busca, não uma aba no cabeçalho.

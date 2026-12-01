@@ -26,6 +26,7 @@ function setup(){
  }
  const nav=document.getElementById('nav');
  if(nav){
+  nav.querySelector('[data-page="exams"]')?.remove();
   // Navegação no mesmo alinhamento desde o primeiro quadro.
   // Não remover e reinserir todos os botões ao carregar: isso causava o flick.
   const anchor=nav.querySelector('[data-page="extras"]')||nav.querySelector('[data-page="admin"]')||null;
@@ -34,8 +35,8 @@ function setup(){
    nav.querySelector('[data-page="calendar"]'),
    nav.querySelector('[aria-label="Biblioteca — em breve"]'),
    nav.querySelector('#navBookLibraryAdmin'),
-   nav.querySelector('#navCadernoPreview'),
    nav.querySelector('[data-page="workspace"]'),
+   nav.querySelector('#navCadernoPreview'),
    nav.querySelector('[data-page="messages"]'),
    nav.querySelector('#navVacationReview')
   ].filter(Boolean);
@@ -293,7 +294,7 @@ setTimeout(check,15000);
   }
   return semesters.includes(value)?value:'2026/2';
  }
- const notebookUrl=()=>('./caderno.html?v=20261201-inicio-v1&semester='+
+ const notebookUrl=()=>('./caderno.html?v=20261201-comunicacao-1&semester='+
    encodeURIComponent(selectedSemester()));
  function addStyles(){
   if(document.getElementById(STYLE_ID))return;
