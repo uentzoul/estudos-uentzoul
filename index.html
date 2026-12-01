@@ -5219,7 +5219,7 @@ function render(){
  if(current.page==='books'&&window.PSICO_BOOK_LIBRARY?.isOpen?.()&&document.getElementById('psbReader')){renderNav();return;}
  renderNav();
  if(current.page==='workspace'){
-  if(!document.getElementById('psicoWorkspaceFrame'))$('main').innerHTML='<iframe id="psicoWorkspaceFrame" src="./meu-espaco.html?v=20261201-deck-studio-1" title="Meu Espaço · Docs, Apresentações e Caderno" loading="eager" referrerpolicy="same-origin"></iframe>';
+  if(!document.getElementById('psicoWorkspaceFrame'))$('main').innerHTML='<iframe id="psicoWorkspaceFrame" src="./meu-espaco.html?v=20261201-collab-1" title="Meu Espaço · Docs, Apresentações e Caderno" loading="eager" referrerpolicy="same-origin"></iframe>';
   return;
  }
  if((semester==='2027/1'||semester==='2026/1')&&!['ai','messages','admin','extras','books','audiobooks','exams','test'].includes(current.page)){

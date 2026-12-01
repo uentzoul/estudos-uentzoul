@@ -1413,7 +1413,7 @@ test('Meu Espaço é um lançador e cada editor tem uma biblioteca independente'
  assert.match(library,/Apresentações recentes/);
  assert.match(source,/window\.history\.pushState\(state,'',url\)/);assert.match(source,/window\.addEventListener\('popstate',e=>applyWorkspaceRoute/);assert.match(source,/window\.history\.back\(\)/);
  assert.match(source,/psicoteca_workspace_v1:/,'chave de arquivos existentes preservada');
- assert.match(html,/meu-espaco\.html\?v=20261201-deck-studio-1/);
+ assert.match(html,/meu-espaco\.html\?v=20261201-collab-1/);
  const fn=source.slice(source.indexOf('function libraryResults('),source.indexOf('function previewDoc('));
  const results=vm.runInNewContext(fn+';libraryResults');
  const fixtures=[{id:'d1',kind:'doc',title:'Resumo',updated:1},{id:'s1',kind:'deck',title:'Resumo',updated:9},{id:'d2',kind:'doc',title:'Aula',updated:4}];
@@ -1433,5 +1433,21 @@ test('Apresentações tem abas de ferramentas, miniaturas reais, layouts e hist�
  assert.match(source,/window\.history\.pushState/);
  assert.match(source,/window\.history\.back/);
  assert.match(source,/window\.addEventListener\('popstate'/);
+ assert.doesNotThrow(()=>new vm.Script(source.slice(source.indexOf('<script>')+8,source.lastIndexOf('</script>'))));
+});
+
+test('Compartilhamento privado usa revisões e preserva edições não sobrepostas',()=>{
+ const source=read('meu-espaco.html');
+ assert.match(source,/psico_workspace_files/);
+ assert.match(source,/psico_workspace_invites/);
+ assert.match(source,/\.eq\('revision',revision\)/);
+ assert.match(source,/function wsConflict\(f\)/);
+ assert.match(source,/files\.filter\(f=>!f\._cloud\)/);
+ const start=source.indexOf('function wsMergeScalar('),end=source.indexOf('function wsDraw(',start);
+ const fn=source.slice(start,end);
+ const context={structuredClone,wsSame:(a,b)=>JSON.stringify(a)===JSON.stringify(b),wsCopy:x=>structuredClone(x)};
+ const merge=vm.runInNewContext(fn+';({wsMergeList,wsMergeScalar,wsMergeSlide})',context);
+ assert.deepEqual(Array.from(merge.wsMergeList(['a','b'],['A','b'],['a','B'],merge.wsMergeScalar)),['A','B']);
+ assert.throws(()=>merge.wsMergeList(['a'],['A'],['B'],merge.wsMergeScalar));
  assert.doesNotThrow(()=>new vm.Script(source.slice(source.indexOf('<script>')+8,source.lastIndexOf('</script>'))));
 });
