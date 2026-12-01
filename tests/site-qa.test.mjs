@@ -1411,9 +1411,9 @@ test('Meu Espaço é um lançador e cada editor tem uma biblioteca independente'
  assert.match(library,/Apresentação em branco/);
  assert.match(library,/Documentos recentes/);
  assert.match(library,/Apresentações recentes/);
- assert.match(source,/const kind=active\?\.kind\|\|libraryKind;flush\(\);kind\?library\(kind\):home\(\)/);
+ assert.match(source,/window\.history\.pushState\(state,'',url\)/);assert.match(source,/window\.addEventListener\('popstate',e=>applyWorkspaceRoute/);assert.match(source,/window\.history\.back\(\)/);
  assert.match(source,/psicoteca_workspace_v1:/,'chave de arquivos existentes preservada');
- assert.match(html,/meu-espaco\.html\?v=20261201-bibliotecas-1/);
+ assert.match(html,/meu-espaco\.html\?v=20261201-deck-studio-1/);
  const fn=source.slice(source.indexOf('function libraryResults('),source.indexOf('function previewDoc('));
  const results=vm.runInNewContext(fn+';libraryResults');
  const fixtures=[{id:'d1',kind:'doc',title:'Resumo',updated:1},{id:'s1',kind:'deck',title:'Resumo',updated:9},{id:'d2',kind:'doc',title:'Aula',updated:4}];
@@ -1421,4 +1421,17 @@ test('Meu Espaço é um lançador e cada editor tem uma biblioteca independente'
  assert.deepEqual(Array.from(results(fixtures,'deck','resumo','recent'),x=>x.id),['s1']);
  assert.deepEqual(Array.from(results(fixtures,'doc','RESUMO','name'),x=>x.id),['d1']);
  assert.deepEqual(Array.from(results(fixtures,'doc','','name'),x=>x.id),['d2','d1']);
+});
+
+test('Apresentações tem abas de ferramentas, miniaturas reais, layouts e histórico interno',()=>{
+ const source=read('meu-espaco.html');
+ assert.match(source,/class="editor deck-studio"/);
+ assert.match(source,/data-deck-tab/);
+ assert.match(source,/previewDeck\(\{slides:\[v\]\}\)/);
+ assert.match(source,/function deckLayout\(kind\)/);
+ assert.match(source,/function deckAction\(a\)/);
+ assert.match(source,/window\.history\.pushState/);
+ assert.match(source,/window\.history\.back/);
+ assert.match(source,/window\.addEventListener\('popstate'/);
+ assert.doesNotThrow(()=>new vm.Script(source.slice(source.indexOf('<script>')+8,source.lastIndexOf('</script>'))));
 });
