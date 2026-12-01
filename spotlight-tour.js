@@ -15,8 +15,8 @@ const steps=[
  {page:'calendar',tab:'conteudos',find:'.agenda-daygroup[data-agenda-date="2026-11-16"]',fallback:'.agenda-daygroup, [data-action="agenda-tab:conteudos"]',title:'Conteúdo de cada dia',body:'Confira os assuntos previstos nas aulas e as leituras indicadas nos cronogramas. Quando houver uma revisão correspondente no site, você poderá abri-la por aqui.',tip:'Use “Incluir aulas anteriores” para consultar os registros já passados.'},
  {page:'exams',tab:'ready',find:'.ge-ready-subject .examcard',fallback:'[data-ge-tab="ready"]',title:'Cinco simulados para cada prova',body:'Na aba Simulados prontos, cada disciplina reúne cinco modelos para treinar. Responda às questões, entregue sua tentativa e consulte a correção para descobrir o que precisa revisar.'},
  {page:'exams',tab:'ai',find:'.ge-generator',fallback:'[data-ge-tab="ai"]',title:'Crie seu próprio simulado',body:'Na aba Criar simulado, escolha a disciplina, a dificuldade normal ou difícil, a quantidade de questões e se deseja incluir dissertativas. Depois, acesse a correção e o histórico das suas provas.',tip:'A criação e o compartilhamento de simulados personalizados exigem uma conta conectada.'},
- {page:'messages',tab:'private',find:'#dmUserSearch',fallback:'.dm-channel-tabs [data-dm-tab="private"]',title:'Converse em particular',body:'Na lista de conversas, pesquise um colega pelo nome e inicie uma conversa direta para tirar dúvidas, combinar estudos e trocar materiais.',login:'Entre na sua conta para acessar as conversas privadas e as demais funções de Mensagens.'},
- {page:'messages',tab:'groups',find:'[data-dm-new-group]',fallback:'.dm-channel-tabs [data-dm-tab="groups"]',title:'Crie um grupo de estudos',body:'Em Mensagens, use o botão Criar grupo, escolha um nome e convide os colegas. É um espaço para organizar trabalhos, discutir questões e estudar em conjunto.',login:'Depois de entrar na conta, use Criar grupo para iniciar uma conversa com seus colegas.'},
+ {page:'messages',tab:'private',find:'#dmUserSearch',fallback:'.dm-channel-tabs [data-dm-tab="private"]',title:'Converse em particular',body:'Na lista de conversas, pesquise um colega pelo nome e inicie uma conversa direta para tirar dúvidas, combinar estudos e trocar materiais.',login:'Entre na sua conta para acessar as conversas privadas e as demais funções de Comunicação.'},
+ {page:'messages',tab:'groups',find:'[data-dm-new-group]',fallback:'.dm-channel-tabs [data-dm-tab="groups"]',title:'Crie um grupo de estudos',body:'Em Comunicação, use o botão Criar grupo, escolha um nome e convide os colegas. É um espaço para organizar trabalhos, discutir questões e estudar em conjunto.',login:'Depois de entrar na conta, use Criar grupo para iniciar uma conversa com seus colegas.'},
  {page:'messages',tab:'global',find:'#dmContacts [data-dmw-global]',fallback:'#dmContacts .dm-global',title:'Participe do chat geral',body:'Na lista de conversas, selecione Chat Geral, logo abaixo de Pesquisar conversas. Esse espaço reúne os estudantes cadastrados para trocar informações, tirar dúvidas e conversar com a turma.',login:'O chat geral fica disponível para estudantes conectados à conta.'},
  {page:'messages',tab:'global',find:'[data-dmv-share-open]',fallback:'.dm-composer, .dm-channel-tabs',title:'Compartilhe conteúdos sem sair do chat',body:'Dentro de uma conversa, use o recurso de compartilhamento para encontrar materiais, simulados, podcasts e tópicos já listados no PsicoTeca. Também é possível enviar mensagens, imagens e figurinhas.',tip:'Simulados personalizados são enviados por conversa privada, com convite para o colega acessar.',login:'Depois de entrar na conta e abrir uma conversa, você poderá compartilhar materiais do catálogo diretamente pelo chat.'},
  {page:'ai',find:'.tz-shell .tz-composer',fallback:'.tz-shell .tz-form, .tz-shell .tz-chat',tourScene:'ai-chat',title:'Conheça a IA Tzoul',body:'A IA Tzoul é a assistente de estudos do PsicoTeca. Faça perguntas sobre as disciplinas, peça explicações, resumos, questões, roteiros ou ajuda para interpretar os conteúdos. Você também pode anexar PDFs, documentos e imagens à conversa.',tip:'É preciso estar conectado à conta para enviar mensagens. Confira as informações importantes nos materiais originais e com os professores.'},
@@ -73,9 +73,9 @@ const guestAIStep={
 const guestMessageStep={
  page:'messages',find:'.dm-login-panel [data-account-action="open"]',
  fallback:'.dm-login-panel',baseIndex:10,tourScene:'guest-message',
- title:'Mensagens: entre para conversar',
+ title:'Comunicação: entre para conversar',
  body:'Para enviar mensagens, participar do chat geral, criar grupos e compartilhar materiais com colegas, entre na sua conta ou cadastre-se. O botão Entrar / Cadastrar aparece nesta tela.',
- login:'O chat exige uma conta. Depois de entrar, inicie o tutorial novamente para conhecer todas as funções de Mensagens.'
+ login:'O chat exige uma conta. Depois de entrar, inicie o tutorial novamente para conhecer todas as funções de Comunicação.'
 };
 const desktopGuestSteps=[
  ...steps.slice(0,10).map((s,i)=>({...s,baseIndex:i})),
@@ -90,7 +90,7 @@ const desktopGuestSteps=[
 const mobileGuestSteps=[
  ...mobileSteps.slice(0,12),
  {...guestMessageStep,
-  title:'Mensagens exigem uma conta',
+  title:'Comunicação exigem uma conta',
   body:'Para conversar com a turma, participar de grupos e compartilhar materiais, primeiro entre ou cadastre-se. Este é o botão de acesso.'},
  {...guestAIStep,find:'.tz-shell .tz-empty h2',fallback:'.tz-shell .tz-login, .tz-shell .tz-chat',
    title:'IA Tzoul exige login',
