@@ -171,6 +171,26 @@ def run_case(browser,device,settings,semester):
                 page.evaluate("() => window.PSICO_VACATION_REVIEW.close()")
             except Exception as exc:
                 issues.append("Revisão pública anônima não abriu: "+str(exc)[:300])
+        # Configurações e Ajuda: navegar em todos os semestres e testar o filtro.
+        page.locator('#nav [data-page="settings"]').evaluate("(el) => el.click()")
+        page.locator(".sh-page").wait_for(state="visible",timeout=10000)
+        if page.locator(".sh-page h1").inner_text()!="Configurações":
+            issues.append("Rota de Configurações incorreta")
+        if page.locator('#settingsAdminSlot [data-page="admin"]').count():
+            issues.append("Acesso administrativo exibido a visitante")
+        page.screenshot(path=str(OUT/(prefix+"_settings.png")),full_page=True,timeout=20000)
+        page.locator('#nav [data-page="help"]').evaluate("(el) => el.click()")
+        page.locator("#helpSearch").wait_for(state="visible",timeout=10000)
+        page.locator("#helpSearch").fill("senha")
+        if page.locator(".sh-faq:visible").count()<1 or page.locator(".sh-faq:visible").count()>=page.locator(".sh-faq").count():
+            issues.append("Busca da Ajuda não filtrou as perguntas")
+        page.locator("#helpSearch").fill("xyzqnaoencontrado")
+        if not page.locator("#helpEmpty").is_visible():
+            issues.append("Estado vazio da busca não exibido")
+        page.locator("#helpSearch").fill("")
+        page.screenshot(path=str(OUT/(prefix+"_help.png")),full_page=True,timeout=20000)
+        page.locator('#nav [data-page="home"]').evaluate("(el) => el.click()")
+        page.locator(".course-card").first.wait_for(state="visible",timeout=10000)
         card=page.locator(".course-card button").first
         if card.count():
             try:

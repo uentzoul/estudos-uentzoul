@@ -50,7 +50,9 @@ test('Extras segue o Caderno: celular bloqueado, tablet e PC liberados',()=>{
 test('Extras é acessível a contas conectadas, com TetrisZoul disponível a todas as contas conectadas',()=>{
  assert.match(index,/id="navExtrasGames"/);
  assert.doesNotMatch(index,/id="navExtrasSoon"/);
- assert.ok(index.indexOf('id="navExtrasGames"')<index.indexOf('id="navAdminConfig"'));
+ assert.ok(index.indexOf('id="navExtrasGames"')<index.indexOf('id="navSettings"'));
+ const nav=index.slice(index.indexOf('<nav class="menu" id="nav">'),index.indexOf('</nav>',index.indexOf('<nav class="menu" id="nav">')));
+ assert.doesNotMatch(nav,/data-page="admin"|navAdminConfig/);
  assert.match(index,/case 'extras':body='<div class="psico-extras-embed">/);
  assert.match(page,/id="extrasGate"/);
  assert.match(script,/isAdmin=!role\?\.error&&role\?\.data===true/);
