@@ -517,7 +517,7 @@ test('Celular mostra o Caderno em cinza e bloqueado, enquanto tablet/desktop man
  assert.match(loader,/window\.PSICO_NOTEBOOK_IS_PHONE=isNotebookPhone/);
  assert.match(loader,/button\.disabled=unavailable/);
  assert.match(loader,/button\.classList\.toggle\('nb-phone-locked',phone\)/);
- assert.match(loader,/if\(isNotebookPhone\(\)\)return;/);
+ assert.match(loader,/if\(isNotebookPhone\(\)\)\{if\(renderOnly===true\)return false;return;\}/);
  assert.match(loader,/nb-phone-locked\{opacity:\.52!important/);
  assert.match(loader,/button\.setAttribute\('aria-disabled',String\(unavailable\)\)/);
  assert.match(loader,/Caderno disponível somente em computador ou tablet/);
@@ -1191,7 +1191,7 @@ test('Caderno fica cinza e inacessível para o cargo exclusivo Concursos, sem bl
  assert.match(contest,/if\(onlyContest\(\)&&view==='caderno'\)\{view='inicio';rememberView\(\);\}/,'histórico interno antigo não pode restaurar o Caderno');
  assert.match(contest,/if\(onlyContest\(\)\)return;\s*go\('caderno'\)/,'cliques em ambos os cadernos precisam ser bloqueados');
  assert.match(bootstrap,/#navCadernoPreview,#navConcursoNotebook/,'interceptar acesso antes do carregamento de Concursos');
- assert.match(notebook,/if\(contestLocked\(\)\)\{pendingOpenAfterLogin=false;deactivate\(\);return;\}/,'caderno acadêmico não pode abrir por chamada direta');
+ assert.match(notebook,/if\(contestLocked\(\)\)\{pendingOpenAfterLogin=false;deactivate\(\);return false;\}/,'caderno acadêmico não pode abrir por chamada direta');
  assert.match(notebook,/button\.disabled=unavailable/,'caderno acadêmico respeita acesso e restrição por dispositivo');
  assert.match(contest,/const onlyContest=\(\)=>rights\.concurso&&!rights\.admin/,'administrador continua com acesso');
 });
