@@ -276,3 +276,6 @@ html[data-theme="dark"] #vr-root .vr-material-feedback[data-state="success"]{col
 @media(prefers-reduced-motion:reduce){
  #vr-root .vr-material-button,#vr-root .vr-material-arrow{transition:none!important;transform:none!important}
 }
+
+/* Revisão de Férias não pertence ao ambiente de Concursos. */
+html.pm-concurso-mode #navVacationReview,html.pm-concurso-user #navVacationReview{display:none!important}

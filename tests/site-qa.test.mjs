@@ -166,7 +166,7 @@ test('Linha do tempo colorida mantém todos os semestres e publicação programa
  const pairs={tcc:'#3963c7',familia:'#b46e3d',meta:'#8463b1',grupos:'#2a967d',social:'#ac597f',avaliacao:'#27869e'};
  for(const [subject,color] of Object.entries(pairs))
   assert.ok(review.includes(subject+':[')&&review.includes(color),subject);
- assert.match(review,/const canView=\(sem=semester\)=>sem===1\|\|sem===2\|\|admin\(\)/);
+ assert.match(review,/const canView=\(sem=semester\)=>!contestMode\(\)&&\(sem===1\|\|sem===2\)/);
  assert.doesNotMatch(review,/2026-11-27|SECOND_SEMESTER_RELEASE|Revisão de Férias — em breve/);
  assert.match(review,/data-major/);
  assert.match(review,/--vr-color/);
@@ -448,9 +448,9 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  assert.ok(html.includes(currentCSS),'HTML deve usar a mesma versão dos estilos');
  assert.ok(loader.includes(currentScript),'Carregador não pode depender de uma versão antiga');
  assert.ok(loader.includes(currentCSS),'Estilos do carregador devem ser iguais aos do HTML');
- assert.ok(loader.includes('revisao-ferias.js?v=20261201-psicoteca-identidade-v1'));
-  assert.ok(html.includes('id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261201-psicoteca-identidade-v1" defer'));
-  assert.ok(html.includes('id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261116-static-nav-no-flash-v6"'));
+ assert.ok(loader.includes('revisao-ferias.js?v=20261201-semestres-isolados-v2'));
+  assert.ok(html.includes('id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261201-semestres-isolados-v2" defer'));
+  assert.ok(html.includes('id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261201-semestres-isolados-v2"'));
  assert.match(tour,/dataset\.pmTourPreparing='true'/);
  assert.match(tour,/dataset\.pmTourPreparing='false'/);
  assert.match(tour,/delete document\.documentElement\.dataset\.pmTourPreparing/);
@@ -1538,4 +1538,19 @@ test('Configurações e Ajuda são acessíveis em todos os semestres; painel adm
  assert.match(html,/if\(page==='admin'&&!window\.uentzoulAdminConfig\?\.isAdmin\?\.\(\)\)page='home'/);
  assert.match(html,/if\(current\.page==='admin'&&!window\.uentzoulAdminConfig\?\.isAdmin\?\.\(\)\)current\.page='home'/);
  assert.match(html,/window\.PSICO_SETTINGS_HELP\?\.syncAdmin/);
+});
+
+test('Revisão de Férias não reaproveita conteúdos no terceiro semestre ou em Concursos',()=>{
+ const section=review.slice(review.indexOf('const contestMode='),review.indexOf('function colorFor('));
+ let activeSem='2026/1',contest=false;
+ const ctx={window:{uentzoulCurrentRoute:()=>({semester:activeSem})},document:{documentElement:{classList:{contains:()=>contest}},getElementById:()=>null,querySelector:()=>null},semester:1};
+ vm.runInNewContext(section+';this.api={currSemester,canView}',ctx);
+ for(const [key,n] of [['2026/1',1],['2026/2',2],['2027/1',3],['unknown',0]]){
+  activeSem=key;assert.equal(ctx.api.currSemester(),n);assert.equal(ctx.api.canView(n),n===1||n===2);
+ }
+ contest=true;activeSem='2026/1';assert.equal(ctx.api.currSemester(),0);assert.equal(ctx.api.canView(1),false);
+ assert.match(review,/if\(!visible\|\|!canView\(\)\|\|currSemester\(\)!==semester\)return/);
+ assert.match(review,/if\(contestMode\(\)\)\{deactivate\(\);return;\}/);
+ assert.match(review,/Ainda não há conteúdos de revisão para este semestre/);
+ assert.match(read('revisao-ferias.css'),/html\.pm-concurso-mode #navVacationReview/);
 });

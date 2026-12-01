@@ -171,6 +171,21 @@ def run_case(browser,device,settings,semester):
                 page.evaluate("() => window.PSICO_VACATION_REVIEW.close()")
             except Exception as exc:
                 issues.append("Revisão pública anônima não abriu: "+str(exc)[:300])
+        if semester=="2027/1":
+            page.wait_for_function("Boolean(window.PSICO_VACATION_REVIEW?.show)",timeout=20000)
+            page.locator("#navVacationReview").evaluate("(el) => el.click()")
+            page.locator("#vr-root").wait_for(state="visible",timeout=10000)
+            if page.locator("#vr-root .vr-month,#vr-root .vr-event,#vr-root .vr-hero").count():
+                issues.append("Terceiro semestre exibiu revisão de outro semestre")
+            if not page.locator("#vr-root").get_by_text("Ainda não há conteúdos de revisão para este semestre.").is_visible():
+                issues.append("Estado vazio da revisão ausente")
+            page.evaluate("() => window.PSICO_VACATION_REVIEW.close()")
+            # Simula somente o contexto de navegação, sem acessar conta real de Concursos.
+            page.evaluate("() => document.documentElement.classList.add('pm-concurso-mode')")
+            page.evaluate("() => window.PSICO_VACATION_REVIEW.show()")
+            if page.locator("#vr-root").count() or page.locator("#navVacationReview").is_visible():
+                issues.append("Revisão acadêmica apareceu no contexto de Concursos")
+            page.evaluate("() => document.documentElement.classList.remove('pm-concurso-mode')")
         # Configurações e Ajuda: navegar em todos os semestres e testar o filtro.
         page.locator('#nav [data-page="settings"]').evaluate("(el) => el.click()")
         page.locator(".sh-page").wait_for(state="visible",timeout=10000)

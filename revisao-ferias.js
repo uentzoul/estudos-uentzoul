@@ -34,17 +34,23 @@ let uploadedFiles=[],fileIndex=new Map(),fileLoadError='';
 let navObserver=null,mainObserver=null,monthSequence=0;
 const nav=()=>document.getElementById('nav');
 const main=()=>document.querySelector('.app > .main')||document.querySelector('main.main')||document.querySelector('.main');
-const admin=()=>window.uentzoulAdminConfig?.isAdmin?.()===true;
-const canView=(sem=semester)=>sem===1||sem===2||admin();
+const contestMode=()=>document.documentElement.classList.contains('pm-concurso-mode')||document.documentElement.classList.contains('pm-concurso-user')||document.getElementById('semesterCurrentLabel')?.textContent?.trim()==='Concursos';
+const canView=(sem=semester)=>!contestMode()&&(sem===1||sem===2);
 const client=()=>window.uentzoulAIAuth?.client?.();
 const currSemester=()=>{
+ if(contestMode())return 0;
+ const routeSemester=window.uentzoulCurrentRoute?.()?.semester;
+ if(routeSemester==='2027/1')return 3;
+ if(routeSemester==='2026/1')return 1;
+ if(routeSemester==='2026/2')return 2;
  const el=document.getElementById('semesterCurrent');
  const active=document.querySelector('#semesterDropdown [aria-selected="true"],#semesterDropdown [data-semester].active');
  const value=(active?.getAttribute('data-semester')||active?.textContent||el?.getAttribute('data-semester')||el?.textContent||'').toLowerCase();
  if(/2026\s*\/\s*2|segundo|2\s*[º°o]\s*semestre|semestre\s*2/.test(value))return 2;
  if(/2026\s*\/\s*1|primeiro|1\s*[º°o]\s*semestre|semestre\s*1/.test(value))return 1;
- // Só utilizamos o semestre previamente selecionado, nunca uma data de prova.
- return Number(el?.dataset?.semester)==2?2:1;
+ if(/2027\s*\/\s*1|terceiro|3\s*[º°o]\s*semestre|semestre\s*3/.test(value))return 3;
+ // Semestre desconhecido nunca recebe o acervo do primeiro semestre.
+ return 0;
 };
 function colorFor(subject){
  const meta=SUBJECTS[subject];if(!meta)return '#8791aa';
@@ -127,8 +133,7 @@ function deactivate(){
  document.getElementById('vr-root')?.remove();
 }
 function privateHTML(){
- return '<div class="vr-private"><span class="vr-private-icon" aria-hidden="true">⌁</span><h2>Revisão indisponível</h2>'+
-  '<p>Selecione o primeiro ou o segundo semestre para consultar a linha do tempo.</p></div>';
+ return '<section class="vr-private"><h2>Revisão de Férias</h2><p>Ainda não há conteúdos de revisão para este semestre.</p></section>';
 }
 function hero(){
  const which=semester===1?'Primeiro semestre':'Segundo semestre',count=events.length;
@@ -285,6 +290,7 @@ function eventHTML(e){
 }
 function render(){
  if(!visible)return;
+ if(contestMode()||currSemester()!==semester){deactivate();return;}
  const root=rootElement();if(!root)return;
  setActive(true);
  if(!canView()){root.innerHTML=privateHTML();return;}
@@ -292,6 +298,7 @@ function render(){
  root.innerHTML=hero()+monthsHTML();
 }
 async function load(){
+ if(!visible||!canView()||currSemester()!==semester)return;
  const request=++seq;loading=true;events=[];openedMonth=null;selectedEvent=null;render();
  try{
   const c=client();if(!c)throw new Error('A conta ainda não está conectada.');
@@ -304,7 +311,7 @@ async function load(){
   if(res.error)throw res.error;
   if(materials.error){indexMaterials([]);fileLoadError='Não foi possível consultar os arquivos do acervo agora.';}
   else{indexMaterials(materials.data||[]);fileLoadError='';}
-  if(!visible||request!==seq)return;
+  if(!visible||request!==seq||!canView()||currSemester()!==semester)return;
   events=res.data||[];
   // Inicia com março ou agosto aberto em qualquer tamanho de tela.
   openedMonth=MONTHS[semester][0];
@@ -322,6 +329,7 @@ async function load(){
  }
 }
 async function show(){
+ if(contestMode()){deactivate();return;}
  const selectedSemester=currSemester();
  // Clique repetido não reinicia a revisão nem causa novo carregamento visual.
  if(visible&&semester===selectedSemester&&document.getElementById('vr-root')){
@@ -329,8 +337,8 @@ async function show(){
  }
  const snapshot=document.documentElement.classList.contains('pm-tour-running')&&
   tourCache?.semester===selectedSemester&&Date.now()-tourCache.savedAt<120000?tourCache:null;
- visible=true;semester=selectedSemester;
- openedMonth=snapshot?MONTHS[semester][0]:null;selectedEvent=null;loading=!snapshot;
+ visible=true;semester=selectedSemester;events=[];indexMaterials([]);fileLoadError='';
+ openedMonth=snapshot?MONTHS[semester]?.[0]??null:null;selectedEvent=null;loading=!snapshot&&canView();
  if(snapshot){
   events=snapshot.events.slice();indexMaterials(snapshot.materials);
   fileLoadError=snapshot.fileLoadError;
@@ -338,11 +346,10 @@ async function show(){
  rootElement();setActive(true);
  // Sem render duplicado da tela de carregamento; load() já faz isso.
  if(snapshot)render();
- window.dispatchEvent(new CustomEvent('uentzoul:route',{detail:{page:'vacation',semester:'2026/'+semester}}));
+ window.dispatchEvent(new CustomEvent('uentzoul:route',{detail:{page:'vacation',semester:semester===3?'2027/1':canView()?'2026/'+semester:null}}));
  window.pmMobileDrawer?.close?.();
  if(snapshot){updateNavStatus();return;}
- // Os semestres públicos não dependem da consulta administrativa.
- if(!canView())try{await window.uentzoulAdminConfig?.refresh?.();}catch(_){}
+ // Não há revisão publicada em outros semestres, nem para administradores.
  if(!visible)return;
  updateNavStatus();
  if(!canView()){loading=false;events=[];render();return;}
@@ -412,9 +419,11 @@ function setup(){
  if(m&&!mainObserver){mainObserver=new MutationObserver(()=>{if(visible&&!document.getElementById('vr-root')){rootElement();render();}});mainObserver.observe(m,{childList:true});}
  document.addEventListener('click',event=>{
   if(!visible)return;
-  const el=event.target.closest('#nav [data-page],#subjectNav .sidebtn,#semesterDropdown [data-semester],#semesterCurrent');
+  const el=event.target.closest('#nav [data-page],#subjectNav .sidebtn,#semesterDropdown [data-semester],#semesterDropdown [data-concurso-select],#semesterCurrent');
   if(el&&!event.target.closest('#navVacationReview'))deactivate();
  },true);
+ // Concursos é um contexto independente; nunca sobrepor a interface com revisão acadêmica.
+ window.addEventListener('uentzoul:route',()=>{if(visible&&contestMode())deactivate();});
  window.addEventListener('uentzoul:semester',()=>{
   // A seleção de semestre acontece no núcleo do site; atualiza o menu imediatamente,
   // inclusive se a revisão não estiver aberta.
@@ -423,7 +432,7 @@ function setup(){
  });
  window.addEventListener('uentzoul:auth',()=>{
   updateNavStatus();
-  if(visible){if(!canView()){events=[];loading=false;openedMonth=null;selectedEvent=null;render();}else if(!events.length&&!loading)load();}
+  if(visible){if(contestMode()||currSemester()!==semester){deactivate();return;}if(!canView()){events=[];loading=false;openedMonth=null;selectedEvent=null;render();}else if(!events.length&&!loading)load();}
  });
 }
 window.PSICO_VACATION_REVIEW={show,close:deactivate,refresh:()=>{if(visible&&canView())load();},currentSemester:()=>semester};

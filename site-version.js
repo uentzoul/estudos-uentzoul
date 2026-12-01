@@ -237,13 +237,13 @@ setTimeout(check,15000);
   if(!document.getElementById('pm-vacation-timeline-css')){
    const css=document.createElement('link');
    css.id='pm-vacation-timeline-css';css.rel='stylesheet';
-   css.href='revisao-ferias.css?v=20261116-static-nav-no-flash-v6';
+   css.href='revisao-ferias.css?v=20261201-semestres-isolados-v2';
    document.head.appendChild(css);
   }
   if(!document.getElementById('pm-vacation-timeline-js')){
    const js=document.createElement('script');
    js.id='pm-vacation-timeline-js';
-   js.src='revisao-ferias.js?v=20261201-psicoteca-identidade-v1';
+   js.src='revisao-ferias.js?v=20261201-semestres-isolados-v2';
    js.async=true;document.head.appendChild(js);
   }
  };
