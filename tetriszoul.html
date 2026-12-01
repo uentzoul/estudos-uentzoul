@@ -846,7 +846,7 @@ async function verify(){
   if(!window.supabase?.createClient)throw Error("O serviço de login não carregou. Verifica a conexão.");
   client=window.supabase.createClient(URL_SB,KEY_SB,{auth:{persistSession:true,autoRefreshToken:true}});
   var response=await client.auth.getUser();
-  if(response.error||!response.data?.user?.id)throw Error("Entra primeiro na tua conta do PsicoMoodle.");
+  if(response.error||!response.data?.user?.id)throw Error("Entra primeiro na tua conta do PsicoTeca.");
   uid=response.data.user.id;
   approved=true;gate.hidden=true;app.hidden=false;
   reset();settingsLoad();storedList();requestAnimationFrame(frame);

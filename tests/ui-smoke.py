@@ -38,6 +38,21 @@ def run_case(browser,device,settings,semester):
             page.locator(".course-card").first.wait_for(state="visible",timeout=25000)
         except PlaywrightTimeout:
             issues.append("Cartões de disciplinas não ficaram visíveis após carregar")
+        # Marca: medir o cabeçalho real sem interferir no layout nem nas sessões.
+        brand=page.evaluate("""() => {
+            const visible=e=>e&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0&&getComputedStyle(e).visibility!=='hidden';
+            const box=[...document.querySelectorAll('.mobile-identity,#siteSidebar>.logo')].find(e=>visible(e)&&visible(e.querySelector('.psicoteca-brand-mark')));
+            if(!box)return null;
+            const mark=box.querySelector('.psicoteca-brand-mark'),name=box.querySelector('strong'),svg=mark.querySelector('svg');
+            if(!svg||!name)return null;
+            const m=mark.getBoundingClientRect(),s=svg.getBoundingClientRect(),n=name.getBoundingClientRect(),b=box.getBoundingClientRect();
+            const range=document.createRange();range.selectNodeContents(name);const t=range.getBoundingClientRect();
+            return {name:name.textContent,markWidth:m.width,markHeight:m.height,svgWidth:s.width,svgHeight:s.height,wordLeft:t.left,wordRight:t.right,markRight:m.right,containerRight:b.right,viewport:innerWidth,centerGap:Math.abs((m.top+m.bottom)/2-(n.top+n.bottom)/2)};
+        }""")
+        if not brand:
+            issues.append("Marca PsicoTeca não encontrada no cabeçalho visível")
+        elif brand["name"]!="PsicoTeca" or abs(brand["svgWidth"]-brand["svgHeight"])>1 or brand["wordLeft"]<brand["markRight"]-1 or brand["wordRight"]>min(brand["containerRight"],brand["viewport"])+1:
+            issues.append("Marca cortada, sobreposta ou deformada: "+str(brand))
         # O Caderno permanece na navegação, cinza e sem clique no telefone.
         notebook=page.locator("#navCadernoPreview")
         if notebook.count():

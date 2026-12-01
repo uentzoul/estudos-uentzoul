@@ -5,7 +5,7 @@
  const root=document.getElementById('nbRoot');
  if(!root)return;
  const steps=[
-  {view:'shelf',target:'.nb-shelf-heading',title:'Seus cadernos',body:'Cada disciplina tem um caderno exclusivo. Para salvar e recuperar suas páginas em outro aparelho, você entra com a sua conta do PsicoMoodle.'},
+  {view:'shelf',target:'.nb-shelf-heading',title:'Seus cadernos',body:'Cada disciplina tem um caderno exclusivo. Para salvar e recuperar suas páginas em outro aparelho, você entra com a sua conta do PsicoTeca.'},
   {view:'shelf',target:'.nb-shelf-book',title:'Escolha a matéria',body:'As capas organizam os conteúdos por disciplina. Clique em qualquer uma para abrir suas páginas. Vamos entrar em um caderno de exemplo sem modificar as anotações.'},
   {view:'shelf',target:'[data-nb-import]',title:'Recuperar um caderno salvo',body:'O botão Importar caderno (JSON) abre um arquivo editável que você salvou antes. Ele cria uma nova capa na estante, sem apagar ou substituir o que já está escrito. Textos, cores, datas, desenhos, post-its e páginas continuam editáveis. O PDF não serve para restaurar a edição.'},
   {view:'book',target:'.nb-top-right',title:'Abrir e editar',body:'Uma matéria já preenchida abre em modo de leitura. O botão Editar permite começar a escrever e desenhar. Cadernos retorna à estante.'},

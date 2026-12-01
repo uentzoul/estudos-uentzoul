@@ -51,7 +51,7 @@ function setup(){
   identity.classList.add('pm-home-brand-link');
   identity.setAttribute('role','link');
   identity.setAttribute('tabindex','0');
-  identity.setAttribute('aria-label','Ir para o Início do PsicoMoodle');
+  identity.setAttribute('aria-label','Ir para o Início do PsicoTeca');
   const goHome=()=>{
    const home=document.querySelector('#nav [data-page="home"]');
    if(!home)return;
@@ -106,7 +106,7 @@ function setup(){
  if(!document.getElementById('pm-tutorial-script')){
   const script=document.createElement('script');
   script.id='pm-tutorial-script';
-  script.src='spotlight-tour.js?v=20261116-flicker-fixed-v33';
+  script.src='spotlight-tour.js?v=20261201-psicoteca-identidade-v1';
   script.async=true;
   document.head.appendChild(script);
  }
@@ -242,7 +242,7 @@ setTimeout(check,15000);
   if(!document.getElementById('pm-vacation-timeline-js')){
    const js=document.createElement('script');
    js.id='pm-vacation-timeline-js';
-   js.src='revisao-ferias.js?v=20261116-review-click-stable-v7';
+   js.src='revisao-ferias.js?v=20261201-psicoteca-identidade-v1';
    js.async=true;document.head.appendChild(js);
   }
  };
@@ -293,7 +293,7 @@ setTimeout(check,15000);
   }
   return semesters.includes(value)?value:'2026/2';
  }
- const notebookUrl=()=>('./caderno.html?v=20261123-notebook-log-v1&semester='+
+ const notebookUrl=()=>('./caderno.html?v=20261201-psicoteca-identidade-v1&semester='+
    encodeURIComponent(selectedSemester()));
  function addStyles(){
   if(document.getElementById(STYLE_ID))return;

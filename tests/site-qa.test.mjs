@@ -338,7 +338,7 @@ test('Tutorial de férias cobre os dois semestres e não muda à força para o p
  assert.match(tour,/A revisão do 1º e do 2º semestres está liberada/);
  assert.doesNotMatch(tour,/27\/11|segundo ainda está em preparação|temporaryVacationSemester/);
  assert.match(tour,/currentSemester\?\.\(\)===1\?3:8/);
- assert.match(loader,/spotlight-tour\.js\?v=20261116-flicker-fixed-v33/);
+ assert.match(loader,/spotlight-tour\.js\?v=20261201-psicoteca-identidade-v1/);
  assert.match(vacation,/const MONTHS=\{1:\[3,4,5,6\],2:\[8,9,10,11\]\}/);
 });
 
@@ -439,14 +439,14 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  const tour=read('spotlight-tour.js');
  const vacation=read('revisao-ferias.js');
  const loader=read('site-version.js');
- const currentScript='spotlight-tour.js?v=20261116-flicker-fixed-v33';
+ const currentScript='spotlight-tour.js?v=20261201-psicoteca-identidade-v1';
  const currentCSS='spotlight-tour.css?v=20261115-smooth-mobile-v29';
  assert.ok(html.includes(currentScript),'HTML precisa carregar o tutorial corrigido');
  assert.ok(html.includes(currentCSS),'HTML deve usar a mesma versão dos estilos');
  assert.ok(loader.includes(currentScript),'Carregador não pode depender de uma versão antiga');
  assert.ok(loader.includes(currentCSS),'Estilos do carregador devem ser iguais aos do HTML');
- assert.ok(loader.includes('revisao-ferias.js?v=20261116-review-click-stable-v7'));
-  assert.ok(html.includes('id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261116-review-click-stable-v7" defer'));
+ assert.ok(loader.includes('revisao-ferias.js?v=20261201-psicoteca-identidade-v1'));
+  assert.ok(html.includes('id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261201-psicoteca-identidade-v1" defer'));
   assert.ok(html.includes('id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261116-static-nav-no-flash-v6"'));
  assert.match(tour,/dataset\.pmTourPreparing='true'/);
  assert.match(tour,/dataset\.pmTourPreparing='false'/);
@@ -1322,4 +1322,25 @@ test('Grupos contém 30+ conceitos de Moreno e Rogers conectados ao filme e pres
  assert.match(html,/review-chapter-label/);
  assert.match(html,/review-practice-question/);
  assert.match(html,/review-practice-answer/);
+});
+
+
+test('Identidade PsicoTeca preserva a mesma marca em desktop, celular e favicon',()=>{
+ const name='PsicoTeca';
+ const canonical='M9 5H32C47 5 56 14 56 28C56 42 46 49 32 49H20V59H9Z M21 39C21 31 21 24 25 20C30 15 38 16 44 12V34C35 33 26 35 21 39Z M21 43C27 37 35 35 44 37V40C35 39 27 40 21 43Z';
+ assert.match(html,/<title>PsicoTeca · Psicologia PUCRS<\/title>/);
+ assert.match(html,/document\.title='PsicoTeca · Psicologia PUCRS '/);
+ assert.match(html,/class="brand"><strong>PsicoTeca<\/strong>/);
+ assert.match(html,/class="mobile-heading"><strong>PsicoTeca<\/strong>/);
+ const marks=[...html.matchAll(/<span class="[^"]*psicoteca-brand-mark"[^>]*>(<svg[\s\S]*?<\/svg>)<\/span>/g)];
+ assert.equal(marks.length,3,'desktop, mobile e versão sem JavaScript');
+ for(const mark of marks)assert.ok(mark[1].includes(canonical));
+ const fav=html.match(/rel="icon" type="image\/svg\+xml" href="data:image\/svg\+xml,([^"]+)"/);
+ assert.ok(fav&&decodeURIComponent(fav[1]).includes(canonical));
+ assert.match(html,/psicoteca-brand-mark>svg\{[^}]*width:100%;height:100%/);
+ assert.match(read('caderno.js'),/nb-cover-foot">PSICOTECA/);
+ assert.match(read('extras.html'),/<title>Extras · PsicoTeca<\/title>/);
+ assert.match(read('biblioteca-livros.js'),/PSICOTECA \/ ACERVO DIGITAL/);
+ assert.match(read('spotlight-tour.js'),/TOUR PELA PSICOTECA/);
+ assert.ok(name);
 });
