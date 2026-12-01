@@ -113,7 +113,7 @@ const oauthFlags={google:false,azure:false,manualLinking:false,loaded:false};
 let identityProviders=[],integrationFlags={drive:false,spotify:false},externalConnections=[],connectionMessage='',connectionOwner=null,connectionBusy=false;
 const externalLabels={drive:'Google Drive',spotify:'Spotify'};
 function resetConnections(){identityProviders=[];externalConnections=[];connectionMessage='';connectionOwner=null;}
-function applyAuthFlags(data){if(!data)return false;const next={google:data.google===true,azure:data.azure===true,manualLinking:data.manualLinking!==false,loaded:true};const changed=Object.keys(next).some(k=>oauthFlags[k]!==next[k]);Object.assign(oauthFlags,next);return changed;}
+function applyAuthFlags(data){if(!data)return false;const next={google:data.google===true,azure:data.azure===true,manualLinking:typeof data.manualLinking==='boolean'?data.manualLinking:oauthFlags.manualLinking,loaded:true};const changed=Object.keys(next).some(k=>oauthFlags[k]!==next[k]);Object.assign(oauthFlags,next);return changed;}
 async function loadAuthFlags(client){
  try{const res=await fetch(client.supabaseUrl+'/auth/v1/settings',{headers:{apikey:client.supabaseKey},cache:'no-store'});if(!res.ok)return false;const d=await res.json();return applyAuthFlags({google:d.external?.google,azure:d.external?.azure,manualLinking:d.security_manual_linking_enabled});}catch{return false}
 }
@@ -135,7 +135,7 @@ async function refreshConnections(){
   const result=await invokeConnection('status');
   if(window.uentzoulAIAuth?.user?.()?.id!==uid)return;
   // The Auth endpoint is authoritative for provider flags; manual linking is checked by Auth.
-  if(result.auth)applyAuthFlags({...result.auth,manualLinking:undefined});
+  if(result.auth)applyAuthFlags(result.auth);
   integrationFlags={drive:result.integrations?.drive===true,spotify:result.integrations?.spotify===true};
   externalConnections=Array.isArray(result.connections)?result.connections:[];
  }catch{connectionMessage='Não foi possível consultar as integrações. Atualize a página para tentar novamente.'}
@@ -174,7 +174,7 @@ async function finishIntegration(){
  try{await invokeConnection('finish',{provider:saved.provider,state});await refreshConnections();connectionStatus(externalLabels[saved.provider]+' vinculado à sua conta.');}
  catch(err){connectionStatus(err.message||'Não foi possível vincular a conta.');}
 }
-window.addEventListener('uentzoul:auth',()=>{refreshConnections().then(finishIntegration).catch(()=>{});});
+window.addEventListener?.('uentzoul:auth',()=>{refreshConnections().then(finishIntegration).catch(()=>{});});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ps-integration]');if(!b)return;e.preventDefault();const [action,provider]=b.dataset.psIntegration.split(':');if(['start','disconnect'].includes(action))runIntegration(action,provider);});
 const providers={google:{label:'Google',mark:'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.61l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.1-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.76 7.18l7.73 6C44.43 38 46.98 31.84 46.98 24.55Z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.5 24c0-1.59.27-3.13.76-4.59l-7.7-6.19A23.8 23.8 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78Z"/><path fill="#34A853" d="M24 48c6.48 0 11.92-2.13 15.9-5.8l-7.72-6C30.04 37.64 27.27 38.5 24 38.5c-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/></svg>'},azure:{label:'Microsoft / Outlook',mark:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M13 1h10v10H13z"/><path fill="#00a4ef" d="M1 13h10v10H1z"/><path fill="#ffb900" d="M13 13h10v10H13z"/></svg>'}};
 function homeAccount(){
@@ -210,7 +210,7 @@ function oauthOptions(provider,redirectTo){
  const url=new URL(redirectTo);if(url.origin!==location.origin||url.protocol!=='https:')throw Error('Endereço de retorno inválido.');
  return {redirectTo:url.href, ...(provider==='azure'?{scopes:'email'}:{}),queryParams:{prompt:'select_account'}};
 }
-window.addEventListener('uentzoul:auth',syncHomeAccount);
+window.addEventListener?.('uentzoul:auth',syncHomeAccount);
 
 window.PSICO_SETTINGS_HELP={settings,help,syncAdmin,homeAccount,syncHomeAccount,oauthMarkup,oauthOptions,oauthFlags,loadAuthFlags,refreshConnections,finishIntegration};
 })();
