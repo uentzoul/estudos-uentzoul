@@ -2166,7 +2166,7 @@ html[data-theme="dark"] .tz-library-download{background:#26374c;border-color:#45
 <link rel="stylesheet" href="mobile-header.css?v=20261113-1">
 <link id="pm-mobile-drawer-css" rel="stylesheet" href="mobile-drawer.css?v=20261114-smooth-locked-v18">
 <link id="pm-tutorial-styles" rel="stylesheet" href="spotlight-tour.css?v=20261115-smooth-mobile-v29">
-<link id="pm-podcast-mini-styles" rel="stylesheet" href="podcast-mini.css?v=20261114-podcast-mini-v2">
+<link id="pm-podcast-mini-styles" rel="stylesheet" href="podcast-mini.css?v=20261114-podcast-mini-v2"><link rel="stylesheet" href="podcast-studio.css?v=20261201-studio1">
 <link id="pm-chat-mobile-css" rel="stylesheet" href="chat-mobile-refinement.css?v=20261114-no-emoji-v24">
 <link id="pm-chat-stickers-css" rel="stylesheet" href="chat-stickers.css?v=20261114-stickers-v2">
 <link id="pm-chat-sticker-personal-css" rel="stylesheet" href="chat-sticker-personal.css?v=20261116-pacotes-pessoais-v1">
@@ -4001,7 +4001,7 @@ function podcastPlayerMarkup(){
  return '<div class="ps-audio-shell" id="psAudioShell" hidden>'+
  '<audio id="audioPlayer" preload="none" playsinline aria-label="Reprodutor de podcasts"></audio>'+
  '<div class="ps-audio-heading"><strong>Reprodutor de podcast</strong><span>Reprodução contínua · controle de velocidade</span></div>'+
- '<canvas id="psWaveform" class="ps-wave" height="66" role="img" aria-label="Visualização em ondas do progresso do áudio" title="Clique para avançar ou retroceder na linha do tempo"></canvas>'+
+ '<div class="ps-radial-wrap"><canvas id="psRadialWave" role="img" aria-label="Visualização circular do áudio"></canvas><span class="ps-radial-core" aria-hidden="true">Ψ</span></div><div class="ps-studio-buttons"><button type="button" id="psStudioOpen" disabled>↗ Abrir player e transcrição</button><button type="button" id="psStudioMin">− Minimizar</button></div>'+
  '<input id="psSeek" class="ps-seek" type="range" min="0" max="1000" value="0" aria-label="Linha do tempo do podcast">'+
  '<div class="ps-time"><span id="psElapsed">0:00</span><span id="psDuration">--:--</span></div>'+
  '<div class="ps-audio-actions">'+
@@ -5284,7 +5284,7 @@ function render(){
   return;
  }
  if(current.page==='workspace'){
-  if(!document.getElementById('psicoWorkspaceFrame'))$('main').innerHTML='<iframe id="psicoWorkspaceFrame" src="./meu-espaco.html?v=20261201-retorno-grade-2" title="Meu Espaço · Docs, Apresentações e Caderno" loading="eager" referrerpolicy="same-origin"></iframe>';
+  if(!document.getElementById('psicoWorkspaceFrame'))$('main').innerHTML='<iframe id="psicoWorkspaceFrame" src="./meu-espaco.html?v=20261201-focus1" title="Meu Espaço · Docs, Apresentações, Caderno e Concentração" allow="fullscreen" allowfullscreen loading="eager" referrerpolicy="same-origin"></iframe>';
   return;
  }
  if((semester==='2027/1'||semester==='2026/1')&&!['ai','messages','admin','extras','books','audiobooks','exams','test'].includes(current.page)){
@@ -5408,6 +5408,7 @@ function setupAudio(){
   // Isso evita desmontar a mídia e perder o buffer ao atualizar menus ou mensagens.
   psAudioElement.style.display='none';document.body.appendChild(psAudioElement);
   psAudioElement.addEventListener('error',async()=>{
+   if(psAudioElement.crossOrigin==='anonymous'&&psAudioElement.src.startsWith('https://swseibmqoetnuctxyusj.supabase.co/')){const at=psAudioElement.currentTime||0;psAudioElement.removeAttribute('crossorigin');psAudioElement.load();psAudioElement.addEventListener('loadedmetadata',()=>{if(at<psAudioElement.duration)psAudioElement.currentTime=at},{once:true});psAudioElement.play().catch(()=>psStatus('Use Reproduzir para retomar.'));return;}
    if(!await psCachedFallback())psStatus('Não foi possível carregar este áudio. Confira a conexão e usa Reconectar.');
   });
   psAudioElement.addEventListener('loadedmetadata',()=>{psStatus('Episódio carregado.');psSync();});
@@ -5453,7 +5454,7 @@ async function preparePodcast(k,i,autoplay=false){
  if(!p||!url){psStatus('Este episódio não tem um arquivo de áudio publicado.');return;}
  // A janelinha utiliza este mesmo player e recebe o título do episódio real.
  window.dispatchEvent(new CustomEvent('pm:podcast-selected',{
-  detail:{title:ep.title,subject:k,index:i,subjectName:getSubject(k)?.name||k}
+  detail:{title:ep.title,subject:k,index:i,subjectName:getSubject(k)?.name||k,src:url,key,transcriptUrl:ep.transcriptUrl||ep.transcript||""}
  }));
  const shell=document.getElementById('psAudioShell');if(shell)shell.hidden=false;
  const same=podcastPlayerKey===key&&!!p.src;
@@ -5462,7 +5463,7 @@ async function preparePodcast(k,i,autoplay=false){
  podcastPlayerKey=key;psCurrentSource=url;
  const online=typeof navigator.onLine==='boolean'?navigator.onLine:true;
  if(!online){try{await podcastDBOpening;const blob=sessionPodcastBlobs[key]||await getPodcast(key);if(blob instanceof Blob&&blob.size>=512){activePodcastURL=URL.createObjectURL(blob);p.src=activePodcastURL}else p.src=url;}catch(_){p.src=url;}}
- else p.src=url;
+ else {if(url.startsWith("https://swseibmqoetnuctxyusj.supabase.co/storage/v1/object/public/"))p.crossOrigin="anonymous";else p.removeAttribute("crossorigin");p.src=url;}
  p.playbackRate=psPlaybackRate;
  if(k==='tcc'&&i===1){p.addEventListener('loadedmetadata',()=>{if(podcastPlayerKey===key&&p.currentTime<1)p.currentTime=1;},{once:true});}
  p.load();psSync();psStatus('Abrindo '+ep.title+'…');
@@ -8994,7 +8995,7 @@ window.addEventListener('message',function(event){
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <script id="pm-tutorial-script" src="spotlight-tour.js?v=20261201-comunicacao-1" defer></script>
-<script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261114-podcast-mini-v2" defer></script>
+<script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261201-studio1" defer></script><script src="podcast-studio.js?v=20261201-studio1" defer></script>
 <script src="site-version.js?v=20261201-retorno-grade-2"></script>
 <script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261116-pacotes-pessoais-v1" defer></script>
 
