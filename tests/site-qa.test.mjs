@@ -1762,3 +1762,24 @@ test('Quadro branco preserva os mapas antigos e disponibiliza ferramentas avanç
  align('y');
  assert.equal(objects[0].y,objects[1].y);
 });
+
+
+test('Designer reorganiza os elementos reais sem alterar o conteúdo',()=>{
+ const source=read('meu-espaco.html');
+ assert.match(source,/data-do="designer"/);
+ assert.match(source,/data-ds-apply/);
+ const start=source.indexOf('const dsThemes='),end=source.indexOf('let dsProject=',start);
+ let n=0;
+ const engine=source.slice(start,end).replace(/function dsPlain\(html\)\{[^\n]+\}/,"function dsPlain(html){return String(html).replace(/<[^>]+>/g,'')}");
+ const api=vm.runInNewContext(engine+';({dsThemes,dsCompose,dsAnalyze})',{uid:()=>String(++n),meaningfulHtml:x=>!!String(x||'').trim()});
+ const slide={id:'s1',bg:'#ffffff',objects:[{id:'title',kind:'text',role:'title',html:'Psicologia',x:5,y:5},{id:'body',kind:'text',html:'A cognição influencia o comportamento.',x:5,y:30},{id:'img',kind:'image',src:'data:image/png;base64,AAAA',x:50,y:30}]};
+ const original=JSON.stringify(slide);
+ for(const theme of api.dsThemes)for(let v=0;v<3;v++){
+  const result=api.dsCompose(slide,theme,v);
+  assert.ok(result);
+  assert.deepEqual(Array.from(result.objects.filter(o=>!o._designer),o=>o.id).sort(),['body','img','title']);
+  for(const o of result.objects){assert.ok(o.x>=0&&o.y>=0&&o.x+o.w<=100.001&&o.y+o.h<=100.001);const before=slide.objects.find(x=>x.id===o.id);if(before){assert.equal(o.html,before.html);assert.equal(o.src,before.src)}}
+ }
+ assert.equal(JSON.stringify(slide),original);
+ assert.equal(api.dsAnalyze({objects:[{kind:'shape',id:'user-shape'},{kind:'text',html:'texto'}]}).ok,false);
+});
