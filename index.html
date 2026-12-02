@@ -5796,9 +5796,21 @@ const CONFIRMATION_RETURN_URL=new URL('.',window.location.href).href;
 const recoveryParams=new URLSearchParams(window.location.hash.slice(1));
 const initialRecoveryToken=recoveryParams.get('type')==='recovery'&&!!recoveryParams.get('access_token');
 let recoveryActive=initialRecoveryToken,recoveryReady=false;
-let recoveryLinkError=!!(recoveryParams.get('error')&&recoveryParams.get('error_code'));
+const callbackQuery=new URLSearchParams(window.location.search);
+const callbackError=recoveryParams.get('error_code')||callbackQuery.get('error_code')||'';
+const callbackDescription=recoveryParams.get('error_description')||callbackQuery.get('error_description')||'';
+const hasCallbackError=!!((recoveryParams.get('error')||callbackQuery.get('error'))&&callbackError);
+const oauthCallbackError=hasCallbackError&&(
+ callbackError==='unexpected_failure'||/exchange external code|oauth|provider|identity|consent/i.test(callbackDescription));
+let recoveryLinkError=hasCallbackError&&!oauthCallbackError;
+function clearOAuthErrorUrl(){
+ const u=new URL(location.href);for(const key of ['error','error_code','error_description'])u.searchParams.delete(key);
+ if(/(?:^#|&)(?:error_code|error_description)=/.test(u.hash))u.hash='';
+ history.replaceState(history.state,'',u.pathname+u.search+u.hash);
+}
 if(recoveryActive)modalView='reset-password';
 else if(recoveryLinkError)modalView='recovery-error';
+else if(oauthCallbackError)modalView='oauth-error';
 function clearRecoveryUrl(){
  if(/(?:^#|&)(?:access_token|refresh_token|error_code|error_description)=/.test(location.hash)){
   history.replaceState(history.state,'',location.pathname+location.search);
@@ -5872,6 +5884,11 @@ function renderModal(){
   body.innerHTML='<div class="profile-recovery-view"><p class="profile-form-note" role="status">Se existir uma conta com esse e-mail, o link de recuperação será enviado. Verifique também a pasta de spam.</p>'+
    '<button type="button" class="profile-secondary" data-account-action="forgot-password-view">Tentar outro e-mail</button>'+
    '<button type="button" class="profile-secondary" data-account-action="login-view">Voltar ao login</button></div>';return;
+ }
+ if(modalView==='oauth-error'){
+  if(heading)heading.textContent='Conexão não concluída';
+  if(subtitle)subtitle.textContent='Autenticação com provedor externo';
+  body.innerHTML='<div class="profile-recovery-view"><p class="profile-form-note" role="alert">Não foi possível concluir a conexão com o provedor externo. Sua senha da PsicoTeca não precisa ser alterada. Feche esta mensagem e tente vincular novamente nas configurações da conta.</p><button type="button" class="profile-secondary" data-account-action="close">Fechar</button></div>';return;
  }
  if(modalView==='recovery-error'){
   body.innerHTML='<div class="profile-recovery-view"><p class="profile-form-note" role="alert">Este link de recuperação é inválido, expirou ou já foi utilizado. Solicite um novo para continuar.</p>'+
@@ -5977,6 +5994,7 @@ async function initCloud(){
     if(data?.session?.user){recoveryReady=true;clearRecoveryUrl();showModal('reset-password')}
     else{recoveryActive=false;recoveryLinkError=true;clearRecoveryUrl();showModal('recovery-error')}
    }else if(recoveryLinkError){clearRecoveryUrl();showModal('recovery-error')}
+   else if(oauthCallbackError){clearOAuthErrorUrl();if(data?.session?.user)await enterCloud(data.session.user);showModal('oauth-error')}
    else if(data?.session?.user)await enterCloud(data.session.user);
   }catch(err){
    cloudError=err?.message||'Falha ao inicializar a conta online.';
