@@ -1696,7 +1696,9 @@ test('Templates ficam exclusivamente dentro do editor de apresentações',()=>{
  assert.doesNotMatch(library,/Galeria de templates|data-pt-open/);
  assert.match(source,/\['templates','Templates'\]/);
  assert.match(source,/id="ptEditorPanel"/);
- assert.match(source,/data-pt-external/);
+ assert.match(source,/data-pt-use/);
+ assert.doesNotMatch(source,/PowerPoint gratuitos|data-pt-external=/);
+ assert.match(source,/const ptCurated=/);
  assert.doesNotMatch(source,/Baixar PPTX/);
  const workflow=read('.github/workflows/pages.yml');
  assert.match(workflow,/meu-espaco\\\.html/);
