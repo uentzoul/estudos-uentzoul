@@ -1805,3 +1805,25 @@ test('Alias efb é reconhecido somente ao entrar, sem senha no código',()=>{
  assert.match(html,/signInWithPassword\(\{email:email\.toLowerCase\(\)==='efb'\?'efb@psicoteca-test\.invalid':email,password\}\)/);
  assert.match(html,/signUp\(\{email,password/);
 });
+
+test('Concentração oferece três faixas de jazz e três lo-fi com créditos, loop e carregamento sob demanda',()=>{
+ const source=read('concentracao.html'),workspace=read('meu-espaco.html');
+ const start=source.indexOf('const sounds='),end=source.indexOf('const durations=',start);
+ const {sounds,directSound}=vm.runInNewContext(source.slice(start,end)+';({sounds,directSound})');
+ assert.equal(sounds.length,12);
+ assert.equal(new Set(sounds.map(s=>s.id)).size,12);
+ for(const group of ['Jazz','Lo-fi']){
+  const music=sounds.filter(s=>s.group===group);
+  assert.equal(music.length,3);
+  for(const item of music){
+   assert.ok(item.title&&item.author&&item.file);
+   assert.ok(['CC BY 3.0','CC BY 4.0'].includes(item.license));
+   assert.ok(directSound(item).startsWith('https://upload.wikimedia.org/wikipedia/commons/'));
+   assert.ok(directSound(item).endsWith('.mp3'));
+  }
+ }
+ assert.ok(source.includes('audio.loop=true'));
+ assert.ok(source.includes('sounds.filter(item=>!item.group)'));
+ assert.ok(source.includes("soundGroups.get(item.group||'Sons ambientes')"));
+ assert.ok(workspace.includes('concentracao.html?v=20261202-music6'));
+});
