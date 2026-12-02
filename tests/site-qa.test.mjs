@@ -1653,3 +1653,24 @@ test('Primeiro semestre usa a interface comum em todas as áreas e preserva seus
   }
  }
 });
+
+
+test('Compartilhamento em lote envia convites distintos para o mesmo arquivo',async()=>{
+ const source=read('meu-espaco.html');
+ assert.match(source,/type="checkbox" data-ws-recipient/);
+ assert.match(source,/id="wsInviteSearch"/);
+ const code=source.slice(source.indexOf('async function wsSendInvite(){'),source.indexOf('async function wsRemove('));
+ assert.ok(code.startsWith('async function wsSendInvite(){'));
+ const file={id:'shared',kind:'doc',title:'Resumo',_cloud:true,_owner:'owner'};
+ const boxes=[{checked:true,value:'p1'},{checked:true,value:'p2'},{checked:true,value:'p1'},{checked:false,value:'p3'},{checked:true,value:'owner'}];
+ const helper=source.slice(source.indexOf('function wsSelectedRecipients('),source.indexOf('function wsInviteRefresh('));
+ const calls=[],messages=[];
+ const ctx={wsDialogFile:file,active:file,owner:'owner',account:()=> 'owner',wsInviteRows:()=>boxes,wsInviteSending:false,wsInviteRefresh(){},wsClient:()=>({from:table=>({insert:async rows=>{calls.push({table,rows});return {error:null}}})}),WS_INVITES:'psico_workspace_invites',toast:s=>messages.push(s),wsShare:async()=>{}};
+ const send=vm.runInNewContext(helper+code+'\nwsSendInvite',ctx);
+ await send();
+ assert.equal(calls.length,1);
+ assert.equal(calls[0].table,'psico_workspace_invites');
+ assert.deepEqual(JSON.parse(JSON.stringify(calls[0].rows)),['p1','p2'].map(recipient_id=>({file_id:'shared',recipient_id,title:'Resumo',kind:'doc'})));
+ assert.match(messages[0],/2 convites enviados/);
+ assert.equal(ctx.wsInviteSending,false);
+});
