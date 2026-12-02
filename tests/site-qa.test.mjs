@@ -1722,3 +1722,15 @@ test('Apresentações tem layouts vazios editáveis e menu de contexto de slides
  assert.ok(api.deckIsBlank(title));
  assert.equal(api.deckLayout('body',{bg:'#172638'}).objects[0].color,'#f5f5f5');
 });
+
+
+test('A galeria contém designs distintos, sem multiplicação por títulos ou cores',()=>{
+ const source=read('meu-espaco.html');
+ assert.doesNotMatch(source,/const ptUses=|const ptStyles=|ptUses\.flatMap/);
+ const start=source.indexOf('const ptCurated='),end=source.indexOf('let ptMode=',start);
+ let n=0;
+ const decks=vm.runInNewContext(source.slice(start,end)+';ptCatalog.map(ptDeck)',{uid:()=>String(++n),escape:s=>String(s)});
+ const fingerprints=decks.map(d=>JSON.stringify(d.slides[0].objects.map(o=>[o.kind,o.x,o.y,o.w,o.h,o.size,o.geometry||'',o.font||'',o.align||''])));
+ assert.equal(decks.length,12);
+ assert.equal(new Set(fingerprints).size,decks.length);
+});
