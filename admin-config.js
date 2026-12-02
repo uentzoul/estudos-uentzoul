@@ -132,17 +132,17 @@ function guestOnlineMarkup(){
  const guests=guestOnlineCount===null?'—':String(guestOnlineCount);
  const total=onlineTotalCount();
  return '<div class="admin-online-overview" aria-label="Resumo dos acessos ativos">'+
-   '<section class="admin-online-stat admin-online-guests" aria-label="Visitantes sem login online">'+
-   '<div class="admin-online-label"><span class="admin-online-pulse" aria-hidden="true"></span><strong>VISITANTES ANÔNIMOS</strong></div>'+
-   '<div class="admin-online-big" id="adminLogGuestCount">'+guests+'</div>'+
-   '<p>Sem login · atividade nos últimos 2 minutos</p>'+
-   '<small id="adminLogGuestState">'+esc(guestCountError||'Somente quantidade, sem identificação')+'</small></section>'+
+   '<section class="admin-online-stat admin-online-total" aria-label="Total de visitantes online">'+
+   '<div class="admin-online-label"><span class="admin-online-pulse" aria-hidden="true"></span><strong>TOTAL ONLINE</strong></div>'+
+   '<div class="admin-online-big" id="adminLogTotalCount">'+(total===null?'—':total)+'</div>'+
+   '<p>Contas logadas + visitantes anônimos · atividade nos últimos 2 minutos</p></section>'+
    '<section class="admin-online-stat"><span class="admin-online-label">CONTAS LOGADAS</span>'+
    '<strong class="admin-online-number" id="adminLogAccountCount">'+accounts+'</strong>'+
    '<p>Usuários identificados ativos</p></section>'+
-   '<section class="admin-online-stat"><span class="admin-online-label">TOTAL ONLINE</span>'+
-   '<strong class="admin-online-number" id="adminLogTotalCount">'+(total===null?'—':total)+'</strong>'+
-   '<p>Contas e sessões anônimas</p></section></div>';
+   '<section class="admin-online-stat"><span class="admin-online-label">VISITANTES ANÔNIMOS</span>'+
+   '<strong class="admin-online-number" id="adminLogGuestCount">'+guests+'</strong>'+
+   '<p>Sem login · atividade nos últimos 2 minutos</p>'+
+   '<small id="adminLogGuestState">'+esc(guestCountError||'Somente quantidade, sem identificação')+'</small></section></div>';
 }
 
 async function loadPresence(){

@@ -1787,3 +1787,21 @@ test('Designer reorganiza os elementos reais sem alterar o conteúdo',()=>{
  assert.equal(JSON.stringify(slide),original);
  assert.equal(api.dsAnalyze({objects:[{kind:'shape',id:'user-shape'},{kind:'text',html:'texto'}]}).ok,false);
 });
+
+test('LOG destaca total online e exibe as parcelas em cartões neutros',()=>{
+ const source=read('admin-config.js'),style=read('admin-config.css');
+ const start=source.indexOf('function guestOnlineMarkup(){'),end=source.indexOf('async function loadPresence()',start);
+ const ctx={onlineAccountsCount:()=>3,guestOnlineCount:2,onlineTotalCount:()=>5,guestCountError:'',esc:s=>s};
+ const markup=vm.runInNewContext(source.slice(start,end)+';guestOnlineMarkup()',ctx);
+ assert.match(markup,/admin-online-stat admin-online-total[\s\S]*?TOTAL ONLINE[\s\S]*?id="adminLogTotalCount">5</);
+ assert.match(markup,/id="adminLogAccountCount">3</);
+ assert.match(markup,/id="adminLogGuestCount">2</);
+ assert.equal((markup.match(/admin-online-stat admin-online-total/g)||[]).length,1);
+ assert.ok(markup.indexOf('TOTAL ONLINE')<markup.indexOf('CONTAS LOGADAS')&&markup.indexOf('CONTAS LOGADAS')<markup.indexOf('VISITANTES ANÔNIMOS'));
+ assert.match(style,/\.admin-online-total\{\s*grid-column:1\/-1/);
+});
+test('Alias efb é reconhecido somente ao entrar, sem senha no código',()=>{
+ assert.match(html,/type="\$\{modalView==='register'\?'email':'text'\}"/);
+ assert.match(html,/signInWithPassword\(\{email:email\.toLowerCase\(\)==='efb'\?'efb@psicoteca-test\.invalid':email,password\}\)/);
+ assert.match(html,/signUp\(\{email,password/);
+});
