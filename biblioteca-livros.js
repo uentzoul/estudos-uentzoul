@@ -37,7 +37,7 @@ const BOOKS=[
 const allBooks=()=>BOOKS.concat(window.PSICO_BOOK_UPLOAD?.books?.()||[]);
 const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const allowed=()=>true;
+const allowed=()=>window.PSICO_ACADEMIC_ACCESS?.verified?.()===true;
 const isAdmin=()=>Boolean(window.uentzoulAdminConfig?.isAdmin?.()&&window.uentzoulAIAuth?.user?.()?.id);
 const user=()=>window.uentzoulAIAuth?.user?.()?.id||'';
 const client=()=>window.uentzoulAIAuth?.client?.();
@@ -324,7 +324,7 @@ function reader(){
  '</section>';
 }
 function render(){
- if(!allowed())return '<section class="panel"><h2>Entre na conta para abrir a Biblioteca.</h2></section>';
+ if(!allowed())return '<section class="panel"><h2>Acesso acadêmico necessário</h2><button type="button" data-account-action="'+(window.uentzoulAIAuth?.user?.()?'link-azure':'oauth-azure')+'" data-academic-connect>Vincular Outlook institucional</button><p id="academicAccessStatus" role="status"></p></section>';
  if(lastUserId!==user()){lastUserId=user();closeBook(true);activeShelf='home';query='';}
  if(activeShelf==='audio')activeShelf='home';
  if(activeShelf==='upload'&&!isAdmin())activeShelf='home';
