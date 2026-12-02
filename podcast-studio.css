@@ -80,11 +80,13 @@ html.pst-ready #main .episodeunit .donecontrol:focus-within{outline:2px solid va
  .pst-studio .pst-cue small{font-size:10px;margin-bottom:3px}
  .pst-studio .pst-cue[data-voice="unknown"] small{display:none}
  .pst-studio.pst-reading .pst-cue span{font-weight:500}
- .pst-studio.pst-playing .pst-disc{animation:pstMobileDiscSpin 24s linear infinite}
+  .pst-studio .pst-disc{animation:pstMobileDiscSpin 24s linear infinite;animation-play-state:paused;will-change:transform;transform-origin:center}
+ .pst-studio.pst-playing .pst-disc{animation-play-state:running}
+ .pst-studio .pst-art canvas{contain:paint;pointer-events:none}
  .pst-studio .pst-empty{padding:8px 0}
  .pst-studio .pst-empty strong{font-size:16px}
  .pst-studio .pst-empty p{font-size:13px;margin:6px 0}
 }
 @media(max-width:360px){.pst-studio .pst-layout{padding-left:12px;padding-right:12px}.pst-studio .pst-controls{gap:8px}}
 @keyframes pstMobileDiscSpin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.pst-studio.pst-playing .pst-disc{animation:none}}
+@media(prefers-reduced-motion:reduce){.pst-studio .pst-disc{animation:none;will-change:auto}}

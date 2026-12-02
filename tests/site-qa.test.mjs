@@ -1839,9 +1839,30 @@ test('Podcast mobile mantém player e transcrição, com opções secundárias r
  assert.ok(css.includes('.pst-studio .pst-transcript-actions{display:none}'));
  assert.ok(css.includes('.pst-studio.pst-options-open .pst-transcript-actions{display:flex'));
  assert.ok(css.includes('.pst-studio.pst-has-cues #pstTranscriptState{display:none}'));
- assert.ok(css.includes('.pst-studio.pst-playing .pst-disc{animation:pstMobileDiscSpin'));
+ assert.ok(css.includes('.pst-studio.pst-playing .pst-disc{animation-play-state:running}'));
  assert.ok(css.includes('.pst-studio .pst-cues{flex:1;min-height:0;max-height:none'));
- assert.ok(html.includes('podcast-studio.css?v=20261202-mobile-clean'));
- assert.ok(html.includes('podcast-studio.js?v=20261202-mobile-clean'));
+ assert.ok(html.includes('podcast-studio.css?v=20261202-smooth-wave'));
+ assert.ok(html.includes('podcast-studio.js?v=20261202-smooth-wave'));
+ assert.doesNotThrow(()=>new vm.Script(studio));
+});
+
+test('Espectro do podcast interpola amplitudes e reduz custo no celular',()=>{
+ const studio=read('podcast-studio.js');
+ const start=studio.indexOf('function smoothWave('),end=studio.indexOf('function waveState(',start);
+ const {smoothWave,interpolatedPeak}=vm.runInNewContext(studio.slice(start,end)+';({smoothWave,interpolatedPeak})');
+ const first=smoothWave(0,1,16.7);
+ assert.ok(first>0&&first<.3);
+ assert.ok(smoothWave(first,1,16.7)>first);
+ assert.ok(smoothWave(1,0,16.7)>.8);
+ assert.ok(Math.abs(smoothWave(smoothWave(0,1,16.7),1,16.7)-smoothWave(0,1,33.4))<1e-9);
+ assert.equal(interpolatedPeak({step:1,values:[0,1,0]},.5),.5);
+ assert.equal(interpolatedPeak({step:1,values:[0,1,0]},1.5),.5);
+ assert.equal(interpolatedPeak({step:1,values:[0,1]},10),1);
+ assert.ok(studio.includes('compactWave.matches?56:96'));
+ assert.ok(studio.includes("const cv=dialog?.open?q('#pstSpectrum'):q('#psRadialWave')"));
+ assert.ok(studio.includes('now-lastSample>=30'));
+ assert.ok(studio.includes('if(document.hidden)return'));
+ assert.ok(studio.includes('if(el&&el.textContent!==String(value))'));
+ assert.ok(!studio.includes('now-lastDraw>32'));
  assert.doesNotThrow(()=>new vm.Script(studio));
 });
