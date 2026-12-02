@@ -1459,7 +1459,7 @@ test('Compartilhamento privado usa revisões e preserva edições não sobrepost
  assert.match(source,/psico_workspace_invites/);
  assert.match(source,/\.eq\('revision',revision\)/);
  assert.match(source,/function wsConflict\(f\)/);
- assert.match(source,/files\.filter\(f=>!f\._cloud\)/);
+ assert.match(source,/files\.filter\(f=>!f\._cloud&&!f\._draft\)/);
  const start=source.indexOf('function wsMergeScalar('),end=source.indexOf('function wsDraw(',start);
  const fn=source.slice(start,end);
  const context={structuredClone,wsSame:(a,b)=>JSON.stringify(a)===JSON.stringify(b),wsCopy:x=>structuredClone(x)};
@@ -1590,4 +1590,22 @@ test('Podcast abre diretamente e usa o histórico para voltar à lista sem inter
  const context={window:{addEventListener(){}},document:{readyState:'loading',addEventListener(){}},matchMedia:()=>({matches:false})};
  vm.runInNewContext(studio,context);
  assert.equal(typeof context.window.PsicoPodcastStudio.handlePopState,'function');
+});
+
+test('Docs e Apresentações só persistem rascunhos com conteúdo ou título',()=>{
+ const source=read('meu-espaco.html');
+ assert.match(source,/f\._draft=true;files\.unshift\(f\);open\(f\.id\)/);
+ assert.match(source,/function hasDraftContent\(f\)/);
+ assert.match(source,/function localFiles\(\)\{return files\.filter\(f=>!f\._cloud&&!f\._draft\)\}/);
+ assert.match(source,/if\(draft&&hasDraftContent\(draft\)\)delete draft\._draft/);
+ assert.match(source,/files=v\.filter\(f=>!isLegacyBlank\(f\)\)/);
+ assert.doesNotThrow(()=>new vm.Script(source.slice(source.indexOf('<script>')+8,source.lastIndexOf('</script>'))));
+});
+test('O espectro não altera a saída de áudio e aceita amplitudes calculadas da gravação',()=>{
+ const studio=read('podcast-studio.js');
+ assert.match(studio,/candidate\.addEventListener\('addtrack',connect\)/);
+ assert.match(studio,/silentGain\.gain\.value=0/);
+ assert.match(studio,/\.peaks\.json/);
+ assert.match(studio,/Animação de reprodução · análise de áudio indisponível/);
+ assert.doesNotThrow(()=>new vm.Script(studio));
 });
