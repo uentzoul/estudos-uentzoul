@@ -90,6 +90,8 @@ jobs:
           Path('site-version.txt').write_text(build + '\n', encoding='utf-8')
           print('Publicando versão', build)
           PY
+      - name: Preparar coleção PPTX no próprio domínio
+        run: python3 scripts/prepare-pptx-templates.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
