@@ -300,7 +300,7 @@ setTimeout(check,15000);
   if(document.getElementById(STYLE_ID))return;
   const css=document.createElement('style');css.id=STYLE_ID;
   css.textContent=
-   '#nav #navCadernoPreview{display:flex;align-items:center;gap:9px;min-width:0;position:relative;cursor:pointer;}'+
+   '#nav #navCadernoPreview{display:none!important;visibility:hidden!important;}'+
    '#nav .nb-preview-label{margin-left:auto;font-size:9px;font-weight:800;letter-spacing:.2px;white-space:nowrap;padding:3px 6px;border-radius:6px;color:#8067b6;background:#ece5f8;}'+
    '#navUpcomingFloatingTip{display:none!important}#nav #navCadernoPreview.active{background:color-mix(in srgb,#7964b9 14%,var(--paper));border-color:color-mix(in srgb,#7964b9 36%,transparent)}'+
    '#nav #navCadernoPreview:disabled{opacity:1!important;pointer-events:none;cursor:not-allowed;transform:none!important}'+
@@ -418,10 +418,11 @@ setTimeout(check,15000);
   const allowed=loggedIn()&&!locked;
   if(locked&&previewOpen)deactivate();
   if(previewOpen)fitNotebookHeight();
-  // O item aparece desde o primeiro instante; visitas sem conta abrem o login.
-  button.hidden=false;
-  if(button.style.display)button.style.removeProperty('display');
-  if(button.style.visibility)button.style.removeProperty('visibility');
+  // Controle legado apenas para restauração interna; nunca exibir na navegação.
+  button.hidden=true;
+  button.style.setProperty('display','none','important');
+  button.style.setProperty('visibility','hidden','important');
+  button.tabIndex=-1;
   button.disabled=unavailable;
   button.classList.toggle('nb-phone-locked',phone);
   button.classList.toggle('nb-contest-locked',locked);
@@ -432,7 +433,7 @@ setTimeout(check,15000);
     'Caderno: entre ou crie uma conta para salvar anotações';
   if(button.getAttribute('aria-label')!==label)button.setAttribute('aria-label',label);
   if(button.getAttribute('aria-disabled')!==String(unavailable))button.setAttribute('aria-disabled',String(unavailable));
-  if(button.hasAttribute('aria-hidden'))button.removeAttribute('aria-hidden');
+  if(button.getAttribute('aria-hidden')!=='true')button.setAttribute('aria-hidden','true');
   const title=locked?'Caderno indisponível para contas de Concursos':
     phone?'Caderno disponível somente em computador ou tablet':
     allowed?'Caderno · minhas anotações':'Caderno · entre ou crie sua conta';

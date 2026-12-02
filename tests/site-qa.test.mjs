@@ -489,11 +489,13 @@ test('Caderno abre para contas registradas e mantém anotações privadas',()=>{
  const styles=read('caderno.css');
  assert.match(loader,/navCadernoPreview/);
  assert.match(loader,/const loggedIn=\(\)=>!!account\(\)/);
- assert.match(loader,/button\.hidden=false/,'botão fica visível para visitantes desde a abertura');
+ assert.match(loader,/button\.hidden=true/,'controle legado fica oculto também após sincronização');
+ assert.match(loader,/button\.style\.setProperty\('display','none','important'\)/);
+ assert.doesNotMatch(loader,/button\.hidden=false/);
  assert.match(loader,/button\.disabled=unavailable/,'botão desativado no celular ou para cargo exclusivo Concursos');
  assert.match(loader,/if\(!loggedIn\(\)\)\{/,'acesso solicita conta quando não autenticado');
  const siteMarkup=read('index.html');
- assert.match(siteMarkup,/id="navCadernoPreview"\s+aria-label="Caderno/,'botão público desde o primeiro paint');
+ assert.match(siteMarkup,/id="navCadernoPreview" hidden aria-hidden="true" tabindex="-1" style="display:none!important"/,'atalho legado invisível desde o primeiro paint');
   assert.doesNotMatch(siteMarkup,/id="navCadernoPreview"\s+disabled/,'visitantes podem clicar para entrar ou cadastrar');
   assert.doesNotMatch(siteMarkup,/<span class="nav-label">Caderno<\/span><span class="nb-preview-label">Em breve<\/span>/);
  assert.doesNotMatch(siteMarkup,/id="navCadernoPreview"\s+style="visibility:hidden"/);
@@ -513,7 +515,7 @@ test('Caderno abre para contas registradas e mantém anotações privadas',()=>{
 });
 
 
-test('Celular mostra o Caderno em cinza e bloqueado, enquanto tablet/desktop mantêm acesso',()=>{
+test('Caderno não aparece na barra lateral; restrições internas de acesso são preservadas',()=>{
  const loader=read('site-version.js'),app=read('caderno.js'),site=read('index.html');
  assert.match(loader,/window\.PSICO_NOTEBOOK_IS_PHONE=isNotebookPhone/);
  assert.match(loader,/button\.disabled=unavailable/);
@@ -524,7 +526,9 @@ test('Celular mostra o Caderno em cinza e bloqueado, enquanto tablet/desktop man
  assert.match(loader,/Caderno disponível somente em computador ou tablet/);
  assert.match(app,/if\(isNotebookPhone\(\)\)\{/);
  assert.match(app,/Caderno indisponível no celular/);
- assert.match(site,/#nav #navCadernoPreview\.nb-phone-locked:disabled\{opacity:\.52!important/);
+ assert.match(site,/#siteSidebar #nav #navCadernoPreview\{display:none!important;visibility:hidden!important\}/);
+ assert.match(loader,/button\.hidden=true/);
+ assert.match(loader,/button\.setAttribute\('aria-hidden','true'\)/);
 });
 
 test('Tutorial do Caderno apresenta ferramentas sem escrever nas notas',()=>{
