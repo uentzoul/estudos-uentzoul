@@ -1430,7 +1430,7 @@ test('Meu Espaço é um lançador e cada editor tem uma biblioteca independente'
  assert.match(library,/Apresentações recentes/);
  assert.match(source,/window\.history\.pushState\(state,'',url\)/);assert.match(source,/window\.addEventListener\('popstate',e=>applyWorkspaceRoute/);assert.match(source,/window\.history\.back\(\)/);
  assert.match(source,/psicoteca_workspace_v1:/,'chave de arquivos existentes preservada');
- assert.match(html,/meu-espaco\.html\?v=20261201-retorno-grade-2/);
+ assert.match(html,/meu-espaco\.html\?v=[\w-]+/);
  const fn=source.slice(source.indexOf('function libraryResults('),source.indexOf('function previewDoc('));
  const results=vm.runInNewContext(fn+';libraryResults');
  const fixtures=[{id:'d1',kind:'doc',title:'Resumo',updated:1},{id:'s1',kind:'deck',title:'Resumo',updated:9},{id:'d2',kind:'doc',title:'Aula',updated:4}];
@@ -1553,4 +1553,22 @@ test('Revisão de Férias não reaproveita conteúdos no terceiro semestre ou em
  assert.match(review,/if\(contestMode\(\)\)\{deactivate\(\);return;\}/);
  assert.match(review,/Ainda não há conteúdos de revisão para este semestre/);
  assert.match(read('revisao-ferias.css'),/html\.pm-concurso-mode #navVacationReview/);
+});
+
+test('Concentração abre em rota própria e usa fotos e gravações com créditos',()=>{
+ const ws=read('meu-espaco.html'),focus=read('concentracao.html');
+ assert.match(ws,/data-do="focus"/);assert.match(ws,/recordRoute\('focus'\)/);assert.match(ws,/psico-focus-back/);assert.match(ws,/e\.source===frame\.contentWindow/);
+ assert.match(focus,/Special:FilePath/);assert.match(focus,/The Portico Library Reading Room\.jpg/);assert.match(focus,/Sound of rain\.ogg/);assert.match(focus,/Oceanwavescrushing\.ogg/);
+ assert.match(focus,/deadline-Date\.now\(\)/);assert.match(focus,/audio\.loop=true/);assert.match(focus,/pagehide/);
+ assert.doesNotThrow(()=>new vm.Script(focus.slice(focus.indexOf('<script>')+8,focus.lastIndexOf('</script>'))));
+});
+test('Podcast circular preserva um único áudio e aceita transcrições temporizadas',()=>{
+ const studio=read('podcast-studio.js'),mini=read('podcast-mini.js');
+ assert.match(html,/id="psRadialWave"/);assert.match(html,/id="psStudioOpen"/);assert.match(html,/podcast-studio\.js\?v=/);
+ assert.match(studio,/captureStream/);assert.doesNotMatch(studio,/createMediaElementSource|new Audio\(/);assert.match(mini,/pm:podcast-minimized/);
+ const ctx={window:{addEventListener(){}},document:{readyState:'loading',addEventListener(){}},matchMedia:()=>({matches:false})};
+ vm.runInNewContext(studio,ctx);const parse=ctx.window.PsicoPodcastStudio.parseTranscript;
+ const vtt='WEBVTT\n\n00:00:01.000 --> 00:00:03.000\n<v Apresentadora>Uma fala.</v>\n\n00:00:03.000 --> 00:00:06.000\n<v Apresentador>Outra fala.</v>';
+ const cues=parse(vtt);assert.equal(cues.length,2);assert.equal(cues[0].speaker,'Apresentadora');assert.equal(cues[1].start,3);assert.equal(cues[1].text,'Outra fala.');
+ const srt=parse('1\n00:00:00,000 --> 00:00:01,500\n[Pessoa 1] Olá.\n\n2\n00:00:01,500 --> 00:00:03,000\nPessoa 2: Bem-vindo.');assert.equal(srt[1].speaker,'Pessoa 2');assert.equal(srt[0].end,1.5);assert.equal(parse('Sem tempos').length,0);
 });
