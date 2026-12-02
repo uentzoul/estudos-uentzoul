@@ -475,33 +475,6 @@ function home(){resetView();recordRoute('home');libraryKind=null;search='';sort=
  '</div><footer class="ws-studio-footer"><span>PsicoTeca · Meu Espaço</span><span>Aprender, criar, organizar.</span></footer></section>'}
 
 /* Galeria de modelos: originais locais e catálogo público sob demanda. */
-const ptStyles=[
- ['Editorial','Minimalista','#F4F0E8','#262C32','#A34F3C','#E4D9CD',0],
- ['Papel e tinta','Minimalista','#FFFFFF','#222831','#354B62','#E7ECF1',1],
- ['Botânico','Acadêmico','#F3F6F0','#233D32','#42775A','#DCE9DB',2],
- ['Lavanda','Psicologia','#F7F3FC','#35264C','#7955A9','#E8DDF6',3],
- ['Azul científico','Acadêmico','#F2F7FC','#18314E','#2468A2','#D5E6F7',4],
- ['Noite','Profissional','#172638','#F5F7FA','#72C9CB','#2F455B',5],
- ['Terracota','Criativo','#FFF4EB','#472C29','#B65D42','#F1D5C7',2],
- ['Grafite','Profissional','#202226','#F7F7F4','#D4BD75','#3A3C42',0],
- ['Oceano','Profissional','#EAF7F8','#16383D','#176B76','#C7E5E8',4],
- ['Mostarda','Criativo','#FFF9E8','#382D1C','#9C6411','#F2E3B9',3],
- ['Rosa antigo','Psicologia','#FCF2F4','#4A2937','#A34F70','#F1D8E1',1],
- ['Verde escuro','Acadêmico','#153A33','#F5F5E8','#A5D4AB','#28544B',5]
-];
-const ptUses=[
- ['Seminário','Acadêmico',['Contextualização','Conceitos principais','Discussão','Conclusão','Referências']],
- ['Pesquisa científica','Acadêmico',['Problema de pesquisa','Objetivos','Método','Resultados','Discussão','Referências']],
- ['Estudo de caso','Psicologia',['Contexto do caso','Demanda e informações','Hipóteses','Discussão ética','Conclusão']],
- ['Revisão de aula','Acadêmico',['Objetivos de aprendizagem','Definições','Exemplos','Síntese','Questões de revisão']],
- ['Apresentação de trabalho','Acadêmico',['Introdução','Fundamentação','Desenvolvimento','Conclusão','Referências']],
- ['Projeto','Profissional',['Contexto','Objetivos','Plano de ação','Cronograma','Próximos passos']],
- ['Comparação de teorias','Psicologia',['Conceitos fundamentais','Perspectiva A','Perspectiva B','Comparação','Considerações finais']],
- ['Relatório','Profissional',['Resumo','Indicadores','Principais achados','Recomendações','Próximos passos']],
- ['Portfólio','Criativo',['Sobre mim','Experiências','Projetos','Aprendizados','Contato']],
- ['Aula e oficina','Criativo',['Abertura','Conceitos','Atividade','Discussão','Recapitulação']]
-];
-
 /* Curated, editable adaptations of Beautiful HTML Templates (MIT, Zara Zhang).
    Source: https://github.com/zarazhangrui/beautiful-html-templates
    Adapted to the native Psicoteca object model, not a pixel-exact HTML import. */
@@ -572,33 +545,12 @@ function ptCuratedDeck(t){
  return {id:uid(),kind:'deck',title:t.title,updated:Date.now(),html:'',slides}
 }
 
-const ptCatalog=[...ptCurated,...ptUses.flatMap((u,ui)=>ptStyles.map((p,pi)=>({id:ui+'-'+pi,title:u[0]+' · '+p[0],category:u[1],style:p,use:u})))];
+const ptCatalog=ptCurated;
 function ptText(x,y,w,h,size,color,html){return {id:uid(),kind:'text',x,y,w,h,size,color,html,src:''}}
 function ptShape(x,y,w,h,color){return {id:uid(),kind:'shape',x,y,w,h,size:2,color,html:'',src:''}}
-function ptDeck(t){if(t.curated)return ptCuratedDeck(t);
- const [style,cat,bg,ink,accent,soft,layout]=t.style;
- const [use,group,sections]=t.use;
- const text=(x,y,w,h,size,color,label,bold=false)=>ptText(x,y,w,h,size,color,bold?'<b>'+escape(label)+'</b>':escape(label));
- const slide=(objects)=>({id:uid(),bg,notes:'',objects});
- const cover=[];
- if(layout===0){cover.push(ptShape(7,12,14,1.4,accent),text(7,17,83,10,2.1,accent,group.toUpperCase()),text(7,32,85,24,6.4,ink,use,true),text(7,65,80,12,2.8,ink,'Nome • Disciplina • Data'),ptShape(7,88,86,0.5,accent))}
- if(layout===1){cover.push(ptShape(0,0,4,100,accent),text(12,16,78,10,2.3,accent,'APRESENTAÇÃO'),text(12,33,78,26,6.4,ink,use,true),text(12,70,78,12,2.7,ink,'Nome • Disciplina • Data'))}
- if(layout===2){cover.push(ptShape(62,0,38,100,soft),ptShape(68,14,26,70,accent),ptShape(72,19,18,60,bg),text(7,13,50,10,2.1,accent,group.toUpperCase()),text(7,29,53,34,5.8,ink,use,true),text(7,71,50,15,2.5,ink,'Nome • Disciplina • Data'))}
- if(layout===3){cover.push(ptShape(6,10,88,80,soft),ptShape(10,18,12,1.4,accent),text(12,26,76,10,2.3,accent,group.toUpperCase()),text(12,39,76,29,6.1,ink,use,true),text(12,72,76,9,2.5,ink,'Nome • Disciplina • Data'))}
- if(layout===4){cover.push(ptShape(0,0,100,18,accent),ptShape(7,77,86,12,soft),text(7,31,86,33,6.3,ink,use,true),text(10,79,80,8,2.5,ink,'Nome • Disciplina • Data'))}
- if(layout===5){cover.push(ptShape(7,12,1,76,accent),text(12,15,80,10,2.1,accent,group.toUpperCase()),text(12,34,80,28,6.3,ink,use,true),text(12,72,74,11,2.7,ink,'Nome • Disciplina • Data'),ptShape(78,88,15,1,accent))}
- const body=sections.map((heading,i)=>{
-  const header=[text(7,7,82,7,1.8,accent,use.toUpperCase()),text(7,17,86,17,4.6,ink,heading,true),ptShape(7,36,86,0.65,accent),text(88,91,8,6,1.8,accent,String(i+2).padStart(2,'0'))];
-  const refs=/referências/i.test(heading);
-  if(refs)return slide([...header,text(7,43,86,41,2.8,ink,'Autor. Título. Ano. • Acrescente as referências utilizadas.')]);
-  if(i%3===0)return slide([...header,ptShape(7,43,53,42,soft),text(11,47,45,32,3,ink,'Escreva aqui os pontos essenciais.'),text(65,44,28,12,2.6,accent,'DESTAQUE',true),text(65,58,28,24,2.6,ink,'Inclua um exemplo ou observação.')]);
-  if(i%3===1)return slide([...header,ptShape(7,43,41,42,soft),ptShape(52,43,41,42,soft),text(11,47,33,10,3,ink,'Ponto 1',true),text(11,60,33,21,2.7,ink,'Desenvolva a ideia.'),text(56,47,33,10,3,ink,'Ponto 2',true),text(56,60,33,21,2.7,ink,'Desenvolva a ideia.')]);
-  return slide([...header,ptShape(7,45,1,36,accent),text(12,44,80,13,3.2,ink,'Ideia principal',true),text(12,59,80,23,2.8,ink,'Insira argumentos, dados ou uma síntese.')]);
- });
- const coverTexts=cover.filter(o=>o.kind==='text');const titleBox=coverTexts.reduce((best,o)=>!best||o.size>best.size?o:best,null);const subtitleBox=coverTexts.find(o=>o!==titleBox&&o.html.includes('Nome • Disciplina • Data'));if(titleBox)Object.assign(titleBox,{html:'',_placeholder:true,placeholder:'Clique para adicionar um título',role:'title'});if(subtitleBox)Object.assign(subtitleBox,{html:'',_placeholder:true,placeholder:'Clique para adicionar um subtítulo',role:'subtitle'});return {id:uid(),kind:'deck',title:t.title,updated:Date.now(),html:'',slides:[{...slide(cover),layout:'title'},...body]};
-}
+function ptDeck(t){return ptCuratedDeck(t)}
 let ptMode='native',ptFilter='',ptCategory='',ptPage=0,ptExternal=null,ptLoading=false,ptError=false;
-const ptPerPage=24,ptIndex='./templates-pptx/index.json',ptSource='https://github.com/ai-ppt-template/free-ppt-template',ptLicense='https://creativecommons.org/licenses/by/4.0/';
+const ptPerPage=12,ptIndex='./templates-pptx/index.json',ptSource='https://github.com/ai-ppt-template/free-ppt-template',ptLicense='https://creativecommons.org/licenses/by/4.0/';
 const ptNorm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function ptSafeURL(value,ext){if(!/^\.\/templates-pptx\/[a-z0-9-]+\.(?:pptx|jpg|jpeg|png|webp)$/i.test(String(value||'')))return '';try{const u=new URL(value,location.href);return u.origin===location.origin&&ext.test(u.pathname)?u.href:''}catch(_){return ''}}
 async function ptLoad(){
@@ -649,10 +601,10 @@ async function ptUseExternal(id){const item=ptExternal?.find(x=>x.id===id),proje
 
 function ptOpen(){if(active?.kind!=='deck')return;const d=$('dialog');if(d.open)return;ptSession++;ptMode='native';ptFilter='';ptCategory='';ptPage=0;dialog('Templates','<div id="ptEditorPanel"><p class="pt-note">Escolha um modelo para usar nesta apresentação.</p><div class="pt-tabs"><button data-pt-mode="native" aria-pressed="true">Editáveis na Psicoteca</button></div><div class="pt-filters"><input type="search" id="ptQuery" placeholder="Pesquisar modelos" aria-label="Pesquisar modelos"><select id="ptCategory" aria-label="Categoria"></select></div><div id="ptResults" aria-live="polite"></div></div>','<button class="subtle" data-pt-close>Fechar</button>');d.classList.add('pt-dialog');d.addEventListener('close',()=>{ptSession++;d.classList.remove('pt-dialog');if(deckTab==='templates'&&active?.kind==='deck'){deckTab='home';deckRibbon()}},{once:true});ptRender()}
 function ptRender(){const root=$('ptResults');if(!root||deckTab!=='templates'||!$('dialog').open)return;
- const items=ptCatalog,cat=$('ptCategory');const cats=[...new Set(items.map(x=>x.category))].sort((a,b)=>a.localeCompare(b,'pt-BR'));cat.innerHTML='<option value="">Todas as categorias</option><option value="@curated">Coleção de design</option><option value="@classic">Clássicos da Psicoteca</option>'+cats.map(x=>'<option value="'+escape(x)+'">'+escape(x)+'</option>').join('');cat.value=ptCategory;$('ptQuery').value=ptFilter;
- const q=ptNorm(ptFilter),filtered=items.filter(x=>(!ptCategory||ptCategory==='@curated'&&x.curated||ptCategory==='@classic'&&!x.curated||x.category===ptCategory)&&ptNorm(x.title+' '+x.category+' '+(x.source||'')).includes(q));const pages=Math.max(1,Math.ceil(filtered.length/ptPerPage));ptPage=Math.min(ptPage,pages-1);
+ const items=ptCatalog,cat=$('ptCategory');const cats=[...new Set(items.map(x=>x.category))].sort((a,b)=>a.localeCompare(b,'pt-BR'));cat.innerHTML='<option value="">Todas as categorias</option>'+cats.map(x=>'<option value="'+escape(x)+'">'+escape(x)+'</option>').join('');cat.value=ptCategory;$('ptQuery').value=ptFilter;
+ const q=ptNorm(ptFilter),filtered=items.filter(x=>(!ptCategory||x.category===ptCategory)&&ptNorm(x.title+' '+x.category+' '+(x.source||'')).includes(q));const pages=Math.max(1,Math.ceil(filtered.length/ptPerPage));ptPage=Math.min(ptPage,pages-1);
  const cards=filtered.slice(ptPage*ptPerPage,(ptPage+1)*ptPerPage).map(x=>{const f=ptDeck(x),preview=structuredClone(f.slides[0]);if(x.curated){for(const o of preview.objects){if(o.role==='title'){o.html=escape(x.title);delete o._placeholder}else if(o.role==='subtitle'){o.html='Apresentação · Nome · Data';delete o._placeholder}}}return '<article class="pt-card">'+previewDeck({slides:[preview]})+'<strong>'+escape(x.title)+'</strong><small>'+escape(x.category)+' · '+f.slides.length+' slides'+(x.curated?' · Coleção de design':'')+'</small><div class="pt-actions"><button class="primary" data-pt-use="'+escape(x.id)+'">Usar modelo</button></div></article>'}).join('');
- root.innerHTML='<p class="pt-note">'+filtered.length+' modelos · Coleção de design adaptada de <a href="https://github.com/zarazhangrui/beautiful-html-templates" target="_blank" rel="noopener noreferrer">Beautiful HTML Templates</a> (MIT) e modelos próprios.</p>'+(cards?'<div class="pt-grid">'+cards+'</div>':'<p class="pt-note">Nenhum modelo encontrado.</p>')+'<div class="pt-pagination"><button class="subtle" data-pt-page="-1" '+(ptPage===0?'disabled':'')+'>Anterior</button><span>'+ (ptPage+1)+' / '+pages+'</span><button class="subtle" data-pt-page="1" '+(ptPage>=pages-1?'disabled':'')+'>Próxima</button></div>';
+ root.innerHTML='<p class="pt-note">'+filtered.length+' modelos de design distintos · Adaptados de <a href="https://github.com/zarazhangrui/beautiful-html-templates" target="_blank" rel="noopener noreferrer">Beautiful HTML Templates</a> (MIT).</p>'+(cards?'<div class="pt-grid">'+cards+'</div>':'<p class="pt-note">Nenhum modelo encontrado.</p>')+'<div class="pt-pagination"><button class="subtle" data-pt-page="-1" '+(ptPage===0?'disabled':'')+'>Anterior</button><span>'+ (ptPage+1)+' / '+pages+'</span><button class="subtle" data-pt-page="1" '+(ptPage>=pages-1?'disabled':'')+'>Próxima</button></div>';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.ptClose!==undefined){closeDialog();return}
