@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Transcrever podcasts PsicoTeca"]
+    types: [completed]
+    branches: [main]
 permissions:
   contents: read
   actions: read
@@ -13,12 +17,15 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -38,7 +45,8 @@ jobs:
           from pathlib import Path
           path = Path('index.html')
           html = path.read_text(encoding='utf-8')
-          build = os.environ['GITHUB_SHA']
+          import subprocess
+          build = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
           meta = '<meta name="app-build" content="' + build + '">'
           if 'name="app-build"' not in html:
               html = html.replace('<head>', '<head>\n' + meta, 1)
