@@ -2224,8 +2224,8 @@ html[data-theme="dark"] .tz-library-download{background:#26374c;border-color:#45
 <link id="pm-tutorial-styles" rel="stylesheet" href="spotlight-tour.css?v=20261115-smooth-mobile-v29">
 <link id="pm-podcast-mini-styles" rel="stylesheet" href="podcast-mini.css?v=20261114-podcast-mini-v2"><link rel="stylesheet" href="podcast-studio.css?v=20261201-transcript4">
 <link id="pm-chat-mobile-css" rel="stylesheet" href="chat-mobile-refinement.css?v=20261114-no-emoji-v24">
-<link id="pm-chat-stickers-css" rel="stylesheet" href="chat-stickers.css?v=20261114-stickers-v2">
-<link id="pm-chat-sticker-personal-css" rel="stylesheet" href="chat-sticker-personal.css?v=20261116-pacotes-pessoais-v1">
+<link id="pm-chat-stickers-css" rel="stylesheet" href="chat-stickers.css?v=20261202-picker-v3">
+<link id="pm-chat-sticker-personal-css" rel="stylesheet" href="chat-sticker-personal.css?v=20261202-picker-v3">
 <link rel="stylesheet" href="member-since.css?v=20261114-member-v1">
 <style id="pm-materials-refresh-20261118">
 /* Materiais e textos — acervo editorial compacto.
@@ -2935,10 +2935,10 @@ const SEMESTER_DB={
   "basesbiologicas":{name:"Bases Biológicas do Comportamento Humano",code:"96A94-04",hours:60,color:"#087E83"},
   "psicopatologia":{name:"Concepções em Psicopatologia",code:"96113-04",hours:60,color:"#C14443"},
   "observacao":{name:"Fundamentos e Técnicas em Observação e Entrevista",code:"9615I-02",hours:30,color:"#B18B21"},
-  "grupos2":{name:"Psicologia dos Grupos II",code:"1330X-04",hours:60,color:"#7952B3"},
+  "grupos2":{name:"Psicologia dos Grupos II",code:"1330X-04",hours:60,color:"#448334"},
   "psiquismo":{name:"Psiquismo e Subjetividade em Psicanálise",code:"1323D-04",hours:60,color:"#B64185"},
   "escolar":{name:"Psicologia Escolar e da Educação I",code:"9615L-04",hours:60,color:"#C45E22"},
-  "etica":{name:"Ética e Legislação em Psicologia",code:"9615G-02",hours:30,color:"#448334"}
+  "etica":{name:"Ética e Legislação em Psicologia",code:"9615G-02",hours:30,color:"#7036B6"}
  },
  topics:{"inteligencia":[],"basesbiologicas":[],"psicopatologia":[],"observacao":[],"grupos2":[],"psiquismo":[],"escolar":[],"etica":[]},
  materials:[],exams:[],audio:{}
@@ -8704,6 +8704,7 @@ window.__pmStickerPacksReady = true;
 const BUCKET = 'uentzoul-stickers';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const BODY = /^\[Figurinha:([0-9a-f-]{36})\]$/i;
+const PERSONAL_BODY = /^\[FigurinhaPessoal:([0-9a-f-]{36}):(packs\/[0-9a-f-]{36}\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.(?:png|webp|gif))\]$/i;
 const state = { owner:null, loaded:false, loading:false, open:false, tab:'recent',
   packs:[], stickers:[], byId:new Map(), favorites:new Set(), recents:[],
   pending:[], error:'', lastLoad:0, lastMissingRefresh:0 };
@@ -8735,7 +8736,7 @@ function retrieve(force) {
   if(state.loading || (!force && state.loaded))return;
   state.loading=true;state.error='';
   Promise.all([
-    client.from('uentzoul_sticker_packs').select('id,title,description,position,enabled').order('position'),
+    client.from('uentzoul_sticker_packs').select('id,title,description,position,enabled,owner_id').or('owner_id.is.null,owner_id.eq.'+uid).order('position'),
     client.from('uentzoul_stickers').select('id,pack_id,title,storage_path,mime_type,position,enabled').order('position'),
     client.from('uentzoul_sticker_favorites').select('sticker_id').eq('user_id',uid),
     client.from('uentzoul_sticker_recents').select('sticker_id,used_at').eq('user_id',uid).order('used_at',{ascending:false}).limit(60)
@@ -8772,14 +8773,15 @@ function activeItems() {
 const stickerIcon = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h14a2 2 0 0 1 2 2v9L14.5 21H5a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M14 21v-5a2 2 0 0 1 2-2h5"/><path d="M8 9h.01M16 9h.01M8.2 12.5c1.3 2.1 4.7 2.1 6 0"/></svg>';
 function drawer() {
   if(!state.open)return '';
-  const tabs=[['recent','Recentes','◷'],['favorites','Favoritas','★']]
-    .concat(state.packs.filter(p=>p.enabled).map(p=>[p.id,p.title,'▧']));
+  const packs=state.packs.filter(p=>p.enabled), personal=packs.filter(p=>p.owner_id===state.owner), official=packs.filter(p=>!p.owner_id);
   const selectedItems=activeItems();
-  const head='<header class="pm-sticker-head"><strong>Figurinhas</strong>'+
+  const head='<header class="pm-sticker-head"><strong>Figurinhas</strong><button type="button" class="pm-sticker-add-pack" data-pm-sticker-add title="Criar pacote pessoal" aria-label="Adicionar pacote de figurinhas"><span aria-hidden="true">+</span><span>Novo pacote</span></button>'+
     '<button type="button" data-pm-sticker-close aria-label="Fechar figurinhas">×</button></header>';
-  const nav='<nav class="pm-sticker-tabs" aria-label="Pacotes de figurinhas">'+tabs.map(row=>
-    '<button type="button" data-pm-sticker-tab="'+clean(row[0])+'" aria-pressed="'+(state.tab===row[0])+'" title="'+clean(row[1])+'">'+
-    '<span aria-hidden="true">'+clean(row[2])+'</span><span>'+clean(row[1])+'</span></button>').join('')+'</nav>';
+  const tabs=[['recent','Recentes','◷'],['favorites','Favoritas','★']];
+  const options=list=>list.map(p=>'<option value="'+clean(p.id)+'" '+(state.tab===p.id?'selected':'')+'>'+clean(p.title)+'</option>').join('');
+  const nav='<nav class="pm-sticker-tabs" aria-label="Biblioteca de figurinhas">'+tabs.map(row=>
+    '<button type="button" data-pm-sticker-tab="'+row[0]+'" aria-pressed="'+(state.tab===row[0])+'"><span aria-hidden="true">'+row[2]+'</span><span>'+row[1]+'</span></button>').join('')+
+    '<label class="pm-sticker-select-wrap"><span class="pm-sticker-select-label">Pacotes</span><select data-pm-sticker-select aria-label="Escolher pacote de figurinhas"><option value="" '+(!packs.some(p=>p.id===state.tab)?'selected':'')+' disabled>Escolher pacote</option>'+(personal.length?'<optgroup label="Meus pacotes">'+options(personal)+'</optgroup>':'')+(official.length?'<optgroup label="Pacotes da PsicoTeca">'+options(official)+'</optgroup>':'')+'</select></label></nav>';
   const items=selectedItems.map((item,index)=>{
     const favorite=state.favorites.has(item.id);
     return '<div class="pm-sticker-tile">'+
@@ -8790,7 +8792,7 @@ function drawer() {
   let body;
   if(state.loading&&!state.loaded)body='<p class="pm-sticker-empty">Carregando pacotes…</p>';
   else if(state.error)body='<div class="pm-sticker-empty"><p>Não foi possível carregar os pacotes.</p><button type="button" data-pm-sticker-reload>Tentar novamente</button></div>';
-  else if(!state.packs.some(p=>p.enabled))body='<p class="pm-sticker-empty">Nenhum pacote disponível ainda. O administrador poderá adicionar pacotes de figurinhas.</p>';
+  else if(!state.packs.some(p=>p.enabled))body='<p class="pm-sticker-empty">Nenhum pacote disponível. Toque em Novo pacote para adicionar suas imagens.</p>';
   else if(!items)body='<p class="pm-sticker-empty">'+(state.tab==='favorites'?'Suas figurinhas favoritas aparecerão aqui.':state.tab==='recent'?'As figurinhas enviadas recentemente aparecerão aqui.':'Esse pacote ainda não tem figurinhas.')+'</p>';
   else body='<div class="pm-sticker-grid">'+items+'</div>';
   return '<section id="pmStickerPanel" class="pm-sticker-panel" aria-label="Escolher figurinha">'+head+nav+
@@ -8808,9 +8810,11 @@ dmComposer=function() {
 const originalMedia=dmWMedia;
 dmWMedia=function(message){
   if(message?.kind!=='sticker'||message.deleted_at)return originalMedia(message);
-  const id=String(message.body||'').match(BODY)?.[1];
+  const personal=String(message.body||'').match(PERSONAL_BODY);
+  const id=personal?.[1]||String(message.body||'').match(BODY)?.[1];
   if(!id)return originalMedia(message);
-  const item=state.byId.get(id);
+  const own=state.byId.get(id);
+  const item=own||(personal&&personal[2].split('/').pop().split('.')[0].toLowerCase()===id.toLowerCase()?{id,title:'Figurinha pessoal',url:avatarUrl(personal[2])}:null);
   if(!item){
     // New packs may be published while this chat is open. Refresh once, not per bubble.
     if(state.loaded&&!state.loading&&Date.now()-state.lastMissingRefresh>30000){
@@ -8820,7 +8824,7 @@ dmWMedia=function(message){
   }
   const favorite=state.favorites.has(item.id);
   return '<div class="pm-sticker-message"><img class="pm-sticker-displayed" src="'+clean(item.url)+'" alt="'+clean(item.title)+'" loading="lazy" decoding="async">'+
-    '<button type="button" class="pm-sticker-message-fav" data-pm-sticker-favorite="'+clean(item.id)+'" title="'+(favorite?'Remover das favoritas':'Salvar nas favoritas')+'" aria-label="'+(favorite?'Remover figurinha das favoritas':'Salvar figurinha nas favoritas')+'">'+(favorite?'★':'☆')+'</button></div>';
+    (own&&showableSticker(own)?'<button type="button" class="pm-sticker-message-fav" data-pm-sticker-favorite="'+clean(item.id)+'" title="'+(favorite?'Remover das favoritas':'Salvar nas favoritas')+'" aria-label="'+(favorite?'Remover figurinha das favoritas':'Salvar figurinha nas favoritas')+'">'+(favorite?'★':'☆')+'</button>':'')+'</div>';
 };
 function pendingMarkup(p){
   const item=state.byId.get(p.stickerId);
@@ -8864,7 +8868,9 @@ async function transmit(item,pending){
   if(match){const info=match.querySelector('.pm-sticker-delivery');if(info)info.innerHTML='<span>Enviando…</span>';}
   try{
     const isPrivate=pending.tab==='private';
-    const row={sender_id:pending.owner,body:'[Figurinha:'+item.id+']',kind:'sticker',media_path:null};
+    const personal=state.packs.some(p=>p.id===item.pack_id&&p.owner_id===pending.owner);
+    const body=personal?'[FigurinhaPessoal:'+item.id+':'+item.storage_path+']':'[Figurinha:'+item.id+']';
+    const row={sender_id:pending.owner,body,kind:'sticker',media_path:null};
     if(isPrivate)row.recipient_id=pending.destination;
     else row.room_id=pending.destination;
     if(pending.replyId)row.reply_to=pending.replyId;
@@ -8975,12 +8981,13 @@ document.addEventListener('click',function(event){
   if(target.closest('[data-pm-sticker-reload]')){
     event.preventDefault();event.stopImmediatePropagation();retrieve(true);dmShow();return;
   }
-  if(state.open&&!target.closest('#pmStickerPanel')){
+  if(state.open&&!target.closest('#pmStickerPanel')&&!target.closest('#pmStickerAddOverlay')){
     state.open=false;
     document.querySelector('#pmStickerPanel')?.remove();
     document.querySelector('[data-pm-sticker-open]')?.setAttribute('aria-expanded','false');
   }
 },true);
+document.addEventListener('change',event=>{const target=event.target;if(target?.matches('[data-pm-sticker-select]')&&state.packs.some(p=>p.enabled&&p.id===target.value)){state.tab=target.value;dmShow()}});
 const originalOpen=dmWOpen;
 dmWOpen=function(type,id){state.open=false;return originalOpen(type,id)};
 const originalLogout=dmOnLogout;
@@ -9121,7 +9128,7 @@ window.addEventListener('message',function(event){
 <script id="pm-tutorial-script" src="spotlight-tour.js?v=20261201-comunicacao-1" defer></script>
 <script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261201-fullview2" defer></script><script src="podcast-studio.js?v=20261201-transcript4" defer></script>
 <script src="site-version.js?v=20261201-retorno-grade-2"></script>
-<script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261116-pacotes-pessoais-v1" defer></script>
+<script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261202-picker-v3" defer></script>
 
 <script>
 /* Aviso "Em breve" da Biblioteca posicionado fora da área rolável. */
