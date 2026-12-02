@@ -3847,15 +3847,16 @@ if(Date.now()<P3_PODCAST_NOTICE_END)setTimeout(expireP3PodcastNotice,P3_PODCAST_
 document.addEventListener('visibilitychange',expireP3PodcastNotice);
 window.addEventListener('focus',expireP3PodcastNotice);
 function renderSubject(k){
+ const firstSemester=semester==='2026/1';
  const subj=getSubject(k),docs=DB.materials.filter(x=>x.subject===k&&x.available&&currentExamKeys.has(x._libraryKey)&&x._libraryUpload?.exam_scope!==false),topics=DB.topics[k]||[],tests=readyExamsFor(k);
  const area=['topics','docs','tests','podcasts','guided','flash','cases'].includes(current.subjectArea)?current.subjectArea:null;
- const top='<div class="subject-hub" style="--subject-accent:'+color(k)+'">'+
+ const top='<div class="subject-hub'+(firstSemester?' s1-hub':'')+'" style="--subject-accent:'+color(k)+'">'+
  '<div class="subject-hub-crumb"><button type="button" data-action="page:home">Início</button><span aria-hidden="true">/</span><span>'+esc(subj.name)+'</span></div>'+
  '<header class="subject-hub-hero"><span class="subject-hub-emblem" aria-hidden="true">Ψ</span>'+
  '<div class="subject-hub-heading"><span class="subject-hub-kicker">'+esc(semesterLabel(semester))+
  (semester==='2026/1'?' · Revisão para relembrar':subj.exam?' · '+esc(subj.exam):'')+'</span>'+
  '<h1>'+esc(subj.name)+'</h1><p class="subject-hub-date">'+
- (semester==='2026/1'?'Pratique os conteúdos do primeiro semestre, sem data de prova':subj.date?'Avaliação · '+dformat(subj.date):'Simulados e materiais da disciplina')+
+ (semester==='2026/1'?'Revisão dos conteúdos do primeiro semestre':subj.date?'Avaliação · '+dformat(subj.date):'Simulados e materiais da disciplina')+
  '</p></div></header>';
  const metaTrail=k==='meta'&&semester==='2026/2'?
  '<a class="subject-hub-meta" href="metapsicologia-p2.html">'+
@@ -3873,7 +3874,7 @@ function renderSubject(k){
    ['flash','▧','Flashcards','Recordação ativa com revisão espaçada'],
    ['cases','◇','Estudos de casos','Decisões, consequências e explicações por etapas'],
    ['podcasts','♫','Podcasts','Episódios da disciplina para escutar'],
-   ['topics','☷','Conteúdos para revisar','Conceitos, exemplos e explicações dos assuntos da prova']
+   ['topics','☷','Conteúdos para revisar',firstSemester?'Conceitos, exemplos e explicações dos assuntos das aulas':'Conceitos, exemplos e explicações dos assuntos da prova']
   ];
   const p3PodcastNotice=k==='avaliacao'&&semester==='2026/2'&&audioEpisodes(k).length&&Date.now()<P3_PODCAST_NOTICE_END?
    '<button type="button" class="p3-podcast-update" data-action="subjectArea:podcasts">'+
@@ -3907,19 +3908,19 @@ function renderSubject(k){
     '<span class="review-title">'+esc(t.title)+'</span><span class="review-chevron" aria-hidden="true"></span></summary>'+
     '<div class="review-body"><div class="review-correct" aria-label="Afirmação correta">'+
     '<div class="review-correct-heading"><span class="review-correct-symbol" aria-hidden="true">✓</span><strong>Afirmação correta</strong></div>'+
-    '<p class="review-correct-statement">'+esc(window.PSICO_REVIEW_ERRORS?.affirmations?.(k,t)?.correct||t.definition||'Consulte o material da disciplina para revisar o conceito.')+'</p>'+
+    '<p class="review-correct-statement">'+esc((firstSemester?t.definition:window.PSICO_REVIEW_ERRORS?.affirmations?.(k,t)?.correct)||t.definition||'Consulte o material da disciplina para revisar o conceito.')+'</p>'+
     (t.scenario?'<div class="review-correct-example"><strong>Exemplo</strong><p>'+esc(t.scenario)+'</p></div>':'')+'</div>'+
     (t.myth?'<div class="review-mistake" aria-label="Afirmação incorreta com explicação">'+
     '<div class="review-mistake-heading"><span class="review-mistake-symbol" aria-hidden="true">×</span><strong>Afirmação incorreta</strong></div>'+
-    '<p class="review-mistake-statement">'+esc(window.PSICO_REVIEW_ERRORS?.affirmations?.(k,t)?.incorrect||t.myth)+'</p>'+
-    '<div class="review-mistake-explanation"><strong>Por que está errado?</strong><p>'+esc(window.PSICO_REVIEW_ERRORS?.explain?.(k,t)||t.definition||'Confira o conceito apresentado acima para compreender a distinção.')+'</p></div>'+
+    '<p class="review-mistake-statement">'+esc((firstSemester?t.myth:window.PSICO_REVIEW_ERRORS?.affirmations?.(k,t)?.incorrect)||t.myth)+'</p>'+
+    '<div class="review-mistake-explanation"><strong>Por que está errado?</strong><p>'+esc((firstSemester?t.definition:window.PSICO_REVIEW_ERRORS?.explain?.(k,t))||t.definition||'Confira o conceito apresentado acima para compreender a distinção.')+'</p></div>'+
     '</div>':'')+
     (t.question?'<details class="review-practice-question"><summary>Questão para lembrar na prova</summary>'+
     '<p class="review-practice-prompt">'+esc(t.question)+'</p>'+
     (t.answer?'<div class="review-practice-answer"><strong>Resposta orientativa e explicação</strong><p>'+esc(t.answer)+'</p></div>':'')+
     '</details>':'')+
     (t.connection?'<p class="review-practice-connection">'+esc(t.connection)+'</p>':'')+
-    (t.source?'<p class="review-practice-source">'+esc(t.source)+'</p>':'')+
+    (t.source?'<p class="review-practice-source">'+(firstSemester?'Fonte: ':'')+esc(t.source)+'</p>':'')+
     '</div></details>'+
     '<div class="topicfoot review-actions">'+doneBox(topicProgressKey(k,i),'Visto')+'</div></article>').join('')+
    '</div></section></div></div>';
@@ -3929,15 +3930,17 @@ function renderSubject(k){
   const organizer=window.PSICO_COURSE_MANAGER?.weeklyView?.(semester,k,archiveDocs,docCard);
   const weekly=organizer?.weekly;
   const focusCount=archiveDocs.filter(isCurrentExamMaterial).length;
-  const examNotice='<div class="pm-exam-info" role="note"><strong>Materiais para consulta</strong><p>Os arquivos com a indicação <span class="pm-exam-badge">Cai na prova</span> são o foco das últimas avaliações. Os demais estão liberados no acervo, mas ainda não fazem parte dos flashcards, simulados atuais.</p></div>';
+  const sources=firstSemester?(window.PSICO_FIRST_SEMESTER?.sources?.[k]||[]):[];
+  const references=sources.length?'<details class="s1-ref-list"><summary>Fontes para conferência ('+sources.length+' referências)</summary><ul>'+sources.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>':'';
+  const examNotice=firstSemester?'<div class="pm-exam-info" role="note"><strong>Materiais para revisão</strong><p>Consulte os arquivos do primeiro semestre no acervo geral ou por semanas, quando disponíveis.</p></div>':'<div class="pm-exam-info" role="note"><strong>Materiais para consulta</strong><p>Os arquivos com a indicação <span class="pm-exam-badge">Cai na prova</span> são o foco das últimas avaliações. Os demais estão liberados no acervo, mas ainda não fazem parte dos flashcards, simulados atuais.</p></div>';
   const scheduledCount=archiveDocs.filter(adminScheduledMaterial).length;
-  const adminNotice=scheduledCount?'<div class="pm-private-materials-notice" role="status">🔒 Prévia exclusiva da administração: '+scheduledCount+
+  const adminNotice=!firstSemester&&scheduledCount?'<div class="pm-private-materials-notice" role="status">🔒 Prévia exclusiva da administração: '+scheduledCount+
    ' '+(scheduledCount===1?'material está oculto':'materiais estão ocultos')+
    ' para estudantes e visitantes até 27/11/2026, à meia-noite. Arquivos das provas permanecem disponíveis normalmente.</div>':'';
   return top+'<div class="subject-hub-area">'+back+
    '<section class="section" id="docs"><div class="sectiontop"><h2>Materiais e textos</h2>'+(!weekly?(window.PSICO_MATERIAL_EDITOR?.editButton?.(k)||''):'')+'</div>'+
    (organizer?.tabs||'')+examNotice+adminNotice+
-   (weekly?organizer.body:'<div class="library-group" style="margin-top:0;--group-accent:'+color(k)+'">'+organizedSubjectMaterials(archiveDocs,false,k)+'</div>')+
+   (weekly?organizer.body:'<div class="library-group" style="margin-top:0;--group-accent:'+color(k)+'">'+organizedSubjectMaterials(archiveDocs,false,k)+'</div>'+references)+
    '</section></div></div>';
  }
  if(area==='podcasts'){
@@ -3946,6 +3949,7 @@ function renderSubject(k){
  }
  return top+'<div class="subject-hub-area">'+back+
   '<section class="section" id="tests"><div class="sectiontop"><h2>Simulados</h2></div>'+
+  (firstSemester?'<p class="small muted">Exercícios autorais para relembrar os conteúdos, não provas oficiais.</p>':'')+
   (tests.length?'<div class="examgrid exam-grid-5">'+tests.map(examCard).join('')+'</div>':
    '<div class="subject-hub-empty">Nenhum simulado cadastrado nesta disciplina.</div>')+
   '</section></div></div>';
@@ -5234,11 +5238,8 @@ function renderThirdSemester(){
   // A tela de simulados dentro da matéria compartilha o mesmo componente
   // em todos os períodos; as outras áreas mantêm os materiais do semestre.
   if(current.subjectArea==='tests')return renderSubject(subjectId);
-  if(firstSemester&&window.PSICO_FIRST_SEMESTER){
-   const docs=visibleMaterialVersions(DB.materials.filter(m=>m.subject===subjectId&&m.available));
-   return window.PSICO_FIRST_SEMESTER.renderSubject({id:subjectId,subject:subj,area:current.subjectArea,
-    topics:DB.topics[subjectId]||[],docs,exams:DB.exams.filter(e=>e.subject===subjectId),doneBox,topicProgressKey,docCard,classify:materialGroup});
-  }
+  // Reutilizar o acabamento e os controles do segundo semestre sem trocar o banco ativo.
+  if(firstSemester)return renderSubject(subjectId);
   const titles={guided:'Estudos dirigidos',tests:'Simulados',flash:'Flashcards',cases:'Estudos de casos',podcasts:'Podcasts',topics:'Conteúdos para revisar',docs:'Materiais e textos'};
   const area=current.subjectArea;
   const top='<div class="subject-hub" style="--subject-accent:'+color(subjectId)+'">'+
