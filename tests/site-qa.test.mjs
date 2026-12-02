@@ -1572,3 +1572,22 @@ test('Podcast circular preserva um único áudio e aceita transcrições tempori
  const cues=parse(vtt);assert.equal(cues.length,2);assert.equal(cues[0].speaker,'Apresentadora');assert.equal(cues[1].start,3);assert.equal(cues[1].text,'Outra fala.');
  const srt=parse('1\n00:00:00,000 --> 00:00:01,500\n[Pessoa 1] Olá.\n\n2\n00:00:01,500 --> 00:00:03,000\nPessoa 2: Bem-vindo.');assert.equal(srt[1].speaker,'Pessoa 2');assert.equal(srt[0].end,1.5);assert.equal(parse('Sem tempos').length,0);
 });
+
+
+test('Podcast abre diretamente e usa o histórico para voltar à lista sem interromper o áudio',()=>{
+ const studio=read('podcast-studio.js'),css=read('podcast-studio.css'),mini=read('podcast-mini.js');
+ const prepare=html.slice(html.indexOf('async function preparePodcast('),html.indexOf('async function downloadEpisodeAction(',html.indexOf('async function preparePodcast(')));
+ assert.match(prepare,/if\(same\)\{window\.PsicoPodcastStudio\?\.open\(\);if\(p\.paused\)p\.play/);
+ assert.match(prepare,/p\.load\(\);psSync\(\);psStatus\([^\n]+\n window\.PsicoPodcastStudio\?\.open\(\);\n p\.play/);
+ assert.match(html,/if\(window\.PsicoPodcastStudio\?\.handlePopState\(event\)\)return/);
+ assert.match(studio,/history\.pushState\(\{\.\.\.baseHistory,\[HISTORY\]:track\.key\}/);
+ assert.match(studio,/function close\(\)\{if\(!dialog\?\.open\|\|leaving\)return;if\(history\.state\?\.\[HISTORY\]\)\{leaving=true;history\.back\(\)\}/);
+ assert.match(studio,/q\('#pstClose'\)\.onclick=\(\)=>close\(\)/);
+ assert.match(studio,/function finishClose\(\)\{[^\n]+announce\('pm:podcast-minimized',\{value:true\}\)/);
+ assert.match(css,/html\.pst-ready #main \.episodeunit[^\n]+outline:none!important;box-shadow:none!important/);
+ assert.match(css,/height:100dvh!important/);
+ assert.match(mini,/!!window\.PsicoPodcastStudio\|\|forceMini/);
+ const context={window:{addEventListener(){}},document:{readyState:'loading',addEventListener(){}},matchMedia:()=>({matches:false})};
+ vm.runInNewContext(studio,context);
+ assert.equal(typeof context.window.PsicoPodcastStudio.handlePopState,'function');
+});

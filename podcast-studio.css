@@ -4,3 +4,40 @@
 html[data-theme="light"] .pst-studio{--pst-bg:#f3f0f8;--pst-paper:#fff;--pst-ink:#292437;--pst-muted:#6e657d;--pst-line:#30244518}.pst-studio [hidden]{display:none!important}
 @media(max-width:760px){.pst-layout{display:flex;flex-direction:column;padding:10px 18px 15px;gap:14px;overflow:auto}.pst-top{padding:12px 18px}.pst-left{flex:none;overflow:visible;padding:0}.pst-art{width:132px}.pst-meta{margin:5px 0 9px}.pst-meta h2{font-size:19px;margin:3px 0 4px}.pst-player{max-width:360px}.pst-controls{margin:7px 0 6px;gap:17px}.pst-controls .pst-primary{width:47px;height:47px}.pst-controls button{width:38px;height:38px}.pst-right{border-left:0;border-top:1px solid var(--pst-line);padding:12px 0 0;min-height:300px;flex:1}.pst-transcript-head{margin:0 0 8px}.pst-cues{padding:25px 4px 90px 0;min-height:200px;max-height:45dvh;flex:1}.pst-cue span{font-size:19px}.pst-cue.current span{font-size:24px}.pst-empty{padding:12px 4px}.pst-empty strong{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.pst-cue{transition:none}}
+
+/* Full-view playback: the catalogue is a quiet list, not a stack of outlined cards. */
+html.pst-ready #main #psAudioShell{display:none!important}
+html.pst-ready #main .podcasts-now{display:none!important}
+html.pst-ready #main .podcasts-list{display:flex;flex-direction:column;gap:0;margin-top:12px}
+html.pst-ready #main .episodeunit,html.pst-ready #main .episodeunit:is(.active,.is-done,.has-file,:hover){display:flex;align-items:center;flex-wrap:nowrap;gap:16px;padding:14px 8px;border:0!important;outline:none!important;box-shadow:none!important;border-radius:0;background:transparent!important;transform:none!important;transition:background .15s}
+html.pst-ready #main .episodeunit+.episodeunit{border-top:1px solid var(--line)!important}
+html.pst-ready #main .episodeunit:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)!important}
+html.pst-ready #main .episodeunit .episodeplay{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:14px;padding:8px 4px;border:0!important;box-shadow:none!important;background:transparent!important;text-align:left;border-radius:8px}
+html.pst-ready #main .episodeunit .episodeplay:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+html.pst-ready #main .episodeplay .num{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--muted);font-size:12px;font-weight:500;min-width:30px;padding:0}
+html.pst-ready #main .episodeplay .eptext{font-size:14px;font-weight:600;line-height:1.45}
+html.pst-ready #main .episodeplay .eptext strong{font-size:14px;font-weight:600}
+html.pst-ready #main .episodeplay:hover strong{text-decoration:none}
+html.pst-ready #main .episodeplay .ep-play-icon,html.pst-ready #main .episodeplay>span:last-child:not(.eptext){display:grid;place-items:center;min-width:32px;height:32px;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:50%;font-size:13px;color:var(--blue)}
+html.pst-ready #main .episodeunit .donecontrol{margin:0!important;min-height:34px;border:0!important;box-shadow:none!important;background:transparent!important;padding:4px 6px;flex:none}
+html.pst-ready #main .episodeunit .donecontrol:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.pst-studio{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;border:0!important;outline:0;margin:0!important;border-radius:0!important;padding:0!important}
+.pst-top{min-height:65px;flex:0 0 auto;border-bottom:0;padding:15px clamp(20px,4vw,60px)}
+.pst-top-brand,.pst-brand-lockup,.pst-top-actions button,.pst-return{display:flex;align-items:center;gap:9px}
+.pst-top-brand{gap:24px}
+.pst-top-actions button,.pst-return{background:transparent!important;border:0!important;border-radius:9px;width:auto;height:40px;font-size:12px;line-height:1.2;padding:8px 11px;color:var(--pst-muted)}
+.pst-top-actions button:hover,.pst-return:hover{background:color-mix(in srgb,var(--pst-ink) 7%,transparent)!important;color:var(--pst-ink)}
+.pst-return svg,.pst-top-actions svg{width:20px;height:20px;flex:none}
+.pst-brand-lockup .pst-kicker{font-size:12px}
+.pst-layout{max-width:none;width:100%;grid-template-columns:minmax(260px,42%) minmax(0,1fr);padding:0 clamp(28px,6vw,108px) clamp(24px,5vh,65px);gap:clamp(30px,6vw,100px)}
+.pst-left{padding:16px 0;justify-content:center}
+.pst-art{width:clamp(164px,22vw,296px)}
+.pst-meta{margin:8px 0 25px}.pst-meta h2{font-size:clamp(20px,2.3vw,33px);line-height:1.22}
+.pst-right{border-left:0;padding-left:0;padding-top:clamp(10px,3vh,40px)}
+.pst-transcript-head{margin:0 0 15px}.pst-transcript-head h2{font-size:15px;font-weight:650;color:var(--pst-muted);letter-spacing:0}
+.pst-cue{border:0!important;box-shadow:none!important;border-radius:0;background:transparent!important;padding:15px 6px 15px 0;opacity:.52}
+.pst-cue.current{background:transparent!important;opacity:1}.pst-cue span{font-size:clamp(21px,2.6vw,37px);line-height:1.3}.pst-cue.current span{font-size:clamp(24px,3vw,43px)}
+.pst-cue small{font-size:11px;font-weight:600}
+.pst-cue:focus-visible{outline:2px solid var(--pst-accent)!important;border-radius:6px}
+.pst-empty{padding:18px 0}
+@media(max-width:760px){html.pst-ready #main .episodeunit{gap:6px;padding:10px 0}html.pst-ready #main .episodeunit .episodeplay{gap:8px}html.pst-ready #main .episodeunit .donecontrol{font-size:10px}.pst-top{min-height:54px;padding:7px 12px}.pst-top-brand{gap:10px}.pst-brand-lockup .pst-kicker{display:none}.pst-top-actions button span,.pst-return span{display:none}.pst-layout{display:flex;flex-direction:column;overflow:auto;padding:6px 20px 20px;gap:18px}.pst-art{width:132px}.pst-left{padding:0}.pst-meta{margin:4px 0 12px}.pst-meta h2{font-size:19px}.pst-right{padding:8px 0 0;min-height:300px}.pst-cue span{font-size:21px}.pst-cue.current span{font-size:25px}}

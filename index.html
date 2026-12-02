@@ -2166,7 +2166,7 @@ html[data-theme="dark"] .tz-library-download{background:#26374c;border-color:#45
 <link rel="stylesheet" href="mobile-header.css?v=20261113-1">
 <link id="pm-mobile-drawer-css" rel="stylesheet" href="mobile-drawer.css?v=20261114-smooth-locked-v18">
 <link id="pm-tutorial-styles" rel="stylesheet" href="spotlight-tour.css?v=20261115-smooth-mobile-v29">
-<link id="pm-podcast-mini-styles" rel="stylesheet" href="podcast-mini.css?v=20261114-podcast-mini-v2"><link rel="stylesheet" href="podcast-studio.css?v=20261201-studio1">
+<link id="pm-podcast-mini-styles" rel="stylesheet" href="podcast-mini.css?v=20261114-podcast-mini-v2"><link rel="stylesheet" href="podcast-studio.css?v=20261201-fullview2">
 <link id="pm-chat-mobile-css" rel="stylesheet" href="chat-mobile-refinement.css?v=20261114-no-emoji-v24">
 <link id="pm-chat-stickers-css" rel="stylesheet" href="chat-stickers.css?v=20261114-stickers-v2">
 <link id="pm-chat-sticker-personal-css" rel="stylesheet" href="chat-sticker-personal.css?v=20261116-pacotes-pessoais-v1">
@@ -3310,6 +3310,7 @@ window.uentzoulNavigationSync=()=>{
  pmNavSave(window.scrollY||0);
 };
 window.addEventListener('popstate',event=>{
+ if(window.PsicoPodcastStudio?.handlePopState(event))return;
  // O histórico conjunto do iframe pode saltar a entrada intermediária do Meu Espaço.
  // Ao sair do Caderno por Voltar, o destino é sempre a central de ferramentas.
  if((current.page==='notebook'||window.PSICO_NOTEBOOK_ACTIVE?.())&&event.state?.screen?.page!=='notebook'){
@@ -4025,7 +4026,7 @@ function renderAudio(embedded=false){
   const selected=eps[chosen];
   return '<section class="podcasts-minimal" aria-label="Podcasts de '+esc(name)+'">'+
    '<header class="podcasts-heading"><span class="podcasts-heading-symbol" aria-hidden="true">♫</span><h2>Podcasts</h2></header>'+
-   (selected&&episodeAvailable(k,chosen)?'<div class="podcasts-now"><div class="podcasts-now-top"><span class="podcasts-now-symbol" aria-hidden="true">♫</span><div class="podcasts-now-info"><span class="podcasts-now-label">Selecionado</span><strong id="audioPlayingTitle">'+esc(selected.title)+'</strong></div></div>'+
+   (selected?'<div class="podcasts-now"><div class="podcasts-now-top"><span class="podcasts-now-symbol" aria-hidden="true">♫</span><div class="podcasts-now-info"><span class="podcasts-now-label">Selecionado</span><strong id="audioPlayingTitle">'+esc(selected.title)+'</strong></div></div>'+
     podcastPlayerMarkup()+'</div>':
     (eps.length?'':'<div class="subject-hub-empty">Nenhum podcast cadastrado nesta disciplina.</div>'))+
    '<div class="podcasts-list">'+eps.map((e,i)=>{
@@ -5458,7 +5459,7 @@ async function preparePodcast(k,i,autoplay=false){
  }));
  const shell=document.getElementById('psAudioShell');if(shell)shell.hidden=false;
  const same=podcastPlayerKey===key&&!!p.src;
- if(same){if(p.paused)p.play().catch(()=>psStatus('Use o botão Reproduzir para iniciar.'));else p.pause();psSync();return;}
+ if(same){window.PsicoPodcastStudio?.open();if(p.paused)p.play().catch(()=>psStatus('Use o botão Reproduzir para iniciar.'));psSync();return;}
  if(activePodcastURL){URL.revokeObjectURL(activePodcastURL);activePodcastURL=null;}
  podcastPlayerKey=key;psCurrentSource=url;
  const online=typeof navigator.onLine==='boolean'?navigator.onLine:true;
@@ -5467,6 +5468,7 @@ async function preparePodcast(k,i,autoplay=false){
  p.playbackRate=psPlaybackRate;
  if(k==='tcc'&&i===1){p.addEventListener('loadedmetadata',()=>{if(podcastPlayerKey===key&&p.currentTime<1)p.currentTime=1;},{once:true});}
  p.load();psSync();psStatus('Abrindo '+ep.title+'…');
+ window.PsicoPodcastStudio?.open();
  p.play().catch(()=>psStatus('Áudio pronto. Pressione Reproduzir para começar.'));
 }
 async function downloadEpisodeAction(k,i){
@@ -8995,7 +8997,7 @@ window.addEventListener('message',function(event){
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <script id="pm-tutorial-script" src="spotlight-tour.js?v=20261201-comunicacao-1" defer></script>
-<script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261201-studio1" defer></script><script src="podcast-studio.js?v=20261201-studio1" defer></script>
+<script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261201-fullview2" defer></script><script src="podcast-studio.js?v=20261201-fullview2" defer></script>
 <script src="site-version.js?v=20261201-retorno-grade-2"></script>
 <script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261116-pacotes-pessoais-v1" defer></script>
 
