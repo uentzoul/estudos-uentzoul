@@ -5800,8 +5800,9 @@ const callbackQuery=new URLSearchParams(window.location.search);
 const callbackError=recoveryParams.get('error_code')||callbackQuery.get('error_code')||'';
 const callbackDescription=recoveryParams.get('error_description')||callbackQuery.get('error_description')||'';
 const hasCallbackError=!!((recoveryParams.get('error')||callbackQuery.get('error'))&&callbackError);
-const oauthCallbackError=hasCallbackError&&(
- callbackError==='unexpected_failure'||/exchange external code|oauth|provider|identity|consent/i.test(callbackDescription));
+const oauthAttempt=(()=>{try{const raw=sessionStorage.getItem('psico_oauth_attempt_v1');sessionStorage.removeItem('psico_oauth_attempt_v1');const a=JSON.parse(raw||'null');return a&&Date.now()-a.at<20*60*1000&&['azure','google'].includes(a.provider)?a:null}catch{return null}})();
+const oauthCallbackError=hasCallbackError&&recoveryParams.get('type')!=='recovery'&&callbackQuery.get('type')!=='recovery'&&callbackError!=='otp_expired'&&(
+ !!oauthAttempt||callbackError==='unexpected_failure'||/exchange external code|oauth|provider|identity|consent/i.test(callbackDescription));
 let recoveryLinkError=hasCallbackError&&!oauthCallbackError;
 function clearOAuthErrorUrl(){
  const u=new URL(location.href);for(const key of ['error','error_code','error_description'])u.searchParams.delete(key);
@@ -5810,7 +5811,12 @@ function clearOAuthErrorUrl(){
 }
 if(recoveryActive)modalView='reset-password';
 else if(recoveryLinkError)modalView='recovery-error';
-else if(oauthCallbackError)modalView='oauth-error';
+else if(oauthCallbackError){
+ modalView='oauth-error';
+ // Auth JS may discard the stored session when initializing with a failed OAuth callback.
+ // Capture the error above and remove only its parameters BEFORE creating any auth client.
+ clearOAuthErrorUrl();
+}
 function clearRecoveryUrl(){
  if(/(?:^#|&)(?:access_token|refresh_token|error_code|error_description)=/.test(location.hash)){
   history.replaceState(history.state,'',location.pathname+location.search);
@@ -5960,6 +5966,7 @@ async function initCloud(){
  cloudInitPromise=(async()=>{
   try{
    await loadOnlineLibrary();
+   if(oauthCallbackError)clearOAuthErrorUrl();
    client=window.supabase.createClient(cfg.url,cfg.publishableKey);
     window.PSICO_SETTINGS_HELP?.loadAuthFlags(client).then(changed=>{if(changed){if(!$('profileOverlay').hidden)renderModal();window.uentzoulSettingsRefresh?.()}}).catch(()=>{});
    cloudLoading=false;
@@ -5994,7 +6001,7 @@ async function initCloud(){
     if(data?.session?.user){recoveryReady=true;clearRecoveryUrl();showModal('reset-password')}
     else{recoveryActive=false;recoveryLinkError=true;clearRecoveryUrl();showModal('recovery-error')}
    }else if(recoveryLinkError){clearRecoveryUrl();showModal('recovery-error')}
-   else if(oauthCallbackError){clearOAuthErrorUrl();if(data?.session?.user)await enterCloud(data.session.user);showModal('oauth-error')}
+   else if(oauthCallbackError){if(data?.session?.user)await enterCloud(data.session.user);showModal('oauth-error')}
    else if(data?.session?.user)await enterCloud(data.session.user);
   }catch(err){
    cloudError=err?.message||'Falha ao inicializar a conta online.';
@@ -6002,6 +6009,7 @@ async function initCloud(){
    // Erros ao recuperar o perfil não invalidam o cliente de autenticação.
    if(!client)console.warn('Falha ao carregar biblioteca de autenticação.');
    if(recoveryActive&&client){recoveryActive=false;recoveryReady=false;recoveryLinkError=true;showModal('recovery-error')}
+   else if(oauthCallbackError&&client)showModal('oauth-error');
   }finally{
    cloudLoading=false;cloudInitPromise=null;
    if(!$('profileOverlay').hidden)renderModal();
@@ -6146,9 +6154,10 @@ document.addEventListener('click',async e=>{
      const {data,error}=await client.auth.getUser();
      if(error||data?.user?.id!==onlineUser.id)throw Error('Confirme sua sessão antes de vincular uma conta.');
      if(data.user.identities?.some(i=>i.provider===provider)){await ui.refreshConnections?.();report('Este provedor já está vinculado à sua conta.');return}
+     try{sessionStorage.setItem('psico_oauth_attempt_v1',JSON.stringify({provider,mode,at:Date.now()}))}catch(_){}
      const result=await client.auth.linkIdentity({provider,options});if(result.error)throw result.error;
-    }else{const result=await client.auth.signInWithOAuth({provider,options});if(result.error)throw result.error}
-    }catch(err){const detail=String(err?.message||'');report(/manual.link|linking.*disabled|identity.*disabled/i.test(detail)?'A vinculação manual precisa ser habilitada nas configurações do Supabase.':'Não foi possível continuar com esse provedor. Tente novamente ou use seu acesso habitual.')}
+    }else{try{sessionStorage.setItem('psico_oauth_attempt_v1',JSON.stringify({provider,mode,at:Date.now()}))}catch(_){}const result=await client.auth.signInWithOAuth({provider,options});if(result.error)throw result.error}
+    }catch(err){try{sessionStorage.removeItem('psico_oauth_attempt_v1')}catch(_){}const detail=String(err?.message||'');report(/manual.link|linking.*disabled|identity.*disabled/i.test(detail)?'A vinculação manual precisa ser habilitada nas configurações do Supabase.':'Não foi possível continuar com esse provedor. Tente novamente ou use seu acesso habitual.')}
    finally{b.disabled=false}
    return;
   }
