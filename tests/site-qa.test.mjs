@@ -1448,7 +1448,7 @@ test('Meu Espaço é um lançador e cada editor tem uma biblioteca independente'
 
 test('Apresentações tem abas de ferramentas, miniaturas reais, layouts e histórico interno',()=>{
  const source=read('meu-espaco.html');
- assert.match(source,/class="editor deck-studio"/);
+ assert.match(source,/class="editor deck-studio cv-studio"/);
  assert.match(source,/data-deck-tab/);
  assert.match(source,/previewDeck\(\{slides:\[v\]\}\)/);
  assert.match(source,/function deckLayout\(kind(?:,themeSlide=null)?\)/);
@@ -1698,7 +1698,8 @@ test('Templates ficam exclusivamente dentro do editor de apresentações',()=>{
  const library=source.slice(source.indexOf('function library(kind)'),source.indexOf('function libraryResults('));
  assert.match(library,/Apresentação em branco/);
  assert.doesNotMatch(library,/Galeria de templates|data-pt-open/);
- assert.match(source,/\['templates','Templates'\]/);
+ assert.match(source,/\['design','Design'\]/);
+ assert.match(source,/function cvDesignRender\(/);
  assert.match(source,/id="ptEditorPanel"/);
  assert.match(source,/data-pt-use/);
  assert.doesNotMatch(source,/PowerPoint gratuitos|data-pt-external=/);
@@ -1865,4 +1866,18 @@ test('Espectro do podcast interpola amplitudes e reduz custo no celular',()=>{
  assert.ok(studio.includes('if(el&&el.textContent!==String(value))'));
  assert.ok(!studio.includes('now-lastDraw>32'));
  assert.doesNotThrow(()=>new vm.Script(studio));
+});
+
+
+test('Editor de apresentações usa a tela inteira, painéis recolhíveis e páginas inferiores',()=>{
+ const source=read('meu-espaco.html');
+ assert.match(source,/function cvImmersive\(on\)/);
+ assert.match(source,/cvImmersive\(true\)/);
+ assert.match(source,/function resetView\(\)\{cvImmersive\(false\)/);
+ assert.match(source,/class="cv-nav"/);
+ assert.match(source,/id="cvPanel"/);
+ assert.match(source,/data-cv-pages/);
+ assert.match(source,/\.cv-studio \.rail\{order:0;display:flex/);
+ assert.match(source,/\.cv-studio\[data-pane=closed\] \.cv-panel\{display:none\}/);
+ assert.match(source,/!b\.closest\('#cvPanel'\)/);
 });
