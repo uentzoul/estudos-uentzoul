@@ -159,7 +159,7 @@ async function runIntegration(action,provider){
    await invokeConnection('disconnect',{provider});
    await refreshConnections();connectionStatus('Conta desvinculada da PsicoTeca. Para revogar permissões no provedor, use a página de aplicativos conectados.');
   }
- }catch(err){connectionStatus(err.message||'Não foi possível concluir.');}
+ }catch(err){connectionStatus(err.message||'Não foi possível concluir.');throw err;}
  finally{connectionBusy=false}
 }
 async function finishIntegration(){
@@ -170,11 +170,11 @@ async function finishIntegration(){
  let saved=null;try{saved=JSON.parse(sessionStorage.getItem('psico-oauth-pending')||'null');sessionStorage.removeItem('psico-oauth-pending')}catch{}
  if(!saved||saved.uid!==uid||saved.state!==state||!Object.hasOwn(externalLabels,saved.provider)){connectionStatus('Autorização inválida ou iniciada em outra sessão.');return}
  if(failed){connectionStatus('A autorização foi cancelada ou recusada.');return}
- try{await invokeConnection('finish',{provider:saved.provider,state});await refreshConnections();connectionStatus(externalLabels[saved.provider]+' vinculado à sua conta.');}
+ try{await invokeConnection('finish',{provider:saved.provider,state});await refreshConnections();connectionStatus(externalLabels[saved.provider]+' vinculado à sua conta.');if(saved.provider==='spotify')window.dispatchEvent(new Event('psico:spotify-connected'));}
  catch(err){connectionStatus(err.message||'Não foi possível vincular a conta.');}
 }
 window.addEventListener?.('uentzoul:auth',()=>{refreshConnections().then(finishIntegration).catch(()=>{});});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ps-integration]');if(!b)return;e.preventDefault();const [action,provider]=b.dataset.psIntegration.split(':');if(['start','disconnect'].includes(action))runIntegration(action,provider);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ps-integration]');if(!b)return;e.preventDefault();const [action,provider]=b.dataset.psIntegration.split(':');if(['start','disconnect'].includes(action))runIntegration(action,provider).catch(()=>{});});
 const providers={google:{label:'Google',mark:'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.61l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.1-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.76 7.18l7.73 6C44.43 38 46.98 31.84 46.98 24.55Z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.5 24c0-1.59.27-3.13.76-4.59l-7.7-6.19A23.8 23.8 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78Z"/><path fill="#34A853" d="M24 48c6.48 0 11.92-2.13 15.9-5.8l-7.72-6C30.04 37.64 27.27 38.5 24 38.5c-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/></svg>'},azure:{label:'Microsoft / Outlook',mark:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M13 1h10v10H13z"/><path fill="#00a4ef" d="M1 13h10v10H1z"/><path fill="#ffb900" d="M13 13h10v10H13z"/></svg>'}};
 function homeAccount(){
  const account=window.uentzoulSettingsAccount?.(), name=account?.name||'Minha conta';
@@ -203,7 +203,7 @@ function connections(logged){
  }).join('');
  const integrations=Object.entries(externalLabels).map(([key,label])=>{
   const linked=logged&&externalConnections.find(c=>c.provider===key);
-  const desc=key==='drive'?'Conexão opcional com os arquivos selecionados por você.':'Conexão opcional para futuros recursos de música.';
+  const desc=key==='drive'?'Conexão opcional com os arquivos selecionados por você.':'Selecione playlists e controle o Spotify na Concentração.';
   return row(label,desc+(linked?' Conta: '+esc(linked.display_label||label)+'. Novos recursos solicitarão autorização quando disponíveis.':''),linked?'<div class="ps-integration-actions">'+status('Conta vinculada')+button('data-ps-integration="disconnect:'+key+'"','Desvincular')+'<a href="'+revoke[key]+'" target="_blank" rel="noopener noreferrer">Gerenciar permissões</a></div>':logged&&integrationFlags[key]?button('data-ps-integration="start:'+key+'"','Conectar'):status(logged?'Configuração necessária':'Entre para conectar'));
  }).join('');
  return section('lock','Conexões de conta',connectionRows)+section('account','Integrações',integrations+'<p id="psConnectionStatus" role="status" class="sh-status">'+esc(connectionMessage)+'</p>');
@@ -215,5 +215,5 @@ function oauthOptions(provider,redirectTo){
 }
 window.addEventListener?.('uentzoul:auth',syncHomeAccount);
 
-window.PSICO_SETTINGS_HELP={settings,help,syncAdmin,homeAccount,syncHomeAccount,oauthMarkup,oauthOptions,oauthFlags,loadAuthFlags,refreshConnections,finishIntegration};
+window.PSICO_SETTINGS_HELP={settings,help,syncAdmin,homeAccount,syncHomeAccount,oauthMarkup,oauthOptions,oauthFlags,loadAuthFlags,refreshConnections,finishIntegration,startIntegration:provider=>runIntegration('start',provider)};
 })();
