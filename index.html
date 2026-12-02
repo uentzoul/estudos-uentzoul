@@ -950,6 +950,28 @@ html[data-theme=dark] .dm-message-bubble .dm-author{color:#c6b1ef}
 html[data-theme=dark] .dm-sticker-menu button:hover{background:#49385f}
 /* Perfil e bio com hierarquia visual */
 
+
+/* Academic access: one direct Microsoft institutional connection flow. */
+.academic-access{max-width:540px;margin:clamp(22px,7vh,72px) auto;padding:0 12px;color:var(--ink)}
+.academic-access-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(23px,5vw,38px);box-shadow:0 12px 36px #0000000d;text-align:center}
+.academic-access-mark{width:66px;height:66px;margin:0 auto 20px;border-radius:19px;background:var(--soft);color:var(--ink);display:grid;place-items:center;border:1px solid var(--line)}
+.academic-access-mark svg{width:31px;height:31px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.academic-access-kicker{font-size:10px;letter-spacing:.14em;font-weight:750;color:var(--muted);margin:0 0 10px}
+.academic-access h1{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.8px;margin:0 0 13px;color:var(--ink)}
+.academic-access-copy{font-size:14px;line-height:1.65;color:var(--muted);margin:0}
+.academic-access-domain{display:flex;align-items:center;justify-content:center;gap:8px;margin:20px 0;padding:11px 10px;background:var(--soft);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:13px;overflow-wrap:anywhere}
+.academic-access-domain svg{width:17px;height:17px;stroke:currentColor;fill:none;flex:none}
+.academic-access-actions{display:grid;gap:10px;margin:20px 0 0}
+.academic-access .academic-microsoft{width:100%;display:flex;justify-content:center;align-items:center;gap:11px;min-height:51px;padding:12px 16px;border-radius:11px;border:1px solid #d0d3d8;background:#fff;color:#24262b;font-weight:650;font-size:14px;cursor:pointer;box-shadow:0 2px 6px #0000000c}
+.academic-microsoft svg{width:21px;height:21px;flex:none}
+.academic-access .academic-microsoft:hover:not(:disabled){background:#f1f4f8}
+.academic-access .academic-microsoft:disabled{opacity:.65;cursor:wait}
+.academic-access .academic-secondary{width:100%;padding:10px;border:0;background:transparent;color:var(--muted);font-size:13px;cursor:pointer;border-radius:8px}
+.academic-access .academic-secondary:hover{background:var(--soft);color:var(--ink)}
+.academic-access-foot{border-top:1px solid var(--line);padding-top:17px;margin:20px 0 0;color:var(--muted);font-size:12px;line-height:1.55}
+.academic-access-status{font-size:12px;line-height:1.5;color:var(--ink);margin:10px 0 0;min-height:0}
+@media(max-width:600px){.academic-access{margin:20px auto;padding:0 9px}.academic-access-card{border-radius:20px;padding:24px 19px}.academic-access-mark{width:58px;height:58px}}
+
 /* Account editing, independently scoped from authentication and recovery. */
 #profileOverlay[data-editing=true]{background:#0a0a1677;backdrop-filter:blur(7px)}
 #profileOverlay[data-editing=true] .profile-dialog{max-width:500px;padding:0;border:1px solid var(--line);border-radius:24px;background:var(--paper);color:var(--ink);max-height:calc(100dvh - 32px);box-shadow:0 24px 80px #0004}
@@ -5304,8 +5326,12 @@ window.PSICO_ACADEMIC_ACCESS=Object.freeze({verified:()=>!!academicOwner()&&acad
 function restrictedAcademicPage(){return current.page==='books'||(current.page==='subject'&&current.subjectArea==='docs')||(current.page==='library'&&!!current.libraryCourse)}
 function academicGate(){
  const loading=window.PSICO_ACADEMIC_ACCESS.loading(),logged=!!academicOwner();
- return '<section class="panel" style="max-width:650px;margin:32px auto;padding:30px;text-align:center"><p class="eyebrow">ACESSO ACADÊMICO</p><h1>'+ (loading?'Verificando acesso acadêmico…':'Materiais exclusivos da PUCRS')+'</h1><p class="muted">'+(loading?'Consultando a vinculação da sua conta.':'Entre com sua conta Microsoft institucional (@edu.pucrs.br) ou vincule-a à sua conta atual para consultar livros e materiais acadêmicos. As demais ferramentas continuam disponíveis.')+'</p>'+(!loading?'<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+(logged?'<button type="button" data-page="settings">Vincular conta acadêmica</button>':'<button type="button" data-account-action="open">Entrar ou vincular conta</button>')+'<button type="button" data-action="page:home">Voltar ao início</button></div>':'')+'</section>';
+ const mark='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M13 1h10v10H13z"/><path fill="#00a4ef" d="M1 13h10v10H1z"/><path fill="#ffb900" d="M13 13h10v10H13z"/></svg>';
+ return '<section class="academic-access" aria-labelledby="academicAccessTitle"><div class="academic-access-card"><div class="academic-access-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6-9 6-9-6Zm4 3v5c3 2 7 2 10 0v-5M21 10v7"/></svg></div><p class="academic-access-kicker">ACESSO ACADÊMICO · PUCRS</p><h1 id="academicAccessTitle">'+(loading?'Verificando seu acesso…':'Vincule seu Outlook da PUCRS')+'</h1><p class="academic-access-copy">'+(loading?'Estamos confirmando a vinculação da sua conta institucional.':'Para acessar os livros e materiais acadêmicos da PUCRS na PsicoTeca, conecte sua conta Microsoft institucional.')+'</p><div class="academic-access-domain"><svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><strong>seu e-mail @edu.pucrs.br</strong></div>'+(!loading?'<div class="academic-access-actions"><button type="button" class="academic-microsoft" data-academic-connect data-account-action="'+(logged?'link-azure':'oauth-azure')+'">'+mark+'<span>'+(logged?'Vincular Outlook institucional':'Continuar com Outlook institucional')+'</span></button>'+(!logged?'<button type="button" class="academic-secondary" data-account-action="open">Já tenho uma conta na PsicoTeca</button>':'')+'<button type="button" class="academic-secondary" data-action="page:home">Voltar ao início</button></div>':'')+'<p id="academicAccessStatus" class="academic-access-status" role="status" aria-live="polite"></p><p class="academic-access-foot">As demais ferramentas da PsicoTeca continuam disponíveis sem o e-mail institucional. '+(logged?'Sua conta e seu progresso serão preservados.':'Se já possui uma conta, entre nela antes de vincular o Outlook.')+'</p></div></section>';
 }
+function showAcademicGate(){if(psAudioElement&&psAudioElement.isConnected&&$('main').contains(psAudioElement))document.body.appendChild(psAudioElement);$('main').innerHTML=academicGate()}
+window.PSICO_SHOW_ACADEMIC_GATE=()=>{if(!restrictedAcademicPage()){go('books');return}showAcademicGate()};
+
 let academicRequest=0;
 async function refreshAcademicAccess(){
  const owner=academicOwner(),token=++academicRequest,client=window.uentzoulAIAuth?.client?.();
@@ -5332,6 +5358,7 @@ function render(){
  if(current.page==='calendar'&&!agendaAvailable())current.page='home';
 
  if(current.page==='audiobooks')current.page='home'; // Não abrir, nem por rota salva.
+ if(restrictedAcademicPage()&&!window.PSICO_ACADEMIC_ACCESS.verified()){window.PSICO_BOOK_LIBRARY?.reset?.();renderNav();showAcademicGate();return;}
  // Evita desmontar as páginas do livro durante atualizações de outras áreas.
  if(current.page==='books'&&window.PSICO_BOOK_LIBRARY?.isOpen?.()&&document.getElementById('psbReader')){renderNav();return;}
  renderNav();
@@ -5828,7 +5855,12 @@ window.uentzoulShareCatalog={
 };
 
 window.addEventListener('beforeunload',persist);
-if(history.state?.[PM_HISTORY_KEY]){
+let academicReturn=null;
+try{const raw=JSON.parse(sessionStorage.getItem('psico_academic_return_v1')||'null');const attempt=JSON.parse(sessionStorage.getItem('psico_oauth_attempt_v1')||'null');sessionStorage.removeItem('psico_academic_return_v1');if(raw&&attempt?.provider==='azure'&&Date.now()-raw.at<20*60*1000&&SEMESTER_DB[raw.semester]&&['books','subject','library'].includes(raw.screen?.page)){academicReturn=raw}}catch(_){}
+if(academicReturn){
+ semester=academicReturn.semester;DB=SEMESTER_DB[semester];activeStoreKey=profileStoreKey(activeProfileId);store=readSavedProfile(activeProfileId);current={...current,...academicReturn.screen};
+ try{history.replaceState(pmNavSnapshot(),'',location.href)}catch(_){}
+}else if(history.state?.[PM_HISTORY_KEY]){
  const previous=history.state;
  if(previous.semester&&SEMESTER_DB[previous.semester]&&previous.semester!==semester){
   semester=previous.semester;DB=SEMESTER_DB[semester];activeStoreKey=profileStoreKey(activeProfileId);
@@ -6202,20 +6234,22 @@ document.addEventListener('click',async e=>{
  if(action==='settings-recovery'){showModal('forgot-password');return}
   if(/^(oauth|link)-(google|azure)$/.test(action)){
    const [mode,provider]=action.split('-'),ui=window.PSICO_SETTINGS_HELP;
-   const report=t=>{if(mode==='link'){const status=$('psConnectionStatus');if(status)status.textContent=t;}else msg(t)};
-   if(!client||!ui?.oauthFlags?.[provider]){report('Conexão ainda indisponível.');return}
+   const academic=!!b.dataset.academicConnect||b.hasAttribute('data-academic-connect');
+   const report=t=>{if(academic){const status=$('academicAccessStatus');if(status)status.textContent=t;return}if(mode==='link'){const status=$('psConnectionStatus');if(status)status.textContent=t;}else msg(t)};
+   if(!client||!ui?.oauthFlags?.[provider]){report(academic?'A conexão com a Microsoft ainda não está disponível. Tente novamente em instantes.':'Conexão ainda indisponível.');return}
    if(recoveryActive||(mode==='link'&&!onlineUser)||(mode==='oauth'&&onlineUser)){report('Conclua a sessão atual antes de continuar.');return}
    b.disabled=true;
    try{
     const options=ui.oauthOptions(provider,CONFIRMATION_RETURN_URL);
+    if(academic){const route=history.state;try{sessionStorage.setItem('psico_academic_return_v1',JSON.stringify({at:Date.now(),semester:route?.semester,screen:route?.screen}))}catch(_){}report('Abrindo a autenticação segura da Microsoft…')}
     if(mode==='link'){
      const {data,error}=await client.auth.getUser();
      if(error||data?.user?.id!==onlineUser.id)throw Error('Confirme sua sessão antes de vincular uma conta.');
-     if(data.user.identities?.some(i=>i.provider===provider)){await ui.refreshConnections?.();report('Este provedor já está vinculado à sua conta.');return}
+     if(data.user.identities?.some(i=>i.provider===provider)){await ui.refreshConnections?.();report(academic?'Já existe uma conta Microsoft vinculada, mas o acesso acadêmico não foi confirmado. Verifique se o e-mail é @edu.pucrs.br.':'Este provedor já está vinculado à sua conta.');return}
      try{sessionStorage.setItem('psico_oauth_attempt_v1',JSON.stringify({provider,mode,at:Date.now()}))}catch(_){}
      const result=await client.auth.linkIdentity({provider,options});if(result.error)throw result.error;
     }else{try{sessionStorage.setItem('psico_oauth_attempt_v1',JSON.stringify({provider,mode,at:Date.now()}))}catch(_){}const result=await client.auth.signInWithOAuth({provider,options});if(result.error)throw result.error}
-    }catch(err){try{sessionStorage.removeItem('psico_oauth_attempt_v1')}catch(_){}const detail=String(err?.message||'');report(/manual.link|linking.*disabled|identity.*disabled/i.test(detail)?'A vinculação manual precisa ser habilitada nas configurações do Supabase.':'Não foi possível continuar com esse provedor. Tente novamente ou use seu acesso habitual.')}
+    }catch(err){try{sessionStorage.removeItem('psico_oauth_attempt_v1');if(academic)sessionStorage.removeItem('psico_academic_return_v1')}catch(_){}const detail=String(err?.message||'');report(/manual.link|linking.*disabled|identity.*disabled/i.test(detail)?'A vinculação manual precisa ser habilitada nas configurações do Supabase.':'Não foi possível continuar com esse provedor. Tente novamente ou use seu acesso habitual.')}
    finally{b.disabled=false}
    return;
   }
@@ -9058,7 +9092,7 @@ document.addEventListener("click",e=>{if(!e.target.closest("[data-theme-toggle]"
 })();
 </script>
 <script src="library-content-analyzer.js?v=20261116-meta-p2"></script>
-<script src="library-manager.js?v=20261118-library-sync-v4"></script>
+<script src="library-manager.js?v=20261202-academic-gate"></script>
 <style>
 .psico-extras-embed{max-width:1260px;margin:0 auto;overflow:hidden;border-radius:14px;min-height:850px;background:var(--bg,var(--paper));}
 #psicoExtrasFrame{display:block;width:100%;height:1120px;min-height:650px;border:0;background:transparent;}
@@ -9077,7 +9111,7 @@ window.addEventListener('message',function(event){
 <script src="visit-path.js?v=20261123-notebook-log-v1" defer></script>
 <script src="biblioteca-review.js?v=20261120-review-v1" defer></script>
 <script src="biblioteca-upload.js?v=20261120-member-release-v1" defer></script>
-<script src="biblioteca-livros.js?v=20261201-inicio-v1" defer></script>
+<script src="biblioteca-livros.js?v=20261202-academic-gate" defer></script>
 <script src="biblioteca-audiobooks.js?v=20261120-members-v1" defer></script>
 <script id="pm-mobile-drawer-js" src="mobile-drawer.js?v=20261114-smooth-locked-v18" defer></script>
 <script id="pm-chat-mobile-js" src="chat-mobile-viewport.js?v=20261117-group-call-v5" defer></script>
