@@ -687,7 +687,9 @@ test('Caderno já está no HTML da navegação antes da autenticação, sem inse
   calendar=index.indexOf('data-page="calendar"',start),library=index.indexOf('id="navBookLibraryAdmin"',start);
  assert.ok(calendar<workspace&&workspace<library&&library<notebook,'Meu Espaço acima de Biblioteca; atalho legado do Caderno preservado');
  assert.equal((index.match(/id="navCadernoPreview"/g)||[]).length,1);
- assert.match(index,/id="navCadernoPreview"\s+aria-label="Caderno/);
+ assert.match(index,/id="navCadernoPreview" hidden aria-hidden="true" tabindex="-1" style="display:none!important"/);
+ assert.match(nav,/button\.hidden=true/);
+ assert.match(nav,/button\.style\.setProperty\('display','none','important'\)/);
  assert.doesNotMatch(index,/id="navCadernoPreview"\s+disabled/);
  assert.doesNotMatch(index,/<span class="nav-label">Caderno<\/span><span class="nb-preview-label">Em breve<\/span>/);
  assert.match(nav,/button\.dataset\.nbBound!=='true'/);
