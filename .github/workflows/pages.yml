@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -51,6 +51,13 @@ jobs:
           if 'name="app-build"' not in html:
               html = html.replace('<head>', '<head>\n' + meta, 1)
           import re
+          # Cache do carregador e do Caderno sempre usa o mesmo SHA publicado.
+          html, loader_refs = re.subn(r'(site-version\.js)\?v=[^"\x27]+', lambda m: m.group(1) + '?v=' + build, html)
+          loader = Path('site-version.js')
+          loader_source, notebook_refs = re.subn(r'(caderno\.html)\?v=[^&"\x27]+', lambda m: m.group(1) + '?v=' + build, loader.read_text(encoding='utf-8'))
+          if loader_refs != 1 or notebook_refs < 1:
+              raise RuntimeError('Referências de versão do Caderno inesperadas')
+          loader.write_text(loader_source, encoding='utf-8')
           # Atualizar a URL do painel administrativo a cada publicação.
           html, admin_scripts = re.subn(
               r'(src=["\x27](?:\./)?admin-config\.js)(?:\?[^"\x27]*)?(?=["\x27])',
@@ -97,3 +104,46 @@ jobs:
         run: sleep 12
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Confirmar versão entregue ao público
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess, time
+          from urllib.parse import urljoin
+          from urllib.request import Request, urlopen
+          build = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          base = os.environ['PAGE_URL'].rstrip('/') + '/'
+          def get(path):
+              url = urljoin(base, path) + '?verify=' + build + '-' + str(time.time_ns())
+              request = Request(url, headers={'Cache-Control': 'no-cache', 'User-Agent': 'PsicoTeca-deploy-verification'})
+              with urlopen(request, timeout=12) as response:
+                  return response.read().decode('utf-8'), response.geturl()
+          for attempt in range(1, 13):
+              try:
+                  version, _ = get('site-version.txt')
+                  html, final_url = get('')
+                  loader, _ = get('site-version.js')
+                  if version.strip() != build or ('<meta name="app-build" content="' + build + '">') not in html:
+                      raise RuntimeError('Versão publicada ainda não corresponde ao commit')
+                  if 'site-version.js?v=' + build not in html or 'caderno.html?v=' + build not in loader:
+                      raise RuntimeError('Cache do carregador e do Caderno não corresponde ao commit')
+                  summary = '### Publicação verificada\n- Commit: `' + build + '`\n- URL: ' + final_url.split('?')[0] + '\n- HTML, arquivo de versão e carregador conferidos.\n'
+                  with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+                      f.write(summary)
+                  print(summary)
+                  break
+              except Exception as error:
+                  print(f'Tentativa {attempt}/12: {error}', flush=True)
+                  if attempt == 12:
+                      raise
+                  time.sleep(5)
+          PY
+      - name: Registrar bloqueio de publicação
+        if: failure()
+        run: |
+          {
+            echo '### Publicação não confirmada'
+            echo 'Verifique a primeira etapa com falha antes de informar que uma mudança está no ar.'
+            echo "Commit do evento: $GITHUB_SHA"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -66,23 +66,14 @@ def run_case(browser,device,settings,semester):
             issues.append("Progresso duplicado no cabeçalho")
         if page.locator("#profileSidebar").is_visible() or page.locator("#pmRightHandle").is_visible():
             issues.append("Barra direita apareceu fora de Mensagens")
-        # O Caderno permanece na navegação, cinza e sem clique no telefone.
+        # Caderno somente dentro de Meu Espaço, nunca como atalho lateral.
         notebook=page.locator("#navCadernoPreview")
-        if notebook.count():
-            phone=device in ("android_chromium","iphone_webkit")
-            if phone:
-                if not notebook.is_disabled():
-                    issues.append("Caderno deve estar bloqueado no telefone")
-                if "nb-phone-locked" not in (notebook.get_attribute("class") or ""):
-                    issues.append("Caderno não aparece visualmente bloqueado")
-                fade=float(notebook.evaluate("(b) => getComputedStyle(b).opacity"))
-                if fade>=0.8:
-                    issues.append("Caderno não está acinzentado no celular")
-                notebook.evaluate("(b) => b.click()")
-                if page.locator("#uentzoulCadernoFrame").count():
-                    issues.append("Caderno abriu no celular")
-            elif notebook.is_disabled():
-                issues.append("Caderno de desktop ficou desabilitado")
+        if notebook.count() and not notebook.evaluate("(b) => b.hidden && getComputedStyle(b).display === 'none' && b.getAttribute('aria-hidden') === 'true'"):
+            issues.append("Atalho legado do Caderno reapareceu no menu")
+        if page.locator('#nav [data-page="workspace"]').count()!=1:
+            issues.append("Meu Espaço ausente do menu")
+        if device in ("android_chromium","iphone_webkit") and page.locator("#uentzoulCadernoFrame").count():
+            issues.append("Caderno abriu no celular")
         n_cards=page.locator(".course-card").count()
         if n_cards<6:
             issues.append("Quantidade inesperada de cartões: "+str(n_cards))
