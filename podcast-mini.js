@@ -116,7 +116,7 @@ function sync(){
 function refresh(){
  if(!panel)return;
  const hasSource=!!(audio&&(audio.currentSrc||audio.getAttribute('src')));
- const show=hasSource&&seenPlayback&&!dismissed&&(forceMini||!onPodcastPage())&&!document.querySelector('#psPodcastStudio[open]');
+ const show=hasSource&&seenPlayback&&!dismissed&&(!!window.PsicoPodcastStudio||forceMini||!onPodcastPage())&&!document.querySelector('#psPodcastStudio[open]');
  panel.hidden=!show;
  document.body.classList.toggle('pm-podcast-mini-visible',show);
  if(show)sync();
