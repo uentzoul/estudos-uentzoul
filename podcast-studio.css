@@ -44,3 +44,47 @@ html.pst-ready #main .episodeunit .donecontrol:focus-within{outline:2px solid va
 
 /* Modo de leitura integral, sem atenuar as falas fora do tempo atual. */
 .pst-reading .pst-cue{opacity:1;padding:12px 6px 12px 0}.pst-reading .pst-cue span,.pst-reading .pst-cue.current span{font-size:clamp(16px,1.6vw,23px);line-height:1.55}.pst-reading .pst-cue.current{opacity:1}.pst-cue[data-voice="unknown"] small{color:var(--pst-muted)}.pst-transcript-actions{flex-wrap:wrap;justify-content:flex-end}.pst-transcript-actions button[aria-pressed="true"]{border-color:var(--pst-accent);color:var(--pst-accent)}
+
+/* Mobile: artwork, episode title, compact playback, then the synchronized transcript.
+   Secondary controls remain accessible on demand; desktop is unchanged. */
+.pst-mobile-options{display:none}
+@media(max-width:760px){
+ .pst-studio .pst-top{min-height:44px;padding:env(safe-area-inset-top,0px) 12px 0;gap:0}
+ .pst-studio .pst-brand-lockup,.pst-studio .pst-top-actions,.pst-studio #pstSubject,.pst-studio #pstAnalysis{display:none}
+ .pst-studio .pst-return{min-width:44px;height:44px;padding:10px;color:var(--pst-ink)}
+ .pst-studio .pst-layout{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;padding:0 18px max(12px,env(safe-area-inset-bottom,0px));gap:12px}
+ .pst-studio .pst-left{flex:0 0 auto;min-height:0;overflow:visible;padding:0;justify-content:flex-start}
+ .pst-studio .pst-art{width:clamp(120px,34vw,162px)}
+ .pst-studio .pst-disc span{font-size:clamp(38px,12vw,58px)}
+ .pst-studio .pst-meta{margin:2px 0 10px;max-width:100%}
+ .pst-studio .pst-meta h2{font-size:clamp(18px,4.9vw,22px);line-height:1.25;margin:0;text-wrap:balance}
+ .pst-studio .pst-player{position:relative;width:100%;max-width:360px}
+ .pst-studio .pst-player input[type=range]{margin:0;height:22px;display:block}
+ .pst-studio .pst-times{font-size:11px}
+ .pst-studio .pst-controls{gap:14px;margin:6px 0 0}
+ .pst-studio .pst-controls button{width:44px;height:44px}
+ .pst-studio .pst-controls .pst-primary{width:52px;height:52px;font-size:22px}
+ .pst-studio .pst-speed{position:absolute;right:0;bottom:4px;gap:0;font-size:0}
+ .pst-studio .pst-speed select{font-size:11px;min-height:44px;min-width:44px;padding:4px;border:0;background:transparent}
+ .pst-studio .pst-right{flex:1 0 190px;min-height:190px;padding:8px 0 0;border-left:0;border-top:1px solid var(--pst-line);overflow:hidden}
+ .pst-studio .pst-transcript-head{position:relative;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:0;margin:0 0 3px}
+ .pst-studio .pst-transcript-head h2{font-size:13px;margin:0;color:var(--pst-muted)}
+ .pst-studio.pst-has-cues #pstTranscriptState{display:none}
+ .pst-studio .pst-mobile-options{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:var(--pst-muted);font-size:24px;line-height:1;padding:0}
+ .pst-studio .pst-transcript-actions{display:none}
+ .pst-studio.pst-options-open .pst-transcript-actions{display:flex;width:100%;justify-content:flex-start;padding:0 0 8px;gap:6px}
+ .pst-studio .pst-transcript-actions button{min-height:44px;font-size:11px;padding:6px 8px}
+ .pst-studio .pst-cues{flex:1;min-height:0;max-height:none;padding:4px 2px 70px 0;scroll-padding:0;overscroll-behavior:contain}
+ .pst-studio .pst-cue{padding:9px 2px 9px 0;margin:0 0 4px}
+ .pst-studio .pst-cue span,.pst-studio .pst-cue.current span{font-size:clamp(17px,4.7vw,21px);line-height:1.45;letter-spacing:-.25px}
+ .pst-studio .pst-cue small{font-size:10px;margin-bottom:3px}
+ .pst-studio .pst-cue[data-voice="unknown"] small{display:none}
+ .pst-studio.pst-reading .pst-cue span{font-weight:500}
+ .pst-studio.pst-playing .pst-disc{animation:pstMobileDiscSpin 24s linear infinite}
+ .pst-studio .pst-empty{padding:8px 0}
+ .pst-studio .pst-empty strong{font-size:16px}
+ .pst-studio .pst-empty p{font-size:13px;margin:6px 0}
+}
+@media(max-width:360px){.pst-studio .pst-layout{padding-left:12px;padding-right:12px}.pst-studio .pst-controls{gap:8px}}
+@keyframes pstMobileDiscSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.pst-studio.pst-playing .pst-disc{animation:none}}

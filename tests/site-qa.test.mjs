@@ -1827,3 +1827,21 @@ test('Concentração oferece três faixas de jazz e três lo-fi com créditos, l
  assert.ok(source.includes("soundGroups.get(item.group||'Sons ambientes')"));
  assert.ok(workspace.includes('concentracao.html?v=20261202-music6'));
 });
+
+test('Podcast mobile mantém player e transcrição, com opções secundárias recolhidas',()=>{
+ const studio=read('podcast-studio.js'),css=read('podcast-studio.css');
+ assert.ok(studio.includes('id="pstMobileOptions"'));
+ assert.ok(studio.includes('aria-controls="pstTranscriptOptions"'));
+ assert.ok(studio.includes("setMobileOptions(false);dialog.showModal()"));
+ assert.ok(studio.includes("dialog.classList.toggle('pst-has-cues',cues.length>0)"));
+ assert.ok(studio.includes("dialog.classList.toggle('pst-playing',!a.paused&&!a.ended)"));
+ assert.ok(css.includes('.pst-studio #pstSubject,.pst-studio #pstAnalysis{display:none}'));
+ assert.ok(css.includes('.pst-studio .pst-transcript-actions{display:none}'));
+ assert.ok(css.includes('.pst-studio.pst-options-open .pst-transcript-actions{display:flex'));
+ assert.ok(css.includes('.pst-studio.pst-has-cues #pstTranscriptState{display:none}'));
+ assert.ok(css.includes('.pst-studio.pst-playing .pst-disc{animation:pstMobileDiscSpin'));
+ assert.ok(css.includes('.pst-studio .pst-cues{flex:1;min-height:0;max-height:none'));
+ assert.ok(html.includes('podcast-studio.css?v=20261202-mobile-clean'));
+ assert.ok(html.includes('podcast-studio.js?v=20261202-mobile-clean'));
+ assert.doesNotThrow(()=>new vm.Script(studio));
+});
