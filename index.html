@@ -3381,7 +3381,7 @@ window.uentzoulReturnWorkspace=()=>{
   history.replaceState(pmNavSnapshot(),'','#workspace');
  }finally{navRestoring=wasRestoring;}
 };
-window.uentzoulOpenMessages=(peerId)=>go('messages',{peerId:peerId||null});
+window.uentzoulOpenMessages=(peerId)=>{if(window.PSICO_COMMUNICATION.denied()||window.PSICO_COMMUNICATION.blocked(peerId))return;go('messages',{peerId:peerId||null})};
 // Miniplayer: retorna à página de podcasts sem criar ou reiniciar outro áudio.
 window.pmOpenPodcastFromMini=(subject,index)=>{
  if(!DB.subjects[subject]||!audioEpisodes(subject)?.length)return;
@@ -3401,7 +3401,9 @@ function subjectCard(id){
  '<span class="progressline"><span style="width:'+progress.pct+'%"></span></span>'+
  '<span class="cardbase"><span class="pill">'+progress.pct+'% concluído</span><span class="card-open-indicator" aria-hidden="true">↗</span></span></button>';
 }
+window.PSICO_COMMUNICATION=Object.freeze({blocked:id=>['96c59c8c-3d61-4e55-88f8-23a3e04759db','b3bbd131-5c97-46bd-b711-c1cff3348bfb'].includes(String(id||'')),denied:()=>window.PSICO_COMMUNICATION.blocked(window.uentzoulAIAuth?.user?.()?.id)});
 function renderNav(){
+ document.querySelectorAll('[data-page="messages"]').forEach(el=>{el.hidden=window.PSICO_COMMUNICATION.denied();el.style.display=el.hidden?'none':'';});
  document.documentElement.dataset.pmRoute=current.page;
  window.pmSyncParticipantsRoute?.();
  document.documentElement.dataset.examFocus=semester==='2026/2'?'2026/2':'none';
@@ -5286,6 +5288,7 @@ async function refreshAcademicAccess(){
 window.addEventListener('uentzoul:auth',()=>{void refreshAcademicAccess()});
 window.addEventListener('focus',()=>{if(academicOwner())void refreshAcademicAccess()});
 function render(){
+ if(current.page==='messages'&&window.PSICO_COMMUNICATION.denied()){current.page='home';current.peerId=null;}
  if(current.page==='ai'||current.page==='exams')current.page='home';
  if(current.page==='extras'&&isExtrasPhone())current.page='home';
   // Não desmontar o iframe do Caderno quando outras seções atualizarem em segundo plano.
@@ -5328,6 +5331,7 @@ case 'audiobooks':body='<div class="psb-library" id="psbLibrary">'+(window.PSICO
  $('main').innerHTML=body;if(current.page==='ai')queueMicrotask(tzHydrateThumbnails);if(isPodcastView())setupAudio();if(current.page==='messages')window.uentzoulMessenger?.afterRender(current.peerId||null);if(current.page==='admin')window.uentzoulAdminConfig?.afterRender();if(current.page==='books')queueMicrotask(()=>window.PSICO_BOOK_LIBRARY?.afterRender?.());if(current.page==='audiobooks')queueMicrotask(()=>window.PSICO_AUDIO_LIBRARY?.afterRender?.());}
 window.uentzoulSettingsRefresh=()=>{if(current.page==='settings')render()};
 window.addEventListener('uentzoul:auth',window.uentzoulSettingsRefresh);
+window.addEventListener('uentzoul:auth',()=>{if(window.PSICO_COMMUNICATION.denied()&&current.page==='messages')render();else renderNav()});
 /* A camada de organização só altera categorias e posições, nunca os arquivos. */
 if(window.PSICO_MATERIAL_EDITOR){
  window.PSICO_MATERIAL_EDITOR.classify=materialGroup;
@@ -5858,7 +5862,7 @@ function renderAside(){
  if(mobile)mobile.innerHTML=p?avatar(p.name,p.avatar,true):'👤';
  const mini=$('compactProfileButton');
  if(mini){mini.innerHTML=avatar(p?.name||'Visitante',p?.avatar,true)+'<span class="compact-profile-name">'+esc(p?.name||'Visitante')+'</span>';mini.title=p?'Abrir meu perfil':'Entrar / Cadastrar';mini.setAttribute('aria-label',mini.title);}
- const rows=logged?rankData.filter(p=>!concursoHiddenIds.has(p.user_id)):[];
+ const rows=logged&&!window.PSICO_COMMUNICATION.denied()?rankData.filter(p=>!concursoHiddenIds.has(p.user_id)&&!window.PSICO_COMMUNICATION.blocked(p.user_id)):[];
  const members=rows.length?rows.map(x=>'<div class="rank-entry '+(p?.id===x.user_id?'me':'')+'">'+
   '<button type="button" class="rank-user-trigger" data-dm-profile="'+esc(x.user_id)+'" title="Ver perfil de '+esc(x.display_name)+'">'+
   avatar(x.display_name,x.avatar_url,true)+'<span class="rank-person"><strong>'+esc(x.display_name)+'</strong><span>'+
@@ -6405,6 +6409,7 @@ function dmReportList(){
  (rows.length?rows.map(r=>'<article class="report-message"><div class="report-meta"><strong>Relato anônimo</strong><time>'+esc(new Date(r.created_at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}))+'</time></div><p>'+esc(r.body)+'</p></article>').join(''):'<p class="report-empty">Nenhum relato recebido ainda.</p>');
 }
 function dmRender(){
+ if(window.PSICO_COMMUNICATION.denied())return '<section class="panel"><h1>Comunicação indisponível para esta conta</h1></section>';
  if(!onlineUser)return '<section class="dm-login-panel"><h1>Comunicação</h1><p>Entre na sua conta para conversar com outros estudantes do site.</p><button type="button" data-account-action="open" class="profile-action">Entrar / Cadastrar</button></section>';
  if(dm.tab==='reports'&&dm.isAdmin){
   const tabs=[['private','Privadas'],['groups','Grupos'],['global','Geral'],['reports','Report de Erros']];
@@ -6448,6 +6453,7 @@ async function dmMarkRead(){
  finally{dm.readBusy=false}
 }
 async function dmLoad(){
+ if(window.PSICO_COMMUNICATION.denied())return;
  if(!client||!onlineUser)return dm.loadPromise;
  if(dm.loading){dm.pending=true;return dm.loadPromise;}
  const id=onlineUser.id;dm.loading=true;dm.error='';
@@ -6467,7 +6473,7 @@ async function dmLoad(){
   if(groupMsgs.error)throw groupMsgs.error;
   if(onlineUser?.id!==id)return;
   dm.messages=await window.PsicoE2EE.openRows(id,(messages.data||[]).filter(m=>!contestUsers.has(m.sender_id)&&!contestUsers.has(m.recipient_id)));
-  dm.people=(people.data||[]).filter(p=>!contestUsers.has(p.user_id));dm.rooms=rooms.data||[];
+  dm.people=(people.data||[]).filter(p=>!contestUsers.has(p.user_id)&&!window.PSICO_COMMUNICATION.blocked(p.user_id));dm.rooms=rooms.data||[];
   if(dm.isAdmin){const reports=await client.rpc('uentzoul_list_error_reports');if(!reports.error)dm.reports=reports.data||[];else console.warn('Falha ao carregar relatos',reports.error);}
 
   const invitationRows=await client.from('uentzoul_exam_invites').select('id,exam_id,sender_id,recipient_id,status,created_at').limit(1000);
@@ -6488,6 +6494,7 @@ function dmOnLogout(){
  dm.rooms=[];dm.roomMessages=[];dm.reports=[];dm.isAdmin=false;dm.tab='private';dm.roomId=null;dm.mediaFile=null;dm.stickerOpen=false;dm.groupModal=false;dm.mediaCache.clear();dmBadge();dmShow();dmCloseProfile();
 }
 function dmOnLogin(){
+ if(window.PSICO_COMMUNICATION.denied()){dmOnLogout();return;}
  if(!client||!onlineUser)return;
  if(dm.owner!==onlineUser.id){dmOnLogout();dm.owner=onlineUser.id}
  dmLoad();
@@ -6517,6 +6524,7 @@ async function dmAfterRender(peerId){
  if(dm.tab==='private'&&dm.peerId){dmShow();dmMarkRead()}else dmShow();
 }
 function dmOpenPeer(id){
+ if(window.PSICO_COMMUNICATION.denied()||window.PSICO_COMMUNICATION.blocked(id))return;
  if(!onlineUser){showModal('login');return}
  if(!dmValid(id)||id===onlineUser.id||concursoHiddenIds.has(id))return;
  dm.tab='private';dm.peerId=id;dm.draft='';dm.stickerOpen=false;dm.mediaFile=null;
@@ -6561,6 +6569,7 @@ function dmCloseProfile(){
  dm.profileOpen=null;
 }
 async function dmOpenProfile(id){
+ if(window.PSICO_COMMUNICATION.denied()||window.PSICO_COMMUNICATION.blocked(id))return;
  if(!dmValid(id)||(concursoHiddenIds.has(id)&&id!==onlineUser?.id))return;
  if(!onlineUser){showModal('login');return}
  const panel=document.getElementById('dmProfileOverlay'),body=document.getElementById('dmProfileContent');
@@ -6967,6 +6976,7 @@ function dmWEmojiInit(){
 }
 const dmWOriginalLoad=dmLoad;
 dmLoad=async function(){
+ if(window.PSICO_COMMUNICATION.denied())return;
  if(!client||!onlineUser)return;
  if(dm.loading){dm.pending=true;return dm.loadPromise}
  const id=onlineUser.id;dm.loading=true;dm.error='';
@@ -6986,7 +6996,7 @@ dmLoad=async function(){
    const roomMessages=ids.length?await client.from('uentzoul_room_messages').select('id,room_id,sender_id,body,kind,media_path,created_at,deleted_at,reply_to,forwarded,expires_at,share_payload,encrypted_payload').in('room_id',ids).order('created_at',{ascending:false}).limit(1200):{data:[]};
    if(roomMessages.error)throw roomMessages.error;
    if(onlineUser?.id!==id)return;
-   const decrypted=await Promise.all([window.PsicoE2EE.openRows(id,(messages.data||[]).filter(m=>!m.deleted_at&&!excluded.has(m.id))),window.PsicoE2EE.openRows(id,(roomMessages.data||[]).filter(m=>!m.deleted_at&&!excluded.has(m.id)))]);if(onlineUser?.id!==id)return;dm.messages=decrypted[0];dm.people=people.data||[];dm.rooms=rooms.data||[];dm.roomMessages=decrypted[1];
+   const decrypted=await Promise.all([window.PsicoE2EE.openRows(id,(messages.data||[]).filter(m=>!m.deleted_at&&!excluded.has(m.id))),window.PsicoE2EE.openRows(id,(roomMessages.data||[]).filter(m=>!m.deleted_at&&!excluded.has(m.id)))]);if(onlineUser?.id!==id)return;dm.messages=decrypted[0];dm.people=(people.data||[]).filter(p=>!window.PSICO_COMMUNICATION.blocked(p.user_id));if(window.PSICO_COMMUNICATION.blocked(dm.peerId))dm.peerId=null;dm.rooms=rooms.data||[];dm.roomMessages=decrypted[1];
    dmW.members=members.data||[];dmW.reads=reads.data||[];dm.owner=id;dm.ready=true;dm.lastFetch=Date.now();
    if(dm.isAdmin){const r=await client.rpc('uentzoul_list_error_reports');if(!r.error)dm.reports=r.data||[]}
    const invitationRows=await client.from('uentzoul_exam_invites').select('id,exam_id,sender_id,recipient_id,status,created_at').limit(1000);
