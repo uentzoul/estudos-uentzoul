@@ -2743,7 +2743,11 @@ html #pmRightHandle,html #mobileParticipantsToggle,html #membersBackdrop,html .m
 html #nav #navCadernoPreview{display:none!important}
 html #nav:has(#navCadernoPreview.active) #navWorkspace{background:color-mix(in srgb,#7964b9 14%,var(--paper));color:var(--ink)}
 html[data-pm-route="workspace"] .app>.main:not(.nb-shell-active){padding:0!important;overflow:hidden;min-width:0}
-#psicoWorkspaceFrame{display:block;width:100%;height:100dvh;min-height:420px;border:0;background:var(--bg)}
+html[data-pm-route="workspace"] .app>.main:not(.nb-shell-active){background:#f8f7fa}
+html[data-theme="dark"][data-pm-route="workspace"] .app>.main:not(.nb-shell-active){background:#181723}
+#psicoWorkspaceFrame{display:block;width:100%;height:100dvh;min-height:420px;border:0;background:#f8f7fa;color-scheme:light}
+html[data-theme="dark"] #psicoWorkspaceFrame{background:#181723;color-scheme:dark}
+#psicoWorkspaceFrame:not([data-workspace-ready="true"]){visibility:hidden}
 @media(max-width:760px){#psicoWorkspaceFrame{height:calc(100dvh - 90px);min-height:420px}}
 /* Marca isolada: dimensões do cabeçalho existentes, sem a moldura do símbolo anterior. */
 html .psychology-mark.psicoteca-brand-mark{box-sizing:border-box;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;color:var(--ink,#24372e)!important;letter-spacing:normal!important;padding:0!important;flex-shrink:0}
@@ -5381,7 +5385,12 @@ function render(){
   return;
  }
  if(current.page==='workspace'){
-  if(!document.getElementById('psicoWorkspaceFrame'))$('main').innerHTML='<iframe id="psicoWorkspaceFrame" src="./meu-espaco.html?v=20261202-studio-home1" title="Meu Espaço · Docs, Apresentações, Caderno e Concentração" allow="fullscreen" allowfullscreen loading="eager" referrerpolicy="same-origin"></iframe>';
+  if(!document.getElementById('psicoWorkspaceFrame')){
+   const frame=document.createElement('iframe');
+   frame.id='psicoWorkspaceFrame';frame.title='Meu Espaço · Docs, Apresentações, Caderno e Concentração';frame.allow='fullscreen';frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='same-origin';
+   frame.addEventListener('load',()=>{try{const d=frame.contentDocument;if(d?.getElementById('app')?.childElementCount&&d.documentElement.dataset.theme===document.documentElement.dataset.theme)frame.dataset.workspaceReady='true';else if(d?.readyState==='complete'&&!d?.getElementById('app'))frame.dataset.workspaceReady='true'}catch(_){frame.dataset.workspaceReady='true'}});
+   frame.src='./meu-espaco.html?v=20261202-no-white-flash1';$('main').replaceChildren(frame);
+  }
   return;
  }
  if((semester==='2027/1'||semester==='2026/1')&&!['ai','messages','admin','extras','books','audiobooks','exams','test'].includes(current.page)){
