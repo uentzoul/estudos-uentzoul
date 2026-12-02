@@ -4026,7 +4026,7 @@ function renderAudio(embedded=false){
   const selected=eps[chosen];
   return '<section class="podcasts-minimal" aria-label="Podcasts de '+esc(name)+'">'+
    '<header class="podcasts-heading"><span class="podcasts-heading-symbol" aria-hidden="true">♫</span><h2>Podcasts</h2></header>'+
-   (selected&&episodeAvailable(k,chosen)?'<div class="podcasts-now"><div class="podcasts-now-top"><span class="podcasts-now-symbol" aria-hidden="true">♫</span><div class="podcasts-now-info"><span class="podcasts-now-label">Selecionado</span><strong id="audioPlayingTitle">'+esc(selected.title)+'</strong></div></div>'+
+   (selected?'<div class="podcasts-now"><div class="podcasts-now-top"><span class="podcasts-now-symbol" aria-hidden="true">♫</span><div class="podcasts-now-info"><span class="podcasts-now-label">Selecionado</span><strong id="audioPlayingTitle">'+esc(selected.title)+'</strong></div></div>'+
     podcastPlayerMarkup()+'</div>':
     (eps.length?'':'<div class="subject-hub-empty">Nenhum podcast cadastrado nesta disciplina.</div>'))+
    '<div class="podcasts-list">'+eps.map((e,i)=>{
