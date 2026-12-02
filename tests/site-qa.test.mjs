@@ -1452,7 +1452,7 @@ test('Apresentações tem abas de ferramentas, miniaturas reais, layouts e hist�
  assert.match(source,/window\.history\.pushState/);
  assert.match(source,/window\.history\.back/);
  assert.match(source,/window\.addEventListener\('popstate'/);
- assert.doesNotThrow(()=>new vm.Script(source.slice(source.indexOf('<script>')+8,source.lastIndexOf('</script>'))));
+ assert.doesNotThrow(()=>{const scripts=[...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];assert.ok(scripts.length>=1);for(const script of scripts)new vm.Script(script[1]);});
 });
 
 test('Compartilhamento privado usa revisões e preserva edições não sobrepostas',()=>{
@@ -1468,7 +1468,7 @@ test('Compartilhamento privado usa revisões e preserva edições não sobrepost
  const merge=vm.runInNewContext(fn+';({wsMergeList,wsMergeScalar,wsMergeSlide})',context);
  assert.deepEqual(Array.from(merge.wsMergeList(['a','b'],['A','b'],['a','B'],merge.wsMergeScalar)),['A','B']);
  assert.throws(()=>merge.wsMergeList(['a'],['A'],['B'],merge.wsMergeScalar));
- assert.doesNotThrow(()=>new vm.Script(source.slice(source.indexOf('<script>')+8,source.lastIndexOf('</script>'))));
+ assert.doesNotThrow(()=>{const scripts=[...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];assert.ok(scripts.length>=1);for(const script of scripts)new vm.Script(script[1]);});
 });
 
 test('Caderno tem rota própria e retorno ao Meu Espaço sem armadilha no histórico',()=>{
@@ -1498,7 +1498,7 @@ test('Meu Espaço no celular encaminha gestos de borda e editores têm layouts p
  assert.match(source,/\.deck-studio \.rail\{order:2;display:flex/);
  assert.match(source,/deck-move-handle/);
  assert.match(source,/\.deck-studio \.deck-inspector\{display:none;position:absolute;left:0;right:0/);
- assert.doesNotThrow(()=>new vm.Script(source.slice(source.indexOf('<script>')+8,source.lastIndexOf('</script>'))));
+ assert.doesNotThrow(()=>{const scripts=[...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];assert.ok(scripts.length>=1);for(const script of scripts)new vm.Script(script[1]);});
 });
 
 test('Retorno do Caderno sempre abre Meu Espaço, mesmo quando histórico aponta ao Início',()=>{
@@ -1601,7 +1601,7 @@ test('Docs e Apresentações só persistem rascunhos com conteúdo ou título',(
  assert.match(source,/function localFiles\(\)\{return files\.filter\(f=>!f\._cloud&&!f\._draft\)\}/);
  assert.match(source,/if\(draft&&hasDraftContent\(draft\)\)delete draft\._draft/);
  assert.match(source,/files=v\.filter\(f=>!isLegacyBlank\(f\)\)/);
- assert.doesNotThrow(()=>new vm.Script(source.slice(source.indexOf('<script>')+8,source.lastIndexOf('</script>'))));
+ assert.doesNotThrow(()=>{const scripts=[...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];assert.ok(scripts.length>=1);for(const script of scripts)new vm.Script(script[1]);});
 });
 test('O espectro não altera a saída de áudio e aceita amplitudes calculadas da gravação',()=>{
  const studio=read('podcast-studio.js');
@@ -1685,5 +1685,19 @@ test('Meu Espaço aplica o tema antes da renderização e evita o primeiro paint
  assert.match(html,/#psicoWorkspaceFrame:not\(\[data-workspace-ready="true"\]\)\{visibility:hidden\}/);
  assert.match(html,/html\[data-theme="dark"\] #psicoWorkspaceFrame\{background:#181723;color-scheme:dark\}/);
  assert.match(html,/frame\.addEventListener\('load'/);
- assert.match(html,/frame\.src='\.\/meu-espaco\.html\?v=20261202-no-white-flash1'/);
+ assert.match(html,/frame\.src='\.\/meu-espaco\.html\?v=[\w-]+'/);
+});
+
+
+test('Templates ficam exclusivamente dentro do editor de apresentações',()=>{
+ const source=read('meu-espaco.html');
+ const library=source.slice(source.indexOf('function library(kind)'),source.indexOf('function libraryResults('));
+ assert.match(library,/Apresentação em branco/);
+ assert.doesNotMatch(library,/Galeria de templates|data-pt-open/);
+ assert.match(source,/\['templates','Templates'\]/);
+ assert.match(source,/id="ptEditorPanel"/);
+ assert.match(source,/data-pt-external/);
+ assert.doesNotMatch(source,/Baixar PPTX/);
+ const workflow=read('.github/workflows/pages.yml');
+ assert.match(workflow,/meu-espaco\\\.html/);
 });
