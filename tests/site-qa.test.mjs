@@ -1611,3 +1611,45 @@ test('O espectro não altera a saída de áudio e aceita amplitudes calculadas d
  assert.match(studio,/Animação de reprodução · análise de áudio indisponível/);
  assert.doesNotThrow(()=>new vm.Script(studio));
 });
+
+
+test('Primeiro semestre usa a interface comum em todas as áreas e preserva seus próprios dados',()=>{
+ const raw=JSON.parse(read('primeiro-semestre-dados.js').split('window.PSICO_FIRST_SEM_DATA=')[1].replace(/;\s*$/,''));
+ const win={PSICO_FIRST_SEM_DATA:raw,PSICO_FIRST_SEM_SOURCES:{}};
+ vm.runInNewContext(read('primeiro-semestre-relembrar.js'),{window:win});
+ const db={topics:{},exams:[],materials:[],subjects:{}};
+ win.PSICO_FIRST_SEMESTER.apply(db);
+ for(const id of Object.keys(raw))db.subjects[id]={name:id,color:'#637bb2'};
+ const current={subjectArea:'home'};
+ const renderSource=html.slice(html.indexOf('function renderSubject(k){'),html.indexOf('function renderExams(){'));
+ assert.ok(renderSource.startsWith('function renderSubject(k){'));
+ assert.match(html,/if\(firstSemester\)return renderSubject\(subjectId\);/);
+ const escapeHtml=v=>String(v??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+ win.PSICO_PRACTICE={flashcards:(id,topics,period)=>'<div data-flash="'+id+'">'+period+' '+topics.length+'</div>',cases:id=>'<div data-case="'+id+'"></div>'};
+ win.renderStudyGuide=id=>'<div data-guide="'+id+'"></div>';
+ const ctx={window:win,DB:db,current,semester:'2026/1',getSubject:id=>db.subjects[id],currentExamKeys:new Set(),readyExamsFor:id=>db.exams.filter(e=>e.subject===id),color:()=> '#637bb2',semesterLabel:()=> '1º semestre',esc:escapeHtml,topicProgressKey:(id,i)=>'topic:'+id+':'+i,doneCount:keys=>keys.length?1:0,isDone:key=>key.endsWith(':0'),doneBox:key=>'<input data-done="'+key+'">',fmtPct:(a,b)=>b?Math.round(100*a/b):0,visibleMaterialVersions:x=>x,docCard:()=>'',isCurrentExamMaterial:()=>false,adminScheduledMaterial:()=>false,organizedSubjectMaterials:()=>'<div data-materials></div>',renderAudio:()=>'<section class="podcasts-minimal"></section>',examCard:e=>'<div data-exam="'+e.id+'"></div>'};
+ const render=vm.runInNewContext(renderSource+'\nrenderSubject',ctx);
+ for(const id of Object.keys(raw)){
+  current.subjectArea='home';let result=render(id);
+  for(const area of ['docs','guided','tests','flash','cases','podcasts','topics'])assert.ok(result.includes('data-action="subjectArea:'+area+'"'),id+' '+area);
+  for(const area of ['docs','guided','tests','flash','cases','podcasts','topics']){
+   current.subjectArea=area;result=render(id);
+   assert.match(result,/class="subject-hub-area(?: subject-podcast-area)?"/);
+   assert.match(result,/data-action="subjectArea:home"/);
+   if(area==='topics'){
+    assert.match(result,/id="reviewProgressCount"/);
+    assert.match(result,/review-correct-heading/);
+    assert.match(result,/review-chevron/);
+    assert.match(result,/review-item is-done/);
+    assert.ok(result.includes(escapeHtml(db.topics[id][0].definition)));
+    assert.ok(result.includes('topic:'+id+':0'));
+   }
+   if(area==='tests')assert.equal((result.match(/data-exam=/g)||[]).length,5);
+   if(area==='flash')assert.ok(result.includes('data-flash="'+id+'"'));
+   if(area==='guided')assert.ok(result.includes('data-guide="'+id+'"'));
+   if(area==='cases')assert.ok(result.includes('data-case="'+id+'"'));
+   if(area==='docs')assert.match(result,/id="docs"/);
+   if(area==='podcasts')assert.match(result,/podcasts-minimal/);
+  }
+ }
+});
