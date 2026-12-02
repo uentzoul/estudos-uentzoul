@@ -5,7 +5,7 @@ if(window.__pmStickerPersonalLoaded)return;
 window.__pmStickerPersonalLoaded=true;
 const BUCKET='uentzoul-stickers',MAX_PACKS=20,MAX_FILES=30,MAX_BYTES=1048576;
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-let installed=false,modal=null,busy=false,preview=null,mode='stickerly';
+let installed=false,modal=null,busy=false,preview=null,mode='upload';
 const clientReady=()=>typeof client!=='undefined'&&client&&typeof onlineUser!=='undefined'&&onlineUser?.id&&!onlineUser.is_anonymous;
 const currentUser=()=>clientReady()?onlineUser.id:null;
 const escaped=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -49,22 +49,21 @@ function onKey(event){if(event.key==='Escape'&&!busy){event.preventDefault();clo
 function modalHTML(){
  return '<div id="pmStickerAddOverlay" class="pm-sticker-dialog-backdrop">'+
  '<section class="pm-sticker-dialog" role="dialog" aria-modal="true" aria-labelledby="pmStickerAddTitle">'+
- '<header><div><h2 id="pmStickerAddTitle">Adicionar pacote</h2><p>Pacotes exclusivos da sua conta.</p></div>'+
+ '<header><div><h2 id="pmStickerAddTitle">Adicionar pacote</h2><p>Seu pacote aparece só na sua biblioteca. Quem receber uma figurinha poderá vê-la na conversa.</p></div>'+
  '<button type="button" class="pm-pack-close" data-pm-pack-close aria-label="Fechar">×</button></header>'+
  '<div class="pm-pack-options" role="group" aria-label="Origem das figurinhas">'+
- '<button type="button" data-pm-pack-mode="stickerly" aria-pressed="true">Sticker.ly</button>'+
- '<button type="button" data-pm-pack-mode="upload" aria-pressed="false">Imagens próprias</button></div>'+
+ '<button type="button" data-pm-pack-mode="stickerly" aria-pressed="false">Sticker.ly</button>'+
+ '<button type="button" data-pm-pack-mode="upload" aria-pressed="true">Imagens próprias</button></div>'+
  '<div class="pm-pack-body">'+
- '<section data-pm-pack-section="stickerly"><label for="pmPackCode">Código ou link do Sticker.ly</label>'+
+ '<section data-pm-pack-section="stickerly" hidden><label for="pmPackCode">Código ou link do Sticker.ly</label>'+
  '<input id="pmPackCode" type="text" placeholder="https://sticker.ly/s/A3ZA4F" maxlength="180" autocomplete="off" spellcheck="false">'+
  '<p class="pm-pack-help">Primeiro verificamos se o Sticker.ly disponibiliza publicamente as imagens.</p>'+
  '<button type="button" class="pm-pack-action" data-pm-pack-preview>Verificar pacote</button>'+
  '<div id="pmPackPreview" class="pm-pack-preview" hidden></div>'+
  '</section>'+
- '<section data-pm-pack-section="upload" hidden><label for="pmPackName">Nome do pacote</label>'+
+ '<section data-pm-pack-section="upload"><label for="pmPackName">Nome do pacote</label>'+
  '<input id="pmPackName" type="text" maxlength="80" placeholder="Minhas figurinhas" autocomplete="off">'+
- '<label for="pmPackFiles">Selecionar imagens</label>'+
- '<input id="pmPackFiles" type="file" accept="image/png,image/webp,image/gif,image/jpeg" multiple>'+
+ '<label class="pm-pack-file-picker" for="pmPackFiles"><strong>＋ Selecionar figurinhas</strong><small>Escolha várias imagens do seu dispositivo</small><input id="pmPackFiles" type="file" accept="image/png,image/webp,image/gif,image/jpeg" multiple></label><p id="pmPackFilesSummary" class="pm-pack-files-summary">Nenhuma imagem selecionada</p>'+
  '<p class="pm-pack-help">Até 30 imagens PNG, JPG, WEBP ou GIF. Imagens estáticas serão ajustadas para até 512 px; GIFs mantêm a animação se tiverem até 1 MB.</p>'+
  '<button type="button" class="pm-pack-action" data-pm-pack-upload>Adicionar pacote</button></section>'+
  '<div data-pm-pack-status class="pm-pack-status" role="status" aria-live="polite"></div>'+
@@ -211,7 +210,7 @@ async function uploadPersonal(){
   }
   status('Pacote criado com '+complete+' figurinhas.'+(errors?' '+errors+' não foram adicionadas.':''));
   modal.querySelector('#pmPackName').value='';
-  modal.querySelector('#pmPackFiles').value='';
+  modal.querySelector('#pmPackFiles').value='';modal.querySelector('#pmPackFilesSummary').textContent='Nenhuma imagem selecionada';
   await listOwn();window.uentzoulStickerPacks?.refresh?.();
  }catch(error){status(await messageFor(error),true);}
  finally{lock(false);}
@@ -235,8 +234,8 @@ function open(){
  const wrapper=document.createElement('div');
  wrapper.innerHTML=modalHTML();modal=wrapper.firstElementChild;
  document.body.appendChild(modal);
- mode='stickerly';preview=null;busy=false;
- modal.querySelector('#pmPackCode')?.focus();
+ mode='upload';preview=null;busy=false;
+ modal.querySelector('#pmPackFiles')?.addEventListener('change',e=>{const n=e.target.files?.length||0;const summary=modal?.querySelector('#pmPackFilesSummary');if(summary)summary.textContent=n?n+' imagem(ns) selecionada(s)':'Nenhuma imagem selecionada'});
  document.addEventListener('keydown',onKey);
  void listOwn();
 }
@@ -262,7 +261,7 @@ function mount(){
  const base=dmComposer;
  dmComposer=function(...args){
   const html=base.apply(this,args);
-  if(typeof html!=='string'||!html.includes('id="pmStickerPanel"'))return html;
+  if(typeof html!=='string'||!html.includes('id="pmStickerPanel"')||html.includes('data-pm-sticker-add'))return html;
   const needle='<header class="pm-sticker-head"><strong>Figurinhas</strong>';
   if(!html.includes(needle))return html;
   return html.replace(needle,needle+
