@@ -508,6 +508,7 @@ document.addEventListener('click',async e=>{
  const open=e.target.closest('a[data-library-file]');
  if(open){
   e.preventDefault();
+  if(!window.PSICO_ACADEMIC_ACCESS?.verified?.()){alert('Vincule sua conta acadêmica @edu.pucrs.br nas configurações para acessar os materiais.');return;}
   const key=open.dataset.libraryFile,record=api()?.record?.(key);
   if(!record?.storage_path){alert('Arquivo ainda não foi anexado.');return;}
   const a=auth(),c=a?.client?.(),u=a?.user?.();
@@ -516,7 +517,7 @@ document.addEventListener('click',async e=>{
   const tab=window.open('','_blank');
   if(tab){try{tab.document.title='Abrindo material…';tab.document.body.textContent='Carregando o material…';}catch(_){}}
   try{
-   const {data,error}=await c.storage.from(BUCKET).createSignedUrl(record.storage_path,3600);
+   const {data,error}=await c.storage.from(BUCKET).createSignedUrl(record.storage_path,300);
    if(error||!data?.signedUrl)throw error||Error('Link temporário indisponível.');
    if(tab&&!tab.closed)tab.location.replace(data.signedUrl);else window.location.assign(data.signedUrl);
   }catch(err){if(tab&&!tab.closed)tab.close();alert('Não foi possível abrir o material: '+(err?.message||'tente novamente'))}

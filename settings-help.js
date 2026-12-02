@@ -199,6 +199,10 @@ function connections(logged){
  const revoke={drive:'https://myaccount.google.com/connections',spotify:'https://www.spotify.com/account/apps/'};
  const connectionRows=Object.entries(providers).map(([key,p])=>{
   const linked=logged&&(identityProviders.includes(key)||window.uentzoulAIAuth?.user?.()?.identities?.some(i=>i.provider===key));
+  if(key==='azure'){
+   const verified=logged&&window.PSICO_ACADEMIC_ACCESS?.verified?.();
+   return row('Conta acadêmica PUCRS (Microsoft / Outlook)','Use exclusivamente seu e-mail @edu.pucrs.br para liberar livros e materiais acadêmicos. As outras ferramentas não exigem esta conexão.',verified?status('Acesso acadêmico verificado'):linked?status('Conta vinculada · acesso acadêmico não confirmado'):logged&&oauthFlags[key]?button('data-account-action="link-'+key+'"','Vincular conta acadêmica'):status(logged?'Configuração necessária':'Entre para vincular'));
+  }
   return row(p.label,'Método de acesso à mesma conta; não concede acesso a arquivos.',linked?status('Vinculado'):logged&&oauthFlags[key]?button('data-account-action="link-'+key+'"','Vincular conta'):status(logged?'Configuração necessária':'Entre para vincular'));
  }).join('');
  const integrations=Object.entries(externalLabels).map(([key,label])=>{
@@ -211,7 +215,7 @@ function connections(logged){
 function oauthOptions(provider,redirectTo){
  if(!Object.hasOwn(providers,provider))throw Error('Provedor inválido.');
  const url=new URL(redirectTo);if(url.origin!==location.origin||url.protocol!=='https:')throw Error('Endereço de retorno inválido.');
- return {redirectTo:url.href, ...(provider==='azure'?{scopes:'email'}:{}),queryParams:{prompt:'select_account'}};
+ return {redirectTo:url.href, ...(provider==='azure'?{scopes:'email'}:{}),queryParams:{prompt:'select_account',...(provider==='azure'?{domain_hint:'edu.pucrs.br'}:{})}};
 }
 window.addEventListener?.('uentzoul:auth',syncHomeAccount);
 

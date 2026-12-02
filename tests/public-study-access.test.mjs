@@ -11,8 +11,10 @@ test('Visitante pode consultar estudo dirigido embutido sem login',()=>{
  assert.match(html,/Resposta de teste/);
  assert.doesNotMatch(html,/data-complete|Entre na sua conta/);
 });
-test('Documentos e revisões não exigem sessão; audiobooks permanecem fechados',()=>{
- assert.doesNotMatch(read('library-manager.js'),/if\(!u\|\|!c\)\{alert\('Entre na conta para consultar os arquivos/);
+test('Materiais exigem vínculo acadêmico; revisões autorais continuam abertas e audiobooks fechados',()=>{
+ assert.ok(read('library-manager.js').includes('PSICO_ACADEMIC_ACCESS?.verified?.()'));
+ assert.ok(read('index.html').includes("client.rpc('psico_has_pucrs_access')"));
+ assert.ok(read('index.html').includes('restrictedAcademicPage()&&!window.PSICO_ACADEMIC_ACCESS.verified()'));
  assert.doesNotMatch(read('revisao-ferias.js'),/if\(!user\)\{fileFeedback\('Entre na sua conta/);
  assert.match(read('index.html'),/if\(page==='audiobooks'\)return/);
  assert.match(read('index.html'),/if\(!onlineUser\)return '<section class="dm-login-panel"/);
