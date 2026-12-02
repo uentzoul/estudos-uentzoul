@@ -28,20 +28,16 @@ function settings(account,admin,theme){
  const photo=logged&&/^https:\/\//i.test(account.avatar||'')?'<img src="'+esc(account.avatar)+'" alt="" referrerpolicy="no-referrer">':logged?initials:icon('account');
  let since='';if(logged&&account.createdAt){const d=new Date(account.createdAt);if(Number.isFinite(d.getTime()))since=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'America/Sao_Paulo'}).format(d);}
  const identity='<div class="sh-identity"><span class="sh-avatar">'+photo+'</span><div class="sh-person"><strong>'+name+'</strong><span>'+ (logged?esc(account.email||'Conta conectada'):'Você está navegando sem uma conta.')+'</span>'+(since?'<small>Membro desde '+esc(since)+'</small>':'')+'</div><span class="sh-session">'+(logged?'Conectado':'Visitante')+'</span></div>';
- const publicFields=logged?[
-  account.bio?'Bio preenchida':'Bio não informada',
-  account.studySemester?esc(account.studySemester)+'º semestre':'Semestre não informado',
-  account.studyShift?esc(({manha:'Manhã',tarde:'Tarde',noite:'Noite'})[account.studyShift]||account.studyShift):'Turno não informado'
- ].map(x=>'<span>'+x+'</span>').join(''):'';
+ const publicFields=logged?'<span>'+(account.bio?'Bio preenchida':'Bio não informada')+'</span>':'';
  const dark=theme==='dark';
  return '<div class="sh-page">'+heading('Configurações','Gerencie sua conta, sua privacidade e a aparência da PsicoTeca.')+
- section('account','Minha conta',identity+row(logged?'Perfil':'Entrar ou criar conta',logged?'Altere seu nome, foto e informações acadêmicas.':'Use uma conta para sincronizar seus estudos e acessar os recursos pessoais.',button('data-account-action="open"',logged?'Editar perfil':'Acessar conta')))+
+ section('account','Minha conta',identity+row(logged?'Perfil':'Entrar ou criar conta',logged?'Altere seu nome público, sua foto e sua bio.':'Use uma conta para sincronizar seus estudos e acessar os recursos pessoais.',button('data-account-action="open"',logged?'Editar perfil':'Acessar conta')))+
  section('lock','Segurança da conta',row(logged?'Senha':'Recuperação de senha','Receba um link no seu e-mail cadastrado para definir uma nova senha.',button('data-account-action="settings-recovery"','Redefinir senha'))+
  (logged?row('Sessão neste navegador','Encerre a sessão ao terminar de usar um computador compartilhado.',button('data-account-action="settings-logout"','Sair da conta','sh-danger'))+'<p id="settingsSessionStatus" class="sh-status" role="status"></p>':''))+
  connections(logged)+
- section('shield','Privacidade',row('Informações visíveis no perfil','Seu nome, foto e data de cadastro podem aparecer para outros participantes. Bio, semestre e turno são opcionais. O e-mail é usado para acesso à conta.',logged?button('data-account-action="open"','Editar informações públicas'):'')+
+ section('shield','Privacidade',row('Informações visíveis no perfil','Seu nome, foto e data de cadastro podem aparecer para outros participantes. A bio é opcional. O e-mail é usado para acesso à conta.',logged?button('data-account-action="open"','Editar informações públicas'):'')+
  (logged?'<div class="sh-field-list" aria-label="Informações opcionais do perfil">'+publicFields+'</div>':'')+
- row('Controle das informações opcionais','Para deixar de exibir a bio, apague o texto no editor de perfil. Para ocultar semestre ou turno, selecione “Não informar” e salve.')+
+ row('Controle das informações opcionais','Para deixar de exibir a bio, apague o texto no editor de perfil e salve.')+
  row('Progresso e armazenamento','A conta sincroniza as atividades de estudo. O navegador também pode manter preferências e dados locais; em dispositivos compartilhados, não deixe a sessão conectada.')+
  row('Uso do site','A plataforma registra acessos e seções visitadas para diagnóstico de funcionamento. Evite inserir informações sensíveis em perfis públicos, mensagens e relatos de erro.')+row('Política de Privacidade','Consulte o tratamento de dados, as permissões externas e os seus direitos.','<a class="sh-action" href="privacidade.html" target="_blank" rel="noopener noreferrer">Consultar política</a>'))+
  section('appearance','Aparência',row('Tema do site','Alterne entre os modos claro e escuro. A preferência fica salva neste navegador.','<button type="button" class="sh-action sh-theme" data-theme-toggle aria-pressed="'+dark+'" aria-label="'+(dark?'Ativar modo claro':'Ativar modo escuro')+'">'+(dark?'☀':'☾')+' <span class="theme-toggle-text">'+(dark?'Modo claro':'Modo escuro')+'</span></button>'))+
@@ -71,7 +67,7 @@ const groups=[
  ['Conta e comunicação',[
  ['Como alterar meu perfil?','Abra Configurações, vá a Minha conta e escolha Editar perfil. Altere as informações e selecione Salvar perfil.'],
  ['Esqueci minha senha. O que faço?','Em Configurações, abra Segurança da conta e selecione Redefinir senha. Informe seu e-mail cadastrado, abra o link recebido e defina uma nova senha. Confira a pasta de spam se o e-mail não chegar.'],
- ['Como ocultar informações opcionais do perfil?','Em Editar perfil, apague a bio e selecione Não informar nos campos de semestre e turno que quiser omitir. Salve para atualizar o perfil.'],
+ ['Como ocultar informações opcionais do perfil?','Em Editar perfil, apague a bio e salve para atualizar o perfil.'],
  ['Como conversar com outros participantes?','Entre na sua conta e abra Comunicação. Use as opções disponíveis para participar das conversas ou selecionar um participante e iniciar uma mensagem.'],
  ['Como alternar entre modo claro e escuro?','Em Configurações, abra Aparência e use o botão de tema. Também é possível usar o atalho de tema do site. A escolha é lembrada no navegador.']
  ]],
