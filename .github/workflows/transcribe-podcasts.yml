@@ -1,0 +1,76 @@
+name: Transcrever podcasts PsicoTeca
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/transcribe-podcasts.yml', 'scripts/podcast-audio-manifest.json', 'scripts/transcribe-podcasts.py']
+permissions:
+  contents: read
+concurrency:
+  group: podcast-transcriptions
+  cancel-in-progress: false
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        subject: [avaliacao, familia, grupos, meta, social, tcc]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar reconhecedor de voz local no runner gratuito
+        run: |
+          python -m pip install "numpy==1.26.4" "faster-whisper==1.1.1"
+          python -m pip install "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu || true
+          python -m pip install "resemblyzer==0.1.4" "scikit-learn==1.5.2" || true
+      - name: Gerar transcrições a partir do áudio original
+        run: python scripts/transcribe-podcasts.py --subject "${{ matrix.subject }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transcricoes-${{ matrix.subject }}
+          path: transcricoes/${{ matrix.subject }}/
+          if-no-files-found: warn
+          retention-days: 3
+  publish:
+    needs: transcribe
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: transcricoes-*
+          path: /tmp/psico-transcricoes
+      - name: Incorporar apenas resultados inéditos sem substituir transcrições existentes
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          import shutil
+          root = Path('/tmp/psico-transcricoes')
+          for audio in json.loads(Path('scripts/podcast-audio-manifest.json').read_text()):
+              subject, filename = audio.split('/')
+              base = Path(filename).stem
+              for suffix in ('.vtt', '.peaks.json'):
+                  src = root / ('transcricoes-' + subject) / (base + suffix)
+                  dst = Path('transcricoes') / subject / (base + suffix)
+                  if src.is_file() and not dst.exists() and src.stat().st_size > 20:
+                      dst.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copyfile(src, dst)
+          PY
+          git add transcricoes
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Adicionar transcrições e amplitudes geradas a partir do áudio"
+          git pull --rebase origin main
+          git push origin HEAD:main
