@@ -199,3 +199,14 @@ body .pm-maintenance-shell .pm-maintenance-composer .dm-composer > .dm-send-butt
  grid-column:3!important;grid-row:1!important;
  width:42px!important;height:42px!important;
 }
+
+/* The pack selector never needs horizontal scrolling. */
+.dm-shell .pm-sticker-panel{width:min(460px,calc(100% - 16px));height:min(480px,58dvh)}
+.dm-shell .pm-sticker-head{gap:8px;padding:10px 12px}
+.dm-shell .pm-sticker-tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.65fr);gap:6px;overflow:visible;min-height:0;padding:9px 10px;scroll-snap-type:none;align-items:center}
+.dm-shell .pm-sticker-tabs button{width:100%;max-width:none;min-width:0;justify-content:center;padding:8px 4px;min-height:44px;font-size:11px;gap:4px}
+.dm-shell .pm-sticker-select-wrap{display:flex;flex-direction:column;min-width:0;gap:2px;font-size:10px;color:var(--muted);font-weight:650}
+.dm-shell .pm-sticker-select-wrap select{width:100%;min-width:0;height:34px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--soft);font:inherit;font-size:12px;cursor:pointer}
+.dm-shell .pm-sticker-select-wrap option,.dm-shell .pm-sticker-select-wrap optgroup{background:var(--paper);color:var(--ink)}
+.dm-shell .pm-sticker-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.dm-shell .pm-sticker-panel{width:calc(100% - 10px);height:min(410px,53dvh)}.dm-shell .pm-sticker-tabs{gap:4px;padding:7px}.dm-shell .pm-sticker-tabs button{font-size:10px;min-height:44px}.dm-shell .pm-sticker-select-wrap select{font-size:16px}.dm-shell .pm-sticker-grid{gap:5px}}
