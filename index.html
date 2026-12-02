@@ -2044,7 +2044,7 @@ html[data-theme="dark"] .tz-pending-icon{background:#40375e;color:#d6c4ff}
 </style>
 <link id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261201-semestres-isolados-v2">
 <script id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261201-semestres-isolados-v2" defer></script>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cstyle%3Esvg%7Bcolor%3A%2324372e%7D%40media(prefers-color-scheme%3Adark)%7Bsvg%7Bcolor%3A%23d5e1d1%7D%7D%3C%2Fstyle%3E%3Cpath%20fill%3D%22currentColor%22%20fill-rule%3D%22evenodd%22%20d%3D%22M9%205H32C47%205%2056%2014%2056%2028C56%2042%2046%2049%2032%2049H20V59H9Z%20M21%2039C21%2031%2021%2024%2025%2020C30%2015%2038%2016%2044%2012V34C35%2033%2026%2035%2021%2039Z%20M21%2043C27%2037%2035%2035%2044%2037V40C35%2039%2027%2040%2021%2043Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cstyle%3Esvg%7Bcolor%3A%23262626%7D%40media(prefers-color-scheme%3Adark)%7Bsvg%7Bcolor%3A%23eeeeee%7D%7D%3C%2Fstyle%3E%3Cpath%20fill%3D%22currentColor%22%20fill-rule%3D%22evenodd%22%20d%3D%22M9%205H32C47%205%2056%2014%2056%2028C56%2042%2046%2049%2032%2049H20V59H9Z%20M21%2039C21%2031%2021%2024%2025%2020C30%2015%2038%2016%2044%2012V34C35%2033%2026%2035%2021%2039Z%20M21%2043C27%2037%2035%2035%2044%2037V40C35%2039%2027%2040%2021%2043Z%22%2F%3E%3C%2Fsvg%3E">
 <link rel="stylesheet" href="library-manager.css?v=20261114-batch-recovery-v1">
 <link rel="stylesheet" href="biblioteca-livros.css?v=20261120-soon-v1">
 <link rel="stylesheet" href="biblioteca-audiobooks.css?v=20261120-members-v1">
@@ -2783,6 +2783,12 @@ html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!importan
 .dashboard-hero.slogan-hero .slogan-logo:after{content:none;display:none}
 .dashboard-hero.slogan-hero .slogan-logo>svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;flex:none}
 </style>
+<style id="pm-semester-three-palette-v2">
+/* Third semester only: keep the course hue recognizable in both themes. */
+.library-page .course-grid[data-course-semester="2027/1"] .course-cover{background:linear-gradient(112deg,var(--course-accent),color-mix(in srgb,var(--course-accent) 82%,#fff))!important}
+.library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 85%,#000)}
+html[data-theme="dark"] .library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 65%,#fff)}
+</style>
 </head>
 <body>
 <section id="staticFallback" class="static-fallback" aria-label="Central de Estudos — modo de leitura compatível com celular">
@@ -2931,14 +2937,14 @@ const SEMESTER_DB={
  '2026/2':JSON.parse(document.getElementById('dataset').textContent),
  '2027/1':{
  subjects:{
-  "inteligencia":{name:"Avaliação Psicológica: Inteligência e Funções Cognitivas",code:"9615H-04",hours:60,color:"#315CC4"},
-  "basesbiologicas":{name:"Bases Biológicas do Comportamento Humano",code:"96A94-04",hours:60,color:"#087E83"},
-  "psicopatologia":{name:"Concepções em Psicopatologia",code:"96113-04",hours:60,color:"#C14443"},
-  "observacao":{name:"Fundamentos e Técnicas em Observação e Entrevista",code:"9615I-02",hours:30,color:"#B18B21"},
-  "grupos2":{name:"Psicologia dos Grupos II",code:"1330X-04",hours:60,color:"#448334"},
-  "psiquismo":{name:"Psiquismo e Subjetividade em Psicanálise",code:"1323D-04",hours:60,color:"#B64185"},
-  "escolar":{name:"Psicologia Escolar e da Educação I",code:"9615L-04",hours:60,color:"#C45E22"},
-  "etica":{name:"Ética e Legislação em Psicologia",code:"9615G-02",hours:30,color:"#7036B6"}
+  "inteligencia":{name:"Avaliação Psicológica: Inteligência e Funções Cognitivas",code:"9615H-04",hours:60,color:"#3459C8"},
+  "basesbiologicas":{name:"Bases Biológicas do Comportamento Humano",code:"96A94-04",hours:60,color:"#00878D"},
+  "psicopatologia":{name:"Concepções em Psicopatologia",code:"96113-04",hours:60,color:"#C3384B"},
+  "observacao":{name:"Fundamentos e Técnicas em Observação e Entrevista",code:"9615I-02",hours:30,color:"#A58A16"},
+  "grupos2":{name:"Psicologia dos Grupos II",code:"1330X-04",hours:60,color:"#398342"},
+  "psiquismo":{name:"Psiquismo e Subjetividade em Psicanálise",code:"1323D-04",hours:60,color:"#C04491"},
+  "escolar":{name:"Psicologia Escolar e da Educação I",code:"9615L-04",hours:60,color:"#D06A29"},
+  "etica":{name:"Ética e Legislação em Psicologia",code:"9615G-02",hours:30,color:"#7832C4"}
  },
  topics:{"inteligencia":[],"basesbiologicas":[],"psicopatologia":[],"observacao":[],"grupos2":[],"psiquismo":[],"escolar":[],"etica":[]},
  materials:[],exams:[],audio:{}
@@ -5208,7 +5214,7 @@ function renderThirdSemester(){
  const progress=overallProgress(),completed=progress.n,pct=progress.pct;
  const courseCards=()=>'<div class="library-page"><div class="course-intro"><div>'+
   head('Psicologia PUCRS · '+period,'Disciplinas do '+ordinal+' semestre',countLabel+' disciplinas cadastradas. '+(firstSemester?'Flashcards, estudos de caso e simulados para relembrar.':'Os conteúdos e materiais poderão ser adicionados posteriormente.'))+
-  '</div></div>'+ '<div class="course-grid">'+ids.slice().sort((a,b)=>DB.subjects[a].name.localeCompare(DB.subjects[b].name,'pt-BR')).map(k=>{
+  '</div></div>'+ '<div class="course-grid" data-course-semester="'+period+'">'+ids.slice().sort((a,b)=>DB.subjects[a].name.localeCompare(DB.subjects[b].name,'pt-BR')).map(k=>{
     const s=DB.subjects[k];
     return '<article class="course-card" style="--course-accent:'+color(k)+'" data-course-search="'+esc((s.name+' '+(s.code||'')).toLocaleLowerCase('pt-BR'))+'">'+
      '<button class="course-card-button" type="button" data-action="subject:'+k+'" aria-label="Abrir disciplina '+esc(s.name)+'">'+
