@@ -29,6 +29,22 @@
 @media(max-width:650px){.focus{padding:12px 12px 18px;min-height:0}.timer{border-radius:22px;padding:20px 10px 10px}.clock{font-size:clamp(70px,21vw,108px)}.modes button{padding:8px 10px;font-size:11px}.dock{grid-template-columns:1fr;gap:15px;padding:14px}.volume-control{min-width:94px}.selector-row{gap:7px}.focus-select{font-size:12px}.notice{min-height:17px}.top-actions button{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.timer-progress span{transition:none}}
 
+
+/* No panel or backdrop rectangle: contrast belongs to individual glyphs and controls. */
+.timer,.dock{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important}
+.timer{padding:12px 0 6px;text-shadow:none}
+.dock{padding:6px 0;gap:24px}
+.shade{background:transparent!important}
+.clock{color:#fff;text-shadow:0 0 8px #000e,0 0 19px #000c,0 2px 35px #0009}
+.subtitle,.duration,.notice,.group h2,.group-hint,.foot,.top .brand strong,.top .brand small,.volume-control output{color:#fff;text-shadow:0 0 3px #000,0 0 9px #000f,0 0 15px #000b,0 2px 22px #000a}
+.modes{background:transparent;border:0;padding:0;gap:5px}
+.modes button,.round,.top-actions button,.top .back,.sound-toggle,.focus-select,.duration input{background-color:#17162455;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border:1px solid #ffffff35;text-shadow:0 1px 5px #0009}
+.modes button[aria-pressed=true]{background:#c6b7fc48;border-color:#e0d3fc99}
+.controls .play{background:#e8dfff;color:#252038;text-shadow:none;backdrop-filter:none}
+.timer-progress{box-shadow:0 0 8px #0009;background:#ffffff55}
+.volume-control svg{filter:drop-shadow(0 0 4px #000);color:#fff}
+@media(max-width:650px){.timer{padding:12px 0 4px}.dock{padding:0;gap:16px}}
+
 </style></head><body>
 <main class="stage" id="stage"><img class="photo" id="photo" alt="" referrerpolicy="no-referrer"><div class="shade"></div>
 <header class="top"><div class="brand"><button class="back" id="back" aria-label="Voltar ao Meu Espaço">←</button><div><strong>Concentração</strong><small>PsicoTeca · Meu Espaço</small></div></div><div class="top-actions"><button id="quiet" aria-pressed="false">Modo imersivo</button><button id="full" aria-label="Tela cheia" title="Tela cheia">⛶</button></div></header>
