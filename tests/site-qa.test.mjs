@@ -1734,3 +1734,31 @@ test('A galeria contém designs distintos, sem multiplicação por títulos ou c
  assert.equal(decks.length,12);
  assert.equal(new Set(fingerprints).size,decks.length);
 });
+
+
+test('Quadro branco preserva os mapas antigos e disponibiliza ferramentas avançadas',()=>{
+ const source=read('mapa-mental.html');
+ const workspace=read('meu-espaco.html');
+ const scripts=[...source.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+ assert.ok(scripts.length>=2);
+ for(const script of scripts)assert.doesNotThrow(()=>new vm.Script(script[1]));
+ assert.match(source,/psicoteca_mindmaps_v1:/,'chave anterior preservada');
+ assert.match(source,/\['psicoteca-mindmap-v1','psicoteca-mindmap-v2'\]/);
+ assert.match(workspace,/mapa-mental\.html\?v=[\w-]+/);
+ for(const item of ['pen','eraser','frame','shapes','text','image','comment','templates','layers','search'])assert.ok(source.includes("btn('"+item+"'"),item);
+ for(const name of ['duplicate','alignNodes','minimap','saveVersion','restoreVersion','template','svgExport','present'])assert.ok(source.includes('function '+name+'('),name);
+ assert.match(source,/owner!==who\|\|account\(\)!==who/);
+ const extract=(name,next)=>source.slice(source.indexOf('function '+name+'('),source.indexOf('\nfunction '+next+'('));
+ const objects=[{id:'a',x:10,y:20,kind:'rect'},{id:'b',x:100,y:80,kind:'note'}],edges=[{a:'a',b:'b',style:'elbow'}];
+ const ctx={active:{nodes:objects,edges},multi:new Set(['a','b']),selected:'b',selection:()=>objects.slice(0,2),checkpoint(){},clone:x=>JSON.parse(JSON.stringify(x)),uid:(()=>{let i=0;return()=> 'new'+(++i)})(),mark(){},draw(){}};
+ const duplicate=vm.runInNewContext(extract('duplicate','alignNodes')+'\nduplicate',ctx);
+ duplicate();
+ assert.equal(ctx.active.nodes.length,4);
+ assert.equal(ctx.active.edges.length,2);
+ assert.equal(ctx.active.edges[1].a,'new1');
+ assert.equal(ctx.active.edges[1].b,'new2');
+ assert.equal(ctx.active.nodes[2].x,42);
+ const align=vm.runInNewContext(extract('alignNodes','modal')+'\nalignNodes',ctx);
+ align('y');
+ assert.equal(objects[0].y,objects[1].y);
+});
