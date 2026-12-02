@@ -45,7 +45,7 @@ test('A estante só carrega documentos ao abrir um livro e preserva o acervo pri
 });
 
 function harness(){
- let admin=false,storageTouched=0;
+ let admin=false,verified=false,storageTouched=0;
  const listeners={};
  const fakeStorage={
   getItem:()=>null,setItem:()=>{},length:0
@@ -60,6 +60,7 @@ function harness(){
  const w={
   innerWidth:1200,innerHeight:780,devicePixelRatio:1,
   uentzoulAdminConfig:{isAdmin:()=>admin},
+  PSICO_ACADEMIC_ACCESS:{verified:()=>verified},
   uentzoulAIAuth:{user:()=>({id:'test-admin'}),client:()=>{
    storageTouched++;
    return {storage:{from:()=>({createSignedUrl:()=>{throw Error('Não deve carregar livro ao abrir a estante') }})}};
@@ -69,12 +70,18 @@ function harness(){
   setTimeout
  };
  vm.runInNewContext(main,{window:w,document:dom,localStorage:fakeStorage,crypto:{},setTimeout,clearTimeout,requestAnimationFrame:cb=>cb(),Blob,console});
- return {w,dom,listeners,enable:()=>{admin=true},stats:()=>storageTouched};
+ return {w,dom,listeners,enable:()=>{admin=true},verify:()=>{verified=true},stats:()=>storageTouched};
 }
 
-test('Membros consultam livros; audiobooks ficam bloqueados e o envio continua administrativo',()=>{
+test('Membros com vínculo acadêmico consultam livros; audiobooks ficam bloqueados e o envio continua administrativo',()=>{
  const h=harness();
  let s=h.w.PSICO_BOOK_LIBRARY.render();
+ assert.match(s,/Acesso acadêmico necessário/);
+ assert.match(s,/data-account-action="link-azure"/);
+ assert.doesNotMatch(s,/Biblioteca de livros|data-psb-tab="upload"/);
+ assert.equal(h.stats(),0);
+ h.verify();
+ s=h.w.PSICO_BOOK_LIBRARY.render();
  assert.match(s,/Biblioteca de livros/);
  assert.match(s,/Biblioteca de audiobooks/);
  assert.match(s,/psb-category-audio psb-category-coming/,'audiobooks bloqueados');
@@ -278,11 +285,12 @@ test('Sumário clicável é criado automaticamente por livro e respeita páginas
  api.close();
 });
 
- test('Visitante sem conta abre a Biblioteca sem desbloquear audiobooks ou envio',()=>{
+ test('Visitante sem conta recebe convite de vínculo acadêmico sem desbloquear livros, audiobooks ou envio',()=>{
  const h=harness();h.w.uentzoulAIAuth.user=()=>null;
  const view=h.w.PSICO_BOOK_LIBRARY.render();
- assert.match(view,/Biblioteca de livros/);
- assert.match(view,/psb-category-audio psb-category-coming/);
+ assert.match(view,/Acesso acadêmico necessário/);
+ assert.match(view,/data-account-action="oauth-azure"/);
+ assert.doesNotMatch(view,/Biblioteca de livros|psb-category-audio/);
  assert.doesNotMatch(view,/data-psb-tab="upload"/);
  assert.equal(h.stats(),0);
  });
