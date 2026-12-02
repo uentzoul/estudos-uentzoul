@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
 <script src="chat-e2ee.js?v=20261201-e2ee-2"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="PsicoTeca: materiais, simulados, flashcards, podcasts e agenda para estudar Psicologia em um só lugar.">
-<meta name="theme-color" content="#f6f5fb">
+<meta name="theme-color" content="#111322">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="PsicoTeca · Estudos de Psicologia">
@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
 <meta name="site-build" content="psicomoodle-study-review-20261119-v1">
-<script>document.documentElement.classList.add("js-enabled");window.addEventListener("load",()=>{if(!document.documentElement.classList.contains("app-ready"))document.documentElement.classList.remove("js-enabled")},{once:true});try{document.documentElement.dataset.theme=localStorage.getItem("uentzoul_theme_v1")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script>document.documentElement.classList.add("js-enabled");window.addEventListener("load",()=>{if(!document.documentElement.classList.contains("app-ready"))document.documentElement.classList.remove("js-enabled")},{once:true});try{document.documentElement.dataset.theme=localStorage.getItem("uentzoul_theme_v1")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <title>PsicoTeca · Psicologia PUCRS</title>
 <style>
 /* O botão de Caderno ocupa a posição definitiva desde o primeiro paint.
@@ -8934,8 +8934,8 @@ renderAside();initCloud();
  sync();
 })();
 </script><script>
-(function(){const key="uentzoul_theme_v1";let theme=document.documentElement.dataset.theme==="dark"?"dark":"light";
-function apply(){document.documentElement.dataset.theme=theme;document.querySelectorAll("[data-theme-toggle]").forEach(b=>{b.innerHTML=theme==="dark"?'☀ <span class="theme-toggle-text">Modo claro</span>':'☾ <span class="theme-toggle-text">Modo escuro</span>';b.setAttribute("aria-label",theme==="dark"?"Ativar modo claro":"Ativar modo escuro");b.setAttribute("aria-pressed",theme==="dark"?"true":"false");b.title=theme==="dark"?"Ativar modo claro":"Ativar modo escuro"})}
+(function(){const key="uentzoul_theme_v1";let theme=document.documentElement.dataset.theme==="light"?"light":"dark";
+function apply(){document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute("content",theme==="dark"?"#111322":"#f6f5fb");document.querySelectorAll("[data-theme-toggle]").forEach(b=>{b.innerHTML=theme==="dark"?'☀ <span class="theme-toggle-text">Modo claro</span>':'☾ <span class="theme-toggle-text">Modo escuro</span>';b.setAttribute("aria-label",theme==="dark"?"Ativar modo claro":"Ativar modo escuro");b.setAttribute("aria-pressed",theme==="dark"?"true":"false");b.title=theme==="dark"?"Ativar modo claro":"Ativar modo escuro"})}
 document.addEventListener("click",e=>{if(!e.target.closest("[data-theme-toggle]"))return;theme=theme==="dark"?"light":"dark";try{localStorage.setItem(key,theme)}catch(e){}apply()});apply()})();
 </script><!-- Atualizações de versão: somente aviso e clique voluntário em site-version.js.
      Removido o mecanismo antigo que chamava location.reload() a cada atualização,
