@@ -6,7 +6,7 @@ if(window.__pmPodcastMiniInstalled)return;
 window.__pmPodcastMiniInstalled=true;
 
 let audio=null,seenPlayback=false,dismissed=false,trackKey='',trackTitle='Podcast',subjectName='',subject='',episodeIndex=0;
-let panel=null,frame=0,seeking=false;
+let panel=null,frame=0,seeking=false,forceMini=false;
 const q=sel=>document.querySelector(sel);
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const clock=seconds=>{
@@ -51,13 +51,13 @@ function build(){
  '</div>';
  document.body.appendChild(panel);
  q('#pmMiniClose').addEventListener('click',()=>{
-  dismissed=true;
+  dismissed=true;forceMini=false;
   if(audio&&!audio.paused)audio.pause();
   refresh();
  });
  q('#pmMiniOpen').addEventListener('click',()=>{
-  if(subject&&typeof window.pmOpenPodcastFromMini==='function')
-   window.pmOpenPodcastFromMini(subject,episodeIndex);
+  if(window.PsicoPodcastStudio?.open())return;
+  if(subject&&typeof window.pmOpenPodcastFromMini==='function')window.pmOpenPodcastFromMini(subject,episodeIndex);
  });
  q('#pmMiniPlay').addEventListener('click',()=>{
   if(!audio||!audio.currentSrc&&!audio.getAttribute('src'))return;
@@ -116,7 +116,7 @@ function sync(){
 function refresh(){
  if(!panel)return;
  const hasSource=!!(audio&&(audio.currentSrc||audio.getAttribute('src')));
- const show=hasSource&&seenPlayback&&!dismissed&&!onPodcastPage();
+ const show=hasSource&&seenPlayback&&!dismissed&&(forceMini||!onPodcastPage())&&!document.querySelector('#psPodcastStudio[open]');
  panel.hidden=!show;
  document.body.classList.toggle('pm-podcast-mini-visible',show);
  if(show)sync();
@@ -152,6 +152,7 @@ window.addEventListener('pm:podcast-selected',event=>{
  if(trackKey!==nextKey){
   seenPlayback=false;dismissed=false;
  }
+ forceMini=false;
  trackKey=nextKey;
  trackTitle=String(data.title);
  subjectName=String(data.subjectName||'PODCAST');
@@ -159,6 +160,7 @@ window.addEventListener('pm:podcast-selected',event=>{
  episodeIndex=Number(data.index)||0;
  schedule();
 });
+window.addEventListener('pm:podcast-minimized',event=>{forceMini=!!event.detail?.value;dismissed=false;if(forceMini&&audio&&(audio.currentSrc||audio.getAttribute('src')))seenPlayback=true;refresh()});
 function start(){
  build();
  attach();
