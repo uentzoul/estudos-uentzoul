@@ -5273,12 +5273,15 @@ function academicGate(){
 let academicRequest=0;
 async function refreshAcademicAccess(){
  const owner=academicOwner(),token=++academicRequest,client=window.uentzoulAIAuth?.client?.();
- academicAccess={owner,verified:false,loading:!!owner&&!!client};
- if(restrictedAcademicPage())render();
- if(owner&&client){try{const result=await client.rpc('psico_has_pucrs_access');if(token!==academicRequest||owner!==academicOwner())return;academicAccess={owner,verified:!result.error&&result.data===true,loading:false}}catch(_){if(token!==academicRequest)return;academicAccess={owner,verified:false,loading:false}}}
+ const previous=academicAccess,known=previous.owner===owner&&!previous.loading;
+ if(!known){academicAccess={owner,verified:false,loading:!!owner&&!!client};if(restrictedAcademicPage())render()}
+ let verified=false;
+ if(owner&&client){try{const result=await client.rpc('psico_has_pucrs_access');verified=!result.error&&result.data===true}catch(_){}}
  if(token!==academicRequest||owner!==academicOwner())return;
- if(restrictedAcademicPage()||current.page==='settings')render();
- window.uentzoulLibraryManager?.refresh?.();
+ academicAccess={owner,verified,loading:false};
+ const changed=!known||previous.verified!==verified;
+ if((changed&&restrictedAcademicPage())||current.page==='settings')render();
+ if(changed)window.uentzoulLibraryManager?.refresh?.();
 }
 window.addEventListener('uentzoul:auth',()=>{void refreshAcademicAccess()});
 window.addEventListener('focus',()=>{if(academicOwner())void refreshAcademicAccess()});
