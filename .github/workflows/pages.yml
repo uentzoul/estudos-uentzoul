@@ -74,6 +74,12 @@ jobs:
           def version_extras(source):
               return extras_asset.sub(lambda match: match.group(1) + '?v=' + build, source)
           html = version_extras(html)
+          # Version the workspace iframe on every release, including nested maps.
+          html = re.sub(r'(meu-espaco\.html)(?:\?v=[A-Za-z0-9_-]+)?(?=["\x27])', lambda m: m.group(1) + '?v=' + build, html)
+          workspace = Path('meu-espaco.html')
+          workspace_html = workspace.read_text(encoding='utf-8')
+          workspace_html = re.sub(r'(mapa-mental\.html)(?:\?v=[A-Za-z0-9_-]+)?(?=["\x27])', lambda m: m.group(1) + '?v=' + build, workspace_html)
+          workspace.write_text(workspace_html, encoding='utf-8')
           for name in ('extras.html', 'extras.js', 'tetriszoul.html', 'site-version.js'):
               asset = Path(name)
               source = asset.read_text(encoding='utf-8')
