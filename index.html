@@ -5389,7 +5389,7 @@ function render(){
    const frame=document.createElement('iframe');
    frame.id='psicoWorkspaceFrame';frame.title='Meu Espaço · Docs, Apresentações, Caderno e Concentração';frame.allow='fullscreen';frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='same-origin';
    frame.addEventListener('load',()=>{try{const d=frame.contentDocument;if(d?.getElementById('app')?.childElementCount&&d.documentElement.dataset.theme===document.documentElement.dataset.theme)frame.dataset.workspaceReady='true';else if(d?.readyState==='complete'&&!d?.getElementById('app'))frame.dataset.workspaceReady='true'}catch(_){frame.dataset.workspaceReady='true'}});
-   frame.src='./meu-espaco.html?v=20261202-no-white-flash1';$('main').replaceChildren(frame);
+   frame.src='./meu-espaco.html?v=20261202-templates-editor-pptx-v4';$('main').replaceChildren(frame);
   }
   return;
  }
