@@ -1447,7 +1447,7 @@ test('Apresentações tem abas de ferramentas, miniaturas reais, layouts e hist�
  assert.match(source,/class="editor deck-studio"/);
  assert.match(source,/data-deck-tab/);
  assert.match(source,/previewDeck\(\{slides:\[v\]\}\)/);
- assert.match(source,/function deckLayout\(kind\)/);
+ assert.match(source,/function deckLayout\(kind(?:,themeSlide=null)?\)/);
  assert.match(source,/function deckAction\(a\)/);
  assert.match(source,/window\.history\.pushState/);
  assert.match(source,/window\.history\.back/);
@@ -1700,4 +1700,23 @@ test('Templates ficam exclusivamente dentro do editor de apresentações',()=>{
  assert.doesNotMatch(source,/Baixar PPTX/);
  const workflow=read('.github/workflows/pages.yml');
  assert.match(workflow,/meu-espaco\\\.html/);
+});
+
+
+test('Apresentações tem layouts vazios editáveis e menu de contexto de slides',()=>{
+ const source=read('meu-espaco.html');
+ assert.match(source,/slides:kind==='deck'\?\[deckLayout\('title'\)\]:\[\]/);
+ assert.doesNotMatch(source,/id="notes"|Notas do apresentador/);
+ assert.match(source,/document\.addEventListener\('contextmenu'/);
+ assert.match(source,/data-deck-menu/);
+ assert.match(source,/function deckIsBlank\(/);
+ const start=source.indexOf('const deckLayouts='),end=source.indexOf('let deckClipboard=',start);
+ const ctx={uid:()=>Math.random().toString(36),meaningfulHtml:x=>!!String(x||'').trim()};
+ const api=vm.runInNewContext(source.slice(start,end)+';({deckLayout,deckLayouts,deckIsBlank})',ctx);
+ assert.equal(api.deckLayouts.length,8);
+ const title=api.deckLayout('title');
+ assert.equal(title.objects.length,2);
+ assert.ok(title.objects.every(x=>x._placeholder&&x.html===''));
+ assert.ok(api.deckIsBlank(title));
+ assert.equal(api.deckLayout('body',{bg:'#172638'}).objects[0].color,'#f5f5f5');
 });
