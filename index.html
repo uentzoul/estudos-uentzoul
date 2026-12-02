@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<script src="chat-e2ee.js?v=20261201-e2ee-1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="PsicoTeca: materiais, simulados, flashcards, podcasts e agenda para estudar Psicologia em um só lugar.">
@@ -6280,7 +6281,7 @@ async function dmSignMedia(path){
  if(cached&&cached.until>Date.now()){document.querySelectorAll('[data-dm-media]').forEach(img=>{if(img.dataset.dmMedia===path)img.src=cached.url});return}
  dm.mediaRequests.add(path);
  try{
-  const {data,error}=await client.storage.from('uentzoul-chat-media').createSignedUrl(path,1800);
+  const {data,error}=await window.PsicoE2EE.mediaUrl(client,onlineUser.id,path,1800);
   if(error)throw error;
   if(data?.signedUrl){dm.mediaCache.set(path,{url:data.signedUrl,until:Date.now()+25*60*1000});
    document.querySelectorAll('[data-dm-media]').forEach(img=>{if(img.dataset.dmMedia===path)img.src=data.signedUrl})}
@@ -6398,7 +6399,7 @@ async function dmLoad(){
  dm.loadPromise=(async()=>{
  try{
   const [messages,people,rooms,contestUsers]=await Promise.all([
-   client.from('uentzoul_messages').select('id,sender_id,recipient_id,body,created_at,read_at,kind,media_path,deleted_at').or('sender_id.eq.'+id+',recipient_id.eq.'+id).order('created_at',{ascending:false}).limit(800),
+   client.from('uentzoul_messages').select('id,sender_id,recipient_id,body,created_at,read_at,kind,media_path,deleted_at,reply_to,encrypted_payload').or('sender_id.eq.'+id+',recipient_id.eq.'+id).order('created_at',{ascending:false}).limit(800),
    client.from('uentzoul_profiles').select('user_id,display_name,avatar_url,bio').order('display_name',{ascending:true}).limit(300),
    client.from('uentzoul_chat_rooms').select('id,kind,name,owner_id,created_at').order('created_at',{ascending:false}).limit(200),
    hiddenConcursoProfiles(client)
@@ -6407,16 +6408,16 @@ async function dmLoad(){
   if(people.error)throw people.error;
   if(rooms.error)throw rooms.error;
   const ids=(rooms.data||[]).map(r=>r.id);
-  const groupMsgs=ids.length?await client.from('uentzoul_room_messages').select('id,room_id,sender_id,body,created_at,kind,media_path,deleted_at').in('room_id',ids).order('created_at',{ascending:false}).limit(1000):{data:[]};
+  const groupMsgs=ids.length?await client.from('uentzoul_room_messages').select('id,room_id,sender_id,body,created_at,kind,media_path,deleted_at,reply_to,encrypted_payload').in('room_id',ids).order('created_at',{ascending:false}).limit(1000):{data:[]};
   if(groupMsgs.error)throw groupMsgs.error;
   if(onlineUser?.id!==id)return;
-  dm.messages=(messages.data||[]).filter(m=>!contestUsers.has(m.sender_id)&&!contestUsers.has(m.recipient_id));
+  dm.messages=await window.PsicoE2EE.openRows(id,(messages.data||[]).filter(m=>!contestUsers.has(m.sender_id)&&!contestUsers.has(m.recipient_id)));
   dm.people=(people.data||[]).filter(p=>!contestUsers.has(p.user_id));dm.rooms=rooms.data||[];
   if(dm.isAdmin){const reports=await client.rpc('uentzoul_list_error_reports');if(!reports.error)dm.reports=reports.data||[];else console.warn('Falha ao carregar relatos',reports.error);}
 
   const invitationRows=await client.from('uentzoul_exam_invites').select('id,exam_id,sender_id,recipient_id,status,created_at').limit(1000);
   if(!invitationRows.error)dm.invites=invitationRows.data||[];
-  dm.roomMessages=(groupMsgs.data||[]).filter(m=>!contestUsers.has(m.sender_id));
+  dm.roomMessages=await window.PsicoE2EE.openRows(id,(groupMsgs.data||[]).filter(m=>!contestUsers.has(m.sender_id)));
   if(dm.peerId&&contestUsers.has(dm.peerId))dm.peerId=null;
   dm.owner=id;dm.ready=true;dm.lastFetch=Date.now();
   dmBadge();dmShow();if(dm.tab==='private'&&dm.peerId)await dmMarkRead();
@@ -6482,7 +6483,7 @@ async function dmSend(kindOverride=null,stickerValue=''){
    const ext=extensions[file.type];
    if(!ext||file.size>5242880||!file.size)throw Error('A imagem deve ser PNG, JPG, WebP ou GIF e ter no máximo 5 MB.');
    mediaPath=(dm.tab==='private'?'dm/'+onlineUser.id+'/'+selected+'/':'room/'+selected+'/'+onlineUser.id+'/')+crypto.randomUUID()+'.'+ext;
-   const up=await client.storage.from('uentzoul-chat-media').upload(mediaPath,file,{contentType:file.type,upsert:false});
+   mediaPath=window.PsicoE2EE.preparePath(mediaPath);const up=await window.PsicoE2EE.upload(client,onlineUser.id,mediaPath,file);
    if(up.error)throw up.error;
   }
   const kind=file?'image':kindOverride==='sticker'?'sticker':'text';
@@ -6490,7 +6491,7 @@ async function dmSend(kindOverride=null,stickerValue=''){
   const data=dm.tab==='private'?{sender_id:onlineUser.id,recipient_id:selected,body,kind,media_path:mediaPath}:
     {room_id:selected,sender_id:onlineUser.id,body,kind,media_path:mediaPath};
   const table=dm.tab==='private'?'uentzoul_messages':'uentzoul_room_messages';
-  const {error}=await client.from(table).insert(data);
+  const {error}=await window.PsicoE2EE.insert(client,onlineUser.id,table,data);
   if(error)throw error;
   dm.draft='';dm.mediaFile=null;dm.stickerOpen=false;
   await dmLoad();
@@ -6871,7 +6872,7 @@ async function dmWResolveMedia(){
    if(dm.mediaRequests.has(path))continue;
    dm.mediaRequests.add(path);
    try{
-    const response=await client.storage.from('uentzoul-chat-media').createSignedUrl(path,1800);
+    const response=await window.PsicoE2EE.mediaUrl(client,onlineUser.id,path,1800);
     if(response.error)throw response.error;
     cached={url:response.data.signedUrl,until:Date.now()+25*60*1000};
     dm.mediaCache.set(path,cached);
@@ -6917,7 +6918,7 @@ dmLoad=async function(){
  dm.loadPromise=(async()=>{
   try{
    const [messages,people,rooms,members,reads,hidden]=await Promise.all([
-    client.from('uentzoul_messages').select('id,sender_id,recipient_id,body,created_at,delivered_at,read_at,kind,media_path,deleted_at,reply_to,forwarded,share_payload').or('sender_id.eq.'+id+',recipient_id.eq.'+id).order('created_at',{ascending:false}).limit(800),
+    client.from('uentzoul_messages').select('id,sender_id,recipient_id,body,created_at,delivered_at,read_at,kind,media_path,deleted_at,reply_to,forwarded,share_payload,encrypted_payload').or('sender_id.eq.'+id+',recipient_id.eq.'+id).order('created_at',{ascending:false}).limit(800),
     client.from('uentzoul_profiles').select('user_id,display_name,avatar_url,bio').order('display_name').limit(300),
     client.from('uentzoul_chat_rooms').select('id,kind,name,owner_id,avatar_path,message_ttl_seconds,created_at').order('created_at',{ascending:false}).limit(200),
     client.from('uentzoul_chat_members').select('room_id,user_id,is_admin,joined_at').limit(2000),
@@ -6927,10 +6928,10 @@ dmLoad=async function(){
    for(const row of [messages,people,rooms,members,reads,hidden])if(row.error)throw row.error;
    const excluded=new Set((hidden.data||[]).flatMap(x=>[x.message_id,x.room_message_id]).filter(Boolean));
    const ids=(rooms.data||[]).map(x=>x.id);
-   const roomMessages=ids.length?await client.from('uentzoul_room_messages').select('id,room_id,sender_id,body,kind,media_path,created_at,deleted_at,reply_to,forwarded,expires_at,share_payload').in('room_id',ids).order('created_at',{ascending:false}).limit(1200):{data:[]};
+   const roomMessages=ids.length?await client.from('uentzoul_room_messages').select('id,room_id,sender_id,body,kind,media_path,created_at,deleted_at,reply_to,forwarded,expires_at,share_payload,encrypted_payload').in('room_id',ids).order('created_at',{ascending:false}).limit(1200):{data:[]};
    if(roomMessages.error)throw roomMessages.error;
    if(onlineUser?.id!==id)return;
-   dm.messages=(messages.data||[]).filter(m=>!m.deleted_at&&!excluded.has(m.id));dm.people=people.data||[];dm.rooms=rooms.data||[];dm.roomMessages=(roomMessages.data||[]).filter(m=>!m.deleted_at&&!excluded.has(m.id));
+   const decrypted=await Promise.all([window.PsicoE2EE.openRows(id,(messages.data||[]).filter(m=>!m.deleted_at&&!excluded.has(m.id))),window.PsicoE2EE.openRows(id,(roomMessages.data||[]).filter(m=>!m.deleted_at&&!excluded.has(m.id)))]);if(onlineUser?.id!==id)return;dm.messages=decrypted[0];dm.people=people.data||[];dm.rooms=rooms.data||[];dm.roomMessages=decrypted[1];
    dmW.members=members.data||[];dmW.reads=reads.data||[];dm.owner=id;dm.ready=true;dm.lastFetch=Date.now();
    if(dm.isAdmin){const r=await client.rpc('uentzoul_list_error_reports');if(!r.error)dm.reports=r.data||[]}
    const invitationRows=await client.from('uentzoul_exam_invites').select('id,exam_id,sender_id,recipient_id,status,created_at').limit(1000);
@@ -7032,14 +7033,14 @@ dmSend=async function(kindOverride=null,specialValue=''){
  try{
   if(file){
    path=(dm.tab==='private'?'dm/'+dm.owner+'/'+selected+'/':'room/'+selected+'/'+dm.owner+'/')+crypto.randomUUID()+'.'+dmWFileExt(file);
-   const upload=await client.storage.from('uentzoul-chat-media').upload(path,file,{contentType:file.type,upsert:false});
+   path=window.PsicoE2EE.preparePath(path);const upload=await window.PsicoE2EE.upload(client,dm.owner,path,file);
    if(upload.error)throw upload.error;
   }
   const label=({image:'Imagem',video:'Vídeo',audio:'Áudio',sticker:'Figurinha'})[kind]||'Arquivo';
   const data=dm.tab==='private'?{sender_id:dm.owner,recipient_id:selected,body:body||'['+label+']',
    kind,media_path:path,reply_to:dmW.reply?.id||null}:
    {sender_id:dm.owner,room_id:selected,body:body||'['+label+']',kind,media_path:path,reply_to:dmW.reply?.id||null};
-  const result=await client.from(dm.tab==='private'?'uentzoul_messages':'uentzoul_room_messages').insert(data);
+  const result=await window.PsicoE2EE.insert(client,dm.owner,dm.tab==='private'?'uentzoul_messages':'uentzoul_room_messages',data);
   if(result.error)throw result.error;
   dm.draft='';dm.mediaFile=null;dmW.reply=null;dmW.panel=null;dmW.popup=null;
   await dmLoad();
@@ -7091,7 +7092,7 @@ async function dmWEditGroup(form){
  const payload={name};
  if(file&&file.size){
   if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5242880)throw Error('Foto inválida; use PNG, JPG ou WebP até 5 MB.');
-  const path='room/'+r.id+'/'+dm.owner+'/'+crypto.randomUUID()+'.'+dmWFileExt(file);
+  const path='room/'+r.id+'/'+dm.owner+'/avatar-'+crypto.randomUUID()+'.'+dmWFileExt(file);
   const uploaded=await client.storage.from('uentzoul-chat-media').upload(path,file,{contentType:file.type,upsert:false});
   if(uploaded.error)throw uploaded.error;payload.avatar_path=path;
  }
@@ -7106,17 +7107,17 @@ async function dmWForwardTo(target){
  let path=null;
  try{
   if(m.media_path){
-   const signed=await client.storage.from('uentzoul-chat-media').createSignedUrl(m.media_path,120);
+   const signed=await window.PsicoE2EE.mediaUrl(client,dm.owner,m.media_path,120);
    if(signed.error)throw signed.error;
    const response=await fetch(signed.data.signedUrl);if(!response.ok)throw Error('Arquivo original indisponível.');
    const file=await response.blob();
-   path=(type==='private'?'dm/'+dm.owner+'/'+selected+'/':'room/'+selected+'/'+dm.owner+'/')+crypto.randomUUID()+'.'+m.media_path.split('.').pop();
-   const up=await client.storage.from('uentzoul-chat-media').upload(path,file,{contentType:file.type||'application/octet-stream',upsert:false});
+   path=(type==='private'?'dm/'+dm.owner+'/'+selected+'/':'room/'+selected+'/'+dm.owner+'/')+crypto.randomUUID()+'.'+dmWFileExt(file);path=window.PsicoE2EE.preparePath(path);
+   const up=await window.PsicoE2EE.upload(client,dm.owner,path,file);
    if(up.error)throw up.error;
   }
   const data=type==='private'?{sender_id:dm.owner,recipient_id:selected,body:m.body,kind:m.kind,media_path:path,forwarded:true}:
    {sender_id:dm.owner,room_id:selected,body:m.body,kind:m.kind,media_path:path,forwarded:true};
-  const response=await client.from(type==='private'?'uentzoul_messages':'uentzoul_room_messages').insert(data);
+  const response=await window.PsicoE2EE.insert(client,dm.owner,type==='private'?'uentzoul_messages':'uentzoul_room_messages',data);
   if(response.error)throw response.error;
   dmW.popup=null;dmW.selectedMessage=null;dmW.menu=null;toast('Mensagem encaminhada.');await dmLoad();
  }catch(e){if(path)await client.storage.from('uentzoul-chat-media').remove([path]);toast(e?.message||'Não foi possível encaminhar.')}
@@ -7486,7 +7487,7 @@ async function dmVShareSend(){
    if(tab==='private')data.recipient_id=selected;else data.room_id=selected;
    rows.push(data);
   }
-  const result=await client.from(tab==='private'?'uentzoul_messages':'uentzoul_room_messages').insert(rows);
+  const result=await window.PsicoE2EE.insert(client,dm.owner,tab==='private'?'uentzoul_messages':'uentzoul_room_messages',rows);
   if(result.error)throw result.error;
   dmV.shareOpen=false;dmV.shareSelected.clear();dmV.shareQuery='';
   await dmLoad();dmShow();toast(rows.length===1?'Conteúdo compartilhado.':rows.length+' conteúdos compartilhados.');
@@ -7505,7 +7506,7 @@ dmWForwardTo=async function(target){
  if(!dmValid(id)||tab==='private'&&id===dm.owner)return;
  const data={sender_id:dm.owner,body:m.body,kind:'share',share_payload:payload,forwarded:true};
  if(tab==='private')data.recipient_id=id;else data.room_id=id;
- const response=await client.from(tab==='private'?'uentzoul_messages':'uentzoul_room_messages').insert(data);
+ const response=await window.PsicoE2EE.insert(client,dm.owner,tab==='private'?'uentzoul_messages':'uentzoul_room_messages',data);
  if(response.error){toast('Não foi possível encaminhar: '+response.error.message);return}
  dmW.popup=null;dmW.selectedMessage=null;dmW.menu=null;toast('Conteúdo encaminhado.');await dmLoad();
 };
@@ -7636,7 +7637,7 @@ dmWResolveMedia=async function(){
   const path=element.dataset.dmwMedia;if(!path)continue;
   try{
    const cached=dm.mediaCache.get(path);
-   const signed=cached?.until>Date.now()?cached.url:(await client.storage.from('uentzoul-chat-media').createSignedUrl(path,1800)).data?.signedUrl;
+   const signed=cached?.until>Date.now()?cached.url:(await window.PsicoE2EE.mediaUrl(client,onlineUser.id,path,1800)).data?.signedUrl;
    if(signed){element.src=signed;dm.mediaCache.set(path,{url:signed,until:Date.now()+25*60*1000})}
   }catch(e){console.warn('Galeria: mídia indisponível',e)}
  }
@@ -8743,7 +8744,7 @@ async function transmit(item,pending){
     else row.room_id=pending.destination;
     if(pending.replyId)row.reply_to=pending.replyId;
     const table=isPrivate?'uentzoul_messages':'uentzoul_room_messages';
-    const answer=await client.from(table).insert(row).select('id').single();
+    const answer=await window.PsicoE2EE.insert(client,pending.owner,table,row,true);
     if(answer.error)throw answer.error;
     pending.serverId=answer.data?.id;
     state.recents=[item.id,...state.recents.filter(id=>id!==item.id)].slice(0,60);
@@ -8905,6 +8906,19 @@ document.addEventListener('click',async function(event){
  }finally{busy=false}
 },true);
 })();
+const psicoOriginalComposer=dmComposer;
+dmComposer=function(){
+ const html=psicoOriginalComposer();
+ if(!html||dm.tab==='global'||!dmWSelected()||!onlineUser)return html;
+ return '<div style="padding:7px 12px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="dm-composer-action" data-psico-e2ee-key title="Configurar chave de criptografia" aria-label="Configurar chave privada">🔒</button><span>Novas mensagens privadas: chave de criptografia da conversa. Histórico anterior não protegido.</span></div>'+html;
+};
+document.addEventListener('click',async event=>{
+ const button=event.target.closest?.('[data-psico-e2ee-key]');if(!button)return;event.preventDefault();event.stopImmediatePropagation();
+ const selected=dmWSelected(),uid=onlineUser?.id;if(!uid||!selected||dm.tab==='global')return;
+ const row=dm.tab==='private'?{sender_id:uid,recipient_id:selected}:{sender_id:uid,room_id:selected};
+ try{if(await window.PsicoE2EE.configure(client,uid,row)){dm.mediaCache.clear();window.PsicoE2EE.clearMedia();await dmLoad();dmShow()}}catch(e){toast(e.message||'Não foi possível configurar a chave.')}
+},true);
+const psicoCryptoLogout=dmOnLogout;dmOnLogout=function(){window.PsicoE2EE.clearMedia();return psicoCryptoLogout()};window.uentzoulMessenger.onLogout=dmOnLogout;
 renderAside();initCloud();
 })();
 

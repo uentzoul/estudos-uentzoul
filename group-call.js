@@ -1201,11 +1201,11 @@ async function loadChat(){
   }
   const privateCall=isPrivate(S.room);
   const query=client.from(privateCall?'uentzoul_messages':'uentzoul_room_messages')
-   .select('id,sender_id,body,kind,created_at');
+   .select('id,sender_id,body,kind,created_at,media_path,reply_to,encrypted_payload,'+(privateCall?'recipient_id':'room_id'));
   const {data,error}=await (privateCall?query.or('and(sender_id.eq.'+S.room.selfId+',recipient_id.eq.'+S.room.peerId+'),and(sender_id.eq.'+S.room.peerId+',recipient_id.eq.'+S.room.selfId+')'):query.eq('room_id',roomId))
    .is('deleted_at',null).order('created_at',{ascending:false}).limit(60);
   if(S.room?.id!==roomId||S.generation!==generation)return;
-  if(error)throw error;S.chat=(data||[]).reverse();panelDraw();
+  if(error)throw error;S.chat=(await window.PsicoE2EE.openRows(onlineUser.id,data||[])).reverse();panelDraw();
  }catch(e){status(isPrivate(S.room)?'Falha ao carregar mensagens privadas.':'Falha ao carregar mensagens do grupo.');}
  finally{S.chatBusy=false;}
 }
@@ -1224,8 +1224,7 @@ async function sendChat(form){
    return;
   }
   const privateCall=isPrivate(room);
-  const {error}=await client.from(privateCall?'uentzoul_messages':'uentzoul_room_messages')
-   .insert(privateCall?{recipient_id:room.peerId,sender_id:onlineUser.id,body:value,kind:'text'}:{room_id:room.id,sender_id:onlineUser.id,body:value,kind:'text'});
+  const {error}=await window.PsicoE2EE.insert(client,onlineUser.id,privateCall?'uentzoul_messages':'uentzoul_room_messages',privateCall?{recipient_id:room.peerId,sender_id:onlineUser.id,body:value,kind:'text'}:{room_id:room.id,sender_id:onlineUser.id,body:value,kind:'text'});
   if(error)throw error;textarea.value='';await loadChat();
   if(S.channel&&S.room===room)void S.channel.send({type:'broadcast',event:'chat-updated',payload:{from:S.key}}).catch(()=>{});
  }catch(e){status('Não foi possível enviar a mensagem.');}
