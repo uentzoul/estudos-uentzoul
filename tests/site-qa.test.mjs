@@ -1210,7 +1210,8 @@ test('Usuário Concurso é oculto da lateral até para administradores',async()=
  const hiddenId='22222222-2222-4222-8222-222222222222';
  const profiles=[
   {user_id:profileId,display_name:'Administrador',avatar_url:''},
-  {user_id:hiddenId,display_name:'Conta reservada de concurso',avatar_url:''}
+  {user_id:hiddenId,display_name:'Conta reservada de concurso',avatar_url:''},
+  {user_id:'33333333-3333-4333-8333-333333333333',display_name:'Contato restrito',avatar_url:''}
  ];
  const seenTables=[];
  const mockClient={
@@ -1228,17 +1229,18 @@ test('Usuário Concurso é oculto da lateral até para administradores',async()=
   onlineUser:{id:profileId},client:mockClient,rankData:[],rankBusy:false,rankError:'',
   current:()=>({id:profileId,name:'Administrador',avatar:''}),$:id=>id==='profileSidebar'?panel:null,
   esc:s=>String(s),avatar:()=>'',bridge:{semester:()=>'2026/2'},
-  window:{uentzoulAdminConfig:{isAdmin:()=>true}},console
+  window:{uentzoulAdminConfig:{isAdmin:()=>true},PSICO_COMMUNICATION:{denied:()=>false,blocked:id=>id==='33333333-3333-4333-8333-333333333333'}},console
  };
  const source='let rankData=[],rankBusy=false,rankError="",rankingSemester=null;\n'+side+'\n'+query+'\nloadRanking();';
  await vm.runInNewContext(source,sandbox);
  assert.ok(seenTables.includes('uentzoul_profiles'));
  assert.ok(seenTables.includes('uentzoul_concurso_users'));
  assert.match(panel.innerHTML,/Administrador/);
- assert.doesNotMatch(panel.innerHTML,/Conta reservada de concurso/);
+ assert.doesNotMatch(panel.innerHTML,/Conta reservada de concurso|Contato restrito/);
  assert.match(panel.innerHTML,/1 perfil/,'contagem exclui concursos');
  assert.match(html,/ge\.profiles=\(profiles\.data\|\|\[\]\)\.filter\(p=>!contestUsers\.has\(p\.user_id\)\)/,'compartilhamentos ocultam concursos');
- assert.match(html,/dm\.people=\(people\.data\|\|\[\]\)\.filter\(p=>!contestUsers\.has\(p\.user_id\)\)/,'contatos do chat ocultam concursos');
+ assert.match(html,/dm\.people=\(people\.data\|\|\[\]\)\.filter\(p=>!contestUsers\.has\(p\.user_id\)&&!window\.PSICO_COMMUNICATION\.blocked\(p\.user_id\)\)/,'contatos do chat ocultam concursos e contas restritas');
+ assert.match(html,/dm\.people=\(people\.data\|\|\[\]\)\.filter\(p=>!concursoHiddenIds\.has\(p\.user_id\)&&!window\.PSICO_COMMUNICATION\.blocked\(p\.user_id\)\)/,'carregador final também oculta contas restritas');
  assert.match(html,/if\(!dmValid\(id\)\|\|id===onlineUser\.id\|\|concursoHiddenIds\.has\(id\)\)return/,'concurso não pode ser aberto por contato direto');
  const contests=read('concursos.js');
  assert.match(contests,/uentzoulRefreshParticipants\?\.\(\)/,'mudanças de cargo atualizam a lateral');

@@ -1214,3 +1214,11 @@ html[data-theme="dark"] .dm-shell .dm-messages .dm-message .dm-message-bubble.dm
     grid-template-columns:minmax(215px,23.33%) minmax(0,1fr);
   }
 }
+
+/* Preserva o cabeçalho original mesmo com estilos globais de botões. */
+.dm-shell .dm-chat-head .dm-chat-head-main{appearance:none;display:flex;align-items:center;justify-content:flex-start;flex:1;min-width:0;gap:10px;text-align:left;background:transparent;border:0;box-shadow:none;color:var(--ink);padding:4px 5px;margin:0;overflow:hidden;font:inherit}
+.dm-shell .dm-chat-head .dm-chat-head-main>span:not(.profile-avatar):not(.dm-global-avatar):not(.dm-group-avatar){display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;overflow:hidden}
+.dm-shell .dm-chat-head .dm-chat-head-main strong,.dm-shell .dm-chat-head .dm-chat-head-main small{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-shell .dm-chat-head .dm-chat-head-main small{color:var(--muted);font-size:10.5px;margin:0}
+.dm-shell .dm-chat-head .dm-chat-head-main .profile-avatar{flex-shrink:0;border-radius:50%}
+.dm-shell .dm-chat-head .dm-chat-head-main:hover{background:var(--soft)}

@@ -2021,7 +2021,7 @@ html[data-theme="dark"] .tz-pending-icon{background:#40375e;color:#d6c4ff}
 <link rel="stylesheet" href="simulados-finais-2026.css?v=20261114-grupos-info-v2">
 <script src="casos-act-social.js?v=20261117-clareza-v2"></script>
 <script src="casos-finais-2026.js?v=20261117-distratores-teoricos-v2"></script>
-<link rel="stylesheet" href="chat-whatsapp.css?v=20261114-final-review-v4">
+<link rel="stylesheet" href="chat-whatsapp.css?v=20261202-communication-fix1">
 <style id="tz-overlap-fix">
 /* Mantém o botão de nova conversa fora da faixa da barra superior e do histórico. */
 @media (min-width:761px){
@@ -5288,8 +5288,8 @@ async function refreshAcademicAccess(){
 window.addEventListener('uentzoul:auth',()=>{void refreshAcademicAccess()});
 window.addEventListener('focus',()=>{if(academicOwner())void refreshAcademicAccess()});
 function render(){
- if(current.page==='messages'&&window.PSICO_COMMUNICATION.denied()){current.page='home';current.peerId=null;}
  if(current.page==='ai'||current.page==='exams')current.page='home';
+ if(current.page==='messages'&&window.PSICO_COMMUNICATION.denied()){current.page='home';current.peerId=null;}
  if(current.page==='extras'&&isExtrasPhone())current.page='home';
   // Não desmontar o iframe do Caderno quando outras seções atualizarem em segundo plano.
  if(window.PSICO_NOTEBOOK_ACTIVE?.()&&document.getElementById('uentzoulCadernoFrame'))return;
@@ -5862,7 +5862,7 @@ function renderAside(){
  if(mobile)mobile.innerHTML=p?avatar(p.name,p.avatar,true):'👤';
  const mini=$('compactProfileButton');
  if(mini){mini.innerHTML=avatar(p?.name||'Visitante',p?.avatar,true)+'<span class="compact-profile-name">'+esc(p?.name||'Visitante')+'</span>';mini.title=p?'Abrir meu perfil':'Entrar / Cadastrar';mini.setAttribute('aria-label',mini.title);}
- const rows=logged&&!window.PSICO_COMMUNICATION.denied()?rankData.filter(p=>!concursoHiddenIds.has(p.user_id)&&!window.PSICO_COMMUNICATION.blocked(p.user_id)):[];
+ const rows=logged&&!window.PSICO_COMMUNICATION?.denied?.()?rankData.filter(p=>!concursoHiddenIds.has(p.user_id)&&!window.PSICO_COMMUNICATION?.blocked?.(p.user_id)):[];
  const members=rows.length?rows.map(x=>'<div class="rank-entry '+(p?.id===x.user_id?'me':'')+'">'+
   '<button type="button" class="rank-user-trigger" data-dm-profile="'+esc(x.user_id)+'" title="Ver perfil de '+esc(x.display_name)+'">'+
   avatar(x.display_name,x.avatar_url,true)+'<span class="rank-person"><strong>'+esc(x.display_name)+'</strong><span>'+
@@ -6890,6 +6890,7 @@ dmComposer=function(){
  tools+'</form>';
 };
 dmRender=function(){
+ if(window.PSICO_COMMUNICATION.denied())return '<section class="panel"><h1>Comunicação indisponível para esta conta</h1></section>';
  if(!onlineUser)return '<section class="dm-login-panel"><h1>Comunicação</h1><p>Entre na sua conta para conversar com os usuários.</p><button data-account-action="open" class="profile-action">Entrar / Cadastrar</button></section>';
  if(dm.tab==='reports'&&dm.isAdmin)return '<section class="dm-shell has-conversation"><div class="dm-list"><header class="dm-list-head"><h1>Comunicação</h1><button type="button" class="dm-soft-button" data-dmw-reports-back>← Voltar</button></header></div><div class="dm-main"><header class="dm-chat-head"><button type="button" class="dm-back" data-dmw-reports-back>‹ Voltar</button><strong>Report de Erros</strong></header><div class="dm-messages" id="dmMessages">'+dmReportList()+'</div></div></section>';
  const selected=dmWSelected(),group=dm.tab==='groups',room=group?dmWRoom():null,peer=dm.tab==='private'&&selected?dmPrettyPerson(selected):null;
@@ -6996,7 +6997,7 @@ dmLoad=async function(){
    const roomMessages=ids.length?await client.from('uentzoul_room_messages').select('id,room_id,sender_id,body,kind,media_path,created_at,deleted_at,reply_to,forwarded,expires_at,share_payload,encrypted_payload').in('room_id',ids).order('created_at',{ascending:false}).limit(1200):{data:[]};
    if(roomMessages.error)throw roomMessages.error;
    if(onlineUser?.id!==id)return;
-   const decrypted=await Promise.all([window.PsicoE2EE.openRows(id,(messages.data||[]).filter(m=>!m.deleted_at&&!excluded.has(m.id))),window.PsicoE2EE.openRows(id,(roomMessages.data||[]).filter(m=>!m.deleted_at&&!excluded.has(m.id)))]);if(onlineUser?.id!==id)return;dm.messages=decrypted[0];dm.people=(people.data||[]).filter(p=>!window.PSICO_COMMUNICATION.blocked(p.user_id));if(window.PSICO_COMMUNICATION.blocked(dm.peerId))dm.peerId=null;dm.rooms=rooms.data||[];dm.roomMessages=decrypted[1];
+   const decrypted=await Promise.all([window.PsicoE2EE.openRows(id,(messages.data||[]).filter(m=>!m.deleted_at&&!excluded.has(m.id))),window.PsicoE2EE.openRows(id,(roomMessages.data||[]).filter(m=>!m.deleted_at&&!excluded.has(m.id)))]);if(onlineUser?.id!==id)return;dm.messages=decrypted[0];dm.people=(people.data||[]).filter(p=>!concursoHiddenIds.has(p.user_id)&&!window.PSICO_COMMUNICATION.blocked(p.user_id));if(window.PSICO_COMMUNICATION.blocked(dm.peerId))dm.peerId=null;dm.rooms=rooms.data||[];dm.roomMessages=decrypted[1];
    dmW.members=members.data||[];dmW.reads=reads.data||[];dm.owner=id;dm.ready=true;dm.lastFetch=Date.now();
    if(dm.isAdmin){const r=await client.rpc('uentzoul_list_error_reports');if(!r.error)dm.reports=r.data||[]}
    const invitationRows=await client.from('uentzoul_exam_invites').select('id,exam_id,sender_id,recipient_id,status,created_at').limit(1000);
