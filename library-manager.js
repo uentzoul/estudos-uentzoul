@@ -508,7 +508,7 @@ document.addEventListener('click',async e=>{
  const open=e.target.closest('a[data-library-file]');
  if(open){
   e.preventDefault();
-  if(!window.PSICO_ACADEMIC_ACCESS?.verified?.()){alert('Vincule sua conta acadêmica @edu.pucrs.br nas configurações para acessar os materiais.');return;}
+  if(!window.PSICO_ACADEMIC_ACCESS?.verified?.()){window.PSICO_SHOW_ACADEMIC_GATE?.();return;}
   const key=open.dataset.libraryFile,record=api()?.record?.(key);
   if(!record?.storage_path){alert('Arquivo ainda não foi anexado.');return;}
   const a=auth(),c=a?.client?.(),u=a?.user?.();
