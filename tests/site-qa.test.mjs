@@ -1674,3 +1674,16 @@ test('Compartilhamento em lote envia convites distintos para o mesmo arquivo',as
  assert.match(messages[0],/2 convites enviados/);
  assert.equal(ctx.wsInviteSending,false);
 });
+
+
+test('Meu Espaço aplica o tema antes da renderização e evita o primeiro paint branco',()=>{
+ const space=read('meu-espaco.html');
+ assert.match(space,/<html lang="pt-BR" data-theme="dark">/);
+ assert.ok(space.indexOf('parent.document.documentElement.dataset.theme')<space.indexOf(':root{color-scheme'));
+ assert.match(space,/html\{background:#181723;color-scheme:dark\}/);
+ assert.match(space,/frame\.dataset\.workspaceReady='true'/);
+ assert.match(html,/#psicoWorkspaceFrame:not\(\[data-workspace-ready="true"\]\)\{visibility:hidden\}/);
+ assert.match(html,/html\[data-theme="dark"\] #psicoWorkspaceFrame\{background:#181723;color-scheme:dark\}/);
+ assert.match(html,/frame\.addEventListener\('load'/);
+ assert.match(html,/frame\.src='\.\/meu-espaco\.html\?v=20261202-no-white-flash1'/);
+});
