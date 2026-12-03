@@ -2811,6 +2811,25 @@ html[data-pm-route="home"] #homeCourses .course-progress-track>span,html[data-pm
 .home-class-block.pm-home-current{box-shadow:inset 0 0 0 1px var(--class-color)}
 @media(prefers-reduced-motion:reduce){#homeCourses .course-card,#homeCourses .course-cover{transition:none!important}}
 </style>
+<style id="pm-library-motion-css">
+/* Motion 05 — biblioteca, leitor e materiais; sem alterar links ou permissões. */
+.psb-library .psb-reader{animation:none}
+.psb-library .psb-sheet-transition{animation:none}
+.psb-library .psb-category-action b,.psb-library .psb-category-icon,.pm-material-group:not(.pm-is-editing) .docicon,.library-resource.is-available .library-resource-icon{transition:translate var(--pm-icon,180ms) cubic-bezier(.2,.8,.2,1)}
+.psb-library .psb-book-button:not(:disabled):active .psb-cover-frame{transform:scale(.985)}
+@media(hover:hover) and (pointer:fine){
+html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .psb-library .psb-category:not(:disabled):is(:hover,:focus-visible) .psb-category-action b{translate:4px 0}
+html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .psb-library .psb-category:not(:disabled):is(:hover,:focus-visible) .psb-category-icon{translate:0 -3px}
+html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .pm-material-group:not(.pm-is-editing) .doc-full-link:is(:hover,:focus-visible) .docicon,html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .library-resource.is-available .library-resource-main:is(:hover,:focus-visible) .library-resource-icon{translate:0 -2px}
+}
+.psb-library .psb-book-button:disabled .psb-cover-frame{transform:none!important}
+.psb-library .psb-category:focus-visible,.pm-material-group .doc-full-link:focus-visible,.library-resource-main:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:760px),(hover:none){.psb-library .psb-book-button:hover .psb-cover-frame,.psb-library .psb-category:hover{transform:none}}
+html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) :is(.psb-category,.psb-cover-frame,.psb-cover-face,.psb-category-action b,.psb-category-icon,.pm-material-group .docicon,.library-resource-icon){transition:none!important;translate:none!important;transform:none!important}
+html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) .library-click-ripple{display:none!important}
+html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) .library-resource{animation:none!important;transition:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){.psb-library .psb-category-icon,.psb-library .psb-category-action b,.pm-material-group .docicon,.library-resource-icon{transition:none!important;translate:none!important}}
+</style>
 </head>
 <body>
 <section id="staticFallback" class="static-fallback" aria-label="Central de Estudos — modo de leitura compatível com celular">
@@ -9153,7 +9172,7 @@ window.addEventListener('message',function(event){
 <script src="visit-path.js?v=20261123-notebook-log-v1" defer></script>
 <script src="biblioteca-review.js?v=20261120-review-v1" defer></script>
 <script src="biblioteca-upload.js?v=20261120-member-release-v1" defer></script>
-<script src="biblioteca-livros.js?v=20261202-academic-gate" defer></script>
+<script src="biblioteca-livros.js?v=20261203-motion05" defer></script>
 <script src="biblioteca-audiobooks.js?v=20261120-members-v1" defer></script>
 <script id="pm-mobile-drawer-js" src="mobile-drawer.js?v=20261203-motion-nav-1" defer></script>
 <script id="pm-chat-mobile-js" src="chat-mobile-viewport.js?v=20261117-group-call-v5" defer></script>
@@ -9259,6 +9278,56 @@ new MutationObserver(queue).observe(main,{childList:true});
 new MutationObserver(()=>{if(!motion()?.enabled())stop();queue()}).observe(root,{attributes:true,attributeFilter:['data-pm-route','data-ps-motion']});
 window.addEventListener('uentzoul:route',queue);window.addEventListener('popstate',queue);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else queue()});
 window.PsicoHomeMotion=Object.freeze({refresh:queue,cancel:stop});queue();
+})();
+</script>
+<script id="pm-library-motion-js">
+(function(){
+'use strict';
+const main=document.getElementById('main'),root=document.documentElement;
+if(!main||window.PsicoLibraryMotion)return;
+const small=matchMedia('(max-width:760px)'),animations=new Set();
+let frame=0,last='',observedShelf=null,shelfObserver=null,visibleIds=new Set();
+const motion=()=>window.PsicoMotion;
+const active=()=>motion()?.enabled?.()===true&&!document.hidden;
+function stop(){for(const a of animations)a.cancel();animations.clear()}
+function play(node,frames,duration,delay=0){
+ if(!node||!active()||node.hidden||!node.getClientRects().length)return;
+ const a=motion().animate(node,frames,{duration,delay:small.matches?0:delay});
+ if(a){animations.add(a);const done=()=>animations.delete(a);a.addEventListener('finish',done,{once:true});a.addEventListener('cancel',done,{once:true})}
+}
+function reveal(nodes,max=8){const duration=motion()?.duration('tab')||240;[...nodes].filter(n=>!n.hidden).slice(0,max).forEach((el,i)=>play(el,[{opacity:.78,translate:'0 '+(small.matches?2:5)+'px'},{opacity:1,translate:'0 0'}],duration,Math.min(i,7)*24))}
+function filterRefresh(){
+ if(!observedShelf?.isConnected)return;
+ const next=new Set(),newly=[];
+ for(const card of observedShelf.querySelectorAll('.psb-book:not([hidden])')){const id=card.dataset.psbBookCard;next.add(id);if(!visibleIds.has(id))newly.push(card)}
+ visibleIds=next;
+ if(newly.length)reveal(newly);
+}
+function connectShelf(shelf){
+ if(shelf===observedShelf)return;
+ shelfObserver?.disconnect();observedShelf=shelf;visibleIds=new Set();
+ if(shelf){for(const card of shelf.querySelectorAll('.psb-book:not([hidden])'))visibleIds.add(card.dataset.psbBookCard);shelfObserver=new MutationObserver(filterRefresh);shelfObserver.observe(shelf,{subtree:true,attributes:true,attributeFilter:['hidden']})}
+}
+function refresh(){
+ frame=0;
+ const r=window.uentzoulCurrentRoute?.()||{},lib=main.querySelector('#psbLibrary'),reader=main.querySelector('#psbReader'),shelf=main.querySelector('#psbShelf'),categories=main.querySelector('.psb-categories');
+ connectShelf(shelf);
+ const groups=[...main.querySelectorAll('.material-block:not(.pm-is-editing)')];
+ const editing=!!main.querySelector('.pm-is-editing');
+ const key=reader?'reader:'+reader.getAttribute('aria-label'):shelf?'shelf':categories?'categories':lib?'library-other':groups.length&&!editing?['materials',r.page,r.semester,r.subject,r.subjectArea].join('|'):'other';
+ if(last===key)return;last=key;stop();
+ if(reader){play(reader.querySelector('.psb-reader-top'),[{opacity:.75,translate:'0 -3px'},{opacity:1,translate:'0 0'}],motion()?.duration('tab')||240);return}
+ if(shelf){reveal(shelf.querySelectorAll('.psb-book:not([hidden])'));return}
+ if(categories){reveal(categories.querySelectorAll('.psb-category:not(:disabled)'),3);return}
+ if(groups.length&&!editing){reveal(groups.map(g=>g.querySelector('h3')).filter(Boolean),6);reveal(main.querySelectorAll('.doc-full-link,.library-resource-main'),8)}
+}
+function queue(){if(!frame)frame=requestAnimationFrame(refresh)}
+new MutationObserver(queue).observe(main,{childList:true});
+new MutationObserver(()=>{if(!active())stop();queue()}).observe(root,{attributes:true,attributeFilter:['data-pm-route','data-ps-motion']});
+window.addEventListener('uentzoul:route',queue);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else queue()});
+main.addEventListener('pointerdown',e=>{if(e.target.closest('.psb-book-button,.psb-category,.doc-full-link,.library-resource-main'))stop()},{passive:true});
+window.PsicoLibraryMotion=Object.freeze({refresh:queue,cancel:stop});queue();
 })();
 </script>
 </body></html>
