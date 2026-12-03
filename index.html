@@ -9408,7 +9408,7 @@ function startVisibleBrand(hero){
     hero.classList.remove('home-brand-pending');
     if(motion()?.enabled()&&!matchMedia('(prefers-reduced-motion: reduce)').matches)hero.classList.add('home-brand-playing');
     refresh();
-   },mobile.matches?90:30);
+   },mobile.matches?180:50);
   });
  });
 }
