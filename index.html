@@ -2795,7 +2795,7 @@ html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!importan
 html[data-theme="dark"] .library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 65%,#fff)}
 </style>
 <script src="psicoteca-motion.js?v=20261203-foundation-1"></script>
-<link rel="stylesheet" href="psicoteca-navigation.css?v=20261203-nav-1">
+<link rel="stylesheet" href="psicoteca-navigation.css?v=20261203-home-mobile-2">
 <script src="psicoteca-navigation.js?v=20261203-nav-1" defer></script>
 <style id="pm-home-motion-css">
 /* Motion 03 — efeitos exclusivos da página inicial, sem alterar o layout. */
@@ -9402,31 +9402,38 @@ function startVisibleBrand(hero){
     if(!hero.classList.contains('home-brand-pending'))return;
     hero.classList.remove('home-brand-pending');
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)hero.classList.add('home-brand-playing');
-   },mobile.matches?180:50);
+    queue();
+   },mobile.matches?90:30);
   });
  });
 }
 function refresh(){
  pending=0;const r=route();
  const hero=main.querySelector('.home-brand-hero'),courses=main.querySelector('#homeCourses');
- if(hero)startVisibleBrand(hero);
  if(r.page!=='home'){last='';stop();clearInterval(timer);timer=0;return}
- if(!hero||!courses)return;
+ if(!hero||!courses||!root.classList.contains('app-ready')||document.hidden||!hero.getClientRects().length)return;
+ if(hero.classList.contains('home-brand-pending')){startVisibleBrand(hero);return}
  updateClock();
  if(main.querySelector('.home-time-plot')){if(!timer)timer=setInterval(updateClock,30000)}else{clearInterval(timer);timer=0}
  const key='home|'+(r.semester||'');
  if(last===key)return;last=key;stop();
  if(!motion()?.enabled())return;
- const small=mobile.matches,base=motion().duration('tab'),rise=small?2:6;
- // A marca utiliza sua própria entrada por traço e letras; não aplicar fade à identidade.
+ const small=mobile.matches,rise=small?3:6,base=small?340:380;
+ const reveal=(el,delay,duration=base,from=.15,y=rise)=>animate(el,[{opacity:from,transform:'translateY('+y+'px)'},{opacity:1,transform:'translateY(0)'}],{duration,delay,fill:'backwards'});
+ // One coordinated entrance, in visual reading order; cards on the same row move together.
+ reveal(hero.querySelector('.home-brand-page'),0,280,.2,0);
+ reveal(hero.querySelector('.home-brand-semester'),170,340,.2,0);
+ const panels=[...main.querySelectorAll('.home-day-panel')];
+ for(const [i,panel] of panels.entries())reveal(panel,210+(small?i*65:0),base,.18);
+ for(const [i,el] of [...main.querySelectorAll('.home-class-block')].entries())reveal(el,295+Math.min(i,5)*34,300,.45,2);
+ for(const el of main.querySelectorAll('.home-reading-row'))reveal(el,330,300,.45,0);
+ const heading=courses.querySelector('.course-intro');
+ const courseStart=panels.length?410:250;
+ reveal(heading,courseStart,300,.2,0);
  const cards=[...courses.querySelectorAll('.course-card')];
- for(const [i,el] of cards.entries()){
-  animate(el,[{opacity:.7,translate:'0 '+rise+'px'},{opacity:1,translate:'0 0'}],{duration:base,delay:small?0:Math.min(i,7)*30});
- }
- for(const [i,el] of [...main.querySelectorAll('.home-class-block')].entries())animate(el,[{opacity:.7,translate:'0 2px'},{opacity:1,translate:'0 0'}],{duration:base,delay:small?0:Math.min(i,5)*30});
- for(const el of main.querySelectorAll('.home-reading-row'))animate(el,[{opacity:.7},{opacity:1}],{duration:base});
- for(const el of main.querySelectorAll('#homeCourses .course-progress-track>span,.progressline>div'))animate(el,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:motion().duration('panel')});
- for(const el of main.querySelectorAll('#homeCourses .course-progress-label strong,.statline strong'))animate(el,[{opacity:.65,translate:'0 2px'},{opacity:1,translate:'0 0'}],{duration:base});
+ const rows=[...new Set(cards.map(el=>Math.round(el.getBoundingClientRect().top)))].sort((a,b)=>a-b);
+ for(const el of cards){const row=rows.indexOf(Math.round(el.getBoundingClientRect().top));reveal(el,courseStart+65+Math.min(Math.max(row,0),5)*65,base,.15)}
+ reveal(main.querySelector('.home-privacy'),courseStart+180,300,.25,0);
 }
 function queue(){if(!pending)pending=requestAnimationFrame(refresh)}
 new MutationObserver(queue).observe(main,{childList:true});
