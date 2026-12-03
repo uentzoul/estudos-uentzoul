@@ -1710,7 +1710,7 @@ test('Templates ficam exclusivamente dentro do editor de apresentações',()=>{
  assert.doesNotMatch(library,/new-canva|Modelos do Canva/);
  assert.match(source,/cvDesignTab==='canva'\)\{ptDriveRender\(root\)/);
  assert.match(source,/data-pt-mode="drive"/);
- assert.match(source,/loading="lazy"/);
+ assert.match(source,/loading="eager"/); // Twelve covers per page are decoded immediately; avoids hidden lazy-loading deadlock.
  const catalog=JSON.parse(source.match(/const ptDriveCatalog=(\[[^\n]+\]);/)[1]);
  assert.equal(catalog.length,385);
  assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length);
