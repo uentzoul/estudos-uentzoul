@@ -538,8 +538,8 @@ html[data-theme="dark"] .nb-stage.nb-double:before{background:linear-gradient(90
 .nb-shelf-heading h2{font-size:clamp(24px,3vw,31px);font-weight:850;line-height:1.2;
  letter-spacing:-.7px;color:#39324d;margin:5px 0 7px}
 .nb-shelf-heading p{font-size:13px;color:#7e768b;margin:0}
-.nb-shelf-grid{max-width:1070px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:clamp(18px,3vw,38px);align-items:start;justify-items:center}
+.nb-shelf-grid{max-width:1070px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:clamp(14px,2vw,26px);align-items:start;justify-items:center}
 .nb-shelf-book{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:11px;
  width:100%;max-width:310px;padding:16px 15px 18px;background:#ffffffbc;
  border:1px solid #e5deed;border-radius:17px;
