@@ -324,7 +324,7 @@ function reader(){
  '</section>';
 }
 function render(){
- if(!allowed())return '<section class="panel"><h2>Acesso acadêmico necessário</h2><button type="button" data-account-action="'+(window.uentzoulAIAuth?.user?.()?'link-azure':'oauth-azure')+'" data-academic-connect>Vincular Outlook institucional</button><p id="academicAccessStatus" role="status"></p></section>';
+ if(!allowed())return '<section class="panel"><h2>Vincule seu e-mail acadêmico da PUCRS</h2><p>Vincule seu e-mail @edu.pucrs.br uma única vez à sua conta da PsicoTeca para liberar os materiais enquanto ela permanecer vinculada. Continue usando seu login habitual; não é necessário entrar com Outlook.</p><button type="button" data-account-action="'+(window.uentzoulAIAuth?.user?.()?'link-azure':'open')+'" data-academic-connect>'+(window.uentzoulAIAuth?.user?.()?'Vincular e-mail acadêmico':'Entrar ou criar conta na PsicoTeca')+'</button><p id="academicAccessStatus" role="status"></p></section>';
  if(lastUserId!==user()){lastUserId=user();closeBook(true);activeShelf='home';query='';}
  if(activeShelf==='audio')activeShelf='home';
  if(activeShelf==='upload'&&!isAdmin())activeShelf='home';
