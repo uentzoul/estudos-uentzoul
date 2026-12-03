@@ -418,6 +418,16 @@ html[data-theme=dark] .cv-studio{--deck-canvas:#171622}
 .cv-studio .cv-position svg{width:17px;height:17px}
 @media(max-width:700px){.cv-context{padding:5px 7px;min-height:52px}.cv-studio .deck-ribbon,.cv-studio .cv-position{height:42px;min-height:42px;max-height:42px}.cv-studio .deck-ribbon .cv-tbicon{min-width:36px;width:36px}.cv-studio .cv-position{font-size:12px;padding:5px 7px}.cv-studio .deck-ribbon{touch-action:pan-x}}
 
+
+/* Motion 04: workspace only, existing tools and artwork retained. */
+html[data-ws-motion="enabled"] .ws-studio .ws-tool .more>span{transition:translate 180ms cubic-bezier(.2,.8,.2,1)}
+html[data-ws-motion="enabled"] .ws-studio .ws-tool:focus-visible .more>span{translate:2px -2px}
+@media(hover:hover) and (pointer:fine){html[data-ws-motion="enabled"] .ws-studio .ws-tool:hover .more>span{translate:2px -2px}}
+.ws-studio .ws-tool:focus-visible{outline:2px solid var(--ws-hue,var(--accent));outline-offset:3px}
+html[data-ws-motion="disabled"] .workspace-hub.ws-studio .ws-tool,html[data-ws-motion="disabled"] .ws-tool-art{transition:none!important;transform:none!important}
+@media(max-width:760px){.workspace-hub.ws-studio .ws-tool:hover,.ws-tool:hover .ws-tool-art{transform:none}}
+@media(prefers-reduced-motion:reduce){.workspace-hub.ws-studio .ws-tool,.ws-tool-art,.ws-tool .more>span{animation:none!important;transition:none!important;transform:none!important;translate:none!important}}
+
 </style></head><body><main id="app"></main><dialog id="dialog" class="dialog"></dialog><input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden><input type="file" id="importFile" accept=".psico,.json" hidden>
 <script>
 (()=>{'use strict';
@@ -989,5 +999,85 @@ window.addEventListener('resize',()=>{if($('deckStudio'))deckZoomApply();if($('v
 window.addEventListener('pagehide',()=>{if(active){flush();if(active._cloud&&(active._dirty||active._saving||active._conflict))wsBackup(active,active._conflict?'rascunho em conflito':'rascunho de recuperação')}});window.addEventListener('blur',()=>{if(active)flush()});try{host()?.addEventListener('uentzoul:auth',syncAccount);new MutationObserver(syncTheme).observe(host().document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(_){}setInterval(syncAccount,1500);load();const reloadRoute=wsReloadRoute();if(reloadRoute)wsRestoreReload(reloadRoute);else if(window.history.state?.workspaceRoute)applyWorkspaceRoute(window.history.state.workspaceRoute);else home();
 // Reveal the parent iframe only after the themed workspace has been rendered.
 try{const frame=window.frameElement;if(frame?.id==='psicoWorkspaceFrame'){frame.dataset.workspaceReady='true'}}catch(_){}
+})();
+</script><script id="pm-workspace-motion">
+/* Motion 04 — A2/E2/T2/F2; ESP-01–05. Decorative only, no writes or delayed navigation. */
+(function(){
+'use strict';
+const root=document.documentElement,app=document.getElementById('app');
+if(!app||window.PsicoWorkspaceMotion)return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width:760px)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
+let parentRoot=null;try{if(parent!==window)parentRoot=parent.document.documentElement}catch(_){}
+let active=new Set(),toolAnimations=new WeakMap(),pending=0,lastRoute='',lastDialog=null;
+const ease='cubic-bezier(.2,.8,.2,1)';
+function allowed(){if(reduced.matches)return false;try{const p=parentRoot?.dataset.psMotion||localStorage.getItem('psicoteca-motion-v1');return p!=='off'&&p!=='minimal'}catch(_){return true}}
+function sync(){root.dataset.wsMotion=allowed()?'enabled':'disabled';if(!allowed())cancel()}
+function cancel(){for(const a of active)a.cancel();active.clear();toolAnimations=new WeakMap()}
+function play(el,frames,duration=240,delay=0,group=null){if(!el||!allowed()||document.hidden||typeof el.animate!=='function')return;const a=el.animate(frames,{duration:mobile.matches?Math.min(duration,240):duration,delay:mobile.matches?0:delay,easing:ease});active.add(a);if(group)group.add(a);const done=()=>{active.delete(a);group?.delete(a)};a.addEventListener('finish',done,{once:true});a.addEventListener('cancel',done,{once:true})}
+function draw(el,duration,delay,group){if(!el||typeof el.getTotalLength!=='function')return;const length=el.getTotalLength();if(!(length>0))return;play(el,[{strokeDasharray:length+' '+length,strokeDashoffset:length,opacity:.45},{strokeDasharray:length+' '+length,strokeDashoffset:0,opacity:1}],duration,delay,group)}
+function signature(card){
+ if(!allowed()||mobile.matches||!card?.isConnected)return;
+ for(const a of toolAnimations.get(card)||[])a.cancel();
+ const group=new Set();toolAnimations.set(card,group);
+ const art=card.querySelector('.ws-tool-art svg');if(!art)return;
+ const one=s=>art.querySelector(s),all=s=>[...art.querySelectorAll(s)];
+ const shift=(el,x,y,d,delay=0)=>play(el,[{translate:'0 0'},{translate:x+'px '+y+'px',offset:.5},{translate:'0 0'}],d,delay,group);
+ const pulse=(el,d,delay=0)=>play(el,[{opacity:.55},{opacity:1,offset:.6},{opacity:1}],d,delay,group);
+ if(card.classList.contains('ws-notebook')){
+  shift(one('.ws-art-back'),5,-3,450);shift(one('.ws-art-mark'),-5,4,450);pulse(one('.ws-art-line'),450);
+ }else if(card.classList.contains('ws-focus')){
+  const hand=one('path[d^="M124 42"]');if(hand)play(hand,[{rotate:'0deg',transformOrigin:'124px 59px'},{rotate:'16deg',transformOrigin:'124px 59px',offset:.65},{rotate:'0deg',transformOrigin:'124px 59px'}],650,0,group);
+  pulse(one('path[d^="M124 25"]'),650);const wave=one('path[d^="M19 89"]');if(wave)play(wave,[{scale:'1 .8',transformOrigin:'center',transformBox:'fill-box'},{scale:'1 1.12',transformOrigin:'center',transformBox:'fill-box',offset:.55},{scale:'1 1',transformOrigin:'center',transformBox:'fill-box'}],600,0,group);
+ }else if(card.classList.contains('ws-mind')){
+  draw(one('.ws-art-stroke'),650,0,group);
+  all('rect').slice(0,4).forEach((el,i)=>{const x=i%2?3:-3,y=i<2?-2:2;play(el,[{translate:(-x)+'px '+(-y)+'px',opacity:.65},{translate:x+'px '+y+'px',opacity:1,offset:.7},{translate:'0 0',opacity:1}],550,Math.min(i,3)*25,group)});
+ }else if(card.classList.contains('ws-doc')){
+  shift(one('.ws-art-back'),6,0,550);draw(one('.ws-art-line'),520,40,group);draw(one('.ws-art-stroke'),420,0,group);
+ }else if(card.classList.contains('ws-deck')){
+  shift(one('rect.ws-art-back'),6,0,600);
+  all('rect').slice(-3).forEach((el,i)=>play(el,[{scale:'1 .72',transformOrigin:'center bottom',transformBox:'fill-box'},{scale:'1 1',transformOrigin:'center bottom',transformBox:'fill-box'}],520,i*35,group));
+ }
+}
+function current(){
+ const r=history.state?.workspaceRoute;
+ const node=app.firstElementChild;if(!node)return '';
+ if(node.matches('.ws-studio'))return 'home';
+ if(node.matches('.tool-library'))return 'library:'+node.dataset.kind;
+ if(node.id==='verso'||node.id==='deckStudio')return 'editor:'+node.id+':'+(r?.id||location.hash);
+ if(node.id==='psicoFocusFrame'||node.id==='psicoMindmapFrame')return node.id;
+ return '';
+}
+function refresh(){
+ pending=0;const key=current();if(!key)return;
+ if(key!==lastRoute){
+  cancel();lastRoute=key;
+  if(key==='home'){
+   const heading=app.querySelector('.ws-studio-intro');play(heading,[{opacity:.8,translate:'0 3px'},{opacity:1,translate:'0 0'}],240);
+   play(heading?.querySelector('h1>span'),[{opacity:.35},{opacity:1}],240);
+   if(!mobile.matches){for(const [i,p] of [...app.querySelectorAll('.ws-studio-signature svg path:not([stroke-dasharray])')].entries())draw(p,450,i*40)}
+   [...app.querySelectorAll('.ws-tool')].forEach((card,i)=>play(card,[{opacity:.75,translate:'0 '+(mobile.matches?2:5)+'px'},{opacity:1,translate:'0 0'}],240,i*40));
+  }else if(key.startsWith('library:')){
+   play(app.querySelector('.library-brand'),[{opacity:.82,translate:'0 3px'},{opacity:1,translate:'0 0'}],240);
+  }else if(key.startsWith('editor:')){
+   play(app.querySelector('.v-wordmark,.deck-header .cv-home'),[{opacity:.8},{opacity:1}],220);
+  }else{
+   play(app.firstElementChild,[{opacity:.92},{opacity:1}],220);
+  }
+ }
+ const dialog=document.getElementById('dialog');
+ if(dialog?.open&&lastDialog!==dialog){lastDialog=dialog;play(dialog,[{opacity:.85,translate:'0 3px'},{opacity:1,translate:'0 0'}],220)}
+ else if(!dialog?.open)lastDialog=null;
+}
+function queue(){if(!pending)pending=requestAnimationFrame(refresh)}
+app.addEventListener('pointerover',e=>{if(!fine.matches)return;const card=e.target.closest?.('.ws-tool');if(card&&!card.contains(e.relatedTarget))signature(card)});
+app.addEventListener('focusin',e=>{const card=e.target.closest?.('.ws-tool');if(card&&card.matches(':focus-visible'))signature(card)});
+app.addEventListener('pointerdown',e=>{if(e.target.closest?.('.ws-tool'))cancel()},{passive:true});
+new MutationObserver(queue).observe(app,{childList:true});
+const dialog=document.getElementById('dialog');if(dialog)new MutationObserver(queue).observe(dialog,{attributes:true,attributeFilter:['open']});
+if(parentRoot)new MutationObserver(sync).observe(parentRoot,{attributes:true,attributeFilter:['data-ps-motion']});
+reduced.addEventListener?.('change',sync);mobile.addEventListener?.('change',cancel);
+window.addEventListener('storage',e=>{if(e.key==='psicoteca-motion-v1'||e.key===null)sync()});
+window.addEventListener('pagehide',cancel);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
+window.PsicoWorkspaceMotion=Object.freeze({cancel,refresh:queue});sync();queue();
 })();
 </script></body></html>
