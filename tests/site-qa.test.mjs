@@ -1925,3 +1925,15 @@ test('Templates aceitam binário retornado pelo cliente Supabase de outro iframe
  const fn=vm.runInNewContext(block+';ptDriveBlob',{Blob,Uint8Array,wsClient:()=>({functions:{invoke:async()=>({data:foreignBlob,error:null})}})});
  const result=await fn('example','thumbnail');assert.equal(result.type,'image/png');assert.equal(result.size,8);
 });
+
+
+test('Importador PPTX recupera imagens de preenchimento e grupos Canva',()=>{
+ const source=read('meu-espaco.html');
+ const start=source.indexOf('function ptMatrixMul('),end=source.indexOf('async function ptConvert(',start);
+ const api=vm.runInNewContext(source.slice(start,end)+';({ptMatrixMul,ptTranslate,ptScale,ptBounds})',{});
+ const m=api.ptMatrixMul(api.ptTranslate(20,10),api.ptScale(2,2));
+ const b=api.ptBounds(m,20,15,100,100);assert.equal(b.x,20);assert.equal(b.y,10);assert.equal(b.w,40);assert.equal(b.h,30);
+ const c=api.ptBounds(api.ptTranslate(-10,0),30,20,100,100);assert.equal(c.x,0);assert.equal(c.w,20);
+ const converter=source.slice(end,source.indexOf('function ptApply(',end));
+ assert.match(converter,/ptKid\(prop,'blipFill'\)/);assert.match(converter,/await walk\(node,ptMatrixMul/);assert.match(converter,/ctx.drawImage/);assert.match(converter,/toDataURL\('image\/webp'/);assert.doesNotMatch(converter,/850000|1700000/);
+});
