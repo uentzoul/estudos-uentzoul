@@ -2811,6 +2811,11 @@ html[data-pm-route="home"] #homeCourses .course-progress-track>span,html[data-pm
 .pm-home-now span{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:750;color:var(--blue);background:var(--bg);padding:0 3px;font-variant-numeric:tabular-nums}
 .home-class-block.pm-home-current{box-shadow:inset 0 0 0 1px var(--class-color)}
 @media(prefers-reduced-motion:reduce){#homeCourses .course-card,#homeCourses .course-cover{transition:none!important}}
+/* Prevent a flash of already-visible home sections before the coordinated entrance. */
+html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .home-brand-pending :is(.home-brand-page,.home-brand-semester),
+html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .home-brand-pending ~ :is(.home-daily,#homeCourses,.home-privacy){animation:psicoHomeEntranceFallback 240ms 1300ms both}
+@keyframes psicoHomeEntranceFallback{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){html .home-brand-pending :is(.home-brand-page,.home-brand-semester),html .home-brand-pending ~ :is(.home-daily,#homeCourses,.home-privacy){animation:none!important}}
 </style>
 
 <style id="psicoteca-home-compact">
@@ -9401,8 +9406,8 @@ function startVisibleBrand(hero){
     if(!hero.isConnected||document.hidden||!hero.getClientRects().length){if(hero.isConnected&&!document.hidden)queue();return}
     if(!hero.classList.contains('home-brand-pending'))return;
     hero.classList.remove('home-brand-pending');
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)hero.classList.add('home-brand-playing');
-    queue();
+    if(motion()?.enabled()&&!matchMedia('(prefers-reduced-motion: reduce)').matches)hero.classList.add('home-brand-playing');
+    refresh();
    },mobile.matches?90:30);
   });
  });
