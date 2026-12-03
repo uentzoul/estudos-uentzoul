@@ -1366,7 +1366,7 @@ test('Banner inicial exibe PsicoTeca e a marca canônica em todos os semestres',
   assert.match(markup,/<span class="slogan-logo" aria-hidden="true"><svg/);
   assert.match(markup,/<h1 class="slogan-title" aria-label="PsicoTeca">/);
   assert.ok(markup.includes('M9 5H32C47 5 56 14 56 28C56 42 46 49 32 49H20V59H9Z M21 39C21 31 21 24 25 20C30 15 38 16 44 12V34C35 33 26 35 21 39Z M21 43C27 37 35 35 44 37V40C35 39 27 40 21 43Z'),'mesmo desenho do cabeçalho');
-  const letters=[...markup.matchAll(/<span style="--home-letter:\d+">([^<]+)<\/span>/g)].map(x=>x[1]).join('');
+  const letters=[...markup.matchAll(/<span style="--home-letter:\d+;--home-letter-delay:\d+ms">([^<]+)<\/span>/g)].map(x=>x[1]).join('');
   assert.equal(letters,'PsicoTeca');
   assert.ok(markup.includes(semester));
  }
@@ -2095,6 +2095,8 @@ test('Início compacto usa a mesma marca animada em todos os semestres e mantém
  assert.match(first,/home-brand-pending/);
  assert.match(next,/home-brand-pending/);
  assert.match(html,/function startVisibleBrand\(hero\)/);
+ assert.match(html,/mobile\.matches\?180:50/);
+ assert.match(html,/animation-delay:var\(--home-letter-delay,\.48s\)/);
  assert.match(html,/root\.classList\.contains\('app-ready'\)/);
  assert.match(html,/for\(const node of Array\.from\(main\.childNodes\)\)if\(node!==old\)node\.remove\(\)/);
  assert.equal((first.match(/style="--home-letter:/g)||[]).length,9);
