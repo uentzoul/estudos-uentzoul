@@ -1935,7 +1935,7 @@ test('Importador PPTX recupera imagens de preenchimento e grupos Canva',()=>{
  const b=api.ptBounds(m,20,15,100,100);assert.equal(b.x,20);assert.equal(b.y,10);assert.equal(b.w,40);assert.equal(b.h,30);
  const c=api.ptBounds(api.ptTranslate(-10,0),30,20,100,100);assert.equal(c.x,0);assert.equal(c.w,20);
  const converter=source.slice(end,source.indexOf('function ptApply(',end));
- assert.match(converter,/ptKid\(prop,'blipFill'\)/);assert.match(converter,/await walk\(node,ptMatrixMul/);assert.match(converter,/ctx.drawImage/);assert.match(converter,/toDataURL\('image\/webp'/);assert.doesNotMatch(converter,/850000|1700000/);
+ assert.match(converter,/ptKid\(prop,'blipFill'\)/);assert.match(converter,/await walk\(node,ptMatrixMul/);assert.match(converter,/ctx.drawImage/);assert.match(converter,/toDataURL\('image\/png'/);assert.doesNotMatch(converter,/850000|1700000/);
 });
 
 
@@ -1968,9 +1968,21 @@ test('PPTX preserva recortes negativos e proporções de imagens Canva',()=>{
 test('Importação HD mantém resolução independente da quantidade de imagens e armazenamento local ampliado',()=>{
  const source=read('meu-espaco.html');
  const converter=source.slice(source.indexOf('async function ptConvert('),source.indexOf('function ptApply('));
- assert.match(converter,/renderWidth=3840/);assert.match(converter,/imageSmoothingQuality='high'/);assert.match(converter,/toDataURL\('image\/webp',\.96\)/);assert.doesNotMatch(converter,/perImage|pixels<=200|imageCount/);
+ assert.match(converter,/renderWidth=3840/);assert.match(converter,/imageSmoothingQuality='high'/);assert.match(converter,/toDataURL\('image\/png'\)/);assert.doesNotMatch(converter,/perImage|pixels<=200|imageCount/);
  assert.match(source,/indexedDB\.open\('psicoteca-workspace-hd',1\)/);
  assert.match(source,/tx\.oncomplete=resolve/);
  assert.match(source,/await wsDiskWrites\.get\(k\)/);
  assert.match(source,/initialLoad\.then\(restoreInitial\)/);
+});
+
+
+test('Miniaturas Canva permanecem carregadas após aplicar um modelo e vetores são priorizados',()=>{
+ const source=read('meu-espaco.html');
+ assert.match(source,/ptThumbCache=new Map\(\)/);
+ assert.match(source,/attempt<3/);
+ assert.match(source,/await img\.decode\(\)/);
+ assert.match(source,/ptDesc\(blip,'svgBlip'\)/);
+ assert.match(source,/vector\?await picture\(vector\.path\)/);
+ assert.match(source,/data=canvas\.toDataURL\('image\/png'\)/);
+ assert.doesNotMatch(source.slice(source.indexOf('async function ptUseDrive('),source.indexOf('const ptPerPage=')),/cvDesignRender\(\)/);
 });
