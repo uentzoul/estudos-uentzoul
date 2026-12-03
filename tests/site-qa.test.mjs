@@ -1951,3 +1951,15 @@ test('Importador PPTX lê fontes incorporadas EOT e respeita flags de incorpora�
  assert.match(source,/new FontFace\(key,sf.buffer\)/);
  assert.match(source,/letter-spacing/);assert.match(source,/background-image:linear-gradient/);assert.match(source,/ptFitText\(html,textBounds/);
 });
+
+
+test('PPTX preserva recortes negativos e proporções de imagens Canva',()=>{
+ const source=read('meu-espaco.html'),start=source.indexOf('function ptImageRect('),end=source.indexOf('async function ptConvert(',start);
+ const rect=vm.runInNewContext(source.slice(start,end)+';ptImageRect',{});
+ const r=rect(100,100,150,100,{}, {l:-53625,r:-72731,b:-51041});
+ assert.ok(Math.abs(r[6]/r[7]-1.5)<.005);assert.ok(Math.abs(r[4]+53.625)<.001);assert.ok(Math.abs(r[7]-151.041)<.001);
+ const portrait=rect(82,100,67,100,{}, {t:-11564,b:-11564});
+ assert.ok(Math.abs(portrait[6]/portrait[7]-.67)<.01);
+ assert.deepEqual(Array.from(rect(100,50,200,100,{},{})),[0,0,200,100,0,0,100,50]);
+ assert.match(source,/ctx.globalAlpha=alpha/);assert.match(source,/slideHTML\(slide,false,true\)/);
+});
