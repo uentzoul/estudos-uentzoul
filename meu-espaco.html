@@ -428,6 +428,19 @@ html[data-ws-motion="disabled"] .workspace-hub.ws-studio .ws-tool,html[data-ws-m
 @media(max-width:760px){.workspace-hub.ws-studio .ws-tool:hover,.ws-tool:hover .ws-tool-art{transform:none}}
 @media(prefers-reduced-motion:reduce){.workspace-hub.ws-studio .ws-tool,.ws-tool-art,.ws-tool .more>span{animation:none!important;transition:none!important;transform:none!important;translate:none!important}}
 
+
+/* Motion 06 — Docs: contextual controls only, never the editable paper. */
+html[data-ws-motion="enabled"] #verso .v-tab:after{transition:opacity 140ms,scale 140ms;transform-origin:center}
+html[data-ws-motion="enabled"] #verso :is(.v-tool,.v-ribbon button,.v-topactions button){transition:background 140ms,color 140ms,border-color 140ms}
+#verso #vContextMotion{position:fixed;z-index:25;display:flex;align-items:center;gap:3px;padding:4px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:9px;box-shadow:0 5px 18px #0002}
+#verso #vContextMotion[hidden]{display:none}
+#vContextMotion button{font-size:13px;min-width:30px;height:30px;border-radius:5px;color:var(--ink)}
+#vContextMotion button[aria-pressed="true"]{background:var(--tint);color:var(--accent)}
+#vContextMotion button:focus-visible{outline:2px solid var(--accent)}
+#verso .v-save[data-state="pending"]>span:first-child{opacity:.5}
+@media(max-width:760px),print{#verso #vContextMotion{display:none!important}}
+@media(prefers-reduced-motion:reduce){#verso .v-tab:after,#verso .v-ribbon button{transition:none!important}}
+
 </style></head><body><main id="app"></main><dialog id="dialog" class="dialog"></dialog><input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden><input type="file" id="importFile" accept=".psico,.json" hidden>
 <script>
 (()=>{'use strict';
@@ -1079,5 +1092,67 @@ reduced.addEventListener?.('change',sync);mobile.addEventListener?.('change',can
 window.addEventListener('storage',e=>{if(e.key==='psicoteca-motion-v1'||e.key===null)sync()});
 window.addEventListener('pagehide',cancel);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
 window.PsicoWorkspaceMotion=Object.freeze({cancel,refresh:queue});sync();queue();
+})();
+</script><script>
+/* Motion 06 — Docs controls; uses existing formatting and selection commands. */
+(function(){
+'use strict';
+const app=document.getElementById('app'),root=document.documentElement;if(!app)return;
+const small=matchMedia('(max-width:760px)'),fine=matchMedia('(pointer:fine)'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let editor=null,observer=null,frame=0,bar=null,range=null,lastSave=null,lastOutline=false,seen=new WeakSet(),running=new Set();
+const allowed=()=>root.dataset.wsMotion==='enabled'&&!reduce.matches&&!document.hidden;
+function cancel(){for(const a of running)a.cancel();running.clear()}
+function play(el,frames,d=180){if(!el||!allowed()||!el.animate||!el.getClientRects().length)return;const a=el.animate(frames,{duration:d,easing:'cubic-bezier(.2,.8,.2,1)'});running.add(a);const end=()=>running.delete(a);a.addEventListener('finish',end,{once:true});a.addEventListener('cancel',end,{once:true})}
+function hide(){if(bar)bar.hidden=true;range=null}
+function attach(){
+ const current=document.getElementById('verso');
+ if(current===editor)return;
+ observer?.disconnect();cancel();hide();editor=current;bar=null;lastSave=null;lastOutline=false;seen=new WeakSet();
+ if(!editor)return;
+ bar=document.createElement('div');bar.id='vContextMotion';bar.hidden=true;bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Formatação rápida da seleção');
+ for(const [cmd,label,glyph] of [['bold','Negrito','N'],['italic','Itálico','I'],['underline','Sublinhado','S']]){
+  const b=document.createElement('button');b.type='button';b.dataset.quickCmd=cmd;b.textContent=glyph;b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed','false');
+  b.addEventListener('pointerdown',e=>e.preventDefault());
+  b.addEventListener('click',()=>{
+   if(!range?.commonAncestorContainer.isConnected)return;
+   const sel=getSelection(),page=document.getElementById('page');
+   page.focus({preventScroll:true});sel.removeAllRanges();sel.addRange(range);
+   const original=editor.querySelector('#vRibbon [data-cmd="'+cmd+'"]')||editor.querySelector('[data-cmd="'+cmd+'"]');
+   if(original&&!original.disabled){original.click();queueSelection()}
+  });bar.append(b);
+ }
+ editor.append(bar);
+ observer=new MutationObserver(records=>{if(records.some(r=>r.type==='attributes'||[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.('#vMenu,#vFind')||n.querySelector?.('#vMenu,#vFind')))))refresh()});
+ observer.observe(editor,{childList:true,subtree:true,attributes:true,attributeFilter:['data-state','class']});
+ refresh();
+}
+function refresh(){
+ if(!editor?.isConnected)return;
+ for(const el of editor.querySelectorAll('#vMenu,#vFind'))if(!seen.has(el)){seen.add(el);play(el,[{opacity:.8,translate:'0 -3px'},{opacity:1,translate:'0 0'}])}
+ const outline=editor.querySelector('.v-outline'),open=!!outline?.getClientRects().length;
+ if(open&&!lastOutline)play(outline,[{opacity:.75,translate:'-4px 0'},{opacity:1,translate:'0 0'}],200);lastOutline=open;
+ const status=editor.querySelector('.v-save'),state=status?.dataset.state;
+ if(state&&lastSave&&state!==lastSave)play(status.firstElementChild,[{opacity:.5,scale:'.9'},{opacity:1,scale:'1'}],160);
+ lastSave=state||null;
+}
+function updateSelection(){
+ frame=0;if(!editor?.isConnected||!bar||small.matches||!fine.matches||editor.classList.contains('v-focus')||document.getElementById('dialog')?.open){hide();return}
+ const page=document.getElementById('page'),sel=getSelection();
+ if(!page||!sel?.rangeCount||sel.isCollapsed){hide();return}
+ const r=sel.getRangeAt(0);if(!page.contains(r.commonAncestorContainer)||!sel.toString().trim()){hide();return}
+ const rect=r.getBoundingClientRect(),desk=editor.querySelector('.v-desk')?.getBoundingClientRect();
+ if(!rect.width||!desk||rect.bottom<desk.top||rect.top>desk.bottom){hide();return}
+ range=r.cloneRange();const was=bar.hidden;bar.hidden=false;
+ bar.style.left=Math.max(8,Math.min(innerWidth-bar.offsetWidth-8,rect.left+(rect.width-bar.offsetWidth)/2))+'px';
+ bar.style.top=Math.min(innerHeight-bar.offsetHeight-8,Math.max(desk.top+4,rect.top-bar.offsetHeight-8))+'px';
+ for(const b of bar.children)try{b.setAttribute('aria-pressed',String(document.queryCommandState(b.dataset.quickCmd)))}catch(_){}
+ if(was)play(bar,[{opacity:.7},{opacity:1}],140);
+}
+function queueSelection(){if(!frame)frame=requestAnimationFrame(updateSelection)}
+new MutationObserver(attach).observe(app,{childList:true});
+new MutationObserver(()=>{if(!allowed())cancel()}).observe(root,{attributes:true,attributeFilter:['data-ws-motion']});
+document.addEventListener('selectionchange',queueSelection);document.addEventListener('scroll',hide,true);window.addEventListener('resize',hide);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});window.addEventListener('pagehide',cancel);
+attach();
 })();
 </script></body></html>
