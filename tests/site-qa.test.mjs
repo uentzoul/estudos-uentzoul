@@ -1963,3 +1963,14 @@ test('PPTX preserva recortes negativos e proporções de imagens Canva',()=>{
  assert.deepEqual(Array.from(rect(100,50,200,100,{},{})),[0,0,200,100,0,0,100,50]);
  assert.match(source,/ctx.globalAlpha=alpha/);assert.match(source,/slideHTML\(slide,false,true\)/);
 });
+
+
+test('Importação HD mantém resolução independente da quantidade de imagens e armazenamento local ampliado',()=>{
+ const source=read('meu-espaco.html');
+ const converter=source.slice(source.indexOf('async function ptConvert('),source.indexOf('function ptApply('));
+ assert.match(converter,/renderWidth=3840/);assert.match(converter,/imageSmoothingQuality='high'/);assert.match(converter,/toDataURL\('image\/webp',\.96\)/);assert.doesNotMatch(converter,/perImage|pixels<=200|imageCount/);
+ assert.match(source,/indexedDB\.open\('psicoteca-workspace-hd',1\)/);
+ assert.match(source,/tx\.oncomplete=resolve/);
+ assert.match(source,/await wsDiskWrites\.get\(k\)/);
+ assert.match(source,/initialLoad\.then\(restoreInitial\)/);
+});
