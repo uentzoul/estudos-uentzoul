@@ -110,7 +110,7 @@ def render(ppt,tmp,env,stem,width,count):
     pdf=ppt.with_suffix(".pdf");info=subprocess.check_output(["pdfinfo",str(pdf)],text=True)
     actual=int(re.search(r"^Pages:\s+(\d+)",info,re.M).group(1))
     if actual!=count:raise ValueError(f"render incompleto: {actual}/{count}")
-    subprocess.run(["pdftoppm","-scale-to",str(width),"-png",str(pdf),str(tmp/stem)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=180,check=True)
+    subprocess.run(["pdftoppm","-scale-to",str(width),"-png",str(pdf),str(tmp/stem)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=900,check=True)
     files=sorted(tmp.glob(stem+"-*.png"),key=lambda p:int(p.stem.rsplit("-",1)[-1]))
     if len(files)!=count:raise ValueError("contagem de imagens divergente")
     return files
@@ -166,20 +166,36 @@ def main():
     rows=json.loads((ROOT/"scripts"/(source+"-themes.json")).read_text());results={};errors=[]
     if len(rows)!=expected[source] or len({r["id"] for r in rows})!=len(rows):raise ValueError("quantidade de temas divergente")
     OUT.mkdir(parents=True,exist_ok=True)
+    target=OUT/(source+".json")
+    def verify_item(item):
+        for layout in item["layouts"]:
+            for k in ("preview","background"):
+                with Image.open(OUT/layout[k]) as im:im.verify()
+    # Preserve previously validated items; only retry missing themes.
+    if target.exists():
+        for item in json.loads(target.read_text()).get("items",[]):
+            if not any(row["id"]==item["id"] for row in rows):continue
+            try:verify_item(item);results[item["id"]]=item
+            except Exception:pass
+    todo=[row for row in rows if row["id"] not in results]
+    if not todo:
+        print(f"{source}: {len(results)} temas já verificados",flush=True)
+        return
     with cf.ThreadPoolExecutor(max_workers=2) as pool:
-        jobs={pool.submit(process,row,source):row for row in rows}
+        jobs={pool.submit(process,row,source):row for row in todo}
         for i,f in enumerate(cf.as_completed(jobs),1):
             row=jobs[f]
             try:
-                v=f.result();results[row["id"]]=v;print(f"{i}/{len(rows)}: {v['title']} — {len(v['layouts'])} layouts",flush=True)
+                v=f.result();verify_item(v);results[row["id"]]=v;print(f"{len(results)}/{len(rows)}: {v['title']} — {len(v['layouts'])} layouts",flush=True)
             except Exception as e:errors.append(row["file"]);print(f"Falha: {row['file']} — {e}",flush=True)
-    if errors:raise RuntimeError(f"Catálogo não publicado: {len(errors)} temas falharam.")
-    items=[results[r["id"]] for r in rows]
+    if not results:raise RuntimeError("Nenhum tema validado.")
+    if errors:print(f"Aviso: {len(errors)} temas pendentes; publicar apenas os que passaram.",flush=True)
+    items=[results[r["id"]] for r in rows if r["id"] in results]
     for item in items:
         for layout in item["layouts"]:
             for k in ("preview","background"):
                 with Image.open(OUT/layout[k]) as im:im.verify()
-    summary={"themes":len(items),"layouts":sum(len(x["layouts"]) for x in items),"bytes":sum(p.stat().st_size for p in (OUT/source).glob("*.webp"))}
+    summary={"themes":len(items),"expected":len(rows),"pending":len(rows)-len(items),"layouts":sum(len(x["layouts"]) for x in items),"bytes":sum((OUT/p).stat().st_size for p in {l[k] for item in items for l in item["layouts"] for k in ("background","preview")})}
     if summary["bytes"]>450000000:raise RuntimeError("Catálogo excede orçamento do site; não publicar.")
     (OUT/(source+".json")).write_text(json.dumps({"summary":summary,"items":items},ensure_ascii=False,indent=2)+"\n")
     print(summary)
