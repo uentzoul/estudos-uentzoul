@@ -1393,7 +1393,8 @@ test('Início usa períodos originais, sem juntar aulas consecutivas, e abre cap
  assert.equal(dailyCtx.homeRenderedDate,'2026-12-01');
 
  assert.doesNotMatch(html,/<div class="hero-status"><span>Progresso do semestre/);
- assert.match(html,/Meu progresso/);
+ const home=html.slice(html.indexOf('function renderHome(){'),html.indexOf('const DIFFICULTY_STEPS='));
+ assert.doesNotMatch(home,/Meu progresso|Agenda de avaliações/);
  assert.match(html,/document\.documentElement\.dataset\.pmRoute=current\.page/);
  assert.match(html,/html:not\(\[data-pm-route="messages"\]\) #profileSidebar/);
  assert.match(html,/go\('books'\);\s*void window\.PSICO_BOOK_LIBRARY\.openChapter\(item\.book,item\.chapter\)/);
@@ -2074,4 +2075,23 @@ test('Permissões de arquivos compartilhados impedem edição por leitor ou ante
  assert.match(notifications,/rpc\('psico_redeem_workspace_link'/);
  assert.match(notifications,/rpc\('uentzoul_is_admin'/);
  assert.doesNotThrow(()=>new vm.Script(notifications));
+});
+
+test('Início compacto usa a mesma marca animada em todos os semestres e mantém somente a rotina e as disciplinas',()=>{
+ const start=html.indexOf('let homeBrandPlayed=false;'),end=html.indexOf('function renderHome(){',start);
+ assert.ok(start>=0&&end>start);
+ const ctx={window:{},esc:x=>String(x),semester:'2026/2'};
+ const brand=vm.runInNewContext(html.slice(start,end)+';renderHomeBrand',ctx);
+ const first=brand(),next=brand();
+ assert.match(first,/home-brand-playing/);
+ assert.doesNotMatch(next,/home-brand-playing/);
+ assert.equal((first.match(/style="--home-letter:/g)||[]).length,9);
+ assert.match(first,/aria-label="PsicoTeca"/);
+ assert.match(first,/Página inicial/);
+ assert.match(html,/@keyframes psicoBrandTrace/);
+ assert.match(html,/@keyframes psicoBrandLetter/);
+ assert.match(html,/prefers-reduced-motion:reduce/);
+ assert.equal((html.match(/return renderHomeBrand\(\)\+renderHomeToday\(\)\+/g)||[]).length,2);
+ assert.match(html,/#homeCourses \.library-page \.course-card-button \.course-cover\{height:clamp\(54px,9\.4vh,89px\)/);
+ assert.match(html,/#homeCourses \.library-page :is\(\.course-card-desc,\.course-progress-label,\.course-progress-track,\.course-card-footer,\.course-library-note\)\{display:none!important\}/);
 });
