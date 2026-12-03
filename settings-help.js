@@ -197,7 +197,7 @@ function connections(logged){
   const linked=logged&&(identityProviders.includes(key)||window.uentzoulAIAuth?.user?.()?.identities?.some(i=>i.provider===key));
   if(key==='azure'){
    const verified=logged&&window.PSICO_ACADEMIC_ACCESS?.verified?.();
-   return row('Conta acadêmica PUCRS (Microsoft / Outlook)','Use exclusivamente seu e-mail @edu.pucrs.br para liberar livros e materiais acadêmicos. As outras ferramentas não exigem esta conexão.',verified?status('Acesso acadêmico verificado'):linked?status('Conta vinculada · acesso acadêmico não confirmado'):logged&&oauthFlags[key]?button('data-account-action="link-'+key+'"','Vincular conta acadêmica'):status(logged?'Configuração necessária':'Entre para vincular'));
+   return row('Conta acadêmica PUCRS (Microsoft / Outlook)','Vincule seu e-mail @edu.pucrs.br uma única vez à sua conta da PsicoTeca para liberar livros e materiais enquanto ela permanecer vinculada. Não é necessário trocar seu login pelo Outlook. As outras ferramentas não exigem esta conexão.',verified?status('Acesso acadêmico verificado'):linked?status('Conta vinculada · acesso acadêmico não confirmado'):logged&&oauthFlags[key]?button('data-account-action="link-'+key+'"','Vincular conta acadêmica'):status(logged?'Configuração necessária':'Entre para vincular'));
   }
   return row(p.label,'Método de acesso à mesma conta; não concede acesso a arquivos.',linked?status('Vinculado'):logged&&oauthFlags[key]?button('data-account-action="link-'+key+'"','Vincular conta'):status(logged?'Configuração necessária':'Entre para vincular'));
  }).join('');
