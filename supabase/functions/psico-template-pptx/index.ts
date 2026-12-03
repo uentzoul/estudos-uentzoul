@@ -36,6 +36,6 @@ Deno.serve(async req=>{
   const type=(upstream.headers.get('content-type')||'').toLowerCase(),length=Number(upstream.headers.get('content-length')||0),max=kind==='thumbnail'?2e6:50e6;
   if(!upstream.ok||!upstream.body||length>max||(kind==='thumbnail'?!/^image\/(jpeg|png|webp|gif)(;|$)/.test(type):!(/application\/(octet-stream|zip|vnd\.openxmlformats-officedocument\.presentationml\.presentation)/.test(type)))){await upstream.body?.cancel();return err(503,'Arquivo indisponível. O acesso do servidor ao catálogo precisa estar autorizado.');}
   let total=0;const limited=upstream.body.pipeThrough(new TransformStream<Uint8Array,Uint8Array>({transform(chunk,controller){total+=chunk.byteLength;if(total>max)throw Error('Arquivo acima do limite.');controller.enqueue(chunk);}}));
-  return new Response(limited,{headers:{...headers,'Content-Type':kind==='thumbnail'?type:'application/octet-stream','X-Content-Type-Options':'nosniff'}});
+  return new Response(limited,{headers:{...headers,'Content-Type':'application/octet-stream','X-Content-Type-Options':'nosniff'}});
  }catch(_){return err(503,'Não foi possível carregar o modelo.');}
 });
