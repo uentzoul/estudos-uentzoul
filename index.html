@@ -2796,6 +2796,21 @@ html[data-theme="dark"] .library-page .course-grid[data-course-semester="2027/1"
 <script src="psicoteca-motion.js?v=20261203-foundation-1"></script>
 <link rel="stylesheet" href="psicoteca-navigation.css?v=20261203-nav-1">
 <script src="psicoteca-navigation.js?v=20261203-nav-1" defer></script>
+<style id="pm-home-motion-css">
+/* Motion 03 — efeitos exclusivos da página inicial, sem alterar o layout. */
+html[data-pm-route="home"] #homeCourses .course-card{transition:box-shadow var(--pm-tab,240ms),border-color var(--pm-icon,180ms)}
+@media (min-width:761px) and (hover:hover) and (pointer:fine){
+html[data-pm-route="home"] #homeCourses .course-card:hover,html[data-pm-route="home"] #homeCourses .course-card:focus-within{box-shadow:0 6px 20px color-mix(in srgb,var(--course-accent,var(--blue)) 24%,transparent);border-color:var(--course-accent,var(--blue))}
+html[data-pm-route="home"] #homeCourses .course-card-button:hover .course-cover{filter:brightness(1.055)}
+html[data-pm-route="home"] #homeCourses .course-cover{transition:filter var(--pm-icon,180ms)}
+}
+html[data-pm-route="home"] #homeCourses .course-progress-track>span,html[data-pm-route="home"] #main .progressline>div{transform-origin:left center}
+.home-time-plot .pm-home-now{position:absolute;top:21px;bottom:0;left:var(--pm-now);width:2px;background:var(--blue);z-index:3;pointer-events:none;border-radius:2px}
+.pm-home-now::before{content:"";position:absolute;top:-3px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.pm-home-now span{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:750;color:var(--blue);background:var(--bg);padding:0 3px;font-variant-numeric:tabular-nums}
+.home-class-block.pm-home-current{box-shadow:inset 0 0 0 1px var(--class-color)}
+@media(prefers-reduced-motion:reduce){#homeCourses .course-card,#homeCourses .course-cover{transition:none!important}}
+</style>
 </head>
 <body>
 <section id="staticFallback" class="static-fallback" aria-label="Central de Estudos — modo de leitura compatível com celular">
@@ -9188,5 +9203,62 @@ window.addEventListener('message',function(event){
 <script>
 /* Limpeza pontual: descarta apenas os rascunhos locais da funcionalidade descontinuada. */
 (()=>{try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith('psicomoodle_trabalhos_v1_'))localStorage.removeItem(k)}}catch(_){}try{indexedDB?.deleteDatabase?.('psicomoodle_trabalhos_anexos_v1')}catch(_){}})();
+</script>
+<script id="pm-home-motion-js">
+/* Motion 03: C3, E2, L2, H2, B2, Q2; T3 permanece no módulo de navegação. */
+(function(){
+'use strict';
+if(window.PsicoHomeMotion)return;
+const root=document.documentElement,main=document.getElementById('main'),mobile=matchMedia('(max-width:760px)');
+if(!main)return;
+const motion=()=>window.PsicoMotion;
+let last='',pending=0,timer=0,anims=new Set();
+function route(){try{return window.uentzoulCurrentRoute?.()||{page:root.dataset.pmRoute}}catch(_){return {page:root.dataset.pmRoute}}}
+function stop(){for(const a of anims)a.cancel();anims.clear()}
+function animate(el,frames,options){if(!el||!motion()?.enabled()||document.hidden)return;const a=motion().animate(el,frames,options);if(!a)return;anims.add(a);const clean=()=>anims.delete(a);a.addEventListener('finish',clean,{once:true});a.addEventListener('cancel',clean,{once:true})}
+function clock(s){const m=/^(\d{1,2}):(\d{2})$/.exec(s.trim());return m?Number(m[1])*60+Number(m[2]):NaN}
+function updateClock(){
+ const plot=main.querySelector('.home-time-plot');
+ if(!plot||route().page!=='home')return;
+ const ticks=[...plot.querySelectorAll('.home-time-tick time')].map(x=>clock(x.textContent));
+ if(ticks.length<2||!ticks.every(Number.isFinite))return;
+ const p=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+ const h=p.find(x=>x.type==='hour')?.value,m=p.find(x=>x.type==='minute')?.value,now=Number(h)*60+Number(m);
+ const start=ticks[0],end=ticks[ticks.length-1];
+ let marker=plot.querySelector('.pm-home-now');
+ if(now>=start&&now<=end&&end>start){
+  if(!marker){marker=document.createElement('div');marker.className='pm-home-now';const label=document.createElement('span');marker.append(label);plot.append(marker)}
+  marker.style.setProperty('--pm-now',((now-start)/(end-start)*100)+'%');marker.firstChild.textContent='Agora '+h+':'+m;
+ }else marker?.remove();
+ for(const block of plot.querySelectorAll('.home-class-block')){const times=block.querySelector('time')?.textContent.split(/[–—-]/).map(clock)||[];block.classList.toggle('pm-home-current',times.length===2&&now>=times[0]&&now<times[1])}
+}
+function refresh(){
+ pending=0;const r=route();
+ if(r.page!=='home'){last='';stop();clearInterval(timer);timer=0;return}
+ const hero=main.querySelector('.slogan-hero'),courses=main.querySelector('#homeCourses');
+ if(!hero||!courses)return;
+ updateClock();
+ if(main.querySelector('.home-time-plot')){if(!timer)timer=setInterval(updateClock,30000)}else{clearInterval(timer);timer=0}
+ const key='home|'+(r.semester||'');
+ if(last===key)return;last=key;stop();
+ if(!motion()?.enabled())return;
+ const small=mobile.matches,base=motion().duration('tab'),rise=small?2:6;
+ animate(hero.querySelector('.slogan-logo'),[{opacity:.65,transform:'translateY(3px) scale(.97)'},{opacity:1,transform:'none'}],{duration:base});
+ animate(hero.querySelector('.slogan-identity'),[{opacity:.7,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:base,delay:small?0:30});
+ const cards=[...courses.querySelectorAll('.course-card')];
+ for(const [i,el] of cards.entries()){
+  animate(el,[{opacity:.7,translate:'0 '+rise+'px'},{opacity:1,translate:'0 0'}],{duration:base,delay:small?0:Math.min(i,7)*30});
+ }
+ for(const [i,el] of [...main.querySelectorAll('.home-class-block')].entries())animate(el,[{opacity:.7,translate:'0 2px'},{opacity:1,translate:'0 0'}],{duration:base,delay:small?0:Math.min(i,5)*30});
+ for(const el of main.querySelectorAll('.home-reading-row'))animate(el,[{opacity:.7},{opacity:1}],{duration:base});
+ for(const el of main.querySelectorAll('#homeCourses .course-progress-track>span,.progressline>div'))animate(el,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:motion().duration('panel')});
+ for(const el of main.querySelectorAll('#homeCourses .course-progress-label strong,.statline strong'))animate(el,[{opacity:.65,translate:'0 2px'},{opacity:1,translate:'0 0'}],{duration:base});
+}
+function queue(){if(!pending)pending=requestAnimationFrame(refresh)}
+new MutationObserver(queue).observe(main,{childList:true});
+new MutationObserver(()=>{if(!motion()?.enabled())stop();queue()}).observe(root,{attributes:true,attributeFilter:['data-pm-route','data-ps-motion']});
+window.addEventListener('uentzoul:route',queue);window.addEventListener('popstate',queue);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else queue()});
+window.PsicoHomeMotion=Object.freeze({refresh:queue,cancel:stop});queue();
+})();
 </script>
 </body></html>
