@@ -9,7 +9,7 @@ const podcastMotion=()=>!reduced.matches&&window.PsicoMotion?.enabled?.()!==fals
 const motionNodes=new Map();
 function pulse(node,frames,ms=180){if(!node||!podcastMotion()||document.hidden||!node.animate)return;motionNodes.get(node)?.cancel();const anim=node.animate(frames,{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)'});motionNodes.set(node,anim);const end=()=>{if(motionNodes.get(node)===anim)motionNodes.delete(node)};anim.addEventListener('finish',end,{once:true});anim.addEventListener('cancel',end,{once:true})}
 function stopMotion(){for(const a of motionNodes.values())a.cancel();motionNodes.clear()}
-new MutationObserver(()=>{if(!podcastMotion()){stopMotion();if(frame)cancelAnimationFrame(frame);frame=0;repaint()}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-ps-motion']});
+if(typeof MutationObserver!=='undefined'&&document.documentElement)new MutationObserver(()=>{if(!podcastMotion()){stopMotion();if(frame)cancelAnimationFrame(frame);frame=0;}repaint()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-ps-motion']});
 reduced.addEventListener?.('change',()=>{if(!podcastMotion())stopMotion();repaint()});
 const audio=()=>q('#audioPlayer'),hasAudio=()=>!!(audio()&&(audio().currentSrc||audio().getAttribute('src')));
 function announce(name,detail){window.dispatchEvent(new CustomEvent(name,{detail}))}
