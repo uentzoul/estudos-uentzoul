@@ -1706,7 +1706,7 @@ test('Templates ficam exclusivamente dentro do editor de apresentações',()=>{
  assert.doesNotMatch(source,/PowerPoint gratuitos|data-pt-external=/);
  assert.match(source,/const ptCurated=/);
  assert.match(source,/data-pt-drive/);
- assert.match(source,/Canva \(385\)/);
+ assert.match(source,/\['canva','Canva'\]/);
  assert.doesNotMatch(library,/new-canva|Modelos do Canva/);
  assert.match(source,/cvDesignTab==='canva'\)\{ptDriveRender\(root\)/);
  assert.match(source,/data-pt-mode="drive"/);
@@ -1999,4 +1999,15 @@ test('Catálogo Canva usa títulos reais, pesquisa bilíngue e capas estáticas'
  assert.match(source,/img\.hidden=false;img\.src=url/);
  assert.match(source,/data-pt-static/);
  assert.match(read('.github/workflows/pages.yml'),/Gerar catálogo de modelos Canva/);
+});
+
+test('Design mostra Canva, PowerPoint e Google, sem misturar catálogos',()=>{
+ const source=read('meu-espaco.html');
+ assert.match(source,/\[\['canva','Canva'\],\['powerpoint','PowerPoint'\],\['google','Apresentações do Google'\]\]/);
+ assert.match(source,/cvPages=true;cvDesignTab='canva';ptPage=0/);
+ assert.match(source,/pt-source-count/);
+ const rows=JSON.parse(read('scripts/powerpoint-themes.json'));
+ assert.equal(rows.length,49);assert.equal(new Set(rows.map(x=>x.id)).size,49);
+ assert.match(source,/ptApply\(slides\);toast\(item.title/);
+ assert.match(read('.github/workflows/native-themes.yml'),/Extrair e verificar todos os layouts/);
 });

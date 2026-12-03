@@ -1,0 +1,51 @@
+name: Preparar temas nativos PowerPoint
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/powerpoint-themes.json'
+      - 'scripts/build-native-themes.py'
+      - '.github/workflows/native-themes.yml'
+permissions:
+  contents: write
+concurrency:
+  group: native-themes
+  cancel-in-progress: false
+jobs:
+  themes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verificar acesso aos 49 arquivos
+        run: |
+          python - <<'PY'
+          import json,urllib.request
+          row=json.load(open('scripts/powerpoint-themes.json'))[0]
+          url='https://drive.usercontent.google.com/download?id='+row['id']+'&export=download&confirm=t'
+          with urllib.request.urlopen(url,timeout=30) as r:
+              if r.read(4)!=b'PK\x03\x04':raise SystemExit('Pasta privada: compartilhe como Qualquer pessoa com o link - Leitor e reexecute.')
+          PY
+      - name: Instalar ferramentas de renderização
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-impress poppler-utils fonts-liberation
+          python -m pip install 'python-pptx>=1,<2' 'Pillow>=10,<13' requests lxml
+          python -m py_compile scripts/build-native-themes.py
+      - name: Extrair e verificar todos os layouts, fundos e capas
+        run: python scripts/build-native-themes.py
+      - name: Publicar somente capas, fundos e metadados verificados
+        run: |
+          git config user.name 'PsicoTeca themes'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/native-themes/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Adicionar temas PowerPoint e layouts verificados'
+          git pull --rebase origin main
+          git push origin HEAD:main
