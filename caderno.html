@@ -12,8 +12,46 @@ html,body{margin:0;min-height:100%;background:var(--nb-initial-bg)}
 try{if(window.parent!==window&&window.parent.document.documentElement.dataset.theme==='dark')
  document.documentElement.dataset.theme='dark'}catch(_){}
 </script>
-<link rel="stylesheet" href="caderno.css?v=20261120-edicao-backup-v3"></head>
+<link rel="stylesheet" href="caderno.css?v=20261120-edicao-backup-v3"><style>
+/* Motion 06 — dock, paletas e galeria; sem efeitos sobre a escrita. */
+html[data-nb-motion="on"] .nb-primary-tools .nb-icon-tool{transition:scale 140ms cubic-bezier(.2,.8,.2,1),background 140ms,border-color 140ms;transform-origin:center}
+@media(hover:hover) and (pointer:fine) and (min-width:761px){html[data-nb-motion="on"] .nb-primary-tools .nb-icon-tool:not(:disabled):is(:hover,:focus-visible){scale:1.09}}
+html[data-nb-motion="on"] .nb-primary-tools .nb-icon-tool[aria-pressed="true"]{box-shadow:inset 0 0 0 1px currentColor}
+html[data-nb-motion="on"] .nb-format-trigger .nb-menu-chevron{transition:rotate 160ms}
+html[data-nb-motion="on"] .nb-format-trigger[aria-expanded="true"] .nb-menu-chevron{rotate:180deg}
+html[data-nb-motion="on"] .nb-shelf-book:focus-visible .nb-shelf-cover{outline:2px solid currentColor;outline-offset:3px}
+html[data-nb-motion="off"] .nb-tool,html[data-nb-motion="off"] .nb-format-panel,html[data-nb-motion="off"] .nb-drawer,html[data-nb-motion="off"] .nb-gallery,html[data-nb-motion="off"] .nb-page-rail,html[data-nb-motion="off"] .nb-folding{animation:none!important;transition:none!important}
+html[data-nb-motion="off"]::view-transition-group(*),html[data-nb-motion="off"]::view-transition-old(*),html[data-nb-motion="off"]::view-transition-new(*){animation-duration:0s!important}
+@media(prefers-reduced-motion:reduce){.nb-primary-tools .nb-icon-tool,.nb-format-trigger .nb-menu-chevron{transition:none!important;scale:none!important;rotate:none!important}}
+</style></head>
 <body><div id="nbRoot" class="nb-guard" role="status">Carregando os cadernos da sua conta…</div>
 <script src="caderno-pdf.js?v=20261201-psicoteca-identidade-v1" defer></script>
 <script src="caderno.js?v=20261201-retorno-grade-2" defer></script>
-<script src="caderno-tutorial.js?v=20261201-psicoteca-identidade-v1" defer></script></body></html>
+<script src="caderno-tutorial.js?v=20261201-psicoteca-identidade-v1" defer></script><script>
+(function(){
+'use strict';
+const root=document.documentElement,nb=document.getElementById('nbRoot'),reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width:760px)');
+if(!nb)return;
+let hostRoot;try{hostRoot=parent!==window?parent.document.documentElement:null}catch(_){}
+let seen=new WeakMap(),running=new Set(),frame=0,lastShelf=false,lastGallery=false;
+function allowed(){try{const p=hostRoot?.dataset.psMotion||localStorage.getItem('psicoteca-motion-v1');return !reduced.matches&&p!=='off'&&p!=='minimal'}catch(_){return !reduced.matches}}
+function cancel(){for(const a of running)a.cancel();running.clear()}
+function sync(){root.dataset.nbMotion=allowed()?'on':'off';if(!allowed())cancel()}
+function play(el,frames,duration=180,delay=0){if(!el||!allowed()||document.hidden||!el.getClientRects().length||!el.animate)return;const a=el.animate(frames,{duration,delay:mobile.matches?0:delay,easing:'cubic-bezier(.2,.8,.2,1)'});running.add(a);const end=()=>running.delete(a);a.addEventListener('finish',end,{once:true});a.addEventListener('cancel',end,{once:true})}
+function shown(el){return !!el&&!el.hidden&&el.getClientRects().length>0}
+function open(el){if(!el)return;const v=shown(el);if(v&&!seen.get(el))play(el,[{opacity:.8,translate:'0 -3px'},{opacity:1,translate:'0 0'}],180);seen.set(el,v)}
+function refresh(){
+ frame=0;
+ const shelf=nb.querySelector('#nbShelf'),gallery=nb.querySelector('#nbGallery'),sv=shown(shelf),gv=shown(gallery);
+ if(sv&&!lastShelf){[...shelf.querySelectorAll('.nb-shelf-book')].slice(0,8).forEach((n,i)=>play(n,[{opacity:.8,translate:'0 3px'},{opacity:1,translate:'0 0'}],220,i*22))}
+ if(gv&&!lastGallery){[...gallery.querySelectorAll('.nb-gallery-paper')].slice(0,10).forEach((n,i)=>play(n,[{opacity:.82},{opacity:1}],180,i*18))}
+ lastShelf=sv;lastGallery=gv;
+ nb.querySelectorAll('.nb-format-panel,#nbExportMenu,#nbContextMenu,#nbShortcutsDialog .nb-dialog').forEach(open);
+}
+function queue(){if(!frame)frame=requestAnimationFrame(refresh)}
+new MutationObserver(records=>{if(records.some(r=>r.type==='attributes'?r.target.matches('#nbShelf,#nbGallery,.nb-format-panel,#nbExportMenu,#nbContextMenu,#nbShortcutsDialog'):r.target===nb||r.target.id==='nbShelf'||r.target.id==='nbGallery'))queue()}).observe(nb,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+if(hostRoot)new MutationObserver(sync).observe(hostRoot,{attributes:true,attributeFilter:['data-ps-motion']});
+reduced.addEventListener?.('change',sync);window.addEventListener('storage',sync);window.addEventListener('pagehide',cancel);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
+sync();queue();
+})();
+</script></body></html>
