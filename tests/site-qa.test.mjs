@@ -1707,7 +1707,7 @@ test('Templates ficam exclusivamente dentro do editor de apresentações',()=>{
  assert.match(source,/const ptCurated=/);
  assert.match(source,/data-pt-drive/);
  assert.match(source,/Canva \(385\)/);
- assert.match(source,/data-do="new-canva"/);
+ assert.doesNotMatch(library,/new-canva|Modelos do Canva/);
  assert.match(source,/cvDesignTab==='canva'\)\{ptDriveRender\(root\)/);
  assert.match(source,/data-pt-mode="drive"/);
  assert.match(source,/loading="lazy"/);
