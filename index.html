@@ -2815,8 +2815,8 @@ html[data-pm-route="home"] #homeCourses .course-progress-track>span,html[data-pm
 
 <style id="psicoteca-home-compact">
 /* Home: palco compacto da marca; os cartões preservam cor, forma e acesso às disciplinas. */
-html .app>.main:has(>.home-brand-hero){--home-compact-width:1140px;padding-top:clamp(20px,3.6vh,38px)!important;padding-bottom:12px!important;min-width:0}
-html .dashboard-hero.slogan-hero.home-brand-hero:has(.ps-home-account-slot){display:block!important;position:relative;width:100%;max-width:var(--home-compact-width,1140px);margin:0 auto clamp(12px,2vh,21px)!important;padding:clamp(9px,2.1vh,20px) 0 clamp(12px,2.1vh,21px)!important;min-height:0!important;overflow:visible}
+html .app>.main:has(>.home-brand-hero){padding-top:clamp(20px,3.6vh,38px)!important;padding-bottom:12px!important;min-width:0}
+html .dashboard-hero.slogan-hero.home-brand-hero:has(.ps-home-account-slot){display:block!important;position:relative;width:100%;max-width:none;margin:0 auto clamp(12px,2vh,21px)!important;padding:clamp(9px,2.1vh,20px) 0 clamp(12px,2.1vh,21px)!important;min-height:0!important;overflow:visible}
 html .dashboard-hero.slogan-hero.home-brand-hero .hero-copy{width:100%;max-width:none;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
 .home-brand-page{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.4}
 html .dashboard-hero.slogan-hero.home-brand-hero .slogan-lockup{display:flex;justify-content:center;align-items:center;gap:clamp(9px,1.4vw,18px);min-height:clamp(62px,10.5vh,94px)}
@@ -2830,15 +2830,17 @@ html .dashboard-hero.slogan-hero.home-brand-hero .slogan-title-accent{color:var(
 .home-brand-semester span{padding-inline:3px}
 .home-brand-trace{opacity:0;stroke-dasharray:1;stroke-dashoffset:0}
 .home-brand-solid{clip-path:inset(0 0 0 0)}
+.home-brand-pending .home-brand-solid{clip-path:inset(0 100% 0 0)}
+.home-brand-pending .home-brand-letter>span{transform:translateY(112%)}
 .home-brand-playing .home-brand-trace{stroke-dashoffset:1;animation:psicoBrandTrace .85s cubic-bezier(.25,.65,.35,1) both,psicoBrandTraceOut .25s .8s forwards}
 .home-brand-playing .home-brand-solid{animation:psicoBrandFill .55s .4s cubic-bezier(.2,.7,.2,1) both}
-.home-brand-playing .home-brand-letter>span{animation:psicoBrandLetter .43s calc(.38s + var(--home-letter)*.065s) cubic-bezier(.2,.8,.2,1) both}
+.home-brand-playing .home-brand-letter>span{animation:psicoBrandLetter .46s calc(.48s + var(--home-letter)*.075s) cubic-bezier(.2,.8,.2,1) both}
 @keyframes psicoBrandTrace{from{opacity:1;stroke-dashoffset:1}to{opacity:1;stroke-dashoffset:0}}
 @keyframes psicoBrandTraceOut{to{opacity:0}}
 @keyframes psicoBrandFill{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes psicoBrandLetter{from{transform:translateY(112%)}to{transform:translateY(0)}}
 html .dashboard-hero.slogan-hero.home-brand-hero .ps-home-account-slot{position:absolute;top:0;right:44px;margin:0;z-index:2}
-#main:has(>.home-brand-hero) .home-daily{max-width:var(--home-compact-width,1140px);margin:0 auto clamp(12px,2vh,20px);grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+#main:has(>.home-brand-hero) .home-daily{max-width:none;margin:0 auto clamp(12px,2vh,20px);grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
 #main:has(>.home-brand-hero) .home-day-panel{padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:none;min-width:0}
 #main:has(>.home-brand-hero) .home-day-head{margin:0 0 5px;gap:8px}
 #main:has(>.home-brand-hero) .home-day-head h2{font-size:14px;line-height:1.3}
@@ -2848,21 +2850,24 @@ html .dashboard-hero.slogan-hero.home-brand-hero .ps-home-account-slot{position:
 #main:has(>.home-brand-hero) .home-reading-row{padding:7px 0;gap:8px}
 #main:has(>.home-brand-hero) .home-reading-copy strong{font-size:13px}
 #main:has(>.home-brand-hero) .home-reading-copy>span{font-size:11px}
-#main:has(>.home-brand-hero) #homeCourses{max-width:var(--home-compact-width,1140px)!important;margin:0 auto!important}
+#main:has(>.home-brand-hero) #homeCourses{max-width:none!important;margin:0!important;width:100%}
 #homeCourses .library-page .course-intro{margin:0 0 10px;display:block}
 #homeCourses .course-intro .eyebrow,#homeCourses .course-intro .lead{display:none}
 #homeCourses .course-intro .h1{font-size:18px!important;line-height:1.3;letter-spacing:-.35px;margin:0}
 #homeCourses .course-intro .topline{margin:0;min-height:0;padding:0}
-#homeCourses .library-page .course-grid:not(.is-list){gap:clamp(9px,1.4vh,14px)}
+#homeCourses .library-page .course-grid:not(.is-list){gap:clamp(12px,1.7vh,18px)}
 #homeCourses .library-page .course-card{border-radius:13px;min-width:0}
 #homeCourses .library-page .course-card-button{height:100%;display:flex;flex-direction:column;align-items:stretch;min-width:0}
-#homeCourses .library-page .course-card-button .course-cover{height:clamp(54px,9.4vh,89px);min-height:0;padding:8px 12px;flex:none}
-#homeCourses .library-page .course-cover .course-symbol{font-size:clamp(30px,5.7vh,50px)}
-#homeCourses .library-page .course-cover .course-index{display:none}
-#homeCourses .library-page .course-card-content{padding:10px 12px!important;min-height:57px;display:flex;flex-direction:column;justify-content:center;flex:1;width:100%}
-#homeCourses .library-page .course-card-title{min-height:0;font-size:clamp(12px,1.12vw,15px);line-height:1.26;overflow-wrap:break-word}
-#homeCourses .library-page :is(.course-card-desc,.course-progress-label,.course-progress-track,.course-card-footer,.course-library-note){display:none!important}
-#main:has(>.home-brand-hero) .home-privacy{max-width:var(--home-compact-width,1140px);margin:9px auto 0;text-align:right;font-size:10px;line-height:1.4}
+#homeCourses .library-page .course-card-button .course-cover{height:clamp(76px,13vh,118px);min-height:0;padding:10px 16px;flex:none}
+#homeCourses .library-page .course-cover .course-symbol{font-size:clamp(37px,7vh,58px)}
+#homeCourses .library-page .course-cover .course-index{display:block;font-size:9px;top:10px;right:12px;padding:3px 7px}
+#homeCourses .library-page .course-card-content{padding:10px 14px!important;min-height:62px;display:flex;flex-direction:column;justify-content:center;flex:1;width:100%}
+#homeCourses .library-page .course-card-title{min-height:0;font-size:clamp(13px,1.15vw,16px);line-height:1.26;overflow-wrap:break-word}
+#homeCourses .library-page :is(.course-card-desc,.course-progress-label,.course-progress-track,.course-library-note){display:none!important}
+#homeCourses .library-page .course-card-footer{display:flex;margin:5px 0 0;padding:0;gap:5px;font-size:11px;line-height:1.25;flex-wrap:wrap}
+#homeCourses .library-page .course-card-footer span:last-child{white-space:nowrap}
+@media(max-height:700px) and (min-width:761px){#homeCourses .library-page .course-card-button .course-cover{height:76px}#homeCourses .library-page .course-card-content{min-height:55px}}
+#main:has(>.home-brand-hero) .home-privacy{max-width:none;margin:9px auto 0;text-align:right;font-size:10px;line-height:1.4}
 .home-privacy a{color:var(--muted)}
 @media(min-width:761px) and (max-height:730px){
  html .app>.main:has(>.home-brand-hero){padding-top:14px!important}
@@ -2888,7 +2893,9 @@ html .dashboard-hero.slogan-hero.home-brand-hero .ps-home-account-slot{position:
  html .dashboard-hero.slogan-hero.home-brand-hero .ps-home-account-slot{position:static;margin:10px auto 0;display:flex;justify-content:center}
  #main:has(>.home-brand-hero) .home-daily{grid-template-columns:1fr;gap:10px;margin-bottom:16px}
  #homeCourses .library-page .course-grid:not(.is-list){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- #homeCourses .library-page .course-card-button .course-cover{height:63px}
+ #homeCourses .library-page .course-card-button .course-cover{height:76px}
+ #homeCourses .library-page .course-cover .course-index{display:none}
+ #homeCourses .library-page .course-card-footer span:first-child{display:none}
  #homeCourses .library-page .course-card-title{font-size:13px}
  #homeCourses .library-page .course-card-content{min-height:60px;padding:9px!important}
  #homeCourses .library-page .course-grid:not(.is-list)>.course-card{grid-column:auto}
@@ -2896,9 +2903,13 @@ html .dashboard-hero.slogan-hero.home-brand-hero .ps-home-account-slot{position:
 @media(prefers-reduced-motion:reduce){
  .home-brand-playing .home-brand-trace,.home-brand-playing .home-brand-solid,.home-brand-playing .home-brand-letter>span{animation:none!important}
  .home-brand-playing .home-brand-trace{opacity:0}
+ .home-brand-pending .home-brand-solid{clip-path:none}
+ .home-brand-pending .home-brand-letter>span{transform:none}
 }
 html[data-ps-motion="off"] .home-brand-playing .home-brand-trace,html[data-ps-motion="off"] .home-brand-playing .home-brand-solid,html[data-ps-motion="off"] .home-brand-playing .home-brand-letter>span{animation:none!important}
 html[data-ps-motion="off"] .home-brand-playing .home-brand-trace{opacity:0}
+html[data-ps-motion="off"] .home-brand-pending .home-brand-solid{clip-path:none}
+html[data-ps-motion="off"] .home-brand-pending .home-brand-letter>span{transform:none}
 </style>
 <style id="pm-library-motion-css">
 /* Motion 05 — biblioteca, leitor e materiais; sem alterar links ou permissões. */
@@ -3727,14 +3738,28 @@ function renderHomeToday(){
 }
 setInterval(()=>{if(current.page==='home'&&homeRenderedDate&&homeRenderedDate!==homeLocalDate())render()},60000);
 
-// Marca da home: anima uma vez por abertura do site, sem bloquear as disciplinas.
-let homeBrandPlayed=false;
+// Marca da home: a entrada começa quando o cabeçalho está efetivamente visível.
 function renderHomeBrand(){
- const play=!homeBrandPlayed&&window.PsicoMotion?.enabled?.()!==false;
- homeBrandPlayed=true;
  const mark='M9 5H32C47 5 56 14 56 28C56 42 46 49 32 49H20V59H9Z M21 39C21 31 21 24 25 20C30 15 38 16 44 12V34C35 33 26 35 21 39Z M21 43C27 37 35 35 44 37V40C35 39 27 40 21 43Z';
  const letters=Array.from('PsicoTeca').map((letter,i)=>'<span class="home-brand-letter'+(i>=5?' slogan-title-accent':'')+'" aria-hidden="true"><span style="--home-letter:'+i+'">'+letter+'</span></span>').join('');
- return '<header class="dashboard-hero slogan-hero home-brand-hero'+(play?' home-brand-playing':'')+'" aria-label="Página inicial da PsicoTeca"><div class="hero-copy"><div class="home-brand-page">Página inicial</div><div class="slogan-lockup"><span class="slogan-logo" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path class="home-brand-trace" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.2" d="'+mark+'"/><path class="home-brand-solid" fill="currentColor" fill-rule="evenodd" d="'+mark+'"/></svg></span><div class="slogan-identity"><h1 class="slogan-title" aria-label="PsicoTeca">'+letters+'</h1></div></div><p class="home-brand-semester">Psicologia PUCRS <span aria-hidden="true">·</span> '+esc(semester)+'</p></div><div class="ps-home-account-slot">'+(window.PSICO_SETTINGS_HELP?.homeAccount()||'')+'</div></header>';
+ return '<header class="dashboard-hero slogan-hero home-brand-hero home-brand-pending" aria-label="Página inicial da PsicoTeca"><div class="hero-copy"><div class="home-brand-page">Página inicial</div><div class="slogan-lockup"><span class="slogan-logo" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path class="home-brand-trace" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.2" d="'+mark+'"/><path class="home-brand-solid" fill="currentColor" fill-rule="evenodd" d="'+mark+'"/></svg></span><div class="slogan-identity"><h1 class="slogan-title" aria-label="PsicoTeca">'+letters+'</h1></div></div><p class="home-brand-semester">Psicologia PUCRS <span aria-hidden="true">·</span> '+esc(semester)+'</p></div><div class="ps-home-account-slot">'+(window.PSICO_SETTINGS_HELP?.homeAccount()||'')+'</div></header>';
+}
+
+// Atualizações de conta, conteúdos ou semestre não podem desmontar o logo animado.
+function renderHomeContent(markup){
+ const main=$('main'),old=main.querySelector(':scope > .home-brand-hero');
+ if(!old||!markup.startsWith('<header class="dashboard-hero slogan-hero home-brand-hero')){main.innerHTML=markup;return}
+ const fragment=document.createElement('template');
+ fragment.innerHTML=markup;
+ const next=fragment.content.querySelector('.home-brand-hero');
+ if(!next){main.innerHTML=markup;return}
+ const term=old.querySelector('.home-brand-semester'),newTerm=next.querySelector('.home-brand-semester');
+ if(term&&newTerm)term.innerHTML=newTerm.innerHTML;
+ const account=old.querySelector('.ps-home-account-slot'),newAccount=next.querySelector('.ps-home-account-slot');
+ if(account&&newAccount&&account.innerHTML!==newAccount.innerHTML){account.innerHTML=newAccount.innerHTML;delete account.dataset.accountMarkup}
+ next.remove();
+ for(const node of Array.from(main.childNodes))if(node!==old)node.remove();
+ main.append(fragment.content);
 }
 function renderHome(){
  return renderHomeBrand()+renderHomeToday()+
@@ -5534,7 +5559,7 @@ function render(){
   return;
  }
  if((semester==='2027/1'||semester==='2026/1')&&!['ai','messages','admin','extras','books','audiobooks','exams','test'].includes(current.page)){
-  $('main').innerHTML=renderThirdSemester();return;
+  const body=renderThirdSemester();if(current.page==='home'||current.page==='library')renderHomeContent(body);else $('main').innerHTML=body;return;
  }
  if(!Object.keys(DB.subjects).length&&current.page!=='ai'&&current.page!=='messages'&&current.page!=='admin'&&current.page!=='extras'&&current.page!=='books'&&current.page!=='audiobooks'){
   const labels={home:[semesterLabel(semester),'Um espaço novo para este semestre'],exams:['Simulados','Nenhum simulado cadastrado'],library:['Biblioteca','Nenhum arquivo cadastrado'],audio:['Podcasts','Nenhum podcast cadastrado'],calendar:['Agenda e Horários','Nenhuma avaliação cadastrada']};
@@ -5545,7 +5570,7 @@ function render(){
  let body='';switch(current.page){case 'home':body=renderHome();break;case 'subject':body=renderSubject(current.subject);break;case 'exams':body=renderExams();break;case 'test':body=renderTest(current.exam);break;case 'library':body=renderHome();break;case 'audio':body=renderAudio();break;case 'calendar':body=renderCalendar();break;case 'ai':body=renderHome();break;case 'messages':body=window.uentzoulMessenger?.render()||'<section class="panel">Carregando mensagens…</section>';break;case 'books':body=window.PSICO_BOOK_LIBRARY?.render()||'<section class="panel">Carregando Biblioteca…</section>';break;
 case 'audiobooks':body='<div class="psb-library" id="psbLibrary">'+(window.PSICO_AUDIO_LIBRARY?.render?.()||'<p>Carregando audiobooks…</p>')+'</div>';break;case 'extras':body='<div class="psico-extras-embed"><iframe id="psicoExtrasFrame" src="./extras.html?v=20261201-psicoteca-identidade-v1" title="Extras · jogos de Psicologia" loading="eager" allow="fullscreen"></iframe></div>';break;
  case 'admin':body=window.uentzoulAdminConfig?.isAdmin?.()?'<button type="button" class="sh-back" data-page="settings">← Configurações</button>'+window.uentzoulAdminConfig.render():'<section class="panel"><h1>Acesso restrito</h1><button type="button" data-page="settings">Voltar às configurações</button></section>';break;default:body=renderHome()};if(psAudioElement&&psAudioElement.isConnected&&$('main').contains(psAudioElement))document.body.appendChild(psAudioElement);
- $('main').innerHTML=body;if(current.page==='ai')queueMicrotask(tzHydrateThumbnails);if(isPodcastView())setupAudio();if(current.page==='messages')window.uentzoulMessenger?.afterRender(current.peerId||null);if(current.page==='admin')window.uentzoulAdminConfig?.afterRender();if(current.page==='books')queueMicrotask(()=>window.PSICO_BOOK_LIBRARY?.afterRender?.());if(current.page==='audiobooks')queueMicrotask(()=>window.PSICO_AUDIO_LIBRARY?.afterRender?.());}
+ if(current.page==='home'||current.page==='library')renderHomeContent(body);else $('main').innerHTML=body;if(current.page==='ai')queueMicrotask(tzHydrateThumbnails);if(isPodcastView())setupAudio();if(current.page==='messages')window.uentzoulMessenger?.afterRender(current.peerId||null);if(current.page==='admin')window.uentzoulAdminConfig?.afterRender();if(current.page==='books')queueMicrotask(()=>window.PSICO_BOOK_LIBRARY?.afterRender?.());if(current.page==='audiobooks')queueMicrotask(()=>window.PSICO_AUDIO_LIBRARY?.afterRender?.());}
 window.uentzoulSettingsRefresh=()=>{if(current.page==='settings')render()};
 window.addEventListener('uentzoul:auth',window.uentzoulSettingsRefresh);
 window.addEventListener('uentzoul:auth',()=>{if(window.PSICO_COMMUNICATION.denied()&&current.page==='messages')render();else renderNav()});
@@ -9335,7 +9360,7 @@ if(window.PsicoHomeMotion)return;
 const root=document.documentElement,main=document.getElementById('main'),mobile=matchMedia('(max-width:760px)');
 if(!main)return;
 const motion=()=>window.PsicoMotion;
-let last='',pending=0,timer=0,anims=new Set();
+let last='',pending=0,timer=0,anims=new Set(),brandFrame=0;
 function route(){try{return window.uentzoulCurrentRoute?.()||{page:root.dataset.pmRoute}}catch(_){return {page:root.dataset.pmRoute}}}
 function stop(){for(const a of anims)a.cancel();anims.clear()}
 function animate(el,frames,options){if(!el||!motion()?.enabled()||document.hidden)return;const a=motion().animate(el,frames,options);if(!a)return;anims.add(a);const clean=()=>anims.delete(a);a.addEventListener('finish',clean,{once:true});a.addEventListener('cancel',clean,{once:true})}
@@ -9355,11 +9380,16 @@ function updateClock(){
  }else marker?.remove();
  for(const block of plot.querySelectorAll('.home-class-block')){const times=block.querySelector('time')?.textContent.split(/[–—-]/).map(clock)||[];block.classList.toggle('pm-home-current',times.length===2&&now>=times[0]&&now<times[1])}
 }
+function startVisibleBrand(hero){
+ if(!hero.classList.contains('home-brand-pending')||brandFrame||document.hidden||!root.classList.contains('app-ready'))return;
+ brandFrame=requestAnimationFrame(()=>{brandFrame=0;if(!hero.isConnected||document.hidden)return;hero.classList.remove('home-brand-pending');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)hero.classList.add('home-brand-playing')});
+}
 function refresh(){
  pending=0;const r=route();
  if(r.page!=='home'){last='';stop();clearInterval(timer);timer=0;return}
  const hero=main.querySelector('.slogan-hero'),courses=main.querySelector('#homeCourses');
  if(!hero||!courses)return;
+ startVisibleBrand(hero);
  updateClock();
  if(main.querySelector('.home-time-plot')){if(!timer)timer=setInterval(updateClock,30000)}else{clearInterval(timer);timer=0}
  const key='home|'+(r.semester||'');
@@ -9378,7 +9408,7 @@ function refresh(){
 }
 function queue(){if(!pending)pending=requestAnimationFrame(refresh)}
 new MutationObserver(queue).observe(main,{childList:true});
-new MutationObserver(()=>{if(!motion()?.enabled())stop();queue()}).observe(root,{attributes:true,attributeFilter:['data-pm-route','data-ps-motion']});
+new MutationObserver(()=>{if(!motion()?.enabled())stop();queue()}).observe(root,{attributes:true,attributeFilter:['data-pm-route','data-ps-motion','class']});
 window.addEventListener('uentzoul:route',queue);window.addEventListener('popstate',queue);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else queue()});
 window.PsicoHomeMotion=Object.freeze({refresh:queue,cancel:stop});queue();
 })();

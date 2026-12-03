@@ -1356,7 +1356,7 @@ test('Identidade PsicoTeca preserva a mesma marca em desktop, celular e favicon'
 
 
 test('Banner inicial exibe PsicoTeca e a marca canônica em todos os semestres',()=>{
- const start=html.indexOf('let homeBrandPlayed=false;'),end=html.indexOf('function renderHome(){',start);
+ const start=html.indexOf('function renderHomeBrand(){'),end=html.indexOf('function renderHomeContent(',start);
  assert.ok(start>=0&&end>start);
  const ctx={window:{},esc:x=>String(x),semester:'2026/1'};
  const brand=vm.runInNewContext(html.slice(start,end)+';renderHomeBrand',ctx);
@@ -2087,13 +2087,16 @@ test('Permissões de arquivos compartilhados impedem edição por leitor ou ante
 });
 
 test('Início compacto usa a mesma marca animada em todos os semestres e mantém somente a rotina e as disciplinas',()=>{
- const start=html.indexOf('let homeBrandPlayed=false;'),end=html.indexOf('function renderHome(){',start);
+ const start=html.indexOf('function renderHomeBrand(){'),end=html.indexOf('function renderHomeContent(',start);
  assert.ok(start>=0&&end>start);
  const ctx={window:{},esc:x=>String(x),semester:'2026/2'};
  const brand=vm.runInNewContext(html.slice(start,end)+';renderHomeBrand',ctx);
  const first=brand(),next=brand();
- assert.match(first,/home-brand-playing/);
- assert.doesNotMatch(next,/home-brand-playing/);
+ assert.match(first,/home-brand-pending/);
+ assert.match(next,/home-brand-pending/);
+ assert.match(html,/function startVisibleBrand\(hero\)/);
+ assert.match(html,/root\.classList\.contains\('app-ready'\)/);
+ assert.match(html,/for\(const node of Array\.from\(main\.childNodes\)\)if\(node!==old\)node\.remove\(\)/);
  assert.equal((first.match(/style="--home-letter:/g)||[]).length,9);
  assert.match(first,/aria-label="PsicoTeca"/);
  assert.match(first,/Página inicial/);
@@ -2101,6 +2104,7 @@ test('Início compacto usa a mesma marca animada em todos os semestres e mantém
  assert.match(html,/@keyframes psicoBrandLetter/);
  assert.match(html,/prefers-reduced-motion:reduce/);
  assert.equal((html.match(/return renderHomeBrand\(\)\+renderHomeToday\(\)\+/g)||[]).length,2);
- assert.match(html,/#homeCourses \.library-page \.course-card-button \.course-cover\{height:clamp\(54px,9\.4vh,89px\)/);
- assert.match(html,/#homeCourses \.library-page :is\(\.course-card-desc,\.course-progress-label,\.course-progress-track,\.course-card-footer,\.course-library-note\)\{display:none!important\}/);
+ assert.match(html,/#homeCourses \.library-page \.course-card-button \.course-cover\{height:clamp\(76px,13vh,118px\)/);
+ assert.doesNotMatch(html,/--home-compact-width/);
+ assert.match(html,/#homeCourses \.library-page :is\(\.course-card-desc,\.course-progress-label,\.course-progress-track,\.course-library-note\)\{display:none!important\}/);
 });
