@@ -2811,11 +2811,6 @@ html[data-pm-route="home"] #homeCourses .course-progress-track>span,html[data-pm
 .pm-home-now span{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:750;color:var(--blue);background:var(--bg);padding:0 3px;font-variant-numeric:tabular-nums}
 .home-class-block.pm-home-current{box-shadow:inset 0 0 0 1px var(--class-color)}
 @media(prefers-reduced-motion:reduce){#homeCourses .course-card,#homeCourses .course-cover{transition:none!important}}
-/* Prevent a flash of already-visible home sections before the coordinated entrance. */
-html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .home-brand-pending :is(.home-brand-page,.home-brand-semester),
-html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .home-brand-pending ~ :is(.home-daily,#homeCourses,.home-privacy){animation:psicoHomeEntranceFallback 240ms 1300ms both}
-@keyframes psicoHomeEntranceFallback{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){html .home-brand-pending :is(.home-brand-page,.home-brand-semester),html .home-brand-pending ~ :is(.home-daily,#homeCourses,.home-privacy){animation:none!important}}
 </style>
 
 <style id="psicoteca-home-compact">
@@ -2922,6 +2917,26 @@ html[data-ps-motion="off"] .home-brand-playing .home-brand-trace,html[data-ps-mo
 html[data-ps-motion="off"] .home-brand-playing .home-brand-trace{opacity:0}
 html[data-ps-motion="off"] .home-brand-pending .home-brand-solid{clip-path:none}
 html[data-ps-motion="off"] .home-brand-pending .home-brand-letter>span{transform:none}
+/* Home entrance: CSS owns the choreography, including Safari and re-rendered cards.
+   No horizontal travel; all cards in a grid reveal together. */
+@keyframes psicoHomeReveal{from{opacity:0;transform:translateY(var(--home-reveal-rise,4px))}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+ html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) .home-brand-pending .home-brand-trace,
+ html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) .home-brand-playing .home-brand-trace{stroke-dashoffset:1;animation:psicoBrandTrace .85s cubic-bezier(.25,.65,.35,1) both,psicoBrandTraceOut .25s .8s forwards}
+ html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) .home-brand-solid{animation:psicoBrandFill .55s .4s cubic-bezier(.2,.7,.2,1) both}
+ html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) .home-brand-letter>span{animation:psicoBrandLetter .46s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--home-letter-delay,.48s)}
+ html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) .home-brand-page{--home-reveal-rise:0px;animation:psicoHomeReveal .4s ease-out both}
+ html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) .home-brand-semester{--home-reveal-rise:0px;animation:psicoHomeReveal .5s .45s ease-out both}
+ html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) ~ .home-daily .home-day-panel{animation:psicoHomeReveal .55s .52s cubic-bezier(.2,.75,.25,1) both}
+ html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) ~ #homeCourses .course-intro{--home-reveal-rise:0px;animation:psicoHomeReveal .44s .68s ease-out both}
+ html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) ~ #homeCourses .course-card{animation:psicoHomeReveal .56s .78s cubic-bezier(.2,.75,.25,1) both}
+ html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) ~ .home-privacy{--home-reveal-rise:0px;animation:psicoHomeReveal .36s .95s ease-out both}
+}
+@media(max-width:760px){#main{--home-reveal-rise:3px}}
+html[data-ps-motion="minimal"] .home-brand-pending .home-brand-solid{clip-path:none}
+html[data-ps-motion="minimal"] .home-brand-pending .home-brand-letter>span{transform:none}
+html:is([data-ps-motion="minimal"],[data-ps-motion="off"]) .home-brand-playing :is(.home-brand-trace,.home-brand-solid,.home-brand-letter>span){animation:none!important}
+html:is([data-ps-motion="minimal"],[data-ps-motion="off"]) .home-brand-playing .home-brand-trace{opacity:0}
 </style>
 <style id="pm-library-motion-css">
 /* Motion 05 — biblioteca, leitor e materiais; sem alterar links ou permissões. */
@@ -9406,7 +9421,10 @@ function startVisibleBrand(hero){
     if(!hero.isConnected||document.hidden||!hero.getClientRects().length){if(hero.isConnected&&!document.hidden)queue();return}
     if(!hero.classList.contains('home-brand-pending'))return;
     hero.classList.remove('home-brand-pending');
-    if(motion()?.enabled()&&!matchMedia('(prefers-reduced-motion: reduce)').matches)hero.classList.add('home-brand-playing');
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!['minimal','off'].includes(root.dataset.psMotion)){
+     hero.classList.add('home-brand-playing');
+     setTimeout(()=>hero.classList.remove('home-brand-playing'),1800);
+    }
     refresh();
    },mobile.matches?180:50);
   });
@@ -9423,22 +9441,7 @@ function refresh(){
  const key='home|'+(r.semester||'');
  if(last===key)return;last=key;stop();
  if(!motion()?.enabled())return;
- const small=mobile.matches,rise=small?3:6,base=small?340:380;
- const reveal=(el,delay,duration=base,from=.15,y=rise)=>animate(el,[{opacity:from,transform:'translateY('+y+'px)'},{opacity:1,transform:'translateY(0)'}],{duration,delay,fill:'backwards'});
- // One coordinated entrance, in visual reading order; cards on the same row move together.
- reveal(hero.querySelector('.home-brand-page'),0,280,.2,0);
- reveal(hero.querySelector('.home-brand-semester'),170,340,.2,0);
- const panels=[...main.querySelectorAll('.home-day-panel')];
- for(const [i,panel] of panels.entries())reveal(panel,210+(small?i*65:0),base,.18);
- for(const [i,el] of [...main.querySelectorAll('.home-class-block')].entries())reveal(el,295+Math.min(i,5)*34,300,.45,2);
- for(const el of main.querySelectorAll('.home-reading-row'))reveal(el,330,300,.45,0);
- const heading=courses.querySelector('.course-intro');
- const courseStart=panels.length?410:250;
- reveal(heading,courseStart,300,.2,0);
- const cards=[...courses.querySelectorAll('.course-card')];
- const rows=[...new Set(cards.map(el=>Math.round(el.getBoundingClientRect().top)))].sort((a,b)=>a-b);
- for(const el of cards){const row=rows.indexOf(Math.round(el.getBoundingClientRect().top));reveal(el,courseStart+65+Math.min(Math.max(row,0),5)*65,base,.15)}
- reveal(main.querySelector('.home-privacy'),courseStart+180,300,.25,0);
+ // CSS owns the home entrance; clock updates cannot cancel it.
 }
 function queue(){if(!pending)pending=requestAnimationFrame(refresh)}
 new MutationObserver(queue).observe(main,{childList:true});
