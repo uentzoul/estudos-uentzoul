@@ -341,7 +341,7 @@ test('Tutorial de férias cobre os dois semestres e não muda à força para o p
  assert.match(tour,/A revisão do 1º e do 2º semestres está liberada/);
  assert.doesNotMatch(tour,/27\/11|segundo ainda está em preparação|temporaryVacationSemester/);
  assert.match(tour,/currentSemester\?\.\(\)===1\?3:8/);
- assert.match(loader,/spotlight-tour\.js\?v=20261201-comunicacao-1/);
+ assert.match(loader,/spotlight-tour\.js\?v=20261203-meu-espaco/);
  assert.match(vacation,/const MONTHS=\{1:\[3,4,5,6\],2:\[8,9,10,11\]\}/);
 });
 
@@ -442,7 +442,7 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  const tour=read('spotlight-tour.js');
  const vacation=read('revisao-ferias.js');
  const loader=read('site-version.js');
- const currentScript='spotlight-tour.js?v=20261201-comunicacao-1';
+ const currentScript='spotlight-tour.js?v=20261203-meu-espaco';
  const currentCSS='spotlight-tour.css?v=20261115-smooth-mobile-v29';
  assert.ok(html.includes(currentScript),'HTML precisa carregar o tutorial corrigido');
  assert.ok(html.includes(currentCSS),'HTML deve usar a mesma versão dos estilos');
@@ -2035,4 +2035,20 @@ test('Concentração usa MP3 locais verificados e mantém fallback e pré-carreg
  assert.match(source,/function failSound/);
  assert.match(source,/clearSoundTimer/);
  assert.match(read('.github/workflows/pages.yml'),/Otimizar sons da Concentração/);
+});
+
+test('Abertura nova começa no terceiro semestre sem recuperar preferência antiga',()=>{
+ assert.match(html,/let semester='2027\/1';/);
+ assert.match(html,/id="semesterCurrentLabel">3º Semestre/);
+ assert.match(html,/class="semester-option active" data-semester="2027\/1" aria-current="true"/);
+ assert.doesNotMatch(html,/const savedSemester=localStorage\.getItem\(SEMESTER_PREF\)/);
+ assert.match(html,/else if\(history\.state\?\.\[PM_HISTORY_KEY\]\)/);
+});
+test('Tutorial apresenta as cinco ferramentas do Meu Espaço e preserva as cenas antigas',()=>{
+ const tour=read('spotlight-tour.js');
+ for(const key of ['library-doc','library-deck','notebook','mindmap','focus'])assert.ok(tour.includes('[data-do="'+key+'"]'));
+ for(const feature of ['Microsoft Word','Google Docs','Canva','PowerPoint','Google Apresentações','originalmente premium','Biblioteca','Configurações','Flashcards','Podcasts','não é necessário entrar com Outlook'])assert.ok(tour.includes(feature),feature);
+ assert.match(tour,/runSteps=expandGuide/);
+ assert.match(tour,/filter\(step=>step\.page!=='ai'\)/);
+ assert.match(tour,/workspaceCard\(step\)/);
 });

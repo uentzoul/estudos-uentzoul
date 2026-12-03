@@ -2904,13 +2904,13 @@ html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #main :is(.dm-message
   <div class="semester-selector" id="semesterSelector">
   <button type="button" class="semester-current" id="semesterCurrent" aria-label="Escolher semestre" aria-haspopup="true" aria-controls="semesterDropdown" aria-expanded="false">
     <span class="semester-current-icon" aria-hidden="true">◈</span>
-    <span class="semester-current-copy"><span class="semester-current-caption">SEMESTRE</span><strong id="semesterCurrentLabel">2º Semestre</strong></span>
+    <span class="semester-current-copy"><span class="semester-current-caption">SEMESTRE</span><strong id="semesterCurrentLabel">3º Semestre</strong></span>
     <svg class="semester-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
   </button>
   <div class="semester-dropdown" id="semesterDropdown" role="group" aria-label="Semestres disponíveis" hidden>
     <button type="button" class="semester-option" data-semester="2026/1"><span>1º Semestre</span><span class="semester-option-check" aria-hidden="true">✓</span></button>
-    <button type="button" class="semester-option active" data-semester="2026/2" aria-current="true"><span>2º Semestre</span><span class="semester-option-check" aria-hidden="true">✓</span></button>
-    <button type="button" class="semester-option" data-semester="2027/1"><span>3º Semestre</span><span class="semester-option-check" aria-hidden="true">✓</span></button>
+    <button type="button" class="semester-option" data-semester="2026/2"><span>2º Semestre</span><span class="semester-option-check" aria-hidden="true">✓</span></button>
+    <button type="button" class="semester-option active" data-semester="2027/1" aria-current="true"><span>3º Semestre</span><span class="semester-option-check" aria-hidden="true">✓</span></button>
   </div>
 </div>
   <div class="mobile-subject-slot"><button type="button" id="mobileSubjectToggle" class="mobile-subject-toggle" aria-expanded="false" aria-controls="subjectNav" aria-label="Abrir menu de disciplinas">Matérias <span aria-hidden="true">⌄</span></button></div>
@@ -3021,8 +3021,9 @@ window.PSICOMOODLE_NEW_CONTENT?.apply(SEMESTER_DB['2026/2']);
 window.PSICO_FIRST_SEMESTER?.apply(SEMESTER_DB['2026/1']);
 window.PSICO_FINAL_EXAMS?.apply(SEMESTER_DB['2026/2']);
 window.PSICO_FINAL_GUIDES?.apply(SEMESTER_DB['2026/2']);
-let semester='2026/2';
-try{const savedSemester=localStorage.getItem(SEMESTER_PREF);if(SEMESTER_DB[savedSemester])semester=savedSemester}catch{}
+// Abertura nova do site começa sempre no terceiro semestre.
+ // Histórico, atualização da aba e retornos OAuth continuam a restaurar a tela real.
+let semester='2027/1';
 let DB=SEMESTER_DB[semester];
 const LIBRARY_CATALOG=SEMESTER_DB['2026/2'].materials.slice(); // Catálogo completo para gestão: nada se perde ao filtrar a revisão.
 
@@ -9205,7 +9206,7 @@ window.addEventListener('message',function(event){
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
-<script id="pm-tutorial-script" src="spotlight-tour.js?v=20261201-comunicacao-1" defer></script>
+<script id="pm-tutorial-script" src="spotlight-tour.js?v=20261203-meu-espaco" defer></script>
 <script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261201-fullview2" defer></script><script src="podcast-studio.js?v=20261203-motion09" defer></script>
 <script src="site-version.js?v=20261203-default-forma2"></script>
 <script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261202-picker-v3" defer></script>

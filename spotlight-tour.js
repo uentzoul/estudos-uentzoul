@@ -1,14 +1,14 @@
-/* PsicoMoodle — tour guiado com Revisão de Férias dos dois semestres (15/11/2026). */
+/* PsicoTeca — guia atualizado de estudos, Meu Espaço e recursos da conta. */
 (()=>{
 'use strict';
 if(window.__psicoSpotlightTour)return;
 window.__psicoSpotlightTour=true;
 
 const steps=[
- {page:'home',find:'.home-schedule',title:'Seu espaço de estudos',body:'Confira os horários habituais e a leitura do dia. O progresso continua nos cartões das disciplinas e em Meu progresso.'},
+ {page:'home',find:'#homeCourses .course-intro',fallback:'#homeCourses',title:'Bem-vindo à PsicoTeca',body:'A PsicoTeca começa no terceiro semestre. Este tutorial usa o segundo semestre para mostrar exemplos de conteúdos já disponíveis e retorna ao seu semestre ao terminar. Conheça as disciplinas e as ferramentas de estudo e criação.'},
  {page:'home',find:'#homeCourses [data-action="subject:avaliacao"]',title:'Escolha uma disciplina',body:'Cada cartão abre uma disciplina com seus materiais e atividades. Durante o tutorial, apenas observe o cartão destacado. Clique em Próximo para conhecer a disciplina de Avaliação Psicológica.',tip:'Depois de concluir o tutorial, você poderá abrir qualquer disciplina livremente.'},
  {page:'subject',find:'.subject-hub-menu',title:'Tudo de uma matéria em um só lugar',body:'A disciplina reúne trilha de estudos, materiais e textos, estudos dirigidos, simulados, flashcards, casos, podcasts e conteúdos para revisar. No primeiro semestre, a trilha é voltada a relembrar o que foi estudado; no segundo, ela também ajuda na preparação para as provas.',tip:'Uma boa sequência é começar pela trilha e praticar com questões depois.'},
- {page:'subject',tab:'docs',find:'#docs .doc-compact .donecontrol',fallback:'#docs .doclist .doc-compact, #docs .sectiontop',title:'Materiais e textos',body:'Nesta seção, você encontra os conteúdos disponíveis para cada disciplina, como textos-base, artigos, slides, capítulos, roteiros de estudo e outros arquivos ou links. Depois de consultar ou estudar um material, utilize “Marcar como visto” no próprio item. Assim, você acompanha o que já foi lido ou revisado e identifica facilmente o que ainda falta, mesmo quando a lista é extensa.',tip:'A marcação é pessoal e manual: abrir um arquivo ou link externo não o marca automaticamente como visto.'},
+ {page:'subject',tab:'docs',find:'#docs .doc-compact .donecontrol',fallback:'#docs .doclist .doc-compact, #docs .sectiontop',title:'Materiais e textos',body:'Encontre textos, artigos, slides, capítulos e roteiros da disciplina. Para liberar materiais restritos, vincule uma única vez seu e-mail acadêmico @edu.pucrs.br à conta da PsicoTeca. Continue usando seu login habitual: não é necessário entrar com Outlook. Use “Marcar como visto” para organizar as leituras.',tip:'A marcação é pessoal e manual: abrir um arquivo ou link externo não o marca automaticamente como visto.'},
  {page:'calendar',tab:'provas',find:'.agenda-switch',title:'Agenda e horários',body:'A agenda reúne três consultas: datas das avaliações, grade semanal de aulas e conteúdos previstos para cada encontro. Vamos conhecer cada uma.'},
  {page:'calendar',tab:'provas',find:'.agenda-calendar-layout',fallback:'[data-action="agenda-tab:provas"]',title:'Provas e avaliações',body:'Veja as datas das provas no calendário, confira a disciplina correspondente e consulte informações sobre avaliações e substitutivas.',tip:'As datas podem mudar. Confirme eventuais alterações no Moodle oficial.'},
  {page:'calendar',tab:'horarios',find:'.schedule-day',fallback:'[data-action="agenda-tab:horarios"]',title:'Horários das aulas',body:'Esta visão mostra os dias da semana, as disciplinas e os respectivos horários. Consulte-a para organizar a rotina de aulas.',tip:'Use as abas acima para alternar entre as diferentes visões da agenda.'},
@@ -22,16 +22,16 @@ const steps=[
  {page:'ai',find:'.tz-shell .tz-composer',fallback:'.tz-shell .tz-form, .tz-shell .tz-chat',tourScene:'ai-chat',title:'Conheça a IA Tzoul',body:'A IA Tzoul é a assistente de estudos do PsicoTeca. Faça perguntas sobre as disciplinas, peça explicações, resumos, questões, roteiros ou ajuda para interpretar os conteúdos. Você também pode anexar PDFs, documentos e imagens à conversa.',tip:'É preciso estar conectado à conta para enviar mensagens. Confira as informações importantes nos materiais originais e com os professores.'},
  {page:'ai',find:'.tz-context summary',fallback:'.tz-shell .tz-form, .tz-shell .tz-chat',tourScene:'ai-filters',title:'Personalize sua resposta',body:'Antes de perguntar, abra “Filtrar matérias”. É possível selecionar uma disciplina ou material disponível, escolher entre Conversa e Documento e definir a profundidade Padrão ou Aprofundada. As conversas anteriores ficam no histórico.',tip:'A consulta integral a um documento depende de o arquivo estar acessível; caso contrário, a IA pode usar o conteúdo indexado no site.'},
  {page:'vacation',find:'#vr-root .vr-months',fallback:'#vr-root .vr-months-wrap, #navVacationReview',tourScene:'vacation-months',title:'Revisão de Férias: os dois semestres',body:'A Revisão de Férias já está disponível no primeiro e no segundo semestres, inclusive para visitantes. No primeiro, a linha do tempo vai de Março a Junho; no segundo, de Agosto a Novembro. O primeiro mês já começa aberto: toque em outro mês para ver os assuntos, um de cada vez. As cores identificam as disciplinas e os marcos maiores destacam conceitos essenciais.',tip:'Use o seletor de semestres para escolher o período e depois abra Revisão de Férias no menu para consultar a linha do tempo correspondente.'},
- {page:'vacation',find:'#vr-root .vr-material-button',fallback:'#vr-root .vr-materials, #vr-root .vr-month-detail',tourScene:'vacation-materials',title:'Explore os marcos e os materiais',body:'No primeiro e no segundo semestres, toque em um marco da linha do tempo para ver o que foi estudado, sua importância e conexões com outras matérias. Em Materiais relacionados, os botões levam aos arquivos originais disponíveis.',tip:'A linha do tempo pode ser consultada sem login; para abrir PDFs e outros arquivos completos, entre na sua conta.'},
+ {page:'vacation',find:'#vr-root .vr-material-button',fallback:'#vr-root .vr-materials, #vr-root .vr-month-detail',tourScene:'vacation-materials',title:'Explore os marcos e os materiais',body:'No primeiro e no segundo semestres, toque em um marco da linha do tempo para ver o que foi estudado, sua importância e conexões com outras matérias. Em Materiais relacionados, os botões levam aos arquivos originais disponíveis.',tip:'A linha do tempo é pública; os materiais acadêmicos restritos exigem o vínculo do e-mail da PUCRS.'},
  {page:'home',find:'#semesterCurrent',title:'Escolha o semestre',body:'Use este seletor para alternar entre os períodos de Psicologia. Cada semestre tem sua própria organização, e os conteúdos aparecem conforme são cadastrados. O modo claro ou escuro também pode ser alterado no menu.',tip:'O tutorial terminou. Você poderá iniciá-lo novamente pelo botão Tutorial.'}
 ];
 
 /* Mobile: explicações breves; desktop permanece como estava. */
 const mobileCopy=[
- {title:'Progresso do semestre',body:'Aqui você vê o que já concluiu e o que falta estudar.'},
+ {title:'Bem-vindo à PsicoTeca',body:'O site começa no terceiro semestre. Vamos usar exemplos do segundo semestre e mostrar suas ferramentas de estudo.'},
  {title:'Escolha uma matéria',body:'Toque numa disciplina para abrir os materiais e atividades dela.'},
  {title:'Trilha de estudos',body:'Siga a trilha da matéria para relembrar os conteúdos ou se preparar para a prova, conforme o semestre.'},
- {title:'Materiais e textos',body:'Depois de estudar, toque em “Marcar como visto”. A marcação é manual.'},
+ {title:'Materiais e textos',body:'Vincule o e-mail acadêmico da PUCRS uma vez para liberar os materiais. Não precisa entrar com Outlook. Marque os textos estudados manualmente.'},
  {title:'Agenda e horários',body:'Alterne entre provas, horários de aula e conteúdos de cada dia.'},
  {title:'Provas e avaliações',body:'Confira as datas das provas. Se houver mudanças, consulte o Moodle oficial.'},
  {title:'Horários das aulas',body:'Veja os dias da semana, as matérias e os horários das aulas.'},
@@ -45,7 +45,7 @@ const mobileCopy=[
  {title:'Converse com a IA Tzoul',body:'Peça explicações, resumos ou questões. Com a conta conectada, dá para anexar PDFs, documentos e fotos.'},
  {title:'Filtre as respostas da IA',body:'Toque em “Filtrar matérias” para escolher disciplina, material, tipo de resposta e profundidade.'},
  {title:'Revisão de Férias',body:'A revisão do 1º e do 2º semestres está liberada para todos. No 1º: Março a Junho; no 2º: Agosto a Novembro. O primeiro mês abre automaticamente; toque nos outros para explorar.'},
- {title:'Conteúdos e materiais originais',body:'Toque num marco para ver a explicação e os arquivos relacionados. Para abrir os PDFs, entre na conta.'}
+ {title:'Conteúdos e materiais originais',body:'Toque num marco para ver a explicação e os arquivos relacionados. Para materiais restritos, vincule o e-mail acadêmico.'}
 ];
 const mobileSteps=[
  {page:'home',find:'#pmMobileMenuToggle',tourScene:'menu-button',
@@ -83,7 +83,7 @@ const desktopGuestSteps=[
  guestAIStep,
  {...steps[16],baseIndex:16},
  {...steps[17],baseIndex:17,
-   body:'Selecione um marco para ler a explicação e ver os documentos associados. A linha do tempo é pública, mas abrir os arquivos completos exige uma conta conectada.'},
+   body:'Selecione um marco para ler a explicação e ver os documentos associados. A linha do tempo é pública; materiais acadêmicos restritos exigem o vínculo do e-mail da PUCRS.'},
  {...steps[steps.length-1],baseIndex:steps.length-1,
   body:'Escolha o semestre para consultar os conteúdos disponíveis. O modo claro ou escuro também pode ser alterado no menu. Entre na sua conta para participar dos chats e acompanhar suas atividades.'}
 ];
@@ -102,6 +102,59 @@ const mobileGuestSteps=[
  {...mobileSteps[mobileSteps.length-1],
   body:'Abra ☰ para mudar de semestre. Você poderá repetir o tutorial depois de entrar na conta.'}
 ];
+
+/* Cenas adicionais não alteram os índices das cenas antigas. */
+const workspaceGuide=[
+ {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-overview',baseIndex:19,workspaceTarget:'.workspace-hub h1',title:'Meu Espaço: sua central de criação',body:'Abra Meu Espaço para acessar cinco ferramentas independentes: Docs, Apresentações, Caderno, Mapas Mentais e Concentração. Organize trabalhos acadêmicos e estudos pessoais no mesmo lugar.',tip:'Entre na conta para criar e acessar os arquivos pessoais.',mobile:'Cinco ferramentas em um só lugar: Docs, Apresentações, Caderno, Mapas Mentais e Concentração.'},
+ {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-docs',baseIndex:20,workspaceTarget:'[data-do="library-doc"]',title:'Docs: escreva seus trabalhos',body:'Nosso editor combina recursos inspirados no Microsoft Word e no Google Docs. Crie documentos em branco, formate textos, títulos e listas, organize páginas e insira elementos. Use para resumos, fichamentos e trabalhos. Compartilhe documentos com colegas pela opção Compartilhar. Arquivos vazios não são salvos desnecessariamente.',tip:'Entre na conta para criar, salvar e compartilhar documentos.',mobile:'Editor inspirado no Word e Google Docs: crie resumos, fichamentos e trabalhos, formate textos e compartilhe com colegas.'},
+ {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-deck',baseIndex:21,workspaceTarget:'[data-do="library-deck"]',title:'Apresentações: seu estúdio de slides',body:'Nossa versão de um editor de apresentações reúne ideias do Canva, do PowerPoint e do Google Apresentações. Crie uma apresentação em branco e abra Design. Escolha modelos Canva, inclusive modelos originalmente premium, ou os temas do PowerPoint e do Google Apresentações com seus diferentes layouts. Personalize os textos e elementos e apresente em tela cheia.',tip:'Canva abre primeiro. O catálogo exibe as quantidades disponíveis de cada fonte. A PsicoTeca não é um serviço oficial dessas plataformas.',mobile:'Editor inspirado no Canva, PowerPoint e Google Apresentações. Em Design, escolha as três bibliotecas, incluindo modelos Canva originalmente premium. Edite e apresente em tela cheia.'},
+ {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-notebook',baseIndex:22,workspaceTarget:'[data-do="notebook"]',title:'Cadernos digitais por disciplina',body:'Abra a estante de cadernos, escolha uma matéria e use Editar para escrever nas pautas, desenhar, inserir post-its e organizar as folhas. A Letra de forma 2 é a fonte inicial e pode ser trocada. Use Voltar ou Cadernos para retornar à estante. Há também um tutorial próprio do Caderno.',tip:'Disponível em computadores e tablets com conta conectada, não em celulares.',mobile:'Cadernos por disciplina, com escrita, desenho, post-its e folhas. Disponíveis no computador e tablet com conta conectada.'},
+ {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-mindmap',baseIndex:23,workspaceTarget:'[data-do="mindmap"]',title:'Mapas Mentais: conecte conceitos',body:'Crie mapas e esquemas visuais para relacionar conceitos de Psicologia, organizar ideias de trabalhos e sintetizar conteúdos. Distribua elementos no quadro, conecte ideias e reorganize as relações conforme seu estudo evolui.',mobile:'Crie mapas e esquemas visuais em um quadro. Conecte conceitos, organize trabalhos e prepare revisões.'},
+ {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-focus',baseIndex:24,workspaceTarget:'[data-do="focus"]',title:'Concentração: estude no seu ritmo',body:'Configure o timer de foco e os intervalos, escolha um ambiente e combine com sons de chuva, ondas, lareira, jazz ou lo-fi. Ajuste o volume e use o modo imersivo ou tela cheia. O painel Spotify permite vincular sua conta e acessar playlists conforme a integração e os dispositivos disponíveis.',tip:'A reprodução do Spotify depende da conta e dos dispositivos compatíveis.',mobile:'Configure o timer, pausas, ambientes e sons naturais, jazz ou lo-fi. Ajuste o volume ou use o modo imersivo.'}
+];
+const moreGuide=[
+ {page:'subject',find:'.subject-hub-menu [data-action="subjectArea:flashcards"]',fallback:'.subject-hub-menu',tourScene:'practice-cards',baseIndex:25,title:'Flashcards e prática',body:'Revise conceitos com cartões de perguntas e respostas. Explore também os estudos dirigidos e outras atividades disponíveis dentro de cada disciplina.',mobile:'Revise conceitos com flashcards e consulte as atividades da disciplina.'},
+ {page:'subject',find:'.subject-hub-menu [data-action="subjectArea:podcasts"]',fallback:'.subject-hub-menu',tourScene:'practice-podcasts',baseIndex:26,title:'Podcasts para estudar ouvindo',body:'Ouça os episódios dentro das disciplinas e acompanhe as transcrições disponíveis. Use o player em tela cheia para se concentrar. Podcasts e simulados não exigem o vínculo acadêmico do Outlook.',mobile:'Ouça episódios das disciplinas e acompanhe as transcrições disponíveis. Podcasts não exigem vínculo com Outlook.'},
+ {page:'books',find:'#psbLibrary',fallback:'#main .panel, #main > :first-child',tourScene:'library-access',baseIndex:27,title:'Biblioteca: livros de Psicologia',body:'Consulte o acervo de livros. Para acessar materiais restritos, vincule seu e-mail acadêmico @edu.pucrs.br à conta uma única vez. Continue entrando pelo Google ou pelo login habitual. O acesso permanece enquanto o vínculo for válido. Audiobooks estão em preparação.',mobile:'Biblioteca de livros: vincule o e-mail acadêmico uma vez. Continue usando seu login habitual, sem precisar entrar com Outlook.'},
+ {page:'settings',find:'#main > :first-child',tourScene:'settings-account',baseIndex:28,title:'Configurações e conexões',body:'Gerencie perfil, conta, privacidade, ajuda e integrações. Vincule Google ou Outlook nas opções da conta e consulte as conexões com Drive e Spotify conforme os recursos habilitados.',mobile:'Gerencie conta, privacidade, ajuda e conexões nas configurações.'}
+];
+const extrasGuide={page:'extras',find:'#main > :first-child',tourScene:'extras-games',baseIndex:29,title:'Extras: pequenas pausas',body:'Explore os jogos e atividades extras disponíveis no computador e faça pequenas pausas entre os estudos.'};
+function expandGuide(base,mobile,logged){
+ const copy=step=>({...step,...(mobile&&step.mobile?{body:step.mobile}:{} )});
+ const original=base.map((step,i)=>({...step,baseIndex:Number.isInteger(step.baseIndex)?step.baseIndex:i})).filter(step=>step.page!=='ai');
+ const result=[];
+ for(const step of original){
+  result.push(step);
+  if(step.baseIndex===9)result.push(...moreGuide.slice(0,2).map(copy),...workspaceGuide.map(copy),copy(moreGuide[2]));
+  if(step.baseIndex===17){result.push(copy(moreGuide[3]));if(!mobile&&logged)result.push(extrasGuide);}
+ }
+ return result;
+}
+function workspaceCard(step){
+ const frame=byId('psicoWorkspaceFrame');if(!frame||!step.workspaceTarget)return null;
+ try{
+  const target=frame.contentDocument?.querySelector(step.workspaceTarget);if(!target||target.getBoundingClientRect().width<=0)return null;
+  const translated=()=>{const outer=frame.getBoundingClientRect(),inner=target.getBoundingClientRect();const left=outer.left+inner.left,top=outer.top+inner.top;return {left,top,right:left+inner.width,bottom:top+inner.height,width:inner.width,height:inner.height}};
+  return {getBoundingClientRect:translated,matches:()=>false,scrollIntoView:options=>target.scrollIntoView(options)};
+ }catch(_){return null}
+}
+function prepareWorkspace(step){
+ navigate('workspace');
+ return new Promise(resolve=>{
+  let count=0;
+  const check=()=>{
+   if(!active||runSteps[index]!==step){resolve();return}
+   const frame=byId('psicoWorkspaceFrame');
+   try{
+    const target=frame?.contentDocument?.querySelector(step.workspaceTarget);
+    if(target){target.scrollIntoView({block:'center',behavior:'instant'});resolve();return;}
+   }catch(_){}
+   if(++count>=24){resolve();return}
+   setTimeout(check,80);
+  };check();
+ });
+}
+
 const byId=id=>document.getElementById(id);
 const q=s=>document.querySelector(s);
 let active=false,index=0,chosen='avaliacao',lastFocus=null,originSemester=null,changedSemester=false;
@@ -115,7 +168,7 @@ let mobilePositionAttempts=0, mobileScrollSerial=0, mobileScrollFrame=0;
 const margin=8;
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const FIRST_VISIT_KEY='pm-tour-opened-v1';
+const FIRST_VISIT_KEY='pm-tour-opened-v2';
 function isFirstVisit(){
  try{return localStorage.getItem(FIRST_VISIT_KEY)!=='1'}catch(_){return false}
 }
@@ -197,6 +250,7 @@ function selectTab(step){
  if(tab&&!tab.matches('[aria-selected="true"],[aria-pressed="true"],.selected,.active'))tab.click();
 }
 function prep(step){
+ if(step.workspaceTarget)return prepareWorkspace(step);
  document.querySelectorAll('.pm-tour-day-lesson').forEach(n=>n.classList.remove('pm-tour-day-lesson'));
  if(step.page==='vacation'){
   // Mostra a revisão do semestre em uso, sem mudar o seletor do usuário.
@@ -266,6 +320,7 @@ function mondayClassRow(){
   group.querySelector('.agenda-classrow')||group;
 }
 function findNode(step){
+ if(step.workspaceTarget){const node=workspaceCard(step);if(node)return {node,login:false};}
  if(step.tourScene==='guest-message'){
   const signIn=targetNode('#main .dm-login-panel [data-account-action="open"]')||
    targetNode('#main .dm-login-panel');
@@ -378,7 +433,7 @@ function positionPopover(r){
    }
   }
  }
- if(index===2 && w>=800){
+ if(originalIndex()===2 && w>=800){
   balloon.style.width=Math.min(370,Math.max(310,w*.26))+'px';
   const box=balloon.getBoundingClientRect();
   const menu=available('#main .subject-hub-menu');
@@ -612,7 +667,7 @@ function open(){
  if(changedSemester)q('.semester-option[data-semester="2026/2"]')?.click();
  tourMobile=innerWidth<=760;
   tourLoggedIn=isLoggedIn();
-  runSteps=tourMobile?(tourLoggedIn?mobileSteps:mobileGuestSteps):(tourLoggedIn?steps:desktopGuestSteps);
+  runSteps=expandGuide(tourMobile?(tourLoggedIn?mobileSteps:mobileGuestSteps):(tourLoggedIn?steps:desktopGuestSteps),tourMobile,tourLoggedIn);
   document.documentElement.dataset.pmTourAuth=tourLoggedIn?'logged':'guest';
  // Qualquer gesto já iniciado deve terminar antes do bloqueio total da tela.
  window.pmMobileDrawer?.cancelGesture?.();

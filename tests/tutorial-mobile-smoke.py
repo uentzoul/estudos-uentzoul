@@ -41,8 +41,8 @@ def run(browser, name, settings):
         page.locator("#pmTourLaunch").click()
         page.locator(".pm-spotlight-popover").wait_for(state="visible", timeout=15000)
         step_count = int(page.locator(".pm-spotlight-counter").inner_text().split("/")[-1].strip())
-        if step_count != 18:
-            issues.append(f"Visitante móvel deveria ter 18 etapas, encontrou {step_count}")
+        if step_count != 27:
+            issues.append(f"Visitante móvel deveria ter 27 etapas, encontrou {step_count}")
         for step in range(step_count):
             page.wait_for_timeout(650)
             state = page.evaluate("""() => {
