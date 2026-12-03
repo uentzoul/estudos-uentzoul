@@ -141,24 +141,49 @@ pic.addEventListener('error',()=>{const item=scenes.find(x=>x.id===scene);if(ite
 for(const item of scenes)option($('sceneSelect'),item.id,item.name);
 $('sceneSelect').onchange=e=>{say('');choose(e.target.value)};
 const select=$('soundSelect'),toggle=$('soundToggle'),volume=$('soundVolume'),hint=$('soundHint');
-let selectedSound=null,playToken=0;
-function soundUi(){const playing=!!selectedSound&&!selectedSound.paused;toggle.textContent=playing?'Ⅱ':'▶';toggle.setAttribute('aria-label',playing?'Pausar som ambiente':'Reproduzir som ambiente');toggle.title=toggle.getAttribute('aria-label');toggle.disabled=!selectedSound;volume.disabled=!selectedSound}
-function stopSounds(){playToken++;for(const a of tracks.values())a.pause()}
+let selectedSound=null,playToken=0,wantsSound=false,loadTimer=null,localSounds=new Set(),soundManifestReady=false;
+const localAudioPath=id=>'./assets/focus-audio/'+id+'.mp3?v=1';
+const limited=()=>navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||'');
+function soundUi(){const playing=!!selectedSound&&wantsSound;toggle.textContent=playing?'Ⅱ':'▶';toggle.setAttribute('aria-label',playing?'Pausar som ambiente':'Reproduzir som ambiente');toggle.title=toggle.getAttribute('aria-label');toggle.disabled=!selectedSound;volume.disabled=!selectedSound}
+function clearSoundTimer(){clearTimeout(loadTimer);loadTimer=null}
+function stopSounds(){wantsSound=false;playToken++;clearSoundTimer();for(const a of tracks.values())a.pause();soundUi()}
 function applyVolume(){const v=Math.min(100,Math.max(0,Number(volume.value)||0));if(selectedSound)selectedSound.volume=v/100;$('soundPercent').value=v+'%';$('soundPercent').textContent=v+'%';try{localStorage.setItem('psico_focus_volume_v2',String(v))}catch(_){}}
-async function playSound(){const a=selectedSound;if(!a)return;const token=++playToken;hint.textContent='Carregando som…';try{await a.play();if(token!==playToken){if(a!==selectedSound)a.pause();return}hint.textContent='Reproduzindo em loop.'}catch(_){if(token===playToken)hint.textContent='Não foi possível reproduzir. Toque em ▶ para tentar novamente.'}finally{soundUi()}}
+function soundSources(item){return [...(localSounds.has(item.id)?[localAudioPath(item.id)]:[]),directSound(item),file(item.file)]}
+function setSoundSource(a,item,index=0){const urls=soundSources(item);if(index>=urls.length)return false;a.dataset.sourceIndex=String(index);a.src=urls[index];return true}
+function nextSound(a,item){const current=a.currentSrc||a.src,urls=soundSources(item),i=urls.findIndex(x=>new URL(x,location.href).href===current);return setSoundSource(a,item,Math.max(0,i+1))}
+function failSound(a,item){if(a!==selectedSound||!wantsSound)return;clearSoundTimer();if(nextSound(a,item)){a.preload='auto';void playSound();return}wantsSound=false;playToken++;hint.textContent='Som indisponível. Toque em ▶ para tentar novamente.';soundUi()}
+function armSoundTimer(a,item,token){clearSoundTimer();loadTimer=setTimeout(()=>{if(a===selectedSound&&wantsSound&&playToken===token&&a.readyState<3)failSound(a,item)},6500)}
+async function playSound(){
+ const a=selectedSound,item=sounds.find(x=>tracks.get(x.id)===a);if(!a||!item)return;
+ wantsSound=true;soundUi();const token=++playToken;hint.textContent='Carregando som…';a.preload='auto';
+ if(!a.src||a.error)setSoundSource(a,item,0);
+ armSoundTimer(a,item,token);
+ try{await a.play();if(token!==playToken||!wantsSound){if(a!==selectedSound||!wantsSound)a.pause();return}clearSoundTimer();hint.textContent='Reproduzindo em loop.'}
+ catch(e){if(token!==playToken||!wantsSound)return;if(e?.name==='NotAllowedError'){wantsSound=false;clearSoundTimer();hint.textContent='Toque em ▶ para iniciar o som.'}else if(e?.name!=='AbortError')failSound(a,item)}
+ finally{soundUi()}
+}
 option(select,'none','Sem som');
 const soundGroups=new Map();
 for(const label of ['Sons ambientes','Jazz','Lo-fi']){const group=document.createElement('optgroup');group.label=label;select.append(group);soundGroups.set(label,group)}
-for(const item of sounds){option(soundGroups.get(item.group||'Sons ambientes'),item.id,item.name);const audio=new Audio();audio.loop=true;audio.preload=item.group?'none':'metadata';tracks.set(item.id,audio);audio.addEventListener('play',()=>{if(audio===selectedSound)soundUi();else audio.pause()});audio.addEventListener('pause',()=>{if(audio===selectedSound)soundUi()});audio.addEventListener('error',()=>{if(!audio.dataset.fallback){audio.dataset.fallback='1';audio.src=file(item.file);if(audio===selectedSound){audio.preload='auto';void playSound()}return}if(audio===selectedSound){hint.textContent='Som indisponível. Tente outra opção.';soundUi()}})}
-function warmSound(item,full=false){const a=tracks.get(item.id);if(!a)return;if(full)a.preload='auto';if(!a.src)a.src=directSound(item)}
-const limited=()=>navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||'');
-function warmAll(){if(limited())return;sounds.filter(item=>!item.group).forEach((item,i)=>setTimeout(()=>{if(!document.hidden)warmSound(item,false)},i*140))}
-if('requestIdleCallback' in window)requestIdleCallback(warmAll,{timeout:1800});else setTimeout(warmAll,600);
+for(const item of sounds){
+ option(soundGroups.get(item.group||'Sons ambientes'),item.id,item.name);
+ const audio=new Audio();audio.loop=true;audio.preload='metadata';tracks.set(item.id,audio);
+ audio.addEventListener('playing',()=>{if(audio!==selectedSound||!wantsSound){audio.pause();return}clearSoundTimer();hint.textContent='Reproduzindo em loop.';soundUi()});
+ audio.addEventListener('waiting',()=>{if(audio===selectedSound&&wantsSound){hint.textContent='Carregando som…';armSoundTimer(audio,item,playToken)}});
+ audio.addEventListener('pause',()=>{if(audio===selectedSound)soundUi()});
+ audio.addEventListener('error',()=>{if(audio===selectedSound&&wantsSound)failSound(audio,item)});
+}
+function warmSound(item,full=false){const a=tracks.get(item.id);if(!a)return;if(full)a.preload='auto';if(!a.src)setSoundSource(a,item);else if(a!==selectedSound&&localSounds.has(item.id)&&!a.src.includes('/assets/focus-audio/'))setSoundSource(a,item);}
+let warmStarted=false;
+function warmAll(){if(warmStarted||!soundManifestReady||limited()||document.hidden)return;warmStarted=true;const ordered=[...sounds.filter(item=>!item.group),...sounds.filter(item=>item.group)];ordered.forEach((item,i)=>setTimeout(()=>{if(!document.hidden)warmSound(item)},i*230))}
+fetch('./assets/focus-audio/catalog.json?v=1',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(data=>{if(Array.isArray(data?.items))localSounds=new Set(data.items.filter(x=>sounds.some(s=>s.id===x.id)&&x.file===x.id+'.mp3').map(x=>x.id))}).catch(()=>{}).finally(()=>{soundManifestReady=true;warmAll()});
 select.addEventListener('focus',warmAll);
 select.addEventListener('pointerenter',warmAll,{passive:true});
-select.onchange=()=>{stopSounds();const item=sounds.find(x=>x.id===select.value);selectedSound=item?tracks.get(item.id):null;credit($('soundCredit'),'Som: ',item);applyVolume();soundUi();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)warmAll()});
+select.onchange=()=>{stopSounds();const item=sounds.find(x=>x.id===select.value);selectedSound=item?tracks.get(item.id):null;
+ credit($('soundCredit'),'Som: ',item,localSounds.has(item?.id)?'áudio otimizado em MP3':undefined);applyVolume();soundUi();
  if(!item){hint.textContent='Sem som ambiente.';return}warmSound(item,true);void playSound()};
-toggle.onclick=()=>{if(!selectedSound)return;if(!selectedSound.paused){stopSounds();hint.textContent='Som pausado.';soundUi()}else void playSound()};
+toggle.onclick=()=>{if(!selectedSound)return;if(wantsSound){stopSounds();hint.textContent='Som pausado.'}else void playSound()};
 volume.oninput=applyVolume;
 try{const v=localStorage.getItem('psico_focus_volume_v2');if(v!==null&&Number.isFinite(Number(v)))volume.value=String(Math.max(0,Math.min(100,Number(v))))}catch(_){}applyVolume();soundUi();
 function render(){let sec=Math.ceil(Math.max(0,remaining)/1000);clock.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');$('play').textContent=deadline?'Pausar':(remaining<=0||remaining===durations[mode]*60000)?'Começar':'Retomar';$('minutes').disabled=!!deadline;$('timerProgress').style.width=Math.min(100,Math.max(0,100*(1-remaining/(durations[mode]*60000))))+'%'}

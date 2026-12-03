@@ -1,0 +1,110 @@
+[
+  {
+    "id": "rain",
+    "name": "Chuva",
+    "file": "Sound of rain.ogg",
+    "author": "Effib",
+    "license": "CC BY-SA 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Sound_of_rain.ogg"
+  },
+  {
+    "id": "sea",
+    "name": "Ondas",
+    "file": "Oceanwavescrushing.ogg",
+    "author": "Luftrum",
+    "license": "CC BY 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Oceanwavescrushing.ogg"
+  },
+  {
+    "id": "fire",
+    "name": "Lareira",
+    "file": "Campfire sound ambience.ogg",
+    "author": "Glaneur de sons",
+    "license": "CC BY 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Campfire_sound_ambience.ogg"
+  },
+  {
+    "id": "birds",
+    "name": "Pássaros",
+    "file": "Birdsong morning 01.ogg",
+    "author": "Martin Thurnherr",
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Birdsong_morning_01.ogg"
+  },
+  {
+    "id": "creek",
+    "name": "Riacho",
+    "file": "Forest lawn creek.ogg",
+    "author": "Dsw4",
+    "license": "Domínio público",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Forest_lawn_creek.ogg"
+  },
+  {
+    "id": "cafe",
+    "name": "Cafeteria",
+    "file": "Cafe ambiance.ogg",
+    "author": "Marble Toast",
+    "license": "CC0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Cafe_ambiance.ogg"
+  },
+  {
+    "id": "jazz-piano",
+    "name": "Jazz · Piano noturno",
+    "group": "Jazz",
+    "title": "Night on the Docks - Piano",
+    "file": "Night on the Docks - Piano (ISRC USUAN1100135).mp3",
+    "author": "Kevin MacLeod",
+    "license": "CC BY 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Night_on_the_Docks_-_Piano_%28ISRC_USUAN1100135%29.mp3"
+  },
+  {
+    "id": "jazz-lounge",
+    "name": "Jazz · Lounge",
+    "group": "Jazz",
+    "title": "Backbay Lounge",
+    "file": "Backbay Lounge (ISRC USUAN1700068).mp3",
+    "author": "Kevin MacLeod",
+    "license": "CC BY 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Backbay_Lounge_%28ISRC_USUAN1700068%29.mp3"
+  },
+  {
+    "id": "jazz-brazil",
+    "name": "Jazz · Samba suave",
+    "group": "Jazz",
+    "title": "Samba Isobel",
+    "file": "Samba Isobel (ISRC USUAN1700071).mp3",
+    "author": "Kevin MacLeod",
+    "license": "CC BY 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Samba_Isobel_%28ISRC_USUAN1700071%29.mp3"
+  },
+  {
+    "id": "lofi-rain",
+    "name": "Lo-fi · Janela embaçada",
+    "group": "Lo-fi",
+    "title": "Foggy Window",
+    "file": "Purrple Cat - Foggy Window.ogg",
+    "author": "Purrple Cat",
+    "license": "CC BY 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/85/Purrple_Cat_-_Foggy_Window.ogg/Purrple_Cat_-_Foggy_Window.ogg.mp3"
+  },
+  {
+    "id": "lofi-night",
+    "name": "Lo-fi · Noite tranquila",
+    "group": "Lo-fi",
+    "title": "Quiet Night",
+    "file": "Purrple Cat - Quiet Night.ogg",
+    "author": "Purrple Cat",
+    "license": "CC BY 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b1/Purrple_Cat_-_Quiet_Night.ogg/Purrple_Cat_-_Quiet_Night.ogg.mp3"
+  },
+  {
+    "id": "lofi-study",
+    "name": "Lo-fi · Estudo e relaxamento",
+    "group": "Lo-fi",
+    "title": "Study And Relax",
+    "file": "Study And Relax by Kevin MacLeod.ogg",
+    "author": "Kevin MacLeod",
+    "license": "CC BY 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9c/Study_And_Relax_by_Kevin_MacLeod.ogg/Study_And_Relax_by_Kevin_MacLeod.ogg.mp3"
+  }
+]

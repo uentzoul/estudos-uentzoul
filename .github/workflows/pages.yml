@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:
-    workflows: ["Transcrever podcasts PsicoTeca", "Gerar catálogo de modelos Canva", "Preparar temas nativos PowerPoint"]
+    workflows: ["Transcrever podcasts PsicoTeca", "Gerar catálogo de modelos Canva", "Preparar temas nativos PowerPoint", "Otimizar sons da Concentração"]
     types: [completed]
     branches: [main]
 permissions:

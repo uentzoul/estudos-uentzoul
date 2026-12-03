@@ -1839,7 +1839,7 @@ test('Concentração oferece três faixas de jazz e três lo-fi com créditos, l
  assert.ok(source.includes('audio.loop=true'));
  assert.ok(source.includes('sounds.filter(item=>!item.group)'));
  assert.ok(source.includes("soundGroups.get(item.group||'Sons ambientes')"));
- assert.match(workspace,/concentracao\.html\?v=20261203-motion09/);
+ assert.match(workspace,/concentracao\.html\?v=20261203-audio-fast1/);
 });
 
 test('Podcast mobile mantém player e transcrição, com opções secundárias recolhidas',()=>{
@@ -2023,4 +2023,16 @@ test('Temas Google têm manifesto separado e passam pela mesma verificação de 
  const workflow=read('.github/workflows/native-themes.yml');
  assert.match(workflow,/python scripts\/build-native-themes\.py google/);
  assert.match(workflow,/steps\.google\.outcome/);
+});
+
+test('Concentração usa MP3 locais verificados e mantém fallback e pré-carregamento limitado',()=>{
+ const source=read('concentracao.html'),manifest=JSON.parse(read('scripts/focus-audio-sources.json'));
+ assert.equal(manifest.length,12);assert.equal(new Set(manifest.map(x=>x.id)).size,12);
+ assert.match(source,/assets\/focus-audio\/catalog\.json/);
+ assert.match(source,/localSounds\.has\(item\.id\)\?\[localAudioPath\(item\.id\)\]/);
+ assert.match(source,/audio\.preload='metadata'/);
+ assert.match(source,/function warmAll\(\)\{if\(warmStarted\|\|!soundManifestReady\|\|limited\(\)/);
+ assert.match(source,/function failSound/);
+ assert.match(source,/clearSoundTimer/);
+ assert.match(read('.github/workflows/pages.yml'),/Otimizar sons da Concentração/);
 });
