@@ -1,0 +1,3861 @@
+{
+  "summary": {
+    "total": 385,
+    "processed": 385,
+    "previews": 385,
+    "translated": 370,
+    "downloadFailures": []
+  },
+  "items": [
+    {
+      "id": "1b5Fl-Mp3yER8wmX1bPHpWBxZ_GufWi96",
+      "bytes": 7196356,
+      "originalTitle": "Psychology Project",
+      "preview": "1b5Fl-Mp3yER8wmX1bPHpWBxZ_GufWi96.webp",
+      "previewSource": "rendered",
+      "title": "Projeto de Psicologia",
+      "translation": "verified",
+      "complete": true
+    },
+    {
+      "id": "11pLXwVZYxpyFAc9MYvBGcawjcklY9FUz",
+      "bytes": 921238,
+      "originalTitle": "Thesis Defense",
+      "preview": "11pLXwVZYxpyFAc9MYvBGcawjcklY9FUz.webp",
+      "previewSource": "rendered",
+      "title": "Defesa da Tese",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1oadR_o_PpG4z6G4L7DltJjfvm_1eOKo3",
+      "bytes": 5076807,
+      "originalTitle": "Psychology Project",
+      "preview": "1oadR_o_PpG4z6G4L7DltJjfvm_1eOKo3.webp",
+      "previewSource": "rendered",
+      "title": "Projeto de Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1upB43oLLPDf0XsP3Xm7ZxQS9lJDha82t",
+      "bytes": 1525001,
+      "originalTitle": "Defesa de Tese",
+      "preview": "1upB43oLLPDf0XsP3Xm7ZxQS9lJDha82t.webp",
+      "previewSource": "rendered",
+      "title": "Defesa de Tese",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1yJisAbkXEszrTIw6gfSMn9Lom770UMpU",
+      "bytes": 17634733,
+      "originalTitle": "VOCÊ CONHECE O janeiro branco?",
+      "preview": "1yJisAbkXEszrTIw6gfSMn9Lom770UMpU.webp",
+      "previewSource": "rendered",
+      "title": "VOCÊ CONHECE O janeiro branco?",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1HfVZFZjTcwEZ_W1onuWjYjvcNwh-JlEk",
+      "bytes": 1902054,
+      "originalTitle": "Setembro Amarelo",
+      "preview": "1HfVZFZjTcwEZ_W1onuWjYjvcNwh-JlEk.webp",
+      "previewSource": "rendered",
+      "title": "Setembro Amarelo",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1Y3FmzaUTzKMWbuA-lNe0n8QH02FjJfyH",
+      "bytes": 6558880,
+      "originalTitle": "Pitch Deck",
+      "preview": "1Y3FmzaUTzKMWbuA-lNe0n8QH02FjJfyH.webp",
+      "previewSource": "rendered",
+      "title": "Pitch Deck",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1ZF9lq4ASaFQRS2H7WkZ0ddwr8H714J9Q",
+      "bytes": 7203172,
+      "originalTitle": "O impacto das redes sociais na aprendizagem",
+      "preview": "1ZF9lq4ASaFQRS2H7WkZ0ddwr8H714J9Q.webp",
+      "previewSource": "drive",
+      "title": "O impacto das redes sociais na aprendizagem",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1k_U5Gtw41DVBQ-9-wQK-kcayoTolTNN3",
+      "bytes": 2391293,
+      "originalTitle": "Mindfulness in Mental Health & Recovery",
+      "preview": "1k_U5Gtw41DVBQ-9-wQK-kcayoTolTNN3.webp",
+      "previewSource": "rendered",
+      "title": "Mindfulness na Saúde Mental e Recuperação",
+      "translation": "verified",
+      "complete": true
+    },
+    {
+      "id": "1AVQ4kPnI-X3wm7Z9dMmFfC1RM5pbzpXk",
+      "bytes": 6877287,
+      "originalTitle": "Understanding Mental Clutter",
+      "preview": "1AVQ4kPnI-X3wm7Z9dMmFfC1RM5pbzpXk.webp",
+      "previewSource": "rendered",
+      "title": "Entendendo a Sobrecarga Mental",
+      "translation": "verified",
+      "complete": true
+    },
+    {
+      "id": "1FkZGzsutL-6u4lNNGco8EN1IMGNjKWyW",
+      "bytes": 3614129,
+      "originalTitle": "Terapia online",
+      "preview": "1FkZGzsutL-6u4lNNGco8EN1IMGNjKWyW.webp",
+      "previewSource": "rendered",
+      "title": "Terapia online",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1OpTzs0IdCMt8BeM4FoRltl_tr0oASm5s",
+      "bytes": 5765371,
+      "originalTitle": "Psychology Project Presentation",
+      "preview": "1OpTzs0IdCMt8BeM4FoRltl_tr0oASm5s.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação do Projeto Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1OTyE9XJPIMoUUI8Zt_qnhW56qlDuHkQH",
+      "bytes": 8852952,
+      "originalTitle": "Estratégia das Redes Sociais",
+      "preview": "1OTyE9XJPIMoUUI8Zt_qnhW56qlDuHkQH.webp",
+      "previewSource": "rendered",
+      "title": "Estratégia das Redes Sociais",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1CTjoCcLSTLCrL5-OnicMr7MppnvIaqQe",
+      "bytes": 35494815,
+      "originalTitle": "Fall",
+      "preview": "1CTjoCcLSTLCrL5-OnicMr7MppnvIaqQe.webp",
+      "previewSource": "rendered",
+      "title": "Queda",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1acHaebXdMj9RONCQG26FbzLQ_fjQVds9",
+      "bytes": 17060403,
+      "originalTitle": "Práticas Do Bem-Viver Para O Ano Inteiro",
+      "preview": "1acHaebXdMj9RONCQG26FbzLQ_fjQVds9.webp",
+      "previewSource": "rendered",
+      "title": "Práticas Do Bem-Viver Para O Ano Inteiro",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1ATQaUPnKHkjvtBoO37dLez-7jejUIwLb",
+      "bytes": 2764624,
+      "originalTitle": "Understanding Anxiety",
+      "preview": "1ATQaUPnKHkjvtBoO37dLez-7jejUIwLb.webp",
+      "previewSource": "rendered",
+      "title": "Compreender a Ansiedade",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "116wZ9hjsh7QqG8n61cbiCtXhBrIPTm_m",
+      "bytes": 5825527,
+      "originalTitle": "Setembro e o cuidado com a saúde mental",
+      "preview": "116wZ9hjsh7QqG8n61cbiCtXhBrIPTm_m.webp",
+      "previewSource": "rendered",
+      "title": "Setembro e o cuidado com a saúde mental",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1jI3SMZuMgM-3UlY4singGE3U21H1pDTo",
+      "bytes": 10179953,
+      "originalTitle": "Coworking De Saúde",
+      "preview": "1jI3SMZuMgM-3UlY4singGE3U21H1pDTo.webp",
+      "previewSource": "rendered",
+      "title": "Coworking De Saúde",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1HS0RyMJclM2QPVDOtXrbCxKmfqAiFSMx",
+      "bytes": 19819372,
+      "originalTitle": "Leisure Studies",
+      "preview": "1HS0RyMJclM2QPVDOtXrbCxKmfqAiFSMx.webp",
+      "previewSource": "rendered",
+      "title": "Estudos de Lazer",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1KOF4bgF0eYVQFlT0JVagKDhiOqTPeiu1",
+      "bytes": 8710181,
+      "originalTitle": "The Emotional World of Children",
+      "preview": "1KOF4bgF0eYVQFlT0JVagKDhiOqTPeiu1.webp",
+      "previewSource": "rendered",
+      "title": "O mundo emocional das crianças",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1XUH-rphm-mxEeC01omVR4lHeoWCbSdGE",
+      "bytes": 2532586,
+      "originalTitle": "The Psychology of Learning",
+      "preview": "1XUH-rphm-mxEeC01omVR4lHeoWCbSdGE.webp",
+      "previewSource": "rendered",
+      "title": "A Psicologia da Aprendizagem",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "16DoRVxi5UEOeOWeB-MZmzarK2PVxWU6O",
+      "bytes": 4801305,
+      "originalTitle": "Psychology In Our Daily Life",
+      "preview": "16DoRVxi5UEOeOWeB-MZmzarK2PVxWU6O.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia em nossa vida diária",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1wDmWusp3FXp1Vr3mDPYXtJfDd2eaD2FU",
+      "bytes": 1123330,
+      "originalTitle": "Defesa de Tese",
+      "preview": "1wDmWusp3FXp1Vr3mDPYXtJfDd2eaD2FU.webp",
+      "previewSource": "rendered",
+      "title": "Defesa de Tese",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1Ftl44HmEib7TVtUDHXzdqP1aLS-gcP23",
+      "bytes": 7267101,
+      "originalTitle": "Psychology",
+      "preview": "1Ftl44HmEib7TVtUDHXzdqP1aLS-gcP23.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1VSTB8XeiK3KoGCmaBE-_RMCSsk1ZBHOF",
+      "bytes": 4578790,
+      "originalTitle": "Understanding Depression",
+      "preview": "1VSTB8XeiK3KoGCmaBE-_RMCSsk1ZBHOF.webp",
+      "previewSource": "drive",
+      "title": "Compreender a Depressão",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "13FSikDAvRLkyiaD2knCv6AD5GUk2eRox",
+      "bytes": 2487550,
+      "originalTitle": "The Psychology of Decision-Making",
+      "preview": "13FSikDAvRLkyiaD2knCv6AD5GUk2eRox.webp",
+      "previewSource": "rendered",
+      "title": "A Psicologia da Tomada de Decisão",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1m0cJBjbMaVxUG_UiKgB2LZR9ghLjyZFC",
+      "bytes": 4012701,
+      "originalTitle": "Emotional Awareness",
+      "preview": "1m0cJBjbMaVxUG_UiKgB2LZR9ghLjyZFC.webp",
+      "previewSource": "rendered",
+      "title": "Consciência emocional",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "15F2qpLsQmaHdKYpYXVQLAagVj45uzf6N",
+      "bytes": 7287081,
+      "originalTitle": "Aprenda Melhor E Mais Rápido",
+      "preview": "15F2qpLsQmaHdKYpYXVQLAagVj45uzf6N.webp",
+      "previewSource": "rendered",
+      "title": "Aprenda Melhor E Mais Rápido",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1XRspvwVDThYDgp2-7hrgtMmqJELyWhMx",
+      "bytes": 12504006,
+      "originalTitle": "Mental Health",
+      "preview": "1XRspvwVDThYDgp2-7hrgtMmqJELyWhMx.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1gCe-jreKWmvHcKmOTaIoF4NJVjHimBAe",
+      "bytes": 535237,
+      "originalTitle": "Psychology Presentation",
+      "preview": "1gCe-jreKWmvHcKmOTaIoF4NJVjHimBAe.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação em Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1KUmjb749mXr7VwU8K2VcwHYhZRj_FiWX",
+      "bytes": 11280328,
+      "originalTitle": "Discovering the Child's Mind",
+      "preview": "1KUmjb749mXr7VwU8K2VcwHYhZRj_FiWX.webp",
+      "previewSource": "rendered",
+      "title": "Descobrir a Mente da Criança",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1AfMSIScNoGAl5uaCSgHIwamwsr0L2jlp",
+      "bytes": 4667984,
+      "originalTitle": "Understanding Mental Health",
+      "preview": "1AfMSIScNoGAl5uaCSgHIwamwsr0L2jlp.webp",
+      "previewSource": "rendered",
+      "title": "Entender a Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1sQwNYyrJTcRYLWOr6O15yMhIXUCu0IFU",
+      "bytes": 7219785,
+      "originalTitle": "Cognitive Science",
+      "preview": "1sQwNYyrJTcRYLWOr6O15yMhIXUCu0IFU.webp",
+      "previewSource": "rendered",
+      "title": "Ciência Cognitiva",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1wJanDHRXPD7o9xLNPISKL7weZMlbaWC-",
+      "bytes": 6407221,
+      "originalTitle": "Emotional Intelligence",
+      "preview": "1wJanDHRXPD7o9xLNPISKL7weZMlbaWC-.webp",
+      "previewSource": "rendered",
+      "title": "Inteligência emocional",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1KPtg10H44zIgFnZqWzPQHC576iG-YrUi",
+      "bytes": 5201599,
+      "originalTitle": "The Evolution of Psychology Over Time",
+      "preview": "1KPtg10H44zIgFnZqWzPQHC576iG-YrUi.webp",
+      "previewSource": "rendered",
+      "title": "A evolução da psicologia ao longo do tempo",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1GMXbrqhWDzVYUCTnhLtb9z33XTyxlQUp",
+      "bytes": 4563581,
+      "originalTitle": "Trabalho de conclusão",
+      "preview": "1GMXbrqhWDzVYUCTnhLtb9z33XTyxlQUp.webp",
+      "previewSource": "rendered",
+      "title": "Trabalho de conclusão",
+      "translation": "pending",
+      "complete": false
+    },
+    {
+      "id": "1q15DDquv3S79OGqMb-095nS7agGk1AAp",
+      "bytes": 2513521,
+      "originalTitle": "Cores teoria intro",
+      "preview": "1q15DDquv3S79OGqMb-095nS7agGk1AAp.webp",
+      "previewSource": "rendered",
+      "title": "Cores teoria intro",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1TbYXd_ZdJ3uPmCXV8Q7wOitoDgeE5XeT",
+      "bytes": 14448154,
+      "originalTitle": "Psychology of Sustainability",
+      "preview": "1TbYXd_ZdJ3uPmCXV8Q7wOitoDgeE5XeT.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia da Sustentabilidade",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "13fXG12orweCMTv51YZxoxop5TazqiNsC",
+      "bytes": 3055533,
+      "originalTitle": "Critical Thinking",
+      "preview": "13fXG12orweCMTv51YZxoxop5TazqiNsC.webp",
+      "previewSource": "rendered",
+      "title": "Pensamento crítico",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1KJQqDCuc-HUX7anu8C2h288AxTyo5HRf",
+      "bytes": 2974535,
+      "originalTitle": "Social Psychology",
+      "preview": "1KJQqDCuc-HUX7anu8C2h288AxTyo5HRf.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia Social",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1h3-IG9HEZqgkPOKnGbBC1kHzVe2XLgMl",
+      "bytes": 14316069,
+      "originalTitle": "Cuidar da sua mente também é um ato de coragem",
+      "preview": "1h3-IG9HEZqgkPOKnGbBC1kHzVe2XLgMl.webp",
+      "previewSource": "rendered",
+      "title": "Cuidar da sua mente também é um ato de coragem",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "13BMXT4DZwbQA91eJjInp5RcNm0T5-mm_",
+      "bytes": 17369864,
+      "originalTitle": "Mental Health",
+      "preview": "13BMXT4DZwbQA91eJjInp5RcNm0T5-mm_.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1S7gSYepx1a_G-qNUeCg21GAKNW-lO6wC",
+      "bytes": 3026784,
+      "originalTitle": "Mental Health",
+      "preview": "1S7gSYepx1a_G-qNUeCg21GAKNW-lO6wC.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1NPZTKy3k-mHnmkxTjTdH_I-qApeXcMRg",
+      "bytes": 6809713,
+      "originalTitle": "Psychology",
+      "preview": "1NPZTKy3k-mHnmkxTjTdH_I-qApeXcMRg.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "15-TZYRrn4UKLowNYtCg0VRY6HKh27iE_",
+      "bytes": 7323085,
+      "originalTitle": "Decision-Making Psychology",
+      "preview": "15-TZYRrn4UKLowNYtCg0VRY6HKh27iE_.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia de tomada de decisão",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1Cv8wWHHeD8srsofyrZlJUtZulsSx5i1B",
+      "bytes": 5903960,
+      "originalTitle": "Psychology Project",
+      "preview": "1Cv8wWHHeD8srsofyrZlJUtZulsSx5i1B.webp",
+      "previewSource": "rendered",
+      "title": "Projeto de Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1rySD72FgZ8JtgTg1kRSe2_PnfTsEH-Fe",
+      "bytes": 9420661,
+      "originalTitle": "Treinar o Cérebro",
+      "preview": "1rySD72FgZ8JtgTg1kRSe2_PnfTsEH-Fe.webp",
+      "previewSource": "rendered",
+      "title": "Treinar o Cérebro",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1-D31x-nmI2u2iZwTr15iM-jX4w7xDI09",
+      "bytes": 4725936,
+      "originalTitle": "Mental Health",
+      "preview": "1-D31x-nmI2u2iZwTr15iM-jX4w7xDI09.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1pvC0gye5P_tmRPD1S1yGZlj5raBfsDx9",
+      "bytes": 215998,
+      "originalTitle": "Inteligência Artificial na Psicologia",
+      "preview": "1pvC0gye5P_tmRPD1S1yGZlj5raBfsDx9.webp",
+      "previewSource": "rendered",
+      "title": "Inteligência Artificial na Psicologia",
+      "translation": "pending",
+      "complete": false
+    },
+    {
+      "id": "13JuC3eBGZmICYYRVr0LCA5cobJ-9_ocv",
+      "bytes": 5380273,
+      "originalTitle": "Psychology Presentation",
+      "preview": "13JuC3eBGZmICYYRVr0LCA5cobJ-9_ocv.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação em Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1DSg4ultX6YTrWfYGBSflPxfUxJ7LfPBG",
+      "bytes": 6102523,
+      "originalTitle": "Psychology Project",
+      "preview": "1DSg4ultX6YTrWfYGBSflPxfUxJ7LfPBG.webp",
+      "previewSource": "rendered",
+      "title": "Projeto de Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1pFxt7QfxdFj3RtIbqjXIewY_pZzFxZu1",
+      "bytes": 7872586,
+      "originalTitle": "Psychology Project",
+      "preview": "1pFxt7QfxdFj3RtIbqjXIewY_pZzFxZu1.webp",
+      "previewSource": "rendered",
+      "title": "Projeto de Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1GUEQC8MR5ypZ5_-cOCHvuq7dMHqVQfFI",
+      "bytes": 894425,
+      "originalTitle": "Psychology",
+      "preview": "1GUEQC8MR5ypZ5_-cOCHvuq7dMHqVQfFI.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1jqX9TprxcTPCO9Ahfxo-cO1GyZEYpypR",
+      "bytes": 19548439,
+      "originalTitle": "Child Psychology Understanding the World of Children",
+      "preview": "1jqX9TprxcTPCO9Ahfxo-cO1GyZEYpypR.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia Infantil Compreendendo o Mundo das Crianças",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1PuOCtEWGEnOqq8Aog-zYvpZ7oTuNwjkp",
+      "bytes": 9230373,
+      "originalTitle": "Neuromarketing The Intersection of Neuroscience and Marketing",
+      "preview": "1PuOCtEWGEnOqq8Aog-zYvpZ7oTuNwjkp.webp",
+      "previewSource": "rendered",
+      "title": "Neuromarketing A Interseção de Neurociência e Marketing",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "10BtUdYhKHbXjvsmSDaLf9ULM1b1kwOP5",
+      "bytes": 21936555,
+      "originalTitle": "Inside the Human Brain",
+      "preview": "10BtUdYhKHbXjvsmSDaLf9ULM1b1kwOP5.webp",
+      "previewSource": "rendered",
+      "title": "Dentro do cérebro humano",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1mQD2b7M3NJXuhsNv2JfkNi_FJ5DCe1uF",
+      "bytes": 8802618,
+      "originalTitle": "Mental Health",
+      "preview": "1mQD2b7M3NJXuhsNv2JfkNi_FJ5DCe1uF.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1NaAmaHYQ95MpaYe-Igiq0txMi1WrZqWK",
+      "bytes": 34379252,
+      "originalTitle": "Florista Hera Arranjos Florais",
+      "preview": "1NaAmaHYQ95MpaYe-Igiq0txMi1WrZqWK.webp",
+      "previewSource": "rendered",
+      "title": "Florista Hera Arranjos Florais",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "138kg6GYRMDfo0Fb1QPU0E8JeTWinAlAO",
+      "bytes": 3354872,
+      "originalTitle": "Bipolar Disorder",
+      "preview": "138kg6GYRMDfo0Fb1QPU0E8JeTWinAlAO.webp",
+      "previewSource": "drive",
+      "title": "Perturbação bipolar",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1HQ5l1SrpODK4TCHydD-ijNj0zwdpZWI3",
+      "bytes": 3395895,
+      "originalTitle": "Mental Health and Wellness",
+      "preview": "1HQ5l1SrpODK4TCHydD-ijNj0zwdpZWI3.webp",
+      "previewSource": "rendered",
+      "title": "Saúde mental e bem - estar",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1CC0PmHw6fMxfuPUaUC-FPvLU9ymBjX99",
+      "bytes": 5593068,
+      "originalTitle": "Post-Traumatic Stress Disorder",
+      "preview": "1CC0PmHw6fMxfuPUaUC-FPvLU9ymBjX99.webp",
+      "previewSource": "rendered",
+      "title": "Distúrbio de Stress Pós-Traumático",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1D-14aB8x_yHMsikM9lb4iB_g62ywjbzz",
+      "bytes": 4022980,
+      "originalTitle": "Intelligence",
+      "preview": "1D-14aB8x_yHMsikM9lb4iB_g62ywjbzz.webp",
+      "previewSource": "rendered",
+      "title": "Inteligência",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1L7Y91VRuJ1JCGYKYq0bVoH7KJUaFEiCq",
+      "bytes": 12021356,
+      "originalTitle": "Understanding Narcissism",
+      "preview": "1L7Y91VRuJ1JCGYKYq0bVoH7KJUaFEiCq.webp",
+      "previewSource": "rendered",
+      "title": "Compreender o Narcisismo",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1uVfW622RTpYu7_mK14IpXzCUccLMaabS",
+      "bytes": 4519127,
+      "originalTitle": "Psychology",
+      "preview": "1uVfW622RTpYu7_mK14IpXzCUccLMaabS.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "197bu_SA7mGc_dh0WaAsgBf0tIYxByCLX",
+      "bytes": 554187,
+      "originalTitle": "Thesis Defense",
+      "preview": "197bu_SA7mGc_dh0WaAsgBf0tIYxByCLX.webp",
+      "previewSource": "rendered",
+      "title": "Thesis Defense",
+      "translation": "pending",
+      "complete": false
+    },
+    {
+      "id": "1xEaz0WeR2Nzh9Yzgooh9duCuM03btdIF",
+      "bytes": 8392182,
+      "originalTitle": "Understanding Men's Mental Health",
+      "preview": "1xEaz0WeR2Nzh9Yzgooh9duCuM03btdIF.webp",
+      "previewSource": "rendered",
+      "title": "Compreender a Saúde Mental dos Homens",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1Ht4RilIKEJo9z5la9EWYCToCylXixli6",
+      "bytes": 6349736,
+      "originalTitle": "Brain",
+      "preview": "1Ht4RilIKEJo9z5la9EWYCToCylXixli6.webp",
+      "previewSource": "rendered",
+      "title": "Cérebro",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1n2AEw3SiYV-3WRofXOfoHardgQMTxXBP",
+      "bytes": 2104123,
+      "originalTitle": "Understanding Depression",
+      "preview": "1n2AEw3SiYV-3WRofXOfoHardgQMTxXBP.webp",
+      "previewSource": "rendered",
+      "title": "Compreender a Depressão",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "15DwzRd4L89vZb6aoEUzuO-xqqHxdaSNO",
+      "bytes": 19065853,
+      "originalTitle": "Thesis Defense",
+      "preview": "15DwzRd4L89vZb6aoEUzuO-xqqHxdaSNO.webp",
+      "previewSource": "drive",
+      "title": "Defesa da Tese",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1KRPA5KjvzJWqDNqYfCAcCvFx8QWFVyxi",
+      "bytes": 23185160,
+      "originalTitle": "The Psychology of Fear",
+      "preview": "1KRPA5KjvzJWqDNqYfCAcCvFx8QWFVyxi.webp",
+      "previewSource": "rendered",
+      "title": "A Psicologia do Medo",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "10U8oYPkZAqyubeGDljJR1b4Y53pnlB5v",
+      "bytes": 6272444,
+      "originalTitle": "Psychology Project",
+      "preview": "10U8oYPkZAqyubeGDljJR1b4Y53pnlB5v.webp",
+      "previewSource": "rendered",
+      "title": "Projeto de Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1qdiE_kKds_uYie4jQQafT27k3KXVX-ne",
+      "bytes": 11026531,
+      "originalTitle": "FACULDADE DO OESTE Compreender os Sonhos",
+      "preview": "1qdiE_kKds_uYie4jQQafT27k3KXVX-ne.webp",
+      "previewSource": "rendered",
+      "title": "FACULDADE DO OESTE Compreender os Sonhos",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "14kjHlyzOCVfCvjefFX4KectXF6eGMPSd",
+      "bytes": 17293069,
+      "originalTitle": "Consultoria Em Moda",
+      "preview": "14kjHlyzOCVfCvjefFX4KectXF6eGMPSd.webp",
+      "previewSource": "rendered",
+      "title": "Consultoria Em Moda",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1R_DLgF2ivK1gkTx4UvikaXppJl0imCya",
+      "bytes": 1152681,
+      "originalTitle": "Proposta comercial",
+      "preview": "1R_DLgF2ivK1gkTx4UvikaXppJl0imCya.webp",
+      "previewSource": "rendered",
+      "title": "Proposta comercial",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1Xj7GgCFle1xn6OE9nTZsEzpUqLto3WRw",
+      "bytes": 2807748,
+      "originalTitle": "Emotional Intelligent",
+      "preview": "1Xj7GgCFle1xn6OE9nTZsEzpUqLto3WRw.webp",
+      "previewSource": "rendered",
+      "title": "Inteligente Emocional",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1bQyREg5vaW_qacvaopuplm6dnrz6atNJ",
+      "bytes": 1343831,
+      "originalTitle": "Psychology",
+      "preview": "1bQyREg5vaW_qacvaopuplm6dnrz6atNJ.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "11GUNvEgUpE9JhIHpJU6XXZVOR80wk1sN",
+      "bytes": 1295201,
+      "originalTitle": "Psychology & Behavioral Analytics Journey",
+      "preview": "11GUNvEgUpE9JhIHpJU6XXZVOR80wk1sN.webp",
+      "previewSource": "rendered",
+      "title": "Viagem de Psicologia e Análise Comportamental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1NsGtuk63fpI73NAoRxQhMlcV0uUPZG2W",
+      "bytes": 7061914,
+      "originalTitle": "Psychology",
+      "preview": "1NsGtuk63fpI73NAoRxQhMlcV0uUPZG2W.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1bHQU8Wyrx8O6dF98aK5LqEai4O3Gdr1o",
+      "bytes": 13254864,
+      "originalTitle": "Anxiety Disorder",
+      "preview": "1bHQU8Wyrx8O6dF98aK5LqEai4O3Gdr1o.webp",
+      "previewSource": "rendered",
+      "title": "Perturbações da ansiedade",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1yyy5lPwG43hkKBZDdCblPXUE72bzRpPZ",
+      "bytes": 8041202,
+      "originalTitle": "Human Behavior",
+      "preview": "1yyy5lPwG43hkKBZDdCblPXUE72bzRpPZ.webp",
+      "previewSource": "rendered",
+      "title": "Comportamento Humano",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1WPfEKIQYVPLhaqihJLjQ1v5c2Fd0XCs9",
+      "bytes": 17880339,
+      "originalTitle": "Psychology Project",
+      "preview": "1WPfEKIQYVPLhaqihJLjQ1v5c2Fd0XCs9.webp",
+      "previewSource": "rendered",
+      "title": "Projeto de Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1gQgeav0vpHEcTiH9kO_i_dsCfXfU6chn",
+      "bytes": 12834738,
+      "originalTitle": "Unlocking the Criminal Mind",
+      "preview": "1gQgeav0vpHEcTiH9kO_i_dsCfXfU6chn.webp",
+      "previewSource": "rendered",
+      "title": "Desbloquear a Mente Criminal",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1RPkdcGhfismQZ_4T0j1qvYoErYYTh_gT",
+      "bytes": 5697342,
+      "originalTitle": "Psychology",
+      "preview": "1RPkdcGhfismQZ_4T0j1qvYoErYYTh_gT.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1zZap57aapd-M7Avh0pjS4y7tD0uHoTH6",
+      "bytes": 3853662,
+      "originalTitle": "Psychology",
+      "preview": "1zZap57aapd-M7Avh0pjS4y7tD0uHoTH6.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1jCRC28Lq3W7AbCNsxAjwDHlngvojSRIs",
+      "bytes": 9706526,
+      "originalTitle": "Psychology Project",
+      "preview": "1jCRC28Lq3W7AbCNsxAjwDHlngvojSRIs.webp",
+      "previewSource": "rendered",
+      "title": "Projeto de Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1lUISJFHNzF5nhpze-oYlA2uSbWyGNpBb",
+      "bytes": 1506399,
+      "originalTitle": "Psychology",
+      "preview": "1lUISJFHNzF5nhpze-oYlA2uSbWyGNpBb.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "14xbXeYRTo_QGXQa9IQ7w3xJFfRMUfPpW",
+      "bytes": 6407278,
+      "originalTitle": "PSYCHOLOGY Presentation",
+      "preview": "14xbXeYRTo_QGXQa9IQ7w3xJFfRMUfPpW.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação da Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1FLHwhIokO3yWw4L7an54B6y2FoSENloI",
+      "bytes": 17796974,
+      "originalTitle": "Mental Health",
+      "preview": "1FLHwhIokO3yWw4L7an54B6y2FoSENloI.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1XEPHMvm93LXveHRTm5duRE2AT8CG7yp9",
+      "bytes": 11379270,
+      "originalTitle": "Defesa de TCC",
+      "preview": "1XEPHMvm93LXveHRTm5duRE2AT8CG7yp9.webp",
+      "previewSource": "rendered",
+      "title": "Defesa de TCC",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1Z0YkC0yf_Q7JKV59VUAbcM11XKN3ARCl",
+      "bytes": 8239212,
+      "originalTitle": "Janeiro Branco PROMOVENDO A SAÚDE MENTAL NO AMBIENTE DE TRABALHO",
+      "preview": "1Z0YkC0yf_Q7JKV59VUAbcM11XKN3ARCl.webp",
+      "previewSource": "rendered",
+      "title": "Janeiro Branco PROMOVENDO A SAÚDE MENTAL NO AMBIENTE DE TRABALHO",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1yQkPCrk0FDehluQgvoYKAWVvfkkYPc2p",
+      "bytes": 2643506,
+      "originalTitle": "Mind Process",
+      "preview": "1yQkPCrk0FDehluQgvoYKAWVvfkkYPc2p.webp",
+      "previewSource": "rendered",
+      "title": "Processo Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1vO58ViUIvnApGTda4Fs_6I2TcRtq-9B8",
+      "bytes": 2998247,
+      "originalTitle": "Wardiere Inc. Unlocking the World of MBTI Discover the science of personality",
+      "preview": "1vO58ViUIvnApGTda4Fs_6I2TcRtq-9B8.webp",
+      "previewSource": "rendered",
+      "title": "Wardiere Inc. Desbloqueando o Mundo da MBTI Descubra a ciência da personalidade",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1tGqx2HNd8n0CJxe7f8JoTjoFTCa8IfeX",
+      "bytes": 9207334,
+      "originalTitle": "Psychology Project Presentation",
+      "preview": "1tGqx2HNd8n0CJxe7f8JoTjoFTCa8IfeX.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação do Projeto Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1mLWt7FvakPYZnbxh0ENaNya5sUUKR4qZ",
+      "bytes": 7434558,
+      "originalTitle": "Child Psychology",
+      "preview": "1mLWt7FvakPYZnbxh0ENaNya5sUUKR4qZ.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia Infantil",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1iVTN18-dJNdZDpmoG7k2uaq42G4h2j0b",
+      "bytes": 4553496,
+      "originalTitle": "Ginyard International Co. BEAUTY CONSUMER PSYCHOLOGY",
+      "preview": "1iVTN18-dJNdZDpmoG7k2uaq42G4h2j0b.webp",
+      "previewSource": "rendered",
+      "title": "PSICOLOGIA DO CONSUMIDORES DE BEAUTY",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1jxCy0NfmDRGsxOVJKi-sD-pgETQmhaFT",
+      "bytes": 605239,
+      "originalTitle": "Building Emotional Resilience",
+      "preview": "1jxCy0NfmDRGsxOVJKi-sD-pgETQmhaFT.webp",
+      "previewSource": "rendered",
+      "title": "Construindo Resiliência Emocional",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1bMMSH5t-6OqgrkPrgnfSnKYb3uTdP-uI",
+      "bytes": 4328314,
+      "originalTitle": "Psychology",
+      "preview": "1bMMSH5t-6OqgrkPrgnfSnKYb3uTdP-uI.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1AOOSMagxbBSEm_0tzAZlWY4w5R6zmPvM",
+      "bytes": 3863489,
+      "originalTitle": "Reflita sobre isso Você pode descobrir novos interesses para explorar",
+      "preview": "1AOOSMagxbBSEm_0tzAZlWY4w5R6zmPvM.webp",
+      "previewSource": "rendered",
+      "title": "Reflita sobre isso Você pode descobrir novos interesses para explorar",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1PYPzR0No3tyuT1kqpdnxLRsYoTmrDHom",
+      "bytes": 8141709,
+      "originalTitle": "Psychology Project",
+      "preview": "1PYPzR0No3tyuT1kqpdnxLRsYoTmrDHom.webp",
+      "previewSource": "rendered",
+      "title": "Projeto de Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1q2tuAnOW67P9J19XGH5DpCcGD78AtCLq",
+      "bytes": 5980975,
+      "originalTitle": "Consciência interpessoal",
+      "preview": "1q2tuAnOW67P9J19XGH5DpCcGD78AtCLq.webp",
+      "previewSource": "rendered",
+      "title": "Consciência interpessoal",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1UKs7IkUQBnZ-ftoLrVMaDMmBDxAah3ug",
+      "bytes": 4982557,
+      "originalTitle": "Thesis Defense",
+      "preview": "1UKs7IkUQBnZ-ftoLrVMaDMmBDxAah3ug.webp",
+      "previewSource": "rendered",
+      "title": "Thesis Defense",
+      "translation": "pending",
+      "complete": false
+    },
+    {
+      "id": "1bKWgVYI_lj71OFr5U3XEv8KBVidjLuH5",
+      "bytes": 3853495,
+      "originalTitle": "The Psychology of Online Shopping Behavior",
+      "preview": "1bKWgVYI_lj71OFr5U3XEv8KBVidjLuH5.webp",
+      "previewSource": "rendered",
+      "title": "A Psicologia do Comportamento de Compras Online",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1vsMMDdMHF6mC_N2zZu8kgBEQUkt8JHdO",
+      "bytes": 10630299,
+      "originalTitle": "Aprender Melhor",
+      "preview": "1vsMMDdMHF6mC_N2zZu8kgBEQUkt8JHdO.webp",
+      "previewSource": "rendered",
+      "title": "Aprender Melhor",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1Vqq1PCplx_J4D-nnQUghgEGmis467sYo",
+      "bytes": 7487461,
+      "originalTitle": "Aldenaire & Partners",
+      "preview": "1Vqq1PCplx_J4D-nnQUghgEGmis467sYo.webp",
+      "previewSource": "rendered",
+      "title": "Aldenaire & Parceiros",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1sfbtUGt53ChPQg_xyHtCeDJ09udCVfcF",
+      "bytes": 1687904,
+      "originalTitle": "Persona Complexity Hierarchy Build depth progressively from surface demographics to deep behavioral intelligence Level 5 Level 4",
+      "preview": "1sfbtUGt53ChPQg_xyHtCeDJ09udCVfcF.webp",
+      "previewSource": "rendered",
+      "title": "Persona Complexidade Hierarquia Construa profundidade progressivamente desde a demografia superficial até a inteligência comportamental prof",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "11Q00PNR5W1VhyTUZyQ8WebTYsjsv6zgD",
+      "bytes": 7519746,
+      "originalTitle": "Psychology",
+      "preview": "11Q00PNR5W1VhyTUZyQ8WebTYsjsv6zgD.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1KIFxODzKre36AYLVJTOJAahzYQUqiIMa",
+      "bytes": 19026831,
+      "originalTitle": "Islamic Wellness",
+      "preview": "1KIFxODzKre36AYLVJTOJAahzYQUqiIMa.webp",
+      "previewSource": "rendered",
+      "title": "Bem-estar islâmico",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1DuaMPGsTmfObeuC7yX0uAJvLcqJXqIWW",
+      "bytes": 10432621,
+      "originalTitle": "Psychology",
+      "preview": "1DuaMPGsTmfObeuC7yX0uAJvLcqJXqIWW.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1GYWZeDHeEZMlNnR-j-uVVdJLrEuJ312I",
+      "bytes": 2293314,
+      "originalTitle": "INTELIGÊNCIA EMOCIONAL por Isabel Meirelles",
+      "preview": "1GYWZeDHeEZMlNnR-j-uVVdJLrEuJ312I.webp",
+      "previewSource": "rendered",
+      "title": "INTELIGÊNCIA EMOCIONAL por Isabel Meirelles",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1GHnnl0UcpMT5YrqYguA8iJiQagS614lQ",
+      "bytes": 2763205,
+      "originalTitle": "Shame and Stigma",
+      "preview": "1GHnnl0UcpMT5YrqYguA8iJiQagS614lQ.webp",
+      "previewSource": "rendered",
+      "title": "Vergonha e Estigma",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1-QiZiRuMQoPhNRTysx7TdSDpWFrC3FGb",
+      "bytes": 2621305,
+      "originalTitle": "Psychology Project",
+      "preview": "1-QiZiRuMQoPhNRTysx7TdSDpWFrC3FGb.webp",
+      "previewSource": "rendered",
+      "title": "Projeto de Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1ARhqRS-n5AE715gi4eh0Qe63NdhfRTK2",
+      "bytes": 36084709,
+      "originalTitle": "The Psychology of Sustainability",
+      "preview": "1ARhqRS-n5AE715gi4eh0Qe63NdhfRTK2.webp",
+      "previewSource": "rendered",
+      "title": "A Psicologia da Sustentabilidade",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1L0zcLDZ6KUSyfqWFvIkYVgNRp_-J6-nI",
+      "bytes": 17509121,
+      "originalTitle": "De mensagens a movimentos: a tipografia e as grandes questões",
+      "preview": "1L0zcLDZ6KUSyfqWFvIkYVgNRp_-J6-nI.webp",
+      "previewSource": "rendered",
+      "title": "De mensagens a movimentos: a tipografia e as grandes questões",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1qMQvfOzq2Mk7AQAXxtHoRXaQHDTVHMsJ",
+      "bytes": 7499624,
+      "originalTitle": "Social Psychology",
+      "preview": "1qMQvfOzq2Mk7AQAXxtHoRXaQHDTVHMsJ.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia Social",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1MywKuSwl3h1TXWgU9o_DznVqKlieLIsC",
+      "bytes": 14496568,
+      "originalTitle": "Design E Tecnologia",
+      "preview": "1MywKuSwl3h1TXWgU9o_DznVqKlieLIsC.webp",
+      "previewSource": "rendered",
+      "title": "Design E Tecnologia",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1taD4k6q_2XUALhVG4JQmYocHzabagVtj",
+      "bytes": 12697265,
+      "originalTitle": "Boas-vindas",
+      "preview": "1taD4k6q_2XUALhVG4JQmYocHzabagVtj.webp",
+      "previewSource": "rendered",
+      "title": "Boas-vindas",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1v4PMfy0guA06_CJSe-fTRJO7ytMg-fRI",
+      "bytes": 8140276,
+      "originalTitle": "Psychology Project",
+      "preview": "1v4PMfy0guA06_CJSe-fTRJO7ytMg-fRI.webp",
+      "previewSource": "rendered",
+      "title": "Projeto de Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "13PH_gTpapMaFVR2cjbhIEcYL0Phrm_we",
+      "bytes": 4028917,
+      "originalTitle": "Psychology Project Presentation",
+      "preview": "13PH_gTpapMaFVR2cjbhIEcYL0Phrm_we.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação do Projeto Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1R34z6wMP3semPkohB-hZ6gUEXoEOosGO",
+      "bytes": 8763253,
+      "originalTitle": "Sychology Project",
+      "preview": "1R34z6wMP3semPkohB-hZ6gUEXoEOosGO.webp",
+      "previewSource": "rendered",
+      "title": "Projeto de Sicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1R3K2EnuGhLpfehc7qzr2RMW6l6vx4w9-",
+      "bytes": 8161545,
+      "originalTitle": "A ARQUITETURA DE UM RH DE SUCESSO Do alicerce à estratégia",
+      "preview": "1R3K2EnuGhLpfehc7qzr2RMW6l6vx4w9-.webp",
+      "previewSource": "rendered",
+      "title": "A ARQUITETURA DE UM RH DE SUCESSO Do alicerce à estratégia",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "15zRsaYbc5-Ou64k4d5_X2CI94BhbPVJM",
+      "bytes": 5176322,
+      "originalTitle": "Psychology",
+      "preview": "15zRsaYbc5-Ou64k4d5_X2CI94BhbPVJM.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1JnJNLl0kUK1h8JSvLXlsPu6t80uqc5Aa",
+      "bytes": 9811325,
+      "originalTitle": "Islamic Psychology",
+      "preview": "1JnJNLl0kUK1h8JSvLXlsPu6t80uqc5Aa.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia Islâmica",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1L-bOyyGgipHH7KDCg5llQE-gLB0SzDB9",
+      "bytes": 6476172,
+      "originalTitle": "Psychology",
+      "preview": "1L-bOyyGgipHH7KDCg5llQE-gLB0SzDB9.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "10EybRezqVLLm9Y741VJxNT22GlI3ryhc",
+      "bytes": 2599562,
+      "originalTitle": "Adhd",
+      "preview": "10EybRezqVLLm9Y741VJxNT22GlI3ryhc.webp",
+      "previewSource": "rendered",
+      "title": "Adhd",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1VG0RG9i-qDVFXdJGhyxWTZYRHU0GCE8U",
+      "bytes": 2023290,
+      "originalTitle": "Wellness Project Presentation EMOTIONAL INTELLIGENCE",
+      "preview": "1VG0RG9i-qDVFXdJGhyxWTZYRHU0GCE8U.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação do Projeto Bem-Estar INTELIGÊNCIA EMOCIONAL",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1nUnDxKZ0HnfzSl4gqWi2y0yGCfjQTxdg",
+      "bytes": 7136911,
+      "originalTitle": "The psychology of childhood friendships Understanding children, friendships, and peer development",
+      "preview": "1nUnDxKZ0HnfzSl4gqWi2y0yGCfjQTxdg.webp",
+      "previewSource": "rendered",
+      "title": "A psicologia das amizades de infância Compreender crianças, amizades e desenvolvimento de pares",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1rF8deVUmk7uqVtd9udmW4vwovntDegHa",
+      "bytes": 6720827,
+      "originalTitle": "How to Stop Procrastinating",
+      "preview": "1rF8deVUmk7uqVtd9udmW4vwovntDegHa.webp",
+      "previewSource": "rendered",
+      "title": "Como parar de adiar",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1OvRzy7VmEoIj1qpiZwtGsbOvrrBVJqrP",
+      "bytes": 11488171,
+      "originalTitle": "Mental Health",
+      "preview": "1OvRzy7VmEoIj1qpiZwtGsbOvrrBVJqrP.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1NrNT0T7-czYSNChViLlP-pK7KGdb_SKS",
+      "bytes": 4253799,
+      "originalTitle": "Stellar Studio Drama & Emotions",
+      "preview": "1NrNT0T7-czYSNChViLlP-pK7KGdb_SKS.webp",
+      "previewSource": "rendered",
+      "title": "Stellar Studio Drama & Emoções",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1BRDQo0R6lFrIk0Rpz4DBCiO8JMPdDmyA",
+      "bytes": 1481852,
+      "originalTitle": "Mental Health: Understanding and Promoting Well-being",
+      "preview": "1BRDQo0R6lFrIk0Rpz4DBCiO8JMPdDmyA.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental: Compreender e Promover o Bem-Estar",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1ton9kSZPkUJ5xj0DOp1rUrGyZr5F93aC",
+      "bytes": 1387233,
+      "originalTitle": "Psychology In Life",
+      "preview": "1ton9kSZPkUJ5xj0DOp1rUrGyZr5F93aC.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia na vida",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1MBurDVt-bZEl5DU0TYb6E62oc1m3M49w",
+      "bytes": 10248633,
+      "originalTitle": "How to Stop Overthinking",
+      "preview": "1MBurDVt-bZEl5DU0TYb6E62oc1m3M49w.webp",
+      "previewSource": "rendered",
+      "title": "Como parar de pensar demais",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1G-eTCftOJQVNsV0Wjh71xZ4mKLkK0ThG",
+      "bytes": 3624860,
+      "originalTitle": "Sports Psychology And Performance",
+      "preview": "1G-eTCftOJQVNsV0Wjh71xZ4mKLkK0ThG.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia do esporte e desempenho",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1boBcW8h8MkQaWmbadde0Et0wCy5HMvPq",
+      "bytes": 6343397,
+      "originalTitle": "Psychology And Medical Health",
+      "preview": "1boBcW8h8MkQaWmbadde0Et0wCy5HMvPq.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia e Saúde Médica",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1A19M2IbJUmhexl_wHK0g-dc7TqKs4J4k",
+      "bytes": 3165641,
+      "originalTitle": "Union Consulting Psychology Project",
+      "preview": "1A19M2IbJUmhexl_wHK0g-dc7TqKs4J4k.webp",
+      "previewSource": "rendered",
+      "title": "Projeto de Psicologia de Consultoria da União",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1KtRCw2Z5wrEFTqDuhf5bs0hN5-RfVeJK",
+      "bytes": 3660668,
+      "originalTitle": "Caring Through Connection",
+      "preview": "1KtRCw2Z5wrEFTqDuhf5bs0hN5-RfVeJK.webp",
+      "previewSource": "rendered",
+      "title": "Cuidar da Ligação",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1kyTiJtsT9AO8IqLpJnY36ORuBJ7u8Bfv",
+      "bytes": 997051,
+      "originalTitle": "Mental Health Awareness",
+      "preview": "1kyTiJtsT9AO8IqLpJnY36ORuBJ7u8Bfv.webp",
+      "previewSource": "rendered",
+      "title": "Consciência em Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1_sjoblbEUiLNTD7mLzJbtcSTzwYrjsGD",
+      "bytes": 3724616,
+      "originalTitle": "Motivation",
+      "preview": "1_sjoblbEUiLNTD7mLzJbtcSTzwYrjsGD.webp",
+      "previewSource": "rendered",
+      "title": "Motivação",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1LMuFw5knRn8_hHfYctfJBcS4x8sk4BCE",
+      "bytes": 11004248,
+      "originalTitle": "Emotional Regulation",
+      "preview": "1LMuFw5knRn8_hHfYctfJBcS4x8sk4BCE.webp",
+      "previewSource": "rendered",
+      "title": "Regulamento emocional",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1JK419-jt2oD9yHlBf0l6o4mAdNKAVBzU",
+      "bytes": 1885093,
+      "originalTitle": "Mental Health",
+      "preview": "1JK419-jt2oD9yHlBf0l6o4mAdNKAVBzU.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1IL5nhTCrC-vu89O7GngtejxCH96RA9AO",
+      "bytes": 2438714,
+      "originalTitle": "What is Dementia?",
+      "preview": "1IL5nhTCrC-vu89O7GngtejxCH96RA9AO.webp",
+      "previewSource": "rendered",
+      "title": "O que é o Dementia?",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1aSFMv2tUeXNrIo9zddyvSJFcwyWkppaD",
+      "bytes": 3469522,
+      "originalTitle": "Emotional Intelligence",
+      "preview": "1aSFMv2tUeXNrIo9zddyvSJFcwyWkppaD.webp",
+      "previewSource": "rendered",
+      "title": "Inteligência emocional",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "13o14kW_NwgJ1l-CWhoVQf1Vtuis8aTq2",
+      "bytes": 17762645,
+      "originalTitle": "Social-Emotional Learning",
+      "preview": "13o14kW_NwgJ1l-CWhoVQf1Vtuis8aTq2.webp",
+      "previewSource": "rendered",
+      "title": "Aprendizagem social-emocional",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1jwjZZkYVgBr-Ilvk9v3Gxvz3j8Ry0c6N",
+      "bytes": 5659807,
+      "originalTitle": "Mental Health Awareness",
+      "preview": "1jwjZZkYVgBr-Ilvk9v3Gxvz3j8Ry0c6N.webp",
+      "previewSource": "rendered",
+      "title": "Consciência em Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "15JGOn0iFdYosiWbTaviES5_VGYo7AHAT",
+      "bytes": 7171380,
+      "originalTitle": "The Psychology Of Sleep And Dreams",
+      "preview": "15JGOn0iFdYosiWbTaviES5_VGYo7AHAT.webp",
+      "previewSource": "rendered",
+      "title": "A psicologia do sono e dos sonhos",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1Pt9S6G2bA86Txe00rUbgKadCwLiebK_f",
+      "bytes": 8995362,
+      "originalTitle": "Thesis Defense Presentation",
+      "preview": "1Pt9S6G2bA86Txe00rUbgKadCwLiebK_f.webp",
+      "previewSource": "rendered",
+      "title": "Thesis Defense Presentation",
+      "translation": "pending",
+      "complete": false
+    },
+    {
+      "id": "1nLPs4hB2B1-32Aa_1B-QOZ-vk7LzsaTe",
+      "bytes": 2970273,
+      "originalTitle": "Social Influence",
+      "preview": "1nLPs4hB2B1-32Aa_1B-QOZ-vk7LzsaTe.webp",
+      "previewSource": "rendered",
+      "title": "Influência social",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1nw6qeu_sLOg88O6jIzdes3PRRs8mWsL0",
+      "bytes": 9000607,
+      "originalTitle": "Human Behavior Insights",
+      "preview": "1nw6qeu_sLOg88O6jIzdes3PRRs8mWsL0.webp",
+      "previewSource": "rendered",
+      "title": "Perspectivas de comportamento humano",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "12o2P2V-0GDV1_9m7M0Xqbwn7q370NCIZ",
+      "bytes": 10581499,
+      "originalTitle": "Mental Health Awareness",
+      "preview": "12o2P2V-0GDV1_9m7M0Xqbwn7q370NCIZ.webp",
+      "previewSource": "rendered",
+      "title": "Consciência em Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1hGGIe6AqW5eiN9r-VDv8hajD7j4krRrP",
+      "bytes": 9026532,
+      "originalTitle": "Psychology Project",
+      "preview": "1hGGIe6AqW5eiN9r-VDv8hajD7j4krRrP.webp",
+      "previewSource": "rendered",
+      "title": "Projeto de Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1ZG5rRfb096iki1SLqS23EbmN3rpH3E5N",
+      "bytes": 2819618,
+      "originalTitle": "Left Brain and Right Brain",
+      "preview": "1ZG5rRfb096iki1SLqS23EbmN3rpH3E5N.webp",
+      "previewSource": "rendered",
+      "title": "Cérebro esquerdo e Cérebro direito",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1XNNK-0Qn0P_AlTKn7zoMIaFbz1jK_YT7",
+      "bytes": 2275942,
+      "originalTitle": "Deep Breathing",
+      "preview": "1XNNK-0Qn0P_AlTKn7zoMIaFbz1jK_YT7.webp",
+      "previewSource": "rendered",
+      "title": "Respiração Profunda",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1OBgK4reK_cBW4-pi6-OX_3u7BERctU1V",
+      "bytes": 3788794,
+      "originalTitle": "Every Behavior Tells a Story",
+      "preview": "1OBgK4reK_cBW4-pi6-OX_3u7BERctU1V.webp",
+      "previewSource": "rendered",
+      "title": "Todo comportamento conta uma história",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1SkP_RLafYs5a8H8rkFdFuFLFu8S3J6d8",
+      "bytes": 2920871,
+      "originalTitle": "UNDERSTANDING PERSONALITY TYPES Know yourself, know others",
+      "preview": "1SkP_RLafYs5a8H8rkFdFuFLFu8S3J6d8.webp",
+      "previewSource": "rendered",
+      "title": "APRESENTAR TIPOS DE PESSOALIDADE Conheça a si mesmo, conheça os outros",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "13KepLYDpd1qJQ9Tu2G34Mk2UZYGhE3R3",
+      "bytes": 6376113,
+      "originalTitle": "Unlocking the World of MBTI",
+      "preview": "13KepLYDpd1qJQ9Tu2G34Mk2UZYGhE3R3.webp",
+      "previewSource": "rendered",
+      "title": "Desbloquear o mundo do MBTI",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "13OXM6RCoWZcqPbStp02PjlBwXjM5Hr8r",
+      "bytes": 1248328,
+      "originalTitle": "Feelings & Emotions",
+      "preview": "13OXM6RCoWZcqPbStp02PjlBwXjM5Hr8r.webp",
+      "previewSource": "rendered",
+      "title": "Sentimentos e emoções",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1JAD0QxOsa_o5pdKVNNkHPo4rxljleRrU",
+      "bytes": 29595000,
+      "originalTitle": "Finding comfort within yourself",
+      "preview": "1JAD0QxOsa_o5pdKVNNkHPo4rxljleRrU.webp",
+      "previewSource": "rendered",
+      "title": "Encontrar conforto em si mesmo",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "12SW6A1boqknvEe1fijaUPztMU7EY8GMd",
+      "bytes": 2581567,
+      "originalTitle": "Looking after Our Mental Health",
+      "preview": "12SW6A1boqknvEe1fijaUPztMU7EY8GMd.webp",
+      "previewSource": "rendered",
+      "title": "Cuidar de Nossa Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1rIkU7q_XTy6ocrCCFcE_I1lTo6IvJOdR",
+      "bytes": 5432319,
+      "originalTitle": "Mental Health for Teens in the Digital Age",
+      "preview": "1rIkU7q_XTy6ocrCCFcE_I1lTo6IvJOdR.webp",
+      "previewSource": "rendered",
+      "title": "Saúde mental para adolescentes na era digital",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1k7HXN_LHyalBD6IDzAO7WZOupSysm_rR",
+      "bytes": 5947239,
+      "originalTitle": "Mental Health",
+      "preview": "1k7HXN_LHyalBD6IDzAO7WZOupSysm_rR.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1eT_TxDNIHkfFXpzoiZsOToCiY0RpY5cG",
+      "bytes": 5025265,
+      "originalTitle": "Mental Health",
+      "preview": "1eT_TxDNIHkfFXpzoiZsOToCiY0RpY5cG.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1PjX4HpXFZ1PpxWi_VCHKtyxeRd-eUqda",
+      "bytes": 9706976,
+      "originalTitle": "Art Therapy",
+      "preview": "1PjX4HpXFZ1PpxWi_VCHKtyxeRd-eUqda.webp",
+      "previewSource": "rendered",
+      "title": "Terapia Artística",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1_QuXSkgIRsEi4ixGeDHcQUqPDY7VUBzC",
+      "bytes": 8749957,
+      "originalTitle": "Brand Psychology Insights",
+      "preview": "1_QuXSkgIRsEi4ixGeDHcQUqPDY7VUBzC.webp",
+      "previewSource": "rendered",
+      "title": "Insights da Psicologia da Marca",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1-swjNKNRMfdMb6R0zSc3I797iI9BgC-O",
+      "bytes": 28725082,
+      "originalTitle": "Understanding The Human Mind",
+      "preview": "1-swjNKNRMfdMb6R0zSc3I797iI9BgC-O.webp",
+      "previewSource": "rendered",
+      "title": "Entender a Mente Humana",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1J-2lKVoiDJ1YX4Nyyh7AFudUxkfbu6nV",
+      "bytes": 6997749,
+      "originalTitle": "Neuromarketing",
+      "preview": "1J-2lKVoiDJ1YX4Nyyh7AFudUxkfbu6nV.webp",
+      "previewSource": "rendered",
+      "title": "Neuromarketing",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1N8C-fOb9-4EUAgjR4sAiN9qE82pwQqoy",
+      "bytes": 11028368,
+      "originalTitle": "The Psychology Of Everyday Life",
+      "preview": "1N8C-fOb9-4EUAgjR4sAiN9qE82pwQqoy.webp",
+      "previewSource": "rendered",
+      "title": "A psicologia da vida cotidiana",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1uj1yI044sZrcWfyJJ615LMF9z79vOoOF",
+      "bytes": 9232977,
+      "originalTitle": "The Human Mind",
+      "preview": "1uj1yI044sZrcWfyJJ615LMF9z79vOoOF.webp",
+      "previewSource": "rendered",
+      "title": "The Human Mind",
+      "translation": "pending",
+      "complete": false
+    },
+    {
+      "id": "1bNOflfuAQuPMeCurja7PrLuTBzzyrhRS",
+      "bytes": 1311215,
+      "originalTitle": "Recognizing And Managing Emotions",
+      "preview": "1bNOflfuAQuPMeCurja7PrLuTBzzyrhRS.webp",
+      "previewSource": "rendered",
+      "title": "Reconhecendo e gerenciando emoções",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "16_eB0OWBfQX3S4e3BpzpJeige4jW1pOw",
+      "bytes": 11932723,
+      "originalTitle": "Mental Health",
+      "preview": "16_eB0OWBfQX3S4e3BpzpJeige4jW1pOw.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1IKVyX73zck5dGpF4gcJ4TvnZzxHniBaX",
+      "bytes": 4128570,
+      "originalTitle": "The Psychology Of Motivation",
+      "preview": "1IKVyX73zck5dGpF4gcJ4TvnZzxHniBaX.webp",
+      "previewSource": "rendered",
+      "title": "A psicologia da motivação",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1p5IseE4ssIZp48Pf_baV4VKPR5jnCHlg",
+      "bytes": 1268522,
+      "originalTitle": "The Importance of Mental Health",
+      "preview": "1p5IseE4ssIZp48Pf_baV4VKPR5jnCHlg.webp",
+      "previewSource": "rendered",
+      "title": "A importância da saúde mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "18gg-FS5UKQHZuu8SfjnacbJzBj2XSX4K",
+      "bytes": 18430678,
+      "originalTitle": "Brain Training",
+      "preview": "18gg-FS5UKQHZuu8SfjnacbJzBj2XSX4K.webp",
+      "previewSource": "rendered",
+      "title": "Treinamento do Cérebro",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "15c0LQSuxg6KJiLfWojx4hb7LqjgAdRoU",
+      "bytes": 3850208,
+      "originalTitle": "Mental Wellness",
+      "preview": "15c0LQSuxg6KJiLfWojx4hb7LqjgAdRoU.webp",
+      "previewSource": "rendered",
+      "title": "Bem - estar mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1gtmX_Mo04rEsiX4_qgrhOE7nLRqc32pG",
+      "bytes": 1513896,
+      "originalTitle": "Maintaining Mental Health",
+      "preview": "1gtmX_Mo04rEsiX4_qgrhOE7nLRqc32pG.webp",
+      "previewSource": "rendered",
+      "title": "Manter a Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "114ZoygG6pQhqD0zNNDsDDt-eWwRqeduI",
+      "bytes": 7967669,
+      "originalTitle": "Understanding Narcissism",
+      "preview": "114ZoygG6pQhqD0zNNDsDDt-eWwRqeduI.webp",
+      "previewSource": "rendered",
+      "title": "Compreender o Narcisismo",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1GR0l-ksdCsahYxHMwiquVS9_iqYeQAVd",
+      "bytes": 10915858,
+      "originalTitle": "Understanding DOG BEHAVIOR",
+      "preview": "1GR0l-ksdCsahYxHMwiquVS9_iqYeQAVd.webp",
+      "previewSource": "rendered",
+      "title": "Compreender o COMPORTAMENTO DOG",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "13kPyau6PhrO8_CLxTVpzaGrIgC2ng6vF",
+      "bytes": 7451222,
+      "originalTitle": "Child Psychology",
+      "preview": "13kPyau6PhrO8_CLxTVpzaGrIgC2ng6vF.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia Infantil",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "177TYkIogUmixDC3w37LRLhq6GPOJWvA3",
+      "bytes": 2651590,
+      "originalTitle": "The Psychology of Color in Marketing",
+      "preview": "177TYkIogUmixDC3w37LRLhq6GPOJWvA3.webp",
+      "previewSource": "rendered",
+      "title": "A Psicologia da Cor no Marketing",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1L3OB_a47Az0wRy1Ib1ghIFvseqxoAy4C",
+      "bytes": 3803457,
+      "originalTitle": "Mental Health Awareness",
+      "preview": "1L3OB_a47Az0wRy1Ib1ghIFvseqxoAy4C.webp",
+      "previewSource": "rendered",
+      "title": "Consciência em Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "19hEtTU8q1AFk-8Bo8iMH9V61u3Vkpsce",
+      "bytes": 7736485,
+      "originalTitle": "Understanding Stress And Finding Calm",
+      "preview": "19hEtTU8q1AFk-8Bo8iMH9V61u3Vkpsce.webp",
+      "previewSource": "rendered",
+      "title": "Understanding Stress And Finding Calm",
+      "translation": "pending",
+      "complete": false
+    },
+    {
+      "id": "170RrdSdGGjYJ-3fXzp_AQUgcdyP5Tsx3",
+      "bytes": 12696078,
+      "originalTitle": "Samurai",
+      "preview": "170RrdSdGGjYJ-3fXzp_AQUgcdyP5Tsx3.webp",
+      "previewSource": "rendered",
+      "title": "Samurai",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1BbrVMPo3y5w9P5NKMQ8vNgtg2Q5X1YYs",
+      "bytes": 4650603,
+      "originalTitle": "Self-Awareness",
+      "preview": "1BbrVMPo3y5w9P5NKMQ8vNgtg2Q5X1YYs.webp",
+      "previewSource": "rendered",
+      "title": "Autoconsciência",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1UkclvzP8OdR9DJY7jts6-5-zdiSo-bdA",
+      "bytes": 4328723,
+      "originalTitle": "Personality Type",
+      "preview": "1UkclvzP8OdR9DJY7jts6-5-zdiSo-bdA.webp",
+      "previewSource": "rendered",
+      "title": "Tipo de Personalidade",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1tk0Df4tO3YI0lzEzjhxE_j3vRWPTFSY7",
+      "bytes": 8143072,
+      "originalTitle": "Feeling & Expression",
+      "preview": "1tk0Df4tO3YI0lzEzjhxE_j3vRWPTFSY7.webp",
+      "previewSource": "rendered",
+      "title": "Sentir & Expressão",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "17iODH7yotFbnFQ2EAMDsUH9zay7F4dnd",
+      "bytes": 4612701,
+      "originalTitle": "Introduction to Human Psychology",
+      "preview": "17iODH7yotFbnFQ2EAMDsUH9zay7F4dnd.webp",
+      "previewSource": "rendered",
+      "title": "Introdução à Psicologia Humana",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "19i1KvzP0p4MahIuPUHk7yfK9GZVOpBQ_",
+      "bytes": 22253199,
+      "originalTitle": "Mental Health Matters: Awareness, Action, and Advocacy",
+      "preview": "19i1KvzP0p4MahIuPUHk7yfK9GZVOpBQ_.webp",
+      "previewSource": "rendered",
+      "title": "Questões de Saúde Mental: Consciência, Ação e Defesa",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1E5EoJqdE1lOyipki8_wswyeNh3JX1gth",
+      "bytes": 1580530,
+      "originalTitle": "Psychological Analytics Journey",
+      "preview": "1E5EoJqdE1lOyipki8_wswyeNh3JX1gth.webp",
+      "previewSource": "rendered",
+      "title": "Viagem de Análise Psicológica",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1o_WImhPGd2KD6UBJZ_BwwMbiU9fKjfA_",
+      "bytes": 14343446,
+      "originalTitle": "Finding Balance in Everyday Life",
+      "preview": "1o_WImhPGd2KD6UBJZ_BwwMbiU9fKjfA_.webp",
+      "previewSource": "rendered",
+      "title": "Encontrar equilíbrio na vida diária",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1LP-fHifaVJUpzJomJJDnkWkv9dAp6Fw9",
+      "bytes": 11543395,
+      "originalTitle": "The Buying Mindset",
+      "preview": "1LP-fHifaVJUpzJomJJDnkWkv9dAp6Fw9.webp",
+      "previewSource": "rendered",
+      "title": "A mentalidade de compra",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1xNqqJPYxpHRVHI6hWBXcrb8te8Y0Dhu3",
+      "bytes": 26517124,
+      "originalTitle": "How to find more joy in your work",
+      "preview": "1xNqqJPYxpHRVHI6hWBXcrb8te8Y0Dhu3.webp",
+      "previewSource": "rendered",
+      "title": "Como encontrar mais alegria em seu trabalho",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1ilhDJJXWVqt2a8HAXq1T60awpCKCB1SA",
+      "bytes": 16126894,
+      "originalTitle": "The Impact of Social Media on Mental Health",
+      "preview": "1ilhDJJXWVqt2a8HAXq1T60awpCKCB1SA.webp",
+      "previewSource": "rendered",
+      "title": "O Impacto das Mídias Sociais na Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1c5QETLBUZtLR8RWxmAxphQ6Amx4-xTDO",
+      "bytes": 2988039,
+      "originalTitle": "Building a Healthier Mind",
+      "preview": "1c5QETLBUZtLR8RWxmAxphQ6Amx4-xTDO.webp",
+      "previewSource": "rendered",
+      "title": "Construir uma mente mais saudável",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1PFdOk2cGEu92XWB-AvL3ujrbj4fs9Aob",
+      "bytes": 3488992,
+      "originalTitle": "What Kind of Smart Are You?",
+      "preview": "1PFdOk2cGEu92XWB-AvL3ujrbj4fs9Aob.webp",
+      "previewSource": "rendered",
+      "title": "Que tipo de inteligente você é?",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1MjcMkwYH7eMvPJ5sumfdIkUE-ZCUTjA6",
+      "bytes": 2096943,
+      "originalTitle": "The Power of Podcasting",
+      "preview": "1MjcMkwYH7eMvPJ5sumfdIkUE-ZCUTjA6.webp",
+      "previewSource": "rendered",
+      "title": "O Poder de Podcasting",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1w9Nclxg4QOzs9eLerc4CbAG24z36q9dU",
+      "bytes": 12232828,
+      "originalTitle": "Final thoughts",
+      "preview": "1w9Nclxg4QOzs9eLerc4CbAG24z36q9dU.webp",
+      "previewSource": "rendered",
+      "title": "Considerações finais",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "17JWtmmfy58lJeqz59eLFd7sYT3pFCyxf",
+      "bytes": 12952583,
+      "originalTitle": "The Psychology of T ypography",
+      "preview": "17JWtmmfy58lJeqz59eLFd7sYT3pFCyxf.webp",
+      "previewSource": "rendered",
+      "title": "A Psicologia da Tipografia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1Wj3mR7v4xa5fUs0KwXSZFbB2CnZdYUUU",
+      "bytes": 15340895,
+      "originalTitle": "Mental Health",
+      "preview": "1Wj3mR7v4xa5fUs0KwXSZFbB2CnZdYUUU.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1hWwDfHDv6dNtAuCYPzWlpAUnlIsJ1-ic",
+      "bytes": 1018197,
+      "originalTitle": "Understanding Mental Health",
+      "preview": "1hWwDfHDv6dNtAuCYPzWlpAUnlIsJ1-ic.webp",
+      "previewSource": "rendered",
+      "title": "Entender a Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1Kecm8YVK1tNRHzUhwWsGpozeqe08vtnG",
+      "bytes": 1352071,
+      "originalTitle": "Understanding the Counseling Process",
+      "preview": "1Kecm8YVK1tNRHzUhwWsGpozeqe08vtnG.webp",
+      "previewSource": "rendered",
+      "title": "Compreender o Processo de Aconselhamento",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1Wxsw9E-DypiVI5Di-X0msH8K4gE7_I8-",
+      "bytes": 1098007,
+      "originalTitle": "Psychology Behind Visual Brand Recognition How different brain functions process and retain memorable brand imagery",
+      "preview": "1Wxsw9E-DypiVI5Di-X0msH8K4gE7_I8-.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia por trás do reconhecimento visual da marca Como diferentes funções cerebrais processam e retêm imagens de marca memoráveis",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1QDFKvIuiMQByv4zlopU0uBo9xAxlD5rL",
+      "bytes": 2433110,
+      "originalTitle": "The Importance of Mental Health A Journey Toward Awareness and Well-being",
+      "preview": "1QDFKvIuiMQByv4zlopU0uBo9xAxlD5rL.webp",
+      "previewSource": "rendered",
+      "title": "A importância da saúde mental Uma jornada para a consciência e bem-estar",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1NH-C1NApMJwgah3NHkqVwgq7-nIF4erh",
+      "bytes": 4058928,
+      "originalTitle": "The Importance of Mental Health A Journey Toward Awareness and Well-being",
+      "preview": "1NH-C1NApMJwgah3NHkqVwgq7-nIF4erh.webp",
+      "previewSource": "rendered",
+      "title": "A importância da saúde mental Uma jornada para a consciência e bem-estar",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1wXKIHa3UTY6Qf0Qi4tbE63BSqONmp9Tg",
+      "bytes": 12075109,
+      "originalTitle": "Overstimulated & Empty",
+      "preview": "1wXKIHa3UTY6Qf0Qi4tbE63BSqONmp9Tg.webp",
+      "previewSource": "rendered",
+      "title": "& Vazio sobreestimulado",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1aiIyj58_HSb7r-lWSgAxe7UvUkwK5ypU",
+      "bytes": 763260,
+      "originalTitle": "Left Brain VS Right Brain Test",
+      "preview": "1aiIyj58_HSb7r-lWSgAxe7UvUkwK5ypU.webp",
+      "previewSource": "rendered",
+      "title": "Teste Cérebro Esquerdo VS Direito",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1VspZGndUTZgWX_MUSYat5sGAWSYSJ8D8",
+      "bytes": 9927820,
+      "originalTitle": "Cognitive Psychology Research",
+      "preview": "1VspZGndUTZgWX_MUSYat5sGAWSYSJ8D8.webp",
+      "previewSource": "rendered",
+      "title": "Pesquisa em Psicologia Cognitiva",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1Y380gZQXJr1qQrOfR0GeWJfva8YAQuZe",
+      "bytes": 2285427,
+      "originalTitle": "The Power of Optimism",
+      "preview": "1Y380gZQXJr1qQrOfR0GeWJfva8YAQuZe.webp",
+      "previewSource": "rendered",
+      "title": "O Poder do Otimismo",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1cI5CR-1R524rafUjzzrrniMIvT2qPai6",
+      "bytes": 2146577,
+      "originalTitle": "The Importance of Mental Health in the Modern Era",
+      "preview": "1cI5CR-1R524rafUjzzrrniMIvT2qPai6.webp",
+      "previewSource": "rendered",
+      "title": "A importância da saúde mental na era moderna",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1pdA1YHgWrm1ZUOgZ8-sWpDP9cWI9N-f4",
+      "bytes": 2858791,
+      "originalTitle": "Caring Our Mental Mental Health",
+      "preview": "1pdA1YHgWrm1ZUOgZ8-sWpDP9cWI9N-f4.webp",
+      "previewSource": "rendered",
+      "title": "Cuidar da Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1yhDzy3tLmC9Ij2e_5EZepNvRLqJ88eWS",
+      "bytes": 10985021,
+      "originalTitle": "Mental Health",
+      "preview": "1yhDzy3tLmC9Ij2e_5EZepNvRLqJ88eWS.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "19J2yc8UsV5O5BG5iV27EP_077EjUdpir",
+      "bytes": 12710911,
+      "originalTitle": "Real-life CSI: Forensic Psychology Science - Year 10",
+      "preview": "19J2yc8UsV5O5BG5iV27EP_077EjUdpir.webp",
+      "previewSource": "rendered",
+      "title": "CSI da vida real: Ciência da Psicologia Forense - Ano 10",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1iPnbLwq7JlcO67fK02UI1_AIDkxK_mp7",
+      "bytes": 5364687,
+      "originalTitle": "The Effects Of Social Media On Students’ Mental Health",
+      "preview": "1iPnbLwq7JlcO67fK02UI1_AIDkxK_mp7.webp",
+      "previewSource": "rendered",
+      "title": "Os efeitos das mídias sociais na saúde mental dos estudantes",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1_5ndEApR2xjXGY7VjHofr15SnoKozGPO",
+      "bytes": 11606481,
+      "originalTitle": "Thesis Defense",
+      "preview": "1_5ndEApR2xjXGY7VjHofr15SnoKozGPO.webp",
+      "previewSource": "rendered",
+      "title": "Defesa da Tese",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "16_7ZNhvrUymAb5W9yiMOuFa_Jc8Rh72E",
+      "bytes": 5754663,
+      "originalTitle": "Identifying my emotions sel presentation",
+      "preview": "16_7ZNhvrUymAb5W9yiMOuFa_Jc8Rh72E.webp",
+      "previewSource": "rendered",
+      "title": "Identificando minhas emoções sel apresentação",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1x8Fv6-k87UscVQuDaNeB2vUmyofJlSKc",
+      "bytes": 32141290,
+      "originalTitle": "Classical Conditioning",
+      "preview": "1x8Fv6-k87UscVQuDaNeB2vUmyofJlSKc.webp",
+      "previewSource": "rendered",
+      "title": "Condicionamento clássico",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1_M-4aqsPJ7-s-mYQwtV_D3VN2c6DCCh_",
+      "bytes": 2025521,
+      "originalTitle": "All About Dementia",
+      "preview": "1_M-4aqsPJ7-s-mYQwtV_D3VN2c6DCCh_.webp",
+      "previewSource": "rendered",
+      "title": "Tudo Sobre a demência",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1AQhsJ2oaxj4iXQ6ngr3IvmdUg92t9tEG",
+      "bytes": 3699909,
+      "originalTitle": "Mental Fatigue : Causes of Failure",
+      "preview": "1AQhsJ2oaxj4iXQ6ngr3IvmdUg92t9tEG.webp",
+      "previewSource": "rendered",
+      "title": "Fadiga Mental : Causas de Falha",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1FQrVr5TxcWdjKFhQLZJB0K_841VzifLK",
+      "bytes": 29546579,
+      "originalTitle": "EMOTIONAL MANAGEMENT SEL Presentation",
+      "preview": "1FQrVr5TxcWdjKFhQLZJB0K_841VzifLK.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação do SEL DE GESTÃO EMOCIONAL",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1ljoIl2zTTPYoej7iNYIgQlE__Ug2awHP",
+      "bytes": 3551497,
+      "originalTitle": "Rooted together in healing",
+      "preview": "1ljoIl2zTTPYoej7iNYIgQlE__Ug2awHP.webp",
+      "previewSource": "rendered",
+      "title": "Enraizados juntos na cura",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "10MrcInNU5vwFrqj7m_Kf8KrkJveoUDdM",
+      "bytes": 44484568,
+      "originalTitle": "Linguistics",
+      "preview": "10MrcInNU5vwFrqj7m_Kf8KrkJveoUDdM.webp",
+      "previewSource": "rendered",
+      "title": "Linguística",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "10bb87AVEuFp-HPNuddutIDYDjxvBUlEJ",
+      "bytes": 1607691,
+      "originalTitle": "Feeling It Out",
+      "preview": "10bb87AVEuFp-HPNuddutIDYDjxvBUlEJ.webp",
+      "previewSource": "rendered",
+      "title": "Sentindo - o Fora",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1qdX2iHI8vEC1wDdpZNcFWfd2XYfmUgGT",
+      "bytes": 3265194,
+      "originalTitle": "Mental Health Awareness",
+      "preview": "1qdX2iHI8vEC1wDdpZNcFWfd2XYfmUgGT.webp",
+      "previewSource": "rendered",
+      "title": "Consciência em Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1e8gJ9X3NcsyZtVB-clIXVsfbzhfzC9Zk",
+      "bytes": 9624058,
+      "originalTitle": "Understanding Post-Traumatic Stress Disorder",
+      "preview": "1e8gJ9X3NcsyZtVB-clIXVsfbzhfzC9Zk.webp",
+      "previewSource": "rendered",
+      "title": "Understanding Post-Traumatic Stress Disorder",
+      "translation": "pending",
+      "complete": false
+    },
+    {
+      "id": "1itORw1aax7h5njoAnWMyPLLSpbwRtE-1",
+      "bytes": 1686757,
+      "originalTitle": "Helping Your Child Sleep Peacefully",
+      "preview": "1itORw1aax7h5njoAnWMyPLLSpbwRtE-1.webp",
+      "previewSource": "rendered",
+      "title": "Ajudar seu filho a dormir em paz",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1gZgi9tLVEGJDRmqIGC8sxVNugiFaPBDr",
+      "bytes": 7399964,
+      "originalTitle": "The importance of emotional intelligence in daily life",
+      "preview": "1gZgi9tLVEGJDRmqIGC8sxVNugiFaPBDr.webp",
+      "previewSource": "rendered",
+      "title": "A importância da inteligência emocional no cotidiano",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "15amNUdW2VFHPK9ZcXYIunheKOqtTyhm8",
+      "bytes": 11745059,
+      "originalTitle": "Artists use colors to convey their emotions! Each hue expresses a distinct feeling, mood, and concept within their artwork.",
+      "preview": "15amNUdW2VFHPK9ZcXYIunheKOqtTyhm8.webp",
+      "previewSource": "rendered",
+      "title": "Artistas usam cores para transmitir suas emoções! Cada matiz expressa um sentimento, humor e conceito distintos dentro de sua obra de arte",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "17JVocma03Zacmdmh40UNm5nRWWFV7Pnh",
+      "bytes": 762034,
+      "originalTitle": "Presentation by: Estelle Darcy The Role of Exercise in Enhancing Mental Health",
+      "preview": "17JVocma03Zacmdmh40UNm5nRWWFV7Pnh.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação por: Estelle Darcy O papel do exercício no reforço da saúde mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1FTl1TkmLrVD6Y8-6OlyhARQ2xwBl5XIM",
+      "bytes": 15244160,
+      "originalTitle": "The Science Of Self",
+      "preview": "1FTl1TkmLrVD6Y8-6OlyhARQ2xwBl5XIM.webp",
+      "previewSource": "rendered",
+      "title": "A Ciência do Eu",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1rxAj36Yu96q286SPwMtG9QVPlM3tzeOR",
+      "bytes": 10531405,
+      "originalTitle": "Talking About Mental Health Awareness",
+      "preview": "1rxAj36Yu96q286SPwMtG9QVPlM3tzeOR.webp",
+      "previewSource": "rendered",
+      "title": "Falar sobre a Consciência em Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1NFR3CO4PcL6VY2j4gt_AWo3lEJHKrElG",
+      "bytes": 11038293,
+      "originalTitle": "The Psychology Of Decision-Making In Business",
+      "preview": "1NFR3CO4PcL6VY2j4gt_AWo3lEJHKrElG.webp",
+      "previewSource": "rendered",
+      "title": "A psicologia da tomada de decisão em negócios",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1lmpxLC9jGDlitkLY1z9wDKcuSql77ij1",
+      "bytes": 16470817,
+      "originalTitle": "Healthy Mind, Healthy Life",
+      "preview": "1lmpxLC9jGDlitkLY1z9wDKcuSql77ij1.webp",
+      "previewSource": "rendered",
+      "title": "Mente saudável, vida saudável",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1CbOKpVtvPFsjYbnZ7CemRLv_3PXjhUWd",
+      "bytes": 1100026,
+      "originalTitle": "Understanding The Human Mind",
+      "preview": "1CbOKpVtvPFsjYbnZ7CemRLv_3PXjhUWd.webp",
+      "previewSource": "rendered",
+      "title": "Entender a Mente Humana",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1IZFKFUQ_WrLUy_7qTFTDpR1X5IUnaOMN",
+      "bytes": 4735725,
+      "originalTitle": "Thesis Defense Presentation",
+      "preview": "1IZFKFUQ_WrLUy_7qTFTDpR1X5IUnaOMN.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação da defesa da tese",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1nU9A-ka55rOAndWSrk34CrcKClXKt2PC",
+      "bytes": 3044840,
+      "originalTitle": "CALMING STRATEGIES 5-4-3-2-1 Grounding Technique",
+      "preview": "1nU9A-ka55rOAndWSrk34CrcKClXKt2PC.webp",
+      "previewSource": "rendered",
+      "title": "ESTRATÉGIA DE CALMING 5-4-3-2-1 Técnica de Aterragem",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1KJDWXcnVV7gNG4MXRM-XvHqKBlZa43bw",
+      "bytes": 8517843,
+      "originalTitle": "T in consumerism ypography",
+      "preview": "1KJDWXcnVV7gNG4MXRM-XvHqKBlZa43bw.webp",
+      "previewSource": "rendered",
+      "title": "T no consumo ypografia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1gxSyJ7Gug-pDZdNUeUfdNgepOF-9AZI-",
+      "bytes": 7066294,
+      "originalTitle": "Thesis Defense",
+      "preview": "1gxSyJ7Gug-pDZdNUeUfdNgepOF-9AZI-.webp",
+      "previewSource": "rendered",
+      "title": "Defesa da Tese",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1XDViiobDvqzb9gzNVFc8UAkGf5fgb8I0",
+      "bytes": 8527149,
+      "originalTitle": "An Introduction to Anxiety Disorders",
+      "preview": "1XDViiobDvqzb9gzNVFc8UAkGf5fgb8I0.webp",
+      "previewSource": "rendered",
+      "title": "Introdução a Transtornos de Ansiedade",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1jThUxc6yUYO2G5CV0ohNz8djMLISwqvG",
+      "bytes": 4119278,
+      "originalTitle": "Starting The Path To Wellbeing",
+      "preview": "1jThUxc6yUYO2G5CV0ohNz8djMLISwqvG.webp",
+      "previewSource": "rendered",
+      "title": "Começando o Caminho Para o Bem-Estar",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "15GT1uTTmN19wPBoOVYPOpVt73BiaVBIO",
+      "bytes": 14104021,
+      "originalTitle": "Growth Mindset vs Fixed Mindset",
+      "preview": "15GT1uTTmN19wPBoOVYPOpVt73BiaVBIO.webp",
+      "previewSource": "rendered",
+      "title": "Mente de crescimento vs mentalidade fixa",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1Khw8vom14rDZ4_JrLFUwplfW5pWPM0zF",
+      "bytes": 9257867,
+      "originalTitle": "Mental Health Matters",
+      "preview": "1Khw8vom14rDZ4_JrLFUwplfW5pWPM0zF.webp",
+      "previewSource": "rendered",
+      "title": "Questões de Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1XzaChKzfw4kd4ydZxVLuVCSyzhbpnoTO",
+      "bytes": 7480083,
+      "originalTitle": "Neuromarketing: The Science of Consumer Behavior",
+      "preview": "1XzaChKzfw4kd4ydZxVLuVCSyzhbpnoTO.webp",
+      "previewSource": "rendered",
+      "title": "Neuromarketing: A Ciência do Comportamento do Consumidor",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1zqs2Cgg9I3Sz5zJ8e16cHcOQAbS9PpzC",
+      "bytes": 12642751,
+      "originalTitle": "Mental Health",
+      "preview": "1zqs2Cgg9I3Sz5zJ8e16cHcOQAbS9PpzC.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1fiYxXuOE6Hn4WVxSF1SaD0agRuhSEjG1",
+      "bytes": 12993033,
+      "originalTitle": "Mind Matters",
+      "preview": "1fiYxXuOE6Hn4WVxSF1SaD0agRuhSEjG1.webp",
+      "previewSource": "rendered",
+      "title": "Assuntos Mentais",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1tuqxsvs9NsjQJgMflVFz-A7wM5hrWSlT",
+      "bytes": 13432572,
+      "originalTitle": "Understanding Human Behavior",
+      "preview": "1tuqxsvs9NsjQJgMflVFz-A7wM5hrWSlT.webp",
+      "previewSource": "rendered",
+      "title": "Entender o Comportamento Humano",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "11TBIVV1tDw3PiKaNoShoMvVJyHuv0ijr",
+      "bytes": 8513057,
+      "originalTitle": "The Importance Of Mental Health Awareness",
+      "preview": "11TBIVV1tDw3PiKaNoShoMvVJyHuv0ijr.webp",
+      "previewSource": "rendered",
+      "title": "A Importância da Consciência em Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1DPZmbs74h4IZR7tCjFfB9QVlVZS-fHCC",
+      "bytes": 4540835,
+      "originalTitle": "Understanding Narcissism A deep dive into types and traits",
+      "preview": "1DPZmbs74h4IZR7tCjFfB9QVlVZS-fHCC.webp",
+      "previewSource": "rendered",
+      "title": "Compreender o Narcisismo Um mergulho profundo em tipos e traços",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "12uC3PSEMlbODlKAuFNrNk-CZsc_maOGN",
+      "bytes": 5609079,
+      "originalTitle": "Prioritize Mental Health in the Workplace",
+      "preview": "12uC3PSEMlbODlKAuFNrNk-CZsc_maOGN.webp",
+      "previewSource": "drive",
+      "title": "Priorize a Saúde Mental no Local de Trabalho",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "15QDdIQRdUqTXSKxyKFwdv1V_AfMaEip-",
+      "bytes": 26787809,
+      "originalTitle": "Mind Matters",
+      "preview": "15QDdIQRdUqTXSKxyKFwdv1V_AfMaEip-.webp",
+      "previewSource": "rendered",
+      "title": "Assuntos Mentais",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1DGA8mHlT67g5rOFWHCq9efvV3iasGNcR",
+      "bytes": 1023084,
+      "originalTitle": "Understanding Mental Health",
+      "preview": "1DGA8mHlT67g5rOFWHCq9efvV3iasGNcR.webp",
+      "previewSource": "rendered",
+      "title": "Entender a Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1MvA_EULqJfMuWT0lkc6sOgoRDI-V4WlD",
+      "bytes": 5519232,
+      "originalTitle": "The Importance Of Mental Health",
+      "preview": "1MvA_EULqJfMuWT0lkc6sOgoRDI-V4WlD.webp",
+      "previewSource": "rendered",
+      "title": "A importância da saúde mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "14HyBklqsUTK1zb3Jk1MZtwwrU1dJJV0J",
+      "bytes": 9995794,
+      "originalTitle": "Mental Health Awareness",
+      "preview": "14HyBklqsUTK1zb3Jk1MZtwwrU1dJJV0J.webp",
+      "previewSource": "rendered",
+      "title": "Consciência em Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1gAx6n6rMbrd807_Lq_El6NGC1wTVeZ-j",
+      "bytes": 20716320,
+      "originalTitle": "Psychology Of The Unnoticed",
+      "preview": "1gAx6n6rMbrd807_Lq_El6NGC1wTVeZ-j.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia dos Desnotados",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1vmNz7DWYVgy9CqmzDOG8l0oOsYulFFX-",
+      "bytes": 1200906,
+      "originalTitle": "The Psychology Of Motivation",
+      "preview": "1vmNz7DWYVgy9CqmzDOG8l0oOsYulFFX-.webp",
+      "previewSource": "rendered",
+      "title": "A psicologia da motivação",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1DJQn8dXErFCo-hb7wFOTem7ZDU9hLGHV",
+      "bytes": 9740558,
+      "originalTitle": "Behavioral Science & Human Drive The psychology of motivation",
+      "preview": "1DJQn8dXErFCo-hb7wFOTem7ZDU9hLGHV.webp",
+      "previewSource": "rendered",
+      "title": "Ciência comportamental e unidade humana A psicologia da motivação",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1IG_RrR4_yrQ7nnoBVirAr_GNRaYspXzT",
+      "bytes": 6528631,
+      "originalTitle": "Studio Shodwe Understanding Emotions",
+      "preview": "1IG_RrR4_yrQ7nnoBVirAr_GNRaYspXzT.webp",
+      "previewSource": "rendered",
+      "title": "Estúdio Shodwe Compreendendo Emoções",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1EslUzAp8qN4D9sd8QaZr6juRoJz1Lagy",
+      "bytes": 771540,
+      "originalTitle": "Mental Health",
+      "preview": "1EslUzAp8qN4D9sd8QaZr6juRoJz1Lagy.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1DlIH5EAptJvAxRQaLeVJAt_JKCX77KLS",
+      "bytes": 3617347,
+      "originalTitle": "The Importance Of Mental Health",
+      "preview": "1DlIH5EAptJvAxRQaLeVJAt_JKCX77KLS.webp",
+      "previewSource": "rendered",
+      "title": "A importância da saúde mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "11RzKhf4Q1bMCQXum0MGZiCzw4Z0QrfDY",
+      "bytes": 7602637,
+      "originalTitle": "The Psychology of Leadership: Motivating Your Team",
+      "preview": "11RzKhf4Q1bMCQXum0MGZiCzw4Z0QrfDY.webp",
+      "previewSource": "rendered",
+      "title": "A psicologia da liderança: motivando sua equipe",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1DMeceEBHcGNfH0hroFYq43w4drE4sXSg",
+      "bytes": 11491975,
+      "originalTitle": "The Power of Engagement",
+      "preview": "1DMeceEBHcGNfH0hroFYq43w4drE4sXSg.webp",
+      "previewSource": "rendered",
+      "title": "O poder do noivado",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "10fYPWm2DzsvFjDtID0mEU3YJH2fKApmE",
+      "bytes": 4993840,
+      "originalTitle": "Understanding Emotions",
+      "preview": "10fYPWm2DzsvFjDtID0mEU3YJH2fKApmE.webp",
+      "previewSource": "rendered",
+      "title": "Compreender as Emoções",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1GdkbBnoY5WHJJ1B64bAP5qWWk8d1SxlD",
+      "bytes": 22068371,
+      "originalTitle": "Understand Mental Health",
+      "preview": "1GdkbBnoY5WHJJ1B64bAP5qWWk8d1SxlD.webp",
+      "previewSource": "rendered",
+      "title": "Compreender a Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1L_PYN-rg6buTCbBQizOnU2LyGYmRlpXO",
+      "bytes": 2895649,
+      "originalTitle": "Navigating the Internal Landscape",
+      "preview": "1L_PYN-rg6buTCbBQizOnU2LyGYmRlpXO.webp",
+      "previewSource": "rendered",
+      "title": "Navegando pela Paisagem Interna",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1o8rNW6lx_Ua8jZSum3Z2_s4KmhwryATk",
+      "bytes": 15486004,
+      "originalTitle": "The Psychology of Productivity Understanding How Our Environment and Habits Shape the Way We Work",
+      "preview": "1o8rNW6lx_Ua8jZSum3Z2_s4KmhwryATk.webp",
+      "previewSource": "rendered",
+      "title": "A Psicologia da Produtividade Entendendo como nosso meio ambiente e hábitos moldam o modo como trabalhamos",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1ozUKAbdtqOY4vt5QEzzO3cN4GUJEX2Fe",
+      "bytes": 17297481,
+      "originalTitle": "Understanding Mental Health A Journey Towards Awareness, Care, and Healing",
+      "preview": "1ozUKAbdtqOY4vt5QEzzO3cN4GUJEX2Fe.webp",
+      "previewSource": "rendered",
+      "title": "Entender a Saúde Mental Uma Viagem Para Conscientização, Cuidado e Cura",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1D7dlaUJ5vZytqvOdVrie_Jt4B1sxEq3X",
+      "bytes": 3332191,
+      "originalTitle": "Citing Sources 101: Why It Matters",
+      "preview": "1D7dlaUJ5vZytqvOdVrie_Jt4B1sxEq3X.webp",
+      "previewSource": "rendered",
+      "title": "Citando Fontes 101: Por Que Importa",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1Ca_5vEU58HVehD0bdvPhMlbEz3mpVi5I",
+      "bytes": 29155476,
+      "originalTitle": "Personality Types",
+      "preview": "1Ca_5vEU58HVehD0bdvPhMlbEz3mpVi5I.webp",
+      "previewSource": "rendered",
+      "title": "Tipos de Personalidade",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1MPOIohM2yDIDzrTfGmlhXJUraXIssU6B",
+      "bytes": 4291401,
+      "originalTitle": "Emotional Regulation",
+      "preview": "1MPOIohM2yDIDzrTfGmlhXJUraXIssU6B.webp",
+      "previewSource": "rendered",
+      "title": "Regulamento emocional",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "12Qhi6gYQTcY4osS9_n66TM3YHtTN6Alu",
+      "bytes": 4533310,
+      "originalTitle": "Mental Health Awareness",
+      "preview": "12Qhi6gYQTcY4osS9_n66TM3YHtTN6Alu.webp",
+      "previewSource": "rendered",
+      "title": "Consciência em Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1mqPgU33QoxatkPJ4W0xqh4CnmRM7igzp",
+      "bytes": 4682117,
+      "originalTitle": "Anxiety Disorders",
+      "preview": "1mqPgU33QoxatkPJ4W0xqh4CnmRM7igzp.webp",
+      "previewSource": "rendered",
+      "title": "Perturbações da ansiedade",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1380NYzxUHl2D288e33c9lT0MWD4DW9Vv",
+      "bytes": 21004741,
+      "originalTitle": "Thermal Comfort Psychology Human perception and cognitive response in modern architecture",
+      "preview": "1380NYzxUHl2D288e33c9lT0MWD4DW9Vv.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia do Conforto Térmico Percepção humana e resposta cognitiva na arquitetura moderna",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1U-SPJWns73eD-8cXQkunNMZI29c7ZHor",
+      "bytes": 8633050,
+      "originalTitle": "The Science Behind Procrastination",
+      "preview": "1U-SPJWns73eD-8cXQkunNMZI29c7ZHor.webp",
+      "previewSource": "rendered",
+      "title": "A Ciência por trás da Procrastinação",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1KX0Oh1hoi05bo9fBLwp1FFnERuU8OjeI",
+      "bytes": 12584525,
+      "originalTitle": "Looking after Our Mental Health",
+      "preview": "1KX0Oh1hoi05bo9fBLwp1FFnERuU8OjeI.webp",
+      "previewSource": "rendered",
+      "title": "Cuidar de Nossa Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1l2SmGe0JhmCWgUor3hQvtgOuSXox3b3S",
+      "bytes": 2157425,
+      "originalTitle": "The Impact of Social Media on Mental Health",
+      "preview": "1l2SmGe0JhmCWgUor3hQvtgOuSXox3b3S.webp",
+      "previewSource": "rendered",
+      "title": "O Impacto das Mídias Sociais na Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1vHUlmxeBz_ozF9v5Sc0BTisWRD4OpLCc",
+      "bytes": 10654859,
+      "originalTitle": "Self Love Presentation The Science of Self",
+      "preview": "1vHUlmxeBz_ozF9v5Sc0BTisWRD4OpLCc.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação do Auto Amor A Ciência do Eu",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1mrUbLvcLkXXXLurW3HbSrF_YklCii9Va",
+      "bytes": 10520537,
+      "originalTitle": "Thesis Defense",
+      "preview": "1mrUbLvcLkXXXLurW3HbSrF_YklCii9Va.webp",
+      "previewSource": "rendered",
+      "title": "Defesa da Tese",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1g8n-2qXJXpWnoRQB3aKsr5vAZkHDNxK2",
+      "bytes": 5973448,
+      "originalTitle": "Remote Wellness A guide to workplace self-care in the new \"new normal\"",
+      "preview": "1g8n-2qXJXpWnoRQB3aKsr5vAZkHDNxK2.webp",
+      "previewSource": "drive",
+      "title": "Bem-estar Remoto Um guia para o autocuidado no local de trabalho no novo \"novo normal\"",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1eJqq8hcR9uYTHlGv_z7WD-Ymsjq7fCBY",
+      "bytes": 22254776,
+      "originalTitle": "LIFE SPAN DEVELOPMENT From Prenatal to the Elderly",
+      "preview": "1eJqq8hcR9uYTHlGv_z7WD-Ymsjq7fCBY.webp",
+      "previewSource": "rendered",
+      "title": "DESENVOLVIMENTO DA ESPANHA DE VIDA Do Pré-Natal ao Idoso",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1UOckd2B5g2F0O-jmL2-JBS_G06LFJORQ",
+      "bytes": 2484212,
+      "originalTitle": "MENTAL HEALTH Roles, Challenges & Solutions",
+      "preview": "1UOckd2B5g2F0O-jmL2-JBS_G06LFJORQ.webp",
+      "previewSource": "rendered",
+      "title": "Funções, Desafios e Soluções de SAÚDE MENTAL",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1JZDXlk6n_MhSjwryonV3YKqAEB3L3YID",
+      "bytes": 24762205,
+      "originalTitle": "Thesis Defense Presentation",
+      "preview": "1JZDXlk6n_MhSjwryonV3YKqAEB3L3YID.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação da defesa da tese",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "10Xf6Tr3hQmZvXLGL46x9tfMJydLfxGRy",
+      "bytes": 3657816,
+      "originalTitle": "Mental Health Awareness",
+      "preview": "10Xf6Tr3hQmZvXLGL46x9tfMJydLfxGRy.webp",
+      "previewSource": "rendered",
+      "title": "Consciência em Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1uNadkplJkw-e22wIqVOKHFP5xXzyvQ6r",
+      "bytes": 6962841,
+      "originalTitle": "Understanding Narcissism",
+      "preview": "1uNadkplJkw-e22wIqVOKHFP5xXzyvQ6r.webp",
+      "previewSource": "rendered",
+      "title": "Compreender o Narcisismo",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1ZPwAtn7F5cOdFPh7z1DefG0v7bky2x8W",
+      "bytes": 10839587,
+      "originalTitle": "HOW TO HANDLE anxiety at work",
+      "preview": "1ZPwAtn7F5cOdFPh7z1DefG0v7bky2x8W.webp",
+      "previewSource": "rendered",
+      "title": "COMO manusear a ansiedade no trabalho",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1UjGO94jjOGKYtZtdNwORTP3x21Tb2Fq1",
+      "bytes": 8177797,
+      "originalTitle": "Mental Health Awareness",
+      "preview": "1UjGO94jjOGKYtZtdNwORTP3x21Tb2Fq1.webp",
+      "previewSource": "rendered",
+      "title": "Consciência em Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1GdH6PIroOAeioEpIR4zb_Sod7wmPm2c-",
+      "bytes": 4237486,
+      "originalTitle": "Psychology of Business Decisions",
+      "preview": "1GdH6PIroOAeioEpIR4zb_Sod7wmPm2c-.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia das Decisões de Negócios",
+      "translation": "verified",
+      "complete": true
+    },
+    {
+      "id": "10rzYqBQHslX_Hm5rMShkDNFT1jYdpHDN",
+      "bytes": 21547066,
+      "originalTitle": "The Psychology Of Sustainability",
+      "preview": "10rzYqBQHslX_Hm5rMShkDNFT1jYdpHDN.webp",
+      "previewSource": "rendered",
+      "title": "A Psicologia da Sustentabilidade",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1Ty3lwtFtij88i9wj27w3fsiF_WgwrF8I",
+      "bytes": 11768341,
+      "originalTitle": "Professora Marcela Amaral INTRODUÇÃO À PSICOLOGIA História e Principais Abordagens",
+      "preview": "1Ty3lwtFtij88i9wj27w3fsiF_WgwrF8I.webp",
+      "previewSource": "drive",
+      "title": "Professora Marcela Amaral INTRODUÇÃO À PSICOLOGIA História e Principais Abordagens",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1zOuIDvFQaeHA9nrxDerMUFJxusHHbZzU",
+      "bytes": 12371631,
+      "originalTitle": "Trabalho de psicologia",
+      "preview": "1zOuIDvFQaeHA9nrxDerMUFJxusHHbZzU.webp",
+      "previewSource": "rendered",
+      "title": "Trabalho de psicologia",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1yPmu_bebvyKN_48BI3M9WG6wtlPaFkBM",
+      "bytes": 4252074,
+      "originalTitle": "Psychology",
+      "preview": "1yPmu_bebvyKN_48BI3M9WG6wtlPaFkBM.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1Q22_-YwmR6IFHFTPIM7ydLwzWbwiK6Gw",
+      "bytes": 8115498,
+      "originalTitle": "Avaliação psicológica",
+      "preview": "1Q22_-YwmR6IFHFTPIM7ydLwzWbwiK6Gw.webp",
+      "previewSource": "rendered",
+      "title": "Avaliação psicológica",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1lnLwFZYHr0O1bvRW108XZn3Na1euJZwG",
+      "bytes": 7498025,
+      "originalTitle": "Terapia Cognitivo-Comportamental: Um Guia Prático",
+      "preview": "1lnLwFZYHr0O1bvRW108XZn3Na1euJZwG.webp",
+      "previewSource": "rendered",
+      "title": "Terapia Cognitivo-Comportamental: Um Guia Prático",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1ZmkWV_5la2A9tc3K-y7eK57yfBp6b9cj",
+      "bytes": 9281121,
+      "originalTitle": "Mental Health Awareness",
+      "preview": "1ZmkWV_5la2A9tc3K-y7eK57yfBp6b9cj.webp",
+      "previewSource": "rendered",
+      "title": "Consciência em Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1-VPma7C0EJVU4PBwPJJ3g3hov27iKkeQ",
+      "bytes": 3580802,
+      "originalTitle": "Individuality Personality",
+      "preview": "1-VPma7C0EJVU4PBwPJJ3g3hov27iKkeQ.webp",
+      "previewSource": "rendered",
+      "title": "Personalidade da Individualidade",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1n6KJDSOO2zkJX0NBDALTt1Rnc2C3NAir",
+      "bytes": 18175750,
+      "originalTitle": "The Important Benefits of Psychology in Growth",
+      "preview": "1n6KJDSOO2zkJX0NBDALTt1Rnc2C3NAir.webp",
+      "previewSource": "drive",
+      "title": "Os benefícios importantes da psicologia no crescimento",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1cSsONpgnSooGpjWe9oPLjLgdGk8mQccn",
+      "bytes": 10799394,
+      "originalTitle": "Psychology Project Presentation",
+      "preview": "1cSsONpgnSooGpjWe9oPLjLgdGk8mQccn.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação do Projeto Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1P5MwQeVruwz-6__o2jLmg_PWqihdr1uV",
+      "bytes": 4213715,
+      "originalTitle": "Psychology and Self-Improvement",
+      "preview": "1P5MwQeVruwz-6__o2jLmg_PWqihdr1uV.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia e Auto-melhoramento",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1qToDypKTaxTx_rFxhhC-WAh7vHPb21Rc",
+      "bytes": 12213144,
+      "originalTitle": "Emotional Intelligence",
+      "preview": "1qToDypKTaxTx_rFxhhC-WAh7vHPb21Rc.webp",
+      "previewSource": "drive",
+      "title": "Inteligência emocional",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1jc8RU1_Ifx-A7OLhFlsglHFH93QJR-_w",
+      "bytes": 6012742,
+      "originalTitle": "The Human Brain",
+      "preview": "1jc8RU1_Ifx-A7OLhFlsglHFH93QJR-_w.webp",
+      "previewSource": "rendered",
+      "title": "O Cérebro Humano",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1eR2OZoW5R6jQLx3ITlKg9x2YXtuQyPKR",
+      "bytes": 7409192,
+      "originalTitle": "Understanding Mental Health",
+      "preview": "1eR2OZoW5R6jQLx3ITlKg9x2YXtuQyPKR.webp",
+      "previewSource": "rendered",
+      "title": "Entender a Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1qHlTVfMQsrjE9OgGrQAsX_GEwoVpIl2J",
+      "bytes": 1818960,
+      "originalTitle": "Saúde mental",
+      "preview": "1qHlTVfMQsrjE9OgGrQAsX_GEwoVpIl2J.webp",
+      "previewSource": "rendered",
+      "title": "Saúde mental",
+      "translation": "pending",
+      "complete": false
+    },
+    {
+      "id": "1YgyrhW1Du5ozhJtedxJO7EB0uZKg8ueO",
+      "bytes": 16253650,
+      "originalTitle": "Introduction",
+      "preview": "1YgyrhW1Du5ozhJtedxJO7EB0uZKg8ueO.webp",
+      "previewSource": "rendered",
+      "title": "Introdução",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1ZrTyz4IaHbp8IFbzGCyC2RpaGz09b9yK",
+      "bytes": 2887711,
+      "originalTitle": "Conhecendo os NEURO TRANS MISSORES",
+      "preview": "1ZrTyz4IaHbp8IFbzGCyC2RpaGz09b9yK.webp",
+      "previewSource": "rendered",
+      "title": "Conhecendo os NEURO TRANS MISSORES",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1x_ovYcHptHqKrFN8tcT01pkA-zkEJq4a",
+      "bytes": 2922270,
+      "originalTitle": "The Power of Psychology",
+      "preview": "1x_ovYcHptHqKrFN8tcT01pkA-zkEJq4a.webp",
+      "previewSource": "rendered",
+      "title": "O Poder da Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1Vv8_GG_NyhgSg6dHn4HwSotJ3D-9733U",
+      "bytes": 20749493,
+      "originalTitle": "Trabalho de Conclusão do Curso O impacto do uso das redes sociais na autoestima de jovens adultos",
+      "preview": "1Vv8_GG_NyhgSg6dHn4HwSotJ3D-9733U.webp",
+      "previewSource": "drive",
+      "title": "Trabalho de Conclusão do Curso O impacto do uso das redes sociais na autoestima de jovens adultos",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1VYnD57vcCHeWwmBPTFv_UQsjZOajfx5n",
+      "bytes": 4903061,
+      "originalTitle": "The Important Benefits of Psychology in Growth",
+      "preview": "1VYnD57vcCHeWwmBPTFv_UQsjZOajfx5n.webp",
+      "previewSource": "rendered",
+      "title": "Os benefícios importantes da psicologia no crescimento",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1GRr8BhyJf7e47dWAPkMYkRitRu4Zht36",
+      "bytes": 6407790,
+      "originalTitle": "Fear Of Judgment",
+      "preview": "1GRr8BhyJf7e47dWAPkMYkRitRu4Zht36.webp",
+      "previewSource": "rendered",
+      "title": "Medo do julgamento",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1oqcYWLMpcOG1-HtJApJ9to3wNGfxo7P3",
+      "bytes": 20927800,
+      "originalTitle": "Presentation",
+      "preview": "1oqcYWLMpcOG1-HtJApJ9to3wNGfxo7P3.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1ElFhlSA-LkYP8Wm2_ki-l0XfsmZDh5xP",
+      "bytes": 33743069,
+      "originalTitle": "The Importance of Emotional Intelligence",
+      "preview": "1ElFhlSA-LkYP8Wm2_ki-l0XfsmZDh5xP.webp",
+      "previewSource": "drive",
+      "title": "A importância da inteligência emocional",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1RvjPoKapqkgaGSpk4_ZiKPrjgl-1LYAg",
+      "bytes": 1217975,
+      "originalTitle": "Aba",
+      "preview": "1RvjPoKapqkgaGSpk4_ZiKPrjgl-1LYAg.webp",
+      "previewSource": "rendered",
+      "title": "Aba",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1eevzKDUyjUG79YAZ1PUzCgwtBlW4GJsI",
+      "bytes": 11339312,
+      "originalTitle": "Psychology",
+      "preview": "1eevzKDUyjUG79YAZ1PUzCgwtBlW4GJsI.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1fagWNyhAG799dO91hF4QI4RnHql_oHtN",
+      "bytes": 2709319,
+      "originalTitle": "CHILD PSYCHOLOGY and Development",
+      "preview": "1fagWNyhAG799dO91hF4QI4RnHql_oHtN.webp",
+      "previewSource": "drive",
+      "title": "PSICOLOGIA E Desenvolvimento Infantil",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1xLdhrOsZYbYupDGHlDTfMPmAbjNgrgmE",
+      "bytes": 4307370,
+      "originalTitle": "Trabalho de psicologia",
+      "preview": "1xLdhrOsZYbYupDGHlDTfMPmAbjNgrgmE.webp",
+      "previewSource": "rendered",
+      "title": "Trabalho de psicologia",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1yPCS_eiSSyj1Aa4QubXcdQI8vTWZSicA",
+      "bytes": 20191412,
+      "originalTitle": "Child psychology",
+      "preview": "1yPCS_eiSSyj1Aa4QubXcdQI8vTWZSicA.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia infantil",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1r0C2DIS0jBFq6l1mtOhI4VHmHnBF_YLD",
+      "bytes": 7227544,
+      "originalTitle": "Roda de conversa SAÚDE MENTAL NA VIDA REAL",
+      "preview": "1r0C2DIS0jBFq6l1mtOhI4VHmHnBF_YLD.webp",
+      "previewSource": "rendered",
+      "title": "Roda de conversa SAÚDE MENTAL NA VIDA REAL",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1Orje4kXMrVFF4xuV9kPuBsMwkH0kkwVU",
+      "bytes": 4324926,
+      "originalTitle": "O que eu estou sentindo?",
+      "preview": "1Orje4kXMrVFF4xuV9kPuBsMwkH0kkwVU.webp",
+      "previewSource": "rendered",
+      "title": "O que eu estou sentindo?",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1pNFB4v5Wx7gI9UiELuDKvUC0f4ug9Lpb",
+      "bytes": 8388222,
+      "originalTitle": "Mental Health",
+      "preview": "1pNFB4v5Wx7gI9UiELuDKvUC0f4ug9Lpb.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1JwHrbrB9COs3MxVYm5y7UejsoZI6BR-I",
+      "bytes": 4045176,
+      "originalTitle": "Psychology The Role of Psychology in Growth",
+      "preview": "1JwHrbrB9COs3MxVYm5y7UejsoZI6BR-I.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia O Papel da Psicologia no Crescimento",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1M3ya_I2MtpL5tGNcGorI_fATqa8PUxcW",
+      "bytes": 4587066,
+      "originalTitle": "Understanding Mental Health in a Modern World",
+      "preview": "1M3ya_I2MtpL5tGNcGorI_fATqa8PUxcW.webp",
+      "previewSource": "rendered",
+      "title": "Entender a saúde mental num mundo moderno",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1kt1aZx6OcQSWXt6vdeO6u62O9EPtGnN_",
+      "bytes": 2819799,
+      "originalTitle": "Thesis Defense",
+      "preview": "1kt1aZx6OcQSWXt6vdeO6u62O9EPtGnN_.webp",
+      "previewSource": "rendered",
+      "title": "Defesa da Tese",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "14R_Ymg55q0aKACLFwKrlcF-3ceNA-hz9",
+      "bytes": 5404428,
+      "originalTitle": "Neuro Marketing",
+      "preview": "14R_Ymg55q0aKACLFwKrlcF-3ceNA-hz9.webp",
+      "previewSource": "rendered",
+      "title": "Neuro Marketing",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1qcEZ4HiHSEL1v_WciLtDVwxbJ7omB8j-",
+      "bytes": 13446697,
+      "originalTitle": "Trabalho de conclusão curso de psicologia",
+      "preview": "1qcEZ4HiHSEL1v_WciLtDVwxbJ7omB8j-.webp",
+      "previewSource": "rendered",
+      "title": "Trabalho de conclusão curso de psicologia",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1adMxmwrYMhN1TKAp-Ar2ZIhWLU0G2Rir",
+      "bytes": 5653747,
+      "originalTitle": "Congresso De Neurociências",
+      "preview": "1adMxmwrYMhN1TKAp-Ar2ZIhWLU0G2Rir.webp",
+      "previewSource": "rendered",
+      "title": "Congresso De Neurociências",
+      "translation": "pending",
+      "complete": false
+    },
+    {
+      "id": "1i5q8XxFpz9JlWJ_KRnXYmmOKuHlqTBWI",
+      "bytes": 6788796,
+      "originalTitle": "Understanding Mental Disorders",
+      "preview": "1i5q8XxFpz9JlWJ_KRnXYmmOKuHlqTBWI.webp",
+      "previewSource": "rendered",
+      "title": "Compreender Transtornos Mentais",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1IpEcUU5hQvQZtdYaSDo9QA7WdOFsZTzS",
+      "bytes": 8795387,
+      "originalTitle": "Apresentação De Tcc",
+      "preview": "1IpEcUU5hQvQZtdYaSDo9QA7WdOFsZTzS.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação De Tcc",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1pSCDZFlo0vcb5B7sstbLevNHTjmHPbqR",
+      "bytes": 3553075,
+      "originalTitle": "Neuro Psico Logia",
+      "preview": "1pSCDZFlo0vcb5B7sstbLevNHTjmHPbqR.webp",
+      "previewSource": "rendered",
+      "title": "Neuro Psico Logia",
+      "translation": "pending",
+      "complete": false
+    },
+    {
+      "id": "1xxx8QldBFfuSq0_lLg0iqJEgOmH4g-RA",
+      "bytes": 11741407,
+      "originalTitle": "Emotional Control",
+      "preview": "1xxx8QldBFfuSq0_lLg0iqJEgOmH4g-RA.webp",
+      "previewSource": "rendered",
+      "title": "Controle emocional",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1-5oHaQna_N6HmJPgisDqe6XRL7BV2x5x",
+      "bytes": 3714334,
+      "originalTitle": "Social Psychology",
+      "preview": "1-5oHaQna_N6HmJPgisDqe6XRL7BV2x5x.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia Social",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1aGSzcMR4dc_Bn8LtKwIYoxcDKKbA_mN1",
+      "bytes": 5165907,
+      "originalTitle": "Mental Health",
+      "preview": "1aGSzcMR4dc_Bn8LtKwIYoxcDKKbA_mN1.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1A7gXxFMWbFvoFK2lMBwHYKiIDQ79lnVc",
+      "bytes": 4214094,
+      "originalTitle": "Emotional Intelligence",
+      "preview": "1A7gXxFMWbFvoFK2lMBwHYKiIDQ79lnVc.webp",
+      "previewSource": "rendered",
+      "title": "Inteligência emocional",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1cGzdM1MIyEyrd7JhSxJ53uLABybxvCUp",
+      "bytes": 2592747,
+      "originalTitle": "Burnout",
+      "preview": "1cGzdM1MIyEyrd7JhSxJ53uLABybxvCUp.webp",
+      "previewSource": "rendered",
+      "title": "Burnout",
+      "translation": "pending",
+      "complete": false
+    },
+    {
+      "id": "1x9h1n_9nD18MmIrK9YaRv-niOKFmH_LK",
+      "bytes": 19451289,
+      "originalTitle": "Curso de Psicologia",
+      "preview": "1x9h1n_9nD18MmIrK9YaRv-niOKFmH_LK.webp",
+      "previewSource": "rendered",
+      "title": "Curso de Psicologia",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1oaxLEXJhUuMREwzrChLRuwOstoa7owmq",
+      "bytes": 5885714,
+      "originalTitle": "HISTORY OF Psychology",
+      "preview": "1oaxLEXJhUuMREwzrChLRuwOstoa7owmq.webp",
+      "previewSource": "rendered",
+      "title": "HISTÓRIA DA Psychology",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1PWVytwjX7g3Az3eMtuizJFUjfEZtp_M3",
+      "bytes": 11514744,
+      "originalTitle": "Janeiro Branco",
+      "preview": "1PWVytwjX7g3Az3eMtuizJFUjfEZtp_M3.webp",
+      "previewSource": "rendered",
+      "title": "Janeiro Branco",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1NX7Pome38KrqfYp1vUYgb-WYoc2ppJK7",
+      "bytes": 3480121,
+      "originalTitle": "Saúde Mental Adolescência",
+      "preview": "1NX7Pome38KrqfYp1vUYgb-WYoc2ppJK7.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental Adolescência",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1ogpcb6lCLiWDNXhqfrUMphLDqPqd2fuX",
+      "bytes": 3448632,
+      "originalTitle": "Guia de Boas-Vindas da sua terapia",
+      "preview": "1ogpcb6lCLiWDNXhqfrUMphLDqPqd2fuX.webp",
+      "previewSource": "rendered",
+      "title": "Guia de Boas-Vindas da sua terapia",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1L-A-qcFCL9M9t6ebMh_J5HHGMpcbGJYK",
+      "bytes": 12858610,
+      "originalTitle": "De si",
+      "preview": "1L-A-qcFCL9M9t6ebMh_J5HHGMpcbGJYK.webp",
+      "previewSource": "rendered",
+      "title": "De si",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1VjSsxRmhqPBnEAgPkZkpI0Yrde1wtkYA",
+      "bytes": 4778176,
+      "originalTitle": "Psychology",
+      "preview": "1VjSsxRmhqPBnEAgPkZkpI0Yrde1wtkYA.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1Cl2d4YwRAKdn9lOkQkp98QdmmQ4vpLog",
+      "bytes": 13380474,
+      "originalTitle": "Apresentação de tcc",
+      "preview": "1Cl2d4YwRAKdn9lOkQkp98QdmmQ4vpLog.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação de tcc",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1HVDjR_h_NckzeFp1RExGKwe6TUYDtRob",
+      "bytes": 3734547,
+      "originalTitle": "ANSIEDADE no vestibular",
+      "preview": "1HVDjR_h_NckzeFp1RExGKwe6TUYDtRob.webp",
+      "previewSource": "rendered",
+      "title": "ANSIEDADE no vestibular",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1RHlF40aaqDLCxTi_zR4KUt3LBmuHjCGa",
+      "bytes": 5654842,
+      "originalTitle": "Proposta de avaliação de risco PSICOSSOCIAL",
+      "preview": "1RHlF40aaqDLCxTi_zR4KUt3LBmuHjCGa.webp",
+      "previewSource": "rendered",
+      "title": "Proposta de avaliação de risco PSICOSSOCIAL",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1Utu9NWU-Y6VWskRv9tzQyUiyOPyjH_Zx",
+      "bytes": 6545700,
+      "originalTitle": "Psychology",
+      "preview": "1Utu9NWU-Y6VWskRv9tzQyUiyOPyjH_Zx.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1XKVElgBdxk5EAVvjYV-Z01N-LgNyFLDR",
+      "bytes": 6049453,
+      "originalTitle": "Psychology",
+      "preview": "1XKVElgBdxk5EAVvjYV-Z01N-LgNyFLDR.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1QCvPlbqJP1BogOv6MKAHjUU1zfiaJBHg",
+      "bytes": 4690351,
+      "originalTitle": "The Important Benefits of Psychology in Growth",
+      "preview": "1QCvPlbqJP1BogOv6MKAHjUU1zfiaJBHg.webp",
+      "previewSource": "rendered",
+      "title": "Os benefícios importantes da psicologia no crescimento",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1xJ082iYUOA2WcvPcn08Kp5SObY3jbZ1H",
+      "bytes": 4801305,
+      "originalTitle": "Emotions and the MENTAL HEALTH",
+      "preview": "1xJ082iYUOA2WcvPcn08Kp5SObY3jbZ1H.webp",
+      "previewSource": "rendered",
+      "title": "Emoções e SAÚDE MENTAL",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1quuTsRVi2ZqnLlBPiDz1usNLi7kV5m2P",
+      "bytes": 8706318,
+      "originalTitle": "Psychology",
+      "preview": "1quuTsRVi2ZqnLlBPiDz1usNLi7kV5m2P.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1MsnCFHKtOwPM7qggeGpYnvFGK4UaAjk8",
+      "bytes": 7715582,
+      "originalTitle": "Psicologia",
+      "preview": "1MsnCFHKtOwPM7qggeGpYnvFGK4UaAjk8.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1NzZz2gx7felSzFIiM4c3d-KaGvAa02hO",
+      "bytes": 5743597,
+      "originalTitle": "Psychology",
+      "preview": "1NzZz2gx7felSzFIiM4c3d-KaGvAa02hO.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1hp9haqiMW7LTvI7tWfx-_-All_MwMMIR",
+      "bytes": 2909205,
+      "originalTitle": "Psychology",
+      "preview": "1hp9haqiMW7LTvI7tWfx-_-All_MwMMIR.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1YClHrqaGMjijIBVoa_FU0pf1h4Y_Zh-7",
+      "bytes": 10552115,
+      "originalTitle": "Conheça os nossos serviços",
+      "preview": "1YClHrqaGMjijIBVoa_FU0pf1h4Y_Zh-7.webp",
+      "previewSource": "rendered",
+      "title": "Conheça os nossos serviços",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1uWOg-GWkwfK3-RN_ZlF_WM9nWmMWlCfs",
+      "bytes": 9432120,
+      "originalTitle": "Psychology",
+      "preview": "1uWOg-GWkwfK3-RN_ZlF_WM9nWmMWlCfs.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1Uubknu59oM6PwZgbszwzLINCHLi5bfGX",
+      "bytes": 6812038,
+      "originalTitle": "Saúde Mental Sensibilização E Bem-Estar",
+      "preview": "1Uubknu59oM6PwZgbszwzLINCHLi5bfGX.webp",
+      "previewSource": "rendered",
+      "title": "Saúde Mental Sensibilização E Bem-Estar",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1zEQaAgoldjXEXtKC90I2cEDS4UQjwgA4",
+      "bytes": 8678113,
+      "originalTitle": "Trabalho De Neurociências",
+      "preview": "1zEQaAgoldjXEXtKC90I2cEDS4UQjwgA4.webp",
+      "previewSource": "rendered",
+      "title": "Trabalho De Neurociências",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1VTLA9JRlP2sAeZ6wIDWeqmQJF6dC79Fh",
+      "bytes": 19714670,
+      "originalTitle": "BEHAVIOR Decoding Human Behavior",
+      "preview": "1VTLA9JRlP2sAeZ6wIDWeqmQJF6dC79Fh.webp",
+      "previewSource": "rendered",
+      "title": "COMPORTADOR Decodificação do Comportamento Humano",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1eyI6DO37KpaxQ6x0bmVK-RkgY1_28gW5",
+      "bytes": 9571943,
+      "originalTitle": "Psychology Project",
+      "preview": "1eyI6DO37KpaxQ6x0bmVK-RkgY1_28gW5.webp",
+      "previewSource": "drive",
+      "title": "Projeto de Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "13YJI0lJBQF6uRssA3_tlXrXFeNoXRt4M",
+      "bytes": 11408067,
+      "originalTitle": "Mental Health Awareness",
+      "preview": "13YJI0lJBQF6uRssA3_tlXrXFeNoXRt4M.webp",
+      "previewSource": "rendered",
+      "title": "Consciência em Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1rX1IwVtC6w8itLEg18twSiNW8BdP_ipi",
+      "bytes": 7034224,
+      "originalTitle": "Project Psychology",
+      "preview": "1rX1IwVtC6w8itLEg18twSiNW8BdP_ipi.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia do Projeto",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1fyynm6Pzspv61yNtHL_NbaQOzgK--Hs-",
+      "bytes": 1165556,
+      "originalTitle": "Child Psychology",
+      "preview": "1fyynm6Pzspv61yNtHL_NbaQOzgK--Hs-.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia Infantil",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1GmWyhVqGMoCCLAj4PASv-4W7Z8hRWLUP",
+      "bytes": 6111786,
+      "originalTitle": "Psychology",
+      "preview": "1GmWyhVqGMoCCLAj4PASv-4W7Z8hRWLUP.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1ySmuK8quokren1OLsymlu2XykENjFxCb",
+      "bytes": 5589557,
+      "originalTitle": "Emotional Regulation",
+      "preview": "1ySmuK8quokren1OLsymlu2XykENjFxCb.webp",
+      "previewSource": "rendered",
+      "title": "Regulamento emocional",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1_GcU_O-E3HpnkggPzLHNvG1iwiC2fIQ5",
+      "bytes": 5085529,
+      "originalTitle": "Saúde mental e trabalho",
+      "preview": "1_GcU_O-E3HpnkggPzLHNvG1iwiC2fIQ5.webp",
+      "previewSource": "rendered",
+      "title": "Saúde mental e trabalho",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "14PMZMcczrtgj00jd5bDgwVeA4o6Ju1NF",
+      "bytes": 6817081,
+      "originalTitle": "Understanding Anxiety Disorders",
+      "preview": "14PMZMcczrtgj00jd5bDgwVeA4o6Ju1NF.webp",
+      "previewSource": "rendered",
+      "title": "Compreender os Transtornos da Ansiedade",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1qbdE5pHAeFHRTcYraZvjvtfK29aKZ52a",
+      "bytes": 3602391,
+      "originalTitle": "O Universo Da Meditação",
+      "preview": "1qbdE5pHAeFHRTcYraZvjvtfK29aKZ52a.webp",
+      "previewSource": "rendered",
+      "title": "O Universo Da Meditação",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1IhQgnHbyDGZhlU6gOvQ95T6jMd4cUJp4",
+      "bytes": 5729036,
+      "originalTitle": "Why We Do What We Do",
+      "preview": "1IhQgnHbyDGZhlU6gOvQ95T6jMd4cUJp4.webp",
+      "previewSource": "drive",
+      "title": "Por que fazemos o que fazemos",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1T5HrSyo_bqihn2f13GBegaOxbXv_BY8r",
+      "bytes": 7661982,
+      "originalTitle": "Terapia online",
+      "preview": "1T5HrSyo_bqihn2f13GBegaOxbXv_BY8r.webp",
+      "previewSource": "rendered",
+      "title": "Terapia online",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1v60i49WX0rH2b8CqLuzxYxYk64dMwdhV",
+      "bytes": 6607152,
+      "originalTitle": "Trabalho de conclusão de curso psicologia",
+      "preview": "1v60i49WX0rH2b8CqLuzxYxYk64dMwdhV.webp",
+      "previewSource": "rendered",
+      "title": "Trabalho de conclusão de curso psicologia",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "14IIrgrxbItaHky5-vPfYRFxePcVTYfGJ",
+      "bytes": 8039622,
+      "originalTitle": "Social Psychology",
+      "preview": "14IIrgrxbItaHky5-vPfYRFxePcVTYfGJ.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia Social",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1UU0rbXmXyoq0bawUW6S99nKL0FTMrh5X",
+      "bytes": 9218059,
+      "originalTitle": "PSYCHOLOGY Project Presentation",
+      "preview": "1UU0rbXmXyoq0bawUW6S99nKL0FTMrh5X.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação do Projeto PSICOLOGIA",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "12IRlr6056NnCyQlg6-y_4yCgyS6p2xJl",
+      "bytes": 922737,
+      "originalTitle": "Thesis Defense",
+      "preview": "12IRlr6056NnCyQlg6-y_4yCgyS6p2xJl.webp",
+      "previewSource": "rendered",
+      "title": "Defesa da Tese",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1c7_2msEzQdwZw6UsNQdqXLJBR1zlOi_D",
+      "bytes": 11163169,
+      "originalTitle": "Saúde mental",
+      "preview": "1c7_2msEzQdwZw6UsNQdqXLJBR1zlOi_D.webp",
+      "previewSource": "rendered",
+      "title": "Saúde mental",
+      "translation": "pending",
+      "complete": false
+    },
+    {
+      "id": "1d_g1PjUcxfK2aYXEEgZ5lsrpqRNqiywq",
+      "bytes": 2724528,
+      "originalTitle": "Defesa de Tese",
+      "preview": "1d_g1PjUcxfK2aYXEEgZ5lsrpqRNqiywq.webp",
+      "previewSource": "rendered",
+      "title": "Defesa de Tese",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1DE9906lJPhHIkiBcaApQJehlQzk2Dte1",
+      "bytes": 6440421,
+      "originalTitle": "Defesa de Tese",
+      "preview": "1DE9906lJPhHIkiBcaApQJehlQzk2Dte1.webp",
+      "previewSource": "rendered",
+      "title": "Defesa de Tese",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1DPm247zHmZ0TAoEDubfhQxvDTnZx7b8_",
+      "bytes": 1601615,
+      "originalTitle": "Cerebrum",
+      "preview": "1DPm247zHmZ0TAoEDubfhQxvDTnZx7b8_.webp",
+      "previewSource": "rendered",
+      "title": "Cerebrum",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1LhKvlPx6h8VhLMqVhvd06e-YQSFWgwrK",
+      "bytes": 12952851,
+      "originalTitle": "A Psicologia da T ipografia",
+      "preview": "1LhKvlPx6h8VhLMqVhvd06e-YQSFWgwrK.webp",
+      "previewSource": "rendered",
+      "title": "A Psicologia da T ipografia",
+      "translation": "pending",
+      "complete": false
+    },
+    {
+      "id": "1E3E43UMJaEH2THWWn6f_8y_AuTl-rkFi",
+      "bytes": 2901137,
+      "originalTitle": "Understanding the Mind UNLOCKING HUMAN POTENTIAL THROUGH SCIENCE",
+      "preview": "1E3E43UMJaEH2THWWn6f_8y_AuTl-rkFi.webp",
+      "previewSource": "rendered",
+      "title": "Compreender a mente desencadeando o potencial humano através da ciência",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1x2xmzX9ADjQ46EAjED6BucAE6UlE2QsE",
+      "bytes": 5480115,
+      "originalTitle": "Lucy Hardings UNDERSTANDING HUMAN EMOTION",
+      "preview": "1x2xmzX9ADjQ46EAjED6BucAE6UlE2QsE.webp",
+      "previewSource": "rendered",
+      "title": "Lucy HardingSente a emoção humana",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "13Y4d8D8qmh6Pp2sCd6MfTfNqtpTueGGD",
+      "bytes": 7357855,
+      "originalTitle": "Psicologia",
+      "preview": "13Y4d8D8qmh6Pp2sCd6MfTfNqtpTueGGD.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "pending",
+      "complete": false
+    },
+    {
+      "id": "1kY1ZAPJF2sBsea7wfWRUzxb5h9owSv3d",
+      "bytes": 3716478,
+      "originalTitle": "Anxiety disorder",
+      "preview": "1kY1ZAPJF2sBsea7wfWRUzxb5h9owSv3d.webp",
+      "previewSource": "drive",
+      "title": "Perturbação da ansiedade",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1z17IxDgrUTRx9dNU-b8xO__J0BPo8SmN",
+      "bytes": 6538763,
+      "originalTitle": "Applied psychology: Tools for everyday life",
+      "preview": "1z17IxDgrUTRx9dNU-b8xO__J0BPo8SmN.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia aplicada: Ferramentas para a vida cotidiana",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1H-UJbAm9kgYzUpDjibIr-dxX47cQpPKr",
+      "bytes": 1249576,
+      "originalTitle": "Understanding the world of children Child psychology",
+      "preview": "1H-UJbAm9kgYzUpDjibIr-dxX47cQpPKr.webp",
+      "previewSource": "rendered",
+      "title": "Compreender o mundo das crianças Psicologia infantil",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1APGKvgm8Q7DjB29SDjG2RozRibFbXDn1",
+      "bytes": 8404852,
+      "originalTitle": "Apresentação de TCC O impacto das redes sociais na saúde mental de estudantes universitários",
+      "preview": "1APGKvgm8Q7DjB29SDjG2RozRibFbXDn1.webp",
+      "previewSource": "rendered",
+      "title": "Apresentação de TCC O impacto das redes sociais na saúde mental de estudantes universitários",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "15slwjBDYn0xpLyw88vo6SK-cuFtmyO60",
+      "bytes": 2791925,
+      "originalTitle": "Psychology Project",
+      "preview": "15slwjBDYn0xpLyw88vo6SK-cuFtmyO60.webp",
+      "previewSource": "rendered",
+      "title": "Projeto de Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1DfnO4kxOGjbnJjf0FbMXIDgY7w4Tz_wq",
+      "bytes": 21062756,
+      "originalTitle": "Liberating Oneself",
+      "preview": "1DfnO4kxOGjbnJjf0FbMXIDgY7w4Tz_wq.webp",
+      "previewSource": "rendered",
+      "title": "Libertar - se",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "10dl7-DN5mVPYclM79zLbUMxcOyF4e_cw",
+      "bytes": 6488864,
+      "originalTitle": "FAÇA PARTE DA NOSSA cooperativa de saúde",
+      "preview": "10dl7-DN5mVPYclM79zLbUMxcOyF4e_cw.webp",
+      "previewSource": "rendered",
+      "title": "FAÇA PARTE DA NOSSA cooperativa de saúde",
+      "translation": "original-pt",
+      "complete": true
+    },
+    {
+      "id": "1SiuM26rezIKKqv85vpGNuYlS-HwK9jDc",
+      "bytes": 4804207,
+      "originalTitle": "Mental Health Awareness",
+      "preview": "1SiuM26rezIKKqv85vpGNuYlS-HwK9jDc.webp",
+      "previewSource": "rendered",
+      "title": "Consciência em Saúde Mental",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1JnkaCVFVFx4vZQNDBcXIs15phEtv50qM",
+      "bytes": 6730965,
+      "originalTitle": "Psychology",
+      "preview": "1JnkaCVFVFx4vZQNDBcXIs15phEtv50qM.webp",
+      "previewSource": "rendered",
+      "title": "Psicologia",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1uHM_ctrI4UVvH0gFvDRZpx8z0fM2ntNv",
+      "bytes": 6401662,
+      "originalTitle": "About Psychology Control Your Mind",
+      "preview": "1uHM_ctrI4UVvH0gFvDRZpx8z0fM2ntNv.webp",
+      "previewSource": "rendered",
+      "title": "Sobre a Psicologia Controle Sua Mente",
+      "translation": "automatic-pt",
+      "complete": true
+    },
+    {
+      "id": "1l5jwfW9jCHfZyto2tnXSc02qoocTSrNu",
+      "bytes": 24187358,
+      "originalTitle": "Tdah Na Psicologia",
+      "preview": "1l5jwfW9jCHfZyto2tnXSc02qoocTSrNu.webp",
+      "previewSource": "drive",
+      "title": "Tdah Na Psicologia",
+      "translation": "original-pt",
+      "complete": true
+    }
+  ]
+}
