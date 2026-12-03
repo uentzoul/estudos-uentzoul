@@ -745,8 +745,14 @@ function ptClearDrivePreviews(){ptDriveGeneration++;for(const url of ptDrivePrev
 async function ptDriveBlob(id,kind){
  const c=wsClient();if(!c)throw Error('Entre na sua conta para usar modelos.');
  const {data,error}=await c.functions.invoke('psico-template-pptx',{body:{id,kind}});
- if(error||!(data instanceof Blob))throw Error('Não foi possível acessar o modelo. Verifique a autorização do catálogo.');
- return data;
+ if(error)throw Error('O servidor não conseguiu carregar o modelo.');
+ // The Supabase client belongs to the parent window. Its Blob uses a different
+ // JS realm, so instanceof Blob in this iframe rejects valid binary responses.
+ const bytes=typeof data?.arrayBuffer==='function'?await data.arrayBuffer():Object.prototype.toString.call(data)==='[object ArrayBuffer]'?data:null;
+ if(!bytes)throw Error('O servidor retornou um formato inesperado.');
+ const b=new Uint8Array(bytes);if(kind==='pptx'){if(b.length<22||b[0]!==80||b[1]!==75)throw Error('O servidor não retornou um PowerPoint válido.');return new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'})}
+ const type=b[0]===255&&b[1]===216?'image/jpeg':b[0]===137&&b[1]===80&&b[2]===78&&b[3]===71?'image/png':b[0]===71&&b[1]===73&&b[2]===70?'image/gif':b[0]===82&&b[1]===73&&b[2]===70&&b[3]===70&&b[8]===87&&b[9]===69&&b[10]===66&&b[11]===80?'image/webp':'';
+ if(!type)throw Error('Miniatura indisponível.');return new Blob([bytes],{type});
 }
 async function ptDrivePreviews(root,generation){
  const images=Array.from(root.querySelectorAll('img[data-pt-thumb]'));

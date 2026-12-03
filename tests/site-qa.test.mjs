@@ -1916,3 +1916,12 @@ test('Apresentar solicita tela cheia nativa e encerra ao sair dela',()=>{
  api.present();assert.equal(requests,1);assert.equal(ctx.presentIndex,2);api.closePresentation();assert.equal(exits,1);assert.equal(node,null);
  api.present();ctx.document.fullscreenElement=null;listeners.fullscreenchange();assert.equal(node,null);assert.equal(requests,2);
 });
+
+
+test('Templates aceitam binário retornado pelo cliente Supabase de outro iframe',async()=>{
+ const source=read('meu-espaco.html');const block=source.slice(source.indexOf('async function ptDriveBlob('),source.indexOf('async function ptDrivePreviews('));
+ const bytes=Uint8Array.from([137,80,78,71,13,10,26,10]).buffer;
+ const foreignBlob={arrayBuffer:async()=>bytes};
+ const fn=vm.runInNewContext(block+';ptDriveBlob',{Blob,Uint8Array,wsClient:()=>({functions:{invoke:async()=>({data:foreignBlob,error:null})}})});
+ const result=await fn('example','thumbnail');assert.equal(result.type,'image/png');assert.equal(result.size,8);
+});
