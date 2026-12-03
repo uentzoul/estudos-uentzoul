@@ -457,7 +457,8 @@ async function openBook(id,targetChapter=null){
    documentPDF=next;documentBlob=multiple?null:blobs[0];documentBlobs=blobs;activeBook=b;leafMap=newMap;lastBookId=b.id;
    b.pages=bookPageCount();page=requestedPage??Math.min(bookPageCount(),getSavedPage(b));zoom=1;
   const card=document.querySelector('#psbLibrary [data-psb-book-card="'+b.id+'"]');
-  if(card){card.classList.add('is-opening');await new Promise(r=>setTimeout(r,310));}
+  if(card)card.classList.add('is-opening');
+  // No fixed animation delay: availability and PDF readiness determine navigation.
   if(myToken!==openToken||!allowed())return;
   requestRender();
   void cacheCover(b);
@@ -480,7 +481,7 @@ async function cacheCover(b){
  }catch(_){}
 }
 function closeBook(silent=false){
- ++openToken;++pageToken;
+ ++openToken;++pageToken;lastDrawnPage=null;
  const old=documentPDF;
  for(const job of renderTasks){try{job.cancel()}catch(_){}}
  renderTasks=[];
@@ -497,10 +498,19 @@ function showNote(message){
  if(!el){el=document.createElement('p');el.className='psb-floating-error';el.setAttribute('role','alert');root.appendChild(el);}
  el.textContent=message;
 }
+let lastDrawnPage=null;
+const readerMotion=()=>window.PsicoMotion?.enabled?.()===true;
+function readerPageEffect(sheet,direction){
+ if(!readerMotion()||document.hidden)return;
+ window.PsicoMotion.animate(sheet,[{opacity:.78,translate:(direction*6)+'px 0'},{opacity:1,translate:'0 0'}],{duration:window.PsicoMotion.duration('tab')});
+}
 async function draw(){
  const reader=document.getElementById('psbReader');
  if(!documentPDF||!reader||!allowed())return;
  const token=++pageToken,ids=spreadPages();
+ const direction=lastDrawnPage===null?0:Math.sign(ids[0]-lastDrawnPage);
+ for(const sheet of reader.querySelectorAll('[data-psb-sheet]'))for(const a of sheet.getAnimations?.()||[])a.cancel();
+ let rendered=0;
  for(const job of renderTasks){try{job.cancel()}catch(_){}}
  renderTasks=[];
  const sheets=[...reader.querySelectorAll('[data-psb-sheet]')];
@@ -547,14 +557,17 @@ async function draw(){
    renderTasks.push(job);await job.promise;
    if(token!==pageToken||!allowed())return;
    pagesToCleanup.add(pdfPage);
-   sheets[i].classList.remove('psb-sheet-transition');
-   void sheets[i].offsetWidth;sheets[i].classList.add('psb-sheet-transition');
+   rendered++;
+   if(direction)readerPageEffect(sheets[i],direction);
   }catch(e){
    if(token===pageToken&&e?.name!=='RenderingCancelledException')
     showNote('Erro ao renderizar a página. Tente novamente.');
   }
  }));
- if(token===pageToken)for(const p of pagesToCleanup)p.cleanup();
+ if(token===pageToken&&allowed()){
+  if(rendered===ids.length)lastDrawnPage=ids[0];
+  for(const p of pagesToCleanup)p.cleanup();
+ }
 }
 function turn(next){
  if(!documentPDF||!activeBook)return;
