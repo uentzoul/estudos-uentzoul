@@ -56,6 +56,14 @@
 @media(max-width:650px){.spotify-side{width:min(355px,100%)}.spotify-toggle{top:44%;width:32px;height:59px}.spotify-side header{padding:14px 15px}.spotify-body{padding:12px 15px}}
 @media(prefers-reduced-motion:reduce){.spotify-side{transition:none}}
 
+
+/* Solid bottom settings only; keep the timer and scenic background unobstructed. */
+.bottom .dock{background:#211e2c!important;border:1px solid #3d374b!important;border-radius:16px!important;box-shadow:0 5px 22px #0003!important;padding:16px 20px;gap:24px}
+.bottom .dock .focus-select,.bottom .dock .sound-toggle{background-color:#302a3d;border:1px solid #51465f;backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:none}
+.bottom .dock .focus-select:hover,.bottom .dock .sound-toggle:hover:not(:disabled){background-color:#3b334a}
+.bottom .dock .group h2,.bottom .dock .group-hint,.bottom .dock .volume-control output{text-shadow:none;color:#e3dbea}
+.bottom .dock .volume-control svg{filter:none;color:#e3dbea}
+@media(max-width:650px){.bottom .dock{padding:13px 14px;gap:15px;border-radius:13px!important}}
 </style></head><body>
 <main class="stage" id="stage"><img class="photo" id="photo" alt="" referrerpolicy="no-referrer"><div class="shade"></div>
 <header class="top"><div class="brand"><button class="back" id="back" aria-label="Voltar ao Meu Espaço">←</button><div><strong>Concentração</strong><small>PsicoTeca · Meu Espaço</small></div></div><div class="top-actions"><button id="quiet" aria-pressed="false">Modo imersivo</button><button id="full" aria-label="Tela cheia" title="Tela cheia">⛶</button></div></header>
