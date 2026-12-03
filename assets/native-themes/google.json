@@ -1,0 +1,4833 @@
+{
+  "summary": {
+    "themes": 12,
+    "layouts": 132,
+    "bytes": 679584
+  },
+  "items": [
+    {
+      "id": "1RyiV1jImUQwslCCT9VOzB8Hptgmo1j9e",
+      "title": "simple-dark-2",
+      "originalTitle": "simple-dark-2",
+      "preview": "google/1RyiV1jImUQwslCCT9VOzB8Hptgmo1j9e-1.webp",
+      "layouts": [
+        {
+          "title": "Título",
+          "originalTitle": "TITLE",
+          "placeholders": [
+            {
+              "x": 4.408716097987751,
+              "y": 16.253523865072424,
+              "w": 91.18274278215223,
+              "h": 36.351706036745405,
+              "size": 7.222222222222221,
+              "color": "#ffffff",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "ctrTitle"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 56.87858462136678,
+              "w": 91.18274278215223,
+              "h": 11.854768153980752,
+              "size": 3.888888888888889,
+              "color": "#adadad",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            }
+          ],
+          "background": "google/5d29a49de26b913509a420bd8ecf38c5.webp",
+          "preview": "google/1RyiV1jImUQwslCCT9VOzB8Hptgmo1j9e-1.webp"
+        },
+        {
+          "title": "SECTION_HEADER",
+          "originalTitle": "SECTION_HEADER",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 43.594342373869935,
+              "w": 91.18274278215223,
+              "h": 12.811315252260133,
+              "size": 5.0,
+              "color": "#ffffff",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/5d29a49de26b913509a420bd8ecf38c5.webp",
+          "preview": "google/1RyiV1jImUQwslCCT9VOzB8Hptgmo1j9e-2.webp"
+        },
+        {
+          "title": "Título_AND_BODY",
+          "originalTitle": "TITLE_AND_BODY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 7.5794692330125395,
+              "size": 3.888888888888889,
+              "color": "#ffffff",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 24.18392145426266,
+              "w": 91.18274278215223,
+              "h": 62.866724992709244,
+              "size": 2.5,
+              "color": "#adadad",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/5d29a49de26b913509a420bd8ecf38c5.webp",
+          "preview": "google/1RyiV1jImUQwslCCT9VOzB8Hptgmo1j9e-3.webp"
+        },
+        {
+          "title": "Título_AND_TWO_COLUMNS",
+          "originalTitle": "TITLE_AND_TWO_COLUMNS",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 7.5794692330125395,
+              "size": 3.888888888888889,
+              "color": "#ffffff",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 24.18392145426266,
+              "w": 41.74376640419947,
+              "h": 62.866724992709244,
+              "size": 1.9444444444444444,
+              "color": "#adadad",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            },
+            {
+              "x": 53.84760498687664,
+              "y": 24.18392145426266,
+              "w": 41.74376640419947,
+              "h": 62.866724992709244,
+              "size": 1.9444444444444444,
+              "color": "#adadad",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/5d29a49de26b913509a420bd8ecf38c5.webp",
+          "preview": "google/1RyiV1jImUQwslCCT9VOzB8Hptgmo1j9e-4.webp"
+        },
+        {
+          "title": "Título_ONLY",
+          "originalTitle": "TITLE_ONLY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 7.5794692330125395,
+              "size": 3.888888888888889,
+              "color": "#ffffff",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/5d29a49de26b913509a420bd8ecf38c5.webp",
+          "preview": "google/1RyiV1jImUQwslCCT9VOzB8Hptgmo1j9e-5.webp"
+        },
+        {
+          "title": "ONE_COLUMN_TEXT",
+          "originalTitle": "ONE_COLUMN_TEXT",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 12.579469233012542,
+              "w": 28.708989501312338,
+              "h": 11.137357830271217,
+              "size": 3.3333333333333335,
+              "color": "#ffffff",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 28.79410906969962,
+              "w": 28.708989501312338,
+              "h": 58.25896762904637,
+              "size": 1.6666666666666667,
+              "color": "#adadad",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/5d29a49de26b913509a420bd8ecf38c5.webp",
+          "preview": "google/1RyiV1jImUQwslCCT9VOzB8Hptgmo1j9e-6.webp"
+        },
+        {
+          "title": "MAIN_POINT",
+          "originalTitle": "MAIN_POINT",
+          "placeholders": [
+            {
+              "x": 6.361275153105862,
+              "y": 10.529308836395451,
+              "w": 67.63943569553805,
+              "h": 75.97841936424614,
+              "size": 6.666666666666667,
+              "color": "#ffffff",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/5d29a49de26b913509a420bd8ecf38c5.webp",
+          "preview": "google/1RyiV1jImUQwslCCT9VOzB8Hptgmo1j9e-7.webp"
+        },
+        {
+          "title": "SECTION_TITLE_AND_DESCRIPTION",
+          "originalTitle": "SECTION_TITLE_AND_DESCRIPTION",
+          "placeholders": [
+            {
+              "x": 3.9033792650918637,
+              "y": 25.752891999611162,
+              "w": 42.23917322834645,
+              "h": 25.263925342665498,
+              "size": 5.833333333333333,
+              "color": "#ffffff",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 3.9033792650918637,
+              "y": 56.27491008068436,
+              "w": 42.23917322834645,
+              "h": 20.45785943423739,
+              "size": 2.9166666666666665,
+              "color": "#adadad",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            },
+            {
+              "x": 55.01886482939633,
+              "y": 15.857392825896763,
+              "w": 39.96227034120735,
+              "h": 68.28521434820647,
+              "size": 2.5,
+              "color": "#ffffff",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/2da4fcd016f924964aee560ceaa48a86.webp",
+          "preview": "google/1RyiV1jImUQwslCCT9VOzB8Hptgmo1j9e-8.webp"
+        },
+        {
+          "title": "CAPTION_ONLY",
+          "originalTitle": "CAPTION_ONLY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 84.0283853407213,
+              "w": 63.60400262467192,
+              "h": 8.209390492855059,
+              "size": 2.5,
+              "color": "#adadad",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/5d29a49de26b913509a420bd8ecf38c5.webp",
+          "preview": "google/1RyiV1jImUQwslCCT9VOzB8Hptgmo1j9e-9.webp"
+        },
+        {
+          "title": "BIG_NUMBER",
+          "originalTitle": "BIG_NUMBER",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 23.28278409643239,
+              "w": 91.18274278215223,
+              "h": 34.61942257217848,
+              "size": 16.666666666666664,
+              "color": "#ffffff",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 63.063089336055214,
+              "w": 91.18274278215223,
+              "h": 21.73519976669583,
+              "size": 2.5,
+              "color": "#adadad",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/5d29a49de26b913509a420bd8ecf38c5.webp",
+          "preview": "google/1RyiV1jImUQwslCCT9VOzB8Hptgmo1j9e-10.webp"
+        },
+        {
+          "title": "Em branco",
+          "originalTitle": "BLANK",
+          "placeholders": [],
+          "background": "google/5d29a49de26b913509a420bd8ecf38c5.webp",
+          "preview": "google/1RyiV1jImUQwslCCT9VOzB8Hptgmo1j9e-11.webp"
+        }
+      ],
+      "sourceFile": "Apresentação sem título (1).pptx"
+    },
+    {
+      "id": "1QnTf9vwNdoWCln2aAPPj4fdM8L7QfVBl",
+      "title": "streamline",
+      "originalTitle": "streamline",
+      "preview": "google/1QnTf9vwNdoWCln2aAPPj4fdM8L7QfVBl-1.webp",
+      "layouts": [
+        {
+          "title": "Título",
+          "originalTitle": "TITLE",
+          "placeholders": [
+            {
+              "x": 8.977198162729659,
+              "y": 27.48857781666181,
+              "w": 82.07841207349081,
+              "h": 28.810148731408574,
+              "size": 5.833333333333333,
+              "color": "#1a1a1a",
+              "pptFamily": "Raleway",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "ctrTitle"
+            },
+            {
+              "x": 8.979133858267717,
+              "y": 63.465052979488675,
+              "w": 82.07841207349081,
+              "h": 6.967045785943424,
+              "size": 2.2222222222222223,
+              "color": "#595959",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            }
+          ],
+          "background": "google/7b97c2ee9d4e8ea02b0e6bc59948f69c.webp",
+          "preview": "google/1QnTf9vwNdoWCln2aAPPj4fdM8L7QfVBl-1.webp"
+        },
+        {
+          "title": "SECTION_HEADER",
+          "originalTitle": "SECTION_HEADER",
+          "placeholders": [
+            {
+              "x": 8.977198162729659,
+              "y": 27.48857781666181,
+              "w": 82.08169291338582,
+              "h": 25.969670457859433,
+              "size": 5.0,
+              "color": "#ffffff",
+              "pptFamily": "Raleway",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/16e3499fe48b7fa5ac49c418c58dd0bf.webp",
+          "preview": "google/1QnTf9vwNdoWCln2aAPPj4fdM8L7QfVBl-2.webp"
+        },
+        {
+          "title": "Título_AND_BODY",
+          "originalTitle": "TITLE_AND_BODY",
+          "placeholders": [
+            {
+              "x": 8.977198162729659,
+              "y": 27.41469816272966,
+              "w": 82.08497375328085,
+              "h": 6.850393700787402,
+              "size": 3.6111111111111107,
+              "color": "#1a1a1a",
+              "pptFamily": "Raleway",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 8.977198162729659,
+              "y": 42.195003402352484,
+              "w": 82.08497375328085,
+              "h": 40.40536599591717,
+              "size": 1.8055555555555554,
+              "color": "#595959",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/50d8dc569844b75f47d70a9e037b8c2d.webp",
+          "preview": "google/1QnTf9vwNdoWCln2aAPPj4fdM8L7QfVBl-3.webp"
+        },
+        {
+          "title": "Título_AND_TWO_COLUMNS",
+          "originalTitle": "TITLE_AND_TWO_COLUMNS",
+          "placeholders": [
+            {
+              "x": 8.977198162729659,
+              "y": 27.41469816272966,
+              "w": 82.08169291338582,
+              "h": 6.850393700787402,
+              "size": 3.6111111111111107,
+              "color": "#1a1a1a",
+              "pptFamily": "Raleway",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 8.975831146106737,
+              "y": 42.195003402352484,
+              "w": 39.27657480314961,
+              "h": 40.40536599591717,
+              "size": 1.8055555555555554,
+              "color": "#595959",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            },
+            {
+              "x": 51.78290682414698,
+              "y": 42.195003402352484,
+              "w": 39.27657480314961,
+              "h": 40.40536599591717,
+              "size": 1.8055555555555554,
+              "color": "#595959",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/50d8dc569844b75f47d70a9e037b8c2d.webp",
+          "preview": "google/1QnTf9vwNdoWCln2aAPPj4fdM8L7QfVBl-4.webp"
+        },
+        {
+          "title": "Título_ONLY",
+          "originalTitle": "TITLE_ONLY",
+          "placeholders": [
+            {
+              "x": 8.977198162729659,
+              "y": 27.41469816272966,
+              "w": 82.08169291338582,
+              "h": 6.850393700787402,
+              "size": 3.6111111111111107,
+              "color": "#1a1a1a",
+              "pptFamily": "Raleway",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/50d8dc569844b75f47d70a9e037b8c2d.webp",
+          "preview": "google/1QnTf9vwNdoWCln2aAPPj4fdM8L7QfVBl-5.webp"
+        },
+        {
+          "title": "ONE_COLUMN_TEXT",
+          "originalTitle": "ONE_COLUMN_TEXT",
+          "placeholders": [
+            {
+              "x": 8.983213035870516,
+              "y": 27.41469816272966,
+              "w": 34.099409448818896,
+              "h": 23.304170312044327,
+              "size": 3.6111111111111107,
+              "color": "#1a1a1a",
+              "pptFamily": "Raleway",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 8.887248468941381,
+              "y": 55.859823077670846,
+              "w": 34.099409448818896,
+              "h": 27.503645377661122,
+              "size": 1.8055555555555554,
+              "color": "#595959",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/50d8dc569844b75f47d70a9e037b8c2d.webp",
+          "preview": "google/1QnTf9vwNdoWCln2aAPPj4fdM8L7QfVBl-6.webp"
+        },
+        {
+          "title": "MAIN_POINT",
+          "originalTitle": "MAIN_POINT",
+          "placeholders": [
+            {
+              "x": 8.977198162729659,
+              "y": 18.58121901428988,
+              "w": 74.78510498687663,
+              "h": 54.47944006999125,
+              "size": 5.0,
+              "color": "#ffffff",
+              "pptFamily": "Raleway",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/05bf091a1ebec322e13a50b1d0c63d42.webp",
+          "preview": "google/1QnTf9vwNdoWCln2aAPPj4fdM8L7QfVBl-7.webp"
+        },
+        {
+          "title": "SECTION_TITLE_AND_DESCRIPTION",
+          "originalTitle": "SECTION_TITLE_AND_DESCRIPTION",
+          "placeholders": [
+            {
+              "x": 8.983213035870516,
+              "y": 27.41469816272966,
+              "w": 34.099409448818896,
+              "h": 29.247594050743658,
+              "size": 3.6111111111111107,
+              "color": "#1a1a1a",
+              "pptFamily": "Raleway",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 8.927985564304462,
+              "y": 63.243900068047054,
+              "w": 34.099409448818896,
+              "h": 11.201516477107027,
+              "size": 2.2222222222222223,
+              "color": "#595959",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            },
+            {
+              "x": 57.58584864391951,
+              "y": 28.07524059492563,
+              "w": 34.90321522309711,
+              "h": 55.2668416447944,
+              "size": 1.8055555555555554,
+              "color": "#595959",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/73ee76663f08fa2d9f531d3070f44970.webp",
+          "preview": "google/1QnTf9vwNdoWCln2aAPPj4fdM8L7QfVBl-8.webp"
+        },
+        {
+          "title": "CAPTION_ONLY",
+          "originalTitle": "CAPTION_ONLY",
+          "placeholders": [
+            {
+              "x": 8.927985564304462,
+              "y": 86.78868474773986,
+              "w": 82.18011811023622,
+              "h": 5.398075240594926,
+              "size": 1.8055555555555554,
+              "color": "#595959",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1QnTf9vwNdoWCln2aAPPj4fdM8L7QfVBl-9.webp"
+        },
+        {
+          "title": "BIG_NUMBER",
+          "originalTitle": "BIG_NUMBER",
+          "placeholders": [
+            {
+              "x": 8.977198162729659,
+              "y": 16.0469524642753,
+              "w": 82.08169291338582,
+              "h": 20.644502770487023,
+              "size": 11.11111111111111,
+              "color": "#ffffff",
+              "pptFamily": "Raleway",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 8.977198162729659,
+              "y": 45.967006901915035,
+              "w": 82.08169291338582,
+              "h": 27.171186934966464,
+              "size": 1.8055555555555554,
+              "color": "#ffffff",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/66352ddef2e15581a2be9252202b6c99.webp",
+          "preview": "google/1QnTf9vwNdoWCln2aAPPj4fdM8L7QfVBl-10.webp"
+        },
+        {
+          "title": "Em branco",
+          "originalTitle": "BLANK",
+          "placeholders": [],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1QnTf9vwNdoWCln2aAPPj4fdM8L7QfVBl-11.webp"
+        }
+      ],
+      "sourceFile": "Apresentação sem título (2).pptx"
+    },
+    {
+      "id": "1GPVgbclEZBe1oDo0N4NBsMzKV6vqdy_2",
+      "title": "focus",
+      "originalTitle": "focus",
+      "preview": "google/1GPVgbclEZBe1oDo0N4NBsMzKV6vqdy_2-1.webp",
+      "layouts": [
+        {
+          "title": "Título",
+          "originalTitle": "TITLE",
+          "placeholders": [
+            {
+              "x": 39.68257874015748,
+              "y": 32.46476134927578,
+              "w": 52.87237532808399,
+              "h": 27.142023913677455,
+              "size": 5.555555555555555,
+              "color": "#ffffff",
+              "pptFamily": "Montserrat",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "ctrTitle"
+            },
+            {
+              "x": 56.59858923884514,
+              "y": 78.08593370273161,
+              "w": 35.95636482939633,
+              "h": 6.284631087780694,
+              "size": 1.8055555555555554,
+              "color": "#ffffff",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            }
+          ],
+          "background": "google/9a36de392a5b95634eeb5135a08cd424.webp",
+          "preview": "google/1GPVgbclEZBe1oDo0N4NBsMzKV6vqdy_2-1.webp"
+        },
+        {
+          "title": "SECTION_HEADER",
+          "originalTitle": "SECTION_HEADER",
+          "placeholders": [
+            {
+              "x": 10.009569116360455,
+              "y": 41.69194128511714,
+              "w": 48.16437007874016,
+              "h": 18.778069407990667,
+              "size": 3.888888888888889,
+              "color": "#ffffff",
+              "pptFamily": "Montserrat",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/831be70733906f06f8584ed87d10ecd7.webp",
+          "preview": "google/1GPVgbclEZBe1oDo0N4NBsMzKV6vqdy_2-2.webp"
+        },
+        {
+          "title": "Título_AND_BODY",
+          "originalTitle": "TITLE_AND_BODY",
+          "placeholders": [
+            {
+              "x": 15.18946850393701,
+              "y": 9.432779235928843,
+              "w": 74.9786745406824,
+              "h": 14.216972878390202,
+              "size": 3.3333333333333335,
+              "color": "#ffffff",
+              "pptFamily": "Montserrat",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 15.18946850393701,
+              "y": 32.25381549528531,
+              "w": 74.9786745406824,
+              "h": 53.04461942257218,
+              "size": 1.8055555555555554,
+              "color": "#ffffff",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/ebc91c4bce87cddc66bc672b2f7891fd.webp",
+          "preview": "google/1GPVgbclEZBe1oDo0N4NBsMzKV6vqdy_2-3.webp"
+        },
+        {
+          "title": "Título_AND_TWO_COLUMNS",
+          "originalTitle": "TITLE_AND_TWO_COLUMNS",
+          "placeholders": [
+            {
+              "x": 15.18946850393701,
+              "y": 9.432779235928843,
+              "w": 74.9786745406824,
+              "h": 14.216972878390202,
+              "size": 3.3333333333333335,
+              "color": "#ffffff",
+              "pptFamily": "Montserrat",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 15.18946850393701,
+              "y": 32.25381549528531,
+              "w": 35.21817585301837,
+              "h": 53.04461942257218,
+              "size": 1.8055555555555554,
+              "color": "#ffffff",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            },
+            {
+              "x": 54.950196850393695,
+              "y": 32.25381549528531,
+              "w": 35.21817585301837,
+              "h": 53.04461942257218,
+              "size": 1.8055555555555554,
+              "color": "#ffffff",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/ebc91c4bce87cddc66bc672b2f7891fd.webp",
+          "preview": "google/1GPVgbclEZBe1oDo0N4NBsMzKV6vqdy_2-4.webp"
+        },
+        {
+          "title": "Título_ONLY",
+          "originalTitle": "TITLE_ONLY",
+          "placeholders": [
+            {
+              "x": 15.18946850393701,
+              "y": 9.432779235928843,
+              "w": 74.9786745406824,
+              "h": 14.216972878390202,
+              "size": 3.3333333333333335,
+              "color": "#ffffff",
+              "pptFamily": "Montserrat",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/ebc91c4bce87cddc66bc672b2f7891fd.webp",
+          "preview": "google/1GPVgbclEZBe1oDo0N4NBsMzKV6vqdy_2-5.webp"
+        },
+        {
+          "title": "ONE_COLUMN_TEXT",
+          "originalTitle": "ONE_COLUMN_TEXT",
+          "placeholders": [
+            {
+              "x": 15.18946850393701,
+              "y": 9.432779235928843,
+              "w": 39.54560367454068,
+              "h": 25.47389909594634,
+              "size": 3.3333333333333335,
+              "color": "#ffffff",
+              "pptFamily": "Montserrat",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 15.18946850393701,
+              "y": 40.127831243316805,
+              "w": 39.54560367454068,
+              "h": 43.41498979294255,
+              "size": 1.8055555555555554,
+              "color": "#ffffff",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/ebc91c4bce87cddc66bc672b2f7891fd.webp",
+          "preview": "google/1GPVgbclEZBe1oDo0N4NBsMzKV6vqdy_2-6.webp"
+        },
+        {
+          "title": "MAIN_POINT",
+          "originalTitle": "MAIN_POINT",
+          "placeholders": [
+            {
+              "x": 10.009569116360455,
+              "y": 18.62933799941674,
+              "w": 48.16437007874016,
+              "h": 64.90230387868183,
+              "size": 3.888888888888889,
+              "color": "#ffffff",
+              "pptFamily": "Montserrat",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/0dd9a5ca4077b805da5694d85d4ae227.webp",
+          "preview": "google/1GPVgbclEZBe1oDo0N4NBsMzKV6vqdy_2-7.webp"
+        },
+        {
+          "title": "SECTION_TITLE_AND_DESCRIPTION",
+          "originalTitle": "SECTION_TITLE_AND_DESCRIPTION",
+          "placeholders": [
+            {
+              "x": 15.18946850393701,
+              "y": 34.01866433362496,
+              "w": 31.205708661417326,
+              "h": 30.501603966170894,
+              "size": 3.3333333333333335,
+              "color": "#ffffff",
+              "pptFamily": "Montserrat",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 15.18946850393701,
+              "y": 70.56333236123263,
+              "w": 31.205708661417326,
+              "h": 6.284631087780694,
+              "size": 1.8055555555555554,
+              "color": "#ffffff",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            },
+            {
+              "x": 51.833169291338585,
+              "y": 34.76280742684942,
+              "w": 38.210301837270336,
+              "h": 42.08515602216389,
+              "size": 1.8055555555555554,
+              "color": "#ffffff",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/ebc91c4bce87cddc66bc672b2f7891fd.webp",
+          "preview": "google/1GPVgbclEZBe1oDo0N4NBsMzKV6vqdy_2-8.webp"
+        },
+        {
+          "title": "CAPTION_ONLY",
+          "originalTitle": "CAPTION_ONLY",
+          "placeholders": [
+            {
+              "x": 9.887904636920384,
+              "y": 85.48264800233304,
+              "w": 73.85334645669292,
+              "h": 6.628754738990959,
+              "size": 1.8055555555555554,
+              "color": "#ffffff",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/e5904b69a52db553b13486bc310da5b2.webp",
+          "preview": "google/1GPVgbclEZBe1oDo0N4NBsMzKV6vqdy_2-9.webp"
+        },
+        {
+          "title": "BIG_NUMBER",
+          "originalTitle": "BIG_NUMBER",
+          "placeholders": [
+            {
+              "x": 10.009569116360455,
+              "y": 26.754155730533686,
+              "w": 50.23129921259842,
+              "h": 21.73519976669583,
+              "size": 11.11111111111111,
+              "color": "#ffffff",
+              "pptFamily": "Montserrat",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 10.009569116360455,
+              "y": 53.16514046855254,
+              "w": 50.23129921259842,
+              "h": 20.14289880431613,
+              "size": 1.8055555555555554,
+              "color": "#ffffff",
+              "pptFamily": "Lato",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/831be70733906f06f8584ed87d10ecd7.webp",
+          "preview": "google/1GPVgbclEZBe1oDo0N4NBsMzKV6vqdy_2-10.webp"
+        },
+        {
+          "title": "Em branco",
+          "originalTitle": "BLANK",
+          "placeholders": [],
+          "background": "google/6d3988fa5c7538c5d1e3576208b8267a.webp",
+          "preview": "google/1GPVgbclEZBe1oDo0N4NBsMzKV6vqdy_2-11.webp"
+        }
+      ],
+      "sourceFile": "Apresentação sem título (3).pptx"
+    },
+    {
+      "id": "1GwIRwLM9fNxG_sTtLZIQf8O2PMEJg0-1",
+      "title": "shift",
+      "originalTitle": "shift",
+      "preview": "google/1GwIRwLM9fNxG_sTtLZIQf8O2PMEJg0-1-1.webp",
+      "layouts": [
+        {
+          "title": "Título",
+          "originalTitle": "TITLE",
+          "placeholders": [
+            {
+              "x": 21.326859142607173,
+              "y": 37.21703120443278,
+              "w": 56.63221784776903,
+              "h": 24.599008457276174,
+              "size": 5.277777777777778,
+              "color": "#af7b51",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "ctrTitle"
+            },
+            {
+              "x": 21.326826334208224,
+              "y": 68.13615242539127,
+              "w": 56.63221784776903,
+              "h": 6.605424321959755,
+              "size": 2.2222222222222223,
+              "color": "#af7b51",
+              "pptFamily": "Calibri",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            }
+          ],
+          "background": "google/89cda634ccb77e44135ab289373b0b9a.webp",
+          "preview": "google/1GwIRwLM9fNxG_sTtLZIQf8O2PMEJg0-1-1.webp"
+        },
+        {
+          "title": "SECTION_HEADER",
+          "originalTitle": "SECTION_HEADER",
+          "placeholders": [
+            {
+              "x": 21.654735345581802,
+              "y": 35.725187129386605,
+              "w": 56.80938320209974,
+              "h": 28.448527267424907,
+              "size": 4.444444444444445,
+              "color": "#233a44",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/96d942226625662c227d9f7fd10aec97.webp",
+          "preview": "google/1GwIRwLM9fNxG_sTtLZIQf8O2PMEJg0-1-2.webp"
+        },
+        {
+          "title": "Título_AND_BODY",
+          "originalTitle": "TITLE_AND_BODY",
+          "placeholders": [
+            {
+              "x": 9.958169291338583,
+              "y": 18.217653348886945,
+              "w": 80.08366141732284,
+              "h": 15.00437445319335,
+              "size": 4.166666666666666,
+              "color": "#af7b51",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 9.958169291338583,
+              "y": 40.48118985126859,
+              "w": 80.08366141732284,
+              "h": 44.03907844852727,
+              "size": 1.8055555555555554,
+              "color": "#233a44",
+              "pptFamily": "Calibri",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/056845420b7ca1e042dc367a308349c0.webp",
+          "preview": "google/1GwIRwLM9fNxG_sTtLZIQf8O2PMEJg0-1-3.webp"
+        },
+        {
+          "title": "Título_AND_TWO_COLUMNS",
+          "originalTitle": "TITLE_AND_TWO_COLUMNS",
+          "placeholders": [
+            {
+              "x": 9.958169291338583,
+              "y": 18.217653348886945,
+              "w": 80.08366141732284,
+              "h": 15.00437445319335,
+              "size": 4.166666666666666,
+              "color": "#af7b51",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 9.958169291338583,
+              "y": 40.48118985126859,
+              "w": 38.31200787401575,
+              "h": 44.03907844852727,
+              "size": 1.8055555555555554,
+              "color": "#233a44",
+              "pptFamily": "Calibri",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            },
+            {
+              "x": 51.729002624671914,
+              "y": 40.48118985126859,
+              "w": 38.31200787401575,
+              "h": 44.03907844852727,
+              "size": 1.8055555555555554,
+              "color": "#233a44",
+              "pptFamily": "Calibri",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/056845420b7ca1e042dc367a308349c0.webp",
+          "preview": "google/1GwIRwLM9fNxG_sTtLZIQf8O2PMEJg0-1-4.webp"
+        },
+        {
+          "title": "Título_ONLY",
+          "originalTitle": "TITLE_ONLY",
+          "placeholders": [
+            {
+              "x": 9.958169291338583,
+              "y": 18.217653348886945,
+              "w": 80.08366141732284,
+              "h": 15.00437445319335,
+              "size": 4.166666666666666,
+              "color": "#af7b51",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/056845420b7ca1e042dc367a308349c0.webp",
+          "preview": "google/1GwIRwLM9fNxG_sTtLZIQf8O2PMEJg0-1-5.webp"
+        },
+        {
+          "title": "ONE_COLUMN_TEXT",
+          "originalTitle": "ONE_COLUMN_TEXT",
+          "placeholders": [
+            {
+              "x": 9.958169291338583,
+              "y": 18.217653348886945,
+              "w": 38.56463254593176,
+              "h": 23.333333333333332,
+              "size": 4.166666666666666,
+              "color": "#af7b51",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 10.084481627296588,
+              "y": 46.86448916107709,
+              "w": 38.56463254593176,
+              "h": 37.65820939049285,
+              "size": 1.8055555555555554,
+              "color": "#233a44",
+              "pptFamily": "Calibri",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/7a3993bcc59eafd4692004483c0f2275.webp",
+          "preview": "google/1GwIRwLM9fNxG_sTtLZIQf8O2PMEJg0-1-6.webp"
+        },
+        {
+          "title": "MAIN_POINT",
+          "originalTitle": "MAIN_POINT",
+          "placeholders": [
+            {
+              "x": 16.244028871391077,
+              "y": 27.074385146301154,
+              "w": 67.62959317585302,
+              "h": 45.81219014289881,
+              "size": 4.444444444444445,
+              "color": "#af7b51",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/f707fa999c4434acd28914e1eae3d993.webp",
+          "preview": "google/1GwIRwLM9fNxG_sTtLZIQf8O2PMEJg0-1-7.webp"
+        },
+        {
+          "title": "SECTION_TITLE_AND_DESCRIPTION",
+          "originalTitle": "SECTION_TITLE_AND_DESCRIPTION",
+          "placeholders": [
+            {
+              "x": 9.958169291338583,
+              "y": 18.217653348886945,
+              "w": 68.25623359580052,
+              "h": 10.151647710702829,
+              "size": 4.166666666666666,
+              "color": "#af7b51",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 9.958169291338583,
+              "y": 31.926217556138813,
+              "w": 62.084973753280835,
+              "h": 4.097404491105278,
+              "size": 2.2222222222222223,
+              "color": "#af7b51",
+              "pptFamily": "Calibri",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            },
+            {
+              "x": 9.958169291338583,
+              "y": 49.7419072615923,
+              "w": 62.084973753280835,
+              "h": 37.18576844561097,
+              "size": 1.8055555555555554,
+              "color": "#233a44",
+              "pptFamily": "Calibri",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/056845420b7ca1e042dc367a308349c0.webp",
+          "preview": "google/1GwIRwLM9fNxG_sTtLZIQf8O2PMEJg0-1-8.webp"
+        },
+        {
+          "title": "CAPTION_ONLY",
+          "originalTitle": "CAPTION_ONLY",
+          "placeholders": [
+            {
+              "x": 4.587160979877515,
+              "y": 82.72431223874793,
+              "w": 79.09284776902888,
+              "h": 8.209390492855059,
+              "size": 1.8055555555555554,
+              "color": "#233a44",
+              "pptFamily": "Calibri",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/ef50a4b8e13fad89584bd6de9b7417a3.webp",
+          "preview": "google/1GwIRwLM9fNxG_sTtLZIQf8O2PMEJg0-1-9.webp"
+        },
+        {
+          "title": "BIG_NUMBER",
+          "originalTitle": "BIG_NUMBER",
+          "placeholders": [
+            {
+              "x": 16.155675853018373,
+              "y": 28.68231748809177,
+              "w": 67.68864829396325,
+              "h": 23.26917468649752,
+              "size": 11.944444444444445,
+              "color": "#233a44",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 16.155675853018373,
+              "y": 57.4564984932439,
+              "w": 67.68864829396325,
+              "h": 8.909303003791193,
+              "size": 1.8055555555555554,
+              "color": "#233a44",
+              "pptFamily": "Calibri",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/4da085ee99c778792ee5cfeb2bcd200b.webp",
+          "preview": "google/1GwIRwLM9fNxG_sTtLZIQf8O2PMEJg0-1-10.webp"
+        },
+        {
+          "title": "Em branco",
+          "originalTitle": "BLANK",
+          "placeholders": [],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1GwIRwLM9fNxG_sTtLZIQf8O2PMEJg0-1-11.webp"
+        }
+      ],
+      "sourceFile": "Apresentação sem título (4).pptx"
+    },
+    {
+      "id": "16anfVZtC5kQ9jhJNq0N-ZuG2UnEzguZc",
+      "title": "momentum",
+      "originalTitle": "momentum",
+      "preview": "google/16anfVZtC5kQ9jhJNq0N-ZuG2UnEzguZc-1.webp",
+      "layouts": [
+        {
+          "title": "Título",
+          "originalTitle": "TITLE",
+          "placeholders": [
+            {
+              "x": 10.011209536307963,
+              "y": 33.15326139788082,
+              "w": 44.539041994750654,
+              "h": 32.857976086322545,
+              "size": 5.0,
+              "color": "#ffffff",
+              "pptFamily": "Maven Pro",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "ctrTitle"
+            },
+            {
+              "x": 10.011209536307963,
+              "y": 71.69680178866531,
+              "w": 44.539041994750654,
+              "h": 9.965004374453192,
+              "size": 2.2222222222222223,
+              "color": "#ffffff",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            }
+          ],
+          "background": "google/d2491d540b1ee715201b4c78f2cfdce7.webp",
+          "preview": "google/16anfVZtC5kQ9jhJNq0N-ZuG2UnEzguZc-1.webp"
+        },
+        {
+          "title": "SECTION_HEADER",
+          "originalTitle": "SECTION_HEADER",
+          "placeholders": [
+            {
+              "x": 10.011209536307963,
+              "y": 33.153494702051134,
+              "w": 62.06200787401575,
+              "h": 32.857976086322545,
+              "size": 5.0,
+              "color": "#ffffff",
+              "pptFamily": "Maven Pro",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/6a63fb70380d6d98f1bc89b510bafef9.webp",
+          "preview": "google/16anfVZtC5kQ9jhJNq0N-ZuG2UnEzguZc-2.webp"
+        },
+        {
+          "title": "Título_AND_BODY",
+          "originalTitle": "TITLE_AND_BODY",
+          "placeholders": [
+            {
+              "x": 15.258366141732282,
+              "y": 13.41498979294255,
+              "w": 74.88681102362204,
+              "h": 15.873432487605715,
+              "size": 3.888888888888889,
+              "color": "#424242",
+              "pptFamily": "Maven Pro",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 15.258366141732282,
+              "y": 40.46806649168854,
+              "w": 74.88681102362204,
+              "h": 45.858850976961214,
+              "size": 1.8055555555555554,
+              "color": "#424242",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/8f7724766bd397a6fa4063e80abdc233.webp",
+          "preview": "google/16anfVZtC5kQ9jhJNq0N-ZuG2UnEzguZc-3.webp"
+        },
+        {
+          "title": "Título_AND_TWO_COLUMNS",
+          "originalTitle": "TITLE_AND_TWO_COLUMNS",
+          "placeholders": [
+            {
+              "x": 15.258366141732282,
+              "y": 13.41498979294255,
+              "w": 74.88681102362204,
+              "h": 15.873432487605715,
+              "size": 3.888888888888889,
+              "color": "#424242",
+              "pptFamily": "Maven Pro",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 15.258366141732282,
+              "y": 40.46806649168854,
+              "w": 35.51673228346457,
+              "h": 45.858850976961214,
+              "size": 1.8055555555555554,
+              "color": "#424242",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            },
+            {
+              "x": 54.62680446194226,
+              "y": 40.46806649168854,
+              "w": 35.51673228346457,
+              "h": 45.858850976961214,
+              "size": 1.8055555555555554,
+              "color": "#424242",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/8f7724766bd397a6fa4063e80abdc233.webp",
+          "preview": "google/16anfVZtC5kQ9jhJNq0N-ZuG2UnEzguZc-4.webp"
+        },
+        {
+          "title": "Título_ONLY",
+          "originalTitle": "TITLE_ONLY",
+          "placeholders": [
+            {
+              "x": 15.258366141732282,
+              "y": 13.41498979294255,
+              "w": 74.88681102362204,
+              "h": 15.873432487605715,
+              "size": 3.888888888888889,
+              "color": "#424242",
+              "pptFamily": "Maven Pro",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/8f7724766bd397a6fa4063e80abdc233.webp",
+          "preview": "google/16anfVZtC5kQ9jhJNq0N-ZuG2UnEzguZc-5.webp"
+        },
+        {
+          "title": "ONE_COLUMN_TEXT",
+          "originalTitle": "ONE_COLUMN_TEXT",
+          "placeholders": [
+            {
+              "x": 15.258366141732282,
+              "y": 13.41498979294255,
+              "w": 34.22080052493438,
+              "h": 27.3578302712161,
+              "size": 3.888888888888889,
+              "color": "#424242",
+              "pptFamily": "Maven Pro",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 15.258366141732282,
+              "y": 46.6822202780208,
+              "w": 34.22080052493438,
+              "h": 39.64129483814523,
+              "size": 1.8055555555555554,
+              "color": "#424242",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/8f7724766bd397a6fa4063e80abdc233.webp",
+          "preview": "google/16anfVZtC5kQ9jhJNq0N-ZuG2UnEzguZc-6.webp"
+        },
+        {
+          "title": "MAIN_POINT",
+          "originalTitle": "MAIN_POINT",
+          "placeholders": [
+            {
+              "x": 10.011209536307963,
+              "y": 16.623408185087975,
+              "w": 62.06200787401575,
+              "h": 65.91717701953922,
+              "size": 5.0,
+              "color": "#ffffff",
+              "pptFamily": "Maven Pro",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/ff2345ee9c9f773d4f89f51a1337bdb0.webp",
+          "preview": "google/16anfVZtC5kQ9jhJNq0N-ZuG2UnEzguZc-7.webp"
+        },
+        {
+          "title": "SECTION_TITLE_AND_DESCRIPTION",
+          "originalTitle": "SECTION_TITLE_AND_DESCRIPTION",
+          "placeholders": [
+            {
+              "x": 15.258366141732282,
+              "y": 13.41498979294255,
+              "w": 35.51673228346457,
+              "h": 35.138524351122776,
+              "size": 3.888888888888889,
+              "color": "#424242",
+              "pptFamily": "Maven Pro",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 15.258366141732282,
+              "y": 55.11087780694079,
+              "w": 35.51673228346457,
+              "h": 10.559930008748907,
+              "size": 2.2222222222222223,
+              "color": "#424242",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            },
+            {
+              "x": 54.627351268591426,
+              "y": 14.628657528919998,
+              "w": 35.51673228346457,
+              "h": 71.69728783902012,
+              "size": 1.8055555555555554,
+              "color": "#424242",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/8f7724766bd397a6fa4063e80abdc233.webp",
+          "preview": "google/16anfVZtC5kQ9jhJNq0N-ZuG2UnEzguZc-8.webp"
+        },
+        {
+          "title": "CAPTION_ONLY",
+          "originalTitle": "CAPTION_ONLY",
+          "placeholders": [
+            {
+              "x": 15.258366141732282,
+              "y": 82.2474968406727,
+              "w": 61.901246719160106,
+              "h": 6.8445610965296,
+              "size": 1.8055555555555554,
+              "color": "#424242",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/7fddaaf7ea4167ebf69ccc05c2ca3177.webp",
+          "preview": "google/16anfVZtC5kQ9jhJNq0N-ZuG2UnEzguZc-9.webp"
+        },
+        {
+          "title": "BIG_NUMBER",
+          "originalTitle": "BIG_NUMBER",
+          "placeholders": [
+            {
+              "x": 16.186023622047244,
+              "y": 16.80081656459609,
+              "w": 67.62959317585302,
+              "h": 32.67133275007291,
+              "size": 11.11111111111111,
+              "color": "#ffffff",
+              "pptFamily": "Maven Pro",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 16.186023622047244,
+              "y": 54.51006124234471,
+              "w": 67.62959317585302,
+              "h": 18.04899387576553,
+              "size": 1.8055555555555554,
+              "color": "#ffffff",
+              "pptFamily": "Nunito",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/ecfc58bb745060658dbeae6fd8acc29f.webp",
+          "preview": "google/16anfVZtC5kQ9jhJNq0N-ZuG2UnEzguZc-10.webp"
+        },
+        {
+          "title": "Em branco",
+          "originalTitle": "BLANK",
+          "placeholders": [],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/16anfVZtC5kQ9jhJNq0N-ZuG2UnEzguZc-11.webp"
+        }
+      ],
+      "sourceFile": "Apresentação sem título (5).pptx"
+    },
+    {
+      "id": "14d3Q_CTZGLSZPOb-DY8Pqnz6VEP-dh5x",
+      "title": "material",
+      "originalTitle": "material",
+      "preview": "google/14d3Q_CTZGLSZPOb-DY8Pqnz6VEP-dh5x-1.webp",
+      "layouts": [
+        {
+          "title": "Título",
+          "originalTitle": "TITLE",
+          "placeholders": [
+            {
+              "x": 5.270669291338582,
+              "y": 37.14785651793526,
+              "w": 87.91830708661418,
+              "h": 14.596092155147272,
+              "size": 6.666666666666667,
+              "color": "#ffffff",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "ctrTitle"
+            },
+            {
+              "x": 5.270669291338582,
+              "y": 56.00379119276757,
+              "w": 87.91830708661418,
+              "h": 4.861475648877224,
+              "size": 2.5,
+              "color": "#ffffff",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            }
+          ],
+          "background": "google/45f8c2eb6283eadd8ca907cefeaaf44c.webp",
+          "preview": "google/14d3Q_CTZGLSZPOb-DY8Pqnz6VEP-dh5x-1.webp"
+        },
+        {
+          "title": "SECTION_HEADER",
+          "originalTitle": "SECTION_HEADER",
+          "placeholders": [
+            {
+              "x": 6.040846456692913,
+              "y": 41.932050160396614,
+              "w": 87.91830708661418,
+              "h": 16.135899679206766,
+              "size": 5.833333333333333,
+              "color": "#ffffff",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/1785dc5b08f458276b32497e5c47acee.webp",
+          "preview": "google/14d3Q_CTZGLSZPOb-DY8Pqnz6VEP-dh5x-2.webp"
+        },
+        {
+          "title": "Título_AND_BODY",
+          "originalTitle": "TITLE_AND_BODY",
+          "placeholders": [
+            {
+              "x": 6.160597112860892,
+              "y": 16.1397880820453,
+              "w": 87.91830708661418,
+              "h": 11.37066200058326,
+              "size": 4.444444444444445,
+              "color": "#ffffff",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 6.160597112860892,
+              "y": 39.08816953436376,
+              "w": 87.91830708661418,
+              "h": 49.136774569845436,
+              "size": 2.5,
+              "color": "#737373",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/4d3a2501a289b6c66653361c31738d23.webp",
+          "preview": "google/14d3Q_CTZGLSZPOb-DY8Pqnz6VEP-dh5x-3.webp"
+        },
+        {
+          "title": "Título_AND_TWO_COLUMNS",
+          "originalTitle": "TITLE_AND_TWO_COLUMNS",
+          "placeholders": [
+            {
+              "x": 6.160597112860892,
+              "y": 16.1397880820453,
+              "w": 87.91830708661418,
+              "h": 11.37066200058326,
+              "size": 4.444444444444445,
+              "color": "#ffffff",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 6.160597112860892,
+              "y": 39.08816953436376,
+              "w": 41.74376640419947,
+              "h": 49.136774569845436,
+              "size": 1.9444444444444444,
+              "color": "#737373",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            },
+            {
+              "x": 52.3367782152231,
+              "y": 39.08816953436376,
+              "w": 41.74376640419947,
+              "h": 49.136774569845436,
+              "size": 1.9444444444444444,
+              "color": "#737373",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/4d3a2501a289b6c66653361c31738d23.webp",
+          "preview": "google/14d3Q_CTZGLSZPOb-DY8Pqnz6VEP-dh5x-4.webp"
+        },
+        {
+          "title": "Título_ONLY",
+          "originalTitle": "TITLE_ONLY",
+          "placeholders": [
+            {
+              "x": 2.0743110236220472,
+              "y": 2.0953630796150478,
+              "w": 94.52919947506561,
+              "h": 8.162729658792651,
+              "size": 2.5,
+              "color": "#ffffff",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/7f42f90cca5a6a29b8a71d79716f888f.webp",
+          "preview": "google/14d3Q_CTZGLSZPOb-DY8Pqnz6VEP-dh5x-5.webp"
+        },
+        {
+          "title": "ONE_COLUMN_TEXT",
+          "originalTitle": "ONE_COLUMN_TEXT",
+          "placeholders": [
+            {
+              "x": 3.472255030621172,
+              "y": 8.733838825702342,
+              "w": 28.708989501312338,
+              "h": 14.981044036162148,
+              "size": 3.3333333333333335,
+              "color": "#ffffff",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 3.4722222222222223,
+              "y": 30.275590551181104,
+              "w": 28.708989501312338,
+              "h": 57.94983960338291,
+              "size": 1.6666666666666667,
+              "color": "#ffffff",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/73209705509164cc28b2d5d338fb41e7.webp",
+          "preview": "google/14d3Q_CTZGLSZPOb-DY8Pqnz6VEP-dh5x-6.webp"
+        },
+        {
+          "title": "MAIN_POINT",
+          "originalTitle": "MAIN_POINT",
+          "placeholders": [
+            {
+              "x": 6.361275153105862,
+              "y": 11.270049577136191,
+              "w": 66.10072178477691,
+              "h": 75.97841936424614,
+              "size": 8.333333333333332,
+              "color": "#ffffff",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/1785dc5b08f458276b32497e5c47acee.webp",
+          "preview": "google/14d3Q_CTZGLSZPOb-DY8Pqnz6VEP-dh5x-7.webp"
+        },
+        {
+          "title": "SECTION_TITLE_AND_DESCRIPTION",
+          "originalTitle": "SECTION_TITLE_AND_DESCRIPTION",
+          "placeholders": [
+            {
+              "x": 3.9033792650918637,
+              "y": 25.752891999611162,
+              "w": 42.23917322834645,
+              "h": 25.263925342665498,
+              "size": 5.833333333333333,
+              "color": "#424242",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 3.9033792650918637,
+              "y": 55.8159230096238,
+              "w": 42.23917322834645,
+              "h": 20.45785943423739,
+              "size": 2.9166666666666665,
+              "color": "#737373",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            },
+            {
+              "x": 55.01886482939633,
+              "y": 15.857392825896763,
+              "w": 39.96227034120735,
+              "h": 68.28521434820647,
+              "size": 2.5,
+              "color": "#ffffff",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/109f7422501adb4b4a3ee0234bb5ead6.webp",
+          "preview": "google/14d3Q_CTZGLSZPOb-DY8Pqnz6VEP-dh5x-8.webp"
+        },
+        {
+          "title": "CAPTION_ONLY",
+          "originalTitle": "CAPTION_ONLY",
+          "placeholders": [
+            {
+              "x": 1.6248359580052492,
+              "y": 93.09322445805385,
+              "w": 89.66699475065617,
+              "h": 5.129775444736075,
+              "size": 1.6666666666666667,
+              "color": "#ffffff",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/7ac3c574c30c28e4d992110ac96dd49b.webp",
+          "preview": "google/14d3Q_CTZGLSZPOb-DY8Pqnz6VEP-dh5x-9.webp"
+        },
+        {
+          "title": "BIG_NUMBER",
+          "originalTitle": "BIG_NUMBER",
+          "placeholders": [
+            {
+              "x": 6.19996719160105,
+              "y": 26.245747059395352,
+              "w": 87.91830708661418,
+              "h": 34.61942257217848,
+              "size": 16.666666666666664,
+              "color": "#424242",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 6.19996719160105,
+              "y": 66.02605229901818,
+              "w": 87.91830708661418,
+              "h": 21.73519976669583,
+              "size": 2.5,
+              "color": "#737373",
+              "pptFamily": "Roboto",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/d0428d637b33c66376ec08283c67fb54.webp",
+          "preview": "google/14d3Q_CTZGLSZPOb-DY8Pqnz6VEP-dh5x-10.webp"
+        },
+        {
+          "title": "Em branco",
+          "originalTitle": "BLANK",
+          "placeholders": [],
+          "background": "google/d0428d637b33c66376ec08283c67fb54.webp",
+          "preview": "google/14d3Q_CTZGLSZPOb-DY8Pqnz6VEP-dh5x-11.webp"
+        }
+      ],
+      "sourceFile": "Apresentação sem título (6).pptx"
+    },
+    {
+      "id": "1o-xLPRU5o3B7xm2GLLOK7n55QsEV_99N",
+      "title": "slate",
+      "originalTitle": "slate",
+      "preview": "google/1o-xLPRU5o3B7xm2GLLOK7n55QsEV_99N-1.webp",
+      "layouts": [
+        {
+          "title": "Título",
+          "originalTitle": "TITLE",
+          "placeholders": [
+            {
+              "x": 8.340802712160981,
+              "y": 21.040633809662683,
+              "w": 83.31856955380577,
+              "h": 30.081656459609214,
+              "size": 6.666666666666667,
+              "color": "#ffffff",
+              "pptFamily": "Oswald",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "ctrTitle"
+            },
+            {
+              "x": 8.340715223097114,
+              "y": 63.50347039953339,
+              "w": 83.31856955380577,
+              "h": 11.854768153980752,
+              "size": 2.9166666666666665,
+              "color": "#cacaca",
+              "pptFamily": "Average",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            }
+          ],
+          "background": "google/da6b7e4415087b061067b18e67eec666.webp",
+          "preview": "google/1o-xLPRU5o3B7xm2GLLOK7n55QsEV_99N-1.webp"
+        },
+        {
+          "title": "SECTION_HEADER",
+          "originalTitle": "SECTION_HEADER",
+          "placeholders": [
+            {
+              "x": 8.340715223097114,
+              "y": 43.4076990376203,
+              "w": 83.87303149606299,
+              "h": 13.184601924759404,
+              "size": 5.0,
+              "color": "#ffffff",
+              "pptFamily": "Oswald",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/24ec618c4b130bc42c84165fb7716952.webp",
+          "preview": "google/1o-xLPRU5o3B7xm2GLLOK7n55QsEV_99N-2.webp"
+        },
+        {
+          "title": "Título_AND_BODY",
+          "originalTitle": "TITLE_AND_BODY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 7.5794692330125395,
+              "size": 4.166666666666666,
+              "color": "#ffffff",
+              "pptFamily": "Oswald",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 24.18392145426266,
+              "w": 91.18274278215223,
+              "h": 62.866724992709244,
+              "size": 2.5,
+              "color": "#cacaca",
+              "pptFamily": "Average",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/24ec618c4b130bc42c84165fb7716952.webp",
+          "preview": "google/1o-xLPRU5o3B7xm2GLLOK7n55QsEV_99N-3.webp"
+        },
+        {
+          "title": "Título_AND_TWO_COLUMNS",
+          "originalTitle": "TITLE_AND_TWO_COLUMNS",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 7.5794692330125395,
+              "size": 4.166666666666666,
+              "color": "#ffffff",
+              "pptFamily": "Oswald",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 24.18392145426266,
+              "w": 41.74376640419947,
+              "h": 62.866724992709244,
+              "size": 1.9444444444444444,
+              "color": "#cacaca",
+              "pptFamily": "Average",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            },
+            {
+              "x": 53.84760498687664,
+              "y": 24.18392145426266,
+              "w": 41.74376640419947,
+              "h": 62.866724992709244,
+              "size": 1.9444444444444444,
+              "color": "#cacaca",
+              "pptFamily": "Average",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/24ec618c4b130bc42c84165fb7716952.webp",
+          "preview": "google/1o-xLPRU5o3B7xm2GLLOK7n55QsEV_99N-4.webp"
+        },
+        {
+          "title": "Título_ONLY",
+          "originalTitle": "TITLE_ONLY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 7.5794692330125395,
+              "size": 4.166666666666666,
+              "color": "#ffffff",
+              "pptFamily": "Oswald",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/24ec618c4b130bc42c84165fb7716952.webp",
+          "preview": "google/1o-xLPRU5o3B7xm2GLLOK7n55QsEV_99N-5.webp"
+        },
+        {
+          "title": "ONE_COLUMN_TEXT",
+          "originalTitle": "ONE_COLUMN_TEXT",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 12.579469233012542,
+              "w": 28.708989501312338,
+              "h": 11.137357830271217,
+              "size": 3.3333333333333335,
+              "color": "#ffffff",
+              "pptFamily": "Oswald",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 28.79410906969962,
+              "w": 28.708989501312338,
+              "h": 58.25896762904637,
+              "size": 1.6666666666666667,
+              "color": "#cacaca",
+              "pptFamily": "Average",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/24ec618c4b130bc42c84165fb7716952.webp",
+          "preview": "google/1o-xLPRU5o3B7xm2GLLOK7n55QsEV_99N-6.webp"
+        },
+        {
+          "title": "MAIN_POINT",
+          "originalTitle": "MAIN_POINT",
+          "placeholders": [
+            {
+              "x": 6.361275153105862,
+              "y": 12.010790317876932,
+              "w": 66.10072178477691,
+              "h": 75.97841936424614,
+              "size": 6.666666666666667,
+              "color": "#37474f",
+              "pptFamily": "Oswald",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/71f63d162d1bc517707024eca9e953aa.webp",
+          "preview": "google/1o-xLPRU5o3B7xm2GLLOK7n55QsEV_99N-7.webp"
+        },
+        {
+          "title": "SECTION_TITLE_AND_DESCRIPTION",
+          "originalTitle": "SECTION_TITLE_AND_DESCRIPTION",
+          "placeholders": [
+            {
+              "x": 3.9033792650918637,
+              "y": 22.802080295518614,
+              "w": 42.23917322834645,
+              "h": 29.69670457859434,
+              "size": 5.833333333333333,
+              "color": "#ffffff",
+              "pptFamily": "Oswald",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 3.9033792650918637,
+              "y": 57.093924370564785,
+              "w": 42.23917322834645,
+              "h": 22.604257801108194,
+              "size": 2.9166666666666665,
+              "color": "#ffffff",
+              "pptFamily": "Average",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            },
+            {
+              "x": 55.01886482939633,
+              "y": 15.857392825896763,
+              "w": 39.96227034120735,
+              "h": 68.28521434820647,
+              "size": 2.5,
+              "color": "#37474f",
+              "pptFamily": "Average",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/e5cd2e480f0352cd02b663d006e34d70.webp",
+          "preview": "google/1o-xLPRU5o3B7xm2GLLOK7n55QsEV_99N-8.webp"
+        },
+        {
+          "title": "CAPTION_ONLY",
+          "originalTitle": "CAPTION_ONLY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 84.0283853407213,
+              "w": 63.60400262467192,
+              "h": 8.209390492855059,
+              "size": 2.9166666666666665,
+              "color": "#ffffff",
+              "pptFamily": "Oswald",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/24ec618c4b130bc42c84165fb7716952.webp",
+          "preview": "google/1o-xLPRU5o3B7xm2GLLOK7n55QsEV_99N-9.webp"
+        },
+        {
+          "title": "BIG_NUMBER",
+          "originalTitle": "BIG_NUMBER",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 26.182560513269177,
+              "w": 91.18274278215223,
+              "h": 33.202099737532805,
+              "size": 16.666666666666664,
+              "color": "#ffffff",
+              "pptFamily": "Oswald",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 64.5445708175367,
+              "w": 91.18274278215223,
+              "h": 21.73519976669583,
+              "size": 2.5,
+              "color": "#cacaca",
+              "pptFamily": "Average",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/24ec618c4b130bc42c84165fb7716952.webp",
+          "preview": "google/1o-xLPRU5o3B7xm2GLLOK7n55QsEV_99N-10.webp"
+        },
+        {
+          "title": "Em branco",
+          "originalTitle": "BLANK",
+          "placeholders": [],
+          "background": "google/24ec618c4b130bc42c84165fb7716952.webp",
+          "preview": "google/1o-xLPRU5o3B7xm2GLLOK7n55QsEV_99N-11.webp"
+        }
+      ],
+      "sourceFile": "Apresentação sem título (7).pptx"
+    },
+    {
+      "id": "1OpYLbM5g-jasxllN45D6RE-kx1N0KQpp",
+      "title": "spearmint",
+      "originalTitle": "spearmint",
+      "preview": "google/1OpYLbM5g-jasxllN45D6RE-kx1N0KQpp-1.webp",
+      "layouts": [
+        {
+          "title": "Título",
+          "originalTitle": "TITLE",
+          "placeholders": [
+            {
+              "x": 6.582185039370078,
+              "y": 26.221930592009336,
+              "w": 86.83562992125984,
+              "h": 27.32866724992709,
+              "size": 6.666666666666667,
+              "color": "#ffffff",
+              "pptFamily": "Proxima Nova",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "ctrTitle"
+            },
+            {
+              "x": 6.582185039370078,
+              "y": 63.64806065908428,
+              "w": 86.83562992125984,
+              "h": 8.693496646252552,
+              "size": 3.3333333333333335,
+              "color": "#ffffff",
+              "pptFamily": "Proxima Nova",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            }
+          ],
+          "background": "google/d285fced19a173cecabed9e1d5e72f9b.webp",
+          "preview": "google/1OpYLbM5g-jasxllN45D6RE-kx1N0KQpp-1.webp"
+        },
+        {
+          "title": "SECTION_HEADER",
+          "originalTitle": "SECTION_HEADER",
+          "placeholders": [
+            {
+              "x": 6.582185039370078,
+              "y": 41.777486147564886,
+              "w": 86.83562992125984,
+              "h": 11.586468358121902,
+              "size": 5.0,
+              "color": "#ffffff",
+              "pptFamily": "Proxima Nova",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/d285fced19a173cecabed9e1d5e72f9b.webp",
+          "preview": "google/1OpYLbM5g-jasxllN45D6RE-kx1N0KQpp-2.webp"
+        },
+        {
+          "title": "Título_AND_BODY",
+          "originalTitle": "TITLE_AND_BODY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 7.5794692330125395,
+              "size": 3.888888888888889,
+              "color": "#202729",
+              "pptFamily": "Proxima Nova",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 24.18392145426266,
+              "w": 91.18274278215223,
+              "h": 62.866724992709244,
+              "size": 2.5,
+              "color": "#616161",
+              "pptFamily": "Proxima Nova",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/61fd0b1891c525ee44d51eda79838eae.webp",
+          "preview": "google/1OpYLbM5g-jasxllN45D6RE-kx1N0KQpp-3.webp"
+        },
+        {
+          "title": "Título_AND_TWO_COLUMNS",
+          "originalTitle": "TITLE_AND_TWO_COLUMNS",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 7.5794692330125395,
+              "size": 3.888888888888889,
+              "color": "#202729",
+              "pptFamily": "Proxima Nova",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 24.18392145426266,
+              "w": 41.74376640419947,
+              "h": 62.866724992709244,
+              "size": 1.9444444444444444,
+              "color": "#616161",
+              "pptFamily": "Proxima Nova",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            },
+            {
+              "x": 53.84760498687664,
+              "y": 24.18392145426266,
+              "w": 41.74376640419947,
+              "h": 62.866724992709244,
+              "size": 1.9444444444444444,
+              "color": "#616161",
+              "pptFamily": "Proxima Nova",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1OpYLbM5g-jasxllN45D6RE-kx1N0KQpp-4.webp"
+        },
+        {
+          "title": "Título_ONLY",
+          "originalTitle": "TITLE_ONLY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 7.5794692330125395,
+              "size": 3.888888888888889,
+              "color": "#202729",
+              "pptFamily": "Proxima Nova",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1OpYLbM5g-jasxllN45D6RE-kx1N0KQpp-5.webp"
+        },
+        {
+          "title": "ONE_COLUMN_TEXT",
+          "originalTitle": "ONE_COLUMN_TEXT",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 12.579469233012542,
+              "w": 28.708989501312338,
+              "h": 11.137357830271217,
+              "size": 3.3333333333333335,
+              "color": "#202729",
+              "pptFamily": "Proxima Nova",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 28.79410906969962,
+              "w": 28.708989501312338,
+              "h": 58.25896762904637,
+              "size": 1.6666666666666667,
+              "color": "#616161",
+              "pptFamily": "Proxima Nova",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1OpYLbM5g-jasxllN45D6RE-kx1N0KQpp-6.webp"
+        },
+        {
+          "title": "MAIN_POINT",
+          "originalTitle": "MAIN_POINT",
+          "placeholders": [
+            {
+              "x": 6.361275153105862,
+              "y": 12.010790317876932,
+              "w": 61.40255905511811,
+              "h": 75.97841936424614,
+              "size": 6.666666666666667,
+              "color": "#202729",
+              "pptFamily": "Proxima Nova",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/7da4d2f74f0f3d73de27e2aaa259c643.webp",
+          "preview": "google/1OpYLbM5g-jasxllN45D6RE-kx1N0KQpp-7.webp"
+        },
+        {
+          "title": "SECTION_TITLE_AND_DESCRIPTION",
+          "originalTitle": "SECTION_TITLE_AND_DESCRIPTION",
+          "placeholders": [
+            {
+              "x": 3.9033792650918637,
+              "y": 25.221152911441624,
+              "w": 42.23917322834645,
+              "h": 25.7946923301254,
+              "size": 5.833333333333333,
+              "color": "#202729",
+              "pptFamily": "Proxima Nova",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 3.9033792650918637,
+              "y": 55.61244288908331,
+              "w": 42.23917322834645,
+              "h": 22.604257801108194,
+              "size": 2.9166666666666665,
+              "color": "#616161",
+              "pptFamily": "Proxima Nova",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            },
+            {
+              "x": 55.01886482939633,
+              "y": 15.857392825896763,
+              "w": 39.96227034120735,
+              "h": 68.28521434820647,
+              "size": 2.5,
+              "color": "#ffffff",
+              "pptFamily": "Proxima Nova",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/0dbf94b946ecd3d751e8274921dbcd52.webp",
+          "preview": "google/1OpYLbM5g-jasxllN45D6RE-kx1N0KQpp-8.webp"
+        },
+        {
+          "title": "CAPTION_ONLY",
+          "originalTitle": "CAPTION_ONLY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 84.14989792942549,
+              "w": 63.60400262467192,
+              "h": 8.086905803441237,
+              "size": 2.9166666666666665,
+              "color": "#616161",
+              "pptFamily": "Proxima Nova",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1OpYLbM5g-jasxllN45D6RE-kx1N0KQpp-9.webp"
+        },
+        {
+          "title": "BIG_NUMBER",
+          "originalTitle": "BIG_NUMBER",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 21.053757169242733,
+              "w": 91.18274278215223,
+              "h": 33.73286672499271,
+              "size": 19.444444444444446,
+              "color": "#202729",
+              "pptFamily": "Proxima Nova",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 61.489744337513365,
+              "w": 91.18274278215223,
+              "h": 13.977836103820357,
+              "size": 2.5,
+              "color": "#616161",
+              "pptFamily": "Proxima Nova",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/61fd0b1891c525ee44d51eda79838eae.webp",
+          "preview": "google/1OpYLbM5g-jasxllN45D6RE-kx1N0KQpp-10.webp"
+        },
+        {
+          "title": "Em branco",
+          "originalTitle": "BLANK",
+          "placeholders": [],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1OpYLbM5g-jasxllN45D6RE-kx1N0KQpp-11.webp"
+        }
+      ],
+      "sourceFile": "Apresentação sem título (8).pptx"
+    },
+    {
+      "id": "12BY85NZdz3PnpZRXzmMAJqg_GwvrDFBv",
+      "title": "paperback",
+      "originalTitle": "paperback",
+      "preview": "google/12BY85NZdz3PnpZRXzmMAJqg_GwvrDFBv-1.webp",
+      "layouts": [
+        {
+          "title": "Título",
+          "originalTitle": "TITLE",
+          "placeholders": [
+            {
+              "x": 6.606791338582677,
+              "y": 38.58705161854768,
+              "w": 86.78641732283464,
+              "h": 26.051326917468646,
+              "size": 5.833333333333333,
+              "color": "#fffbf0",
+              "pptFamily": "Old Standard TT",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "ctrTitle"
+            },
+            {
+              "x": 6.606791338582677,
+              "y": 76.44724409448818,
+              "w": 86.78641732283464,
+              "h": 11.755613881598133,
+              "size": 3.3333333333333335,
+              "color": "#b7b7b7",
+              "pptFamily": "Old Standard TT",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            }
+          ],
+          "background": "google/87a828e182b3474e8e66734b78cbb61d.webp",
+          "preview": "google/12BY85NZdz3PnpZRXzmMAJqg_GwvrDFBv-1.webp"
+        },
+        {
+          "title": "SECTION_HEADER",
+          "originalTitle": "SECTION_HEADER",
+          "placeholders": [
+            {
+              "x": 6.606791338582677,
+              "y": 38.58705161854768,
+              "w": 86.78641732283464,
+              "h": 26.051326917468646,
+              "size": 8.333333333333332,
+              "color": "#fffbf0",
+              "pptFamily": "Old Standard TT",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/9581b982e5b104fb5ff83788a97ab040.webp",
+          "preview": "google/12BY85NZdz3PnpZRXzmMAJqg_GwvrDFBv-2.webp"
+        },
+        {
+          "title": "Título_AND_BODY",
+          "originalTitle": "TITLE_AND_BODY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 8.366870807815689,
+              "size": 4.166666666666666,
+              "color": "#000000",
+              "pptFamily": "Old Standard TT",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 24.555749975697484,
+              "w": 91.18274278215223,
+              "h": 62.49343832020997,
+              "size": 2.5,
+              "color": "#000000",
+              "pptFamily": "Old Standard TT",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/2f796612d80f4218c5942919b64c8638.webp",
+          "preview": "google/12BY85NZdz3PnpZRXzmMAJqg_GwvrDFBv-3.webp"
+        },
+        {
+          "title": "Título_AND_TWO_COLUMNS",
+          "originalTitle": "TITLE_AND_TWO_COLUMNS",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 8.366870807815689,
+              "size": 4.166666666666666,
+              "color": "#000000",
+              "pptFamily": "Old Standard TT",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 24.55720812676193,
+              "w": 41.74376640419947,
+              "h": 62.49343832020997,
+              "size": 1.9444444444444444,
+              "color": "#000000",
+              "pptFamily": "Old Standard TT",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            },
+            {
+              "x": 53.84760498687664,
+              "y": 24.55720812676193,
+              "w": 41.74376640419947,
+              "h": 62.49343832020997,
+              "size": 1.9444444444444444,
+              "color": "#000000",
+              "pptFamily": "Old Standard TT",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/e023798830908bf3377473369fc7f011.webp",
+          "preview": "google/12BY85NZdz3PnpZRXzmMAJqg_GwvrDFBv-4.webp"
+        },
+        {
+          "title": "Título_ONLY",
+          "originalTitle": "TITLE_ONLY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 8.366870807815689,
+              "size": 4.166666666666666,
+              "color": "#000000",
+              "pptFamily": "Old Standard TT",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/e023798830908bf3377473369fc7f011.webp",
+          "preview": "google/12BY85NZdz3PnpZRXzmMAJqg_GwvrDFBv-5.webp"
+        },
+        {
+          "title": "ONE_COLUMN_TEXT",
+          "originalTitle": "ONE_COLUMN_TEXT",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 12.579469233012542,
+              "w": 28.708989501312338,
+              "h": 11.137357830271217,
+              "size": 3.3333333333333335,
+              "color": "#000000",
+              "pptFamily": "Old Standard TT",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 28.79410906969962,
+              "w": 28.708989501312338,
+              "h": 58.25896762904637,
+              "size": 1.6666666666666667,
+              "color": "#000000",
+              "pptFamily": "Old Standard TT",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/e023798830908bf3377473369fc7f011.webp",
+          "preview": "google/12BY85NZdz3PnpZRXzmMAJqg_GwvrDFBv-6.webp"
+        },
+        {
+          "title": "MAIN_POINT",
+          "originalTitle": "MAIN_POINT",
+          "placeholders": [
+            {
+              "x": 6.361275153105862,
+              "y": 12.010790317876932,
+              "w": 59.28641732283465,
+              "h": 75.97841936424614,
+              "size": 7.5,
+              "color": "#fffbf0",
+              "pptFamily": "Old Standard TT",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/fcb1e4381296bbec8d73b266f9b31cc1.webp",
+          "preview": "google/12BY85NZdz3PnpZRXzmMAJqg_GwvrDFBv-7.webp"
+        },
+        {
+          "title": "SECTION_TITLE_AND_DESCRIPTION",
+          "originalTitle": "SECTION_TITLE_AND_DESCRIPTION",
+          "placeholders": [
+            {
+              "x": 3.9033792650918637,
+              "y": 28.65315446680276,
+              "w": 42.23917322834645,
+              "h": 22.365121026538347,
+              "size": 5.833333333333333,
+              "color": "#26a69a",
+              "pptFamily": "Old Standard TT",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 3.9033792650918637,
+              "y": 55.61244288908331,
+              "w": 42.23917322834645,
+              "h": 22.604257801108194,
+              "size": 2.9166666666666665,
+              "color": "#000000",
+              "pptFamily": "Old Standard TT",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            },
+            {
+              "x": 55.01886482939633,
+              "y": 15.857392825896763,
+              "w": 39.96227034120735,
+              "h": 68.28521434820647,
+              "size": 2.5,
+              "color": "#fffbf0",
+              "pptFamily": "Old Standard TT",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/cf5f757cd9ecd63c3399be84cd827ebe.webp",
+          "preview": "google/12BY85NZdz3PnpZRXzmMAJqg_GwvrDFBv-8.webp"
+        },
+        {
+          "title": "CAPTION_ONLY",
+          "originalTitle": "CAPTION_ONLY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 84.0283853407213,
+              "w": 63.60400262467192,
+              "h": 8.209390492855059,
+              "size": 2.5,
+              "color": "#000000",
+              "pptFamily": "Old Standard TT",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/e023798830908bf3377473369fc7f011.webp",
+          "preview": "google/12BY85NZdz3PnpZRXzmMAJqg_GwvrDFBv-9.webp"
+        },
+        {
+          "title": "BIG_NUMBER",
+          "originalTitle": "BIG_NUMBER",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 21.99037620297463,
+              "w": 91.18274278215223,
+              "h": 37.39574219889181,
+              "size": 19.444444444444446,
+              "color": "#000000",
+              "pptFamily": "Old Standard TT",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 64.5445708175367,
+              "w": 91.18274278215223,
+              "h": 21.73519976669583,
+              "size": 2.5,
+              "color": "#000000",
+              "pptFamily": "Old Standard TT",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/e023798830908bf3377473369fc7f011.webp",
+          "preview": "google/12BY85NZdz3PnpZRXzmMAJqg_GwvrDFBv-10.webp"
+        },
+        {
+          "title": "Em branco",
+          "originalTitle": "BLANK",
+          "placeholders": [],
+          "background": "google/e023798830908bf3377473369fc7f011.webp",
+          "preview": "google/12BY85NZdz3PnpZRXzmMAJqg_GwvrDFBv-11.webp"
+        }
+      ],
+      "sourceFile": "Apresentação sem título (9).pptx"
+    },
+    {
+      "id": "1ubmpKQcrLBCognh45pptBVyP70pmhqml",
+      "title": "pop",
+      "originalTitle": "pop",
+      "preview": "google/1ubmpKQcrLBCognh45pptBVyP70pmhqml-1.webp",
+      "layouts": [
+        {
+          "title": "Título",
+          "originalTitle": "TITLE",
+          "placeholders": [
+            {
+              "x": 4.764599737532809,
+              "y": 29.07115777194517,
+              "w": 90.47080052493438,
+              "h": 38.18314377369496,
+              "size": 9.444444444444445,
+              "color": "#000000",
+              "pptFamily": "Playfair Display",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "ctrTitle"
+            },
+            {
+              "x": 4.764599737532809,
+              "y": 70.8092738407699,
+              "w": 51.697834645669296,
+              "h": 7.678623505395159,
+              "size": 3.3333333333333335,
+              "color": "#ffffff",
+              "pptFamily": "Montserrat",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            }
+          ],
+          "background": "google/14bc07e83011eec89ac3b50015ba0066.webp",
+          "preview": "google/1ubmpKQcrLBCognh45pptBVyP70pmhqml-1.webp"
+        },
+        {
+          "title": "SECTION_HEADER",
+          "originalTitle": "SECTION_HEADER",
+          "placeholders": [
+            {
+              "x": 4.764599737532809,
+              "y": 29.07115777194517,
+              "w": 90.47080052493438,
+              "h": 38.18314377369496,
+              "size": 6.666666666666667,
+              "color": "#000000",
+              "pptFamily": "Playfair Display",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/c68b50f391a3930d4242e2885bb0455a.webp",
+          "preview": "google/1ubmpKQcrLBCognh45pptBVyP70pmhqml-2.webp"
+        },
+        {
+          "title": "Título_AND_BODY",
+          "originalTitle": "TITLE_AND_BODY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 7.5794692330125395,
+              "size": 4.166666666666666,
+              "color": "#000000",
+              "pptFamily": "Oswald",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 25.770389812384565,
+              "w": 91.18274278215223,
+              "h": 61.28025663458734,
+              "size": 2.5,
+              "color": "#000000",
+              "pptFamily": "Playfair Display",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1ubmpKQcrLBCognh45pptBVyP70pmhqml-3.webp"
+        },
+        {
+          "title": "Título_AND_TWO_COLUMNS",
+          "originalTitle": "TITLE_AND_TWO_COLUMNS",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 7.5794692330125395,
+              "size": 4.166666666666666,
+              "color": "#000000",
+              "pptFamily": "Oswald",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 25.769903762029745,
+              "w": 41.74376640419947,
+              "h": 61.28025663458734,
+              "size": 1.9444444444444444,
+              "color": "#000000",
+              "pptFamily": "Playfair Display",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            },
+            {
+              "x": 53.84760498687664,
+              "y": 25.769903762029745,
+              "w": 41.74376640419947,
+              "h": 61.28025663458734,
+              "size": 1.9444444444444444,
+              "color": "#000000",
+              "pptFamily": "Playfair Display",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1ubmpKQcrLBCognh45pptBVyP70pmhqml-4.webp"
+        },
+        {
+          "title": "Título_ONLY",
+          "originalTitle": "TITLE_ONLY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 7.5794692330125395,
+              "size": 4.166666666666666,
+              "color": "#000000",
+              "pptFamily": "Oswald",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1ubmpKQcrLBCognh45pptBVyP70pmhqml-5.webp"
+        },
+        {
+          "title": "ONE_COLUMN_TEXT",
+          "originalTitle": "ONE_COLUMN_TEXT",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 12.579469233012542,
+              "w": 28.708989501312338,
+              "h": 11.137357830271217,
+              "size": 3.3333333333333335,
+              "color": "#000000",
+              "pptFamily": "Oswald",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 28.79410906969962,
+              "w": 28.708989501312338,
+              "h": 58.25896762904637,
+              "size": 1.6666666666666667,
+              "color": "#000000",
+              "pptFamily": "Playfair Display",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1ubmpKQcrLBCognh45pptBVyP70pmhqml-6.webp"
+        },
+        {
+          "title": "MAIN_POINT",
+          "originalTitle": "MAIN_POINT",
+          "placeholders": [
+            {
+              "x": 6.361275153105862,
+              "y": 12.010790317876932,
+              "w": 59.44717847769029,
+              "h": 75.97841936424614,
+              "size": 7.5,
+              "color": "#ffffff",
+              "pptFamily": "Playfair Display",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/ef31a4a7c855098a2aca2c05b2c49a4a.webp",
+          "preview": "google/1ubmpKQcrLBCognh45pptBVyP70pmhqml-7.webp"
+        },
+        {
+          "title": "SECTION_TITLE_AND_DESCRIPTION",
+          "originalTitle": "SECTION_TITLE_AND_DESCRIPTION",
+          "placeholders": [
+            {
+              "x": 3.9033792650918637,
+              "y": 22.8074268494216,
+              "w": 42.23917322834645,
+              "h": 31.172353455818026,
+              "size": 5.833333333333333,
+              "color": "#000000",
+              "pptFamily": "Oswald",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 3.9033792650918637,
+              "y": 58.575405852046266,
+              "w": 42.23917322834645,
+              "h": 22.604257801108194,
+              "size": 2.9166666666666665,
+              "color": "#000000",
+              "pptFamily": "Playfair Display",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            },
+            {
+              "x": 55.01886482939633,
+              "y": 15.857392825896763,
+              "w": 39.96227034120735,
+              "h": 68.28521434820647,
+              "size": 2.5,
+              "color": "#000000",
+              "pptFamily": "Playfair Display",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/f236a2b973816f925697fd0c197e5b2b.webp",
+          "preview": "google/1ubmpKQcrLBCognh45pptBVyP70pmhqml-8.webp"
+        },
+        {
+          "title": "CAPTION_ONLY",
+          "originalTitle": "CAPTION_ONLY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 84.0283853407213,
+              "w": 63.60400262467192,
+              "h": 8.209390492855059,
+              "size": 2.5,
+              "color": "#000000",
+              "pptFamily": "Playfair Display",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1ubmpKQcrLBCognh45pptBVyP70pmhqml-9.webp"
+        },
+        {
+          "title": "BIG_NUMBER",
+          "originalTitle": "BIG_NUMBER",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 21.2180421891708,
+              "w": 91.18274278215223,
+              "h": 38.17147856517935,
+              "size": 19.444444444444446,
+              "color": "#000000",
+              "pptFamily": "Montserrat",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 64.5445708175367,
+              "w": 91.18274278215223,
+              "h": 21.73519976669583,
+              "size": 2.5,
+              "color": "#000000",
+              "pptFamily": "Playfair Display",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1ubmpKQcrLBCognh45pptBVyP70pmhqml-10.webp"
+        },
+        {
+          "title": "Em branco",
+          "originalTitle": "BLANK",
+          "placeholders": [],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1ubmpKQcrLBCognh45pptBVyP70pmhqml-11.webp"
+        }
+      ],
+      "sourceFile": "Apresentação sem título (10).pptx"
+    },
+    {
+      "id": "1nVEIFs2HQnBDDY2nwtKxVNVCQ4GKgKPZ",
+      "title": "tropic",
+      "originalTitle": "tropic",
+      "preview": "google/1nVEIFs2HQnBDDY2nwtKxVNVCQ4GKgKPZ-1.webp",
+      "layouts": [
+        {
+          "title": "Título",
+          "originalTitle": "TITLE",
+          "placeholders": [
+            {
+              "x": 11.981353893263343,
+              "y": 35.83530669777389,
+              "w": 76.0482283464567,
+              "h": 16.3225430154564,
+              "size": 7.5,
+              "color": "#ef6c00",
+              "pptFamily": "PT Sans Narrow",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "ctrTitle"
+            },
+            {
+              "x": 24.372812773403325,
+              "y": 57.18798483522893,
+              "w": 51.264763779527556,
+              "h": 11.854768153980752,
+              "size": 3.3333333333333335,
+              "color": "#695d46",
+              "pptFamily": "Open Sans",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            }
+          ],
+          "background": "google/6d02f3a10fa24ce7f35b30fd36d65344.webp",
+          "preview": "google/1nVEIFs2HQnBDDY2nwtKxVNVCQ4GKgKPZ-1.webp"
+        },
+        {
+          "title": "SECTION_HEADER",
+          "originalTitle": "SECTION_HEADER",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 17.618839311752698,
+              "w": 91.73720472440945,
+              "h": 14.759405074365702,
+              "size": 5.0,
+              "color": "#ef6c00",
+              "pptFamily": "PT Sans Narrow",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/a991e42d9b221e9908e6d424079fee28.webp",
+          "preview": "google/1nVEIFs2HQnBDDY2nwtKxVNVCQ4GKgKPZ-2.webp"
+        },
+        {
+          "title": "Título_AND_BODY",
+          "originalTitle": "TITLE_AND_BODY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 10.198308544765238,
+              "size": 5.0,
+              "color": "#ef6c00",
+              "pptFamily": "PT Sans Narrow",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 26.39739477009818,
+              "w": 91.18274278215223,
+              "h": 60.65616797900263,
+              "size": 2.5,
+              "color": "#695d46",
+              "pptFamily": "Open Sans",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/0247d0b4149d910f6369ea369c82a974.webp",
+          "preview": "google/1nVEIFs2HQnBDDY2nwtKxVNVCQ4GKgKPZ-3.webp"
+        },
+        {
+          "title": "Título_AND_TWO_COLUMNS",
+          "originalTitle": "TITLE_AND_TWO_COLUMNS",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 10.198308544765238,
+              "size": 5.0,
+              "color": "#ef6c00",
+              "pptFamily": "PT Sans Narrow",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 26.39447846796928,
+              "w": 41.74376640419947,
+              "h": 60.65616797900263,
+              "size": 1.9444444444444444,
+              "color": "#695d46",
+              "pptFamily": "Open Sans",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            },
+            {
+              "x": 53.84760498687664,
+              "y": 26.39447846796928,
+              "w": 41.74376640419947,
+              "h": 60.65616797900263,
+              "size": 1.9444444444444444,
+              "color": "#695d46",
+              "pptFamily": "Open Sans",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1nVEIFs2HQnBDDY2nwtKxVNVCQ4GKgKPZ-4.webp"
+        },
+        {
+          "title": "Título_ONLY",
+          "originalTitle": "TITLE_ONLY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 10.198308544765238,
+              "size": 5.0,
+              "color": "#ef6c00",
+              "pptFamily": "PT Sans Narrow",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1nVEIFs2HQnBDDY2nwtKxVNVCQ4GKgKPZ-5.webp"
+        },
+        {
+          "title": "ONE_COLUMN_TEXT",
+          "originalTitle": "ONE_COLUMN_TEXT",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 12.579469233012542,
+              "w": 28.708989501312338,
+              "h": 11.137357830271217,
+              "size": 3.3333333333333335,
+              "color": "#ef6c00",
+              "pptFamily": "PT Sans Narrow",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 28.79410906969962,
+              "w": 28.708989501312338,
+              "h": 58.25896762904637,
+              "size": 1.6666666666666667,
+              "color": "#695d46",
+              "pptFamily": "Open Sans",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1nVEIFs2HQnBDDY2nwtKxVNVCQ4GKgKPZ-6.webp"
+        },
+        {
+          "title": "MAIN_POINT",
+          "originalTitle": "MAIN_POINT",
+          "placeholders": [
+            {
+              "x": 6.361275153105862,
+              "y": 12.010790317876932,
+              "w": 59.39140419947506,
+              "h": 75.97841936424614,
+              "size": 7.5,
+              "color": "#695d46",
+              "pptFamily": "PT Sans Narrow",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/7536aef7bbb25f846632669acb28809d.webp",
+          "preview": "google/1nVEIFs2HQnBDDY2nwtKxVNVCQ4GKgKPZ-7.webp"
+        },
+        {
+          "title": "SECTION_TITLE_AND_DESCRIPTION",
+          "originalTitle": "SECTION_TITLE_AND_DESCRIPTION",
+          "placeholders": [
+            {
+              "x": 3.9033792650918637,
+              "y": 21.990862253329446,
+              "w": 42.23917322834645,
+              "h": 29.025955088947214,
+              "size": 5.833333333333333,
+              "color": "#ef6c00",
+              "pptFamily": "PT Sans Narrow",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 3.9033792650918637,
+              "y": 54.793428599202876,
+              "w": 42.23917322834645,
+              "h": 20.45785943423739,
+              "size": 2.9166666666666665,
+              "color": "#695d46",
+              "pptFamily": "Open Sans",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            },
+            {
+              "x": 55.01886482939633,
+              "y": 15.857392825896763,
+              "w": 39.96227034120735,
+              "h": 68.28521434820647,
+              "size": 2.5,
+              "color": "#ffffff",
+              "pptFamily": "Open Sans",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/b14f0213e985ca172eda7c31c8bd85c7.webp",
+          "preview": "google/1nVEIFs2HQnBDDY2nwtKxVNVCQ4GKgKPZ-8.webp"
+        },
+        {
+          "title": "CAPTION_ONLY",
+          "originalTitle": "CAPTION_ONLY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 84.0313016428502,
+              "w": 63.60400262467192,
+              "h": 8.086905803441237,
+              "size": 3.3333333333333335,
+              "color": "#695d46",
+              "pptFamily": "PT Sans Narrow",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1nVEIFs2HQnBDDY2nwtKxVNVCQ4GKgKPZ-9.webp"
+        },
+        {
+          "title": "BIG_NUMBER",
+          "originalTitle": "BIG_NUMBER",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 27.146398366870805,
+              "w": 91.18274278215223,
+              "h": 26.354622338874307,
+              "size": 18.055555555555554,
+              "color": "#4db6ac",
+              "pptFamily": "PT Sans Narrow",
+              "pptBold": true,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 60.01895596383785,
+              "w": 91.18274278215223,
+              "h": 17.279090113735784,
+              "size": 2.5,
+              "color": "#695d46",
+              "pptFamily": "Open Sans",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/e24d9de54883918e9da20d363873c560.webp",
+          "preview": "google/1nVEIFs2HQnBDDY2nwtKxVNVCQ4GKgKPZ-10.webp"
+        },
+        {
+          "title": "Em branco",
+          "originalTitle": "BLANK",
+          "placeholders": [],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/1nVEIFs2HQnBDDY2nwtKxVNVCQ4GKgKPZ-11.webp"
+        }
+      ],
+      "sourceFile": "Apresentação sem título (11).pptx"
+    },
+    {
+      "id": "183BJUSMtS3yqAUlAwBUEN-9bxYId-cdP",
+      "title": "simple-light-2",
+      "originalTitle": "simple-light-2",
+      "preview": "google/183BJUSMtS3yqAUlAwBUEN-9bxYId-cdP-1.webp",
+      "layouts": [
+        {
+          "title": "Título",
+          "originalTitle": "TITLE",
+          "placeholders": [
+            {
+              "x": 4.408716097987751,
+              "y": 16.253523865072424,
+              "w": 91.18274278215223,
+              "h": 36.351706036745405,
+              "size": 7.222222222222221,
+              "color": "#000000",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "ctrTitle"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 56.87858462136678,
+              "w": 91.18274278215223,
+              "h": 11.854768153980752,
+              "size": 3.888888888888889,
+              "color": "#595959",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/183BJUSMtS3yqAUlAwBUEN-9bxYId-cdP-1.webp"
+        },
+        {
+          "title": "SECTION_HEADER",
+          "originalTitle": "SECTION_HEADER",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 43.594342373869935,
+              "w": 91.18274278215223,
+              "h": 12.811315252260133,
+              "size": 5.0,
+              "color": "#000000",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/183BJUSMtS3yqAUlAwBUEN-9bxYId-cdP-2.webp"
+        },
+        {
+          "title": "Título_AND_BODY",
+          "originalTitle": "TITLE_AND_BODY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 7.5794692330125395,
+              "size": 3.888888888888889,
+              "color": "#000000",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 24.18392145426266,
+              "w": 91.18274278215223,
+              "h": 62.866724992709244,
+              "size": 2.5,
+              "color": "#595959",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/183BJUSMtS3yqAUlAwBUEN-9bxYId-cdP-3.webp"
+        },
+        {
+          "title": "Título_AND_TWO_COLUMNS",
+          "originalTitle": "TITLE_AND_TWO_COLUMNS",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 7.5794692330125395,
+              "size": 3.888888888888889,
+              "color": "#000000",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 24.18392145426266,
+              "w": 41.74376640419947,
+              "h": 62.866724992709244,
+              "size": 1.9444444444444444,
+              "color": "#595959",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            },
+            {
+              "x": 53.84760498687664,
+              "y": 24.18392145426266,
+              "w": 41.74376640419947,
+              "h": 62.866724992709244,
+              "size": 1.9444444444444444,
+              "color": "#595959",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/183BJUSMtS3yqAUlAwBUEN-9bxYId-cdP-4.webp"
+        },
+        {
+          "title": "Título_ONLY",
+          "originalTitle": "TITLE_ONLY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 10.429668513658015,
+              "w": 91.18274278215223,
+              "h": 7.5794692330125395,
+              "size": 3.888888888888889,
+              "color": "#000000",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/183BJUSMtS3yqAUlAwBUEN-9bxYId-cdP-5.webp"
+        },
+        {
+          "title": "ONE_COLUMN_TEXT",
+          "originalTitle": "ONE_COLUMN_TEXT",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 12.579469233012542,
+              "w": 28.708989501312338,
+              "h": 11.137357830271217,
+              "size": 3.3333333333333335,
+              "color": "#000000",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 28.79410906969962,
+              "w": 28.708989501312338,
+              "h": 58.25896762904637,
+              "size": 1.6666666666666667,
+              "color": "#595959",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/183BJUSMtS3yqAUlAwBUEN-9bxYId-cdP-6.webp"
+        },
+        {
+          "title": "MAIN_POINT",
+          "originalTitle": "MAIN_POINT",
+          "placeholders": [
+            {
+              "x": 6.361275153105862,
+              "y": 10.529308836395451,
+              "w": 67.63943569553805,
+              "h": 75.97841936424614,
+              "size": 6.666666666666667,
+              "color": "#000000",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/183BJUSMtS3yqAUlAwBUEN-9bxYId-cdP-7.webp"
+        },
+        {
+          "title": "SECTION_TITLE_AND_DESCRIPTION",
+          "originalTitle": "SECTION_TITLE_AND_DESCRIPTION",
+          "placeholders": [
+            {
+              "x": 3.9033792650918637,
+              "y": 25.752891999611162,
+              "w": 42.23917322834645,
+              "h": 25.263925342665498,
+              "size": 5.833333333333333,
+              "color": "#000000",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 3.9033792650918637,
+              "y": 56.27491008068436,
+              "w": 42.23917322834645,
+              "h": 20.45785943423739,
+              "size": 2.9166666666666665,
+              "color": "#595959",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "subtitle",
+              "placeholder": "Clique para adicionar subtítulo",
+              "placeholderType": "subTitle"
+            },
+            {
+              "x": 55.01886482939633,
+              "y": 15.85496257412268,
+              "w": 39.96227034120735,
+              "h": 68.28521434820647,
+              "size": 2.5,
+              "color": "#595959",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/b41fd20a036f78db7352c395825abda3.webp",
+          "preview": "google/183BJUSMtS3yqAUlAwBUEN-9bxYId-cdP-8.webp"
+        },
+        {
+          "title": "CAPTION_ONLY",
+          "originalTitle": "CAPTION_ONLY",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 84.0283853407213,
+              "w": 63.60400262467192,
+              "h": 8.209390492855059,
+              "size": 2.5,
+              "color": "#595959",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "center",
+              "align": "left",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/183BJUSMtS3yqAUlAwBUEN-9bxYId-cdP-9.webp"
+        },
+        {
+          "title": "BIG_NUMBER",
+          "originalTitle": "BIG_NUMBER",
+          "placeholders": [
+            {
+              "x": 4.408628608923885,
+              "y": 23.28278409643239,
+              "w": 91.18274278215223,
+              "h": 34.61942257217848,
+              "size": 16.666666666666664,
+              "color": "#000000",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "bottom",
+              "align": "center",
+              "role": "title",
+              "placeholder": "Clique para adicionar título",
+              "placeholderType": "title"
+            },
+            {
+              "x": 4.408628608923885,
+              "y": 63.063089336055214,
+              "w": 91.18274278215223,
+              "h": 21.73519976669583,
+              "size": 2.5,
+              "color": "#595959",
+              "pptFamily": "Arial",
+              "pptBold": false,
+              "pptItalic": false,
+              "pptWrap": true,
+              "pptAnchor": "top",
+              "align": "center",
+              "role": "content",
+              "placeholder": "Clique para adicionar texto",
+              "placeholderType": "body"
+            }
+          ],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/183BJUSMtS3yqAUlAwBUEN-9bxYId-cdP-10.webp"
+        },
+        {
+          "title": "Em branco",
+          "originalTitle": "BLANK",
+          "placeholders": [],
+          "background": "google/65e8360103883c4da4ec7fd9ddec48ab.webp",
+          "preview": "google/183BJUSMtS3yqAUlAwBUEN-9bxYId-cdP-11.webp"
+        }
+      ],
+      "sourceFile": "Apresentação sem título.pptx"
+    }
+  ]
+}
