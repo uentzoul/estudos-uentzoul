@@ -1937,3 +1937,17 @@ test('Importador PPTX recupera imagens de preenchimento e grupos Canva',()=>{
  const converter=source.slice(end,source.indexOf('function ptApply(',end));
  assert.match(converter,/ptKid\(prop,'blipFill'\)/);assert.match(converter,/await walk\(node,ptMatrixMul/);assert.match(converter,/ctx.drawImage/);assert.match(converter,/toDataURL\('image\/webp'/);assert.doesNotMatch(converter,/850000|1700000/);
 });
+
+
+test('Importador PPTX lê fontes incorporadas EOT e respeita flags de incorporação',()=>{
+ const source=read('meu-espaco.html');
+ const start=source.indexOf('function ptUnwrapFont('),end=source.indexOf('function ptFontKey(',start);
+ const unwrap=vm.runInNewContext(source.slice(start,end)+';ptUnwrapFont',{Uint8Array,DataView});
+ const sf=new Uint8Array(40),d=new DataView(sf.buffer);d.setUint32(0,0x10000);d.setUint16(4,1);sf.set([79,83,47,50],12);d.setUint32(20,28);d.setUint32(24,12);
+ const eot=new Uint8Array(60),e=new DataView(eot.buffer);e.setUint32(0,60,true);e.setUint32(4,40,true);eot.set(sf,20);
+ assert.equal(unwrap(eot).length,40);
+ d.setUint16(36,2);assert.equal(unwrap(sf),null);
+ assert.equal(unwrap(new Uint8Array(4)),null);
+ assert.match(source,/new FontFace\(key,sf.buffer\)/);
+ assert.match(source,/letter-spacing/);assert.match(source,/background-image:linear-gradient/);assert.match(source,/ptFitText\(html,textBounds/);
+});
