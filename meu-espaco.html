@@ -641,7 +641,7 @@ async function wsRemove(id){const c=wsClient(),f=active;if(!c||!f?._cloud||f._ow
 async function wsDelete(f){const c=wsClient(),who=owner;if(!c||!confirm(f._owner===who?'Excluir este arquivo compartilhado para todos os colaboradores?':'Sair deste compartilhamento?'))return;try{const r=f._owner===who?await c.from(WS_FILES).delete().eq('id',f.id).eq('owner_id',who):await c.from(WS_INVITES).delete().eq('file_id',f.id).eq('recipient_id',who);if(r.error)throw r.error;if(owner!==who)return;files=files.filter(x=>x!==f);list();toast('Arquivo removido da biblioteca.')}catch(_){toast('Não foi possível remover o arquivo.')}}
 setInterval(()=>void wsPoll(),2300);
 
-function resetView(){dmStop();$('dmPreview')?.remove();deckMotionOpen=false;deckMotionTimeline=false;cvImmersive(false);deckCloseMenu();if(active?._draft){flush();if(active._draft&&!hasDraftContent(active))files=files.filter(f=>f!==active)}closeDialog();$('presentation')?.remove();active=null;clearTimeout(timer);timer=0;document.getElementById('versoPrint')?.remove();if(typeof vResize!=='undefined'&&vResize){vResize.disconnect();vResize=null}}
+function resetView(){cvImmersive(false);dmStop();$('dmPreview')?.remove();deckMotionOpen=false;deckMotionTimeline=false;deckCloseMenu();if(active?._draft){flush();if(active._draft&&!hasDraftContent(active))files=files.filter(f=>f!==active)}closeDialog();$('presentation')?.remove();active=null;clearTimeout(timer);timer=0;document.getElementById('versoPrint')?.remove();if(typeof vResize!=='undefined'&&vResize){vResize.disconnect();vResize=null}}
 function mindmapView(){resetView();recordRoute('mindmap');libraryKind=null;document.title='Mapas Mentais · PsicoTeca';app.innerHTML='<iframe id="psicoMindmapFrame" src="./mapa-mental.html?v=20261203-motion08" title="Mapas Mentais" style="display:block;border:0;width:100%;height:100dvh;background:var(--bg)"></iframe>'}
 window.addEventListener('message',e=>{const frame=$('psicoMindmapFrame');if(e.origin===location.origin&&frame&&e.source===frame.contentWindow&&e.data?.type==='psico-mindmap-back')workspaceBack()});
 function focusView(){resetView();recordRoute('focus');libraryKind=null;document.title='Concentração · PsicoTeca';app.innerHTML='<iframe id="psicoFocusFrame" src="./concentracao.html?v=20261203-motion09" title="Ambiente de concentração" allow="fullscreen" allowfullscreen style="display:block;border:0;width:100%;height:100dvh;min-height:520px;background:#171624"></iframe>'}
@@ -1130,7 +1130,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('
 let parentRoot=null;try{if(parent!==window)parentRoot=parent.document.documentElement}catch(_){}
 let active=new Set(),toolAnimations=new WeakMap(),pending=0,lastRoute='',lastDialog=null;
 const ease='cubic-bezier(.2,.8,.2,1)';
-function allowed(){if(reduced.matches)return false;try{const p=parentRoot?.dataset.psMotion||localStorage.getItem('psicoteca-motion-v1');return p!=='off'&&p!=='minimal'}catch(_){return true}}
+function allowed(){if(reduced.matches)return false;try{const p=parentRoot?.dataset.psMotion||localStorage.getItem('psicoteca-motion-v1')||'balanced';return p!=='off'&&p!=='minimal'}catch(_){return true}}
 function sync(){root.dataset.wsMotion=allowed()?'enabled':'disabled';if(!allowed())cancel()}
 function cancel(){for(const a of active)a.cancel();active.clear();toolAnimations=new WeakMap()}
 function play(el,frames,duration=240,delay=0,group=null){if(!el||!allowed()||document.hidden||typeof el.animate!=='function')return;const a=el.animate(frames,{duration:mobile.matches?Math.min(duration,240):duration,delay:mobile.matches?0:delay,easing:ease});active.add(a);if(group)group.add(a);const done=()=>{active.delete(a);group?.delete(a)};a.addEventListener('finish',done,{once:true});a.addEventListener('cancel',done,{once:true})}
@@ -1222,8 +1222,8 @@ function attach(){
   b.addEventListener('pointerdown',e=>e.preventDefault());
   b.addEventListener('click',()=>{
    if(!range?.commonAncestorContainer.isConnected)return;
-   const sel=getSelection(),page=document.getElementById('page');
-   page.focus({preventScroll:true});sel.removeAllRanges();sel.addRange(range);
+   const savedRange=range.cloneRange(),sel=getSelection(),page=document.getElementById('page');
+   page.focus({preventScroll:true});sel.removeAllRanges();sel.addRange(savedRange);remember();
    const original=editor.querySelector('#vRibbon [data-cmd="'+cmd+'"]')||editor.querySelector('[data-cmd="'+cmd+'"]');
    if(original&&!original.disabled){original.click();queueSelection()}
   });bar.append(b);
