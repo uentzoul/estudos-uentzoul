@@ -445,7 +445,7 @@ html[data-ws-motion="enabled"] #verso :is(.v-tool,.v-ribbon button,.v-topactions
 /* Motion 07 — presentation controls, not the editable objects. */
 .cv-motion-btn{white-space:nowrap;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:12px;color:var(--ink)}
 .cv-motion-btn[aria-pressed=true]{background:var(--tint);color:var(--accent)}
-.cv-motion-panel{padding:12px;overflow:auto;min-height:0;flex:1}
+.cv-studio #dmPanel.cv-motion-panel{display:flex;padding:12px;overflow:auto;min-height:0;flex:0 0 var(--cv-panel);width:var(--cv-panel);gap:0}
 .cv-motion-panel h4{margin:14px 0 6px}
 .cv-motion-panel label{display:grid;gap:4px;margin:8px 0;font-size:12px;color:var(--muted)}
 .cv-motion-panel select,.cv-motion-panel input{width:100%;min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:6px}
@@ -589,7 +589,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-dm-close],
  if(b.dataset.dmModel){const t=ptCatalog.find(x=>x.id===b.dataset.dmModel);if(t)dmPreview(ptDeck(t).slides[0],t.id);return}
  if(b.dataset.dmModelUse){const t=ptCatalog.find(x=>x.id===b.dataset.dmModelUse);dmStop();$('dmPreview')?.remove();if(t)ptApply(ptDeck(t).slides)}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('dmPreview')){dmStop();$('dmPreview').remove()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('dmPreview')){e.preventDefault();e.stopImmediatePropagation();dmStop();$('dmPreview').remove();$('dmToggle')?.focus()}});
 function dmDecorateModels(){const r=$('cvDesignResults');if(!r)return;for(const b of r.querySelectorAll('.cv-model[data-pt-use]')){if(b.parentElement.classList.contains('cv-model-unit'))continue;const w=document.createElement('div');w.className='cv-model-unit';b.before(w);w.append(b);const p=document.createElement('button');p.type='button';p.className='cv-model-expand';p.dataset.dmModel=b.dataset.ptUse;p.textContent='Ampliar prévia';w.append(p)}}
 
 function wsCleanSlides(raw){const used=new Set();const slides=(Array.isArray(raw)?raw:[]).filter(x=>x&&typeof x==='object').map(slide=>{let id=wsStableId(slide.id);if(used.has(id))id=uid();used.add(id);slide.id=id;const ids=new Set();return {id,bg:/^#[0-9a-f]{6}$/i.test(slide.bg||'')?slide.bg:'#ffffff',notes:String(slide.notes||''),layout:deckLayouts.some(x=>x[0]===slide.layout)?slide.layout:undefined,transition:cleanDeckMotion(slide.transition,true),objects:(Array.isArray(slide.objects)?slide.objects:[]).filter(x=>x&&typeof x==='object').map(raw=>{let oid=wsStableId(raw.id);if(ids.has(oid))oid=uid();ids.add(oid);raw.id=oid;const o=safeObject(raw);o.id=oid;o.x=Math.max(0,Math.min(100-o.w,Number.isFinite(Number(raw.x))?Number(raw.x):o.x));o.y=Math.max(0,Math.min(100-o.h,Number.isFinite(Number(raw.y))?Number(raw.y):o.y));return o})}});if(!slides.length)slides.push({id:uid(),bg:'#ffffff',notes:'',objects:[]});return slides}
