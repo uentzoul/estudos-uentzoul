@@ -1894,3 +1894,25 @@ test('Editor de apresentações usa a tela inteira, painéis recolhíveis e pág
  assert.match(source,/\.cv-studio\[data-pane=closed\] \.cv-panel\{display:none\}/);
  assert.match(source,/!b\.closest\('#cvPanel'\)/);
 });
+
+
+test('Escolher outro template substitui todos os slides e mantém o histórico de desfazer',()=>{
+ const source=read('meu-espaco.html');
+ const block=source.slice(source.indexOf('function ptApply('),source.indexOf('async function ptUseExternal('));
+ const ctx={active:{kind:'deck',slides:[{id:'old'}]},slideIndex:0,selected:'old',deckTab:'home',history:[],closeDialog(){},flush(){},deckRibbon(){},drawSlide(){}};
+ ctx.checkpoint=()=>ctx.history.push(ctx.active.slides.map(x=>x.id).join(','));
+ const result=vm.runInNewContext(block+";ptApply([{id:'a1'},{id:'a2'}]);ptApply([{id:'b1'}]);({ids:active.slides.map(s=>s.id),slideIndex,selected,history})",ctx);
+ assert.equal(result.ids.join(','),'b1');assert.equal(result.slideIndex,0);assert.equal(result.selected,null);assert.equal(result.history.join('|'),'old|a1,a2');
+});
+
+test('Apresentar solicita tela cheia nativa e encerra ao sair dela',()=>{
+ const source=read('meu-espaco.html'),index=read('index.html');
+ assert.match(index,/frame\.allowFullscreen=true/);
+ const start=source.indexOf('let presentationFullscreen=null;'),end=source.indexOf('function showPresentation()',start);
+ const ctx={active:{kind:'deck'},slideIndex:2,presentIndex:0,flush(){},dmStop(){},showPresentation(){},toast(){},Promise};
+ let node=null,requests=0,exits=0;const listeners={};
+ ctx.$=()=>node;ctx.document={fullscreenElement:null,addEventListener(k,fn){listeners[k]=fn},createElement(){return {requestFullscreen(){requests++;ctx.document.fullscreenElement=this;listeners.fullscreenchange();return Promise.resolve()},remove(){node=null}}},body:{append(n){node=n}},exitFullscreen(){exits++;ctx.document.fullscreenElement=null;return Promise.resolve()}};
+ const api=vm.runInNewContext(source.slice(start,end)+';({present,closePresentation})',ctx);
+ api.present();assert.equal(requests,1);assert.equal(ctx.presentIndex,2);api.closePresentation();assert.equal(exits,1);assert.equal(node,null);
+ api.present();ctx.document.fullscreenElement=null;listeners.fullscreenchange();assert.equal(node,null);assert.equal(requests,2);
+});
