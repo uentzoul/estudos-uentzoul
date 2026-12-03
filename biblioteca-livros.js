@@ -290,8 +290,9 @@ function ensureAudioLibrary(){
  script.onerror=()=>{window.__psaLibraryPending=false;lastError='Não foi possível carregar a biblioteca de audiobooks.';requestRender()};
  document.head.appendChild(script);
 }
+function mobileBookReader(){return window.matchMedia('(max-width:760px), (pointer:coarse) and (max-width:960px)').matches;}
 function isTwoPage(){
- return window.innerWidth>=820 && (focused?window.innerWidth/window.innerHeight>1.15:(document.querySelector('#psbReaderViewport')?.clientWidth||0)>790);
+ return !mobileBookReader()&&window.innerWidth>=820 && (focused?window.innerWidth/window.innerHeight>1.15:(document.querySelector('#psbReaderViewport')?.clientWidth||0)>790);
 }
 function spreadPages(){
  if(!documentPDF)return [page];
@@ -311,14 +312,14 @@ function reader(){
  '<span class="psb-zoom-count" id="psbZoomCount">'+Math.round(zoom*100)+'%</span>'+
  '<button type="button" data-psb-zoom="1" aria-label="Aumentar zoom" title="Aumentar zoom">+</button>'+
  '<button type="button" data-psb-download aria-label="Baixar PDF" title="Baixar PDF">↓ <span class="psb-tool-desktop">Baixar</span></button>'+
- '<button type="button" data-psb-focus aria-label="Ativar ou sair do modo livro" title="Modo livro">⛶ <span class="psb-tool-desktop">Modo livro</span></button></div></div>'+
+ '<button type="button" data-psb-focus aria-pressed="false" aria-label="Ativar modo livro" title="Modo livro"><span aria-hidden="true" class="psb-focus-icon">⛶</span> <span class="psb-focus-label">Modo livro</span></button></div></div>'+
  '<div class="psb-reading-stage" id="psbReaderViewport"><button type="button" class="psb-turn-button psb-turn-prev" data-psb-prev aria-label="Página anterior">‹</button>'+
  '<div class="psb-pages" id="psbPages"><div class="psb-sheet" data-psb-sheet="0"><canvas data-psb-canvas="0" aria-label="Página do livro"></canvas><span class="psb-sheet-number" data-psb-num="0"></span></div>'+
  '<div class="psb-sheet" data-psb-sheet="1"><canvas data-psb-canvas="1" aria-label="Página do livro"></canvas><span class="psb-sheet-number" data-psb-num="1"></span></div></div>'+
  '<button type="button" class="psb-turn-button psb-turn-next" data-psb-next aria-label="Próxima página">›</button></div>'+
- '<footer class="psb-reader-bottom"><div class="psb-pager"><button data-psb-first type="button" title="Primeira página">«</button>'+
+ '<footer class="psb-reader-bottom"><div class="psb-pager"><button class="psb-mobile-turn" data-psb-prev type="button" aria-label="Página anterior">‹</button><button data-psb-first type="button" title="Primeira página">«</button>'+
  '<label class="psb-pager-input"><input id="psbPageInput" type="number" min="1" max="'+count+'" value="'+page+'" aria-label="Ir para a página"> <span>de '+count+'</span></label>'+
- '<button data-psb-last type="button" title="Última página">»</button></div>'+
+ '<button data-psb-last type="button" title="Última página">»</button><button class="psb-mobile-turn" data-psb-next type="button" aria-label="Próxima página">›</button></div>'+
  '<span class="psb-reader-hint">Arraste, toque nas setas ou use ← → para folhear</span>'+
  '<span class="psb-cached-label" id="psbCachedLabel">'+(cachedForActive?'PDF salvo neste dispositivo':'Leitura online · sem cópia local')+'</span></footer>'+
  '</section>';
@@ -336,7 +337,7 @@ function render(){
 }
 async function afterRender(){
  if(!allowed())return;
- if(activeBook&&documentPDF){await draw();void ensureTocModule().then(api=>api?.mount?.());return;}
+ if(activeBook&&documentPDF){syncReaderMode();void ensureTocModule().then(api=>api?.mount?.());await draw();return;}
  if(activeShelf==='books'){filterShelf();void restoreCovers();}
  if(activeShelf==='audio'){
   if(window.PSICO_AUDIO_LIBRARY)window.PSICO_AUDIO_LIBRARY.afterRender();
@@ -524,12 +525,16 @@ async function draw(){
  const zoomText=reader.querySelector('#psbZoomCount');if(zoomText)zoomText.textContent=Math.round(zoom*100)+'%';
  window.PSICO_BOOK_TOC?.sync?.();
  const noPrev=page<=1,noNext=ids[ids.length-1]>=bookPageCount();
- reader.querySelector('[data-psb-prev]')?.toggleAttribute('disabled',noPrev);
- reader.querySelector('[data-psb-next]')?.toggleAttribute('disabled',noNext);
+ reader.querySelectorAll('[data-psb-prev]').forEach(btn=>btn.toggleAttribute('disabled',noPrev));
+ reader.querySelectorAll('[data-psb-next]').forEach(btn=>btn.toggleAttribute('disabled',noNext));
  const width=reader.querySelector('#psbReaderViewport')?.clientWidth||window.innerWidth;
  const height=reader.querySelector('#psbReaderViewport')?.clientHeight||window.innerHeight*0.7;
- const availableWidth=Math.max(220,(width-96)/(ids.length===2?2:1));
+ const mobile=mobileBookReader();
+ const availableWidth=mobile?Math.max(1,width-(focused?0:8)):Math.max(220,(width-96)/(ids.length===2?2:1));
  const availableHeight=Math.max(300,height-32);
+ // Em celular, não encolher pelo alto do PDF: a leitura ocupa toda a largura.
+ // Páginas mais altas rolam dentro do leitor, sem cortar texto.
+ if(spread&&direction){spread.scrollTop=0;spread.scrollLeft=0;}
  const pagesToCleanup=new Set();
  await Promise.all(ids.map(async(num,i)=>{
   try{
@@ -539,9 +544,9 @@ async function draw(){
    const base=pdfPage.getViewport({scale:1,rotation});
    const cols=leaf.cols||1,rows=leaf.rows||1;
    const leafWidth=base.width/cols,leafHeight=base.height/rows;
-   let factor=Math.min(availableWidth/leafWidth,availableHeight/leafHeight)*zoom;
+   let factor=(mobile?availableWidth/leafWidth:Math.min(availableWidth/leafWidth,availableHeight/leafHeight))*zoom;
    factor=Math.min(Math.max(factor,.15),3.25);
-   const dpr=Math.min(window.devicePixelRatio||1,2);
+   const dpr=Math.min(window.devicePixelRatio||1,mobile?3:2,Math.sqrt(12000000/Math.max(1,leafWidth*leafHeight*factor*factor)));
    const viewport=pdfPage.getViewport({scale:factor*dpr,rotation});
    const canvas=sheets[i].querySelector('canvas');
    const ctx=canvas?.getContext('2d',{alpha:false});
@@ -594,17 +599,27 @@ function setZoom(delta){
  zoom=Math.max(0.7,Math.min(2.5,Math.round((zoom+delta*0.15)*100)/100));
  void draw();
 }
+function syncReaderMode(){
+ const el=document.getElementById('psbReader');if(!el)return;
+ el.classList.toggle('psb-focused',focused);
+ const btn=el.querySelector('[data-psb-focus]');
+ if(btn){btn.setAttribute('aria-pressed',String(focused));btn.setAttribute('aria-label',focused?'Sair do modo livro':'Ativar modo livro');btn.title=focused?'Sair do modo livro':'Modo livro';const label=btn.querySelector('.psb-focus-label');if(label)label.textContent=focused?'Sair do modo livro':'Modo livro';}
+}
 async function focusBook(){
  const el=document.getElementById('psbReader');if(!el)return;
- if(focused){
-  focused=false;document.documentElement.classList.remove('psb-mode-book');
-  try{if(document.fullscreenElement)await document.exitFullscreen()}catch(_){}
-  void draw();
- }else{
-  focused=true;document.documentElement.classList.add('psb-mode-book');
+ const mobile=mobileBookReader();
+ focused=!focused;
+ document.documentElement.classList.toggle('psb-mode-book',focused);
+ syncReaderMode();
+ if(mobile){
+  // Tela cheia CSS funciona também no Safari iOS, sem depender de Fullscreen API.
+  zoom=1;
+ }else if(focused){
   try{await el.requestFullscreen?.()}catch(_){}
-  void draw();
+ }else{
+  try{if(document.fullscreenElement===el)await document.exitFullscreen()}catch(_){}
  }
+ requestAnimationFrame(()=>{if(el.isConnected)void draw()});
 }
 async function download(){
  if(!activeBook||downloadBusy||!documentBlobs.length)return;
@@ -678,12 +693,14 @@ document.addEventListener('pointerup',e=>{
  const dx=e.clientX-gestureStart.x,dy=e.clientY-gestureStart.y;gestureStart=null;
  if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)turn(dx<0?1:-1);
 },{passive:true});
-window.addEventListener('resize',()=>{
+function resizeReader(){
  if(activeBook&&documentPDF&&document.getElementById('psbReader')){clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>void draw(),130);}
-});
+}
+window.addEventListener('resize',resizeReader);
+window.visualViewport?.addEventListener('resize',resizeReader);
 let resizeTimer=null;
 document.addEventListener('fullscreenchange',()=>{
- if(!document.fullscreenElement&&focused){focused=false;document.documentElement.classList.remove('psb-mode-book');}
+ if(!document.fullscreenElement&&focused&&!mobileBookReader()){focused=false;document.documentElement.classList.remove('psb-mode-book');syncReaderMode();}
  if(activeBook)void draw();
 });
 window.addEventListener('uentzoul:auth',()=>{

@@ -452,3 +452,80 @@ html[data-theme="dark"] #nav #navAudiobooksMembers .pm-audio-soon-tag{
 .psb-library .psb-book-button.psb-book-pending .psb-cover-loading{display:none!important}
 .psb-library .psb-book:has(.psb-book-pending) .psb-book-meta>span{color:#85737c;font-weight:700}
 html[data-theme="dark"] .psb-library .psb-book:has(.psb-book-pending) .psb-book-meta>span{color:#c3b3bd}
+
+
+/* Leitor mobile: ocupa a janela desde a abertura e mantém comandos acessíveis.
+   Modo livro sem margens laterais e sem depender da API Fullscreen do iOS. */
+.psb-mobile-turn{display:none}
+@media(max-width:760px), (pointer:coarse) and (max-width:960px){
+ html:has(#psbReader),body:has(#psbReader){overflow:hidden!important;overscroll-behavior:none}
+ #psbLibrary:has(>#psbReader){padding:0;max-width:none;min-height:0;margin:0}
+ #psbReader,html.psb-mode-book #psbReader{
+  position:fixed!important;inset:0!important;z-index:200000!important;
+  width:100%!important;height:100vh!important;height:100dvh!important;
+  min-height:0!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;
+  background:var(--psb-bg);box-shadow:none!important;animation:none!important;
+  display:flex;flex-direction:column;overflow:hidden;
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);
+ }
+ #psbReader .psb-reader-top,html.psb-mode-book #psbReader .psb-reader-top{
+  position:relative;inset:auto;flex:0 0 auto;z-index:7;display:grid;
+  grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 10px;
+  padding:calc(8px + env(safe-area-inset-top)) 10px 8px;
+  color:var(--psb-ink);background:var(--psb-bg);
+  border:0;border-bottom:1px solid var(--psb-line);pointer-events:auto;
+ }
+ #psbReader .psb-reader-exit{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:5px 8px;font-size:15px;line-height:1;background:transparent;color:var(--psb-ink);border:1px solid var(--psb-line);border-radius:9px}
+ #psbReader .psb-reader-exit span{display:inline;font-size:11px}
+ #psbReader .psb-reader-title{display:flex;text-align:left;gap:2px;min-width:0}
+ #psbReader .psb-reader-title strong{font-size:13px}
+ #psbReader .psb-reader-title span{display:block;font-size:11px}
+ #psbReader .psb-reader-tools{grid-column:1/-1;display:flex;justify-content:flex-start;gap:4px;min-width:0}
+ #psbReader .psb-reader-tools button{min-height:37px;min-width:32px;border:1px solid var(--psb-line);border-radius:8px;padding:5px 7px;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:3px}
+ #psbReader .psb-reader-tools .psb-toc-toggle span{display:none}
+ #psbReader .psb-zoom-count{display:none}
+ #psbReader .psb-reader-tools [data-psb-focus]{margin-left:auto;flex:0 0 auto;min-height:37px;padding:6px 10px;gap:6px;background:#66528f;border:1px solid #66528f;color:white;font-size:12px;font-weight:800}
+ #psbReader .psb-focus-label{display:inline!important}
+ #psbReader .psb-focus-icon{font-size:16px;line-height:1}
+ #psbReader .psb-reading-stage,html.psb-mode-book #psbReader .psb-reading-stage{
+  flex:1 1 0;min-height:0;height:auto;width:100%;display:flex;align-items:stretch;justify-content:stretch;overflow:hidden;background:var(--psb-bg);
+ }
+ #psbReader .psb-pages{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;width:100%;max-width:none;min-height:0;height:100%;max-height:none;padding:4px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+ #psbReader .psb-sheet{max-height:none;flex:0 0 auto;min-width:0;align-items:center;justify-content:flex-start;margin-inline:auto}
+ #psbReader .psb-sheet canvas{flex:none;max-width:none;max-height:none;box-shadow:none;border:0!important}
+ #psbReader .psb-sheet-number{display:none}
+ #psbReader .psb-turn-button{display:none}
+ #psbReader .psb-reader-bottom,html.psb-mode-book #psbReader .psb-reader-bottom{
+  position:relative;inset:auto;flex:0 0 auto;min-height:0;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--psb-bg);color:var(--psb-ink);border:0;border-top:1px solid var(--psb-line);
+  padding:6px 10px calc(6px + env(safe-area-inset-bottom));
+ }
+ #psbReader .psb-pager{display:flex;align-items:center;justify-content:center;gap:9px;width:100%}
+ #psbReader .psb-pager button{display:none}
+ #psbReader .psb-pager .psb-mobile-turn{display:inline-grid;place-items:center;flex:0 0 42px;height:40px;padding:0;font-size:25px;line-height:1}
+ #psbReader .psb-pager .psb-mobile-turn:disabled{opacity:.35}
+ #psbReader .psb-pager-input{gap:6px;font-size:12px;flex:0 0 auto}
+ #psbReader .psb-pager-input input{font-size:16px;width:59px;height:37px}
+ #psbReader .psb-reader-hint,#psbReader .psb-cached-label{display:none}
+ #psbReader.psb-focused .psb-pages{padding:0}
+ #psbReader.psb-focused .psb-reader-top{grid-template-columns:auto minmax(0,1fr);gap:0 8px;padding:calc(5px + env(safe-area-inset-top)) 8px 5px}
+ #psbReader.psb-focused .psb-reader-title{display:none}
+ #psbReader.psb-focused .psb-reader-tools{grid-column:2;justify-content:flex-end}
+ #psbReader.psb-focused .psb-reader-tools button:not([data-psb-focus]):not([data-psb-toc-toggle]){display:none}
+ #psbReader.psb-focused .psb-reader-tools [data-psb-focus]{margin-left:0}
+ #psbReader.psb-focused .psb-reader-tools .psb-toc-toggle{display:inline-flex}
+ #psbReader.psb-focused .psb-reader-tools .psb-toc-toggle span{display:inline}
+ #psbReader.psb-focused .psb-reader-exit{background:transparent;color:var(--psb-ink);border:1px solid var(--psb-line)}
+ #psbReader .psb-toc-panel,html.psb-mode-book #psbReader .psb-toc-panel{position:absolute;inset:calc(96px + env(safe-area-inset-top)) 8px calc(54px + env(safe-area-inset-bottom));width:auto;max-width:none;z-index:15;border-radius:12px}
+ #psbReader.psb-focused .psb-toc-panel{top:calc(53px + env(safe-area-inset-top))}
+ #psbReader .psb-toc-search input{font-size:16px}
+ #psbReader .psb-toc-entry{min-height:43px;padding-block:10px}
+ #psbReader .psb-toc-entry-title{font-size:13px}
+ #psbReader .psb-toc-entry-page{font-size:12px}
+}
+@media(max-width:355px){
+ #psbReader .psb-reader-tools{gap:3px}
+ #psbReader .psb-reader-tools button{min-width:29px;padding-inline:5px}
+ #psbReader .psb-reader-tools [data-psb-focus]{padding-inline:7px}
+ #psbReader.psb-focused .psb-reader-tools .psb-toc-toggle span{display:none}
+}

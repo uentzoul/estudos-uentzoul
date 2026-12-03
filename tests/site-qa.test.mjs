@@ -2110,3 +2110,20 @@ test('Início compacto usa a mesma marca animada em todos os semestres e mantém
  assert.doesNotMatch(html,/--home-compact-width/);
  assert.match(html,/#homeCourses \.library-page :is\(\.course-card-desc,\.course-progress-label,\.course-progress-track,\.course-library-note\)\{display:none!important\}/);
 });
+
+test('Biblioteca: leitor mobile ocupa a largura, controla páginas sem rolar a interface e não depende de fullscreen',()=>{
+ const source=read('biblioteca-livros.js'),css=read('biblioteca-livros.css');
+ assert.match(source,/return !mobileBookReader\(\)&&window\.innerWidth>=820/);
+ assert.match(source,/availableWidth=mobile\?Math\.max\(1,width-\(focused\?0:8\)\)/);
+ assert.match(source,/factor=\(mobile\?availableWidth\/leafWidth:Math\.min/);
+ assert.match(source,/class="psb-mobile-turn" data-psb-prev/);
+ assert.match(source,/class="psb-mobile-turn" data-psb-next/);
+ assert.match(source,/if\(mobile\)\{[\s\S]{0,200}zoom=1;[\s\S]{0,50}\}else if\(focused\)/);
+ assert.match(source,/aria-pressed',String\(focused\)/);
+ assert.match(css,/#psbReader,html\.psb-mode-book #psbReader\{\s*position:fixed!important/);
+ assert.match(css,/#psbReader \.psb-pages\{[^}]*width:100%;max-width:none/);
+ assert.match(css,/#psbReader\.psb-focused \.psb-pages\{padding:0\}/);
+ assert.match(css,/#psbReader \.psb-focus-label\{display:inline!important\}/);
+ assert.match(html,/biblioteca-livros\.js\?v=20261203-mobile-reader-v1/);
+ assert.match(html,/biblioteca-livros\.css\?v=20261203-mobile-reader-v1/);
+});
