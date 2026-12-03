@@ -2844,6 +2844,18 @@ html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) #main :is(.progress
 html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #main :is(.qopt,.ge-option,.pc2-option,.co-choice,.as-choice,.as-card-inner,.as-face,.as-flash-tile,.as-flash-meter>span,.as-step-track>i,.review-mini-track>span,.progressline>div,.vr-expand-shell,.vr-expand-clip,.vr-event,.vr-card,.co-progress-track>span,.co-day-progress-track>span){animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){#main :is(.qopt,.ge-option,.pc2-option,.co-choice,.as-choice,.as-card-inner,.as-face,.as-flash-tile,.as-flash-meter>span,.as-step-track>i,.review-mini-track>span,.progressline>div,.vr-expand-shell,.vr-expand-clip,.vr-event,.vr-card,.co-progress-track>span,.co-day-progress-track>span){animation:none!important;transition:none!important}}
 </style>
+<style id="pm-other-motion-css">
+/* Motion 11 — communication, agenda, settings and real administrative states. */
+html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) #main :is(.dm-composer-action,.dm-send-button,.dm-head-action,.dm-contact,.sh-action,.agenda-switch-button,.admin-primary,.library-upload-submit){transition:background-color 140ms,border-color 140ms,color 140ms}
+#main :is(.dm-composer-action,.dm-send-button,.dm-head-action,.sh-action,.agenda-switch-button,.admin-primary):focus-visible{outline:2px solid var(--blue,var(--accent));outline-offset:3px}
+#main .schedule-lesson.pm-current-lesson{outline:2px solid var(--class-color,var(--accent));outline-offset:-2px}
+#main .pm-now-label{display:block;font-size:10px;font-weight:700;color:var(--ink);margin-top:4px}
+html.pm-theme-reveal::view-transition-old(root){animation:none;mix-blend-mode:normal}
+html.pm-theme-reveal::view-transition-new(root){animation:pm-theme-reveal 300ms cubic-bezier(.2,.8,.2,1) both;mix-blend-mode:normal;z-index:2}
+@keyframes pm-theme-reveal{from{clip-path:circle(0 at var(--pm-theme-x,50%) var(--pm-theme-y,50%))}to{clip-path:circle(150vmax at var(--pm-theme-x,50%) var(--pm-theme-y,50%))}}
+html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #main :is(.dm-message,.dm-unread,.dm-message-popup,.dm-emoji-panel,.dm-sticker-menu,.agenda-switch-button,.sh-action,.admin-primary){animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){html.pm-theme-reveal::view-transition-new(root){animation:none!important}#main :is(.dm-message,.dm-unread,.dm-message-popup,.dm-emoji-panel,.agenda-switch-button,.sh-action,.admin-primary){animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <section id="staticFallback" class="static-fallback" aria-label="Central de Estudos — modo de leitura compatível com celular">
@@ -9136,7 +9148,7 @@ renderAside();initCloud();
 </script><script>
 (function(){const key="uentzoul_theme_v1";let theme=document.documentElement.dataset.theme==="light"?"light":"dark";
 function apply(){document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute("content",theme==="dark"?"#111322":"#f6f5fb");document.querySelectorAll("[data-theme-toggle]").forEach(b=>{b.innerHTML=theme==="dark"?'☀ <span class="theme-toggle-text">Modo claro</span>':'☾ <span class="theme-toggle-text">Modo escuro</span>';b.setAttribute("aria-label",theme==="dark"?"Ativar modo claro":"Ativar modo escuro");b.setAttribute("aria-pressed",theme==="dark"?"true":"false");b.title=theme==="dark"?"Ativar modo claro":"Ativar modo escuro"})}
-document.addEventListener("click",e=>{if(!e.target.closest("[data-theme-toggle]"))return;theme=theme==="dark"?"light":"dark";try{localStorage.setItem(key,theme)}catch(e){}apply()});apply()})();
+document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-toggle]");if(!b)return;const change=()=>{theme=theme==="dark"?"light":"dark";try{localStorage.setItem(key,theme)}catch(e){}apply()};const root=document.documentElement;if(!document.startViewTransition||!window.PsicoMotion?.enabled?.()||matchMedia("(max-width:760px)").matches||root.classList.contains("pm-theme-reveal")){change();return}const r=b.getBoundingClientRect();root.style.setProperty("--pm-theme-x",(r.left+r.width/2)+"px");root.style.setProperty("--pm-theme-y",(r.top+r.height/2)+"px");root.classList.add("pm-theme-reveal");try{const t=document.startViewTransition(change);t.finished.catch(()=>{}).finally(()=>{root.classList.remove("pm-theme-reveal");root.style.removeProperty("--pm-theme-x");root.style.removeProperty("--pm-theme-y")})}catch(_){root.classList.remove("pm-theme-reveal");change()}});apply()})();
 </script><!-- Atualizações de versão: somente aviso e clique voluntário em site-version.js.
      Removido o mecanismo antigo que chamava location.reload() a cada atualização,
      pois interrompia leitura de simulados, modais, cadernos e chamadas. -->
@@ -9396,6 +9408,57 @@ main.addEventListener('click',e=>{const b=e.target.closest('[data-active-action]
 new MutationObserver(()=>{if(!active())stop();queue()}).observe(root,{attributes:true,attributeFilter:['data-ps-motion','data-pm-route']});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else queue()});
 window.addEventListener('uentzoul:route',queue);window.PsicoLearningMotion=Object.freeze({refresh:queue,cancel:stop});queue();
+})();
+</script>
+<script id="pm-other-motion-js">
+(function(){
+'use strict';
+const main=document.getElementById('main'),root=document.documentElement;if(!main||window.PsicoOtherMotion)return;
+const mobile=matchMedia('(max-width:760px)'),motion=()=>window.PsicoMotion,running=new Set();
+let frame=0,route='',thread='',ids=new Set(),panels=new Set(),badgeCount=null,agendaTab='',admin=false,settings=false;
+const enabled=()=>motion()?.enabled?.()===true&&!document.hidden;
+function stop(){for(const a of running)a.cancel();running.clear()}
+function play(el,frames,duration=180){if(!el||!enabled()||!el.isConnected||!el.getClientRects().length)return;const a=motion().animate(el,frames,{duration:mobile.matches?Math.min(duration,180):duration});if(!a)return;running.add(a);const end=()=>running.delete(a);a.addEventListener('finish',end,{once:true});a.addEventListener('cancel',end,{once:true})}
+function reveal(el){play(el,[{opacity:.76,translate:'0 3px'},{opacity:1,translate:'0 0'}],220)}
+function visible(el){return !!el&&!el.hidden&&!!el.getClientRects().length}
+function agendaNow(){
+ const today=main.querySelector('.schedule-day.is-today');if(!today)return;
+ const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),minute=Number(parts.find(p=>p.type==='hour')?.value)*60+Number(parts.find(p=>p.type==='minute')?.value);
+ for(const lesson of today.querySelectorAll('.schedule-lesson')){const times=lesson.querySelector('time')?.textContent.match(/(\d{1,2}):(\d{2})/g)||[];const minutes=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};const current=times.length===2&&minute>=minutes(times[0])&&minute<minutes(times[1]);lesson.classList.toggle('pm-current-lesson',current);const old=lesson.querySelector('.pm-now-label');if(current&&!old){const label=document.createElement('span');label.className='pm-now-label';label.textContent='Agora';lesson.querySelector('.schedule-lesson-text')?.append(label)}else if(!current)old?.remove()}
+}
+function refresh(){
+ frame=0;const r=window.uentzoulCurrentRoute?.()||{},k=[r.page,r.semester,r.subject,r.subjectArea].join('|');
+ if(route!==k){stop();route=k;thread='';ids.clear();panels.clear();badgeCount=null;agendaTab='';admin=settings=false}
+ const messages=main.querySelector('#dmMessages'),chat=main.querySelector('.dm-shell.has-conversation');
+ if(messages&&chat){
+  // The identifier comes from the already selected conversation, never message text.
+  const selected=typeof dmWSelected==='function'?dmWSelected():null,identity=typeof dm!=='undefined'?[dm.owner,dm.tab,selected].join('|'):null;
+  const rows=[...messages.querySelectorAll('[data-dmw-message]')],next=new Set(rows.map(el=>el.dataset.dmwMessage));
+  if(identity&&thread===identity&&ids.size){const fresh=rows.filter(el=>!ids.has(el.dataset.dmwMessage));if(fresh.length<=8)for(const el of fresh){const rect=el.getBoundingClientRect(),viewport=messages.getBoundingClientRect();if(rect.bottom>=viewport.top&&rect.top<=viewport.bottom)play(el,[{opacity:.65,translate:(el.classList.contains('mine')?'4':'-4')+'px 0'},{opacity:1,translate:'0 0'}],180)}}
+  thread=identity||'';ids=next;
+ }else{thread='';ids.clear()}
+ const nextPanels=new Set();
+ for(const sel of ['.dm-reply-preview','.dm-message-popup','.dm-emoji-panel','.dm-sticker-menu','.dm-wallpaper-picker','.dm-tools-menu','.dm-mention-suggestions','.dm-record-status','.dm-typing','.dm-reactions','.notification-panel','.notifications-panel','.library-upload-feedback','.admin-visit-detail']){
+  const el=main.querySelector(sel);if(visible(el)){nextPanels.add(sel);if(!panels.has(sel))reveal(el)}
+ }panels=nextPanels;
+ const badges=[...main.querySelectorAll('.dm-unread')],total=badges.reduce((n,b)=>n+(parseInt(b.textContent,10)||0),0);
+ if(badgeCount!==null&&total>badgeCount)badges.slice(0,5).forEach(b=>play(b,[{scale:'.86'},{scale:'1'}],160));badgeCount=total;
+ const tab=main.querySelector('.agenda-switch-button[aria-selected="true"]')?.dataset.action||'';
+ if(tab&&tab!==agendaTab){reveal(main.querySelector('.agenda-switch + [role="tabpanel"]'));agendaNow()}agendaTab=tab;
+ const a=!!main.querySelector('.admin-config-page');if(a&&!admin){main.querySelectorAll('.admin-online-stat,.admin-card').forEach((n,i)=>{if(i<5)reveal(n)})}admin=a;
+ const sh=!!main.querySelector('.sh-page');if(sh&&!settings)reveal(main.querySelector('.sh-header'));settings=sh;
+}
+function queue(){if(!frame)frame=requestAnimationFrame(refresh)}
+const selectors='.dm-shell,#dmMessages,.dm-unread,.dm-reply-preview,.dm-emoji-panel,.dm-sticker-menu,.dm-message-popup,.dm-tools-menu,.dm-mention-suggestions,.dm-record-status,.agenda-switch,.agenda-calendar,.schedule-page,.sh-page,.admin-config-page,.admin-online-overview,.library-upload-feedback,.admin-visit-detail';
+new MutationObserver(rs=>{if(rs.some(r=>r.target===main||r.target.nodeType===1&&r.target.matches?.(selectors)||[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.(selectors)||n.querySelector?.(selectors)))))queue()}).observe(main,{childList:true,subtree:true});
+main.addEventListener('toggle',e=>{if(e.target.open&&e.target.matches('.agenda-calendar-details,.admin-log-content,.sh-faq'))reveal(e.target.querySelector(':scope > :not(summary)'))},true);
+main.addEventListener('change',e=>{if(e.target.closest('.sh-page')&&e.target.matches('input[type=checkbox],select'))play(e.target,[{opacity:.7},{opacity:1}],140)});
+main.addEventListener('click',e=>{if(e.target.closest('.dm-shell,.agenda-switch,.sh-page,.admin-config-page'))queue()},{passive:true});
+new MutationObserver(()=>{if(!enabled())stop();queue()}).observe(root,{attributes:true,attributeFilter:['data-ps-motion','data-pm-route']});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{queue();agendaNow()}});
+const timer=setInterval(()=>{if(!document.hidden)agendaNow()},60000);
+window.addEventListener('pagehide',()=>{clearInterval(timer);stop()});window.addEventListener('uentzoul:route',queue);
+window.PsicoOtherMotion=Object.freeze({refresh:queue,cancel:stop});queue();
 })();
 </script>
 </body></html>
