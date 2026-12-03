@@ -2113,7 +2113,7 @@ function renderGallery(){
  scheduleSnapshotScales();
 }
 function transitionView(change,fromEl=null,toEl=null){
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.nbMotion==='off';
  if(reduced){change();return}
  if(!document.startViewTransition){
   // Safari/navegadores sem View Transitions: abrir e voltar à estante nunca será instantâneo.
@@ -2127,7 +2127,7 @@ function transitionView(change,fromEl=null,toEl=null){
    ]:[
     {opacity:.18,transform:'perspective(1100px) rotateY(-65deg) scale(.85)'},
     {opacity:1,transform:'perspective(1100px) rotateY(0deg) scale(1)'}
-   ],{duration:800,easing:'cubic-bezier(.18,.72,.22,1)'});
+   ],{duration:300,easing:'cubic-bezier(.18,.72,.22,1)'});
   }
   return;
  }
@@ -2334,14 +2334,11 @@ function flip(direction){
  if(target<0||target>data.pages.length||!editEnabled&&target>=data.pages.length){status(direction<0?'Esta já é a primeira folha.':'Não há mais folhas salvas para ler. Clique em Editar para criar outras.','');return;}
  if(target===data.page)return;
  if(target===data.pages.length&&data.pages.length>=250){status('Limite de páginas atingido nesta prévia.','error');return}
- flipping=true;sheet.classList.add('nb-folding');
- if(data.layout==='book')stage.classList.add(direction>0?'nb-book-turn-next':'nb-book-turn-prev');
- const duration=data.layout==='book'?540:170;
- setTimeout(()=>{
-  data.page=target;selected=null;sheet.classList.remove('nb-folding');renderPage();
-  view.scrollTop=0;view.scrollLeft=0;renderPageRail();save();
- },data.layout==='book'?320:170);
- setTimeout(()=>{flipping=false;stage.classList.remove('nb-book-turn-next','nb-book-turn-prev')},duration);
+ const move=()=>{data.page=target;selected=null;sheet.classList.remove('nb-folding');renderPage();view.scrollTop=0;view.scrollLeft=0;renderPageRail();save();};
+ if(document.documentElement.dataset.nbMotion==='off'||window.matchMedia('(prefers-reduced-motion: reduce)').matches){move();return;}
+ move();
+ // The page changes immediately; decoration never blocks writing or navigation.
+ if(!editEnabled&&sheet.animate){for(const a of sheet.getAnimations?.()||[])if(a.id==='nb-editorial-turn')a.cancel();const a=sheet.animate([{opacity:.86,translate:(direction*5)+'px 0'},{opacity:1,translate:'0 0'}],{duration:200,easing:'ease-out'});a.id='nb-editorial-turn';}
 }
 const EDITABLE_BACKUP_FORMAT='psicomoodle.caderno.editavel';
 function downloadJSON(){
