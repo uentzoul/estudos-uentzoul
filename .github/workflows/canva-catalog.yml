@@ -1,0 +1,40 @@
+name: Gerar catálogo de modelos Canva
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build-canva-catalog.py'
+      - '.github/workflows/canva-catalog.yml'
+permissions:
+  contents: write
+concurrency:
+  group: canva-catalog
+  cancel-in-progress: false
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar ferramentas de renderização e tradução
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-impress poppler-utils fonts-liberation
+          python -m pip install 'Pillow>=10,<13' requests defusedxml langdetect argostranslate
+      - name: Extrair títulos, traduzir e renderizar capas originais
+        run: python scripts/build-canva-catalog.py
+      - name: Publicar somente metadados e miniaturas
+        run: |
+          git config user.name 'PsicoTeca catalog'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/canva-catalog/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Atualizar catálogo pesquisável e capas Canva'
+          git pull --rebase origin main
+          git push origin HEAD:main

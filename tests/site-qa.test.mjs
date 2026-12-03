@@ -1986,3 +1986,17 @@ test('Miniaturas Canva permanecem carregadas após aplicar um modelo e vetores s
  assert.match(source,/data=canvas\.toDataURL\('image\/png'\)/);
  assert.doesNotMatch(source.slice(source.indexOf('async function ptUseDrive('),source.indexOf('const ptPerPage=')),/cvDesignRender\(\)/);
 });
+
+
+test('Catálogo Canva usa títulos reais, pesquisa bilíngue e capas estáticas',()=>{
+ const source=read('meu-espaco.html');
+ const catalog=JSON.parse(source.match(/const ptDriveCatalog=(\[[^\n]+\]);/)[1]);
+ assert.equal(catalog.length,385);
+ assert.equal(catalog[0].title,'Projeto de Psicologia');
+ assert.equal(catalog[8].title,'Mindfulness na Saúde Mental e Recuperação');
+ assert.match(source,/assets\/canva-catalog\/catalog\.json/);
+ assert.match(source,/function ptMatches/);
+ assert.match(source,/img\.hidden=false;img\.src=url/);
+ assert.match(source,/data-pt-static/);
+ assert.match(read('.github/workflows/pages.yml'),/Gerar catálogo de modelos Canva/);
+});
