@@ -969,3 +969,32 @@ html[data-theme="dark"] .nb-export-menu button+button{border-top-color:#40526c}
 .nb-import-notice[data-state="error"]{border-color:#e2b5b5;color:#9e444c;background:#fff8f8}
 html[data-theme="dark"] .nb-import-notice{background:#21314a;border-color:#475975;color:#e2def4}
 html[data-theme="dark"] .nb-import-notice[data-state="error"]{background:#392a37;border-color:#815465;color:#f3c5ce}
+
+/* Estante personalizável: quatro colunas no desktop. */
+.nb-shelf-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.nb-shelf-entry{width:100%;min-width:0;max-width:310px;display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.nb-shelf-entry .nb-shelf-book{max-width:none;min-width:0}
+.nb-shelf-heading-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nb-shelf-create,.nb-shelf-edit{font:inherit;font-size:12px;font-weight:750;border-radius:9px;cursor:pointer;padding:9px 13px}
+.nb-shelf-create{background:#715a9e;border:1px solid #715a9e;color:#fff}
+.nb-shelf-create:hover{background:#584582}
+.nb-shelf-edit{background:transparent;border:1px solid #c9bedb;color:#594976}
+.nb-shelf-edit:hover{background:#e9e2f3}
+html[data-theme="dark"] .nb-shelf-edit{border-color:#53657f;color:#d7c9ef}
+html[data-theme="dark"] .nb-shelf-edit:hover{background:#334763}
+.nb-book-custom-dialog{width:min(420px,calc(100% - 32px));max-height:90dvh;padding:24px;border:1px solid #ddd3e9;border-radius:17px;background:#fff;color:#39324d;box-shadow:0 20px 70px #18102866;font:inherit}
+.nb-book-custom-dialog::backdrop{background:#18132699}
+.nb-book-custom-form{display:grid;gap:10px}
+.nb-book-custom-form h2{margin:0;font-size:21px}
+.nb-book-custom-form p{margin:0 0 8px;font-size:12px;color:#746983}
+.nb-book-custom-form label{font-size:12px;font-weight:750}
+.nb-book-custom-form input:not([type=color]){width:100%;min-width:0;padding:11px;border:1px solid #d3c9e2;background:transparent;color:inherit;border-radius:9px;font:inherit}
+.nb-book-color-field{display:flex;align-items:center;gap:12px;font-size:12px}
+.nb-book-color-field input{width:48px;height:35px;cursor:pointer;padding:2px;border:1px solid #c9bedb;border-radius:7px;background:transparent}
+.nb-book-custom-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:10px}
+.nb-book-custom-error{font-size:12px;color:#a72540}
+html[data-theme="dark"] .nb-book-custom-dialog{background:#1c2e45;color:#e7effa;border-color:#53657f}
+html[data-theme="dark"] .nb-book-custom-form p{color:#b9c9db}
+html[data-theme="dark"] .nb-book-custom-form input:not([type=color]){border-color:#53657f}
+html[data-theme="dark"] .nb-book-custom-error{color:#ffacb5}
+@media(max-width:760px){.nb-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}}

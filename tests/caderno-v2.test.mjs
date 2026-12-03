@@ -557,7 +557,7 @@ test('Estante inicial tem exatamente seis capas com matérias e cores distintas'
  assert.match(script,/id="nbShelf"/);
  assert.match(script,/function renderShelf\(\)/);
  assert.match(script,/data-nb-shelf-book/);
- assert.match(style,/\.nb-shelf-grid\{[^}]*grid-template-columns:repeat\(3/);
+ assert.match(style,/\.nb-shelf-grid\{[^}]*grid-template-columns:repeat\(4/);
  assert.match(style,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
  assert.match(script,/#213f72/);
  assert.doesNotMatch(script,/#2559a4/);
@@ -832,4 +832,16 @@ test('Letra de forma 2 é padrão e somente uma escolha manual altera a preferê
  const get=new Function(helper+';return notebookFont')();
  assert.equal(get(undefined),'cursive');assert.equal(get('invalid'),'cursive');
  assert.equal(get('print'),'print');assert.equal(get('joined'),'joined');
+});
+
+test('Personalização de cadernos exige conta e preserva as páginas e cores salvas',()=>{
+ assert.ok(script.includes('color:bookColor(b)'));
+ assert.ok(script.includes('return !!notebookClient()&&cloudReady'));
+ assert.ok(script.includes('data-nb-create-book'));
+ assert.ok(script.includes('data-nb-edit-book'));
+ assert.ok(script.includes('current.name=cleanName.slice(0,70);current.color=cleanColor'));
+ assert.ok(script.includes('data.books.push(created)'));
+ assert.ok(script.includes('data.curriculumSeeded=true'));
+ assert.ok(html.includes('caderno.css?v=20261203-personalizar-estante-v1'));
+ assert.ok(nav.includes('caderno.html?v=20261203-personalizar-estante-v1'));
 });

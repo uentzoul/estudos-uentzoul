@@ -294,7 +294,7 @@ setTimeout(check,15000);
   }
   return semesters.includes(value)?value:'2026/2';
  }
- const notebookUrl=()=>('./caderno.html?v=20261203-default-forma2&semester='+
+ const notebookUrl=()=>('./caderno.html?v=20261203-personalizar-estante-v1&semester='+
    encodeURIComponent(selectedSemester()));
  function addStyles(){
   if(document.getElementById(STYLE_ID))return;

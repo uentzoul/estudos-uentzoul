@@ -95,7 +95,7 @@ const SUBJECT_BOOKS=SEMESTERS[SEMESTER];
 const initialBooks=()=>SUBJECT_BOOKS.map(b=>({...b,pages:[]}));
 const bookColor=b=>{
  const predefined=SUBJECT_BOOKS.find(x=>x.id===b.id);
- const color=predefined?.color||b?.color||'#79689b';
+ const color=/^#[0-9a-fA-F]{6}$/.test(b?.color)?b.color:predefined?.color||'#79689b';
  return /^#[0-9a-fA-F]{6}$/.test(color)?color:'#79689b';
 };
 
@@ -126,7 +126,7 @@ if(!stored&&SEMESTER==='2026/2')try{
 }catch(_){}
 if(stored&&typeof stored==='object'){
  const books=(Array.isArray(stored.books)?stored.books.slice(0,50):[])
- .filter(b=>b&&typeof b==='object').map(b=>({id:String(b.id||newBook().id),name:String(b.name||'Sem título').slice(0,70),
+ .filter(b=>b&&typeof b==='object').map(b=>({id:String(b.id||newBook().id),name:String(b.name||'Sem título').slice(0,70),color:bookColor(b),
  pages:(Array.isArray(b.pages)?b.pages.slice(0,250):[]).map(cleanPage)}));
  if(books.length){
   data={...defaults(),...stored,books};
@@ -201,7 +201,7 @@ function serializable(){
 function restoreState(serialized){
  const previousPreference=notebookFont(data.fontPreference);
  const saved=JSON.parse(serialized);
- data={...defaults(),...saved};
+ data={...defaults(),...saved,curriculumSeeded:true};
  data.fontPreference=notebookFont(saved.fontPreference??previousPreference);
  data.font=data.fontPreference;
  if(!Array.isArray(data.books)||!data.books.length)data.books=defaults().books;
@@ -253,19 +253,72 @@ function renderShelf(){
   '<button type="button" class="nb-shelf-tutorial-button" data-nb-import>Importar caderno (JSON)</button>'+
   '<button type="button" class="nb-shelf-tutorial-button" data-nb-tour-start aria-label="Abrir tutorial do Caderno">ⓘ Tutorial</button></div>'+
   '<div class="nb-shelf-heading"><span class="nb-shelf-eyebrow">PSICOTECA · '+SEMESTER_LABEL.toUpperCase()+'</span>'+
-  '<h2>Meus cadernos</h2><p>Escolhe uma matéria para abrir o caderno e folhear suas páginas. Anotações sincronizadas com a sua conta.</p></div>'+
+  '<div class="nb-shelf-heading-row"><div><h2>Meus cadernos</h2><p>Abra uma capa ou personalize seus cadernos. Anotações sincronizadas com a sua conta.</p></div><button type="button" class="nb-shelf-create" data-nb-create-book>+ Novo caderno</button></div></div>'+
   '<div id="nbImportNotice" class="nb-import-notice" hidden role="status" aria-live="polite"></div>'+
   '<div class="nb-shelf-grid">'+data.books.map((book,i)=>
-   '<button class="nb-shelf-book" data-nb-shelf-book="'+esc(book.id)+'" aria-label="Abrir '+esc(book.name)+'">'+
+   '<div class="nb-shelf-entry"><button class="nb-shelf-book" data-nb-shelf-book="'+esc(book.id)+'" aria-label="Abrir '+esc(book.name)+'">'+
     '<span class="nb-shelf-cover" style="--nb-book-cover:'+bookColor(book)+'" data-cover="'+i%6+'">'+
      '<span class="nb-shelf-spine" aria-hidden="true"></span><span class="nb-shelf-cover-border" aria-hidden="true"></span>'+
      '<span class="nb-shelf-title">'+esc(book.name)+'</span>'+
      '<span class="nb-shelf-mark">PSICOTECA</span></span>'+
     '<span class="nb-shelf-book-meta"><strong>'+esc(book.name)+'</strong><small>'+book.pages.length+
-     (book.pages.length===1?' folha salva':' folhas salvas')+'</small></span></button>'
+     (book.pages.length===1?' folha salva':' folhas salvas')+'</small></span></button>'+
+   '<button type="button" class="nb-shelf-edit" data-nb-edit-book="'+esc(book.id)+'" aria-label="Personalizar '+esc(book.name)+'">✎ Personalizar</button></div>'
   ).join('')+'</div>';
  updateGrammarProgress();
  requestAnimationFrame(fitCoverTitles);
+}
+// A personalização preserva o ID e as páginas dos cadernos existentes.
+function canCustomizeBooks(){return !!notebookClient()&&cloudReady;}
+function openBookCustomization(bookId,trigger){
+ if(!canCustomizeBooks()){const msg='Aguarde a sincronização da sua conta para personalizar os cadernos.';if(shelfOpen)importFeedback(msg,'error');else status(msg,'error');return;}
+ const book=bookId?data.books.find(b=>b.id===bookId):null;
+ if(bookId&&!book)return;
+ if(!book&&data.books.length>=50){const msg='Limite de 50 cadernos por semestre.';if(shelfOpen)importFeedback(msg,'error');else status(msg,'error');return;}
+ if(root.querySelector('.nb-book-custom-dialog[open]'))return;
+ const dialog=document.createElement('dialog');
+ dialog.className='nb-book-custom-dialog';dialog.setAttribute('aria-labelledby','nbBookCustomTitle');
+ dialog.innerHTML='<form class="nb-book-custom-form"><h2 id="nbBookCustomTitle">'+(book?'Personalizar caderno':'Novo caderno')+'</h2>'+
+ '<p>Personalize a capa sem alterar suas anotações.</p><label for="nbCustomBookName">Nome do caderno</label>'+
+ '<input id="nbCustomBookName" maxlength="70" required autocomplete="off" placeholder="Nome do caderno">'+
+ '<label for="nbCustomBookColor">Cor da capa</label><div class="nb-book-color-field"><input id="nbCustomBookColor" type="color" aria-label="Cor da capa"><span>Escolha qualquer cor</span></div>'+
+ '<div class="nb-book-custom-error" role="alert" hidden></div>'+
+ '<div class="nb-book-custom-actions"><button type="button" class="nb-quiet" data-nb-custom-cancel>Cancelar</button><button type="submit" class="nb-shelf-create">'+(book?'Salvar alterações':'Criar caderno')+'</button></div></form>';
+ root.appendChild(dialog);
+ const name=dialog.querySelector('#nbCustomBookName'),color=dialog.querySelector('#nbCustomBookColor'),error=dialog.querySelector('.nb-book-custom-error');
+ name.value=book?.name||'';color.value=bookColor(book);
+ const fail=message=>{error.hidden=false;error.textContent=message;};
+ dialog.querySelector('[data-nb-custom-cancel]').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',()=>{dialog.remove();if(trigger?.isConnected)trigger.focus({preventScroll:true});});
+ dialog.querySelector('form').addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!canCustomizeBooks()){fail('Sua conta não está sincronizada. Tente novamente.');return;}
+  const cleanName=name.value.trim(),cleanColor=color.value;
+  if(!cleanName){fail('Informe um nome para o caderno.');name.focus();return;}
+  if(!/^#[0-9a-fA-F]{6}$/.test(cleanColor)){fail('Escolha uma cor válida.');return;}
+  const current=bookId?data.books.find(b=>b.id===bookId):null;
+  if(bookId&&!current){fail('O caderno não está mais disponível.');return;}
+  if(!current&&data.books.length>=50){fail('Limite de 50 cadernos por semestre.');return;}
+  if(editing)saveEditor(false);
+  const prior=JSON.stringify(serializable()),oldStamp=localStamp,oldSignature=lastContentSignature,oldDirty=cloudDirty;
+  const created=current?null:{...newBook(cleanName.slice(0,70)),color:cleanColor};
+  if(current){current.name=cleanName.slice(0,70);current.color=cleanColor;}else data.books.push(created);
+  data.curriculumSeeded=true;
+  if(!persistNow()){restoreState(prior);localStamp=oldStamp;lastContentSignature=oldSignature;cloudDirty=oldDirty;fail('Não foi possível salvar. Nenhum caderno foi alterado.');return;}
+  const refreshHistory=stack=>stack.map(snapshot=>{
+   try{const state=JSON.parse(snapshot);
+    if(current){const existing=state.books?.find(b=>b.id===current.id);if(existing){existing.name=current.name;existing.color=current.color;}}
+    else if(Array.isArray(state.books)&&!state.books.some(b=>b.id===created.id))state.books.push({...created,pages:[]});
+    return JSON.stringify(state);
+   }catch(_){return snapshot;}
+  });
+  undoStack=refreshHistory(undoStack);redoStack=refreshHistory(redoStack);
+  dialog.close();renderShelf();updateBookHeading();if(drawerOpen)renderDrawer();
+  if(shelfOpen)importFeedback(current?'Caderno personalizado.':'Novo caderno criado.');
+  else status(current?'Caderno personalizado.':'Novo caderno criado.','success');
+  if(shelfOpen)root.querySelector('[data-nb-create-book]')?.focus({preventScroll:true});
+ });
+ dialog.showModal();name.focus();if(book)name.select();
 }
 // Apenas o identificador público da disciplina; nunca nomes personalizados, páginas ou anotações.
 function reportNotebookRoute(){
@@ -1894,12 +1947,8 @@ function renderDrawer(){
      '<span class="nb-book-details"><strong>'+esc(book.name)+'</strong><small>'+book.pages.length+' '+
      (book.pages.length===1?'folha salva':'folhas salvas')+'</small></span></button>'
    ).join('')+'</div>'+
-  '<div class="nb-book-form"><label for="nbNewBook">Adicionar caderno</label><div>'+
-  '<input id="nbNewBook" maxlength="70" placeholder="Nome da disciplina" autocomplete="off">'+
-  '<button type="button" data-nb-action="addBook">Criar</button></div></div>'+
-  '<div class="nb-book-form"><label for="nbRenameBook">Renomear caderno atual</label><div>'+
-  '<input id="nbRenameBook" maxlength="70" value="'+esc(activeBook().name)+'">'+
-  '<button type="button" data-nb-action="renameBook">Salvar</button></div></div>'+
+  '<div class="nb-book-form"><button type="button" class="nb-shelf-create" data-nb-create-book>+ Novo caderno</button></div>'+
+  '<div class="nb-book-form"><button type="button" class="nb-shelf-edit" data-nb-edit-book="'+esc(activeBook().id)+'">✎ Personalizar caderno atual</button></div>'+
   '<p class="nb-drawer-note">Cada capa corresponde a um caderno diferente. As folhas são salvas neste navegador.</p>';
  requestAnimationFrame(()=>fitCoverTitles());
 }
@@ -2084,17 +2133,8 @@ function toggleDrawer(){
  if(drawerOpen){toolPaletteOpen=false;renderStickyPalette();renderDrawer()}
  $('nbDrawer').hidden=!drawerOpen;root.classList.toggle('nb-drawer-open',drawerOpen);
 }
-function addBook(){
- const name=String($('nbNewBook')?.value||'').trim();
- if(!name){$('nbNewBook')?.focus();return}
- if(data.books.length>=50){status('Máximo de 50 cadernos nesta prévia.','error');return}
- checkpoint();const book=newBook(name.slice(0,70));data.books.push(book);switchBook(book.id);save();
-}
-function renameBook(){
- const name=String($('nbRenameBook')?.value||'').trim();
- if(!name)return;
- checkpoint();activeBook().name=name.slice(0,70);renderDrawer();updateBookHeading();save();
-}
+function addBook(){openBookCustomization(null);}
+function renameBook(){openBookCustomization(activeBook().id);}
 function miniSheet(p,index){
  return '<button class="nb-gallery-card" data-nb-open-page="'+index+'" aria-label="Abrir folha '+(index+1)+'">'+
   '<span class="nb-gallery-paper" aria-hidden="true">'+snapshotSheetMarkup(p,index)+'</span>'+
@@ -2595,6 +2635,11 @@ root.addEventListener('click',event=>{
  if(event.target.closest('[data-nb-import]')){$('nbImportFile')?.click();return;}
  if(!event.target.closest('.nb-export-wrap'))toggleExportMenu(false);
  if(!event.target.closest('.nb-format-menu'))closeFormatMenus();
+ const createBookButton=event.target.closest('[data-nb-create-book]');
+ if(createBookButton){openBookCustomization(null,createBookButton);return;}
+ const editBookButton=event.target.closest('[data-nb-edit-book]');
+ if(editBookButton){openBookCustomization(editBookButton.dataset.nbEditBook,editBookButton);return;}
+ if(event.target.closest('.nb-book-custom-dialog'))return;
  const shelfBook=event.target.closest('[data-nb-shelf-book]');
  if(shelfBook){openShelfBook(shelfBook.dataset.nbShelfBook,shelfBook);return}
  if(event.target.closest('[data-nb-grammar-retry]')){
@@ -2950,6 +2995,7 @@ root.addEventListener('keydown',event=>{
  if(event.target.id==='nbRenameBook'&&event.key==='Enter'){event.preventDefault();renameBook();}
 });
 document.addEventListener('keydown',event=>{
+ if(root.querySelector('.nb-book-custom-dialog[open]'))return;
  if(event.key==='Escape'&&$('nbExportMenu')?.hidden===false){
   toggleExportMenu(false);$('nbExportToggle')?.focus({preventScroll:true});
   event.preventDefault();event.stopPropagation();return;
