@@ -1612,7 +1612,8 @@ test('O espectro não altera a saída de áudio e aceita amplitudes calculadas d
  assert.match(studio,/candidate\.addEventListener\('addtrack',connect\)/);
  assert.match(studio,/silentGain\.gain\.value=0/);
  assert.match(studio,/\.peaks\.json/);
- assert.match(studio,/Animação de reprodução · análise de áudio indisponível/);
+ assert.match(studio,/Análise de áudio indisponível · visualizador em repouso/);
+ assert.match(studio,/peaks\?peak:0/); // No fabricated amplitudes when analysis is unavailable.
  assert.doesNotThrow(()=>new vm.Script(studio));
 });
 
@@ -1826,7 +1827,7 @@ test('Concentração oferece três faixas de jazz e três lo-fi com créditos, l
  assert.ok(source.includes('audio.loop=true'));
  assert.ok(source.includes('sounds.filter(item=>!item.group)'));
  assert.ok(source.includes("soundGroups.get(item.group||'Sons ambientes')"));
- assert.ok(workspace.includes('concentracao.html?v=20261202-music6'));
+ assert.match(workspace,/concentracao\.html\?v=20261203-motion09/);
 });
 
 test('Podcast mobile mantém player e transcrição, com opções secundárias recolhidas',()=>{
@@ -1843,7 +1844,7 @@ test('Podcast mobile mantém player e transcrição, com opções secundárias r
  assert.ok(css.includes('.pst-studio.pst-playing .pst-disc{animation-play-state:running}'));
  assert.ok(css.includes('.pst-studio .pst-cues{flex:1;min-height:0;max-height:none'));
  assert.ok(html.includes('podcast-studio.css?v=20261202-smooth-wave'));
- assert.ok(html.includes('podcast-studio.js?v=20261202-smooth-wave'));
+ assert.match(html,/podcast-studio\.js\?v=20261203-motion09/);
  assert.doesNotThrow(()=>new vm.Script(studio));
 });
 
