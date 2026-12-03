@@ -64,6 +64,13 @@
 .bottom .dock .group h2,.bottom .dock .group-hint,.bottom .dock .volume-control output{text-shadow:none;color:#e3dbea}
 .bottom .dock .volume-control svg{filter:none;color:#e3dbea}
 @media(max-width:650px){.bottom .dock{padding:13px 14px;gap:15px;border-radius:13px!important}}
+
+/* Motion 09: calm concentration, no animation on the timer digits. */
+html[data-focus-motion="on"] .modes button,html[data-focus-motion="on"] .controls button,html[data-focus-motion="on"] .sound-toggle{transition:background 140ms,color 140ms,box-shadow 140ms}
+html[data-focus-motion="on"] #timerProgress{transition:width 220ms linear}
+html[data-focus-motion="off"] :is(.photo,.spotify-side,.modes button,.controls button,#timerProgress,.bottom,.top){animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.photo,.spotify-side,#timerProgress{animation:none!important;transition:none!important}}
+
 </style></head><body>
 <main class="stage" id="stage"><img class="photo" id="photo" alt="" referrerpolicy="no-referrer"><div class="shade"></div>
 <header class="top"><div class="brand"><button class="back" id="back" aria-label="Voltar ao Meu Espaço">←</button><div><strong>Concentração</strong><small>PsicoTeca · Meu Espaço</small></div></div><div class="top-actions"><button id="quiet" aria-pressed="false">Modo imersivo</button><button id="full" aria-label="Tela cheia" title="Tela cheia">⛶</button></div></header>
@@ -73,6 +80,18 @@
 <aside id="spotifySide" class="spotify-side" aria-label="Spotify" inert><header><div><strong><svg class="spotify-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M5 9c5-1.8 10.5-1 14 1.1M6 13c4-1.3 8.2-.7 11.5 1.1M7 16.6c3.1-.8 6.6-.4 9.1 1" stroke="#171a19" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>Spotify</strong><small>Música para seus estudos</small></div><button type="button" id="spotifyClose" aria-label="Recolher Spotify">›</button></header><div class="spotify-body"><div id="spAccount"></div><div id="spPlayer" hidden><h3>Reprodução</h3><div class="sp-now"><strong id="spTrack">Nenhuma música ativa</strong><small id="spArtist"></small><a id="spTrackLink" class="sp-link" target="_blank" rel="noopener noreferrer" hidden>Abrir música no Spotify</a><div class="sp-controls"><button type="button" data-sp-action="previous" aria-label="Anterior">⏮</button><button type="button" data-sp-action="toggle" id="spPlay" aria-label="Reproduzir">▶</button><button type="button" data-sp-action="next" aria-label="Próxima">⏭</button></div><label>Dispositivo<select id="spDevice" aria-label="Dispositivo de reprodução"><option value="">Dispositivo ativo</option></select></label><button type="button" data-sp-action="refresh" class="sp-more">Atualizar dispositivos e reprodução</button></div><h3>Minhas playlists</h3><div id="spPlaylists"></div><button type="button" id="spMore" class="sp-more" hidden>Carregar mais playlists</button></div><h3>Reproduzir por link</h3><p>Cole o link de uma playlist do Spotify para abrir o player oficial, mesmo sem vincular uma conta.</p><div class="sp-paste"><input id="spLink" placeholder="Link da playlist" aria-label="Link da playlist Spotify" type="url"><button type="button" id="spEmbed">Abrir</button></div><div id="spEmbedSlot"></div><a class="sp-link" href="https://open.spotify.com/collection/playlists" target="_blank" rel="noopener noreferrer">Abrir minhas playlists no Spotify ↗</a><p class="sp-status" id="spStatus" role="status" aria-live="polite"></p></div></aside>
 </main><script>
 (()=>{'use strict';
+
+const focusReduced=matchMedia('(prefers-reduced-motion: reduce)'),focusAnimations=new Map();
+let focusHost=null;try{if(top!==window)focusHost=top.document.documentElement}catch(_){}
+function focusMotion(){try{const p=focusHost?.dataset.psMotion||localStorage.getItem('psicoteca-motion-v1')||'balanced';return !focusReduced.matches&&!document.hidden&&(p==='balanced'||p==='full')}catch(_){return !focusReduced.matches&&!document.hidden}}
+function focusStop(){for(const a of focusAnimations.values())a.cancel();focusAnimations.clear()}
+function focusSync(){document.documentElement.dataset.focusMotion=focusMotion()?'on':'off';if(!focusMotion())focusStop()}
+function focusPulse(el,frames,d=180){if(!el?.animate||!focusMotion())return;focusAnimations.get(el)?.cancel();const a=el.animate(frames,{duration:d,easing:'cubic-bezier(.2,.8,.2,1)'});focusAnimations.set(el,a);const done=()=>{if(focusAnimations.get(el)===a)focusAnimations.delete(el)};a.addEventListener('finish',done,{once:true});a.addEventListener('cancel',done,{once:true})}
+focusReduced.addEventListener?.('change',focusSync);
+if(focusHost)new MutationObserver(focusSync).observe(focusHost,{attributes:true,attributeFilter:['data-ps-motion']});
+window.addEventListener('storage',focusSync);document.addEventListener('visibilitychange',focusSync);window.addEventListener('pagehide',focusStop);
+focusSync();
+
 const $=id=>document.getElementById(id), stage=$('stage'),pic=$('photo'),clock=$('clock'),notice=$('notice');
 const commons='https://commons.wikimedia.org/wiki/',file=(name,width)=>commons+'Special:FilePath/'+encodeURIComponent(name.replace(/ /g,'_'))+(width?'?width='+width:'');
 const scenes=[
@@ -117,7 +136,7 @@ let imageFallback=false;
 function choose(id){const item=scenes.find(x=>x.id===id)||scenes[0];scene=item.id;imageFallback=false;pic.classList.remove('ready');pic.removeAttribute('src');pic.style.objectPosition=item.position||'center';$('sceneSelect').value=scene;
  if(item.file){pic.src=file(item.file,1280);credit($('credit'),'Foto: ',item,'recorte e sombreado')}else $('credit').textContent='Ambiente neutro PsicoTeca';
  try{localStorage.setItem('psico_focus_scene_v1',scene)}catch(_){}}
-pic.addEventListener('load',()=>pic.classList.add('ready'));
+pic.addEventListener('load',()=>{pic.classList.add('ready');focusPulse(pic,[{opacity:.35},{opacity:1}],380)});
 pic.addEventListener('error',()=>{const item=scenes.find(x=>x.id===scene);if(item?.file&&!imageFallback){imageFallback=true;pic.src=file(item.file);return}pic.classList.remove('ready');if(item?.file)say('Fotografia indisponível; ambiente neutro ativo.')});
 for(const item of scenes)option($('sceneSelect'),item.id,item.name);
 $('sceneSelect').onchange=e=>{say('');choose(e.target.value)};
@@ -143,12 +162,12 @@ toggle.onclick=()=>{if(!selectedSound)return;if(!selectedSound.paused){stopSound
 volume.oninput=applyVolume;
 try{const v=localStorage.getItem('psico_focus_volume_v2');if(v!==null&&Number.isFinite(Number(v)))volume.value=String(Math.max(0,Math.min(100,Number(v))))}catch(_){}applyVolume();soundUi();
 function render(){let sec=Math.ceil(Math.max(0,remaining)/1000);clock.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');$('play').textContent=deadline?'Pausar':(remaining<=0||remaining===durations[mode]*60000)?'Começar':'Retomar';$('minutes').disabled=!!deadline;$('timerProgress').style.width=Math.min(100,Math.max(0,100*(1-remaining/(durations[mode]*60000))))+'%'}
-function tick(){if(deadline){remaining=Math.max(0,deadline-Date.now());if(remaining<=0){deadline=0;say(mode==='focus'?'Sessão concluída. Que tal uma pausa?':'Pausa concluída. Pronto para voltar?');$('play').textContent='Começar';}render()}}
-function selectMode(m){mode=m;deadline=0;remaining=durations[m]*60000;$('minutes').value=durations[m];document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));$('subtitle').textContent=m==='focus'?'Um momento para estudar sem distrações.':'Descanse e retome quando estiver pronto.';say('');render()}
+function tick(){if(deadline){remaining=Math.max(0,deadline-Date.now());if(remaining<=0){deadline=0;say(mode==='focus'?'Sessão concluída. Que tal uma pausa?':'Pausa concluída. Pronto para voltar?');focusPulse($('notice'),[{opacity:.5},{opacity:1}],250);$('play').textContent='Começar';}render()}}
+function selectMode(m){mode=m;deadline=0;remaining=durations[m]*60000;$('minutes').value=durations[m];document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));$('subtitle').textContent=m==='focus'?'Um momento para estudar sem distrações.':'Descanse e retome quando estiver pronto.';say('');render();focusPulse($('subtitle'),[{opacity:.6},{opacity:1}],180)}
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
 $('play').onclick=()=>{if(deadline){remaining=Math.max(0,deadline-Date.now());deadline=0}else{if(remaining<=0)remaining=durations[mode]*60000;deadline=Date.now()+remaining;say('')}render()};
 $('reset').onclick=()=>selectMode(mode);$('minutes').onchange=()=>{const v=Math.min(180,Math.max(1,Math.round(Number($('minutes').value)||durations[mode])));durations[mode]=v;selectMode(mode)};
-$('quiet').onclick=()=>{quiet=!quiet;stage.classList.toggle('quiet',quiet);$('quiet').setAttribute('aria-pressed',String(quiet));$('quiet').textContent=quiet?'Mostrar opções':'Modo imersivo'};
+$('quiet').onclick=()=>{quiet=!quiet;stage.classList.toggle('quiet',quiet);$('quiet').setAttribute('aria-pressed',String(quiet));$('quiet').textContent=quiet?'Mostrar opções':'Modo imersivo';if(!quiet){focusPulse(document.querySelector('.top'),[{opacity:.6},{opacity:1}],180);focusPulse(document.querySelector('.bottom'),[{opacity:.6},{opacity:1}],180)}};
 $('full').onclick=async()=>{try{const docs=[document,parent.document,top.document];const current=docs.find(d=>d.fullscreenElement);if(current){await current.exitFullscreen();return}fullTarget=parent!==window?window.frameElement:stage;try{await fullTarget.requestFullscreen()}catch(_){await stage.requestFullscreen()}}catch(_){say('Tela cheia indisponível neste navegador. Use o modo imersivo.')}};
 $('back').onclick=()=>{stopSounds();if(parent!==window)parent.postMessage({type:'psico-focus-back'},location.origin);else location.href='./meu-espaco.html'};
 window.addEventListener('pagehide',()=>{stopSounds();clearInterval(ticker)});
