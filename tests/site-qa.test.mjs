@@ -1705,14 +1705,16 @@ test('Templates ficam exclusivamente dentro do editor de apresentações',()=>{
  assert.match(source,/data-pt-use/);
  assert.doesNotMatch(source,/PowerPoint gratuitos|data-pt-external=/);
  assert.match(source,/const ptCurated=/);
- assert.match(source,/Baixar PowerPoint/);
+ assert.match(source,/data-pt-drive/);
  assert.match(source,/data-pt-mode="drive"/);
  assert.match(source,/loading="lazy"/);
  const catalog=JSON.parse(source.match(/const ptDriveCatalog=(\[[^\n]+\]);/)[1]);
  assert.equal(catalog.length,385);
  assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length);
  assert.ok(catalog.every(x=>/^[\w-]{10,100}$/.test(x.id)&&x.bytes>0));
- assert.match(source,/https:\/\/drive\.google\.com\/uc\?export=download/);
+ assert.match(source,/functions\.invoke\('psico-template-pptx'/);
+ assert.match(source,/ptApply\(result\.slides\)/);
+ assert.doesNotMatch(source.slice(source.indexOf('function ptDriveRender(root)'),source.indexOf('const ptPerPage=')),/target="_blank"|drive\.google\.com/);
  const workflow=read('.github/workflows/pages.yml');
  assert.match(workflow,/meu-espaco\\\.html/);
 });
