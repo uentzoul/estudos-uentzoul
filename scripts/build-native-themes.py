@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build actual theme layouts, with rendered master graphics and editable text fields."""
 import concurrent.futures as cf
-import hashlib, io, json, os, re, subprocess, tempfile, time, zipfile, struct, html
+import hashlib, io, json, os, re, subprocess, tempfile, time, zipfile, struct, html, sys
 from pathlib import Path
 import requests
 from PIL import Image
@@ -125,7 +125,7 @@ def preview(file,directory,name):
     with Image.open(file) as im:
         im=im.convert("RGB");im.thumbnail((800,800),Image.Resampling.LANCZOS);im.save(directory/name,"WEBP",quality=93,method=4)
     return directory.name+"/"+name
-def process(row):
+def process(row,source):
     id=row["id"]
     if not re.fullmatch("[A-Za-z0-9_-]{10,100}",id):raise ValueError("ID inválido")
     with tempfile.TemporaryDirectory(prefix="native-theme-") as td:
@@ -153,17 +153,21 @@ def process(row):
                 k=ph_type(sh)
                 if k not in IGNORE and k not in ("pic","chart","tbl","dgm","media") and sh.has_text_frame:sh.text_frame.paragraphs[0].text=LABEL.get(k,"Conteúdo")
         pp=tmp/"preview.pptx";prs.save(pp);covers=render(pp,tmp,env,"pv",800,len(layouts))
-        directory=OUT/"powerpoint";directory.mkdir(parents=True,exist_ok=True)
+        directory=OUT/source;directory.mkdir(parents=True,exist_ok=True)
         for i,l in enumerate(layouts):
             l["background"]=bg(backgrounds[i],directory);l["preview"]=preview(covers[i],directory,id+"-"+str(i+1)+".webp")
         title=next((n for n in names if n.lower() not in ("office theme","office","tema do office","default theme")),None) or (names[0] if names else Path(row["file"]).stem)
         ci=next((i for i,l in enumerate(layouts) if l["originalTitle"].lower() in ("title","title slide","título")),0)
         return dict(id=id,title=title,originalTitle=title,preview=layouts[ci]["preview"],layouts=layouts,sourceFile=row["file"])
 def main():
-    rows=json.loads((ROOT/"scripts/powerpoint-themes.json").read_text());results={};errors=[]
-    if len(rows)!=49:raise ValueError("esperados 49 temas")
+    source=sys.argv[1] if len(sys.argv)>1 else "powerpoint"
+    expected={"powerpoint":49,"google":12}
+    if source not in expected:raise ValueError("origem inválida")
+    rows=json.loads((ROOT/"scripts"/(source+"-themes.json")).read_text());results={};errors=[]
+    if len(rows)!=expected[source] or len({r["id"] for r in rows})!=len(rows):raise ValueError("quantidade de temas divergente")
+    OUT.mkdir(parents=True,exist_ok=True)
     with cf.ThreadPoolExecutor(max_workers=2) as pool:
-        jobs={pool.submit(process,row):row for row in rows}
+        jobs={pool.submit(process,row,source):row for row in rows}
         for i,f in enumerate(cf.as_completed(jobs),1):
             row=jobs[f]
             try:
@@ -175,10 +179,10 @@ def main():
         for layout in item["layouts"]:
             for k in ("preview","background"):
                 with Image.open(OUT/layout[k]) as im:im.verify()
-    summary={"themes":len(items),"layouts":sum(len(x["layouts"]) for x in items),"bytes":sum(p.stat().st_size for p in (OUT/"powerpoint").glob("*.webp"))}
+    summary={"themes":len(items),"layouts":sum(len(x["layouts"]) for x in items),"bytes":sum(p.stat().st_size for p in (OUT/source).glob("*.webp"))}
     if summary["bytes"]>450000000:raise RuntimeError("Catálogo excede orçamento do site; não publicar.")
-    (OUT/"powerpoint.json").write_text(json.dumps({"summary":summary,"items":items},ensure_ascii=False,indent=2)+"\n")
+    (OUT/(source+".json")).write_text(json.dumps({"summary":summary,"items":items},ensure_ascii=False,indent=2)+"\n")
     print(summary)
     if os.getenv("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:f.write("### Temas PowerPoint\n"+"\n".join(f"- {k}: {v}" for k,v in summary.items())+"\n")
+        with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:f.write("### Temas "+source+"\n"+"\n".join(f"- {k}: {v}" for k,v in summary.items())+"\n")
 if __name__=="__main__":main()

@@ -2011,3 +2011,16 @@ test('Design mostra Canva, PowerPoint e Google, sem misturar catálogos',()=>{
  assert.match(source,/ptApply\(slides\);toast\(item.title/);
  assert.match(read('.github/workflows/native-themes.yml'),/Extrair e verificar todos os layouts/);
 });
+
+test('Temas Google têm manifesto separado e passam pela mesma verificação de layouts',()=>{
+ const source=read('meu-espaco.html'),rows=JSON.parse(read('scripts/google-themes.json'));
+ assert.equal(rows.length,12);assert.equal(new Set(rows.map(x=>x.id)).size,12);
+ assert.match(source,/google:\[\{"id":/);
+ const pipeline=read('scripts/build-native-themes.py');
+ assert.match(pipeline,/expected=\{"powerpoint":49,"google":12\}/);
+ assert.match(pipeline,/pool\.submit\(process,row,source\)/);
+ assert.match(pipeline,/OUT\/\(source\+"\.json"\)/);
+ const workflow=read('.github/workflows/native-themes.yml');
+ assert.match(workflow,/python scripts\/build-native-themes\.py google/);
+ assert.match(workflow,/steps\.google\.outcome/);
+});
