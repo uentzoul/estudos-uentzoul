@@ -2839,7 +2839,12 @@ html .dashboard-hero.slogan-hero.home-brand-hero .slogan-title-accent{color:var(
 @keyframes psicoBrandTraceOut{to{opacity:0}}
 @keyframes psicoBrandFill{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes psicoBrandLetter{from{transform:translateY(112%)}to{transform:translateY(0)}}
-html .dashboard-hero.slogan-hero.home-brand-hero .ps-home-account-slot{position:absolute;top:0;right:44px;margin:0;z-index:2}
+html .dashboard-hero.slogan-hero.home-brand-hero .ps-home-account-slot{position:fixed;top:12px;right:62px;margin:0;z-index:119;display:flex;align-items:center}
+@media(min-width:761px){
+ html .home-brand-hero .ps-home-account-slot .ps-home-account{box-sizing:border-box;height:38px;min-height:38px;padding:0 12px;gap:8px;border-radius:11px;border:1px solid var(--line);background:var(--paper);box-shadow:0 3px 14px #00000012}
+ html .home-brand-hero .ps-home-account-avatar{width:24px;height:24px}
+ html .app>.main:has(>.home-brand-hero){padding-top:48px!important}
+}
 #main:has(>.home-brand-hero) .home-daily{max-width:none;margin:0 auto clamp(12px,2vh,20px);grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
 #main:has(>.home-brand-hero) .home-day-panel{padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:none;min-width:0}
 #main:has(>.home-brand-hero) .home-day-head{margin:0 0 5px;gap:8px}
@@ -2870,7 +2875,7 @@ html .dashboard-hero.slogan-hero.home-brand-hero .ps-home-account-slot{position:
 #main:has(>.home-brand-hero) .home-privacy{max-width:none;margin:9px auto 0;text-align:right;font-size:10px;line-height:1.4}
 .home-privacy a{color:var(--muted)}
 @media(min-width:761px) and (max-height:730px){
- html .app>.main:has(>.home-brand-hero){padding-top:14px!important}
+ html .app>.main:has(>.home-brand-hero){padding-top:48px!important}
  html .dashboard-hero.slogan-hero.home-brand-hero:has(.ps-home-account-slot){margin-bottom:10px!important;padding:9px 0 11px!important}
  #main:has(>.home-brand-hero) .home-daily{margin-bottom:10px}
  #main:has(>.home-brand-hero) .home-day-panel{padding:8px 11px}
@@ -2890,7 +2895,7 @@ html .dashboard-hero.slogan-hero.home-brand-hero .ps-home-account-slot{position:
  html .dashboard-hero.slogan-hero.home-brand-hero .slogan-lockup{gap:9px;min-height:66px}
  html .dashboard-hero.slogan-hero.home-brand-hero .slogan-logo{flex-basis:48px;width:48px;height:48px}
  html .dashboard-hero.slogan-hero.home-brand-hero .slogan-title{font-size:clamp(36px,10vw,51px)}
- html .dashboard-hero.slogan-hero.home-brand-hero .ps-home-account-slot{position:static;margin:10px auto 0;display:flex;justify-content:center}
+ html .dashboard-hero.slogan-hero.home-brand-hero .ps-home-account-slot{position:static;top:auto;right:auto;z-index:2;margin:10px auto 0;display:flex;justify-content:center}
  #main:has(>.home-brand-hero) .home-daily{grid-template-columns:1fr;gap:10px;margin-bottom:16px}
  #homeCourses .library-page .course-grid:not(.is-list){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  #homeCourses .library-page .course-card-button .course-cover{height:76px}
