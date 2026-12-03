@@ -2830,6 +2830,20 @@ html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) .library-click-ripple
 html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) .library-resource{animation:none!important;transition:none!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){.psb-library .psb-category-icon,.psb-library .psb-category-action b,.pm-material-group .docicon,.library-resource-icon{transition:none!important;translate:none!important}}
 </style>
+<style id="pm-learning-motion-css">
+/* Motion 10 — aprendizagem ativa: somente apresentação visual. */
+html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) #main :is(.qopt,.ge-option,.pc2-option,.co-choice,.as-choice){transition:background-color 140ms,border-color 140ms,box-shadow 140ms}
+#main :is(.qopt,.ge-option,.pc2-option):focus-within{outline:2px solid var(--blue,var(--accent));outline-offset:2px}
+#main :is(.as-choice,.co-choice,.as-flash-tile,.as-card,.co-flash,.co-day-flip,.sd-answer-summary,.sd-guide-summary):focus-visible{outline:2px solid var(--blue,var(--accent));outline-offset:3px}
+#main .as-card-inner{transition:none!important;transform:none!important;transform-style:flat}
+#main .as-card .as-face{transform:none!important;backface-visibility:visible}
+#main .as-card .as-face[aria-hidden="true"]{visibility:hidden;pointer-events:none}
+#main .as-card .as-face[aria-hidden="false"]{visibility:visible}
+html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) #main :is(.sd-answer-summary-icon,.sd-arrow){transition:rotate 160ms}
+html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) #main :is(.progressline>div,.as-flash-meter>span,.as-step-track>i,.review-mini-track>span,.co-progress-track>span,.co-day-progress-track>span){transition:width 220ms cubic-bezier(.2,.8,.2,1)}
+html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #main :is(.qopt,.ge-option,.pc2-option,.co-choice,.as-choice,.as-card-inner,.as-face,.as-flash-tile,.as-flash-meter>span,.as-step-track>i,.review-mini-track>span,.progressline>div,.vr-expand-shell,.vr-expand-clip,.vr-event,.vr-card,.co-progress-track>span,.co-day-progress-track>span){animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){#main :is(.qopt,.ge-option,.pc2-option,.co-choice,.as-choice,.as-card-inner,.as-face,.as-flash-tile,.as-flash-meter>span,.as-step-track>i,.review-mini-track>span,.progressline>div,.vr-expand-shell,.vr-expand-clip,.vr-event,.vr-card,.co-progress-track>span,.co-day-progress-track>span){animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <section id="staticFallback" class="static-fallback" aria-label="Central de Estudos — modo de leitura compatível com celular">
@@ -9328,6 +9342,60 @@ window.addEventListener('uentzoul:route',queue);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else queue()});
 main.addEventListener('pointerdown',e=>{if(e.target.closest('.psb-book-button,.psb-category,.doc-full-link,.library-resource-main'))stop()},{passive:true});
 window.PsicoLibraryMotion=Object.freeze({refresh:queue,cancel:stop});queue();
+})();
+</script>
+<script id="pm-learning-motion-js">
+/* Motion 10 — Q2/R2/D2, F2/S2, E2, RV2, CN2. No evaluation logic. */
+(function(){
+'use strict';
+const main=document.getElementById('main'),root=document.documentElement;if(!main||window.PsicoLearningMotion)return;
+const mobile=matchMedia('(max-width:760px)'),motion=()=>window.PsicoMotion,animations=new Set();
+const active=()=>motion()?.enabled?.()===true&&!document.hidden;
+const selector='.quizbox,.ge-question,.pc2-exam-question,.as-shell,.sd-root,.review-section,.vr-card,.vr-month-detail,.concursos-shell,.examcard';
+let frame=0,lastRoute='',oldCard='',oldFeedback='',oldCase='',oldContest='',oldRevision='',oldResults=false,oldGuide=false;
+const stop=()=>{for(const a of animations)a.cancel();animations.clear()};
+function play(el,frames,duration=180,delay=0){
+ if(!el||!active()||!el.isConnected||!el.getClientRects().length)return;
+ const a=motion().animate(el,frames,{duration:mobile.matches?Math.min(duration,180):duration,delay:mobile.matches?0:delay});if(!a)return;animations.add(a);const done=()=>animations.delete(a);a.addEventListener('finish',done,{once:true});a.addEventListener('cancel',done,{once:true});
+}
+function reveal(el,delay=0){play(el,[{opacity:.72,translate:'0 '+(mobile.matches?2:4)+'px'},{opacity:1,translate:'0 0'}],200,delay)}
+function revealMany(nodes,limit=5){[...nodes].slice(0,limit).forEach((el,i)=>reveal(el,Math.min(i,4)*25))}
+function routeKey(){const r=window.uentzoulCurrentRoute?.()||{};return [r.page,r.semester,r.subject,r.subjectArea].join('|')}
+function refresh(){
+ frame=0;const route=routeKey(),changed=route!==lastRoute;
+ if(changed){stop();lastRoute=route;oldCard=oldFeedback=oldCase=oldContest=oldRevision='';oldResults=oldGuide=false}
+ const cards=main.querySelectorAll('.quizbox,.ge-question,.pc2-exam-question'),results=main.querySelectorAll('.resultstat,.ge-score,.quizbox .review,.ge-feedback,.pc2-exam-question .pc2-feedback');
+ const result=results.length>0;
+ if(changed){revealMany(cards,4);revealMany(main.querySelectorAll('.examcard'),5)}
+ if(result&&!oldResults){revealMany(results,6)}
+ oldResults=result;
+ const flash=main.querySelector('.as-card'),nav=main.querySelector('.as-flash-nav span');
+ const key=flash?(nav?.textContent||'')+'|'+flash.classList.contains('is-flipped'):'';
+ if(key&&key!==oldCard){reveal(flash.querySelector('.as-face[aria-hidden="false"]'));if(flash.classList.contains('is-flipped'))revealMany(main.querySelectorAll('.as-actions button'),3)}
+ if(changed&&!flash)revealMany(main.querySelectorAll('.as-flash-tile'),8);
+ oldCard=key;
+ const caseStep=main.querySelector('.as-case-step>span'),caseKey=caseStep?.textContent||'';
+ if(caseKey&&caseKey!==oldCase)reveal(main.querySelector('.as-situation'));oldCase=caseKey;
+ const feedback=main.querySelector('.as-feedback,.as-complete'),feedbackKey=feedback?(caseKey+'|'+feedback.className):'';
+ if(feedbackKey&&feedbackKey!==oldFeedback)reveal(feedback);oldFeedback=feedbackKey;
+ const guide=!!main.querySelector('.sd-root');if(guide&&!oldGuide)reveal(main.querySelector('.sd-header'));oldGuide=guide;
+ const rev=main.querySelector('.vr-card,.vr-month-detail'),revisionKey=rev?(rev.querySelector('.vr-card-title,.vr-month-detail-head')?.textContent||rev.className):'';
+ if(revisionKey&&revisionKey!==oldRevision)reveal(rev);oldRevision=revisionKey;
+ if(changed)revealMany(main.querySelectorAll('.review-section .topicunit'),6);
+ const contest=main.querySelector('.concursos-shell');
+ if(contest){const question=contest.querySelector('.co-question'),flash=contest.querySelector('.co-flash'),counter=contest.querySelector('.co-question .co-pill'),stage=contest.querySelector('.co-day-stage-head'),feedback=contest.querySelector('.co-question .co-feedback');
+ const k=[counter?.textContent,stage?.textContent,flash?.textContent,!!feedback].join('|');
+ if(k!==oldContest){reveal(feedback||flash||question||stage);oldContest=k}
+ }else oldContest='';
+}
+function queue(){if(!frame)frame=requestAnimationFrame(refresh)}
+new MutationObserver(records=>{if(records.some(r=>r.target===main||r.target.nodeType===1&&r.target.matches?.('.as-shell,.concursos-shell,.co-question,.co-day-stage,.vr-story-preview,.vr-expand-clip,.ge-questions,.pc2-exam-questions')||[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.(selector)||n.querySelector?.(selector)))))queue()}).observe(main,{childList:true,subtree:true});
+main.addEventListener('change',e=>{const input=e.target;if(input.matches('input[type="radio"]:checked')&&input.closest('.qopt,.ge-option,.pc2-option')){const option=input.closest('.qopt,.ge-option,.pc2-option');play(option,[{opacity:.82},{opacity:1}],140);queue()}});
+main.addEventListener('toggle',e=>{const d=e.target;if(d.open&&d.matches('.sd-answer-toggle,.sd-more,.sd-guide'))reveal(d.querySelector(':scope > .sd-answer-content,:scope > .sd-extra-explanation,:scope > .sd-guide-body'));},true);
+main.addEventListener('click',e=>{const b=e.target.closest('[data-active-action],[data-co],.vr-month,.vr-event');if(b)queue()},{passive:true});
+new MutationObserver(()=>{if(!active())stop();queue()}).observe(root,{attributes:true,attributeFilter:['data-ps-motion','data-pm-route']});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else queue()});
+window.addEventListener('uentzoul:route',queue);window.PsicoLearningMotion=Object.freeze({refresh:queue,cancel:stop});queue();
 })();
 </script>
 </body></html>
