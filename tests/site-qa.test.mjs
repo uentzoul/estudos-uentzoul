@@ -1400,6 +1400,18 @@ test('Início usa períodos originais, sem juntar aulas consecutivas, e abre cap
  assert.match(third,/class="home-day-panel home-schedule"/);
  assert.match(third,/class="home-day-panel home-reading"/);
  assert.equal(dailyCtx.homeRenderedDate,'2026-12-01');
+ assert.match(third,/data-home-preview="false"/);
+ assert.doesNotMatch(third,/Simulação administrativa|Ética profissional na Psicologia|home-class-block/);
+ Object.assign(dailyCtx,{window:{uentzoulAdminConfig:{isAdmin:()=>true}},homeClassTimeline:ctx.calc,CLASS_PERIODS_2026_2:[{start:'14:00',end:'15:30'},{start:'15:45',end:'17:15'},{start:'17:30',end:'19:00'}],DB:{subjects:{etica:{name:'Ética e Legislação em Psicologia'},grupos2:{name:'Psicologia dos Grupos II'},psicopatologia:{name:'Concepções em Psicopatologia'}}},HOME_SHORT_SUBJECT:{},color:()=> '#123456'});
+ const preview=dailyCtx.daily();
+ assert.match(preview,/data-home-preview="true"/);
+ assert.equal((preview.match(/class="home-class-block"/g)||[]).length,3);
+ assert.match(preview,/Ética profissional na Psicologia/);
+ assert.match(preview,/Simulação administrativa/);
+ dailyCtx.window.uentzoulAdminConfig.isAdmin=()=>false;
+ assert.doesNotMatch(dailyCtx.daily(),/Simulação administrativa|Ética profissional na Psicologia|home-class-block/);
+ dailyCtx.window.uentzoulAdminConfig.isAdmin=()=>true;
+ for(const semester of ['2026/1','2026/2']){dailyCtx.semester=semester;assert.equal(dailyCtx.daily(),'');}
 
  assert.doesNotMatch(html,/<div class="hero-status"><span>Progresso do semestre/);
  const home=html.slice(html.indexOf('function renderHome(){'),html.indexOf('const DIFFICULTY_STEPS='));
