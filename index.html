@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="dark">
 <head>
+<script>try{const m=location.hash.match(/^#psico-share=([0-9a-f-]{36})$/i);if(m){sessionStorage.setItem('psico_pending_shared_link',m[1]);history.replaceState(null,'',location.pathname+location.search);}}catch(_){}</script>
 <script src="chat-e2ee.js?v=20261201-e2ee-2"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -5453,7 +5454,7 @@ function render(){
    const frame=document.createElement('iframe');
    frame.id='psicoWorkspaceFrame';frame.title='Meu Espaço · Docs, Apresentações, Caderno e Concentração';frame.allow='fullscreen';frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='same-origin';
    frame.addEventListener('load',()=>{try{const d=frame.contentDocument;if(d?.getElementById('app')?.childElementCount&&d.documentElement.dataset.theme===document.documentElement.dataset.theme)frame.dataset.workspaceReady='true';else if(d?.readyState==='complete'&&!d?.getElementById('app'))frame.dataset.workspaceReady='true'}catch(_){frame.dataset.workspaceReady='true'}});
-   frame.src='./meu-espaco.html?v=20261202-whiteboard2';$('main').replaceChildren(frame);
+   frame.src='./meu-espaco.html?v=20261203-notificacoes-v1';$('main').replaceChildren(frame);
   }
   return;
  }
@@ -9208,7 +9209,8 @@ window.addEventListener('message',function(event){
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <script id="pm-tutorial-script" src="spotlight-tour.js?v=20261203-meu-espaco" defer></script>
 <script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261201-fullview2" defer></script><script src="podcast-studio.js?v=20261203-motion09" defer></script>
-<script src="site-version.js?v=20261203-default-forma2"></script>
+<script src="site-version.js?v=20261203-notificacoes-v1"></script>
+<script src="psico-notifications.js?v=20261203-v1" defer></script>
 <script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261202-picker-v3" defer></script>
 
 <script>
