@@ -396,14 +396,20 @@ try{
  assert.equal(await f.locator('#nbTools').isVisible(),true,'Outra disciplina ainda vazia começa em Editar');
  await f.locator('#nbEditToggle').click();
  assert.equal(await f.locator('#nbTools').isVisible(),false);
- await f.locator('#nbRoot').evaluate(()=>history.back());
+ const beforeBack=await f.locator('#nbRoot').evaluate(()=>history.length);
+ await page.goBack({waitUntil:'commit'}).catch(()=>{});
  await f.locator('#nbShelf').waitFor({state:'visible'});
  assert.equal(await page.locator('#nbQaFrame').count(),1,'Voltar do navegador não remove o iframe');
+ await page.goForward({waitUntil:'commit'}).catch(()=>{});
+ await f.locator('#nbWorkspace').waitFor({state:'visible'});
+ assert.equal(await f.locator('#nbRoot').evaluate(()=>history.length),beforeBack,'Avançar não cria outra entrada');
+ await page.goBack({waitUntil:'commit'}).catch(()=>{});
+ await f.locator('#nbShelf').waitFor({state:'visible'});
  await f.locator('[data-nb-shelf-book="materia-avaliacao"]').click();
  await f.locator('#nbSheet').waitFor({state:'visible'});
  assert.equal(await f.locator('#nbTools').isVisible(),true,'Avaliação, vazia, abre em edição');
- await f.locator('#nbEditToggle').click();
- assert.equal(await f.locator('#nbTools').isVisible(),false,'Leitura antecede Voltar à estante');
+ // Deve voltar diretamente à estante mesmo quando o caderno está em edição.
+ assert.equal(await f.locator('#nbTools').isVisible(),true);
  const blockedSideBack=await f.locator('#nbSheet').evaluate(el=>{
   const ev=new MouseEvent('mousedown',{button:3,bubbles:true,cancelable:true,view:window});
   el.dispatchEvent(ev);return ev.defaultPrevented;

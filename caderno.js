@@ -334,7 +334,7 @@ function openShelfBook(bookId,button,record=true){
  const update=()=>{
   if(record&&shelfOpen){try{history.pushState({psicomoodleCaderno:'book',bookId},'','#caderno-livro')}catch(_){}}
   shelfOpen=false;editEnabled=false;data.mode='none';
-  switchBook(bookId);
+  switchBook(bookId,true);
   // Cadernos sem nenhuma anotação, data, desenho ou post-it abrem prontos para editar.
   // Um caderno que já foi usado continua iniciando em somente leitura.
   editEnabled=!activeBook().pages.some(hasPageContent);
@@ -1868,7 +1868,11 @@ function switchBook(bookId,fromHistory=false){
  if(!shelfOpen){editEnabled=false;data.mode='none';syncNotebookUI();}
  save();closeDrawer();
  if(!fromHistory){
-  try{history.pushState({uentzoulNotebook:'book',bookId},'', '#caderno='+encodeURIComponent(bookId));}catch(_){}
+  // Trocar de disciplina dentro do editor não cria mais uma entrada intermediária.
+  try{
+   if(history.state?.psicomoodleCaderno==='book')history.replaceState({psicomoodleCaderno:'book',bookId},'','#caderno-livro');
+   else if(!shelfOpen)history.pushState({psicomoodleCaderno:'book',bookId},'','#caderno-livro');
+  }catch(_){}
  }
 }
 function renderDrawer(){
@@ -2029,25 +2033,21 @@ function returnWorkspace(){
  return false;
 }
 function backToBooks(){
+ if(editing)saveEditor(false);
+ persistNow();
  if(history.state?.psicomoodleCaderno==='book'){history.back();return;}
  showShelf();
 }
 function navigateBackInside(){
  if(shelfOpen){returnWorkspace();return;}
- if(galleryOpen){hideGallery();return}
- if(editEnabled){setEditEnabled(false);return}
- if(data.page>0){
-  if(data.layout==='book'&&data.page%2===1)goRailPage(data.page-1);
-  else flip(-1);
-  return;
- }
+ // Voltar é navegação, não mudança de folha nem encerramento da edição.
  backToBooks();
 }
 // Uma entrada real por livro aberto; a estante não aprisiona o histórico.
 window.addEventListener('popstate',event=>{
  if(event.state?.psicomoodleCaderno==='book'&&event.state.bookId){
-  openShelfBook(event.state.bookId,null,false);
- }else if(!shelfOpen)showShelf(false);
+  if(shelfOpen||data.bookId!==event.state.bookId)openShelfBook(event.state.bookId,null,false);
+ }else if(!shelfOpen){showShelf(false);persistNow();}
 });
 try{history.replaceState({psicomoodleCaderno:'shelf'},'',location.pathname+location.search)}catch(_){}
 let lastHardwareBack=0;

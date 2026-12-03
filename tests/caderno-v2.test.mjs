@@ -807,3 +807,15 @@ test('Notas editadas depois da revisão voltam à fila sem perder o texto',()=>{
  assert.match(script,/delete target\.grammarReviewVersion/);
  assert.match(script,/grammarReviewVersion!==GRAMMAR_REVIEW_VERSION/);
 });
+
+test('Histórico do caderno tem uma única entrada por abertura e Voltar não encerra apenas a edição',()=>{
+ const open=script.slice(script.indexOf('function openShelfBook('),script.indexOf('function persistNow('));
+ assert.match(open,/switchBook\(bookId,true\)/);
+ assert.equal((open.match(/history\.pushState/g)||[]).length,1);
+ assert.doesNotMatch(script,/history\.pushState\(\{uentzoulNotebook:/);
+ const back=script.slice(script.indexOf('function navigateBackInside()'),script.indexOf('// Uma entrada real por livro aberto'));
+ assert.match(back,/backToBooks\(\)/);
+ assert.doesNotMatch(back,/setEditEnabled|goRailPage|flip\(-1\)/);
+ const exit=script.slice(script.indexOf('function backToBooks()'),script.indexOf('function navigateBackInside()'));
+ assert.match(exit,/persistNow\(\)/);
+});

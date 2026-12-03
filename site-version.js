@@ -294,7 +294,7 @@ setTimeout(check,15000);
   }
   return semesters.includes(value)?value:'2026/2';
  }
- const notebookUrl=()=>('./caderno.html?v=20261202-notebook-menu-hidden&semester='+
+ const notebookUrl=()=>('./caderno.html?v=20261203-back-history&semester='+
    encodeURIComponent(selectedSemester()));
  function addStyles(){
   if(document.getElementById(STYLE_ID))return;
