@@ -51,3 +51,6 @@ html[data-pm-route="workspace"] #main{min-height:100dvh}
 html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #siteSidebar,html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) .pm-mobile-backdrop{transition-duration:0ms!important}
 html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #siteSidebar .semester-dropdown{animation:none!important}
 @media(prefers-reduced-motion:reduce){#siteSidebar,#siteSidebar *,.pm-mobile-backdrop{transition-duration:0ms!important;animation-duration:0ms!important}.pm-route-ghost{display:none!important}}
+
+/* Home: hide the desktop-only clock marker on the mobile vertical schedule. */
+@media (max-width:760px){.home-time-plot .pm-home-now{display:none!important}}
