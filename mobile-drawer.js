@@ -122,7 +122,8 @@
    const body=document.body;
    const remaining=Math.abs(to-from);
    // Menos distância = desaceleração curta; arrastes longos terminam sem trancos.
-   const ms=Math.round(165+140*remaining);
+   const ms=window.PsicoMotion&&!window.PsicoMotion.enabled()?0:Math.round(165+140*remaining);
+   if(ms===0){clearDrag();clearSettle();body.style.removeProperty('--pm-drawer-duration');return;}
    body.style.setProperty('--pm-drawer-duration',ms+'ms');
    body.classList.remove('pm-mobile-menu-dragging');
    body.classList.add('pm-mobile-menu-settling');
@@ -161,12 +162,14 @@
    if(gesture)cancelDrag();
    // O tutorial é totalmente modal; nenhum gesto da página deve alcançá-lo.
    if(document.documentElement.classList.contains('pm-tour-running'))return;
-   // Não interrompe uma animação de assentamento que ainda está terminando.
-   if(document.body.classList.contains('pm-mobile-menu-settling'))return;
+   // Um novo gesto pode interromper o assentamento anterior.
+   if(document.body.classList.contains('pm-mobile-menu-settling')){clearSettle();document.body.style.removeProperty('--pm-drawer-duration');}
    if(!media.matches||event.touches.length!==1||modalVisible())return;
    const t=event.touches[0],target=event.target;
    if(horizontalScroller(target))return;
-   if(target?.closest?.('input,textarea,select,[contenteditable="true"],[role="slider"]'))return;
+   if(target?.closest?.('input,textarea,select,[contenteditable="true"],[role="slider"],canvas,iframe,[data-no-drawer-gesture]'))return;
+   // Reserva a borda extrema para o gesto nativo de voltar do navegador.
+   if(!opened&&(t.clientX<16||t.clientX>window.innerWidth-16))return;
    const start=opened?1:0;
    // Abre arrastando da esquerda para a direita a partir de qualquer
    // coordenada horizontal, inclusive cartões e área central da página.
