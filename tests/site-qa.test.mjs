@@ -1441,8 +1441,10 @@ test('PsicoTeca mantém simulados nas disciplinas e renomeia ferramentas',()=>{
  assert.ok(html.includes('data-action="subjectCreateExam"'));
  assert.ok(html.includes('geRenderList(k)'));
  const space=read('meu-espaco.html');
- assert.match(space,/>Docs</);
- assert.match(space,/>Apresentações</);
+ assert.match(space,/>PsicoDocs</);
+ assert.match(space,/ps-tool-brand-doc/);
+ assert.match(space,/>PsicoSlides</);
+ assert.match(space,/ps-tool-brand-deck/);
 });
 
 test('Meu Espaço é um lançador e cada editor tem uma biblioteca independente',()=>{
