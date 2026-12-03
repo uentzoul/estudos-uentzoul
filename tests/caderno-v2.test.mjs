@@ -819,3 +819,17 @@ test('Histórico do caderno tem uma única entrada por abertura e Voltar não en
  const exit=script.slice(script.indexOf('function backToBooks()'),script.indexOf('function navigateBackInside()'));
  assert.match(exit,/persistNow\(\)/);
 });
+
+test('Letra de forma 2 é padrão e somente uma escolha manual altera a preferência',()=>{
+ assert.match(script,/const NOTEBOOK_DEFAULT_FONT='cursive'/);
+ assert.match(script,/font:NOTEBOOK_DEFAULT_FONT,fontPreference:NOTEBOOK_DEFAULT_FONT/);
+ assert.match(script,/data.fontPreference=notebookFont\(stored.fontPreference\)/);
+ assert.match(script,/data.fontPreference=action;data.font=action/);
+ assert.match(script,/data.font=notebookFont\(existing.font\)/);
+ assert.match(script,/else \{data.font=notebookFont\(data.fontPreference\);editing.inkMap/);
+ assert.match(script,/function closeEditor\(\)\{editing=null;previewText='';data.font=notebookFont\(data.fontPreference\)/);
+ const helper=script.slice(script.indexOf("const NOTEBOOK_DEFAULT_FONT="),script.indexOf("const defaults="));
+ const get=new Function(helper+';return notebookFont')();
+ assert.equal(get(undefined),'cursive');assert.equal(get('invalid'),'cursive');
+ assert.equal(get('print'),'print');assert.equal(get('joined'),'joined');
+});

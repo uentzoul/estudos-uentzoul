@@ -461,6 +461,12 @@ try{
  await bf.locator('[data-nb-menu-toggle="fonts"]').click();
  const fontOptions=await bf.locator('#nbMenuFonts .nb-format-option').allTextContents();
  assert.deepEqual(fontOptions,['Letra de forma 1','Letra de forma 2','Letra cursiva']);
+ assert.equal(await bf.locator('[data-nb-action="cursive"]').getAttribute('aria-pressed'),'true','Letra de forma 2 deve iniciar selecionada');
+ await bf.locator('[data-nb-action="joined"]').click();
+ assert.equal(await bf.locator('[data-nb-action="joined"]').getAttribute('aria-pressed'),'true','Usuário pode trocar para cursiva');
+ if(!await bf.locator('#nbMenuFonts').isVisible())await bf.locator('[data-nb-menu-toggle="fonts"]').click();
+ await bf.locator('[data-nb-action="cursive"]').click();
+ if(!await bf.locator('#nbMenuFonts').isVisible())await bf.locator('[data-nb-menu-toggle="fonts"]').click();
  await bf.locator('[data-nb-menu-toggle="fonts"]').click();
  // A seta anterior não pode abrir a biblioteca quando já se está na primeira folha.
  await bf.locator('.nb-page-control [data-nb-action="prev"]').click();

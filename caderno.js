@@ -111,7 +111,9 @@ const ACTIONS=[
 ];
 const emptyPage=()=>({title:'',date:'',notes:[],strokes:[],stickies:[]});
 const newBook=(name='Meu caderno')=>({id:'book-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),name,pages:[]});
-const defaults=()=>({books:initialBooks(),bookId:SUBJECT_BOOKS[0].id,page:0,mode:'none',font:'print',ink:'blue',size:1,align:'left',listStyle:'none',layout:'single',smooth:false,zoom:.88,shortcuts:{},stickyTone:'yellow',eraserMode:'parts',eraserRadius:14});
+const NOTEBOOK_DEFAULT_FONT='cursive'; // Letra de forma 2.
+const notebookFont=value=>['print','cursive','joined'].includes(value)?value:NOTEBOOK_DEFAULT_FONT;
+const defaults=()=>({books:initialBooks(),bookId:SUBJECT_BOOKS[0].id,page:0,mode:'none',font:NOTEBOOK_DEFAULT_FONT,fontPreference:NOTEBOOK_DEFAULT_FONT,ink:'blue',size:1,align:'left',listStyle:'none',layout:'single',smooth:false,zoom:.88,shortcuts:{},stickyTone:'yellow',eraserMode:'parts',eraserRadius:14});
 const hasPageContent=p=>!!(String(p?.date||'').trim()||p?.notes?.some(n=>String(n.text||'').trim())||p?.strokes?.some(s=>s.points?.length)||p?.stickies?.length);
 const cleanPage=p=>({title:String(p?.title||'').slice(0,100),date:String(p?.date||'').slice(0,16),
  notes:Array.isArray(p?.notes)?p.notes.slice(0,140).map(n=>{const {original,...corrected}=n;corrected.pending=false;return corrected;}):[],strokes:Array.isArray(p?.strokes)?p.strokes.slice(0,500):[],
@@ -135,7 +137,8 @@ if(stored&&typeof stored==='object'){
   data.size=1; // O editor permite somente a altura de uma pauta.
   if(!MODES.includes(data.mode))data.mode='none';
   if(!COLORS[data.ink])data.ink='blue';
-  if(!['print','cursive','joined'].includes(data.font))data.font='print';
+  data.fontPreference=notebookFont(stored.fontPreference); // Estado antigo não distinguia escolha manual de fonte padrão.
+  data.font=data.fontPreference;
    if(!['left','center','right','justify'].includes(data.align))data.align='left';
   if(!['none','bullets','numbered'].includes(data.listStyle))data.listStyle='none';
   if(!data.shortcuts||typeof data.shortcuts!=='object')data.shortcuts={};
@@ -155,7 +158,7 @@ if(!stored?.curriculumSeeded){
   }catch(_){backedUp=false}
  }
  if(backedUp){
-  const settings={font:data.font,ink:data.ink,size:data.size,zoom:data.zoom,
+  const settings={font:data.fontPreference,fontPreference:data.fontPreference,ink:data.ink,size:data.size,zoom:data.zoom,
    layout:data.layout,shortcuts:data.shortcuts,smooth:data.smooth};
   data={...defaults(),...settings,curriculumSeeded:true};
   try{localStorage.setItem(STORE,JSON.stringify(data))}catch(_){}
@@ -196,7 +199,11 @@ function serializable(){
  return {...data,pages:undefined};
 }
 function restoreState(serialized){
- data={...defaults(),...JSON.parse(serialized)};
+ const previousPreference=notebookFont(data.fontPreference);
+ const saved=JSON.parse(serialized);
+ data={...defaults(),...saved};
+ data.fontPreference=notebookFont(saved.fontPreference??previousPreference);
+ data.font=data.fontPreference;
  if(!Array.isArray(data.books)||!data.books.length)data.books=defaults().books;
  if(!data.books.some(b=>b.id===data.bookId))data.bookId=data.books[0].id;
  data.pages=activeBook().pages;pendingPage=emptyPage();
@@ -822,10 +829,10 @@ function beginEdit(line,caret='end'){
  editing={line:existing?Number(existing.line):line,id:existing?.id||null,
   draft:existing?.text||(data.listStyle!=='none'?listMarker(data.listStyle,line):'')};
  if(existing){
-  data.font=existing.font;data.align=existing.align||'left';
+  data.font=notebookFont(existing.font);data.align=existing.align||'left';
   editing.inkMap=inkMapFor(editing.draft,existing.ink,existing.inkRuns);
   data.ink=editing.inkMap.at(-1)||existing.ink||data.ink;
- }else editing.inkMap=inkMapFor(editing.draft,data.ink);
+ }else {data.font=notebookFont(data.fontPreference);editing.inkMap=inkMapFor(editing.draft,data.ink);}
  previewText=editing.draft;
  refreshTools();renderNotes();editorMarkup(caret);focusLine(editing.line);
 }
@@ -867,7 +874,7 @@ function toggleList(style){
  data.listStyle=next;refreshTools();save();
  status(next==='none'?'Lista desativada.':next==='bullets'?'Lista com marcadores ativada.':'Lista numerada ativada.','success');
 }
-function closeEditor(){editing=null;previewText='';renderNotes();editorMarkup();}
+function closeEditor(){editing=null;previewText='';data.font=notebookFont(data.fontPreference);refreshTools();renderNotes();editorMarkup();}
 function occupiedSpan(note){
  const size=clamp(Number(note.size)||1,1,3);
  // Mede exatamente o fluxo usado na folha: a IA pode mudar palavras, mas nunca o passo da pauta.
@@ -1861,7 +1868,7 @@ function advanceLine(to){
 function switchBook(bookId,fromHistory=false){
  if(!data.books.some(b=>b.id===bookId))return;
  if(editing)saveEditor(false);
- checkpoint();data.bookId=bookId;data.pages=activeBook().pages;data.page=0;
+ checkpoint();data.bookId=bookId;data.pages=activeBook().pages;data.page=0;data.font=notebookFont(data.fontPreference);
  setPan(0,0);
  pendingPage=emptyPage();selected=null;galleryOffset=0;
  renderPage();renderDrawer();renderPageRail();if(galleryOpen)renderGallery();
@@ -2549,7 +2556,7 @@ function act(action){
  }
  switch(action){
  case 'print':case 'cursive':case 'joined':
-  data.font=action;refreshTools();renderNotes();
+  data.fontPreference=action;data.font=action;refreshTools();renderNotes();
   const fontInput=$('nbEditorText');
   if(editing&&fontInput){
    fontInput.classList.remove('print','cursive','joined');fontInput.classList.add(action);
