@@ -1,0 +1,46 @@
+/* Motion 02 — navigation, additive and scoped to existing controls. */
+#siteSidebar :is(#nav,#subjectNav){position:relative;isolation:isolate}
+#siteSidebar :is(#nav,#subjectNav).pm-nav-track::before{content:"";position:absolute;pointer-events:none;z-index:-1;left:0;top:0;width:var(--pm-nav-w,0px);height:var(--pm-nav-h,0px);transform:translate(var(--pm-nav-x,0px),var(--pm-nav-y,0px));border-radius:10px;background:linear-gradient(100deg,#ebe9ff,#f3f0ff);box-shadow:inset 0 0 0 1px #e1dcf8;transition:transform var(--pm-tab,240ms) cubic-bezier(.2,.8,.2,1),width var(--pm-tab,240ms),height var(--pm-tab,240ms);opacity:1}
+html[data-theme="dark"] #siteSidebar :is(#nav,#subjectNav).pm-nav-track::before{background:linear-gradient(110deg,#43365e,#362d53);box-shadow:inset 0 0 0 1px #68568d}
+html #siteSidebar :is(#nav,#subjectNav).pm-nav-track>.sidebtn.active:not(:disabled){background:transparent!important;box-shadow:none!important;border-color:transparent!important;transform:none!important}
+html #siteSidebar :is(#nav,#subjectNav).pm-nav-track>.sidebtn.active:not(:disabled)::before{opacity:0}
+#siteSidebar :is(#nav,#subjectNav).pm-nav-instant::before{transition:none!important}
+#siteSidebar #nav .sidebtn>svg{transition:transform var(--pm-icon,180ms) cubic-bezier(.2,.8,.2,1);transform-origin:center}
+html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) #siteSidebar #nav .sidebtn:active:not(:disabled)>svg{transform:scale(.93)}
+@media(hover:hover) and (pointer:fine){
+html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) #siteSidebar #nav .sidebtn:hover:not(:disabled)>svg{transform:translateY(-2px)}
+html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) #siteSidebar #nav #navSettings:hover>svg{transform:rotate(22deg)}
+html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) #siteSidebar #nav #navBookLibraryAdmin:hover>svg{transform:perspective(60px) rotateY(-15deg)}
+html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) #siteSidebar #nav [data-page="messages"]:hover:not(:disabled)>svg{transform:scale(1.1)}
+}
+#pmNavCollapse{display:none}
+@media(min-width:761px){
+#pmNavCollapse{display:flex;flex:none;align-items:center;justify-content:center;align-self:flex-end;width:34px;height:32px;margin:0 3px 7px;padding:5px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+#pmNavCollapse svg{width:18px;height:18px;transition:transform var(--pm-icon,180ms)}
+#siteSidebar{transition:width var(--pm-panel,280ms) cubic-bezier(.2,.8,.2,1),flex-basis var(--pm-panel,280ms) cubic-bezier(.2,.8,.2,1)}
+html[data-pm-left-collapsed="true"] #siteSidebar{width:70px!important;flex-basis:70px!important;min-width:70px!important;padding-left:8px!important;padding-right:8px!important}
+html[data-pm-left-collapsed="true"] #pmNavCollapse{align-self:center;margin-left:auto;margin-right:auto}
+html[data-pm-left-collapsed="true"] #pmNavCollapse svg{transform:rotate(180deg)}
+html[data-pm-left-collapsed="true"] #siteSidebar .logo{justify-content:center;padding:0;gap:0}
+html[data-pm-left-collapsed="true"] #siteSidebar :is(.brand,.semester-current-copy,.semester-chevron,.theme-toggle-text,.nav-label,.agenda-availability-note,.nb-preview-label,.nav-upcoming-tip,.sidebar-report-button>span){display:none!important}
+html[data-pm-left-collapsed="true"] #siteSidebar :is(.sidebtn,.sidebar-theme-toggle,.sidebar-report-button,.semester-current){font-size:0!important;justify-content:center!important;gap:0!important;padding:8px!important;min-width:0!important;overflow:hidden;text-align:center;white-space:nowrap}
+html[data-pm-left-collapsed="true"] #siteSidebar .sidebtn>i{font-size:15px!important;margin:0!important;width:auto!important}
+html[data-pm-left-collapsed="true"] #siteSidebar .sidebar-theme-toggle{font-size:19px!important}
+html[data-pm-left-collapsed="true"] #siteSidebar .navlbl{font-size:0!important;border-top:1px solid var(--line);margin:12px 5px 7px!important}
+html[data-pm-left-collapsed="true"] #siteSidebar #semesterDropdown{position:static!important;width:100%;padding:2px}
+html[data-pm-left-collapsed="true"] #siteSidebar .semester-option{white-space:normal!important;overflow-wrap:anywhere;font-size:10px!important;padding:5px 2px!important}
+html[data-pm-left-collapsed="true"] #siteSidebar .semester-option-check{display:none}
+html[data-pm-left-collapsed="true"] #siteSidebar .dm-nav-badge:not([hidden]){font-size:9px!important;position:absolute;right:1px;top:1px}
+}
+#siteSidebar .semester-dropdown:not([hidden]) .semester-option{animation:pm-nav-submenu var(--pm-menu,200ms) cubic-bezier(.2,.8,.2,1) both}
+#siteSidebar .semester-option:nth-child(2){animation-delay:calc(var(--pm-menu,200ms)*.12)}
+#siteSidebar .semester-option:nth-child(3){animation-delay:calc(var(--pm-menu,200ms)*.24)}
+@keyframes pm-nav-submenu{from{opacity:.6;translate:0 -4px}to{opacity:1;translate:0 0}}
+html{background-color:var(--bg,#111322)}
+html[data-theme="light"]{background-color:var(--bg,#f8f7fa)}
+#main{min-width:0}
+html[data-pm-route="workspace"] #main{min-height:100dvh}
+.pm-route-ghost{position:fixed;z-index:80;pointer-events:none;border-radius:12px;transform-origin:top left;box-sizing:border-box;will-change:transform,opacity}
+html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #siteSidebar,html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) .pm-mobile-backdrop{transition-duration:0ms!important}
+html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #siteSidebar .semester-dropdown{animation:none!important}
+@media(prefers-reduced-motion:reduce){#siteSidebar,#siteSidebar *,.pm-mobile-backdrop{transition-duration:0ms!important;animation-duration:0ms!important}.pm-route-ghost{display:none!important}}
