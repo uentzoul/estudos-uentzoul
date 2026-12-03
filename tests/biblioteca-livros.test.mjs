@@ -76,7 +76,8 @@ function harness(){
 test('Membros com vínculo acadêmico consultam livros; audiobooks ficam bloqueados e o envio continua administrativo',()=>{
  const h=harness();
  let s=h.w.PSICO_BOOK_LIBRARY.render();
- assert.match(s,/Acesso acadêmico necessário/);
+ assert.match(s,/Vincule seu e-mail acadêmico da PUCRS/);
+ assert.match(s,/não é necessário entrar com Outlook/);
  assert.match(s,/data-account-action="link-azure"/);
  assert.doesNotMatch(s,/Biblioteca de livros|data-psb-tab="upload"/);
  assert.equal(h.stats(),0);
@@ -288,8 +289,10 @@ test('Sumário clicável é criado automaticamente por livro e respeita páginas
  test('Visitante sem conta recebe convite de vínculo acadêmico sem desbloquear livros, audiobooks ou envio',()=>{
  const h=harness();h.w.uentzoulAIAuth.user=()=>null;
  const view=h.w.PSICO_BOOK_LIBRARY.render();
- assert.match(view,/Acesso acadêmico necessário/);
- assert.match(view,/data-account-action="oauth-azure"/);
+ assert.match(view,/Vincule seu e-mail acadêmico da PUCRS/);
+ assert.match(view,/não é necessário entrar com Outlook/);
+ assert.match(view,/data-account-action="open"/);
+ assert.match(view,/data-academic-connect/);
  assert.doesNotMatch(view,/Biblioteca de livros|psb-category-audio/);
  assert.doesNotMatch(view,/data-psb-tab="upload"/);
  assert.equal(h.stats(),0);
