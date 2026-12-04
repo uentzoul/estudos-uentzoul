@@ -2156,8 +2156,10 @@ test('Biblioteca: leitor mobile ocupa a largura, controla páginas sem rolar a i
  assert.match(css,/#psbReader \.psb-pages\{[^}]*width:100%;max-width:none/);
  assert.match(css,/#psbReader\.psb-focused \.psb-pages\{padding:0\}/);
  assert.match(css,/#psbReader \.psb-focus-label\{display:inline!important\}/);
- assert.match(html,/biblioteca-livros\.js\?v=20261203-mobile-reader-v1/);
- assert.match(html,/biblioteca-livros\.css\?v=20261203-mobile-reader-v1/);
+ assert.match(html,/biblioteca-livros\.js\?v=[\w-]+/);
+ assert.match(html,/biblioteca-livros\.css\?v=[\w-]+/);
+ const publish=read('.github/workflows/pages.yml');
+ assert.ok(publish.includes('biblioteca-livros\\.js|biblioteca-livros\\.css'),'publicação versiona JS e CSS da biblioteca juntos');
 });
 
 
