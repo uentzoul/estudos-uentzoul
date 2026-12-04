@@ -5068,7 +5068,7 @@ function geExamCard(exam){
  const sent=ge.invites.filter(x=>x.exam_id===exam.id&&x.sender_id===geUser()?.id);
  return '<article class="ge-card" style="--accent:'+color(exam.subject)+'">'+
   '<div class="ge-card-head"><span class="pill">'+(mine?'Meu simulado':'Compartilhado comigo')+'</span><span class="ge-difficulty">'+(exam.difficulty==='dificil'?'Difícil':'Normal')+'</span></div>'+
-  '<h3>'+esc(geSubjectName(exam.subject))+'</h3><p>'+(exam.questions.every(q=>q.type==='essay')?exam.questions.length+' dissertativas':exam.questions.filter(q=>q.type==='choice').length+' objetivas'+(exam.questions.some(q=>q.type==='essay')?' e '+exam.questions.filter(q=>q.type==='essay').length+' dissertativas':''))+'</p><small>'+
+  '<h3>'+esc(String(exam.title||'').startsWith('Simulado de trabalho — ')?exam.title:geSubjectName(exam.subject))+'</h3><p>'+(exam.questions.every(q=>q.type==='essay')?exam.questions.length+' dissertativas':exam.questions.filter(q=>q.type==='choice').length+' objetivas'+(exam.questions.some(q=>q.type==='essay')?' e '+exam.questions.filter(q=>q.type==='essay').length+' dissertativas':''))+'</p><small>'+
   new Date(exam.created_at).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'})+
   '</small><div class="ge-card-foot"><span class="pill '+(submitted?'ok':'')+'">'+(submitted?'Entregue':'Não entregue')+'</span>'+
   '<button type="button" data-ge-open="'+esc(exam.id)+'">'+(submitted?'Rever':'Responder')+'</button></div>'+
@@ -5081,6 +5081,109 @@ function geExamCard(exam){
   (sent.length?'<p class="small">Convites enviados: '+sent.length+'.</p>':'')+'</div>':'')+
   '</article>';
 }
+
+/* Simulados de trabalhos: fontes locais da conta e arquivos próprios na nuvem. */
+const geWork={owner:null,scope:'',mode:'course',files:[],loading:false,loaded:false,error:'',doc:'',deck:'',title:'',direction:'',difficulty:'normal',count:10,essays:true};
+function geWorkScope(){
+ const owner=geUser()?.id||null,scope=semester+'|'+ge.subject;
+ if(geWork.owner!==owner||geWork.scope!==scope)Object.assign(geWork,{owner,scope,mode:'course',files:[],loading:false,loaded:false,error:'',doc:'',deck:'',title:'',direction:'',difficulty:'normal',count:10,essays:true});
+}
+function geWorkText(html){
+ const template=document.createElement('template');template.innerHTML=String(html||'');
+ template.content.querySelectorAll('script,style,iframe,object,svg').forEach(n=>n.remove());
+ template.content.querySelectorAll('br,p,div,li,h1,h2,h3,h4,tr').forEach(n=>n.append(document.createTextNode('\n')));
+ return (template.content.textContent||'').replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/\n{3,}/g,'\n\n').trim();
+}
+function geWorkSource(f){
+ if(f.kind==='doc')return geWorkText(f.html);
+ return (Array.isArray(f.slides)?f.slides:[]).map((slide,i)=>{
+  const body=(slide.objects||[]).filter(o=>o&&o.kind==='text'&&!o._placeholder).map(o=>geWorkText(o.html)).filter(Boolean).join('\n');
+  return body?'Slide '+(i+1)+':\n'+body:'';
+ }).filter(Boolean).join('\n\n');
+}
+async function geWorkLocal(uid){
+ const key='psicoteca_workspace_v1:'+uid,raw=localStorage.getItem(key);
+ if(raw!=='@psicoteca-workspace-indexeddb-v1')return JSON.parse(raw||'[]');
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('psicoteca-workspace-hd',1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('snapshots'))req.result.createObjectStore('snapshots')};
+  req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Armazenamento bloqueado'));
+  req.onsuccess=()=>{const db=req.result;const q=db.transaction('snapshots','readonly').objectStore('snapshots').get(key);q.onsuccess=()=>{db.close();try{resolve(JSON.parse(q.result||'[]'))}catch(e){reject(e)}};q.onerror=()=>{db.close();reject(q.error)}};
+ });
+}
+function geWorkFill(){
+ const root=document.getElementById('geWorkForm');if(!root)return;
+ for(const kind of ['deck','doc']){
+  const select=document.getElementById('geWork'+(kind==='deck'?'Deck':'Doc'));if(!select)continue;
+  const options=geWork.files.filter(f=>f.kind===kind);
+  select.innerHTML='<option value="">'+(geWork.loading?'Carregando arquivos…':options.length?'Nenhum selecionado':'Nenhum arquivo próprio com texto')+'</option>'+options.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.title||'Sem título')+'</option>').join('');
+  select.value=geWork[kind];select.disabled=ge.busy||geWork.loading;
+ }
+ const status=document.getElementById('geWorkStatus');if(status)status.textContent=geWork.loading?'Buscando seus arquivos…':geWork.error||(!geWork.files.length?'Crie um documento ou apresentação com texto no Meu Espaço.':'Selecione um ou ambos os arquivos.');
+ const generate=root.querySelector('[data-ge-work-create]');if(generate)generate.disabled=ge.busy||geWork.loading||!(geWork.doc||geWork.deck);
+}
+async function geWorkLoad(){
+ const uid=geWork.owner,scope=geWork.scope;if(!uid||geWork.loading||geWork.loaded||!geClient())return;
+ geWork.loading=true;geWorkFill();
+ const [local,cloud]=await Promise.allSettled([geWorkLocal(uid),geClient().from('psico_workspace_files').select('id,kind,title,payload,owner_id').eq('owner_id',uid).order('updated_at',{ascending:false}).limit(100)]);
+ if(geUser()?.id!==uid||geWork.owner!==uid||geWork.scope!==scope)return;
+ const files=new Map();
+ if(local.status==='fulfilled'&&Array.isArray(local.value))for(const f of local.value){if(f&&f.id&&!f._cloud&&!f._draft&&!f.sharedSource&&['doc','deck'].includes(f.kind))files.set(String(f.id),f)}
+ if(cloud.status==='fulfilled'&&!cloud.value.error)for(const f of cloud.value.data||[])if(f.owner_id===uid)files.set(String(f.id),{id:f.id,kind:f.kind,title:f.title,html:f.payload?.html,slides:f.payload?.slides});
+ geWork.files=[...files.values()].filter(f=>geWorkSource(f).length>=20);
+ geWork.error=local.status==='rejected'||cloud.status==='rejected'||cloud.value?.error?'Não foi possível consultar todos os arquivos. Os arquivos disponíveis aparecem abaixo.':'';
+ geWork.loaded=true;geWork.loading=false;geWorkFill();
+}
+function geWorkRender(){
+ if(!geWork.loaded&&!geWork.loading)queueMicrotask(geWorkLoad);else queueMicrotask(geWorkFill);
+ return '<section class="ge-generator" id="geWorkForm"><div><span class="eyebrow">TRABALHOS E APRESENTAÇÕES</span><h2>Crie um simulado para seus colegas</h2><p>Transforme os seus slides ou trabalho escrito em questões com gabarito. Use um arquivo ou combine os dois. Depois de gerar, revise as perguntas e compartilhe pelo chat.</p></div>'+
+ '<div class="ge-fields"><label>Apresentação · Apresentações<select id="geWorkDeck"><option value="">Carregando…</option></select></label>'+
+ '<label>Trabalho escrito · Docs<select id="geWorkDoc"><option value="">Carregando…</option></select></label>'+
+ '<p id="geWorkStatus" class="ge-muted" role="status"></p><button type="button" class="btn sm light" data-ge-work-refresh>Atualizar arquivos</button>'+
+ '<label>Título do simulado<input id="geWorkTitle" maxlength="100" placeholder="Ex.: Concepções em Psicopatologia — seminário" value="'+esc(geWork.title)+'"></label>'+
+ '<label style="grid-column:1/-1">Direcionamento para a IA (opcional)<textarea id="geWorkDirection" rows="5" maxlength="3000" placeholder="Ex.: Priorize conceitos e aplicações clínicas dos slides. Faça perguntas acessíveis, evite o capítulo de metodologia e explore as diferenças entre as abordagens.">'+esc(geWork.direction)+'</textarea></label>'+
+ '<label>Dificuldade<select id="geWorkDifficulty"><option value="normal" '+(geWork.difficulty==='normal'?'selected':'')+'>Normal</option><option value="dificil" '+(geWork.difficulty==='dificil'?'selected':'')+'>Difícil</option></select></label>'+
+ '<label>Quantidade de questões<select id="geWorkCount">'+[5,10,15,20].map(n=>'<option value="'+n+'" '+(n===geWork.count?'selected':'')+'>'+n+' questões</option>').join('')+'</select></label>'+
+ '<label class="ge-essay-choice"><input type="checkbox" id="geWorkEssays" '+(geWork.essays?'checked':'')+'> Incluir 2 questões dissertativas dentro do total</label>'+
+ '<p class="ge-muted" style="grid-column:1/-1">Somente o texto dos arquivos selecionados será enviado à IA. Imagens e gráficos sem texto editável não são analisados. Não inclua informações clínicas identificáveis. Seus arquivos originais não são compartilhados com os colegas.</p>'+
+ '<button type="button" class="btn ge-primary" data-ge-work-create '+(ge.busy?'disabled':'')+'>'+(ge.busy?'Gerando simulado…':'Gerar simulado do trabalho')+'</button></div></section>';
+}
+function geWorkSwitcher(){
+ return '<div class="ge-tabs" role="group" aria-label="Origem do simulado"><button type="button" class="'+(geWork.mode==='course'?'active':'')+'" aria-pressed="'+(geWork.mode==='course')+'" data-ge-work-mode="course">Conteúdos da disciplina</button><button type="button" class="'+(geWork.mode==='work'?'active':'')+'" aria-pressed="'+(geWork.mode==='work')+'" data-ge-work-mode="work">Trabalho ou apresentação</button></div>';
+}
+async function geWorkCreate(){
+ if(ge.busy||!geUser()||!DB.subjects[ge.subject])return;
+ const user=geUser().id,sem=semester,sub=ge.subject;
+ const selected=geWork.files.filter(f=>f.kind==='deck'&&String(f.id)===geWork.deck||f.kind==='doc'&&String(f.id)===geWork.doc);
+ const sources=selected.map(f=>({kind:f.kind,title:String(f.title||'Sem título').slice(0,180),text:geWorkSource(f)}));
+ const title=geWork.title.trim()||selected.map(f=>f.title||'Trabalho').join(' + ').slice(0,100);
+ if(!sources.length||sources.some(f=>f.text.length<20)){ge.error='Selecione ao menos um arquivo com texto.';render();return}
+ if(sources.some(f=>f.text.length>60000)||sources.reduce((n,f)=>n+f.text.length,0)>65000){ge.error='Os trabalhos excedem o limite de texto (65.000 caracteres no total). Selecione versões mais curtas.';render();return}
+ if(!confirm('Enviar o texto dos arquivos selecionados à IA para gerar questões? Revise o simulado antes de compartilhar.'))return;
+ ge.busy=true;ge.error='';ge.notice='Gerando questões exclusivamente a partir dos trabalhos selecionados…';render();
+ try{
+  const data=await tzFetch('POST',{mode:'generated_exam_create',sourceType:'work',message:'Gerar simulado de trabalho',subject:sub,semester:sem,difficulty:geWork.difficulty,questionCount:geWork.count,includeEssays:geWork.essays,workTitle:title,workDirection:geWork.direction,workSources:sources});
+  const exam=data?.generatedExam;
+  if(!exam?.id)throw Error('A criação não foi confirmada. Consulte o histórico antes de tentar novamente.');
+  if(geUser()?.id!==user)return;
+  if(!ge.exams.some(e=>e.id===exam.id))ge.exams.unshift(exam);
+  if(semester===sem&&current.page==='subject'&&current.subject===sub&&current.subjectArea==='tests'){ge.selected=exam.id;ge.answers[exam.id]=Array(exam.questions.length).fill('');}
+  ge.notice='Simulado salvo. Revise as questões e use Compartilhar para enviar aos colegas.';
+  Object.assign(geWork,{doc:'',deck:'',title:'',direction:''});
+ }catch(e){if(geUser()?.id===user){ge.error=(e?.message||'Não foi possível gerar o simulado.')+' Consulte o histórico antes de repetir.';ge.notice=''}}
+ finally{ge.busy=false;if(geUser()?.id===user&&semester===sem&&current.page==='subject'&&current.subject===sub&&current.subjectArea==='tests')render();if(ge.pending){ge.pending=false;queueMicrotask(geLoad)}}
+}
+document.addEventListener('click',e=>{
+ const mode=e.target.closest('[data-ge-work-mode]');if(mode&&!ge.busy){geWork.mode=mode.dataset.geWorkMode;ge.error='';render();return}
+ if(e.target.closest('[data-ge-work-refresh]')&&!ge.busy&&!geWork.loading){geWork.loaded=false;geWorkLoad();return}
+ if(e.target.closest('[data-ge-work-create]'))geWorkCreate();
+});
+document.addEventListener('input',e=>{
+ const keys={geWorkTitle:'title',geWorkDirection:'direction',geWorkDeck:'deck',geWorkDoc:'doc',geWorkDifficulty:'difficulty',geWorkCount:'count',geWorkEssays:'essays'};
+ const k=keys[e.target.id];if(!k)return;geWork[k]=k==='essays'?e.target.checked:k==='count'?Number(e.target.value):e.target.value;
+ if(k==='deck'||k==='doc'){const btn=document.querySelector('[data-ge-work-create]');if(btn)btn.disabled=ge.busy||!(geWork.doc||geWork.deck);}
+});
+
 function geRenderList(subjectScope=null){
  // Mesmo layout para todos os semestres, com disciplinas do período ativo.
  if(!DB.subjects[ge.subject])ge.subject=Object.keys(DB.subjects)[0]||'';
@@ -5090,6 +5193,7 @@ function geRenderList(subjectScope=null){
   '<section class="panel ge-panel"><h2>Entre na sua conta</h2><p>Para gerar, guardar e compartilhar provas, é necessário entrar na conta do site.</p><button class="btn" data-action="tz-login">Entrar / Cadastrar</button></section>';
  const subjects=Object.entries(DB.subjects).filter(([id])=>!subjectScope||id===subjectScope);
  if(subjectScope&&DB.subjects[subjectScope])ge.subject=subjectScope;
+ geWorkScope();
  const supportedGenerator=['2026/1','2026/2'].includes(semester);
  const form=subjects.length?'<div class="ge-generator"><div><span class="eyebrow">NOVO SIMULADO</span><h2>Uma prova inédita para estudar</h2><p>'+(ge.subject==='grupos'?'Para Psicologia de Grupos, os simulados gerados têm cinco questões dissertativas sobre cenas de Escritores da Liberdade, relacionadas a Moreno e Carl Rogers. As respostas orientativas ficam disponíveis após a entrega.':'Escolha a disciplina, a dificuldade e a quantidade total de questões. Se desejar, inclua duas questões dissertativas dentro da quantidade escolhida. O gabarito e os critérios ficam disponíveis após a entrega.')+'</p></div>'+
   '<div class="ge-fields"><label>Disciplina<select id="geSubject">'+subjects.map(([id,v])=>'<option value="'+esc(id)+'" '+(ge.subject===id?'selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select></label>'+
@@ -5106,13 +5210,13 @@ function geRenderList(subjectScope=null){
  const section=(title,rows,empty)=>'<section class="section ge-section"><div class="sectiontop"><h2>'+title+'</h2><small>'+rows.length+' provas</small></div>'+
   (rows.length?'<div class="ge-grid">'+rows.map(geExamCard).join('')+'</div>':'<p class="ge-muted">'+empty+'</p>')+'</section>';
  return head('Simulados','Simulados sob medida','Uma prova nova a cada solicitação, guardada na sua conta. Depois de entregar, só é possível rever.')+
-  form+(ge.error?'<div class="tz-notice" role="alert">'+esc(ge.error)+'</div>':'')+
+  (subjects.length?geWorkSwitcher():'')+(geWork.mode==='work'&&subjects.length?geWorkRender():form)+(ge.error?'<div class="tz-notice" role="alert">'+esc(ge.error)+'</div>':'')+
   (ge.notice?'<p class="small muted" role="status">'+esc(ge.notice)+'</p>':'')+
   '<div class="ge-toolbar"><span>Histórico salvo na sua conta</span><div class="ge-toolbar-actions">'+(semesterHidden.length?'<button type="button" class="btn sm light" data-ge-restore>Restaurar ocultados ('+semesterHidden.length+')</button>':'')+'<button type="button" class="btn sm light" data-ge-refresh '+(ge.loading?'disabled':'')+'>Atualizar histórico</button></div></div>'+
   (ge.loading?'<div class="panel ge-panel">Carregando simulados salvos…</div>':
   section('Meus simulados',owned,'Nenhum simulado criado até agora.')+
   section('Compartilhados comigo',received,'Quando um colega compartilhar uma prova contigo, ela aparecerá aqui.'))+
-  '<p class="small">As questões são geradas com base nos materiais cadastrados. O formato se aproxima das provas dos professores quando há exemplos disponíveis; não é uma prova oficial. Os simulados gerados servem para praticar.</p>';
+  '<p class="small">Os simulados de disciplina usam os materiais cadastrados; os de trabalho usam os arquivos pessoais selecionados. Nenhum deles é uma avaliação oficial.</p>';
 }
 function geRenderExam(){
  const exam=ge.exams.find(e=>e.id===ge.selected&&e.semester===semester);if(!exam){ge.selected=null;return geRenderList()}
@@ -5146,7 +5250,7 @@ function geRenderExam(){
   (alreadyShared.length?'<p class="small">Enviado para '+alreadyShared.length+' pessoa(s).</p>':'')+'</section>':'';
  return '<button class="back" type="button" data-ge-back>← Voltar aos simulados</button>'+
   '<div class="ge-test-header"><span class="eyebrow">'+esc(geSubjectName(exam.subject))+' · '+(exam.difficulty==='dificil'?'Difícil':'Normal')+'</span>'+
-  '<h1>Simulado personalizado</h1><p>'+(objectiveCount?objectiveCount+' questões objetivas'+(essayCount?' e '+essayCount+' dissertativas':''):essayCount+' questões dissertativas')+'. '+(review?'Prova entregue: pode rever perguntas, respostas e correção, mas não refazer.':'A entrega é definitiva: confira suas respostas antes de enviar.')+'</p>'+
+  '<h1>'+esc(String(exam.title||'').startsWith('Simulado de trabalho — ')?exam.title:'Simulado personalizado')+'</h1><p>'+(objectiveCount?objectiveCount+' questões objetivas'+(essayCount?' e '+essayCount+' dissertativas':''):essayCount+' questões dissertativas')+'. '+(review?'Prova entregue: pode rever perguntas, respostas e correção, mas não refazer.':'A entrega é definitiva: confira suas respostas antes de enviar.')+'</p>'+
   (review?'<div class="ge-score"><strong>'+(objectiveCount?Number(submission.feedback?.correct||0)+'/'+objectiveCount:essayCount+' questões')+'</strong><span>'+(objectiveCount?'objetivas corretas'+(essayCount?' · dissertativas com critérios de revisão':''):'dissertativas com critérios e respostas orientativas')+'</span></div>':
    '<div class="ge-progress">'+complete+'/'+exam.questions.length+' respostas preenchidas</div>')+
   '</div><div class="ge-questions">'+questions+'</div>'+
