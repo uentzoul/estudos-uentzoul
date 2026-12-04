@@ -2693,6 +2693,22 @@ html .dashboard-hero.slogan-hero .slogan-title-accent{color:var(--blue)}
 .home-reading-copy>span{font-size:12.5px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
 .home-reading-arrow{width:20px;height:20px;margin-right:4px;color:var(--muted)}
 .home-reading-row:focus-visible{outline-offset:4px}
+.home-reading-mini.psb-book{display:block;flex:0 0 64px;width:64px;max-width:64px;min-width:0;perspective:600px;margin:3px 6px 5px 0}
+.home-reading-mini .psb-cover-frame{aspect-ratio:.68;box-shadow:4px 7px 13px #17101d35,1px 2px 3px #17101d20}
+.home-reading-mini .psb-spine{width:4px}
+.home-reading-mini .psb-cover-design{padding:8px 6px 8px 9px}
+.home-reading-mini .psb-cover-mark{font-size:12px;line-height:1}
+.home-reading-mini .psb-cover-mark svg{width:16px;height:16px}
+.home-reading-mini .psb-cover-type{font-size:8px;letter-spacing:0;line-height:1.18}
+.home-reading-mini .psb-cover-author{font-size:5.5px;margin-top:4px}
+.home-reading-mini .psb-cover-lines{margin-top:5px}
+.home-reading-book-row .home-reading-copy{gap:3px}
+.home-reading-book-row .home-reading-chapter{font-weight:700;color:var(--ink)}
+.home-reading-book-row .home-reading-author,.home-reading-book-row .home-reading-description{color:var(--muted)}
+.home-reading-book-row[data-opening="true"]{cursor:progress}
+@media(hover:hover) and (pointer:fine){.home-reading-book-row:hover .home-reading-mini .psb-cover-frame{transform:translateY(-4px);box-shadow:6px 12px 18px #17101d35}}
+@media(max-width:760px){.home-reading-mini.psb-book{flex-basis:56px;width:56px;max-width:56px;margin-right:4px}}
+@media(prefers-reduced-motion:reduce){.home-reading-mini .psb-cover-frame,.home-reading-mini .psb-cover-face{transition:none!important;transform:none!important}}
 @media(hover:hover) and (pointer:fine){
  .home-section-link:hover{color:var(--ink)}
  .home-section-link:hover .home-link-label{border-color:currentColor}
@@ -3721,7 +3737,8 @@ const HOME_READING_CHAPTERS={
  grupos:{book:'zimerman-grupos',title:'Como trabalhamos com grupos',chapter:'1. Fundamentos teóricos'},
  social:{book:'hall-identidade',title:'A identidade cultural na pós-modernidade',chapter:'A identidade em questão'},
  avaliacao:{book:'censo-2',title:'Censo da Psicologia Brasileira — Volume 2',chapter:'Capítulo 16 — Práticas de avaliação psicológica'},
- meta:{book:'macedo-neurose',title:'Neurose: leituras psicanalíticas',chapter:'4. Pulsão: entrelaçamentos entre sujeito, vida e morte'}
+ meta:{book:'macedo-neurose',title:'Neurose: leituras psicanalíticas',chapter:'4. Pulsão: entrelaçamentos entre sujeito, vida e morte'},
+ demo:{book:'macedo-neurose',title:'Neurose: leituras psicanalíticas',author:'Mônica Medeiros Kother Macedo (org.)',chapter:'2. Metapsicologia: diretrizes cartográficas à complexidade psíquica',readingLabel:'Capítulos 2 e 3',description:'Metapsicologia · De qual sexualidade falamos?',cover:'https://imgv2-2-f.scribdassets.com/img/word_document/640747959/original/2279098431/1?v=1'}
 };
 const HOME_SHORT_SUBJECT={avaliacao:'Avaliação Psicológica',familia:'Psicologia da Família',grupos:'Psicologia de Grupos',meta:'Metapsicologia',social:'Psicologia Social',tcc:'TCC'};
 let homeRenderedDate='';
@@ -3762,8 +3779,16 @@ function renderHomeToday(){
   const name=DB.subjects[b.subject]?.name||b.subject;
   return '<button type="button" class="home-class-block" style="--start:'+pos(b.start)+';--duration:'+((b.end-b.start)/(timeline.end-timeline.start)*100).toFixed(5)+'%;--class-color:'+esc(color(b.subject))+'" data-action="subject:'+esc(b.subject)+'" aria-label="'+esc(name+', '+b.startLabel+' às '+b.endLabel)+'" title="'+esc(name)+'"><strong>'+esc((preview?{etica:'Ética e Legislação',grupos2:'Psicologia dos Grupos II',psicopatologia:'Psicopatologia'}[b.subject]:null)||HOME_SHORT_SUBJECT[b.subject]||name)+'</strong><time>'+esc(b.startLabel)+'–'+esc(b.endLabel)+'</time></button>';
  }).join('')+'</div>':'<p class="home-day-empty">'+(known?'Nenhuma aula na grade semanal para este dia.':'Ainda não há horários cadastrados para este semestre.')+'</p>';
- const readings=preview?[{title:'Ética profissional na Psicologia',chapter:'Sigilo, responsabilidade e dilemas éticos · leitura hipotética',subject:'etica',official:false}]:known?homeReadingChoice(date,weekday,AGENDA_LESSONS_2026_2,Object.keys(DB.subjects).map(s=>({s,d:DB.subjects[s].date})).concat(AGENDA_EXTRA_EXAMS_2026_2.filter(e=>e.kind!=='original'))):[];
- const readingRows=readings.map(r=>'<button type="button" class="home-reading-row" '+(r.subject?'data-action="subject:'+esc(r.subject)+'"':r.key?'data-action="home-reading:'+r.key+'"':'data-action="agenda-tab:conteudos"'+(!agendaAvailable()?' disabled':''))+'><span class="home-reading-copy"><strong>'+esc(r.title)+'</strong><span>'+esc(r.chapter)+'</span></span><svg class="home-reading-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>').join('');
+ const readings=preview?[{...HOME_READING_CHAPTERS.demo,key:'demo',official:false}]:known?homeReadingChoice(date,weekday,AGENDA_LESSONS_2026_2,Object.keys(DB.subjects).map(s=>({s,d:DB.subjects[s].date})).concat(AGENDA_EXTRA_EXAMS_2026_2.filter(e=>e.kind!=='original'))):[];
+ const readingRows=readings.map(r=>{
+  const item=r.key?HOME_READING_CHAPTERS[r.key]:null;
+  const book=r.book||item?.book,cover=book?window.PSICO_BOOK_LIBRARY?.previewCover?.(book):'';
+  const mini=cover|| (r.cover?'<span class="psb-cover-frame" style="--b0:#65146f;--b1:#aa238a;--b2:#dbb6d9"><span class="psb-spine"></span><span class="psb-cover-face"><span class="psb-cover-design"><span class="psb-cover-type">'+esc(r.title)+'</span></span><img class="psb-original-cover" src="'+esc(r.cover)+'" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true"></span></span>':'');
+  return '<button type="button" class="home-reading-row'+(mini?' home-reading-book-row':'')+'" '+(r.subject?'data-action="subject:'+esc(r.subject)+'"':r.key?'data-action="home-reading:'+esc(r.key)+'"':'data-action="agenda-tab:conteudos"'+(!agendaAvailable()?' disabled':''))+'>'+
+  (mini?'<span class="home-reading-mini psb-book" aria-hidden="true">'+mini+'</span>':'')+
+  '<span class="home-reading-copy"><strong>'+esc(r.title)+'</strong>'+(r.author?'<span class="home-reading-author">'+esc(r.author)+'</span>':'')+'<span class="home-reading-chapter">'+esc(r.readingLabel||r.chapter)+'</span>'+(r.description?'<span class="home-reading-description">'+esc(r.description)+'</span>':'')+'</span>'+
+  '<svg class="home-reading-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>';
+ }).join('');
  return '<div class="home-daily" data-home-preview="'+(preview?'true':'false')+'"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading"><div class="home-day-head"><div><h2 id="homeDayHeading">Aulas de hoje</h2><p>'+esc(dateLabel)+(preview?' · Simulação administrativa (horários fictícios)':' · Horário habitual da grade')+'</p></div>'+(agendaAvailable()?'<button class="home-section-link" type="button" data-action="agenda-tab:horarios"><span class="home-link-label">Horários da semana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>':'')+'</div>'+schedule+'</section>'+
  '<section class="home-day-panel home-reading" aria-labelledby="homeReadingHeading"><div class="home-day-head"><div><h2 id="homeReadingHeading">Leitura do dia</h2><p>'+ (preview?'Simulação administrativa · leitura fictícia':readings.some(r=>r.official)?'Referência do cronograma':readings.length?'Sugestão de revisão · sem leitura indicada hoje':'Nenhuma leitura indicada para este dia')+'</p></div><button class="home-section-link" type="button" data-action="page:books"><span class="home-link-label">Biblioteca</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>'+ (readingRows||'<p class="home-day-empty">Os livros continuam disponíveis na Biblioteca.</p>')+'</section></div>';
 }
@@ -5809,13 +5834,27 @@ function currentAudioPath(){return episodeUri(current.audioSubject,audioSelectio
 function downloadEpisodeAction(k,i){if(!DB.audio[k]||!Number.isInteger(i)||i<0||i>=audioEpisodes(k).length)return;preparePodcast(k,i,false);}
 /* Recuperar os episódios baixados quando o site é aberto novamente. */
 const podcastDBOpening=openPodcastDB().then(()=>{const tx=podcastDB.transaction(POD_DB_STORE,'readonly'),req=tx.objectStore(POD_DB_STORE).getAllKeys();req.onsuccess=()=>{req.result.forEach(key=>episodeReady.add(key));if(isPodcastView())updatePickedAudioLabels()};return podcastDB}).catch(e=>{console.warn('Cache local indisponível',e);return null;});
+function openHomeReading(key){
+ const item=Object.hasOwn(HOME_READING_CHAPTERS,key)?HOME_READING_CHAPTERS[key]:null;
+ if(!item)return;
+ if(key==='demo'&&(semester!=='2027/1'||homeLocalDate()>='2027-01-01'||window.uentzoulAdminConfig?.isAdmin?.()!==true))return;
+ const row=document.querySelector('[data-action="home-reading:'+key+'"]');
+ if(row?.dataset.opening==='true')return;
+ const navigate=()=>{
+  if(current.page!=='home')return;
+  if(!window.PSICO_ACADEMIC_ACCESS?.verified?.()){go('books');return;}
+  if(!window.PSICO_BOOK_LIBRARY?.openChapter){if(row)delete row.dataset.opening;toast('Biblioteca ainda carregando. Tente novamente.');return;}
+  go('books');
+  if(window.PSICO_ACADEMIC_ACCESS?.verified?.())void window.PSICO_BOOK_LIBRARY.openChapter(item.book,item.chapter);
+ };
+ if(row&&!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){
+  row.dataset.opening='true';row.querySelector('.home-reading-mini')?.classList.add('is-opening');
+  setTimeout(navigate,340);
+ }else navigate();
+}
 function onAction(act){
  if(act.startsWith('home-reading:')){
-  const item=HOME_READING_CHAPTERS[act.slice('home-reading:'.length)];
-  if(!item)return;
-  if(!window.PSICO_BOOK_LIBRARY?.openChapter){toast('Biblioteca ainda carregando. Tente novamente.');return;}
-  go('books');
-  void window.PSICO_BOOK_LIBRARY.openChapter(item.book,item.chapter);
+  openHomeReading(act.slice('home-reading:'.length));
   return;
  }
  if(act.startsWith('trailAudio:')){
@@ -9340,7 +9379,7 @@ window.addEventListener('message',function(event){
 <script src="visit-path.js?v=20261123-notebook-log-v1" defer></script>
 <script src="biblioteca-review.js?v=20261120-review-v1" defer></script>
 <script src="biblioteca-upload.js?v=20261120-member-release-v1" defer></script>
-<script src="biblioteca-livros.js?v=20261203-mobile-reader-v1" defer></script>
+<script src="biblioteca-livros.js?v=20261203-home-reading-v2" defer></script>
 <script src="biblioteca-audiobooks.js?v=20261120-members-v1" defer></script>
 <script id="pm-mobile-drawer-js" src="mobile-drawer.js?v=20261203-motion-nav-1" defer></script>
 <script id="pm-chat-mobile-js" src="chat-mobile-viewport.js?v=20261117-group-call-v5" defer></script>
