@@ -45,46 +45,367 @@ function settings(account,admin,theme){
  '<div class="sh-footer">Precisa de ajuda com alguma configuração? '+button('data-page="help"','Central de ajuda')+'</div></div>';
 }
 const groups=[
- ['Primeiros passos',[
- ['Preciso criar uma conta para usar o site?','Não. É possível consultar os conteúdos de estudo disponíveis sem criar uma conta. Para sincronizar o progresso e acessar ferramentas pessoais ou a comunicação, entre ou crie uma conta.'],
- ['Como trocar de semestre?','Abra o seletor de semestre no menu lateral. Escolha o período desejado; as disciplinas e os conteúdos correspondentes serão exibidos. O progresso de cada semestre é separado.'],
- ['Como usar o site no celular?','Abra o menu lateral pelo botão do cabeçalho ou pelo gesto de borda. Escolha a página desejada. Algumas ferramentas, como o Caderno e os jogos Extras, exigem um computador ou tablet quando estão indisponíveis no telefone.'],
- ['Por que a Agenda e Horários está desativada?','A agenda está disponível para o semestre acadêmico vigente. Os outros semestres continuam acessíveis para consulta de disciplinas e materiais.']
- ]],
- ['Estudo e materiais',[
- ['Onde encontro os materiais e os textos de uma disciplina?','Na página inicial, selecione o cartão da disciplina. Abra Materiais e textos ou outra seção disponível para consultar os arquivos publicados.'],
- ['Como faço um simulado?','Abra uma disciplina e selecione Simulados. Escolha um simulado disponível, responda às questões e finalize para consultar o resultado e as informações de correção quando disponíveis.'],
- ['Como uso estudos dirigidos e flashcards?','Entre na disciplina e abra a seção correspondente. Os estudos dirigidos organizam perguntas e respostas para consulta e prática; os flashcards permitem revisar os conceitos e indicar o que você lembrou.'],
- ['Como ouço os podcasts?','Abra Podcasts dentro da disciplina, escolha um episódio e use o player. Quando houver opção de download, você pode baixar o áudio para o dispositivo.'],
- ['Onde acompanho meu progresso?','Os cartões das disciplinas exibem os indicadores de progresso quando disponíveis. Para manter o progresso associado à sua conta em outros dispositivos, entre na mesma conta.']
- ]],
- ['Biblioteca e Meu Espaço',[
- ['Como encontrar e ler livros?','Abra Biblioteca no menu lateral e escolha um livro disponível. Use o leitor para navegar pelas páginas e, quando disponíveis, pelo sumário e pelos capítulos.'],
- ['O que é Meu Espaço?','É a área de ferramentas pessoais. Nela você pode acessar Docs, Apresentações e Caderno, de acordo com a disponibilidade de cada ferramenta. Os arquivos pessoais ficam separados dos materiais das disciplinas.'],
- ['Como criar um documento ou uma apresentação?','Abra Meu Espaço, escolha Docs ou Apresentações e selecione a opção de criar um arquivo. Use as ferramentas do editor e volte à biblioteca do respectivo tipo de arquivo para reencontrá-lo. Entre na conta para utilizar os recursos pessoais que exigem autenticação.'],
- ['Como usar o Caderno?','Abra Caderno pelo menu ou por Meu Espaço. Entre na conta, selecione ou crie um caderno e utilize as ferramentas de escrita e edição. Em dispositivos nos quais o acesso esteja bloqueado, use um computador ou tablet.']
- ]],
- ['Conta e comunicação',[
- ['Como alterar meu perfil?','Abra Configurações, vá a Minha conta e escolha Editar perfil. Altere as informações e selecione Salvar perfil.'],
- ['Esqueci minha senha. O que faço?','Em Configurações, abra Segurança da conta e selecione Redefinir senha. Informe seu e-mail cadastrado, abra o link recebido e defina uma nova senha. Confira a pasta de spam se o e-mail não chegar.'],
- ['Como ocultar informações opcionais do perfil?','Em Editar perfil, apague a bio e salve para atualizar o perfil.'],
- ['Como conversar com outros participantes?','Entre na sua conta e abra Comunicação. Use as opções disponíveis para participar das conversas ou selecionar um participante e iniciar uma mensagem.'],
- ['Como alternar entre modo claro e escuro?','Em Configurações, abra Aparência e use o botão de tema. Também é possível usar o atalho de tema do site. A escolha é lembrada no navegador.']
- ]],
- ['Problemas e suporte',[
- ['Por que um conteúdo ou recurso não está disponível?','Algumas seções dependem de materiais publicados, do semestre, do dispositivo ou de uma conta conectada. Verifique o semestre selecionado e se você está conectado, quando necessário.'],
- ['O site não carregou ou parece desatualizado. O que fazer?','Confira a conexão e atualize a página. Se houver um aviso de nova versão, utilize a opção de atualização quando tiver terminado sua atividade. Evite recarregar durante uma edição que ainda não foi salva.'],
- ['Como relatar um erro ou enviar uma sugestão?','Use Relatar erro. Descreva a página, o dispositivo utilizado e os passos para reproduzir o problema. Não inclua senhas ou dados pessoais no relato.']
- ]]
+  [
+    "Ferramentas de criação e estudo",
+    [
+      [
+        "Como usar o Caderno digital?",
+        "O Caderno é uma ferramenta para anotações manuscritas ou digitadas, organizada por disciplina. No computador ou tablet, entre na sua conta e siga este percurso:",
+        [
+          "Abra Meu Espaço → Caderno. Selecione o caderno da disciplina e abra uma folha para editar.",
+          "Escolha Editar e clique na pauta para começar a escrever. Selecione a fonte de escrita na barra de ferramentas; Letra de forma 2 é o padrão.",
+          "Use as ferramentas de caneta, marcação e formas para destacar conceitos; insira post-its para lembretes ou definições. A ferramenta de seleção permite reposicionar elementos; use a borracha para apagar traços.",
+          "Crie outras folhas conforme a necessidade. Para retornar, use Voltar ou Cadernos; confira suas alterações antes de fechar."
+        ],
+        "Experimente anotar um conceito, destacar uma palavra e inserir um post-it com um exemplo clínico. O Caderno tem um tutorial próprio: procure o botão de tutorial dentro da ferramenta. O editor não está disponível em celulares.",
+        [
+          "workspace",
+          "Abrir Meu Espaço"
+        ]
+      ],
+      [
+        "Como criar e organizar documentos no Docs?",
+        "Use o Docs para fichamentos, resumos e trabalhos acadêmicos.",
+        [
+          "Abra Meu Espaço → Docs e escolha um documento em branco, ou abra um dos arquivos existentes.",
+          "Escreva o conteúdo. Selecione um trecho antes de aplicar fonte, tamanho, negrito, alinhamento ou outros formatos; use títulos e listas para organizar o texto.",
+          "Volte à biblioteca do Docs para reencontrar o documento. Arquivos sem conteúdo não são guardados desnecessariamente. Use Compartilhar quando quiser conceder acesso a um colega."
+        ],
+        "Antes de sair, confira se o conteúdo foi salvo e se está na conta correta.",
+        [
+          "workspace",
+          "Abrir Meu Espaço"
+        ]
+      ],
+      [
+        "Como criar uma apresentação e usar modelos?",
+        "O editor de Apresentações permite montar slides acadêmicos e escolher modelos de diferentes bibliotecas.",
+        [
+          "Abra Meu Espaço → Apresentações e crie uma apresentação em branco.",
+          "Entre em Design para explorar os modelos Canva, PowerPoint ou Google Apresentações disponíveis. Escolha um modelo ou layout adequado.",
+          "Selecione e edite os textos e objetos. Organize os slides pelo painel de páginas e adicione novos slides quando necessário.",
+          "Use o modo de apresentação em tela cheia para conferir a sequência; use Compartilhar para conceder acesso a colegas."
+        ],
+        "Um bom começo para um seminário: título, objetivo, conceitos principais, exemplo, discussão e referências.",
+        [
+          "workspace",
+          "Abrir Meu Espaço"
+        ]
+      ],
+      [
+        "Como montar um mapa mental?",
+        "Os mapas mentais servem para relacionar conceitos, organizar hipóteses e construir esquemas de revisão.",
+        [
+          "Abra Meu Espaço → Mapas Mentais e crie um quadro.",
+          "Adicione um elemento com o conceito central. Crie outros elementos para conceitos relacionados e conecte-os com as ferramentas do quadro.",
+          "Selecione um elemento para editar ou mover; use os controles de zoom para aproximar ou afastar a visualização. Consulte o tutorial da ferramenta para os gestos e atalhos de navegação disponíveis.",
+          "Organize as conexões e use cores ou grupos para distinguir ideias. Confira se o quadro foi salvo antes de sair."
+        ],
+        "Exemplo: coloque 'Memória' no centro e conecte memória sensorial, de curto prazo e de longo prazo; acrescente exemplos em cada ramo.",
+        [
+          "workspace",
+          "Abrir Meu Espaço"
+        ]
+      ],
+      [
+        "Como usar Concentração durante uma sessão de estudo?",
+        "A ferramenta combina ambiente, áudio e temporizador.",
+        [
+          "Abra Meu Espaço → Concentração. Escolha um ambiente e um som, como chuva, ondas, jazz ou lo-fi.",
+          "Ajuste o volume e configure o tempo de foco e de pausa. Inicie a sessão e use o modo imersivo ou tela cheia se desejar.",
+          "Para usar playlists pessoais, procure o painel Spotify e vincule sua conta quando a integração estiver disponível."
+        ],
+        "A reprodução do Spotify depende da autorização, da conta e dos dispositivos compatíveis.",
+        [
+          "workspace",
+          "Abrir Meu Espaço"
+        ]
+      ]
+    ]
+  ],
+  [
+    "Conta, perfil e acesso acadêmico",
+    [
+      [
+        "Como editar meu nome, foto e bio?",
+        "Seu nome público e sua foto identificam você para os outros participantes; a bio é opcional.",
+        [
+          "Abra Configurações → Minha conta → Editar perfil. Também é possível abrir o perfil pelo botão Minha conta.",
+          "Altere o nome público ou a bio. Para trocar a imagem, clique em Escolher foto e selecione um arquivo JPEG, PNG ou WebP de até 6 MB.",
+          "Clique em Salvar alterações. Para remover a bio, apague seu conteúdo e salve novamente."
+        ],
+        "Se a foto não mudar, confira o formato e tamanho do arquivo e tente salvar outra vez.",
+        [
+          "settings",
+          "Abrir Configurações"
+        ]
+      ],
+      [
+        "Esqueci minha senha ou o link de recuperação expirou",
+        "Não é necessário criar outra conta nem perder o progresso para recuperar seu acesso.",
+        [
+          "Na tela de entrada, clique em Esqueci minha senha. Se já estiver conectado, também existe Configurações → Segurança da conta → Redefinir senha.",
+          "Informe o e-mail usado no cadastro e clique em Enviar link de recuperação.",
+          "Abra a mensagem recebida, inclusive na pasta de spam ou lixo eletrônico. Siga o link, informe uma nova senha com pelo menos oito caracteres, confirme e clique em Salvar nova senha.",
+          "Volte à tela de entrada e use a nova senha. Se o link estiver inválido, expirado ou já utilizado, solicite outro e abra o mais recente."
+        ],
+        "Caso o acesso habitual seja pelo Google ou Microsoft, use o provedor correspondente. Não compartilhe senhas ou links de recuperação.",
+        [
+          "recovery",
+          "Recuperar senha"
+        ]
+      ],
+      [
+        "Como liberar a Biblioteca e os materiais da PUCRS?",
+        "O acesso acadêmico é liberado pelo vínculo do e-mail institucional à sua conta da Psicoteca. Não é necessário substituir seu login habitual pelo Outlook.",
+        [
+          "Entre ou crie sua conta da Psicoteca usando seu método habitual.",
+          "Abra Configurações → Conexões de conta → Conta acadêmica PUCRS (Microsoft / Outlook) e selecione Vincular conta acadêmica. A área restrita também oferece o caminho para vincular.",
+          "Na tela da Microsoft, selecione seu e-mail @edu.pucrs.br e conclua a autorização. Volte à Psicoteca e confira se aparece Acesso acadêmico verificado.",
+          "Acesse novamente a Biblioteca ou Materiais e textos. O acesso fica associado à sua conta enquanto o vínculo for válido; continue entrando pelo método de sua preferência."
+        ],
+        "Simulados e podcasts não exigem vínculo acadêmico. Se a verificação falhar, confirme que selecionou o endereço institucional e não uma conta pessoal.",
+        [
+          "settings",
+          "Ver conexões de conta"
+        ]
+      ],
+      [
+        "Como entrar com Google ou Microsoft sem criar outra conta?",
+        "Use o mesmo e-mail associado à conta existente. Se quiser adicionar um novo método de acesso, faça o vínculo com a sessão correta já aberta.",
+        [
+          "Entre na conta em que seus arquivos e progresso estão armazenados.",
+          "Em Configurações → Conexões de conta, procure o provedor e vincule-o, se disponível.",
+          "Confirme o endereço escolhido na tela de autorização e, ao retornar, verifique seu perfil."
+        ],
+        "Se aparecer um perfil diferente ou vazio, não crie novos arquivos antes de confirmar o e-mail e a conta utilizados.",
+        [
+          "settings",
+          "Ver conexões de conta"
+        ]
+      ],
+      [
+        "Não recebi a confirmação do cadastro",
+        "A confirmação é enviada ao endereço usado para criar a conta.",
+        [
+          "Confira se o e-mail foi digitado corretamente e procure a mensagem no spam ou lixo eletrônico.",
+          "Na tela de confirmação, use Reenviar e-mail de confirmação, se disponível, e abra o link mais recente.",
+          "Retorne à tela de acesso após concluir a confirmação."
+        ],
+        "Se persistir, relate o erro sem enviar senhas ou links de autenticação.",
+        [
+          "account",
+          "Abrir minha conta"
+        ]
+      ]
+    ]
+  ],
+  [
+    "Materiais, biblioteca e atividades",
+    [
+      [
+        "Onde encontro os materiais de uma disciplina?",
+        "Os materiais são organizados dentro das disciplinas e por semanas, quando publicadas.",
+        [
+          "Escolha o semestre correto no menu lateral e abra o cartão da matéria.",
+          "Entre em Materiais e textos e procure a semana, o título ou o arquivo desejado.",
+          "Abra o material disponível. Se aparecer a solicitação de acesso acadêmico, vincule o e-mail institucional à sua conta conforme o guia acima. Use Marcar como visto para registrar as leituras quando disponível."
+        ],
+        "A marcação de leitura é pessoal: abrir um documento não significa necessariamente marcá-lo como concluído.",
+        [
+          "home",
+          "Ver disciplinas"
+        ]
+      ],
+      [
+        "Como fazer e revisar um simulado?",
+        "Os simulados ficam dentro de cada disciplina e podem ser usados sem vínculo acadêmico.",
+        [
+          "Escolha a disciplina e abra Simulados. Selecione uma atividade publicada.",
+          "Leia os enunciados, responda às questões e finalize para consultar o resultado.",
+          "Revise os erros e as justificativas quando disponíveis; retorne aos textos ou flashcards para estudar os assuntos em que teve dificuldade."
+        ],
+        "Confira o semestre e a disciplina antes de começar. Para manter o progresso associado à conta, entre antes de realizar a atividade.",
+        [
+          "home",
+          "Ver disciplinas"
+        ]
+      ],
+      [
+        "Como estudar com flashcards e estudos dirigidos?",
+        "Use os flashcards para recuperar informações de memória e os estudos dirigidos para aprofundar conceitos.",
+        [
+          "Dentro da disciplina, abra Flashcards ou Estudos dirigidos, conforme o conteúdo publicado.",
+          "Tente responder mentalmente antes de revelar a resposta. Compare sua explicação com o conteúdo fornecido.",
+          "Volte aos conceitos que não conseguiu explicar e consulte os materiais de referência."
+        ],
+        "Experimente explicar o conceito em voz alta e criar um exemplo próprio antes de consultar a resposta.",
+        [
+          "home",
+          "Ver disciplinas"
+        ]
+      ],
+      [
+        "Como encontrar livros e navegar pelo leitor?",
+        "A Biblioteca reúne os livros disponíveis para consulta na plataforma.",
+        [
+          "Abra Biblioteca pelo menu lateral. Procure a obra desejada no acervo.",
+          "Abra o livro e use a navegação de páginas e, quando disponível, o sumário ou os capítulos.",
+          "Se o acesso estiver restrito, vincule o e-mail acadêmico da PUCRS à sua conta e volte ao livro."
+        ],
+        "A disponibilidade de livros e arquivos varia conforme o acervo.",
+        [
+          "books",
+          "Abrir Biblioteca"
+        ]
+      ],
+      [
+        "Como ouvir podcasts e acompanhar a transcrição?",
+        "Os episódios ficam nas disciplinas; não exigem vínculo acadêmico.",
+        [
+          "Abra a disciplina e entre em Podcasts. Escolha um episódio e pressione Reproduzir.",
+          "Abra o player em tela cheia para acompanhar a reprodução. Quando houver transcrição, consulte o texto junto ao áudio.",
+          "Use os controles do player para pausar e retomar o estudo."
+        ],
+        "Se não houver áudio ou transcrição, confira se aquele recurso foi publicado para o episódio.",
+        [
+          "home",
+          "Ver disciplinas"
+        ]
+      ],
+      [
+        "Por que não encontro horários ou conteúdos de outro semestre?",
+        "A disponibilidade depende do semestre selecionado e dos materiais publicados.",
+        [
+          "Confira o semestre no seletor do menu lateral.",
+          "Abra Agenda e Horários para consultar as informações disponíveis do semestre vigente.",
+          "Se uma disciplina ou atividade estiver vazia, o conteúdo pode ainda não ter sido publicado. Confirme datas de avaliações e alterações no Moodle oficial."
+        ],
+        "O site complementa o Moodle; não substitui os avisos oficiais.",
+        [
+          "home",
+          "Voltar às disciplinas"
+        ]
+      ]
+    ]
+  ],
+  [
+    "Comunicação e solução de problemas",
+    [
+      [
+        "Como conversar com colegas?",
+        "A Comunicação permite acessar conversas com a conta conectada.",
+        [
+          "Entre na sua conta e abra Comunicação.",
+          "Selecione uma conversa ou um participante disponível, escreva a mensagem e envie.",
+          "Use as opções de mídia ou figurinhas disponíveis na conversa, quando desejar."
+        ],
+        "Não compartilhe dados sensíveis em mensagens acadêmicas.",
+        [
+          "messages",
+          "Abrir Comunicação"
+        ]
+      ],
+      [
+        "Meus arquivos ou progresso não aparecem",
+        "Antes de criar um arquivo novo, confira se está acessando o mesmo ambiente e a mesma conta.",
+        [
+          "Abra Minha conta e confira o endereço do cadastro. Se entrou por outro provedor, verifique se ele está vinculado à conta original.",
+          "Confira o semestre, a disciplina e a biblioteca da ferramenta em que criou o conteúdo.",
+          "Verifique a conexão. Se estiver editando, não atualize a página antes de conferir o salvamento. Se o problema persistir, relate o que ocorreu."
+        ],
+        "Informe o tipo de arquivo, o horário aproximado e o dispositivo, sem incluir informações confidenciais.",
+        [
+          "report",
+          "Relatar problema"
+        ]
+      ],
+      [
+        "Uma ferramenta não abre, está travada ou parece desatualizada",
+        "Alguns problemas são específicos de um dispositivo, navegador, conexão ou versão do site.",
+        [
+          "Confira a conexão e se a ferramenta é compatível com seu dispositivo. O Caderno exige computador ou tablet; outras ferramentas podem ter layouts diferentes no celular.",
+          "Termine e salve o trabalho aberto antes de atualizar a página. Se houver aviso de atualização do site, siga a indicação.",
+          "Se continuar falhando, teste em outro navegador ou dispositivo e relate o problema com os passos para reproduzi-lo."
+        ],
+        "Não limpe dados do navegador sem antes verificar se há alterações locais que ainda precisam ser salvas.",
+        [
+          "report",
+          "Relatar problema"
+        ]
+      ],
+      [
+        "Como relatar um erro ou sugerir uma melhoria?",
+        "Envie um relato quando encontrar um problema que a Central de Ajuda não resolveu.",
+        [
+          "Abra Relatar erro.",
+          "Informe a página ou ferramenta, o que estava tentando fazer, o que aconteceu e como reproduzir o problema. Inclua navegador e dispositivo, se souber.",
+          "Envie o relato. Não inclua senhas, códigos de autenticação, dados de pacientes ou informações pessoais de colegas."
+        ],
+        "Um relato específico permite identificar e corrigir o problema com mais precisão.",
+        [
+          "report",
+          "Enviar relato"
+        ]
+      ]
+    ]
+  ],
+  [
+    "Preferências e navegação",
+    [
+      [
+        "Preciso criar uma conta?",
+        "É possível consultar conteúdos de estudo públicos sem cadastro. Uma conta é necessária para recursos pessoais, comunicação e acesso acadêmico.",
+        [],
+        "O vínculo acadêmico é uma etapa separada do cadastro.",
+        [
+          "account",
+          "Acessar conta"
+        ]
+      ],
+      [
+        "Como trocar de semestre?",
+        "Abra o seletor de semestre no menu lateral e escolha o período desejado. As disciplinas e o progresso correspondem ao semestre selecionado.",
+        [],
+        "No celular, abra o menu lateral pelo cabeçalho.",
+        [
+          "home",
+          "Ver disciplinas"
+        ]
+      ],
+      [
+        "Como alternar entre modo claro e escuro?",
+        "Use o atalho de tema do site ou Configurações → Aparência. A preferência fica salva neste navegador.",
+        [],
+        "",
+        [
+          "settings",
+          "Abrir Configurações"
+        ]
+      ]
+    ]
+  ]
 ];
-function help(){
- return '<div class="sh-page sh-help">'+heading('Ajuda','Encontre respostas sobre a navegação e os recursos da PsicoTeca.')+
- '<div class="sh-search"><label for="helpSearch">Buscar na ajuda</label><div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="helpSearch" type="search" placeholder="Ex.: senha, simulados, caderno" autocomplete="off"></div></div>'+
- '<p class="sh-search-count" id="helpSearchCount" role="status" aria-live="polite"></p>'+
- '<div id="helpQuestions">'+groups.map(([category,entries])=>'<section class="sh-faq-group"><h2>'+esc(category)+'</h2>'+entries.map(([question,answer])=>'<details class="sh-faq"><summary>'+esc(question)+arrow+'</summary><p>'+esc(answer)+'</p></details>').join('')+'</section>').join('')+'</div>'+
- '<p id="helpEmpty" class="sh-empty" hidden>Nenhuma pergunta encontrada. Tente outro termo, como “conta”, “livros” ou “senha”.</p>'+
- '<section class="sh-contact"><div><h2>Ainda precisa de ajuda?</h2><p>Envie um relato com os detalhes do problema para que ele possa ser analisado.</p></div>'+button('data-report-open','Relatar erro')+'</section></div>';
+const helpAttrs={workspace:'data-page="workspace"',settings:'data-page="settings"',home:'data-page="home"',books:'data-page="books"',messages:'data-page="messages"',account:'data-account-action="open"',recovery:'data-account-action="settings-recovery"',report:'data-report-open'};
+function helpEntry([question,intro,steps,note,action]){
+ const guide=steps.length?'<ol style="padding-left:22px;margin:0 0 14px;max-width:760px;line-height:1.7;color:var(--ink);font-size:13px">'+steps.map(step=>'<li style="padding:3px 0">'+esc(step)+'</li>').join('')+'</ol>':'';
+ return '<details class="sh-faq"><summary>'+esc(question)+arrow+'</summary><div style="padding:0 0 17px"><p>'+esc(intro)+'</p>'+guide+(note?'<p><strong>Observação:</strong> '+esc(note)+'</p>':'')+(action?button(helpAttrs[action[0]],esc(action[1])):'')+'</div></details>';
 }
+function help(){
+ return '<div class="sh-page sh-help">'+heading('Central de Ajuda','Guias de uso, acesso acadêmico, recuperação de conta e solução de problemas da Psicoteca.')+
+ '<section class="sh-contact" style="margin:20px 0"><div><h2>Tutorial guiado</h2><p>Conheça as ferramentas e a navegação com demonstrações diretamente na interface.</p></div>'+button('data-help-tour','Iniciar tutorial')+'</section>'+
+ '<div class="sh-search"><label for="helpSearch">Buscar nos guias</label><div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="helpSearch" type="search" placeholder="Ex.: caderno, senha, Outlook, mapa mental" autocomplete="off"></div></div>'+
+ '<p class="sh-search-count" id="helpSearchCount" role="status" aria-live="polite"></p>'+
+ '<div id="helpQuestions">'+groups.map(([category,entries])=>'<section class="sh-faq-group"><h2>'+esc(category)+'</h2>'+entries.map(helpEntry).join('')+'</section>').join('')+'</div>'+
+ '<p id="helpEmpty" class="sh-empty" hidden>Nenhum guia encontrado. Tente buscar por outro termo ou envie um relato.</p>'+
+ '<section class="sh-contact"><div><h2>Não encontrou a solução?</h2><p>Envie um relato com os detalhes do problema para que ele possa ser analisado.</p></div>'+button('data-report-open','Relatar erro')+'</section></div>';
+}
+document.addEventListener('click',e=>{
+ if(!e.target.closest('[data-help-tour]'))return;
+ e.preventDefault();
+ if(typeof window.pmStartSpotlightTour==='function')window.pmStartSpotlightTour();
+ else document.querySelector('#nav [data-page="home"]')?.click();
+});
 const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 document.addEventListener('input',e=>{
  if(e.target.id!=='helpSearch')return;
