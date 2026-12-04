@@ -3753,7 +3753,7 @@ function renderHomeToday(){
  const weekday=new Date(date+'T12:00:00-03:00').getUTCDay();
  const dateLabel=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Sao_Paulo'}).format(new Date(date+'T12:00:00-03:00'));
  // Prévia temporária: somente administrador confirmado pelo RPC existente; sem gravar na agenda.
- const preview=typeof window!=='undefined'&&window.uentzoulAdminConfig?.isAdmin?.()===true;
+ const preview=date<'2027-01-01'&&typeof window!=='undefined'&&window.uentzoulAdminConfig?.isAdmin?.()===true;
  const known=semester==='2026/2';
  const timeline=preview?homeClassTimeline([{subject:'etica'},{subject:'grupos2'},{subject:'psicopatologia'}],CLASS_PERIODS_2026_2):known?homeClassTimeline(CLASS_WEEK_2026_2[weekday]||[],CLASS_PERIODS_2026_2):null;
  const pos=n=>((n-timeline.start)/(timeline.end-timeline.start)*100).toFixed(5)+'%';
@@ -5405,7 +5405,7 @@ window.uentzoulAdminBridge={
   if(current.page==='subject'&&current.subjectArea==='topics')render();
  },
  adminLibrary:()=>libraryAdminPanel(),
- refreshNav:()=>{renderNav();if(current.page==='subject'&&current.subjectArea==='docs')scheduleDocsRefresh();if(current.page==='home'&&semester==='2027/1'){const daily=document.querySelector('#main .home-daily');const preview=window.uentzoulAdminConfig?.isAdmin?.()===true;if(daily&&daily.dataset.homePreview!==String(preview))render()}},
+ refreshNav:()=>{renderNav();if(current.page==='subject'&&current.subjectArea==='docs')scheduleDocsRefresh();if(current.page==='home'&&semester==='2027/1'){const daily=document.querySelector('#main .home-daily');const preview=homeLocalDate()<'2027-01-01'&&window.uentzoulAdminConfig?.isAdmin?.()===true;if(daily&&daily.dataset.homePreview!==String(preview))render()}},
  rerenderAdmin:()=>{if(current.page==='admin')render()},
  goHome:()=>go('home')
 };

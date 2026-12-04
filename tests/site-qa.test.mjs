@@ -1411,6 +1411,13 @@ test('Início usa períodos originais, sem juntar aulas consecutivas, e abre cap
  dailyCtx.window.uentzoulAdminConfig.isAdmin=()=>false;
  assert.doesNotMatch(dailyCtx.daily(),/Simulação administrativa|Ética profissional na Psicologia|home-class-block/);
  dailyCtx.window.uentzoulAdminConfig.isAdmin=()=>true;
+ dailyCtx.homeLocalDate=()=> '2026-12-31';
+ assert.match(dailyCtx.daily(),/data-home-preview="true"/);
+ dailyCtx.homeLocalDate=()=> '2027-01-01';
+ assert.match(dailyCtx.daily(),/data-home-preview="false"/);
+ assert.doesNotMatch(dailyCtx.daily(),/Simulação administrativa|Ética profissional na Psicologia|home-class-block/);
+ dailyCtx.homeLocalDate=()=> '2027-01-02';
+ assert.match(dailyCtx.daily(),/data-home-preview="false"/);
  for(const semester of ['2026/1','2026/2']){dailyCtx.semester=semester;assert.equal(dailyCtx.daily(),'');}
 
  assert.doesNotMatch(html,/<div class="hero-status"><span>Progresso do semestre/);
