@@ -2257,3 +2257,19 @@ test('Concentração usa fotografias de resolução verificada e tamanho adaptad
  assert.equal(ctx.width({resolution:[2592,1944]},3840,2160,1),2592);
  assert.doesNotMatch(source,/file\(item\.file,1280\)/);
 });
+
+
+test('Mapa mental: linhas livres, setas, conexão a objetos e tutorial de treino',()=>{
+ const source=read('mapa-mental.html');
+ const get=name=>source.match(new RegExp('function '+name+'\\([^\\n]*\\)\\{[\\s\\S]*?\\n\\}'))[0];
+ const ctx={uid:()=> 'wire',connectorStyle:'elbow',connectorArrow:true};
+ vm.runInNewContext(get('makeWire')+';this.make=makeWire',ctx);
+ const p={id:null,p:{x:10,y:20}},q={id:null,p:{x:100,y:80}},n={id:'a',p:{x:20,y:30}};
+ const line=ctx.make(p,q,'line');assert.equal(line.a,null);assert.equal(line.b,null);assert.equal(line.arrow,false);assert.equal(line.p2.x,100);
+ const arrow=ctx.make(n,q,'arrow');assert.equal(arrow.a,'a');assert.equal(arrow.b,null);assert.equal(arrow.arrow,true);
+ assert.equal(ctx.make(n,n,'connect'),null);assert.equal(ctx.make(p,p,'line'),null);
+ assert.equal(ctx.make(p,q,'connect').style,'elbow');
+ assert.match(source,/function renderGuide\(/);assert.match(source,/function startPractice\(/);assert.match(source,/if\(practice\)\{if\(\$\('save'\)\)/);
+ assert.match(source,/data-edge-handle/);assert.match(source,/function boardBounds\(/);assert.match(source,/validPoint\(e.p1\)/);
+ assert.match(source,/btn\('line','Linha \(L\)'/);assert.match(source,/btn\('arrow','Seta \(A\)'/);
+});
