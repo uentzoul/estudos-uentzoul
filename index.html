@@ -5846,6 +5846,7 @@ function openHomeReading(key){
  let entered=false;
  const navigate=()=>{
   if(current.page!=='home')return;
+  if(window.PSICO_ACADEMIC_ACCESS?.verified?.())library?.prepareBooksShelf?.();
   go('books');entered=true;
  };
  const openSelected=()=>{

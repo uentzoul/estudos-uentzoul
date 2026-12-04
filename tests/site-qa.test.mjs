@@ -1435,7 +1435,8 @@ test('Início usa períodos originais, sem juntar aulas consecutivas, e abre cap
  vm.createContext(routeCtx);vm.runInContext(action[0]+';this.openReading=openHomeReading',routeCtx);
  routeCtx.openReading('demo');assert.deepEqual(calls.splice(0),['books']);
  routeCtx.window.PSICO_ACADEMIC_ACCESS.verified=()=>true;
- routeCtx.openReading('demo');assert.deepEqual(calls.splice(0),['books',[readingItem.book,readingItem.chapter]]);
+ routeCtx.window.PSICO_BOOK_LIBRARY.prepareBooksShelf=()=>calls.push('prepare-shelf');
+ routeCtx.openReading('demo');assert.deepEqual(calls.splice(0),['prepare-shelf','books',[readingItem.book,readingItem.chapter]]);
  const cover={getBoundingClientRect:()=>({left:100,top:200,width:56,height:84})},row={dataset:{},isConnected:true,querySelector:s=>s==='.home-reading-mini .psb-cover-frame'?cover:null};
  routeCtx.document.querySelector=()=>row;
  let finish;
@@ -1444,7 +1445,7 @@ test('Início usa períodos originais, sem juntar aulas consecutivas, e abre cap
   assert.equal(origin,cover);assert.equal(event,null);assert.equal(options.center,true);
   nav();finish=options.onComplete;
  };
- routeCtx.openReading('demo');assert.deepEqual(calls.splice(0),['books']);
+ routeCtx.openReading('demo');assert.deepEqual(calls.splice(0),['prepare-shelf','books']);
  finish();assert.deepEqual(calls.splice(0),[[readingItem.book,readingItem.chapter]]);
  assert.equal(row.dataset.opening,undefined);
  routeCtx.current.page='home';routeCtx.homeLocalDate=()=> '2027-01-01';routeCtx.openReading('demo');assert.deepEqual(calls,[]);

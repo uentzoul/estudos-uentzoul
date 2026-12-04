@@ -361,3 +361,18 @@ test('Leitor aproveita a janela e destaca modo livro, com zoom e paginação sep
  assert.match(css,/#psbReader \.psb-pager \.psb-mobile-turn\{display:inline-grid/);
  new vm.Script(main,{filename:'biblioteca-livros.js'});
 });
+
+test('Leitura do Dia prepara a estante antes da primeira renderização, sem baixar PDF ou dispensar acesso acadêmico',()=>{
+ const h=harness(),library=h.w.PSICO_BOOK_LIBRARY;
+ assert.equal(library.prepareBooksShelf(),false);
+ assert.match(library.render(),/Vincule seu e-mail acadêmico/);
+ h.verify();
+ assert.equal(library.prepareBooksShelf(),true);
+ const first=library.render();
+ assert.match(first,/psb-cabinet/);
+ assert.match(first,/Pesquisar título, autor ou assunto/);
+ assert.doesNotMatch(first,/psb-category-audio/);
+ assert.equal(h.stats(),0);
+ library.reset();
+ assert.match(library.render(),/Biblioteca de audiobooks/);
+});
