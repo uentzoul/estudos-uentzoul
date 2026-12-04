@@ -3680,6 +3680,7 @@ window.PSICO_COMMUNICATION=Object.freeze({blocked:id=>['96c59c8c-3d61-4e55-88f8-
 function renderNav(){
  document.querySelectorAll('[data-page="messages"]').forEach(el=>{el.hidden=window.PSICO_COMMUNICATION.denied();el.style.display=el.hidden?'none':'';});
  document.documentElement.dataset.pmRoute=current.page;
+ document.querySelector('meta[name="theme-color"]')?.setAttribute("content",current.page==='books'?"#231911":document.documentElement.dataset.theme==="dark"?"#111322":"#f6f5fb");
  window.pmSyncParticipantsRoute?.();
  document.documentElement.dataset.examFocus=semester==='2026/2'?'2026/2':'none';
  document.querySelectorAll('[data-semester]').forEach(b=>{const active=b.dataset.semester===semester;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
@@ -5971,7 +5972,7 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('[data-action]');
  if(a){e.preventDefault();onAction(a.dataset.action);return}
  const b=e.target.closest('[data-page]');
- if(b){e.preventDefault();go(b.dataset.page)}
+ if(b){e.preventDefault();if(b.dataset.page==='books'&&current.page!=='books'&&window.PSICO_BOOK_LIBRARY?.enterWithReveal){window.PSICO_BOOK_LIBRARY.enterWithReveal(()=>go('books'),e,b);return;}go(b.dataset.page)}
 });
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!$('semesterDropdown')?.hidden){
@@ -9328,7 +9329,7 @@ renderAside();initCloud();
 })();
 </script><script>
 (function(){const key="uentzoul_theme_v1";let theme=document.documentElement.dataset.theme==="light"?"light":"dark";
-function apply(){document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute("content",theme==="dark"?"#111322":"#f6f5fb");document.querySelectorAll("[data-theme-toggle]").forEach(b=>{b.innerHTML=theme==="dark"?'☀ <span class="theme-toggle-text">Modo claro</span>':'☾ <span class="theme-toggle-text">Modo escuro</span>';b.setAttribute("aria-label",theme==="dark"?"Ativar modo claro":"Ativar modo escuro");b.setAttribute("aria-pressed",theme==="dark"?"true":"false");b.title=theme==="dark"?"Ativar modo claro":"Ativar modo escuro"})}
+function apply(){document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute("content",document.documentElement.dataset.pmRoute==="books"?"#231911":theme==="dark"?"#111322":"#f6f5fb");document.querySelectorAll("[data-theme-toggle]").forEach(b=>{b.innerHTML=theme==="dark"?'☀ <span class="theme-toggle-text">Modo claro</span>':'☾ <span class="theme-toggle-text">Modo escuro</span>';b.setAttribute("aria-label",theme==="dark"?"Ativar modo claro":"Ativar modo escuro");b.setAttribute("aria-pressed",theme==="dark"?"true":"false");b.title=theme==="dark"?"Ativar modo claro":"Ativar modo escuro"})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-toggle]");if(!b)return;const change=()=>{theme=theme==="dark"?"light":"dark";try{localStorage.setItem(key,theme)}catch(e){}apply()};const root=document.documentElement;if(!document.startViewTransition||!window.PsicoMotion?.enabled?.()||matchMedia("(max-width:760px)").matches||root.classList.contains("pm-theme-reveal")){change();return}const r=b.getBoundingClientRect();root.style.setProperty("--pm-theme-x",(r.left+r.width/2)+"px");root.style.setProperty("--pm-theme-y",(r.top+r.height/2)+"px");root.classList.add("pm-theme-reveal");try{const t=document.startViewTransition(change);t.finished.catch(()=>{}).finally(()=>{root.classList.remove("pm-theme-reveal");root.style.removeProperty("--pm-theme-x");root.style.removeProperty("--pm-theme-y")})}catch(_){root.classList.remove("pm-theme-reveal");change()}});apply()})();
 </script><!-- Atualizações de versão: somente aviso e clique voluntário em site-version.js.
      Removido o mecanismo antigo que chamava location.reload() a cada atualização,

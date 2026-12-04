@@ -333,3 +333,21 @@ test('Abertura reproduz a página real e respeita capa isolada, página salva e 
  assert.match(css,/#psbReader \.psb-reading-stage\{background:radial-gradient/);
  assert.match(css,/\.psb-cinematic-content\{display:block/);
 });
+
+test('Paleta da Biblioteca é restrita à rota e a busca faz parte do balcão do acervo',()=>{
+ assert.match(css,/html\[data-pm-route="books"\]\{/);
+ assert.match(css,/html\[data-pm-route="books"\] #siteSidebar\{/);
+ assert.match(css,/psb-library-reveal 900ms/);
+ assert.match(main,/document\.startViewTransition\(run\)/);
+ assert.match(main,/prefers-reduced-motion: reduce/);
+ assert.match(html,/current\.page!=='books'&&window\.PSICO_BOOK_LIBRARY\?\.enterWithReveal/);
+ assert.match(main,/data-psb-clear-search/);
+ assert.match(css,/#psbLibrary \.psb-search input\{appearance:none;[^}]*background:transparent!important/);
+ const h=harness();h.verify();h.w.PSICO_BOOK_LIBRARY.render();
+ const tab={dataset:{psbTab:'books'},closest(s){return s==='#psbLibrary'||s==='[data-psb-tab]'?this:null}};
+ for(const handler of h.listeners.click||[])handler({target:tab,preventDefault(){}});
+ const view=h.w.PSICO_BOOK_LIBRARY.render();
+ assert.match(view,/psb-search-desk/);
+ assert.match(view,/psb-search-field/);
+ assert.match(view,/data-psb-clear-search aria-label="Limpar pesquisa" hidden/);
+});

@@ -651,3 +651,63 @@ html[data-theme="dark"] .psb-library .psb-book:has(.psb-book-pending) .psb-book-
  #psbReader .psb-reading-stage,html.psb-mode-book #psbReader .psb-reading-stage{background:#281c15}
  #psbReader .psb-sheet canvas:not(.psb-opening-preview){box-shadow:none;border:0!important}
 }
+
+/* A Biblioteca é um ambiente completo, sem alterar a preferência de tema armazenada. */
+html[data-pm-route="books"]{
+ color-scheme:dark;
+ --bg:#231911;--paper:#302219;--ink:#f3e6d1;--muted:#c5ad8e;--line:#64482f;--navy:#6a472b;--blue:#e1b879;--soft:#413023;--shadow:0 8px 24px #100a0740;
+ --ps-ui-bg:#231911;--ps-ui-surface:#302219;--ps-ui-soft:#413023;--ps-ui-line:#64482f;--ps-ui-ink:#f3e6d1;--ps-ui-muted:#c5ad8e;--ps-ui-accent:#e1b879;
+ background-color:var(--bg)!important
+}
+html[data-pm-route="books"] body{background:radial-gradient(ellipse at 57% 0,#65442b70,transparent 60%),#231911!important;color:var(--ink)}
+html[data-pm-route="books"] .app,html[data-pm-route="books"] .app>#main{background:transparent!important;color:var(--ink)}
+html[data-pm-route="books"] #siteSidebar{background:linear-gradient(165deg,#35271d,#241a13 65%)!important;color:var(--ink)!important;border-color:#6b4d32!important;box-shadow:5px 0 24px #120b0733}
+html[data-pm-route="books"] #siteSidebar :is(.logo,.mobile-brand,.mobile-identity,.mobile-brand-actions,.sidebar-appearance,.sidebarfoot){color:var(--ink)}
+html[data-pm-route="books"] #siteSidebar :is(.brand strong,.mobile-heading strong,.psicoteca-brand-mark){color:#f6e6cd!important}
+html[data-pm-route="books"] #siteSidebar :is(.brand span,.mobile-heading span,.navlbl,.semester-current-caption,.agenda-availability-note){color:#bca280!important}
+html[data-pm-route="books"] #siteSidebar :is(#nav,#subjectNav) .sidebtn{background:transparent!important;color:#d5c0a5!important;border-color:transparent!important}
+html[data-pm-route="books"] #siteSidebar :is(#nav,#subjectNav) .sidebtn:hover{background:#493222!important;color:#fff0d6!important;border-color:#805b39!important}
+html[data-pm-route="books"] #siteSidebar :is(#nav,#subjectNav) .sidebtn.active{background:linear-gradient(110deg,#5e4028,#483020)!important;color:#ffe8c2!important;border-color:#936b43!important;box-shadow:inset 0 0 0 1px #936b4340!important}
+html[data-pm-route="books"] #siteSidebar :is(#nav,#subjectNav).pm-nav-track>.sidebtn.active:not(:disabled){background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+html[data-pm-route="books"] #siteSidebar :is(#nav,#subjectNav).pm-nav-track::before{background:linear-gradient(110deg,#67472e,#493221)!important;box-shadow:inset 0 0 0 1px #a47a4c!important}
+html[data-pm-route="books"] #siteSidebar .sidebtn.active:before{background:#deb37a!important}
+html[data-pm-route="books"] #siteSidebar #subjectNav.menu{background:#302219!important;border-color:#64482f!important}
+html[data-pm-route="books"] #siteSidebar :is(.semester-current,.sidebar-appearance .sidebar-theme-toggle,.theme-toggle,.mobile-profile-button,.mobile-report-button,.mobile-subject-toggle,.mobile-nav-more,.sidebar-report-button,#pmNavCollapse){background:#3a291d!important;color:#e8d1af!important;border-color:#765437!important;box-shadow:none!important}
+html[data-pm-route="books"] #siteSidebar :is(.semester-current,.theme-toggle,.mobile-profile-button,.sidebar-report-button,#pmNavCollapse):hover{background:#523720!important;color:#fff1d7!important;border-color:#a67b4e!important}
+html[data-pm-route="books"] #siteSidebar .semester-current-icon{background:#64482e!important;color:#efc689!important}
+html[data-pm-route="books"] #siteSidebar .semester-dropdown{background:#38281d!important;border-color:#7c593a!important}
+html[data-pm-route="books"] #siteSidebar .semester-option{color:#e5d0b2!important;background:transparent!important}
+html[data-pm-route="books"] #siteSidebar .semester-option:is(:hover,[aria-current="true"]){background:#513722!important;color:#f7dfba!important}
+html[data-pm-route="books"] #siteSidebar .semester-option-check{color:#e1b879!important}
+html[data-pm-route="books"] :is(.theme-topbar,.pm-mobile-header,.pm-mobile-topbar,.pm-mobile-drawer,.pm-mobile-menu-toggle,.pm-mobile-drawer-close,.pm-account-button,.pm-notification-button,.mobile-profile-button,.mobile-theme-toggle,.account-trigger,.notification-bell){background:#302219!important;color:#e8d1af!important;border-color:#765437!important}
+html[data-pm-route="books"] :is(.academic-access-card,.academic-access-domain,.panel){background:#302219!important;color:#f3e6d1!important;border-color:#765437!important}
+html[data-pm-route="books"] .academic-access :is(h1,.academic-access-copy,.academic-access-foot,.academic-access-kicker,.academic-access-domain strong){color:#e7d0af!important}
+html[data-pm-route="books"] .academic-access-mark{background:#503620!important;color:#e1b879!important}
+html[data-pm-route="books"] .academic-access-secondary,html[data-pm-route="books"] .academic-secondary{background:#3c2a1c!important;color:#ecd2ac!important;border-color:#89613e!important}
+html[data-pm-route="books"] .psb-library{--psb-bg:#302219;--psb-ink:#f3e6d1;--psb-muted:#c5ad8e;--psb-line:#765437;--psb-accent:#e1b879;color:#f3e6d1}
+html[data-pm-route="books"] :where(button,a,input):focus-visible{outline-color:#e2bb80!important}
+html[data-pm-route="books"] :is(body,#siteSidebar,#main){scrollbar-color:#98714c #231911}
+/* Círculo de entrada: mesma captura de tela do seletor de tema, com duração editorial. */
+html.psb-library-reveal::view-transition-group(root){animation:none}
+html.psb-library-reveal::view-transition-old(root){animation:none;mix-blend-mode:normal}
+html.psb-library-reveal::view-transition-new(root){animation:psb-library-reveal 900ms cubic-bezier(.25,.65,.28,1) both;mix-blend-mode:normal;z-index:2}
+@keyframes psb-library-reveal{from{clip-path:circle(0 at var(--psb-reveal-x,50%) var(--psb-reveal-y,50%))}to{clip-path:circle(150vmax at var(--psb-reveal-x,50%) var(--psb-reveal-y,50%))}}
+.psb-library-wash{position:fixed;inset:0;z-index:2147482000;pointer-events:none;background:radial-gradient(circle at var(--psb-reveal-x,50%) var(--psb-reveal-y,50%),#c7995e55,#55371e66 35%,#23191155);animation:psb-library-wash 850ms cubic-bezier(.25,.65,.28,1) both}
+@keyframes psb-library-wash{0%{clip-path:circle(0 at var(--psb-reveal-x,50%) var(--psb-reveal-y,50%));opacity:1}65%{opacity:.65}100%{clip-path:circle(150vmax at var(--psb-reveal-x,50%) var(--psb-reveal-y,50%));opacity:0}}
+/* A consulta é parte da madeira do acervo, não um campo solto com fundo herdado. */
+#psbLibrary .psb-search-desk{position:relative;display:grid;grid-template-columns:minmax(180px,.75fr) minmax(0,1.4fr);align-items:center;gap:20px;padding:17px 20px;margin:3px 0 23px;border:1px solid #946b44;border-radius:5px;background:linear-gradient(110deg,#382419,#4a3020 52%,#362319);box-shadow:inset 0 0 0 3px #271a12,inset 0 1px #b285514d,0 9px 24px #120a0733}
+#psbLibrary .psb-search-heading{display:grid;gap:6px;padding-left:4px;min-width:0}
+#psbLibrary .psb-search-heading>span{font-size:9px;letter-spacing:.19em;font-weight:700;color:#d4ad76}
+#psbLibrary .psb-search-heading>strong{font:400 clamp(17px,2vw,24px)/1.1 "Linux Libertine Display O",Georgia,serif;color:#f5e2c2}
+#psbLibrary .psb-search-field{position:relative;min-width:0;display:flex;align-items:center;border:1px solid #a77c4c;border-radius:4px;background:#281b13;box-shadow:inset 0 2px 8px #100a0799;transition:border-color .2s,box-shadow .2s}
+#psbLibrary .psb-search-field:focus-within{border-color:#e2bb80;box-shadow:inset 0 2px 8px #100a0799,0 0 0 3px #d8ad6a22}
+#psbLibrary .psb-search{flex:1;min-width:0;max-width:none;width:auto;display:flex;align-items:center;gap:11px;height:47px;padding:0 13px;margin:0;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important}
+#psbLibrary .psb-search svg{flex:0 0 18px;width:18px;height:18px;stroke:#e3bd84;stroke-width:1.7}
+#psbLibrary .psb-search input{appearance:none;-webkit-appearance:none;display:block;flex:1;width:100%;min-width:0;height:100%;padding:0!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;background-color:transparent!important;font-size:13px!important;color:#f6e6cc!important;caret-color:#e5bd85}
+#psbLibrary .psb-search input::placeholder{color:#bc9e7c!important;opacity:1}
+#psbLibrary .psb-search input::-webkit-search-cancel-button{appearance:none;-webkit-appearance:none}
+#psbLibrary .psb-search-clear{flex:0 0 36px;width:36px;height:36px;padding:0;border:0;background:transparent;color:#e6c392;font-size:24px;line-height:1;margin-right:4px}
+#psbLibrary .psb-search-clear:hover{background:#523820;color:#ffecd0;border-radius:3px}
+#psbLibrary .psb-search-clear[hidden]{display:none!important}
+@media(max-width:760px){#psbLibrary .psb-search-desk{grid-template-columns:1fr;gap:10px;padding:14px 13px;margin-bottom:16px}#psbLibrary .psb-search-heading>strong{font-size:21px}#psbLibrary .psb-search input{font-size:16px!important}#psbLibrary .psb-search{height:48px}}
+@media(prefers-reduced-motion:reduce){html.psb-library-reveal::view-transition-new(root){animation:none!important}.psb-library-wash{display:none!important}}

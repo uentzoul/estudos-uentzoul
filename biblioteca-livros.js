@@ -274,8 +274,7 @@ function catalogueRow(b,i){
 }
 function bookShelf(){
  return '<div class="psb-subhead"><div><button data-psb-tab="home" class="psb-back">‹ Biblioteca</button><h2>Biblioteca de livros</h2><p>Explore o acervo. Cada PDF é carregado individualmente e fica guardado neste dispositivo quando houver espaço.</p></div><span class="psb-count" id="psbBookCount">'+allBooks().length+' livros</span></div>'+
- '<label class="psb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 5 5"/></svg>'+
- '<input type="search" id="psbSearch" autocomplete="off" spellcheck="false" value="'+esc(query)+'" placeholder="Pesquisar título, autor ou assunto..." aria-label="Pesquisar livros"></label>'+
+ '<div class="psb-search-desk"><div class="psb-search-heading"><span>CONSULTA AO ACERVO</span><strong>Encontre sua próxima leitura</strong></div><div class="psb-search-field"><label class="psb-search" for="psbSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 5 5"/></svg><input type="search" id="psbSearch" autocomplete="off" spellcheck="false" value="'+esc(query)+'" placeholder="Pesquisar título, autor ou assunto..." aria-label="Pesquisar livros"></label><button type="button" class="psb-search-clear" data-psb-clear-search aria-label="Limpar pesquisa"'+(!query?' hidden':'')+'>×</button></div></div>'+ 
  '<div class="psb-acervo-layout"><section class="psb-cabinet" aria-label="Estante de livros"><div class="psb-cabinet-crown">✦ &nbsp; SALA DE LEITURA &nbsp; ✦</div><div class="psb-shelf" id="psbShelf">'+allBooks().map(bookCard).join('')+'</div><div class="psb-cabinet-base"></div></section><aside class="psb-catalogue" aria-label="Catálogo de livros"><header><span>ÍNDICE DO ACERVO</span><h3>Catálogo</h3><p>Selecione uma obra da estante.</p></header><div class="psb-catalogue-list">'+allBooks().map(catalogueRow).join('')+'</div></aside></div>'+
  '<div class="psb-empty" id="psbSearchEmpty" hidden>Nenhum livro encontrado. Experimente outra palavra.</div>'+
  '<p class="psb-shelf-note">Livros disponíveis abrem no leitor integrado. Títulos com arquivo pendente aparecem desativados e não são apresentados como obras integrais disponíveis.</p>';
@@ -375,7 +374,8 @@ function filterShelf(){
  let shown=0;
  for(const card of cards){const show=(!q||card.dataset.psbFilter.includes(q));card.hidden=!show;if(show)shown++;}
  for(const entry of document.querySelectorAll('#psbLibrary [data-psb-catalogue]'))entry.hidden=!!q&&!entry.dataset.psbFilter.includes(q);
-  const count=document.getElementById('psbBookCount');if(count)count.textContent=shown+(shown===1?' livro':' livros');
+  const clear=document.querySelector('#psbLibrary [data-psb-clear-search]');if(clear)clear.hidden=!query;
+ const count=document.getElementById('psbBookCount');if(count)count.textContent=shown+(shown===1?' livro':' livros');
  const empty=document.getElementById('psbSearchEmpty');if(empty)empty.hidden=shown>0;
 }
 function shelfCard(id){
@@ -786,6 +786,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('click',e=>{
  if(!allowed()||!e.target.closest('#psbLibrary'))return;
+ if(e.target.closest('[data-psb-clear-search]')){query='';const input=document.getElementById('psbSearch');if(input){input.value='';input.focus();}filterShelf();return;}
  const tab=e.target.closest('[data-psb-tab]');
  if(tab){e.preventDefault();if(tab.dataset.psbTab==='audio')return;if(tab.dataset.psbTab==='upload'&&!isAdmin())return;closeBook(true);activeShelf=tab.dataset.psbTab;lastError='';requestRender();return;}
  const catalogue=e.target.closest('[data-psb-catalogue]');
@@ -834,5 +835,29 @@ document.addEventListener('fullscreenchange',()=>{
 window.addEventListener('uentzoul:auth',()=>{
  if(!allowed()&&(activeBook||readerBusy||bookScene))closeBook(true);
 });
-window.PSICO_BOOK_LIBRARY={render,afterRender,previewCover:id=>{const b=BOOKS.find(x=>x.id===id);return b&&!b.pending?cover(b,0):'';},openChapter:(id,title)=>{if(!allowed()||readerBusy)return;activeShelf='books';query='';lastError='';requestRender();return openBook(id,title);},hasAccess:allowed,books:()=>allBooks().map(({id,title,author,subject,pages,part,cover,colors,pending})=>({id,title,author,subject,pages,part,cover,colors,pending:!!pending})),isOpen:()=>!!activeBook,getReaderContext:()=>allowed()&&documentPDF&&activeBook?{pdf:documentPDF,book:activeBook,leafMap,total:bookPageCount(),currentPage:()=>page,goPage}:null,reset:()=>{closeBook(true);activeShelf='home';query='';}};
+function enterWithReveal(navigate,event,button){
+ const root=document.documentElement;
+ if(root.dataset.pmRoute==='books'||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||window.PsicoMotion?.enabled?.()===false||root.classList.contains('pm-theme-reveal')||root.classList.contains('psb-library-reveal')){navigate();return;}
+ const rect=button.getBoundingClientRect(),pointer=event.detail>0&&Number.isFinite(event.clientX)&&Number.isFinite(event.clientY);
+ const x=pointer?event.clientX:rect.left+rect.width/2,y=pointer?event.clientY:rect.top+rect.height/2;
+ root.style.setProperty('--psb-reveal-x',x+'px');root.style.setProperty('--psb-reveal-y',y+'px');
+ const cleanup=()=>{root.classList.remove('psb-library-reveal');root.style.removeProperty('--psb-reveal-x');root.style.removeProperty('--psb-reveal-y');};
+ let invoked=false;
+ const run=()=>{if(invoked)return;invoked=true;navigate();};
+ if(typeof document.startViewTransition==='function'){
+  root.classList.add('psb-library-reveal');
+  try{
+   const transition=document.startViewTransition(run);
+   transition.updateCallbackDone?.catch(()=>{try{run()}catch(_){}});
+   transition.finished.catch(()=>{}).finally(cleanup);
+   return;
+  }catch(_){cleanup();}
+ }
+ // Browsers without View Transitions receive a short warm radial wash without blocking navigation.
+ run();
+ if(root.dataset.pmRoute!=='books'){cleanup();return;}
+ const wash=document.createElement('div');wash.className='psb-library-wash';wash.setAttribute('aria-hidden','true');document.body.append(wash);
+ const remove=()=>{wash.remove();cleanup();};wash.addEventListener('animationend',remove,{once:true});setTimeout(remove,1100);
+}
+window.PSICO_BOOK_LIBRARY={render,afterRender,enterWithReveal,previewCover:id=>{const b=BOOKS.find(x=>x.id===id);return b&&!b.pending?cover(b,0):'';},openChapter:(id,title)=>{if(!allowed()||readerBusy)return;activeShelf='books';query='';lastError='';requestRender();return openBook(id,title);},hasAccess:allowed,books:()=>allBooks().map(({id,title,author,subject,pages,part,cover,colors,pending})=>({id,title,author,subject,pages,part,cover,colors,pending:!!pending})),isOpen:()=>!!activeBook,getReaderContext:()=>allowed()&&documentPDF&&activeBook?{pdf:documentPDF,book:activeBook,leafMap,total:bookPageCount(),currentPage:()=>page,goPage}:null,reset:()=>{closeBook(true);activeShelf='home';query='';}};
 })();
