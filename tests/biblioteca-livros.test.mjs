@@ -308,7 +308,7 @@ test('Estante e catálogo exibem o mesmo acervo sem antecipar downloads',()=>{
  assert.equal((view.match(/data-psb-book-card=/g)||[]).length,count);
  assert.equal((view.match(/data-psb-catalogue=/g)||[]).length,count);
  assert.equal(h.stats(),0);
- assert.match(main,/await launchBookScene\(b,myToken,next,newMap,readingPage\)/);
+ assert.match(main,/await launchBookScene\(b,myToken,next,newMap,readingPage,requestedPage\)/);
  assert.match(main,/prefers-reduced-motion: reduce/);
  assert.match(css,/\.psb-cinematic-hinge/);
  new vm.Script(main,{filename:'biblioteca-livros.js'});
@@ -375,4 +375,17 @@ test('Leitura do Dia prepara a estante antes da primeira renderização, sem bai
  assert.equal(h.stats(),0);
  library.reset();
  assert.match(library.render(),/Biblioteca de audiobooks/);
+});
+
+
+test('Leitura do Dia começa na folha exata e biblioteca conserva a dupla normal',()=>{
+ const logical=main.match(/function logicalSpread\(n,total,two,solo\)\{[\s\S]*?\n\}/)[0];
+ const opening=main.match(/function openingSpread\(n,total,two,solo,chapterStart\)\{[\s\S]*?\n\}/)[0];
+ const ctx={};vm.runInNewContext(logical+'\n'+opening+';this.opening=openingSpread',ctx);
+ assert.deepEqual(Array.from(ctx.opening(5,20,true,true,5)),[5]);
+ assert.deepEqual(Array.from(ctx.opening(5,20,true,true,null)),[4,5]);
+ assert.deepEqual(Array.from(ctx.opening(4,20,true,true,4)),[4,5]);
+ assert.deepEqual(Array.from(ctx.opening(5,20,false,true,5)),[5]);
+ assert.match(main,/page=readingPage;chapterStartPage=requestedPage/);
+ assert.match(main,/return openBook\(id,title\)/);
 });
