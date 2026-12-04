@@ -2045,7 +2045,7 @@ function renderPageRail(){
   '" data-nb-rail-page="'+pages.length+'">＋<span>Nova folha</span></button></div></div>'+
   '<button class="nb-rail-tab" type="button" data-nb-action="toggleRail" aria-label="'+
    (railOpen?'Recolher':'Abrir')+' lista de folhas" title="'+(railOpen?'Recolher':'Mostrar')+
-   ' folhas">'+(railOpen?'‹':'›')+'</button>';
+   ' folhas" aria-expanded="'+String(railOpen)+'"><svg class="ps-rail-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(railOpen?'M14.5 6.5 9 12l5.5 5.5':'M9.5 6.5 15 12l-5.5 5.5')+'"/></svg></button>';
  host.classList.toggle('is-open',railOpen);
  $('nbWorkspace').classList.toggle('rail-open',railOpen);
  const scroller=host.querySelector('.nb-rail-scroll');if(scroller)scroller.scrollTop=oldScroll;

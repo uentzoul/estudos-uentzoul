@@ -1868,7 +1868,7 @@ test('Concentração oferece três faixas de jazz e três lo-fi com créditos, l
  assert.ok(source.includes('audio.loop=true'));
  assert.ok(source.includes('sounds.filter(item=>!item.group)'));
  assert.ok(source.includes("soundGroups.get(item.group||'Sons ambientes')"));
- assert.match(workspace,/concentracao\.html\?v=20261203-audio-fast1/);
+ assert.match(workspace,/concentracao\.html\?v=20261203-coherence-v2/);
 });
 
 test('Podcast mobile mantém player e transcrição, com opções secundárias recolhidas',()=>{
@@ -2145,9 +2145,10 @@ test('Biblioteca: leitor mobile ocupa a largura, controla páginas sem rolar a i
 
 test('Integração visual mantém os editores sem moldura externa e preserva as artes do Meu Espaço',()=>{
  const css=read('psicoteca-ui.css'),loader=read('site-version.js'),space=read('meu-espaco.html');
- for(const name of ['index.html','caderno.html','meu-espaco.html','mapa-mental.html','concentracao.html'])assert.match(read(name),/psicoteca-ui\\.css\\?v=20261203-coherence-v1/);
- assert.match(css,/#main #uentzoulCadernoFrame\\{border:0!important;border-radius:0!important;box-shadow:none!important/);
- assert.match(loader,/padding:0!important;overflow:hidden;background:var\\(--ps-ui-bg,var\\(--bg\\)\\)/);
+ for(const name of ['index.html','caderno.html','meu-espaco.html','mapa-mental.html','concentracao.html'])assert.match(read(name),/psicoteca-ui\.css\?v=20261203-coherence-v2/);
+ assert.match(css,/#main #uentzoulCadernoFrame\{border:0!important;border-radius:0!important;box-shadow:none!important/);
+ assert.match(loader,/padding:0!important;overflow:hidden;background:var\(--ps-ui-bg,var\(--bg\)\)/);
  assert.match(space,/ws-editorial-art/);assert.match(space,/wsEditorialTrace/);
  assert.match(css,/prefers-reduced-motion:reduce/);
+ assert.match(read('caderno.js'),/ps-rail-chevron/);
 });

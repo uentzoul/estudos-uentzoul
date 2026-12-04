@@ -9,11 +9,12 @@ html[data-pm-route="workspace"] .app>.main:not(.nb-shell-active),html #psicoWork
 #psicoWorkspaceFrame,#psicoMindmapFrame,#psicoFocusFrame{border:0;border-radius:0;box-shadow:none;display:block}
 #psicoMindmapFrame{background:var(--ps-ui-bg)!important}
 /* Back / disclosure controls: a common optical center, not a font baseline. */
-:is(#pmNavCollapse,.pm-mobile-menu-toggle,.pm-mobile-drawer-close,.library-back,.v-back,.cv-home,.subject-hub-back,.nb-rail-tab,.nb-drawer-top button,.spotify-toggle){box-sizing:border-box;align-items:center;justify-content:center;text-align:center;line-height:1}
-:is(#pmNavCollapse,.pm-mobile-menu-toggle,.pm-mobile-drawer-close,.library-back,.v-back,.cv-home,.nb-drawer-top button){display:inline-grid;place-items:center;border-radius:var(--ps-ui-control-radius)}
+#pmNavCollapse,:is(.pm-mobile-menu-toggle,.pm-mobile-drawer-close,.library-back,.v-back,.cv-home,.subject-hub-back,.nb-rail-tab,.nb-drawer-top button,.spotify-toggle){box-sizing:border-box;align-items:center;justify-content:center;text-align:center;line-height:1}
+#pmNavCollapse,:is(.pm-mobile-menu-toggle,.pm-mobile-drawer-close,.library-back,.v-back,.cv-home,.nb-drawer-top button){place-items:center;border-radius:var(--ps-ui-control-radius)}
+:is(.library-back,.v-back,.cv-home,.nb-drawer-top button){display:inline-grid}
 @media(max-width:760px){#pmNavCollapse{display:none}}
-:is(#pmNavCollapse,.pm-mobile-menu-toggle,.pm-mobile-drawer-close,.library-back,.v-back,.cv-home,.subject-hub-back,.nb-rail-tab,.spotify-toggle) > svg{display:block;flex:none;margin:0;stroke-linecap:round;stroke-linejoin:round}
-:is(#pmNavCollapse,.library-back,.v-back) > svg{width:var(--ps-ui-icon);height:var(--ps-ui-icon)}
+#pmNavCollapse > svg,:is(.pm-mobile-menu-toggle,.pm-mobile-drawer-close,.library-back,.v-back,.cv-home,.subject-hub-back,.nb-rail-tab,.spotify-toggle) > svg{display:block;flex:none;margin:0;stroke-linecap:round;stroke-linejoin:round}
+#pmNavCollapse > svg,:is(.library-back,.v-back) > svg{width:var(--ps-ui-icon);height:var(--ps-ui-icon)}
 .semester-chevron,.subject-hub-card-arrow,.nb-menu-chevron{display:inline-grid;place-items:center;flex:none;align-self:center;line-height:1}
 .subject-hub-card-arrow>svg,.semester-chevron>svg{display:block;margin:0;stroke-linecap:round;stroke-linejoin:round}
 :is(.sh-back,.sh-action,.dm-soft-button,.dm-head-action,.dm-float-close){align-items:center;justify-content:center;border-radius:var(--ps-ui-control-radius);line-height:1.35}
