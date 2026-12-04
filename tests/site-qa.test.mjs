@@ -1428,7 +1428,7 @@ test('Início usa períodos originais, sem juntar aulas consecutivas, e abre cap
  assert.doesNotMatch(home,/Meu progresso|Agenda de avaliações/);
  assert.match(html,/document\.documentElement\.dataset\.pmRoute=current\.page/);
  assert.match(html,/html:not\(\[data-pm-route="messages"\]\) #profileSidebar/);
- const action=html.match(/function openHomeReading\(key\)\{[\s\S]*?\n\}/);
+ const action=html.match(/function openHomeReading\(key,source=null\)\{[\s\S]*?\n\}/);
  assert.ok(action);
  const calls=[],readingItem=dailyCtx.HOME_READING_CHAPTERS.demo;
  const routeCtx={HOME_READING_CHAPTERS:{demo:readingItem},semester:'2027/1',homeLocalDate:()=> '2026-12-31',current:{page:'home'},document:{querySelector:()=>null},go:page=>calls.push(page),window:{uentzoulAdminConfig:{isAdmin:()=>true},PSICO_ACADEMIC_ACCESS:{verified:()=>false},PSICO_BOOK_LIBRARY:{openChapter:(...args)=>calls.push(args)}}};
@@ -2230,4 +2230,18 @@ test('Concentração usa um único botão para imersão e tela cheia, com saída
  await btn.onclick();document.fullscreenElement=null;event();assert.equal(quietClass,false);
  stage.requestFullscreen=async()=>{throw Error('blocked')};await btn.onclick();assert.equal(quietClass,true);await btn.onclick();assert.equal(quietClass,false);
  assert.match(html,/drop-shadow\(0 0 9px color-mix\(in srgb,var\(--subject-accent,var\(--accent,var\(--blue\)\)\) 40%,transparent\)\)/);
+});
+
+
+test('Múltiplas leituras mantêm uma linha visível e listam todas em janela suspensa',()=>{
+ const fn=html.match(/function renderHomeToday\(\)\{[\s\S]*?\n\}/)[0];
+ const rows=[{key:'scheduled-a',title:'Livro A',chapter:'Capítulo A',official:true},{key:'scheduled-b',title:'Livro B',chapter:'Capítulo B',official:true}];
+ const ctx={semester:'2027/1',homeRenderedDate:'',homeLocalDate:()=> '2027-03-01',esc:String,agendaAvailable:()=>false,HOME_READING_CHAPTERS:{},window:{PSICO_DAILY_READINGS:{items:()=>rows},uentzoulAdminConfig:{isAdmin:()=>false}}};
+ vm.runInNewContext(fn+';this.daily=renderHomeToday',ctx);
+ const multi=ctx.daily(),split=multi.indexOf('id="homeReadingPopover"');
+ assert.ok(split>0);assert.match(multi.slice(0,split),/Mais 1 leitura para hoje/);
+ assert.match(multi.slice(0,split),/Livro A/);assert.doesNotMatch(multi.slice(0,split),/Livro B/);
+ assert.match(multi.slice(split),/Livro A/);assert.match(multi.slice(split),/Livro B/);
+ assert.match(multi,/popover="manual"/);assert.match(html,/#homeReadingPopover\{position:fixed/);
+ rows.pop();assert.doesNotMatch(ctx.daily(),/homeReadingPopover|homeReadingMore/);
 });

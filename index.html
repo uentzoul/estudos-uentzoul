@@ -2686,6 +2686,26 @@ html .dashboard-hero.slogan-hero .slogan-title-accent{color:var(--blue)}
 .home-reading-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:none}
 .home-reading-add{font:inherit;font-size:11px;font-weight:650;color:var(--blue);border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:5px 8px;white-space:nowrap;cursor:pointer}
 .home-reading-add:hover{border-color:var(--blue)}
+.home-reading-more{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:6px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;color:var(--muted);font:inherit;font-size:11px;font-weight:650;text-align:left;cursor:pointer}
+.home-reading-more:hover,.home-reading-more[aria-expanded=true]{color:var(--blue)}
+.home-reading-more svg{width:15px;height:15px;flex:none;transition:transform .2s ease}
+.home-reading-more[aria-expanded=true] svg{transform:rotate(180deg)}
+#main .home-reading-primary.has-more .home-reading-row{padding-block:4px;gap:8px}
+#main .home-reading-primary.has-more .home-reading-mini.psb-book{flex-basis:46px;width:46px;max-width:46px;margin-block:2px}
+#main .home-reading-primary.has-more .home-reading-description{display:none}
+#homeReadingPopover{position:fixed;inset:auto;z-index:19000;margin:0;box-sizing:border-box;width:var(--reading-popover-width,340px);max-width:calc(100vw - 24px);max-height:var(--reading-popover-height,65dvh);overflow:auto;overscroll-behavior:contain;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:12px 15px;box-shadow:0 12px 36px #0004,0 2px 7px #0002}
+#homeReadingPopover:not([data-open=true]){display:none!important}
+#homeReadingPopover[data-open=true]{animation:homeReadingDropdown .18s ease-out both}
+#homeReadingPopover .home-reading-row{padding:10px 0;gap:12px}
+#homeReadingPopover .home-reading-copy strong{font-size:14px}
+#homeReadingPopover .home-reading-copy>span{font-size:12px}
+#homeReadingPopover .home-reading-mini.psb-book{width:54px;max-width:54px;flex-basis:54px}
+.home-reading-pop-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
+.home-reading-pop-head strong{font-size:13px;font-weight:700}
+.home-reading-pop-head button{border:0;background:transparent;color:var(--muted);border-radius:6px;cursor:pointer;width:30px;height:30px;font-size:19px;line-height:1}
+.home-reading-pop-head button:hover{background:var(--soft);color:var(--ink)}
+@keyframes homeReadingDropdown{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#homeReadingPopover[data-open=true]{animation:none}.home-reading-more svg{transition:none}}
 #dailyReadingDialog{width:min(560px,calc(100% - 24px));max-height:85dvh;overflow:auto;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 20px 70px #0005}
 #dailyReadingDialog::backdrop{background:#0007}
 #dailyReadingDialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
@@ -3823,10 +3843,47 @@ function renderHomeToday(){
   (mini?'<span class="home-reading-mini psb-book" aria-hidden="true">'+mini+'</span>':'')+
   '<span class="home-reading-copy"><strong>'+esc(r.title)+'</strong>'+(r.author?'<span class="home-reading-author">'+esc(r.author)+'</span>':'')+'<span class="home-reading-chapter">'+esc(r.readingLabel||r.chapter)+'</span>'+(r.description?'<span class="home-reading-description">'+esc(r.description)+'</span>':'')+'</span>'+
   '<svg class="home-reading-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>';
- }).join('');
+ });
+ const multi=readingRows.length>1;
+ const readingContent=readingRows.length?'<div class="home-reading-primary'+(multi?' has-more':'')+'">'+readingRows[0]+'</div>'+(multi?'<button id="homeReadingMore" class="home-reading-more" type="button" aria-expanded="false" aria-controls="homeReadingPopover" data-home-reading-toggle><span>'+(readingRows.length===2?'Mais 1 leitura para hoje':'Mais '+(readingRows.length-1)+' leituras para hoje')+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="homeReadingPopover" popover="manual" role="region" aria-labelledby="homeReadingPopoverHeading" data-open="false"><div class="home-reading-pop-head"><strong id="homeReadingPopoverHeading">Leituras de hoje · '+readingRows.length+'</strong><button type="button" data-home-reading-close aria-label="Fechar leituras">×</button></div>'+readingRows.join('')+'</div>':''):'<p class="home-day-empty">Os livros continuam disponíveis na Biblioteca.</p>';
  return '<div class="home-daily" data-home-preview="'+(preview?'true':'false')+'" data-home-admin="'+String(admin)+'" data-reading-date="'+esc(date)+'"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading"><div class="home-day-head"><div><h2 id="homeDayHeading">Aulas</h2><p>'+esc(dateLabel)+(preview?' · Simulação administrativa (horários fictícios)':' · Horário habitual da grade')+'</p></div>'+(agendaAvailable()?'<button class="home-section-link" type="button" data-action="agenda-tab:horarios"><span class="home-link-label">Horários da semana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>':'')+'</div>'+schedule+'</section>'+
- '<section class="home-day-panel home-reading" aria-labelledby="homeReadingHeading"><div class="home-day-head"><div><h2 id="homeReadingHeading">Leitura do dia</h2><p>'+ (scheduled.length?scheduled.length+(scheduled.length===1?' leitura programada':' leituras programadas')+(preview?' · inclui prévia administrativa':''):preview?'Simulação administrativa · leituras fictícias':readings.some(r=>r.official)?'Referência do cronograma':readings.length?'Sugestão de revisão · sem leitura indicada hoje':'Nenhuma leitura indicada para este dia')+'</p></div><div class="home-reading-actions">'+addReading+'<button class="home-section-link" type="button" data-action="page:books"><span class="home-link-label">Biblioteca</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div></div>'+ (readingRows||'<p class="home-day-empty">Os livros continuam disponíveis na Biblioteca.</p>')+'</section></div>';
+ '<section class="home-day-panel home-reading" aria-labelledby="homeReadingHeading"><div class="home-day-head"><div><h2 id="homeReadingHeading">Leitura do dia</h2><p>'+ (scheduled.length?scheduled.length+(scheduled.length===1?' leitura programada':' leituras programadas')+(preview?' · inclui prévia administrativa':''):preview?'Simulação administrativa · leituras fictícias':readings.some(r=>r.official)?'Referência do cronograma':readings.length?'Sugestão de revisão · sem leitura indicada hoje':'Nenhuma leitura indicada para este dia')+'</p></div><div class="home-reading-actions">'+addReading+'<button class="home-section-link" type="button" data-action="page:books"><span class="home-link-label">Biblioteca</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div></div>'+ readingContent+'</section></div>';
 }
+function homeReadingPopoverPosition(){
+ const trigger=document.getElementById('homeReadingMore'),panel=document.getElementById('homeReadingPopover');
+ if(!trigger||!panel||panel.dataset.open!=='true')return;
+ const rect=trigger.getBoundingClientRect(),card=trigger.closest('.home-reading').getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=window.innerHeight;
+ const width=Math.min(card.width,vw-24),left=Math.max(12,Math.min(card.left,vw-width-12));
+ const below=vh-rect.bottom-12,above=rect.top-12;
+ const upward=below<150&&above>below;
+ panel.style.setProperty('--reading-popover-width',width+'px');
+ panel.style.setProperty('--reading-popover-height',Math.max(80,(upward?above:below)-8)+'px');
+ panel.style.left=left+'px';panel.style.top=upward?'auto':(rect.bottom+7)+'px';
+ panel.style.bottom=upward?(vh-rect.top+7)+'px':'auto';
+}
+function setHomeReadingPopover(open,restoreFocus=false){
+ const trigger=document.getElementById('homeReadingMore'),panel=document.getElementById('homeReadingPopover');
+ if(!trigger||!panel)return;
+ if(open){
+  panel.dataset.open='true';trigger.setAttribute('aria-expanded','true');homeReadingPopoverPosition();
+  try{panel.showPopover?.()}catch(_){}
+ }else{
+  try{panel.hidePopover?.()}catch(_){}
+  panel.dataset.open='false';trigger.setAttribute('aria-expanded','false');
+  if(restoreFocus)trigger.focus();
+ }
+}
+document.addEventListener('click',e=>{
+ const trigger=e.target.closest?.('[data-home-reading-toggle]');
+ if(trigger){setHomeReadingPopover(trigger.getAttribute('aria-expanded')!=='true');return}
+ if(e.target.closest?.('[data-home-reading-close]')){setHomeReadingPopover(false,true);return}
+ if(!e.target.closest?.('#homeReadingPopover'))setHomeReadingPopover(false);
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&document.getElementById('homeReadingPopover')?.dataset.open==='true'){e.preventDefault();setHomeReadingPopover(false,true);}
+});
+window.addEventListener('resize',homeReadingPopoverPosition);
+document.addEventListener('scroll',homeReadingPopoverPosition,true);
 setInterval(()=>{if(current.page==='home'&&homeRenderedDate&&homeRenderedDate!==homeLocalDate())render()},60000);
 
 // Marca da home: a entrada começa quando o cabeçalho está efetivamente visível.
@@ -5866,11 +5923,11 @@ function currentAudioPath(){return episodeUri(current.audioSubject,audioSelectio
 function downloadEpisodeAction(k,i){if(!DB.audio[k]||!Number.isInteger(i)||i<0||i>=audioEpisodes(k).length)return;preparePodcast(k,i,false);}
 /* Recuperar os episódios baixados quando o site é aberto novamente. */
 const podcastDBOpening=openPodcastDB().then(()=>{const tx=podcastDB.transaction(POD_DB_STORE,'readonly'),req=tx.objectStore(POD_DB_STORE).getAllKeys();req.onsuccess=()=>{req.result.forEach(key=>episodeReady.add(key));if(isPodcastView())updatePickedAudioLabels()};return podcastDB}).catch(e=>{console.warn('Cache local indisponível',e);return null;});
-function openHomeReading(key){
+function openHomeReading(key,source=null){
  const item=Object.hasOwn(HOME_READING_CHAPTERS,key)?HOME_READING_CHAPTERS[key]:window.PSICO_DAILY_READINGS?.item(key,homeLocalDate());
  if(!item)return;
  if((key==='demo'||key==='demo2')&&(semester!=='2027/1'||homeLocalDate()>='2027-01-01'||window.uentzoulAdminConfig?.isAdmin?.()!==true))return;
- const row=document.querySelector('[data-action="home-reading:'+key+'"]');
+ const row=source||document.querySelector('[data-action="home-reading:'+key+'"]');
  if(current.page!=='home'||row?.dataset.opening==='true')return;
  const library=window.PSICO_BOOK_LIBRARY;
  if(window.PSICO_ACADEMIC_ACCESS?.verified?.()&&!library?.openChapter){toast('Biblioteca ainda carregando. Tente novamente.');return;}
@@ -5892,10 +5949,10 @@ function openHomeReading(key){
   }});
  }else{navigate();openSelected();}
 }
-function onAction(act){
+function onAction(act,source=null){
  if(act==='home-reading-manage'){if(window.uentzoulAdminConfig?.isAdmin?.()===true)void window.PSICO_DAILY_READINGS?.manage(homeLocalDate());return;}
  if(act.startsWith('home-reading:')){
-  openHomeReading(act.slice('home-reading:'.length));
+  openHomeReading(act.slice('home-reading:'.length),source);
   return;
  }
  if(act.startsWith('trailAudio:')){
@@ -6010,7 +6067,7 @@ document.addEventListener('click',e=>{
   return;
  }
  const a=e.target.closest('[data-action]');
- if(a){e.preventDefault();if(a.dataset.action==='page:books'&&current.page!=='books'&&window.PSICO_BOOK_LIBRARY?.enterWithReveal){window.PSICO_BOOK_LIBRARY.enterWithReveal(()=>go('books'),e,a);return;}onAction(a.dataset.action);return}
+ if(a){e.preventDefault();if(a.dataset.action==='page:books'&&current.page!=='books'&&window.PSICO_BOOK_LIBRARY?.enterWithReveal){window.PSICO_BOOK_LIBRARY.enterWithReveal(()=>go('books'),e,a);return;}onAction(a.dataset.action,a);return}
  const b=e.target.closest('[data-page]');
  if(b){e.preventDefault();if(b.dataset.page==='books'&&current.page!=='books'&&window.PSICO_BOOK_LIBRARY?.enterWithReveal){window.PSICO_BOOK_LIBRARY.enterWithReveal(()=>go('books'),e,b);return;}go(b.dataset.page)}
 });
