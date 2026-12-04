@@ -131,11 +131,11 @@ dmWMedia=function(message){
 function pendingMarkup(p){
   const item=state.byId.get(p.stickerId);
   if(!item)return '';
-  const failed=p.status==='failed';
+  const failed=p.status==='failed'||p.status==='waiting';
   return '<div class="dm-message mine pm-sticker-pending" data-pm-sticker-pending="'+clean(p.localId)+'">'+
     '<div class="dm-message-bubble"><div class="pm-sticker-message"><img class="pm-sticker-displayed" src="'+clean(item.url)+'" alt="'+clean(item.title)+'"></div>'+
     '<div class="dm-message-info pm-sticker-delivery">'+(failed?
-    '<span>Não enviada</span><button type="button" data-pm-sticker-retry="'+clean(p.localId)+'">Tentar novamente</button>':
+    '<span title="'+clean(p.error||'')+'">'+(p.status==='waiting'?'Aguardando chave do destinatário':'Não enviada')+'</span><button type="button" data-pm-sticker-retry="'+clean(p.localId)+'">Tentar novamente</button>':
     '<span aria-label="Enviando figurinha">Enviando…</span>')+'</div></div></div>';
 }
 const originalThread=dmThreadHtml;
@@ -164,7 +164,8 @@ function appendPending(p){
   view.scrollTop=view.scrollHeight;
 }
 async function transmit(item,pending){
-  if(!session()||pending.owner!==onlineUser.id)return;
+  if(!session()||pending.owner!==onlineUser.id||pending.serverId||pending.inFlight)return;
+  pending.inFlight=true;
   pending.status='sending';
   const match=document.querySelector('[data-pm-sticker-pending="'+pending.localId+'"]');
   if(match){const info=match.querySelector('.pm-sticker-delivery');if(info)info.innerHTML='<span>Enviando…</span>';}
@@ -189,14 +190,17 @@ async function transmit(item,pending){
       if(document.querySelector('#dmMessages'))dmShow();
     }
   }catch(error){
-    pending.status='failed';
+    pending.status=error?.code==='CHAT_KEYS_PENDING'?'waiting':'failed';
+    pending.error=error?.message||'Falha no envio.';
+    pending.retryAt=Date.now()+30000;
     const message=document.querySelector('[data-pm-sticker-pending="'+pending.localId+'"]');
     if(message){
       const info=message.querySelector('.pm-sticker-delivery');
-      if(info)info.innerHTML='<span>Não enviada</span><button type="button" data-pm-sticker-retry="'+clean(pending.localId)+'">Tentar novamente</button>';
+      if(info){info.innerHTML='<span title="'+clean(pending.error)+'">'+(pending.status==='waiting'?'Aguardando chave do destinatário':'Não enviada')+'</span><button type="button" data-pm-sticker-retry="'+clean(pending.localId)+'">Tentar novamente</button>';}
     }
+    if(pending.status==='failed')toast(pending.error);
     console.warn('Falha ao enviar figurinha',error);
-  }
+  }finally{pending.inFlight=false}
 }
 function send(id){
   const item=state.byId.get(id);
@@ -275,7 +279,7 @@ document.addEventListener('click',function(event){
   if(retry){event.preventDefault();event.stopImmediatePropagation();
     const pending=state.pending.find(p=>p.localId===retry.dataset.pmStickerRetry);
     const item=pending&&state.byId.get(pending.stickerId);
-    if(pending&&item&&pending.status==='failed')void transmit(item,pending);
+    if(pending&&item&&['failed','waiting'].includes(pending.status))void transmit(item,pending);
     return;
   }
   if(target.closest('[data-pm-sticker-reload]')){
@@ -292,5 +296,6 @@ dmWOpen=function(type,id){state.open=false;return originalOpen(type,id)};
 const originalLogout=dmOnLogout;
 dmOnLogout=function(){reset();state.owner=null;return originalLogout()};
 window.uentzoulMessenger.onLogout=dmOnLogout;
+setInterval(()=>{if(document.hidden||!session())return;for(const p of state.pending){if(p.owner!==onlineUser.id||p.status!=='waiting'||Date.now()<p.retryAt)continue;const item=state.byId.get(p.stickerId);if(item)void transmit(item,p)}},15000);
 window.uentzoulStickerPacks={refresh:()=>retrieve(true),panel:drawer,getSticker:id=>state.byId.get(id)||null};
 })();

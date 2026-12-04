@@ -53,7 +53,7 @@ async function recipients(client,uid,r){
  const epoch=r.recipient_id?conv:conv+':'+await hash(members.join(','));
  const q=await client.from('psico_chat_devices').select('user_id,device_id,public_key',{count:'exact'}).in('user_id',members).order('device_id').limit(1000);
  if(q.error||!Array.isArray(q.data)||q.count!==q.data.length)fail('Não foi possível verificar os dispositivos da conversa.');
- if(members.some(m=>!q.data.some(x=>x.user_id===m)))fail('A criptografia será ativada assim que todos os participantes acessarem a versão atualizada da PsicoTeca. Tente novamente depois.');
+ if(members.some(m=>!q.data.some(x=>x.user_id===m))){const error=Error('Ainda há participantes sem chave de criptografia. O envio será possível quando eles acessarem a Psicoteca.');error.code='CHAT_KEYS_PENDING';throw error}
  const devices=[];
  for(const x of q.data){if(!members.includes(x.user_id)||await hash(un64(x.public_key))!==x.device_id)fail('Dispositivo inválido.');const key=await C().subtle.importKey('spki',un64(x.public_key),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);devices.push({...x,key})}
  return {epoch,devices,signature:JSON.stringify(devices.map(x=>[x.user_id,x.device_id]))};

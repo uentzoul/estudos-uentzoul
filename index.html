@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
 <script>try{const m=location.hash.match(/^#psico-share=([0-9a-f-]{36})$/i);if(m){sessionStorage.setItem('psico_pending_shared_link',m[1]);history.replaceState(null,'',location.pathname+location.search);}}catch(_){}</script>
-<script src="chat-e2ee.js?v=20261201-e2ee-2"></script>
+<script src="chat-e2ee.js?v=20261203-e2ee-3"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="PsicoTeca: materiais, simulados, flashcards, podcasts e agenda para estudar Psicologia em um só lugar.">
@@ -219,6 +219,7 @@ html.js-enabled:not(.app-ready) #staticFallback{display:none!important}
 .profile-avatar{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;background:#e7effa;color:#28517d;font-size:16px;font-weight:800;object-fit:cover;overflow:hidden;border:1px solid #dce6f0}
 .profile-avatar.sm{width:31px;height:31px;font-size:11px}
 .profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-avatar-default{display:block;flex:none;color:#7164ad}html[data-theme=dark] .profile-avatar-default{color:#b2a6e8}
 .profile-panel-info{flex:1;min-width:0}.profile-panel-info strong{font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.profile-panel-info span{font-size:11px;color:#677b8f;display:block}
 .profile-action{display:block;margin-top:12px;width:100%;background:#244f82;color:white;border:0;border-radius:9px;padding:10px 8px;font-size:12px;font-weight:700}
 .profile-action:hover{background:#173a64}.profile-note{display:block;margin-top:8px;font-size:11px;color:#6b798a;line-height:1.45}
@@ -6130,7 +6131,7 @@ function clearRecoveryUrl(){
  }
 }
 const initials=name=>(name||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
-function avatar(name,src,small=false){const safe=typeof src==='string'&&(/^(data:image\/(jpeg|png|webp);base64,)/.test(src)||/^https:\/\//.test(src))?src:'';return `<div class="profile-avatar${small?' sm':''}">${safe?`<img alt="" src="${esc(safe)}">`:esc(initials(name))}</div>`;}
+function avatar(name,src,small=false){const safe=typeof src==='string'&&(/^(data:image\/(jpeg|png|webp);base64,)/.test(src)||/^https:\/\//.test(src))?src:'';return `<div class="profile-avatar${small?' sm':''}">${safe?`<img alt="" src="${esc(safe)}">`:`<svg class="profile-avatar-default" viewBox="0 0 48 48" width="68%" height="68%" aria-hidden="true" fill="currentColor"><circle cx="24" cy="16" r="8" opacity=".92"/><path d="M8 39v-2a16 16 0 0 1 32 0v2a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2Z" opacity=".72"/></svg>`}</div>`;}
 function current(){return onlineUser?{name:remoteProfile?.display_name||onlineUser.email||'Estudante',avatar:remoteProfile?.avatar_url||'',online:true,id:onlineUser.id}:null}
 let concursoHiddenIds=new Set();
 function renderAside(){
@@ -7387,6 +7388,7 @@ dmSend=async function(kindOverride=null,specialValue=''){
  }catch(e){
   if(path)await client.storage.from('uentzoul-chat-media').remove([path]);
   dm.error=e?.message||'Mensagem não enviada.';
+  toast(dm.error);
  }finally{dm.sending=false;dmShow();if(!dm.error)document.getElementById('dmPrompt')?.focus()}
 };
 async function dmWStopRecord(cancel){
@@ -9044,11 +9046,11 @@ dmWMedia=function(message){
 function pendingMarkup(p){
   const item=state.byId.get(p.stickerId);
   if(!item)return '';
-  const failed=p.status==='failed';
+  const failed=p.status==='failed'||p.status==='waiting';
   return '<div class="dm-message mine pm-sticker-pending" data-pm-sticker-pending="'+clean(p.localId)+'">'+
     '<div class="dm-message-bubble"><div class="pm-sticker-message"><img class="pm-sticker-displayed" src="'+clean(item.url)+'" alt="'+clean(item.title)+'"></div>'+
     '<div class="dm-message-info pm-sticker-delivery">'+(failed?
-    '<span>Não enviada</span><button type="button" data-pm-sticker-retry="'+clean(p.localId)+'">Tentar novamente</button>':
+    '<span title="'+clean(p.error||'')+'">'+(p.status==='waiting'?'Aguardando chave do destinatário':'Não enviada')+'</span><button type="button" data-pm-sticker-retry="'+clean(p.localId)+'">Tentar novamente</button>':
     '<span aria-label="Enviando figurinha">Enviando…</span>')+'</div></div></div>';
 }
 const originalThread=dmThreadHtml;
@@ -9077,7 +9079,8 @@ function appendPending(p){
   view.scrollTop=view.scrollHeight;
 }
 async function transmit(item,pending){
-  if(!session()||pending.owner!==onlineUser.id)return;
+  if(!session()||pending.owner!==onlineUser.id||pending.serverId||pending.inFlight)return;
+  pending.inFlight=true;
   pending.status='sending';
   const match=document.querySelector('[data-pm-sticker-pending="'+pending.localId+'"]');
   if(match){const info=match.querySelector('.pm-sticker-delivery');if(info)info.innerHTML='<span>Enviando…</span>';}
@@ -9104,14 +9107,17 @@ async function transmit(item,pending){
       if(document.querySelector('#dmMessages'))dmShow();
     }
   }catch(error){
-    pending.status='failed';
+    pending.status=error?.code==='CHAT_KEYS_PENDING'?'waiting':'failed';
+    pending.error=error?.message||'Falha no envio.';
+    pending.retryAt=Date.now()+30000;
     const message=document.querySelector('[data-pm-sticker-pending="'+pending.localId+'"]');
     if(message){
       const info=message.querySelector('.pm-sticker-delivery');
-      if(info)info.innerHTML='<span>Não enviada</span><button type="button" data-pm-sticker-retry="'+clean(pending.localId)+'">Tentar novamente</button>';
+      if(info){info.innerHTML='<span title="'+clean(pending.error)+'">'+(pending.status==='waiting'?'Aguardando chave do destinatário':'Não enviada')+'</span><button type="button" data-pm-sticker-retry="'+clean(pending.localId)+'">Tentar novamente</button>';}
     }
+    if(pending.status==='failed')toast(pending.error);
     console.warn('Falha ao enviar figurinha',error);
-  }
+  }finally{pending.inFlight=false}
 }
 function send(id){
   const item=state.byId.get(id);
@@ -9190,7 +9196,7 @@ document.addEventListener('click',function(event){
   if(retry){event.preventDefault();event.stopImmediatePropagation();
     const pending=state.pending.find(p=>p.localId===retry.dataset.pmStickerRetry);
     const item=pending&&state.byId.get(pending.stickerId);
-    if(pending&&item&&pending.status==='failed')void transmit(item,pending);
+    if(pending&&item&&['failed','waiting'].includes(pending.status))void transmit(item,pending);
     return;
   }
   if(target.closest('[data-pm-sticker-reload]')){
@@ -9208,6 +9214,7 @@ dmWOpen=function(type,id){state.open=false;return originalOpen(type,id)};
 const originalLogout=dmOnLogout;
 dmOnLogout=function(){reset();state.owner=null;return originalLogout()};
 window.uentzoulMessenger.onLogout=dmOnLogout;
+setInterval(()=>{if(document.hidden||!session())return;for(const p of state.pending){if(p.owner!==onlineUser.id||p.status!=='waiting'||Date.now()<p.retryAt)continue;const item=state.byId.get(p.stickerId);if(item)void transmit(item,p)}},15000);
 window.uentzoulStickerPacks={refresh:()=>retrieve(true),panel:drawer,getSticker:id=>state.byId.get(id)||null};
 })();
 
