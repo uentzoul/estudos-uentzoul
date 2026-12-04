@@ -20,3 +20,18 @@ test('unregistered recipient blocks plaintext fallback',async()=>{await assert.r
 test('group membership change automatically excludes removed participant',async()=>{const g={sender_id:a,room_id:'room',body:'group secret',kind:'text'};const old=await E.sealRow(client,a,g);assert.equal((await E.openRow(c,old)).body,g.body);members=[a,b];const x=await E.sealRow(client,a,g);assert.equal((await E.openRow(b,x)).body,g.body);assert.equal((await E.openRow(c,x)).e2ee_locked,true)});
 test('global unchanged',async()=>{const x={sender_id:a,room_id:'00000000-0000-4000-8000-000000000001',body:'public',kind:'text'};assert.deepEqual(await E.sealRow(client,a,x),x)});
 test('private key survives reload without prompts',async()=>{const x=await E.sealRow(client,a,r);E.clearMedia();await E.register(client,b);assert.equal((await E.openRow(b,x)).body,r.body)});
+
+// Activity ordering is shared by private and group chats.
+test('conversation ordering follows latest activity',async()=>{
+ const {readFileSync}=await import('node:fs');const {runInNewContext}=await import('node:vm');
+ const source=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const direct=source.match(/function dmConversations\(\)\{[\s\S]*?\n\}/)[0];
+ const rows=source.match(/function dmWRows\(\)\{[\s\S]*?\n\}/)[0];
+ const at=n=>new Date(n*1000).toISOString();
+ const dm={owner:'me',people:[{user_id:'me'},{user_id:'alice'},{user_id:'bob'},{user_id:'zoe'}],messages:[{sender_id:'me',recipient_id:'alice',created_at:at(1)},{sender_id:'bob',recipient_id:'me',created_at:at(3)},{sender_id:'alice',recipient_id:'me',created_at:at(5)}],rooms:[{id:'group',kind:'group',name:'Grupo',created_at:at(2)}],roomMessages:[{room_id:'group',created_at:at(1),sender_id:'alice'},{room_id:'group',created_at:at(4),sender_id:'me'}]};
+ const context={dm,dmW:{reads:[]},dmValid:()=>true,dmPrettyPerson:id=>({display_name:id})};
+ assert.equal(runInNewContext(direct+'\n'+rows+'\ndmWRows().map(x=>x.id).join(",")',context),'alice,group,bob,zoe');
+ dm.roomMessages.push({room_id:'group',created_at:at(6),sender_id:'bob'});
+ assert.equal(runInNewContext(direct+'\n'+rows+'\ndmWRows().map(x=>x.id).join(",")',context),'group,alice,bob,zoe');
+ assert.ok(source.includes("return rows+'<div class=\"dm-contact pm-maintenance-contact"));
+});

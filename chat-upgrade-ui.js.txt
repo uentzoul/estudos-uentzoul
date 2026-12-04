@@ -15,12 +15,14 @@ function dmWRows(){
  const direct=dmConversations(),seen=new Set(direct.map(x=>x.id));
  for(const p of dm.people){if(p.user_id!==dm.owner&&!seen.has(p.user_id)){seen.add(p.user_id);direct.push({id:p.user_id,last:null,unread:0})}}
  const groups=dm.rooms.filter(r=>r.kind==='group').map(r=>{
-  const last=dm.roomMessages.find(m=>m.room_id===r.id);
+  const last=dm.roomMessages.reduce((latest,m)=>m.room_id===r.id&&(!latest||Date.parse(m.created_at)>Date.parse(latest.created_at))?m:latest,null);
   const read=dmW.reads.find(x=>x.room_id===r.id&&x.user_id===dm.owner);
   const unread=dm.roomMessages.filter(m=>m.room_id===r.id&&m.sender_id!==dm.owner&&!m.deleted_at&&(!read?.read_at||m.created_at>read.read_at)).length;
   return {type:'group',id:r.id,room:r,last,unread};
  });
- return direct.map(x=>({...x,type:'private'})).concat(groups).sort((a,b)=>new Date(b.last?.created_at||0)-new Date(a.last?.created_at||0));
+ const activity=x=>Date.parse(x.last?.created_at||x.room?.created_at||'')||0;
+ const name=x=>x.type==='group'?x.room.name:dmPrettyPerson(x.id).display_name;
+ return direct.map(x=>({...x,type:'private'})).concat(groups).sort((a,b)=>activity(b)-activity(a)||String(name(a)).localeCompare(String(name(b)),'pt-BR')||String(a.id).localeCompare(String(b.id)));
 }
 function dmWPreview(m){
  if(!m)return 'Iniciar conversa';

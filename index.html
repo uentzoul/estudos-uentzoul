@@ -6527,6 +6527,7 @@ function dmConversations(){
   const id=msg.sender_id===dm.owner?msg.recipient_id:msg.sender_id;
   if(id===dm.owner||!dmValid(id))continue;
   if(!byId.has(id))byId.set(id,{id,last:msg,unread:0});
+  else if(Date.parse(msg.created_at)>Date.parse(byId.get(id).last.created_at))byId.get(id).last=msg;
   if(msg.recipient_id===dm.owner&&!msg.read_at&&!msg.deleted_at)byId.get(id).unread++;
  }
  return [...byId.values()].sort((a,b)=>new Date(b.last.created_at)-new Date(a.last.created_at));
@@ -6960,12 +6961,14 @@ function dmWRows(){
  const direct=dmConversations(),seen=new Set(direct.map(x=>x.id));
  for(const p of dm.people){if(p.user_id!==dm.owner&&!seen.has(p.user_id)){seen.add(p.user_id);direct.push({id:p.user_id,last:null,unread:0})}}
  const groups=dm.rooms.filter(r=>r.kind==='group').map(r=>{
-  const last=dm.roomMessages.find(m=>m.room_id===r.id);
+  const last=dm.roomMessages.reduce((latest,m)=>m.room_id===r.id&&(!latest||Date.parse(m.created_at)>Date.parse(latest.created_at))?m:latest,null);
   const read=dmW.reads.find(x=>x.room_id===r.id&&x.user_id===dm.owner);
   const unread=dm.roomMessages.filter(m=>m.room_id===r.id&&m.sender_id!==dm.owner&&!m.deleted_at&&(!m.expires_at||m.expires_at>new Date().toISOString())&&(!read?.read_at||new Date(m.created_at).getTime()>new Date(read.read_at).getTime())).length;
   return {type:'group',id:r.id,room:r,last,unread};
  });
- return direct.map(x=>({...x,type:'private'})).concat(groups).sort((a,b)=>new Date(b.last?.created_at||0)-new Date(a.last?.created_at||0));
+ const activity=x=>Date.parse(x.last?.created_at||x.room?.created_at||'')||0;
+ const name=x=>x.type==='group'?x.room.name:dmPrettyPerson(x.id).display_name;
+ return direct.map(x=>({...x,type:'private'})).concat(groups).sort((a,b)=>activity(b)-activity(a)||String(name(a)).localeCompare(String(name(b)),'pt-BR')||String(a.id).localeCompare(String(b.id)));
 }
 function dmWPreview(m){
  if(!m)return 'Iniciar conversa';
@@ -8777,8 +8780,8 @@ dmContactRows=function(){
  if(!auth())return rows;
  const q=String(dm.search||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  if(q&&!('chat manutencao anotacoes administrador privado'.includes(q)))return rows;
- return '<div class="dm-contact pm-maintenance-contact '+(active()?'selected':'')+'"><button type="button" class="dm-contact-open" data-pm-maintenance-open aria-label="Abrir chat de manutenção">'+
- '<span class="pm-maintenance-icon" aria-hidden="true">✎</span><span class="dm-contact-text"><strong>Chat de Manutenção</strong><small>Conversa privada · somente você</small></span><span class="pm-maintenance-lock" aria-hidden="true">🔒</span></button></div>'+rows;
+ return rows+'<div class="dm-contact pm-maintenance-contact '+(active()?'selected':'')+'"><button type="button" class="dm-contact-open" data-pm-maintenance-open aria-label="Abrir chat de manutenção">'+
+ '<span class="pm-maintenance-icon" aria-hidden="true">✎</span><span class="dm-contact-text"><strong>Chat de Manutenção</strong><small>Conversa privada · somente você</small></span><span class="pm-maintenance-lock" aria-hidden="true">🔒</span></button></div>';
 };
 function messages(){
  if(memo.loading&&!memo.loaded)return '<div class="dm-chat-empty"><h3>Carregando anotações…</h3></div>';

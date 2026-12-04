@@ -37,8 +37,8 @@ dmContactRows=function(){
  if(!auth())return rows;
  const q=String(dm.search||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  if(q&&!('chat manutencao anotacoes administrador privado'.includes(q)))return rows;
- return '<div class="dm-contact pm-maintenance-contact '+(active()?'selected':'')+'"><button type="button" class="dm-contact-open" data-pm-maintenance-open aria-label="Abrir chat de manutenção">'+
- '<span class="pm-maintenance-icon" aria-hidden="true">✎</span><span class="dm-contact-text"><strong>Chat de Manutenção</strong><small>Conversa privada · somente você</small></span><span class="pm-maintenance-lock" aria-hidden="true">🔒</span></button></div>'+rows;
+ return rows+'<div class="dm-contact pm-maintenance-contact '+(active()?'selected':'')+'"><button type="button" class="dm-contact-open" data-pm-maintenance-open aria-label="Abrir chat de manutenção">'+
+ '<span class="pm-maintenance-icon" aria-hidden="true">✎</span><span class="dm-contact-text"><strong>Chat de Manutenção</strong><small>Conversa privada · somente você</small></span><span class="pm-maintenance-lock" aria-hidden="true">🔒</span></button></div>';
 };
 function messages(){
  if(memo.loading&&!memo.loaded)return '<div class="dm-chat-empty"><h3>Carregando anotações…</h3></div>';
