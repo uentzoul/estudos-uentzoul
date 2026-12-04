@@ -83,7 +83,8 @@ async function cachedPut(store,key,value){
 let activeShelf='home',query='',activeBook=null,documentPDF=null,documentBlob=null,documentBlobs=[],page=1;
 let zoom=1,dragX=0,readerBusy=false,openToken=0,pageToken=0;
 let loadedKeys=new Set(),coverUrls=new Map(),slideDirection=1;
-let pdfPromise=null,lastError='',lastBookId=null,lastUserId='',downloadPct=0;
+let bookScene=null;
+ let pdfPromise=null,lastError='',lastBookId=null,lastUserId='',downloadPct=0;
 let focused=false,gestureStart=null,cachedForActive=false,renderTasks=[],downloadBusy=false;
 const cacheKey=b=>user()+'::'+b.id+'::'+b.path;
 // Reconstrói páginas escaneadas em 2, 3 ou 4 partes, sem modificar os PDFs originais.
@@ -253,7 +254,7 @@ function bookCard(b,i){
  '<div class="psb-book-meta"><h3>'+esc(b.title)+'</h3><p>'+esc(b.author)+'</p><span>'+esc(badgeLabel(b))+'</span></div></article>';
 }
 function categoryCards(){
- return '<div class="psb-categories"><button class="psb-category psb-category-books" data-psb-tab="books">'+
+ return '<div class="psb-gallery-intro"><span>O ACERVO</span><h2>Escolha sua sala de leitura</h2></div><div class="psb-categories"><button class="psb-category psb-category-books" data-psb-tab="books">'+
  '<span class="psb-category-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 13c-9-6-20-6-28-2v42c11-4 20-4 28 2 8-6 17-6 28-2V11c-8-4-19-4-28 2zm0 0v42"/></svg></span>'+
  '<span class="psb-category-text"><span class="psb-category-num">01 / ACERVO</span><strong>Biblioteca de livros</strong><small>Obras, dicionários e leituras de Psicologia em um leitor integrado.</small><span class="psb-category-action">Explorar '+allBooks().length+' livros <b>→</b></span></span></button>'+
  '<button type="button" class="psb-category psb-category-audio psb-category-coming" disabled aria-disabled="true" title="Audiobooks — em breve">'+
@@ -264,14 +265,18 @@ function categoryCards(){
  '<strong>Adicionar livros</strong><small>Álbum para enviar PDFs, cadastrar obras e completar a estante.</small><span class="psb-category-action">Abrir álbum de uploads <b>→</b></span></span></button>':'')+'</div>';
 }
 function mainHeader(){
- return '<header class="psb-main-head"><span class="psb-eyebrow">PSICOTECA / ACERVO DIGITAL</span>'+
- '<div class="psb-heading-row"><div><h1>Biblioteca</h1><p>Conhecimento organizado para ler no seu ritmo.</p></div></div></header>';
+ return '<header class="psb-main-head"><div class="psb-architecture" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="psb-hero-content"><span class="psb-eyebrow">PSICOTECA / ACERVO DIGITAL</span>'+
+ '<div class="psb-heading-row"><div><h1>Biblioteca</h1><p>Um lugar para encontrar conhecimento e dedicar tempo à leitura.</p></div></div><div class="psb-hero-inscription">✦ &nbsp; ACERVO DE PSICOLOGIA &nbsp; ✦</div></div></header>';
+}
+function catalogueRow(b,i){
+ const searchable=normalize([b.title,b.author,b.subject].join(' '));
+ return '<button type="button" class="psb-catalogue-entry" data-psb-catalogue="'+esc(b.id)+'" data-psb-filter="'+esc(searchable)+'"'+(b.pending?' disabled':'')+'><span class="psb-catalogue-number">'+String(i+1).padStart(2,'0')+'</span><span class="psb-catalogue-text"><strong>'+esc(b.title)+'</strong><small>'+esc(b.author)+'</small><small>'+esc(badgeLabel(b))+'</small></span><span aria-hidden="true">›</span></button>';
 }
 function bookShelf(){
  return '<div class="psb-subhead"><div><button data-psb-tab="home" class="psb-back">‹ Biblioteca</button><h2>Biblioteca de livros</h2><p>Explore o acervo. Cada PDF é carregado individualmente e fica guardado neste dispositivo quando houver espaço.</p></div><span class="psb-count" id="psbBookCount">'+allBooks().length+' livros</span></div>'+
  '<label class="psb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 5 5"/></svg>'+
  '<input type="search" id="psbSearch" autocomplete="off" spellcheck="false" value="'+esc(query)+'" placeholder="Pesquisar título, autor ou assunto..." aria-label="Pesquisar livros"></label>'+
- '<div class="psb-shelf" id="psbShelf">'+allBooks().map(bookCard).join('')+'</div>'+
+ '<div class="psb-acervo-layout"><section class="psb-cabinet" aria-label="Estante de livros"><div class="psb-cabinet-crown">✦ &nbsp; SALA DE LEITURA &nbsp; ✦</div><div class="psb-shelf" id="psbShelf">'+allBooks().map(bookCard).join('')+'</div><div class="psb-cabinet-base"></div></section><aside class="psb-catalogue" aria-label="Catálogo de livros"><header><span>ÍNDICE DO ACERVO</span><h3>Catálogo</h3><p>Selecione uma obra da estante.</p></header><div class="psb-catalogue-list">'+allBooks().map(catalogueRow).join('')+'</div></aside></div>'+
  '<div class="psb-empty" id="psbSearchEmpty" hidden>Nenhum livro encontrado. Experimente outra palavra.</div>'+
  '<p class="psb-shelf-note">Livros disponíveis abrem no leitor integrado. Títulos com arquivo pendente aparecem desativados e não são apresentados como obras integrais disponíveis.</p>';
 }
@@ -337,7 +342,7 @@ function render(){
 }
 async function afterRender(){
  if(!allowed())return;
- if(activeBook&&documentPDF){syncReaderMode();void ensureTocModule().then(api=>api?.mount?.());await draw();return;}
+ if(activeBook&&documentPDF){syncReaderMode();void ensureTocModule().then(api=>api?.mount?.());try{await draw();}finally{if(bookScene?.bookId===activeBook?.id)finishBookScene();}return;}
  if(activeShelf==='books'){filterShelf();void restoreCovers();}
  if(activeShelf==='audio'){
   if(window.PSICO_AUDIO_LIBRARY)window.PSICO_AUDIO_LIBRARY.afterRender();
@@ -367,8 +372,52 @@ function filterShelf(){
  const cards=[...document.querySelectorAll('#psbShelf .psb-book')];
  let shown=0;
  for(const card of cards){const show=(!q||card.dataset.psbFilter.includes(q));card.hidden=!show;if(show)shown++;}
- const count=document.getElementById('psbBookCount');if(count)count.textContent=shown+(shown===1?' livro':' livros');
+ for(const entry of document.querySelectorAll('#psbLibrary [data-psb-catalogue]'))entry.hidden=!!q&&!entry.dataset.psbFilter.includes(q);
+  const count=document.getElementById('psbBookCount');if(count)count.textContent=shown+(shown===1?' livro':' livros');
  const empty=document.getElementById('psbSearchEmpty');if(empty)empty.hidden=shown>0;
+}
+function shelfCard(id){
+ return [...document.querySelectorAll('#psbShelf [data-psb-book-card]')].find(el=>el.dataset.psbBookCard===id);
+}
+function clearBookScene(){
+ const s=bookScene;if(!s)return;
+ bookScene=null;clearTimeout(s.timer);for(const a of s.layer.getAnimations?.({subtree:true})||[])a.cancel();
+ s.source.classList.remove('psb-source-in-flight');s.layer.remove();
+}
+function finishBookScene(){
+ const s=bookScene;if(!s||s.finishing)return;
+ s.finishing=true;clearTimeout(s.timer);
+ s.layer.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'}).finished.catch(()=>{}).finally(()=>{if(bookScene===s)clearBookScene()});
+}
+async function launchBookScene(book,token){
+ if(!allowed()||token!==openToken||document.hidden||!window.matchMedia||window.matchMedia('(prefers-reduced-motion: reduce)').matches||window.PsicoMotion?.enabled?.()===false)return;
+ const source=shelfCard(book.id)?.querySelector('.psb-cover-frame');
+ if(!source||typeof source.animate!=='function')return;
+ const rect=source.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight;
+ if(!rect.width||!rect.height||rect.bottom<0||rect.top>vh||rect.right<0||rect.left>vw)return;
+ clearBookScene();
+ const layer=document.createElement('div');layer.className='psb-cinematic';layer.setAttribute('aria-hidden','true');
+ const stage=document.createElement('div');stage.className='psb-cinematic-stage';
+ const model=document.createElement('div');model.className='psb-cinematic-book';
+ const front=source.cloneNode(true);front.querySelector('.psb-cover-loading')?.remove();
+ front.querySelectorAll('img').forEach(img=>{img.loading='eager';img.removeAttribute('id')});
+ const hinge=document.createElement('div');hinge.className='psb-cinematic-hinge';hinge.append(front);
+ const inside=document.createElement('div');inside.className='psb-cinematic-inside';hinge.append(inside);
+ const paper=document.createElement('div');paper.className='psb-cinematic-paper';model.append(paper,hinge);stage.append(model);layer.append(stage);
+ const w=Math.min(330,vw*.42,vh*.60*rect.width/rect.height),h=w*rect.height/rect.width;
+ Object.assign(stage.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});
+ const scale=w/rect.width,dx=vw/2-rect.left,dy=(vh-h)/2-rect.top;
+ const scene={bookId:book.id,layer,source,timer:null,finishing:false};bookScene=scene;document.body.append(layer);source.classList.add('psb-source-in-flight');
+ const options={fill:'forwards',easing:'cubic-bezier(.22,.75,.22,1)'};
+ try{
+  layer.animate([{backgroundColor:'rgba(15,10,7,0)'},{backgroundColor:'rgba(15,10,7,.94)'}],{duration:680,fill:'forwards'});
+  const move=stage.animate([{transform:'translate3d(0,0,0) scale(1)'},{transform:'translate3d(12px,-14px,0) scale(1.06)',offset:.23},{transform:'translate3d('+dx+'px,'+dy+'px,0) scale('+scale+')'}],{...options,duration:680});
+  model.animate([{transform:'rotateY(-16deg)'},{transform:'rotateY(12deg) rotateZ(1deg)',offset:.47},{transform:'rotateY(0)'}],{...options,duration:680});
+  await move.finished;
+  if(bookScene!==scene||token!==openToken||!allowed()){if(bookScene===scene)clearBookScene();return;}
+  await hinge.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-178deg)'}],{...options,duration:440}).finished;
+  if(bookScene===scene)scene.timer=setTimeout(()=>{if(bookScene===scene)finishBookScene()},2800);
+ }catch(_){if(bookScene===scene)clearBookScene();}
 }
 function setCardLoading(book,on){
  const card=document.querySelector('#psbLibrary [data-psb-book-card="'+book.id+'"]');
@@ -432,7 +481,8 @@ async function openBook(id,targetChapter=null){
  const b=allBooks().find(x=>x.id===id);if(!b||b.pending||(!b.path&&!b.paths?.length))return;
  readerBusy=true;lastError='';downloadPct=0;cachedForActive=false;
  const myToken=++openToken;
- setCardLoading(b,true);
+ const source=shelfCard(b.id);if(source){const r=source.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)source.scrollIntoView({block:'center',behavior:'instant'});}
+  setCardLoading(b,true);
  try{
   const pdf=await pdfjs();
   const multiple=Array.isArray(b.paths)&&b.paths.length>1;
@@ -455,7 +505,9 @@ async function openBook(id,targetChapter=null){
     if(at<0){await next.destroy().catch(()=>{});throw Error('Não foi possível localizar este capítulo no exemplar. Consulte o sumário do livro.');}
     requestedPage=at+1;
    }
-   documentPDF=next;documentBlob=multiple?null:blobs[0];documentBlobs=blobs;activeBook=b;leafMap=newMap;lastBookId=b.id;
+   await launchBookScene(b,myToken);
+    if(myToken!==openToken||!allowed()){clearBookScene();await next.destroy().catch(()=>{});return;}
+    documentPDF=next;documentBlob=multiple?null:blobs[0];documentBlobs=blobs;activeBook=b;leafMap=newMap;lastBookId=b.id;
    b.pages=bookPageCount();page=requestedPage??Math.min(bookPageCount(),getSavedPage(b));zoom=1;
   const card=document.querySelector('#psbLibrary [data-psb-book-card="'+b.id+'"]');
   if(card)card.classList.add('is-opening');
@@ -464,7 +516,8 @@ async function openBook(id,targetChapter=null){
   requestRender();
   void cacheCover(b);
  }catch(err){
-  lastError=err?.message||'Não foi possível abrir o livro.';
+  clearBookScene();
+   lastError=err?.message||'Não foi possível abrir o livro.';
   setCardLoading(b,false);
   const el=document.querySelector('#psbLibrary [data-psb-book-card="'+b.id+'"]');
   if(el)el.classList.remove('is-opening');
@@ -482,6 +535,7 @@ async function cacheCover(b){
  }catch(_){}
 }
 function closeBook(silent=false){
+  clearBookScene();
  ++openToken;++pageToken;lastDrawnPage=null;
  const old=documentPDF;
  for(const job of renderTasks){try{job.cancel()}catch(_){}}
@@ -662,7 +716,9 @@ document.addEventListener('click',e=>{
  if(!allowed()||!e.target.closest('#psbLibrary'))return;
  const tab=e.target.closest('[data-psb-tab]');
  if(tab){e.preventDefault();if(tab.dataset.psbTab==='audio')return;if(tab.dataset.psbTab==='upload'&&!isAdmin())return;closeBook(true);activeShelf=tab.dataset.psbTab;lastError='';requestRender();return;}
- const open=e.target.closest('[data-psb-open]');
+ const catalogue=e.target.closest('[data-psb-catalogue]');
+  if(catalogue){e.preventDefault();if(!catalogue.disabled)void openBook(catalogue.dataset.psbCatalogue);return;}
+  const open=e.target.closest('[data-psb-open]');
  if(open){e.preventDefault();void openBook(open.dataset.psbOpen);return;}
  if(e.target.closest('[data-psb-close]')){closeBook();return;}
  if(e.target.closest('[data-psb-next]')){turn(1);return;}
@@ -704,7 +760,7 @@ document.addEventListener('fullscreenchange',()=>{
  if(activeBook)void draw();
 });
 window.addEventListener('uentzoul:auth',()=>{
- if(!allowed()&&activeBook)closeBook(true);
+ if(!allowed()&&(activeBook||readerBusy||bookScene))closeBook(true);
 });
 window.PSICO_BOOK_LIBRARY={render,afterRender,previewCover:id=>{const b=BOOKS.find(x=>x.id===id);return b&&!b.pending?cover(b,0):'';},openChapter:(id,title)=>{if(!allowed()||readerBusy)return;activeShelf='books';query='';lastError='';requestRender();return openBook(id,title);},hasAccess:allowed,books:()=>allBooks().map(({id,title,author,subject,pages,part,cover,colors,pending})=>({id,title,author,subject,pages,part,cover,colors,pending:!!pending})),isOpen:()=>!!activeBook,getReaderContext:()=>allowed()&&documentPDF&&activeBook?{pdf:documentPDF,book:activeBook,leafMap,total:bookPageCount(),currentPage:()=>page,goPage}:null,reset:()=>{closeBook(true);activeShelf='home';query='';}};
 })();

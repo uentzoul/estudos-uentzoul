@@ -58,6 +58,8 @@ jobs:
           if loader_refs != 1 or notebook_refs < 1:
               raise RuntimeError('Referências de versão do Caderno inesperadas')
           loader.write_text(loader_source, encoding='utf-8')
+          # Versionar a estante e o leitor juntos.
+          html = re.sub(r'((?:biblioteca-livros\.js|biblioteca-livros\.css))\?v=[^"\x27]+', lambda m: m.group(1) + '?v=' + build, html)
           # Atualizar a URL do painel administrativo a cada publicação.
           html, admin_scripts = re.subn(
               r'(src=["\x27](?:\./)?admin-config\.js)(?:\?[^"\x27]*)?(?=["\x27])',

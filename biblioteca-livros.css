@@ -529,3 +529,87 @@ html[data-theme="dark"] .psb-library .psb-book:has(.psb-book-pending) .psb-book-
  #psbReader .psb-reader-tools [data-psb-focus]{padding-inline:7px}
  #psbReader.psb-focused .psb-reader-tools .psb-toc-toggle span{display:none}
 }
+
+/* Biblioteca majestosa — marcenaria, arquitetura, catálogo e abertura física. */
+#psbLibrary .psb-main-head{position:relative;isolation:isolate;overflow:hidden;min-height:310px;display:grid;place-items:center;text-align:center;padding:34px 20px;margin:6px 0 30px;border:1px solid #92714c;border-radius:8px;background:radial-gradient(ellipse at 50% 5%,#eac78d35,transparent 58%),linear-gradient(100deg,#17110e,#493021 49%,#17110e);box-shadow:inset 0 0 65px #0d0806a6,0 18px 45px #0003}
+#psbLibrary .psb-main-head:before,#psbLibrary .psb-main-head:after{content:"";position:absolute;inset:10px;border:1px solid #b8935f58;pointer-events:none;z-index:-1}
+#psbLibrary .psb-main-head:after{inset:15px;border-color:#b8935f25}
+.psb-architecture{position:absolute;inset:22px 22px 0;display:flex;align-items:flex-end;justify-content:center;gap:9px;z-index:-2;opacity:.72}
+.psb-architecture i{flex:1;min-width:0;height:92%;border:5px solid #2c1c13;border-top:10px double #805d38;border-radius:48% 48% 0 0/22% 22% 0 0;box-shadow:inset 0 12px 25px #000b,0 0 0 1px #9e754744;background:linear-gradient(180deg,#180e0ab0,transparent 40%),repeating-linear-gradient(0deg,#2c1c13 0 7px,#9764366b 8px 10px,transparent 11px 63px),repeating-linear-gradient(90deg,#643a26 0 7px,#2c251e 8px 19px,#5b4931 20px 26px,#875e41 27px 30px,#382d27 31px 45px)}
+.psb-architecture i:nth-child(3){height:100%;flex:1.25}
+.psb-architecture:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#2c1b12 0%,#23170fc0 34%,transparent 80%);pointer-events:none}
+.psb-hero-content{position:relative;max-width:650px;text-shadow:0 3px 20px #0c0806}
+#psbLibrary .psb-heading-row{display:block}
+#psbLibrary .psb-eyebrow,.psb-hero-inscription{font-size:11px;letter-spacing:.23em;color:#e0c18b;font-weight:650}
+#psbLibrary .psb-main-head h1{font-family:"Linux Libertine Display O",Georgia,serif;font-size:clamp(52px,7vw,104px);font-weight:400;line-height:1;margin:17px 0 15px;color:#fff0d9;letter-spacing:-.045em}
+#psbLibrary .psb-main-head p{font-size:14px;color:#ead8bd;line-height:1.7;margin:auto;max-width:390px}
+.psb-hero-inscription{margin:26px auto 0;font-size:9px}
+.psb-gallery-intro{margin:0 0 21px;padding:0 3px 14px;border-bottom:1px solid #ad84576b}
+.psb-gallery-intro>span,.psb-catalogue header>span{font-size:10px;letter-spacing:.19em;font-weight:700;color:#b38d54}
+.psb-gallery-intro h2,.psb-catalogue h3,#psbLibrary .psb-subhead h2{font-family:"Linux Libertine Display O",Georgia,serif;font-size:clamp(27px,3.5vw,40px);font-weight:400;letter-spacing:-.025em;margin:4px 0}
+#psbLibrary .psb-categories{gap:24px}
+#psbLibrary .psb-category{isolation:isolate;min-height:330px;border-radius:48% 48% 7px 7px/19% 19% 7px 7px;border:5px double #9b754b;background:radial-gradient(ellipse at 50% 0,#b58b4e38,transparent 54%),linear-gradient(120deg,#3b291d,#201812);box-shadow:inset 0 0 0 5px #19110e,inset 0 0 40px #0008,0 12px 28px #0004;padding:38px 30px;gap:25px;color:#f4e6cc;overflow:hidden}
+#psbLibrary .psb-category:before{inset:12px;width:auto;height:auto;border:1px solid #ae865451;border-radius:inherit;background:none;opacity:1;transform:none}
+#psbLibrary .psb-category-books:hover{transform:translateY(-5px);border-color:#e3bc7b;box-shadow:inset 0 0 0 5px #19110e,0 20px 35px #0005}
+#psbLibrary .psb-category-icon{background:linear-gradient(120deg,#593921,#38271d);border:1px solid #c09b64;box-shadow:inset 0 0 0 4px #2a1c14,5px 11px 22px #0006;color:#ddba7c;border-radius:8px;transform:rotate(-4deg)}
+#psbLibrary .psb-category-icon svg{stroke:#e1be85}
+#psbLibrary .psb-category-num{color:#d2ad76}
+#psbLibrary .psb-category-text strong{font-family:"Linux Libertine Display O",Georgia,serif;font-size:clamp(26px,3vw,39px);font-weight:400;line-height:1.04;color:#f8e9cf}
+#psbLibrary .psb-category-text small{font-size:13px;color:#d2c0a6}
+#psbLibrary .psb-category-action{color:#e8c58b;border-color:#a6804e;font-size:12px}
+#psbLibrary .psb-category-audio.psb-category-coming,#psbLibrary .psb-category-audio.psb-category-coming:hover,#psbLibrary .psb-category-audio.psb-category-coming:disabled{background:radial-gradient(ellipse at 50% 0,#bb976b26,transparent 54%),linear-gradient(120deg,#322b25,#1c1917)!important;border-color:#82705a!important;color:#e5d4b9!important;box-shadow:inset 0 0 0 5px #171411,inset 0 0 40px #0008!important}
+#psbLibrary .psb-category-audio.psb-category-coming .psb-category-icon{background:linear-gradient(120deg,#4d4135,#2d2823)!important;border:1px solid #897252;box-shadow:inset 0 0 0 4px #29221b,4px 9px 20px #0005!important}
+#psbLibrary .psb-category-audio.psb-category-coming .psb-category-icon svg{stroke:#baa58a!important}
+#psbLibrary .psb-category-audio.psb-category-coming .psb-category-num,#psbLibrary .psb-category-audio.psb-category-coming .psb-category-text small{color:#bfae99!important}
+#psbLibrary .psb-category-audio.psb-category-coming .psb-coming-badge{color:#dcc9ab!important;background:#302a23!important;border-color:#79654e!important}
+#psbLibrary .psb-category-upload{min-height:118px;border-radius:7px;padding:19px 26px;border-width:1px}
+#psbLibrary .psb-category-upload .psb-category-text strong{font-size:27px}
+#psbLibrary .psb-category-upload .psb-category-icon{font-size:32px}
+#psbLibrary .psb-back{color:#b38d54}
+#psbLibrary .psb-count{color:#e5cfaa;border:1px solid #97744c;background:#35271e;border-radius:4px}
+#psbLibrary .psb-search{max-width:none;background:#271e18;border:1px solid #856344;border-radius:5px;color:#f0e5d4;margin-bottom:24px}
+#psbLibrary .psb-search svg{stroke:#d0ae7a}
+#psbLibrary .psb-search input{color:#f0e5d4}
+#psbLibrary .psb-search input::placeholder{color:#c4ad93}
+.psb-acervo-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(245px,.8fr);gap:25px;align-items:start}
+.psb-cabinet{min-width:0;position:relative;background:linear-gradient(90deg,#2b1b13,#4d2e1c 5%,#9b6c3c 6%,#382216 7%,#382216 93%,#9b6c3c 94%,#4d2e1c 95%,#2b1b13);padding:0 13px;border:1px solid #896440;box-shadow:0 14px 35px #0005,inset 0 0 0 2px #1b110b;border-radius:5px}
+.psb-cabinet-crown,.psb-cabinet-base{background:repeating-linear-gradient(1deg,#50301e 0 2px,#593823 3px 4px,#65412a 5px 7px);border-block:5px double #a27648;box-shadow:inset 0 0 12px #1a0d08;margin:0 -13px}
+.psb-cabinet-crown{text-align:center;padding:13px 5px;color:#e5bd80;font:11px Georgia,serif;letter-spacing:.17em;text-shadow:0 2px #26150b}
+.psb-cabinet-base{height:24px}
+#psbLibrary .psb-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:stretch;margin:0;padding:0;background:radial-gradient(ellipse at 50% 0,#7b553440,transparent 60%),repeating-linear-gradient(90deg,#2e2018 0 2px,#302119 3px 5px);box-shadow:inset 0 10px 20px #110905}
+#psbLibrary .psb-book{max-width:none;min-width:0;display:flex;flex-direction:column;align-items:center;padding:23px clamp(8px,1.5vw,19px) 14px;position:relative;border-bottom:12px solid #704729;box-shadow:inset 0 -2px 0 #bd8952,0 7px 9px #0d0806a1;text-align:center;background:radial-gradient(ellipse at 50% 30%,#b88a4d16,transparent 65%)}
+#psbLibrary .psb-book:after{content:"";height:9px;position:absolute;bottom:-12px;left:0;right:0;background:linear-gradient(#9d6b3d,#4e2c1a 65%,#2c190f);pointer-events:none}
+#psbLibrary .psb-book-button{width:min(100%,145px);margin:auto auto 0;perspective:850px}
+#psbLibrary .psb-cover-frame{border-radius:3px 5px 5px 3px;box-shadow:9px 9px 15px #080502b0,2px 1px 1px #0008;transform:rotateY(-7deg);outline:1px solid #ddc8a72b}
+#psbLibrary .psb-cover-frame:after{content:"";position:absolute;left:100%;top:2%;bottom:1%;width:5%;background:repeating-linear-gradient(0deg,#baaa8d 0 1px,#ebdfc6 1px 3px);transform:skewY(-11deg);transform-origin:left bottom;border-right:2px solid #3b291e;z-index:-1}
+#psbLibrary .psb-book-button:not(:disabled):hover .psb-cover-frame,#psbLibrary .psb-book-button:focus-visible .psb-cover-frame{transform:translateY(-7px) rotateY(-14deg);box-shadow:13px 15px 20px #090604a8}
+#psbLibrary .psb-book-meta{padding:14px 0 0;width:100%;min-height:89px}
+#psbLibrary .psb-book-meta h3{font:500 12px/1.28 Georgia,serif;color:#f2e2c6}
+#psbLibrary .psb-book-meta p{font-size:10px;color:#c6ac8c;min-height:0;margin-bottom:6px}
+#psbLibrary .psb-book-meta>span{font-size:9px;color:#d2b88e;background:#21170f;border:1px solid #745335;border-radius:3px;padding:3px 5px}
+.psb-catalogue{position:sticky;top:16px;min-width:0;border:1px solid #94734b;border-radius:6px;background:#eaddc3;color:#382719;padding:19px 17px 12px;box-shadow:inset 0 0 28px #96724526,0 12px 30px #0003}
+.psb-catalogue header{border-bottom:3px double #b99b74;padding-bottom:15px;margin-bottom:4px}
+.psb-catalogue header>span{color:#805a2b}
+.psb-catalogue h3{color:#3d291b;font-size:37px;margin:7px 0 3px}
+.psb-catalogue header p{font-size:12px;margin:0;color:#70583e}
+.psb-catalogue-list{max-height:min(66vh,680px);overflow:auto;scrollbar-color:#a1845d #eaddc3;overscroll-behavior:contain}
+.psb-catalogue-entry{width:100%;display:grid;grid-template-columns:25px minmax(0,1fr) 16px;gap:9px;text-align:left;align-items:start;border:0;border-bottom:1px solid #baa17c6b;background:transparent;color:#352719;padding:13px 4px}
+.psb-catalogue-entry[hidden]{display:none!important}
+.psb-catalogue-entry:not(:disabled):hover,.psb-catalogue-entry:focus-visible{background:#d9c7a8;color:#2a1e12}
+.psb-catalogue-entry:disabled{opacity:.55;cursor:not-allowed}
+.psb-catalogue-number{font:11px Georgia,serif;color:#82633b;margin-top:3px}
+.psb-catalogue-text{display:grid;gap:3px}
+.psb-catalogue-text strong{font:500 15px/1.3 Georgia,serif;overflow-wrap:anywhere}
+.psb-catalogue-text small{font-size:10px;color:#735a40;line-height:1.35}
+#psbLibrary .psb-source-in-flight{visibility:hidden!important}
+.psb-cinematic{position:fixed;inset:0;z-index:2147483000;pointer-events:auto;overflow:hidden;isolation:isolate;perspective:1500px}
+.psb-cinematic-stage{position:absolute;transform-origin:0 0;perspective:1200px;will-change:transform}
+.psb-cinematic-book{position:absolute;inset:0;transform-style:preserve-3d;box-shadow:14px 22px 40px #0007}
+.psb-cinematic-paper,.psb-cinematic-inside{position:absolute;inset:0;border-radius:2px 4px 5px 2px;background:linear-gradient(90deg,#9e8a68 0,#e5d9ba 3%,#fcf6e7 13%,#f9f3e4 92%,#dfcfaf 100%);box-shadow:2px 3px 0 #ac9674,4px 6px 0 #7d684b,0 0 0 2px #765638;backface-visibility:hidden}
+.psb-cinematic-hinge{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;will-change:transform}
+.psb-cinematic-hinge>.psb-cover-frame{width:100%;height:100%;position:absolute;inset:0;backface-visibility:hidden;transform:none!important;border-radius:3px 5px 5px 3px}
+.psb-cinematic-hinge .psb-cover-face{transform:none!important}
+.psb-cinematic-inside{transform:rotateY(180deg);background:linear-gradient(270deg,#9e8a68 0,#e5d9ba 3%,#fcf6e7 13%,#f9f3e4 92%,#dfcfaf 100%)}
+@media(max-width:1120px){.psb-acervo-layout{grid-template-columns:minmax(0,1.45fr) minmax(215px,.85fr);gap:16px}#psbLibrary .psb-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#psbLibrary .psb-main-head{min-height:245px;margin-bottom:23px}#psbLibrary .psb-main-head h1{font-size:60px}#psbLibrary .psb-main-head p{font-size:12px;max-width:260px}.psb-architecture{inset:16px 10px 0;gap:3px}.psb-architecture i{border-width:3px}#psbLibrary .psb-categories{gap:17px}#psbLibrary .psb-category{min-height:210px;gap:16px;padding:25px 20px;border-radius:35% 35% 5px 5px/14% 14% 5px 5px}#psbLibrary .psb-category-text strong{font-size:27px}#psbLibrary .psb-category-text small{font-size:11px}#psbLibrary .psb-category-upload{min-height:105px;border-radius:5px;padding:14px}.psb-acervo-layout{display:block}.psb-catalogue{display:none}.psb-cabinet{padding-inline:10px}.psb-cabinet-crown,.psb-cabinet-base{margin-inline:-10px}#psbLibrary .psb-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}#psbLibrary .psb-book{padding:18px 14px 10px}#psbLibrary .psb-book-meta{min-height:82px}}
+@media(prefers-reduced-motion:reduce){.psb-cinematic{display:none!important}#psbLibrary .psb-category,#psbLibrary .psb-cover-frame{transition:none!important}}
