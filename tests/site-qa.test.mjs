@@ -1898,7 +1898,7 @@ test('Concentração oferece três faixas de jazz e três lo-fi com créditos, l
  assert.ok(source.includes('audio.loop=true'));
  assert.ok(source.includes('sounds.filter(item=>!item.group)'));
  assert.ok(source.includes("soundGroups.get(item.group||'Sons ambientes')"));
- assert.match(workspace,/concentracao\.html\?v=20261204-immersive-full-v1/);
+ assert.match(workspace,/concentracao\.html\?v=20261204-hd-scenes-v1/);
 });
 
 test('Podcast mobile mantém player e transcrição, com opções secundárias recolhidas',()=>{
@@ -2244,4 +2244,16 @@ test('Múltiplas leituras mantêm uma linha visível e listam todas em janela su
  assert.match(multi.slice(split),/Livro A/);assert.match(multi.slice(split),/Livro B/);
  assert.match(multi,/popover="manual"/);assert.match(html,/#homeReadingPopover\{position:fixed/);
  rows.pop();assert.doesNotMatch(ctx.daily(),/homeReadingPopover|homeReadingMore/);
+});
+
+
+test('Concentração usa fotografias de resolução verificada e tamanho adaptado à tela',()=>{
+ const source=read('concentracao.html');
+ assert.match(source,/Desert Sand Dunes near sunset\.jpg/);
+ assert.match(source,/Matterhorn and Stellisee in Twilight\.jpg/);
+ const ctx={};vm.runInNewContext(source.match(/function sceneWidth\([^\n]+/)[0]+';this.width=sceneWidth',ctx);
+ assert.equal(ctx.width({resolution:[4032,3024]},1920,1080,1),1920);
+ assert.equal(ctx.width({resolution:[4032,3024]},2560,1440,1),3840);
+ assert.equal(ctx.width({resolution:[2592,1944]},3840,2160,1),2592);
+ assert.doesNotMatch(source,/file\(item\.file,1280\)/);
 });

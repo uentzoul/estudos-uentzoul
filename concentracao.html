@@ -96,18 +96,18 @@ focusSync();
 const $=id=>document.getElementById(id), stage=$('stage'),pic=$('photo'),clock=$('clock'),notice=$('notice');
 const commons='https://commons.wikimedia.org/wiki/',file=(name,width)=>commons+'Special:FilePath/'+encodeURIComponent(name.replace(/ /g,'_'))+(width?'?width='+width:'');
 const scenes=[
- {id:'library',name:'Biblioteca',file:'The Portico Library Reading Room.jpg',author:'Michael D Beckwith',license:'CC0',position:'50% 48%'},
- {id:'lake',name:'Lago e floresta',file:'Landscape with mountain, forest and lake with reflection.jpg',author:'Dev Vora',license:'CC BY 4.0',position:'center'},
- {id:'coast',name:'Costa ao entardecer',file:'Ocean coast at sunset (Unsplash).jpg',author:'Grace Caadiang',license:'CC0',position:'center'},
- {id:'cafe',name:'Cafeteria',file:'Cozy cafe interior with stylish seating and large windows on a quiet street.jpg',author:'Nenad Stojković (Shixart1985)',license:'CC BY 2.0',position:'center'},
- {id:'autumn',name:'Floresta de outono',file:'Forest path during autumn.jpg',author:'Paxxen',license:'CC0',position:'center'},
- {id:'alpine',name:'Montanhas alpinas',file:'Matterhorn 2026-07-13.jpg',author:'Haw777',license:'CC0',position:'center'},
- {id:'raincity',name:'Cidade na chuva',file:'A rainy night.jpg',author:'Sahilrathod',license:'CC BY-SA 4.0',position:'center'},
- {id:'bamboo',name:'Bambuzal japonês',file:'Bamboo forest Kyoto.jpg',author:'lb0104672',license:'CC0',position:'center'},
- {id:'fireplace',name:'Lareira',file:'Fire burning in a fireplace.jpg',author:'Pöllö',license:'CC BY 3.0',position:'center'},
- {id:'aurora',name:'Aurora boreal',file:'Aurora mountain.jpg',author:"Anthony's astro",license:'CC BY 4.0',position:'center'},
- {id:'waterfall',name:'Cachoeira',file:'Iceland skogafoss waterfall.jpg',author:'Delahanty',license:'CC BY 4.0',position:'center'},
- {id:'desert',name:'Dunas ao pôr do sol',file:'Sand dunes at sunset.jpg',author:'Jon Sullivan',license:'Domínio público',position:'center'},
+ {id:'library',name:'Biblioteca',file:'The Portico Library Reading Room.jpg',author:'Michael D Beckwith',license:'CC0',resolution:[5788,8684],position:'50% 48%'},
+ {id:'lake',name:'Lago e floresta',file:'Landscape with mountain, forest and lake with reflection.jpg',author:'Dev Vora',license:'CC BY 4.0',resolution:[4608,3456],position:'center'},
+ {id:'coast',name:'Costa ao entardecer',file:'Ocean coast at sunset (Unsplash).jpg',author:'Grace Caadiang',license:'CC0',resolution:[3456,1944],position:'center'},
+ {id:'cafe',name:'Cafeteria',file:'Cozy cafe interior with stylish seating and large windows on a quiet street.jpg',author:'Nenad Stojković (Shixart1985)',license:'CC BY 2.0',resolution:[4016,6016],position:'center'},
+ {id:'autumn',name:'Floresta de outono',file:'Forest path during autumn.jpg',author:'Paxxen',license:'CC0',resolution:[3000,4000],position:'center'},
+ {id:'alpine',name:'Montanhas alpinas',file:'Matterhorn and Stellisee in Twilight.jpg',author:'Michael Kuhn',license:'CC BY-SA 4.0',resolution:[5123,2882],position:'center'},
+ {id:'raincity',name:'Cidade na chuva',file:'A rainy night.jpg',author:'Sahilrathod',license:'CC BY-SA 4.0',resolution:[3120,4208],position:'center'},
+ {id:'bamboo',name:'Bambuzal japonês',file:'Bamboo forest Kyoto.jpg',author:'lb0104672',license:'CC0',resolution:[5184,3456],position:'center'},
+ {id:'fireplace',name:'Lareira',file:'Fire burning in a fireplace.jpg',author:'Pöllö',license:'CC BY 3.0',resolution:[2592,1944],position:'center'},
+ {id:'aurora',name:'Aurora boreal',file:'Aurora mountain.jpg',author:"Anthony's astro",license:'CC BY 4.0',resolution:[8430,4875],position:'center'},
+ {id:'waterfall',name:'Cachoeira',file:'Iceland skogafoss waterfall.jpg',author:'Delahanty',license:'CC BY 4.0',resolution:[3024,4032],position:'center'},
+ {id:'desert',name:'Dunas ao pôr do sol',file:'Desert Sand Dunes near sunset.jpg',author:'FuriousYogi',license:'CC BY-SA 4.0',resolution:[4032,3024],position:'center'},
  {id:'plain',name:'Sem fotografia'}
 ];
 const sounds=[{id:'rain',name:'Chuva',file:'Sound of rain.ogg',author:'Effib',license:'CC BY-SA 3.0'},{id:'sea',name:'Ondas',file:'Oceanwavescrushing.ogg',author:'Luftrum',license:'CC BY 3.0'},{id:'fire',name:'Lareira',file:'Campfire sound ambience.ogg',author:'Glaneur de sons',license:'CC BY 3.0'},{id:'birds',name:'Pássaros',file:'Birdsong morning 01.ogg',author:'Martin Thurnherr',license:'CC BY-SA 4.0'},{id:'creek',name:'Riacho',file:'Forest lawn creek.ogg',author:'Dsw4',license:'Domínio público'},{id:'cafe',name:'Cafeteria',file:'Cafe ambiance.ogg',author:'Marble Toast',license:'CC0'},
@@ -134,11 +134,12 @@ function licenseLink(item){let match=item.license.match(/^CC (BY(?:-SA)?) (\d\.\
 function credit(el,prefix,item,change){el.replaceChildren();if(!item?.file)return;el.append(prefix,link(item.file,item.title?item.title+' — '+item.author:item.author),' · ');const l=licenseLink(item);el.append(l||item.license);if(change)el.append(' · '+change)}
 function option(select,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)}
 let imageFallback=false;
+function sceneWidth(item,w=window.innerWidth,h=window.innerHeight,dpr=window.devicePixelRatio||1){const [nativeW,nativeH]=item.resolution||[3840,2160];const needed=Math.max(w,h*nativeW/nativeH)*Math.min(dpr,1.5);const tier=needed<=960?960:needed<=1920?1920:3840;return Math.min(nativeW,tier);}
 function choose(id){const item=scenes.find(x=>x.id===id)||scenes[0];scene=item.id;imageFallback=false;pic.classList.remove('ready');pic.removeAttribute('src');pic.style.objectPosition=item.position||'center';$('sceneSelect').value=scene;
- if(item.file){pic.src=file(item.file,1280);credit($('credit'),'Foto: ',item,'recorte e sombreado')}else $('credit').textContent='Ambiente neutro PsicoTeca';
+ if(item.file){pic.src=file(item.file,sceneWidth(item));credit($('credit'),'Foto: ',item,'recorte e sombreado')}else $('credit').textContent='Ambiente neutro PsicoTeca';
  try{localStorage.setItem('psico_focus_scene_v1',scene)}catch(_){}}
-pic.addEventListener('load',()=>{pic.classList.add('ready');focusPulse(pic,[{opacity:.35},{opacity:1}],380)});
-pic.addEventListener('error',()=>{const item=scenes.find(x=>x.id===scene);if(item?.file&&!imageFallback){imageFallback=true;pic.src=file(item.file);return}pic.classList.remove('ready');if(item?.file)say('Fotografia indisponível; ambiente neutro ativo.')});
+pic.addEventListener('load',()=>{const item=scenes.find(x=>x.id===scene);if(item?.file&&!imageFallback&&pic.naturalWidth<Math.min(sceneWidth(item),1920)*.75){imageFallback=true;pic.src=file(item.file);return}pic.classList.add('ready');focusPulse(pic,[{opacity:.35},{opacity:1}],380)});
+pic.addEventListener('error',()=>{const item=scenes.find(x=>x.id===scene);if(item?.file&&!imageFallback){imageFallback=true;const size=sceneWidth(item);pic.src=file(item.file,size>=item.resolution?.[0]?undefined:Math.min(item.resolution?.[0]||3840,Math.max(1920,size)));return}pic.classList.remove('ready');if(item?.file)say('Fotografia indisponível; ambiente neutro ativo.')});
 for(const item of scenes)option($('sceneSelect'),item.id,item.name);
 $('sceneSelect').onchange=e=>{say('');choose(e.target.value)};
 const select=$('soundSelect'),toggle=$('soundToggle'),volume=$('soundVolume'),hint=$('soundHint');
