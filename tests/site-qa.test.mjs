@@ -2141,3 +2141,13 @@ test('Biblioteca: leitor mobile ocupa a largura, controla páginas sem rolar a i
  assert.match(html,/biblioteca-livros\.js\?v=20261203-mobile-reader-v1/);
  assert.match(html,/biblioteca-livros\.css\?v=20261203-mobile-reader-v1/);
 });
+
+
+test('Integração visual mantém os editores sem moldura externa e preserva as artes do Meu Espaço',()=>{
+ const css=read('psicoteca-ui.css'),loader=read('site-version.js'),space=read('meu-espaco.html');
+ for(const name of ['index.html','caderno.html','meu-espaco.html','mapa-mental.html','concentracao.html'])assert.match(read(name),/psicoteca-ui\\.css\\?v=20261203-coherence-v1/);
+ assert.match(css,/#main #uentzoulCadernoFrame\\{border:0!important;border-radius:0!important;box-shadow:none!important/);
+ assert.match(loader,/padding:0!important;overflow:hidden;background:var\\(--ps-ui-bg,var\\(--bg\\)\\)/);
+ assert.match(space,/ws-editorial-art/);assert.match(space,/wsEditorialTrace/);
+ assert.match(css,/prefers-reduced-motion:reduce/);
+});

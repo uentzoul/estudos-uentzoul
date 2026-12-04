@@ -1,0 +1,50 @@
+/* Psicoteca — shared visual integration, scoped to application chrome.
+   Does not target user-authored paper, slides, mind-map nodes, or workspace artwork. */
+:root{--ps-ui-bg:#f6f5fb;--ps-ui-surface:#fff;--ps-ui-soft:#f0edf8;--ps-ui-line:#e8e6f1;--ps-ui-ink:#24243b;--ps-ui-muted:#777d91;--ps-ui-accent:#6159d5;--ps-ui-radius:12px;--ps-ui-control-radius:9px;--ps-ui-icon:18px;--ps-ui-shadow:0 4px 16px #30266b0b}
+html[data-theme="dark"]{--ps-ui-bg:#111322;--ps-ui-surface:#1d1f34;--ps-ui-soft:#292a48;--ps-ui-line:#363650;--ps-ui-ink:#f2f1fb;--ps-ui-muted:#abb0c9;--ps-ui-accent:#b4a6ff;--ps-ui-shadow:0 4px 16px #0002}
+/* The outside of embedded tools is a continuation of the site, never another card. */
+html .app>#main.nb-shell-active{padding:0!important;margin:0!important;max-width:none!important;min-width:0;background:var(--ps-ui-bg)!important}
+html #main #uentzoulCadernoFrame{border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;background:var(--ps-ui-bg)!important}
+html[data-pm-route="workspace"] .app>.main:not(.nb-shell-active),html #psicoWorkspaceFrame{background:var(--ps-ui-bg)!important}
+#psicoWorkspaceFrame,#psicoMindmapFrame,#psicoFocusFrame{border:0;border-radius:0;box-shadow:none;display:block}
+#psicoMindmapFrame{background:var(--ps-ui-bg)!important}
+/* Back / disclosure controls: a common optical center, not a font baseline. */
+:is(#pmNavCollapse,.pm-mobile-menu-toggle,.pm-mobile-drawer-close,.library-back,.v-back,.cv-home,.subject-hub-back,.nb-rail-tab,.nb-drawer-top button,.spotify-toggle){box-sizing:border-box;align-items:center;justify-content:center;text-align:center;line-height:1}
+:is(#pmNavCollapse,.pm-mobile-menu-toggle,.pm-mobile-drawer-close,.library-back,.v-back,.cv-home,.nb-drawer-top button){display:inline-grid;place-items:center;border-radius:var(--ps-ui-control-radius)}
+@media(max-width:760px){#pmNavCollapse{display:none}}
+:is(#pmNavCollapse,.pm-mobile-menu-toggle,.pm-mobile-drawer-close,.library-back,.v-back,.cv-home,.subject-hub-back,.nb-rail-tab,.spotify-toggle) > svg{display:block;flex:none;margin:0;stroke-linecap:round;stroke-linejoin:round}
+:is(#pmNavCollapse,.library-back,.v-back) > svg{width:var(--ps-ui-icon);height:var(--ps-ui-icon)}
+.semester-chevron,.subject-hub-card-arrow,.nb-menu-chevron{display:inline-grid;place-items:center;flex:none;align-self:center;line-height:1}
+.subject-hub-card-arrow>svg,.semester-chevron>svg{display:block;margin:0;stroke-linecap:round;stroke-linejoin:round}
+:is(.sh-back,.sh-action,.dm-soft-button,.dm-head-action,.dm-float-close){align-items:center;justify-content:center;border-radius:var(--ps-ui-control-radius);line-height:1.35}
+:is(.sh-back,.sh-action,.dm-soft-button,.dm-head-action,.dm-float-close)>svg{display:block;flex:none;stroke-linecap:round;stroke-linejoin:round}
+#main .subject-hub .subject-hub-card,#main .home-day-panel{border-radius:var(--ps-ui-radius)}
+/* Native HTML document surfaces and editor chrome use the same palette.
+   Preserve art hues, paper/slide content, and tool-specific canvases. */
+html[data-ps-surface="workspace"],html[data-ps-surface="mindmap"]{background:var(--ps-ui-bg);--bg:var(--ps-ui-bg);--paper:var(--ps-ui-surface);--line:var(--ps-ui-line);--ink:var(--ps-ui-ink);--muted:var(--ps-ui-muted)}
+html[data-ps-surface="workspace"] body,html[data-ps-surface="mindmap"] body{background:var(--ps-ui-bg)}
+html[data-ps-surface="workspace"] :is(.library-top,.ws-reader-header,.verso .v-top,.verso .v-ribbon),html[data-ps-surface="mindmap"] .top{border-color:var(--ps-ui-line)}
+html[data-ps-surface="workspace"] .cv-studio .deck-ribbon,html[data-ps-surface="workspace"] .cv-studio .cv-position{box-shadow:var(--ps-ui-shadow)}
+html[data-ps-surface="workspace"] .cv-studio .cv-position{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+html[data-ps-surface="workspace"] .cv-header .cv-home:after{display:none}
+html[data-ps-surface="mindmap"] .top>.icon{display:grid;place-items:center;flex:none;padding:0;width:36px;height:36px;border-radius:var(--ps-ui-control-radius);line-height:1}
+html[data-ps-surface="mindmap"] .top>.icon>svg{display:block;width:18px;height:18px;margin:0;stroke-linecap:round;stroke-linejoin:round}
+/* Notebook chrome only; never recolor the sheets, ink, bindings, or custom covers. */
+html[data-ps-surface="notebook"]{--nb-initial-bg:var(--ps-ui-bg);--nb-bg:var(--ps-ui-bg);--nb-ink:var(--ps-ui-ink);--nb-muted:var(--ps-ui-muted);--nb-line:var(--ps-ui-line);background:var(--ps-ui-bg)}
+html[data-ps-surface="notebook"] :is(body,#nbRoot,.nb-app,.nb-view,.nb-gallery,.nb-shelf){background:var(--ps-ui-bg);color:var(--ps-ui-ink)}
+html[data-ps-surface="notebook"] :is(.nb-top,.nb-tools,.nb-page-control){background:var(--ps-ui-surface);border-color:var(--ps-ui-line);box-shadow:none;color:var(--ps-ui-ink)}
+html[data-ps-surface="notebook"] :is(.nb-shelf-heading h2,.nb-gallery-head h2,.nb-brand h1,.nb-shelf-book-meta strong){color:var(--ps-ui-ink)}
+html[data-ps-surface="notebook"] :is(.nb-shelf-heading p,.nb-gallery-head p,.nb-brand p,.nb-shelf-book-meta small,.nb-guard,.nb-status,.nb-page-indicator){color:var(--ps-ui-muted)}
+html[data-ps-surface="notebook"] :is(.nb-shelf-book,.nb-book-row,.nb-drawer,.nb-dialog,.nb-format-panel,.nb-export-menu,.nb-book-custom-dialog){background:var(--ps-ui-surface);border-color:var(--ps-ui-line);color:var(--ps-ui-ink)}
+html[data-ps-surface="notebook"] .nb-shelf-book{border-radius:var(--ps-ui-radius);box-shadow:var(--ps-ui-shadow)}
+html[data-ps-surface="notebook"] :is(.nb-quiet,.nb-tool,.nb-page-btn,.nb-icon-btn,.nb-shelf-edit,.nb-shelf-tutorial-button,.nb-font-select,.nb-size-select){background:var(--ps-ui-surface);border-color:var(--ps-ui-line);color:var(--ps-ui-ink);border-radius:var(--ps-ui-control-radius)}
+html[data-ps-surface="notebook"] :is(.nb-quiet,.nb-tool,.nb-page-btn,.nb-icon-btn,.nb-shelf-edit,.nb-shelf-tutorial-button):hover{background:var(--ps-ui-soft);border-color:var(--ps-ui-accent)}
+html[data-ps-surface="notebook"] .nb-tool[aria-pressed="true"]{background:var(--ps-ui-soft);color:var(--ps-ui-accent);border-color:var(--ps-ui-accent)}
+html[data-ps-surface="notebook"] .nb-rail-tab{top:50%;translate:0 -50%;background:var(--ps-ui-surface);color:var(--ps-ui-accent);border-color:var(--ps-ui-line);border-radius:0 var(--ps-ui-control-radius) var(--ps-ui-control-radius) 0;box-shadow:var(--ps-ui-shadow);line-height:1}
+html[data-ps-surface="notebook"] .nb-rail-tab .ps-rail-chevron{width:18px;height:18px;display:block;pointer-events:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html[data-ps-surface="notebook"] .nb-menu-chevron{font-size:0;width:14px;height:14px}
+html[data-ps-surface="notebook"] .nb-menu-chevron:before{content:"";display:block;width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-1px) rotate(45deg);border-radius:.5px}
+html[data-ps-surface="focus"] .spotify-toggle{top:50%;translate:0 -50%;border-radius:var(--ps-ui-radius) 0 0 var(--ps-ui-radius)}
+/* Keep native focus visibility, reduce unnecessary repaint of an empty embed. */
+html[data-ps-surface="notebook"] .nb-drawer:before{display:none}
+@media(prefers-reduced-motion:reduce){#uentzoulCadernoFrame.nb-frame-ready{transition:none!important}}

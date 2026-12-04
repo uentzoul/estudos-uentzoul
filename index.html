@@ -2983,6 +2983,7 @@ html.pm-theme-reveal::view-transition-new(root){animation:pm-theme-reveal 300ms 
 html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #main :is(.dm-message,.dm-unread,.dm-message-popup,.dm-emoji-panel,.dm-sticker-menu,.agenda-switch-button,.sh-action,.admin-primary){animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){html.pm-theme-reveal::view-transition-new(root){animation:none!important}#main :is(.dm-message,.dm-unread,.dm-message-popup,.dm-emoji-panel,.agenda-switch-button,.sh-action,.admin-primary){animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="psicoteca-ui.css?v=20261203-coherence-v1">
 </head>
 <body>
 <section id="staticFallback" class="static-fallback" aria-label="Central de Estudos — modo de leitura compatível com celular">
@@ -5583,7 +5584,7 @@ function render(){
    const frame=document.createElement('iframe');
    frame.id='psicoWorkspaceFrame';frame.title='Meu Espaço · PsicoDocs, PsicoSlides, Caderno e Concentração';frame.allow='fullscreen';frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='same-origin';
    frame.addEventListener('load',()=>{try{const d=frame.contentDocument;if(d?.getElementById('app')?.childElementCount&&d.documentElement.dataset.theme===document.documentElement.dataset.theme)frame.dataset.workspaceReady='true';else if(d?.readyState==='complete'&&!d?.getElementById('app'))frame.dataset.workspaceReady='true'}catch(_){frame.dataset.workspaceReady='true'}});
-   frame.src='./meu-espaco.html?v=20261203-editorial-art-v3';$('main').replaceChildren(frame);
+   frame.src='./meu-espaco.html?v=20261203-coherence-v1';$('main').replaceChildren(frame);
   }
   return;
  }
@@ -9338,7 +9339,7 @@ window.addEventListener('message',function(event){
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <script id="pm-tutorial-script" src="spotlight-tour.js?v=20261203-meu-espaco" defer></script>
 <script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261201-fullview2" defer></script><script src="podcast-studio.js?v=20261203-motion09" defer></script>
-<script src="site-version.js?v=20261203-personalizar-estante-v1"></script>
+<script src="site-version.js?v=20261203-coherence-v1"></script>
 <script src="psico-notifications.js?v=20261203-v1" defer></script>
 <script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261202-picker-v3" defer></script>
 

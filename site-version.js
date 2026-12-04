@@ -294,7 +294,7 @@ setTimeout(check,15000);
   }
   return semesters.includes(value)?value:'2026/2';
  }
- const notebookUrl=()=>('./caderno.html?v=20261203-personalizar-estante-v1&semester='+
+ const notebookUrl=()=>('./caderno.html?v=20261203-coherence-v1&semester='+
    encodeURIComponent(selectedSemester()));
  function addStyles(){
   if(document.getElementById(STYLE_ID))return;
@@ -306,12 +306,12 @@ setTimeout(check,15000);
    '#nav #navCadernoPreview:disabled{opacity:1!important;pointer-events:none;cursor:not-allowed;transform:none!important}'+
    '#nav #navCadernoPreview.nb-phone-locked{opacity:.52!important;filter:grayscale(1);pointer-events:none!important;cursor:not-allowed!important;box-shadow:none!important;transform:none!important}'+
    '#nav #navCadernoPreview.nb-phone-locked::after{content:"PC/tablet";font-size:10px;font-weight:650;white-space:nowrap;margin-left:auto;color:var(--muted,#63728b)}'+
-   '#main.nb-shell-active{max-width:none!important;width:100%!important;padding:8px 10px!important;overflow:hidden;background:#f3f1f9;}'+
-   'html[data-theme="dark"] #main.nb-shell-active{background:#0c1523;}'+
+   '#main.nb-shell-active{max-width:none!important;width:100%!important;padding:0!important;overflow:hidden;background:var(--ps-ui-bg,var(--bg));}'+
+   'html[data-theme="dark"] #main.nb-shell-active{background:var(--ps-ui-bg,var(--bg));}'+
    // Suppress the iframe's white about:blank first paint until the notebook is loaded.
-   '#main #uentzoulCadernoFrame{display:block;width:100%;height:calc(100dvh - 12px);min-height:0;border:1px solid #e3ddeb;border-radius:16px;background:#f3f1f9;box-shadow:0 10px 32px #342c4715;opacity:0;visibility:hidden;}'+
+   '#main #uentzoulCadernoFrame{display:block;width:100%;height:calc(100dvh - 12px);min-height:0;border:0;border-radius:0;background:var(--ps-ui-bg,var(--bg));box-shadow:none;opacity:0;visibility:hidden;}'+
    '#main #uentzoulCadernoFrame.nb-frame-ready{opacity:1;visibility:visible;transition:opacity .16s ease-out;}'+
-   '@media(max-width:760px){#main.nb-shell-active{padding:4px!important;}#main #uentzoulCadernoFrame{height:calc(100dvh - 12px);min-height:0;border-radius:12px}#nav #navCadernoPreview .nb-preview-label{font-size:9px;padding:2px 5px}}';
+   '@media(max-width:760px){#main.nb-shell-active{padding:0!important;}#main #uentzoulCadernoFrame{height:calc(100dvh - 12px);min-height:0;border-radius:0}#nav #navCadernoPreview .nb-preview-label{font-size:9px;padding:2px 5px}}';
   document.head.appendChild(css);
  }
  function fitNotebookHeight(){
@@ -319,7 +319,7 @@ setTimeout(check,15000);
   const frame=document.getElementById(FRAME_ID);
   if(!frame)return;
   const top=frame.getBoundingClientRect().top;
-  const h=Math.max(380,Math.floor(window.innerHeight-top-6));
+  const h=Math.max(380,Math.floor(window.innerHeight-top));
   frame.style.height=h+'px';
  }
  function deactivate(){
