@@ -1455,7 +1455,7 @@ test('Início usa períodos originais, sem juntar aulas consecutivas, e abre cap
  assert.equal(ctx.find([{source:7,index:0},{source:7,index:1}],{source:7,index:1}),1);
  assert.equal(ctx.find([{source:7,index:0}],{source:7,index:1}),-1);
  assert.equal(ctx.find([{source:7,index:0}],{source:7,missing:true}),-1);
- assert.match(reader,/page=requestedPage\?\?Math\.min\(bookPageCount\(\),getSavedPage\(b\)\)/);
+ assert.match(reader,/page=readingPage;chapterStartPage=requestedPage/);
  const toc=read('biblioteca-capitulos-revisados.js');
  const catalog=html.match(/const HOME_READING_CHAPTERS=\{[\s\S]*?\n\};/);
  assert.ok(catalog);
