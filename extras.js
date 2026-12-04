@@ -709,7 +709,7 @@ function initConnections(){
  if(!Array.isArray(st.marked))st.marked=[];
  st.solved=[...new Set(st.solved.filter(i=>Number.isInteger(i)&&i>=0&&i<4))];
  const ids=new Set(connectionTiles.filter(t=>!st.solved.includes(t.group)).map(t=>t.id));
- st.selected=st.selected.filter(id=>ids.has(id)).slice(0,4);
+ st.selected=[...new Set(st.selected.filter(id=>ids.has(id)))].slice(0,3);
  st.marked=st.marked.filter(id=>ids.has(id));
  st.shuffled=st.shuffled.filter(id=>ids.has(id));
  // Erros nunca encerram uma partida. Partidas antigas interrompidas podem continuar.
@@ -732,7 +732,7 @@ function renderConexo(){
   '<div class="conexo-solved">'+found+'</div>'+
   '<div class="conexo-grid" aria-label="Palavras do VÍNCULO — arraste para organizar">'+sorted.map(t=>'<button class="conexo-tile '+(st.selected.includes(t.id)?"selected ":"")+(st.marked.includes(t.id)?"marked":"")+'" data-tile="'+esc(t.id)+'" type="button" aria-pressed="'+String(st.selected.includes(t.id))+'" aria-label="'+esc(t.word)+(st.marked.includes(t.id)?" (marcada)":"")+'">'+esc(t.word)+'</button>').join("")+'</div>'+
   feedbackHtml("conexo")+
-  (!st.done?'<div class="game-actions"><button type="button" class="secondary-action" data-conexo="shuffle">Misturar</button><button type="button" class="secondary-action" data-conexo="deselect">Desmarcar seleção</button><button type="button" class="secondary-action'+(conexoMarkMode?' conexo-mark-mode':'')+'" data-conexo="markmode" aria-pressed="'+String(conexoMarkMode)+'">Marcar palavras</button><button type="button" class="primary-action" data-conexo="submit" '+(st.selected.length!==4?"disabled":"")+' >Enviar ('+st.selected.length+'/4)</button></div>':"")+
+  (!st.done?'<div class="game-actions"><button type="button" class="secondary-action" data-conexo="shuffle">Misturar</button><button type="button" class="secondary-action" data-conexo="deselect">Desmarcar seleção</button><button type="button" class="secondary-action'+(conexoMarkMode?' conexo-mark-mode':'')+'" data-conexo="markmode" aria-pressed="'+String(conexoMarkMode)+'">Marcar palavras</button></div>':"")+
   end+'</div>';
  requestHeight();
 }
@@ -745,8 +745,10 @@ function tileMark(id){
 function tileClick(id){
  const st=states.conexo;if(st.done)return;
  if(conexoMarkMode){tileMark(id);return;}
+ if(!connectionTiles.some(t=>t.id===id&&!st.solved.includes(t.group)))return;
  if(st.selected.includes(id))st.selected=st.selected.filter(x=>x!==id);
  else if(st.selected.length<4)st.selected.push(id);
+ if(st.selected.length===4){conexoSubmit();return;}
  store("conexo",false);renderConexo();
 }
 function conexoSubmit(){
@@ -773,7 +775,6 @@ function conexoSubmit(){
 }
 function conexoAction(action){
  const st=states.conexo;
- if(action==="submit"){conexoSubmit();return;}
  if(action==="markmode"){conexoMarkMode=!conexoMarkMode;renderConexo();return;}
  if(action==="deselect"){st.selected=[];store("conexo",false);renderConexo();return;}
  if(action==="shuffle"){

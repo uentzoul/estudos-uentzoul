@@ -89,7 +89,7 @@ test('Scripts extras são sintaticamente válidos',()=>{
 });
 function engine(){
  const expanded=script.replace(/\nstart\(\);\n\}\)\(\);\s*$/,
-  '\nwindow.__extTest={init:initializeDay,getWord,wordColors,inputPsico,conexoSubmit,contextSubmit,renderPsico,renderConexo,renderContexto,rank:()=>contextRankings,target:()=>contextTarget,groups:()=>connectionGroups,tiles:()=>connectionTiles,terms:()=>contextTerms,states:()=>states,setActive:v=>{active=v;},setBank:v=>{psicoBank=v;},setPsicoMode,getPsicoWords,psicoState,getAdminAnswersFor,getPsicoWordsFor,getPsicoDayWordsFor,psicoDeck:()=>PSICO_ANSWER_DECK,classicCore:()=>PSICO_CLASSIC_CORE,showAdminAnswers:()=>{adminAnswersOpen=true;updateAdminAnswers();},setAdmin:v=>{isAdmin=v;},node:document.getElementById,config:()=>PSICO_MODES[psicoMode],html:()=>document.getElementById("gameHost").innerHTML,mark:tileMark,rankTerm:contextRankTerm,targets:()=>TARGETS,near:()=>NEAR,wordValid:isContextWord,reinitContexto:initContexto,feedback:()=>feedback,validArchiveDay,dragStart:conexoDragStart,dragMove:conexoDragMove,dragEnd:conexoDragEnd,allow:()=>{approved=true;}};\n})();');
+  '\nwindow.__extTest={init:initializeDay,getWord,wordColors,inputPsico,conexoSubmit,tileClick,conexoAction,contextSubmit,renderPsico,renderConexo,renderContexto,rank:()=>contextRankings,target:()=>contextTarget,groups:()=>connectionGroups,tiles:()=>connectionTiles,terms:()=>contextTerms,states:()=>states,setActive:v=>{active=v;},setBank:v=>{psicoBank=v;},setPsicoMode,getPsicoWords,psicoState,getAdminAnswersFor,getPsicoWordsFor,getPsicoDayWordsFor,psicoDeck:()=>PSICO_ANSWER_DECK,classicCore:()=>PSICO_CLASSIC_CORE,showAdminAnswers:()=>{adminAnswersOpen=true;updateAdminAnswers();},setAdmin:v=>{isAdmin=v;},node:document.getElementById,config:()=>PSICO_MODES[psicoMode],html:()=>document.getElementById("gameHost").innerHTML,mark:tileMark,rankTerm:contextRankTerm,targets:()=>TARGETS,near:()=>NEAR,wordValid:isContextWord,reinitContexto:initContexto,feedback:()=>feedback,validArchiveDay,dragStart:conexoDragStart,dragMove:conexoDragMove,dragEnd:conexoDragEnd,allow:()=>{approved=true;}};\n})();');
  assert.notEqual(expanded,script,'acesso de teste ao motor');
  const storage=new Map(),elements=new Map();
  const fakeElement=id=>{
@@ -655,4 +655,29 @@ test('Teclado PSICO guarda o melhor estado, inclusive em letras repetidas',()=>{
  assert.match(e.html(),/segments-2/);
  e.setPsicoMode("quadruplo");assert.match(e.html(),/segments-4/);
  assert.match(e.html(),/data-psico-key="L" aria-label="L: Palavra 1: não testada/);
+});
+
+test('VÍNCULO confirma automaticamente a quarta palavra sem botão Enviar',()=>{
+ const e=engine();e.init('2026-11-21');e.setActive('conexo');e.renderConexo();
+ assert.doesNotMatch(e.html(),/data-conexo="submit"|Enviar \(/);
+ const group=e.tiles().filter(t=>t.group===0);
+ for(const t of group.slice(0,3))e.tileClick(t.id);
+ assert.equal(e.states().conexo.selected.length,3);
+ assert.equal(e.states().conexo.solved.length,0);
+ e.tileClick(group[3].id);
+ assert.deepEqual(Array.from(e.states().conexo.solved),[0]);
+ assert.equal(e.states().conexo.selected.length,0);
+ const wrong=[...e.tiles().filter(t=>t.group===1).slice(0,3),e.tiles().find(t=>t.group===2)];
+ for(const t of wrong)e.tileClick(t.id);
+ assert.equal(e.states().conexo.wrong.length,1);
+ assert.equal(e.states().conexo.selected.length,0);
+ assert.equal(e.states().conexo.done,false);
+ e.conexoAction('markmode');
+ for(const t of e.tiles().filter(t=>t.group===2))e.tileClick(t.id);
+ assert.equal(e.states().conexo.marked.length,4);
+ assert.equal(e.states().conexo.solved.length,1);
+ assert.equal(e.states().conexo.selected.length,0);
+ e.conexoAction('markmode');
+ for(const g of [1,2,3])for(const t of e.tiles().filter(t=>t.group===g))e.tileClick(t.id);
+ assert.equal(e.states().conexo.won,true);
 });
