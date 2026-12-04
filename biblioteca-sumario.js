@@ -222,7 +222,7 @@ function mount(){
  }
  const tools=reader.querySelector('.psb-reader-tools');
  if(tools&&!tools.querySelector('[data-psb-toc-toggle]')){
-  tools.insertAdjacentHTML('afterbegin','<button type="button" class="psb-toc-toggle" data-psb-toc-toggle aria-expanded="false" aria-controls="psbTocPanel" title="Sumário" aria-label="Abrir sumário do livro">☷ <span>Sumário</span></button>');
+  tools.insertAdjacentHTML('afterbegin','<button type="button" class="psb-toc-toggle" data-psb-toc-toggle aria-expanded="false" aria-controls="psbTocPanel" title="Sumário" aria-label="Abrir sumário do livro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Sumário</span></button>');
  }
  if(!reader.querySelector('#psbTocPanel')){
   reader.insertAdjacentHTML('beforeend',

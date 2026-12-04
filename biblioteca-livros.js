@@ -311,23 +311,22 @@ function reader(){
  const b=activeBook;
  if(!b)return '';
  const count=bookPageCount()||'?';
+ const svg=(path)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+ const back=svg('M19 12H5m6-6-6 6 6 6'),prev=svg('m15 5-7 7 7 7'),next=svg('m9 5 7 7-7 7');
  return '<section class="psb-reader" id="psbReader" aria-label="Leitor de '+esc(b.title)+'">'+
- '<div class="psb-reader-top"><button type="button" class="psb-reader-exit" data-psb-close aria-label="Voltar à Biblioteca">‹ <span>Biblioteca</span></button>'+
+ '<header class="psb-reader-top"><button type="button" class="psb-reader-exit" data-psb-close aria-label="Voltar à Biblioteca">'+back+'<span>Biblioteca</span></button>'+
  '<div class="psb-reader-title"><strong>'+esc(b.title)+'</strong><span>'+esc(b.author)+'</span></div>'+
- '<div class="psb-reader-tools"><button type="button" data-psb-zoom="-1" aria-label="Reduzir zoom" title="Reduzir zoom">−</button>'+
- '<span class="psb-zoom-count" id="psbZoomCount">'+Math.round(zoom*100)+'%</span>'+
- '<button type="button" data-psb-zoom="1" aria-label="Aumentar zoom" title="Aumentar zoom">+</button>'+
- '<button type="button" data-psb-download aria-label="Baixar PDF" title="Baixar PDF">↓ <span class="psb-tool-desktop">Baixar</span></button>'+
- '<button type="button" data-psb-focus aria-pressed="false" aria-label="Ativar modo livro" title="Modo livro"><span aria-hidden="true" class="psb-focus-icon">⛶</span> <span class="psb-focus-label">Modo livro</span></button></div></div>'+
- '<div class="psb-reading-stage" id="psbReaderViewport"><button type="button" class="psb-turn-button psb-turn-prev" data-psb-prev aria-label="Página anterior">‹</button>'+
+ '<div class="psb-reader-tools"><button type="button" data-psb-download aria-label="Baixar PDF" title="Baixar PDF">'+svg('M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5')+'<span class="psb-tool-desktop">Baixar PDF</span></button>'+
+ '<button type="button" class="psb-focus-primary" data-psb-focus aria-pressed="false" aria-label="Ativar modo livro" title="Modo livro"><span aria-hidden="true" class="psb-focus-icon">'+svg('M12 6C9 4 5 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-1-9 1Zm0 0v14')+'</span><span class="psb-focus-label">Modo livro</span>'+svg('M15 3h6v6M21 3l-6 6')+'</button></div></header>'+
+ '<div class="psb-reading-stage" id="psbReaderViewport"><button type="button" class="psb-turn-button psb-turn-prev" data-psb-prev aria-label="Página anterior">'+prev+'</button>'+
  '<div class="psb-pages" id="psbPages"><div class="psb-sheet" data-psb-sheet="0"><canvas data-psb-canvas="0" aria-label="Página do livro"></canvas><span class="psb-sheet-number" data-psb-num="0"></span></div>'+
  '<div class="psb-sheet" data-psb-sheet="1"><canvas data-psb-canvas="1" aria-label="Página do livro"></canvas><span class="psb-sheet-number" data-psb-num="1"></span></div></div>'+
- '<button type="button" class="psb-turn-button psb-turn-next" data-psb-next aria-label="Próxima página">›</button></div>'+
- '<footer class="psb-reader-bottom"><div class="psb-pager"><button class="psb-mobile-turn" data-psb-prev type="button" aria-label="Página anterior">‹</button><button data-psb-first type="button" title="Primeira página">«</button>'+
+ '<button type="button" class="psb-turn-button psb-turn-next" data-psb-next aria-label="Próxima página">'+next+'</button></div>'+
+ '<footer class="psb-reader-bottom"><span class="psb-cached-label" id="psbCachedLabel">'+(cachedForActive?'PDF salvo neste dispositivo':'Leitura online')+'</span>'+
+ '<div class="psb-pager"><button class="psb-mobile-turn" data-psb-prev type="button" aria-label="Página anterior">'+prev+'</button><button data-psb-first type="button" title="Primeira página" aria-label="Primeira página">'+svg('M6 5v14m13-14-7 7 7 7')+'</button>'+
  '<label class="psb-pager-input"><input id="psbPageInput" type="number" min="1" max="'+count+'" value="'+page+'" aria-label="Ir para a página"> <span>de '+count+'</span></label>'+
- '<button data-psb-last type="button" title="Última página">»</button><button class="psb-mobile-turn" data-psb-next type="button" aria-label="Próxima página">›</button></div>'+
- '<span class="psb-reader-hint">Arraste, toque nas setas ou use ← → para folhear</span>'+
- '<span class="psb-cached-label" id="psbCachedLabel">'+(cachedForActive?'PDF salvo neste dispositivo':'Leitura online · sem cópia local')+'</span></footer>'+
+ '<button data-psb-last type="button" title="Última página" aria-label="Última página">'+svg('M18 5v14M5 5l7 7-7 7')+'</button><button class="psb-mobile-turn" data-psb-next type="button" aria-label="Próxima página">'+next+'</button></div>'+
+ '<div class="psb-zoom-group" role="group" aria-label="Zoom"><button type="button" data-psb-zoom="-1" aria-label="Reduzir zoom" title="Reduzir zoom">'+svg('M5 12h14')+'</button><span class="psb-zoom-count" id="psbZoomCount">'+Math.round(zoom*100)+'%</span><button type="button" data-psb-zoom="1" aria-label="Aumentar zoom" title="Aumentar zoom">'+svg('M5 12h14M12 5v14')+'</button></div></footer>'+
  '</section>';
 }
 function render(){
@@ -655,8 +654,8 @@ async function draw(){
  const width=reader.querySelector('#psbReaderViewport')?.clientWidth||window.innerWidth;
  const height=reader.querySelector('#psbReaderViewport')?.clientHeight||window.innerHeight*0.7;
  const mobile=mobileBookReader();
- const availableWidth=mobile?Math.max(1,width-(focused?0:8)):Math.max(220,(width-96)/(ids.length===2?2:1));
- const availableHeight=Math.max(300,height-32);
+ const availableWidth=mobile?Math.max(1,width-(focused?0:8)):Math.max(120,(width-104)/(ids.length===2?2:1));
+ const availableHeight=Math.max(120,height-(focused?112:16));
  // Em celular, não encolher pelo alto do PDF: a leitura ocupa toda a largura.
  // Páginas mais altas rolam dentro do leitor, sem cortar texto.
  if(spread&&direction){spread.scrollTop=0;spread.scrollLeft=0;}
