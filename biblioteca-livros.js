@@ -835,29 +835,30 @@ document.addEventListener('fullscreenchange',()=>{
 window.addEventListener('uentzoul:auth',()=>{
  if(!allowed()&&(activeBook||readerBusy||bookScene))closeBook(true);
 });
-function enterWithReveal(navigate,event,button){
+function enterWithReveal(navigate,event,button,{center=false,onComplete}={}){
  const root=document.documentElement;
- if(root.dataset.pmRoute==='books'||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||window.PsicoMotion?.enabled?.()===false||root.classList.contains('pm-theme-reveal')||root.classList.contains('psb-library-reveal')){navigate();return;}
- const rect=button.getBoundingClientRect(),pointer=event.detail>0&&Number.isFinite(event.clientX)&&Number.isFinite(event.clientY);
+ let invoked=false,completed=false;
+ const run=()=>{if(invoked)return;invoked=true;navigate();};
+ const complete=()=>{if(completed)return;completed=true;onComplete?.();};
+ if(root.dataset.pmRoute==='books'||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||window.PsicoMotion?.enabled?.()===false||root.classList.contains('pm-theme-reveal')||root.classList.contains('psb-library-reveal')){run();complete();return;}
+ const rect=button.getBoundingClientRect(),pointer=!center&&event?.detail>0&&Number.isFinite(event.clientX)&&Number.isFinite(event.clientY);
  const x=pointer?event.clientX:rect.left+rect.width/2,y=pointer?event.clientY:rect.top+rect.height/2;
  root.style.setProperty('--psb-reveal-x',x+'px');root.style.setProperty('--psb-reveal-y',y+'px');
  const cleanup=()=>{root.classList.remove('psb-library-reveal');root.style.removeProperty('--psb-reveal-x');root.style.removeProperty('--psb-reveal-y');};
- let invoked=false;
- const run=()=>{if(invoked)return;invoked=true;navigate();};
  if(typeof document.startViewTransition==='function'){
   root.classList.add('psb-library-reveal');
   try{
    const transition=document.startViewTransition(run);
    transition.updateCallbackDone?.catch(()=>{try{run()}catch(_){}});
-   transition.finished.catch(()=>{}).finally(cleanup);
+   transition.finished.catch(()=>{}).finally(()=>{cleanup();complete();});
    return;
   }catch(_){cleanup();}
  }
- // Browsers without View Transitions receive a short warm radial wash without blocking navigation.
  run();
- if(root.dataset.pmRoute!=='books'){cleanup();return;}
- const wash=document.createElement('div');wash.className='psb-library-wash';wash.setAttribute('aria-hidden','true');document.body.append(wash);
- const remove=()=>{wash.remove();cleanup();};wash.addEventListener('animationend',remove,{once:true});setTimeout(remove,1100);
+ if(root.dataset.pmRoute!=='books'){cleanup();complete();return;}
+ const wash=document.createElement('div');wash.className='psb-library-wash';wash.setAttribute('aria-hidden','true');
+ wash.style.setProperty('--psb-reveal-x',x+'px');wash.style.setProperty('--psb-reveal-y',y+'px');document.body.append(wash);
+ const remove=()=>{if(completed)return;wash.remove();cleanup();complete();};wash.addEventListener('animationend',remove,{once:true});setTimeout(remove,1100);
 }
 window.PSICO_BOOK_LIBRARY={render,afterRender,enterWithReveal,previewCover:id=>{const b=BOOKS.find(x=>x.id===id);return b&&!b.pending?cover(b,0):'';},openChapter:(id,title)=>{if(!allowed()||readerBusy)return;activeShelf='books';query='';lastError='';requestRender();return openBook(id,title);},hasAccess:allowed,books:()=>allBooks().map(({id,title,author,subject,pages,part,cover,colors,pending})=>({id,title,author,subject,pages,part,cover,colors,pending:!!pending})),isOpen:()=>!!activeBook,getReaderContext:()=>allowed()&&documentPDF&&activeBook?{pdf:documentPDF,book:activeBook,leafMap,total:bookPageCount(),currentPage:()=>page,goPage}:null,reset:()=>{closeBook(true);activeShelf='home';query='';}};
 })();

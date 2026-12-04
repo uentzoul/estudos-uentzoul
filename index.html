@@ -5840,18 +5840,25 @@ function openHomeReading(key){
  if(!item)return;
  if(key==='demo'&&(semester!=='2027/1'||homeLocalDate()>='2027-01-01'||window.uentzoulAdminConfig?.isAdmin?.()!==true))return;
  const row=document.querySelector('[data-action="home-reading:'+key+'"]');
- if(row?.dataset.opening==='true')return;
+ if(current.page!=='home'||row?.dataset.opening==='true')return;
+ const library=window.PSICO_BOOK_LIBRARY;
+ if(window.PSICO_ACADEMIC_ACCESS?.verified?.()&&!library?.openChapter){toast('Biblioteca ainda carregando. Tente novamente.');return;}
+ let entered=false;
  const navigate=()=>{
   if(current.page!=='home')return;
-  if(!window.PSICO_ACADEMIC_ACCESS?.verified?.()){go('books');return;}
-  if(!window.PSICO_BOOK_LIBRARY?.openChapter){if(row)delete row.dataset.opening;toast('Biblioteca ainda carregando. Tente novamente.');return;}
-  go('books');
-  if(window.PSICO_ACADEMIC_ACCESS?.verified?.())void window.PSICO_BOOK_LIBRARY.openChapter(item.book,item.chapter);
+  go('books');entered=true;
  };
- if(row&&!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){
-  row.dataset.opening='true';row.querySelector('.home-reading-mini')?.classList.add('is-opening');
-  setTimeout(navigate,340);
- }else navigate();
+ const openSelected=()=>{
+  if(entered&&window.PSICO_ACADEMIC_ACCESS?.verified?.())void library?.openChapter?.(item.book,item.chapter);
+ };
+ const origin=row?.querySelector('.home-reading-mini .psb-cover-frame')||row?.querySelector('.home-reading-mini')||row;
+ if(origin&&library?.enterWithReveal){
+  row.dataset.opening='true';
+  library.enterWithReveal(navigate,null,origin,{center:true,onComplete:()=>{
+   if(current.page==='books')openSelected();
+   if(row.isConnected)delete row.dataset.opening;
+  }});
+ }else{navigate();openSelected();}
 }
 function onAction(act){
  if(act.startsWith('home-reading:')){
@@ -5970,7 +5977,7 @@ document.addEventListener('click',e=>{
   return;
  }
  const a=e.target.closest('[data-action]');
- if(a){e.preventDefault();onAction(a.dataset.action);return}
+ if(a){e.preventDefault();if(a.dataset.action==='page:books'&&current.page!=='books'&&window.PSICO_BOOK_LIBRARY?.enterWithReveal){window.PSICO_BOOK_LIBRARY.enterWithReveal(()=>go('books'),e,a);return;}onAction(a.dataset.action);return}
  const b=e.target.closest('[data-page]');
  if(b){e.preventDefault();if(b.dataset.page==='books'&&current.page!=='books'&&window.PSICO_BOOK_LIBRARY?.enterWithReveal){window.PSICO_BOOK_LIBRARY.enterWithReveal(()=>go('books'),e,b);return;}go(b.dataset.page)}
 });
