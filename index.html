@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
 <script>try{const m=location.hash.match(/^#psico-share=([0-9a-f-]{36})$/i);if(m){sessionStorage.setItem('psico_pending_shared_link',m[1]);history.replaceState(null,'',location.pathname+location.search);}}catch(_){}</script>
-<script src="chat-e2ee.js?v=20261203-e2ee-3"></script>
+<script src="chat-e2ee.js?v=20261203-storage-4"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="PsicoTeca: materiais, simulados, flashcards, podcasts e agenda para estudar Psicologia em um só lugar.">
@@ -6749,13 +6749,13 @@ async function dmLoad(){
   const groupMsgs=ids.length?await client.from('uentzoul_room_messages').select('id,room_id,sender_id,body,created_at,kind,media_path,deleted_at,reply_to,encrypted_payload').in('room_id',ids).order('created_at',{ascending:false}).limit(1000):{data:[]};
   if(groupMsgs.error)throw groupMsgs.error;
   if(onlineUser?.id!==id)return;
-  dm.messages=await window.PsicoE2EE.openRows(id,(messages.data||[]).filter(m=>!contestUsers.has(m.sender_id)&&!contestUsers.has(m.recipient_id)));
+  dm.messages=await window.PsicoE2EE.openRows(id,(messages.data||[]).filter(m=>!contestUsers.has(m.sender_id)&&!contestUsers.has(m.recipient_id)),client);
   dm.people=(people.data||[]).filter(p=>!contestUsers.has(p.user_id)&&!window.PSICO_COMMUNICATION.blocked(p.user_id));dm.rooms=rooms.data||[];
   if(dm.isAdmin){const reports=await client.rpc('uentzoul_list_error_reports');if(!reports.error)dm.reports=reports.data||[];else console.warn('Falha ao carregar relatos',reports.error);}
 
   const invitationRows=await client.from('uentzoul_exam_invites').select('id,exam_id,sender_id,recipient_id,status,created_at').limit(1000);
   if(!invitationRows.error)dm.invites=invitationRows.data||[];
-  dm.roomMessages=await window.PsicoE2EE.openRows(id,(groupMsgs.data||[]).filter(m=>!contestUsers.has(m.sender_id)));
+  dm.roomMessages=await window.PsicoE2EE.openRows(id,(groupMsgs.data||[]).filter(m=>!contestUsers.has(m.sender_id)),client);
   if(dm.peerId&&contestUsers.has(dm.peerId))dm.peerId=null;
   dm.owner=id;dm.ready=true;dm.lastFetch=Date.now();
   dmBadge();dmShow();if(dm.tab==='private'&&dm.peerId)await dmMarkRead();
@@ -7272,7 +7272,7 @@ dmLoad=async function(){
    const roomMessages=ids.length?await client.from('uentzoul_room_messages').select('id,room_id,sender_id,body,kind,media_path,created_at,deleted_at,reply_to,forwarded,expires_at,share_payload,encrypted_payload').in('room_id',ids).order('created_at',{ascending:false}).limit(1200):{data:[]};
    if(roomMessages.error)throw roomMessages.error;
    if(onlineUser?.id!==id)return;
-   const decrypted=await Promise.all([window.PsicoE2EE.openRows(id,(messages.data||[]).filter(m=>!m.deleted_at&&!excluded.has(m.id))),window.PsicoE2EE.openRows(id,(roomMessages.data||[]).filter(m=>!m.deleted_at&&!excluded.has(m.id)))]);if(onlineUser?.id!==id)return;dm.messages=decrypted[0];dm.people=(people.data||[]).filter(p=>!concursoHiddenIds.has(p.user_id)&&!window.PSICO_COMMUNICATION.blocked(p.user_id));if(window.PSICO_COMMUNICATION.blocked(dm.peerId))dm.peerId=null;dm.rooms=rooms.data||[];dm.roomMessages=decrypted[1];
+   const decrypted=await Promise.all([window.PsicoE2EE.openRows(id,(messages.data||[]).filter(m=>!m.deleted_at&&!excluded.has(m.id)),client),window.PsicoE2EE.openRows(id,(roomMessages.data||[]).filter(m=>!m.deleted_at&&!excluded.has(m.id)),client)]);if(onlineUser?.id!==id)return;dm.messages=decrypted[0];dm.people=(people.data||[]).filter(p=>!concursoHiddenIds.has(p.user_id)&&!window.PSICO_COMMUNICATION.blocked(p.user_id));if(window.PSICO_COMMUNICATION.blocked(dm.peerId))dm.peerId=null;dm.rooms=rooms.data||[];dm.roomMessages=decrypted[1];
    dmW.members=members.data||[];dmW.reads=reads.data||[];dm.owner=id;dm.ready=true;dm.lastFetch=Date.now();
    if(dm.isAdmin){const r=await client.rpc('uentzoul_list_error_reports');if(!r.error)dm.reports=r.data||[]}
    const invitationRows=await client.from('uentzoul_exam_invites').select('id,exam_id,sender_id,recipient_id,status,created_at').limit(1000);
@@ -9264,7 +9264,7 @@ const psicoCryptoLogin=window.uentzoulMessenger.onLogin;
 window.uentzoulMessenger.onLogin=function(...args){
  const result=psicoCryptoLogin.apply(this,args);
  const uid=onlineUser?.id;
- if(uid&&client)void window.PsicoE2EE.register(client,uid).then(()=>{if(onlineUser?.id===uid){dm.mediaCache.clear();void dmLoad()}}).catch(e=>console.warn('Criptografia automática indisponível',e.message));
+ if(uid&&client){dm.mediaCache.clear();void dmLoad();}
  return result;
 };
 const psicoCryptoLogout=dmOnLogout;dmOnLogout=function(){window.PsicoE2EE.clearMedia();return psicoCryptoLogout()};window.uentzoulMessenger.onLogout=dmOnLogout;
