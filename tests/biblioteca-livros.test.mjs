@@ -308,8 +308,28 @@ test('Estante e catálogo exibem o mesmo acervo sem antecipar downloads',()=>{
  assert.equal((view.match(/data-psb-book-card=/g)||[]).length,count);
  assert.equal((view.match(/data-psb-catalogue=/g)||[]).length,count);
  assert.equal(h.stats(),0);
- assert.match(main,/await launchBookScene\(b,myToken\)/);
+ assert.match(main,/await launchBookScene\(b,myToken,next,newMap,readingPage\)/);
  assert.match(main,/prefers-reduced-motion: reduce/);
  assert.match(css,/\.psb-cinematic-hinge/);
  new vm.Script(main,{filename:'biblioteca-livros.js'});
+});
+
+test('Abertura reproduz a página real e respeita capa isolada, página salva e capítulo',()=>{
+ const helper=main.match(/function logicalSpread\(n,total,two,solo\)\{[\s\S]*?\n\}/);
+ assert.ok(helper);
+ const ctx={};vm.runInNewContext(helper[0]+';this.spread=logicalSpread',ctx);
+ assert.deepEqual(Array.from(ctx.spread(1,20,true,true)),[1]);
+ assert.deepEqual(Array.from(ctx.spread(5,20,true,true)),[4,5]);
+ assert.deepEqual(Array.from(ctx.spread(5,20,false,true)),[5]);
+ assert.deepEqual(Array.from(ctx.spread(6,20,true,false)),[5,6]);
+ assert.deepEqual(Array.from(ctx.spread(20,20,true,true)),[20]);
+ assert.match(main,/renderOpeningLeaf\(pdf,map,n,token\)/);
+ assert.match(main,/await pdfPage\.render\(\{canvasContext:ctx,viewport/);
+ assert.match(main,/paper\.append\(previews\[previews\.length-1\]\)/);
+ assert.match(main,/if\(previews\.length===2\)inside\.append\(previews\[0\]\)/);
+ assert.match(main,/previews\.some\(p=>!p\)/);
+ assert.match(main,/const readingPage=requestedPage\?\?Math\.min\(newMap\.length\|\|next\.numPages,getSavedPage\(b,newMap\)\)/);
+ assert.match(main,/token!==openToken\|\|!allowed\(\)/);
+ assert.match(css,/#psbReader \.psb-reading-stage\{background:radial-gradient/);
+ assert.match(css,/\.psb-cinematic-content\{display:block/);
 });
