@@ -1898,7 +1898,7 @@ test('Concentração oferece três faixas de jazz e três lo-fi com créditos, l
  assert.ok(source.includes('audio.loop=true'));
  assert.ok(source.includes('sounds.filter(item=>!item.group)'));
  assert.ok(source.includes("soundGroups.get(item.group||'Sons ambientes')"));
- assert.match(workspace,/concentracao\.html\?v=20261203-coherence-v2/);
+ assert.match(workspace,/concentracao\.html\?v=20261204-immersive-full-v1/);
 });
 
 test('Podcast mobile mantém player e transcrição, com opções secundárias recolhidas',()=>{
@@ -2212,4 +2212,22 @@ test('Materiais por semanas usam quadrados fechados e expansão após a linha se
  assert.match(html,/pm-exam-neon 3.8s ease-in-out infinite/);
  assert.match(html,/#main #tests \.examcard/);
  assert.doesNotThrow(()=>new vm.Script(source));
+});
+
+
+test('Concentração usa um único botão para imersão e tela cheia, com saída sincronizada',async()=>{
+ const source=read('concentracao.html');
+ assert.match(source,/<div class="top-actions"><button id="quiet"[^>]*>Modo imersivo<\/button><\/div>/);
+ assert.doesNotMatch(source,/id="full"|\$\('full'\)/);
+ const section=source.slice(source.indexOf('function setImmersive('),source.indexOf("$('back').onclick="));
+ const btn={setAttribute(){},textContent:''};let event,requests=0,exits=0,quietClass=false;
+ const document={fullscreenElement:null,querySelector:()=>null,addEventListener:(name,cb)=>{if(name==='fullscreenchange')event=cb},exitFullscreen:async()=>{exits++;document.fullscreenElement=null;event()}};
+ const stage={classList:{toggle:(name,value)=>{if(name==='quiet')quietClass=value}},requestFullscreen:async()=>{requests++;document.fullscreenElement=stage;event()}};
+ const ctx={document,stage,$:()=>btn,focusPulse(){},say(){}};
+ vm.runInNewContext('let quiet=false,immersiveBusy=false;'+section,ctx);
+ await btn.onclick();assert.equal(requests,1);assert.equal(quietClass,true);assert.equal(btn.textContent,'Sair do modo imersivo');
+ await btn.onclick();assert.equal(exits,1);assert.equal(quietClass,false);
+ await btn.onclick();document.fullscreenElement=null;event();assert.equal(quietClass,false);
+ stage.requestFullscreen=async()=>{throw Error('blocked')};await btn.onclick();assert.equal(quietClass,true);await btn.onclick();assert.equal(quietClass,false);
+ assert.match(html,/drop-shadow\(0 0 9px color-mix\(in srgb,var\(--subject-accent,var\(--accent,var\(--blue\)\)\) 40%,transparent\)\)/);
 });

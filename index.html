@@ -3008,8 +3008,8 @@ html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #main :is(.dm-message
 #main :is(#docs,.s1-library-organized,.course-detail-resources) :is(.doc-compact,.library-resource){background:color-mix(in srgb,var(--mt-accent) 6%,var(--paper))!important}
 #main :is(#docs,.s1-library-organized,.course-detail-resources) :is(.doc-compact,.library-resource):hover{background:color-mix(in srgb,var(--mt-accent) 13%,var(--paper))!important}
 /* Glow restrained to the subject's simulation area and its entry card. */
-#main .subject-hub-menu [data-action="subjectArea:tests"],#main #tests .examcard{border-color:color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 48%,var(--line))!important;box-shadow:0 0 11px color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 18%,transparent)!important}
-@keyframes pm-exam-neon{0%,100%{filter:drop-shadow(0 0 3px color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 9%,transparent))}50%{filter:drop-shadow(0 0 7px color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 26%,transparent))}}
+#main .subject-hub-menu [data-action="subjectArea:tests"],#main #tests .examcard{border-color:color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 62%,var(--line))!important;box-shadow:0 0 14px color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 27%,transparent)!important}
+@keyframes pm-exam-neon{0%,100%{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 15%,transparent))}50%{filter:drop-shadow(0 0 9px color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 40%,transparent))}}
 @media(prefers-reduced-motion:no-preference){html:not([data-ps-motion="off"]):not([data-ps-motion="minimal"]) #main .subject-hub-menu [data-action="subjectArea:tests"],html:not([data-ps-motion="off"]):not([data-ps-motion="minimal"]) #main #tests .examcard{animation:pm-exam-neon 3.8s ease-in-out infinite!important}}
 </style>
 
@@ -5620,7 +5620,7 @@ function render(){
    const frame=document.createElement('iframe');
    frame.id='psicoWorkspaceFrame';frame.title='Meu Espaço · PsicoDocs, PsicoSlides, Caderno e Concentração';frame.allow='fullscreen';frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='same-origin';
    frame.addEventListener('load',()=>{try{const d=frame.contentDocument;if(d?.getElementById('app')?.childElementCount&&d.documentElement.dataset.theme===document.documentElement.dataset.theme)frame.dataset.workspaceReady='true';else if(d?.readyState==='complete'&&!d?.getElementById('app'))frame.dataset.workspaceReady='true'}catch(_){frame.dataset.workspaceReady='true'}});
-   frame.src='./meu-espaco.html?v=20261203-coherence-v2';$('main').replaceChildren(frame);
+   frame.src='./meu-espaco.html?v=20261204-immersive-full-v1';$('main').replaceChildren(frame);
   }
   return;
  }

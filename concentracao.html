@@ -74,7 +74,7 @@ html[data-focus-motion="off"] :is(.photo,.spotify-side,.modes button,.controls b
 </style><link rel="stylesheet" href="psicoteca-ui.css?v=20261203-coherence-v2">
 </head><body>
 <main class="stage" id="stage"><img class="photo" id="photo" alt="" referrerpolicy="no-referrer"><div class="shade"></div>
-<header class="top"><div class="brand"><button class="back" id="back" aria-label="Voltar ao Meu Espaço">←</button><div><strong>Concentração</strong><small>PsicoTeca · Meu Espaço</small></div></div><div class="top-actions"><button id="quiet" aria-pressed="false">Modo imersivo</button><button id="full" aria-label="Tela cheia" title="Tela cheia">⛶</button></div></header>
+<header class="top"><div class="brand"><button class="back" id="back" aria-label="Voltar ao Meu Espaço">←</button><div><strong>Concentração</strong><small>PsicoTeca · Meu Espaço</small></div></div><div class="top-actions"><button id="quiet" type="button" aria-pressed="false" title="Modo imersivo em tela cheia">Modo imersivo</button></div></header>
 <section class="focus"><div class="timer"><div class="modes" role="group" aria-label="Tipo de sessão"><button data-mode="focus" aria-pressed="true">Foco</button><button data-mode="short" aria-pressed="false">Pausa curta</button><button data-mode="long" aria-pressed="false">Pausa longa</button></div><div class="clock" id="clock" role="timer" aria-label="Tempo restante">25:00</div><div class="timer-progress" aria-hidden="true"><span id="timerProgress"></span></div><p class="subtitle" id="subtitle">Um momento para estudar sem distrações.</p><div class="controls"><button class="round" id="reset" aria-label="Reiniciar sessão" title="Reiniciar">↺</button><button class="play" id="play">Começar</button></div><label class="duration">Duração <input id="minutes" type="number" min="1" max="180" value="25" aria-label="Duração em minutos"> min</label><p class="notice" id="notice" role="status"></p></div></section>
 <footer class="bottom"><div class="dock"><section class="group"><h2><label for="sceneSelect">Ambiente</label></h2><select id="sceneSelect" class="focus-select" aria-label="Escolher ambiente"></select><p class="group-hint">12 cenários reais · escolha o fundo que preferir.</p></section><section class="group"><h2><label for="soundSelect">Som ambiente</label></h2><div class="selector-row sound-row"><select id="soundSelect" class="focus-select" aria-label="Escolher som ambiente"></select><button class="sound-toggle" id="soundToggle" aria-label="Reproduzir som ambiente" title="Reproduzir som ambiente" disabled>▶</button><label class="volume-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><input id="soundVolume" type="range" min="0" max="100" value="35" aria-label="Volume do som ambiente"><output id="soundPercent">35%</output></label></div><p class="group-hint" id="soundHint" role="status">Escolha um som para começar a ouvir.</p></section></div><div class="foot"><span id="credit"></span><span id="soundCredit"></span></div></footer>
 <button class="spotify-toggle" id="spotifyToggle" type="button" aria-label="Abrir Spotify" aria-controls="spotifySide" aria-expanded="false" title="Spotify"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
@@ -127,7 +127,7 @@ const directSoundPaths={rain:'8/8a/Sound_of_rain.ogg',sea:'f/f1/Oceanwavescrushi
  "lofi-study":"transcoded/9/9c/Study_And_Relax_by_Kevin_MacLeod.ogg/Study_And_Relax_by_Kevin_MacLeod.ogg.mp3"
 };
 const directSound=item=>'https://upload.wikimedia.org/wikipedia/commons/'+directSoundPaths[item.id];
-const durations={focus:25,short:5,long:15};let mode='focus',remaining=1500000,deadline=0,scene='library',quiet=false,fullTarget=null;const tracks=new Map();
+const durations={focus:25,short:5,long:15};let mode='focus',remaining=1500000,deadline=0,scene='library',quiet=false,immersiveBusy=false;const tracks=new Map();
 function say(t){notice.textContent=t}
 function link(name,label){const a=document.createElement('a');a.href=commons+'File:'+encodeURIComponent(name.replace(/ /g,'_'));a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;return a}
 function licenseLink(item){let match=item.license.match(/^CC (BY(?:-SA)?) (\d\.\d)$/);if(!match&&item.license!=='CC0')return null;const a=document.createElement('a');a.href=match?'https://creativecommons.org/licenses/'+match[1].toLowerCase()+'/'+match[2]+'/':'https://creativecommons.org/publicdomain/zero/1.0/';a.target='_blank';a.rel='noopener noreferrer';a.textContent=item.license;return a}
@@ -193,8 +193,32 @@ function selectMode(m){mode=m;deadline=0;remaining=durations[m]*60000;$('minutes
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
 $('play').onclick=()=>{if(deadline){remaining=Math.max(0,deadline-Date.now());deadline=0}else{if(remaining<=0)remaining=durations[mode]*60000;deadline=Date.now()+remaining;say('')}render()};
 $('reset').onclick=()=>selectMode(mode);$('minutes').onchange=()=>{const v=Math.min(180,Math.max(1,Math.round(Number($('minutes').value)||durations[mode])));durations[mode]=v;selectMode(mode)};
-$('quiet').onclick=()=>{quiet=!quiet;stage.classList.toggle('quiet',quiet);$('quiet').setAttribute('aria-pressed',String(quiet));$('quiet').textContent=quiet?'Mostrar opções':'Modo imersivo';if(!quiet){focusPulse(document.querySelector('.top'),[{opacity:.6},{opacity:1}],180);focusPulse(document.querySelector('.bottom'),[{opacity:.6},{opacity:1}],180)}};
-$('full').onclick=async()=>{try{const docs=[document,parent.document,top.document];const current=docs.find(d=>d.fullscreenElement);if(current){await current.exitFullscreen();return}fullTarget=parent!==window?window.frameElement:stage;try{await fullTarget.requestFullscreen()}catch(_){await stage.requestFullscreen()}}catch(_){say('Tela cheia indisponível neste navegador. Use o modo imersivo.')}};
+function setImmersive(value){
+ quiet=value;stage.classList.toggle('quiet',quiet);
+ const button=$('quiet');button.setAttribute('aria-pressed',String(quiet));
+ button.textContent=quiet?'Sair do modo imersivo':'Modo imersivo';
+ button.title=quiet?'Sair do modo imersivo e da tela cheia':'Modo imersivo em tela cheia';
+ if(!quiet){focusPulse(document.querySelector('.top'),[{opacity:.6},{opacity:1}],180);focusPulse(document.querySelector('.bottom'),[{opacity:.6},{opacity:1}],180)}
+}
+function immersiveFullscreen(){return document.fullscreenElement===stage}
+async function toggleImmersive(){
+ if(immersiveBusy)return;
+ immersiveBusy=true;
+ try{
+  if(quiet){
+   if(immersiveFullscreen())await document.exitFullscreen();
+   setImmersive(false);return;
+  }
+  setImmersive(true);
+  if(!immersiveFullscreen()){
+   try{if(typeof stage.requestFullscreen!=='function')throw Error('Fullscreen unsupported');await stage.requestFullscreen();}
+   catch(_){say('Tela cheia indisponível neste navegador. O modo imersivo continua ativo.');}
+  }
+ }catch(_){say('Não foi possível alterar a tela cheia.');}
+ finally{immersiveBusy=false;}
+}
+$('quiet').onclick=toggleImmersive;
+document.addEventListener('fullscreenchange',()=>{if(!immersiveBusy&&quiet&&!immersiveFullscreen())setImmersive(false)});
 $('back').onclick=()=>{stopSounds();if(parent!==window)parent.postMessage({type:'psico-focus-back'},location.origin);else location.href='./meu-espaco.html'};
 window.addEventListener('pagehide',()=>{stopSounds();clearInterval(ticker)});
 let saved;try{saved=localStorage.getItem('psico_focus_scene_v1')}catch(_){}choose(saved||'library');const ticker=setInterval(tick,200);render();
