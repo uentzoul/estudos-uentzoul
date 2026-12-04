@@ -1223,8 +1223,45 @@ async function removeSubject(id){
  finally{saving=false;rerender()}
 }
 function tabKey(sem,subject){return sem+'|'+subject}
+function sectionKind(label){
+ const s=fold(label);
+ if(/plano de ensino|cronograma|calendario/.test(s))return 'plan';
+ if(/filme|video|aula gravada/.test(s))return 'video';
+ if(/trabalho|atividade|estudo dirigido|revisao|questoes/.test(s))return 'task';
+ if(/bibliograf|livro|texto|artigo/.test(s))return 'read';
+ return 'lesson';
+}
+function sectionIcon(kind){
+ const paths={plan:'M5 4h14v16H5zM8 2v4m8-4v4M5 9h14M8 13h3m2 0h3m-8 4h3',video:'M3 5h18v14H3zM10 9l5 3-5 3z',task:'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h5',read:'M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14',lesson:'M4 4h4v16H4zM10 6h4v14h-4zM16 4l4-1 4 16-4 1z',pending:'M3 7h7l2 2h9v11H3zM3 7V4h7l2 3h7'};
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+(paths[kind]||paths.lesson)+'"/></svg>';
+}
+function weekPanelOrder(index,columns,total){
+ return Math.min(total-1,(Math.floor(index/Math.max(1,columns))+1)*Math.max(1,columns)-1)*2+1;
+}
+let gridObserver=null;
+function layoutWeekPanel(grid){
+ const tiles=[...grid.querySelectorAll('[data-pm-week-tile]')],index=tiles.findIndex(t=>t.getAttribute('aria-expanded')==='true');
+ if(index<0)return;
+ const panel=grid.querySelector('[data-pm-week-panel]:not([hidden])');
+ if(!panel)return;
+ const columns=getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
+ panel.style.order=String(weekPanelOrder(index,columns,tiles.length));
+}
+function selectWeekTile(grid,tile,forceClose=false){
+ const wasOpen=tile.getAttribute('aria-expanded')==='true';
+ grid.querySelectorAll('[data-pm-week-tile]').forEach(t=>t.setAttribute('aria-expanded','false'));
+ grid.querySelectorAll('[data-pm-week-panel]').forEach(p=>p.hidden=true);
+ grid.classList.remove('has-open-section');
+ gridObserver?.disconnect();gridObserver=null;
+ if(wasOpen||forceClose)return;
+ const panel=[...grid.querySelectorAll('[data-pm-week-panel]')].find(p=>p.dataset.pmWeekPanel===tile.dataset.pmWeekTile);
+ if(!panel)return;
+ tile.setAttribute('aria-expanded','true');panel.hidden=false;grid.classList.add('has-open-section');
+ layoutWeekPanel(grid);
+ if(typeof ResizeObserver==='function'){gridObserver=new ResizeObserver(()=>{if(grid.isConnected)layoutWeekPanel(grid);else gridObserver?.disconnect()});gridObserver.observe(grid);}
+}
 function weeklyView(semester,subject,materials,card){
- const mode=tabs.get(tabKey(semester,subject))||'general';
+ const mode=tabs.get(tabKey(semester,subject))||'weeks';
  const base='<div class="pm-material-tabs" role="tablist" aria-label="Organização dos materiais">'+
  '<button type="button" role="tab" aria-selected="'+(mode==='general')+'" data-pm-material-tab="general" data-pm-sem="'+esc(semester)+'" data-pm-subject="'+esc(subject)+'">▤ Acervo geral</button>'+
  '<button type="button" role="tab" aria-selected="'+(mode==='weeks')+'" data-pm-material-tab="weeks" data-pm-sem="'+esc(semester)+'" data-pm-subject="'+esc(subject)+'">▦ Por semanas</button></div>';
@@ -1238,27 +1275,19 @@ function weeklyView(semester,subject,materials,card){
  const named=sections.length>0;
  const sectionMap=new Map(sections.map(s=>[s.number,s]));
  // Mostrar somente seções que contêm materiais; sem grade artificial de 18 semanas vazias.
- const numbers=[...new Set(assigned.filter(r=>editing||map.has(r.resource_key)).map(r=>r.week_number))].sort((a,b)=>a-b);
- const groups=numbers.map((n,i)=>{
+ const numbers=[...new Set([...(semester==='2026/2'?sections.map(s=>s.number):[]),...assigned.filter(r=>editing||map.has(r.resource_key)).map(r=>r.week_number)])].sort((a,b)=>a-b);
+ const groups=numbers.map(n=>{
   const records=assigned.filter(r=>r.week_number===n).sort((a,b)=>a.position-b.position);
-  // Se o Moodle identificou a semana mas não lhe atribuiu assunto, exibir título simples.
-  // Disciplinas organizadas por temas, sem semanas originais, conservam seus próprios títulos.
   const label=sectionMap.get(n)?.label||(semester==='2026/1'?'Tema '+n:'Semana '+n+' - Materiais da semana');
-  const shortLabel=semester==='2026/1'?(label.startsWith('Semana ')?'SEMANA':label.includes('/')?'DATA':'MOODLE'):named?'MOODLE':'SEMANA '+String(n).padStart(2,'0');
-  return '<details class="pm-week-group" '+(i===0?'open':'')+'><summary><span class="pm-week-number">'+shortLabel+'</span><strong>'+esc(label)+'</strong><small>'+records.length+' '+(records.length===1?'material':'materiais')+'</small><span class="pm-week-chevron" aria-hidden="true">⌄</span></summary><div class="pm-week-content">'+
-  (records.length?records.map(r=>{
+  return {key:String(n),label,count:records.length,kind:sectionKind(label),content:records.map(r=>{
    const m=map.get(r.resource_key);
-   return m?'<div class="pm-week-row">'+card(m)+' '+(editing?'<button type="button" class="pm-week-remove" data-pm-week-remove="'+esc(r.resource_key)+'" data-pm-week-number="'+n+'" data-pm-week-subject="'+esc(subject)+'" data-pm-week-sem="'+esc(semester)+'" aria-label="Retirar arquivo da semana '+n+'">Retirar</button>':'')+'</div>':
-    '<p class="admin-muted">Arquivo não disponível no acervo atual.</p>';
-  }).join(''):'<p class="pm-week-empty">Nenhum material adicionado nesta semana.</p>')+
-  '</div></details>';
- }).join('');
- // Material agendado sem correspondência segura não desaparece do painel.
- // Materiais disponíveis sem vínculo semanal continuam visíveis para consulta.
+   return m?'<div class="pm-week-row">'+card(m)+' '+(editing?'<button type="button" class="pm-week-remove" data-pm-week-remove="'+esc(r.resource_key)+'" data-pm-week-number="'+n+'" data-pm-week-subject="'+esc(subject)+'" data-pm-week-sem="'+esc(semester)+'" aria-label="Retirar arquivo da semana '+n+'">Retirar</button>':'')+'</div>':'<p class="admin-muted">Arquivo não disponível no acervo atual.</p>';
+  }).join('')};
+ });
  const pending=items.filter(m=>!assigned.some(r=>r.resource_key===resourceKey(m)));
- const pendingBlock=pending.length?'<details class="pm-week-group pm-week-unassigned" open><summary><span class="pm-week-number">REVISAR</span><strong>Aguardando seção do Moodle</strong><small>'+pending.length+' '+(pending.length===1?'material':'materiais')+'</small><span class="pm-week-chevron" aria-hidden="true">⌄</span></summary>'+
- '<div class="pm-week-content"><p class="pm-week-empty">Estes arquivos já estão no acervo, mas ainda precisam ser associados a uma seção. O administrador pode usar Editar para organizá-los.</p>'+
- pending.map(m=>'<div class="pm-week-row">'+card(m)+'</div>').join('')+'</div></details>':'';
+ if(pending.length)groups.push({key:'pending',label:'Materiais sem seção definida',count:pending.length,kind:'pending',content:pending.map(m=>'<div class="pm-week-row">'+card(m)+'</div>').join('')});
+ const tileMarkup=groups.map((g,i)=>'<button type="button" class="pm-week-tile" style="order:'+i*2+'" data-pm-week-tile="'+esc(g.key)+'" data-week-kind="'+g.kind+'" aria-expanded="false" aria-controls="pm-week-panel-'+i+'"><span class="pm-week-tile-icon" aria-hidden="true">'+sectionIcon(g.kind)+'</span><span class="pm-week-tile-meta">'+g.count+' '+(g.count===1?'arquivo':'arquivos')+'</span><strong>'+esc(g.label)+'</strong><span class="pm-week-tile-arrow" aria-hidden="true">↗</span></button>').join('');
+ const panelMarkup=groups.map((g,i)=>'<section class="pm-week-panel" id="pm-week-panel-'+i+'" data-pm-week-panel="'+esc(g.key)+'" data-week-kind="'+g.kind+'" aria-label="'+esc(g.label)+'" hidden><header class="pm-week-panel-head"><div><span class="pm-week-panel-eyebrow">'+g.count+' '+(g.count===1?'arquivo':'arquivos')+'</span><h3>'+esc(g.label)+'</h3></div><button type="button" data-pm-week-close aria-label="Fechar seção">×</button></header><div class="pm-week-panel-files">'+(g.content||'<p class="pm-week-empty">Nenhum material publicado nesta seção.</p>')+'</div></section>').join('');
  const choices=items.map(m=>'<option value="'+esc(resourceKey(m))+'">'+esc(m.title)+'</option>').join('');
  const add=editing?'<form class="pm-week-form" id="pmWeekForm"><h3>Organizar arquivo por semana</h3><p>Escolha um arquivo do acervo e a semana em que ele será exibido. O arquivo original continua no Acervo geral.</p><input type="hidden" name="semester" value="'+esc(semester)+'"><input type="hidden" name="subject" value="'+esc(subject)+'">'+
  '<label>Arquivo<select name="resource_key" required>'+choices+'</select></label>'+
@@ -1266,12 +1295,12 @@ function weeklyView(semester,subject,materials,card){
   '<label>Semana<input type="number" name="week_number" min="1" max="30" value="1" required></label>')+
  '<button type="submit" '+(!items.length?'disabled':'')+'>Adicionar à semana</button></form>':'';
  const toolbar=admin()?'<div class="pm-week-toolbar">'+
-  (editing?'<span class="pm-week-edit-message">Modo de edição · escolha os arquivos e suas semanas. Ao salvar, os materiais fora da prova continuam disponíveis para consulta.</span>'+
+  (editing?'<span class="pm-week-edit-message">Modo de edição · escolha os arquivos e suas semanas. Os arquivos originais continuam no acervo.</span>'+
    '<div class="pm-week-toolbar-actions"><button type="button" class="pm-cancel" data-pm-week-cancel>Cancelar</button><button type="button" class="pm-save" data-pm-week-save '+(saving?'disabled':'')+'>Salvar organização</button></div>':
    '<button type="button" class="pm-edit-button" data-pm-week-edit="'+esc(context)+'">✎ Editar</button>')+'</div>':'';
  return {tabs:base,weekly:true,body:'<div class="pm-weeks-intro"><strong>Organização conforme o Moodle</strong><p>Seções por semana, data ou assunto, com os títulos mostrados no Moodle. Os mesmos arquivos também podem ser consultados no Acervo geral.</p></div>'+toolbar+
  (weekNotice?'<p class="pm-save-notice" role="status">'+esc(weekNotice)+'</p>':'')+add+
- '<div class="pm-week-list">'+(groups+pendingBlock||'<p class="pm-week-empty">Nenhum material organizado nesta visualização. Novos arquivos podem ser classificados ao serem enviados pelo Admin Config.</p>')+'</div>'};
+ '<div class="pm-week-grid" aria-label="Seções de materiais">'+(tileMarkup+panelMarkup||'<p class="pm-week-empty">Nenhum material publicado nesta disciplina.</p>')+'</div>'};
 }
 function weekContext(form){
  const f=new FormData(form);
@@ -1338,7 +1367,7 @@ async function saveWeekEdit(){
   if(verify.error)throw verify.error;
   const actual=new Set((verify.data||[]).map(key));
   if(actual.size!==desired.size||[...desired].some(k=>!actual.has(k)))throw Error('Nem todos os vínculos foram confirmados. Confira e salve novamente.');
-  weekEditState=null;weekNotice='Organização por seções salva. Arquivos fora da prova permanecem disponíveis no acervo.';
+  weekEditState=null;weekNotice='Organização por seções salva.';
   await reload();
  }catch(e){weekNotice='Não foi possível salvar: '+(e.message||e);}
  finally{saving=false;bridge()?.refreshNav?.();}
@@ -1346,6 +1375,10 @@ async function saveWeekEdit(){
 document.addEventListener('toggle',e=>{if(e.target.id==='pmCourseAdmin')openAdmin=e.target.open},true);
 document.addEventListener('submit',e=>{if(e.target.id==='pmSubjectForm'){e.preventDefault();addSubject(e.target)}else if(e.target.id==='pmWeekForm'){e.preventDefault();addWeek(e.target)}});
 document.addEventListener('click',e=>{
+ const tile=e.target.closest('[data-pm-week-tile]');
+ if(tile){selectWeekTile(tile.closest('.pm-week-grid'),tile);return;}
+ const close=e.target.closest('[data-pm-week-close]');
+ if(close){const grid=close.closest('.pm-week-grid'),active=grid.querySelector('[data-pm-week-tile][aria-expanded="true"]');if(active){selectWeekTile(grid,active,true);active.focus();}return;}
  const tab=e.target.closest('[data-pm-material-tab]');
  if(tab){
   const context=tabKey(tab.dataset.pmSem,tab.dataset.pmSubject);
@@ -1353,7 +1386,7 @@ document.addEventListener('click',e=>{
    if(weekEditState.dirty&&!confirm('Descartar as alterações feitas nas semanas?'))return;
    weekEditState=null;weekNotice='';
   }
-  tabs.set(context,tab.dataset.pmMaterialTab);bridge()?.refreshNav?.();return;
+  gridObserver?.disconnect();gridObserver=null;tabs.set(context,tab.dataset.pmMaterialTab);bridge()?.refreshNav?.();return;
  }
  const edit=e.target.closest('[data-pm-week-edit]');if(edit){enterWeekEdit(edit.dataset.pmWeekEdit);return}
  if(e.target.closest('[data-pm-week-cancel]')){cancelWeekEdit();return}
@@ -1363,6 +1396,7 @@ document.addEventListener('click',e=>{
  const week=e.target.closest('[data-pm-week-remove]');if(week)removeWeek(week);
 });
 window.PSICO_COURSE_MANAGER={adminPanel,weeklyView,reload,moodleSections,firstSections,sectionCatalog,suggestSection};
+window.addEventListener('uentzoul:route',()=>{gridObserver?.disconnect();gridObserver=null;});
 window.addEventListener('uentzoul:auth',reload);
 window.addEventListener('focus',()=>{if(document.visibilityState==='visible')reload()});
 let tries=0;function start(){if(client())reload();else if(tries++<30)setTimeout(start,1000)}

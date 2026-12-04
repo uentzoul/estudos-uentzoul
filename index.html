@@ -2215,9 +2215,9 @@ html[data-theme="dark"] .tz-library-download{background:#26374c;border-color:#45
 <script src="trilha-curadoria.js?v=20261117-clareza-v2"></script>
 <script src="trilha-integrada.js?v=20261117-clareza-v2"></script>
 <link rel="stylesheet" href="materiais-editor.css?v=20261118-library-sync-v4">
-<link rel="stylesheet" href="course-week-manager.css?v=20261114-moodle1-aberto-v4">
+<link rel="stylesheet" href="course-week-manager.css?v=20261204-moodle-grid-v1">
 <script src="materiais-editor.js?v=20261118-no-blink-v6"></script>
-<script src="course-week-manager.js?v=20261118-library-sync-v5"></script>
+<script src="course-week-manager.js?v=20261204-moodle-grid-v1"></script>
 <link rel="stylesheet" href="members-drawer-tab.css?v=20261113-1">
 <link rel="stylesheet" href="sidebar-actions.css?v=20261113-1">
 <link rel="stylesheet" href="mobile-polish.css?v=20261115-chat-mobile-grid-v3">
@@ -3001,6 +3001,18 @@ html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #main :is(.dm-message
 @media(prefers-reduced-motion:reduce){html.pm-theme-reveal::view-transition-new(root){animation:none!important}#main :is(.dm-message,.dm-unread,.dm-message-popup,.dm-emoji-panel,.agenda-switch-button,.sh-action,.admin-primary){animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="psicoteca-ui.css?v=20261203-coherence-v2">
+<style id="pm-course-grid-refinement">
+/* File colors are tied to the subject, and the document type gets its own accent. */
+#main :is(#docs,.s1-library-organized,.course-detail-resources){--mt-accent:var(--subject-accent,var(--course-accent,var(--blue)));--mt-icon-fg:var(--mt-accent);--mt-icon-bg:color-mix(in srgb,var(--mt-accent) 20%,var(--paper));--mt-hover:color-mix(in srgb,var(--mt-accent) 12%,var(--paper))}
+#main :is(#docs,.s1-library-organized,.course-detail-resources) :is(.docicon,.library-resource-icon){background:color-mix(in srgb,var(--mt-accent) 22%,var(--paper))!important;color:var(--mt-accent)!important;border-color:color-mix(in srgb,var(--mt-accent) 45%,var(--line))!important}
+#main :is(#docs,.s1-library-organized,.course-detail-resources) :is(.doc-compact,.library-resource){background:color-mix(in srgb,var(--mt-accent) 6%,var(--paper))!important}
+#main :is(#docs,.s1-library-organized,.course-detail-resources) :is(.doc-compact,.library-resource):hover{background:color-mix(in srgb,var(--mt-accent) 13%,var(--paper))!important}
+/* Glow restrained to the subject's simulation area and its entry card. */
+#main .subject-hub-menu [data-action="subjectArea:tests"],#main #tests .examcard{border-color:color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 48%,var(--line))!important;box-shadow:0 0 11px color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 18%,transparent)!important}
+@keyframes pm-exam-neon{0%,100%{filter:drop-shadow(0 0 3px color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 9%,transparent))}50%{filter:drop-shadow(0 0 7px color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 26%,transparent))}}
+@media(prefers-reduced-motion:no-preference){html:not([data-ps-motion="off"]):not([data-ps-motion="minimal"]) #main .subject-hub-menu [data-action="subjectArea:tests"],html:not([data-ps-motion="off"]):not([data-ps-motion="minimal"]) #main #tests .examcard{animation:pm-exam-neon 3.8s ease-in-out infinite!important}}
+</style>
+
 </head>
 <body>
 <section id="staticFallback" class="static-fallback" aria-label="Central de Estudos — modo de leitura compatível com celular">
@@ -3957,8 +3969,7 @@ function docCard(m){
  const href=m._libraryUpload?'#':m.url;
  const attr=m._libraryUpload?' data-library-file="'+esc(m._libraryKey)+'"':'';
  const title=esc(materialDisplayTitle(m));
- const badges=(isCurrentExamMaterial(m)?'<span class="pm-exam-badge">Cai na prova</span>':'')+
-  (adminScheduledMaterial(m)?'<span class="pm-scheduled-file-label">🔒 Aguardando liberação</span>':'');
+ const badges=(adminScheduledMaterial(m)?'<span class="pm-scheduled-file-label">🔒 Aguardando liberação</span>':'');
  const body='<span class="docicon" aria-hidden="true">'+materialFileGlyph(m)+'</span>'+
   '<span class="pm-file-copy"><strong class="docname">'+title+'</strong>'+
   (badges?'<span class="pm-file-meta">'+badges+'</span>':'')+'</span>';
@@ -4006,7 +4017,6 @@ function libraryResourceCard(m,i=0){
  const name=esc(materialDisplayTitle(m));
  const content='<span class="library-resource-icon" aria-hidden="true">'+materialFileGlyph(m)+'</span>'+
   '<span class="library-resource-copy"><strong class="docname">'+name+'</strong>'+
-  (isCurrentExamMaterial(m)?'<small class="pm-exam-badge">Cai na prova</small>':'')+
   (adminScheduledMaterial(m)?'<small class="pm-scheduled-file-label">🔒 Aguardando liberação</small>':'')+'</span>';
  const url=m._libraryUpload?'#':m.url;
  const uploadAttr=m._libraryUpload?' data-library-file="'+esc(m._libraryKey)+'"':'';
@@ -4156,17 +4166,16 @@ function renderSubject(k){
   const archiveDocs=visibleMaterialVersions(DB.materials.filter(x=>x.subject===k&&x.available));
   const organizer=window.PSICO_COURSE_MANAGER?.weeklyView?.(semester,k,archiveDocs,docCard);
   const weekly=organizer?.weekly;
-  const focusCount=archiveDocs.filter(isCurrentExamMaterial).length;
   const sources=firstSemester?(window.PSICO_FIRST_SEMESTER?.sources?.[k]||[]):[];
   const references=sources.length?'<details class="s1-ref-list"><summary>Fontes para conferência ('+sources.length+' referências)</summary><ul>'+sources.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>':'';
-  const examNotice=firstSemester?'<div class="pm-exam-info" role="note"><strong>Materiais para revisão</strong><p>Consulte os arquivos do primeiro semestre no acervo geral ou por semanas, quando disponíveis.</p></div>':'<div class="pm-exam-info" role="note"><strong>Materiais para consulta</strong><p>Os arquivos com a indicação <span class="pm-exam-badge">Cai na prova</span> são o foco das últimas avaliações. Os demais estão liberados no acervo, mas ainda não fazem parte dos flashcards, simulados atuais.</p></div>';
+
   const scheduledCount=archiveDocs.filter(adminScheduledMaterial).length;
   const adminNotice=!firstSemester&&scheduledCount?'<div class="pm-private-materials-notice" role="status">🔒 Prévia exclusiva da administração: '+scheduledCount+
    ' '+(scheduledCount===1?'material está oculto':'materiais estão ocultos')+
-   ' para estudantes e visitantes até 27/11/2026, à meia-noite. Arquivos das provas permanecem disponíveis normalmente.</div>':'';
+   ' para estudantes e visitantes até a data de liberação.</div>':'';
   return top+'<div class="subject-hub-area">'+back+
    '<section class="section" id="docs"><div class="sectiontop"><h2>Materiais e textos</h2>'+(!weekly?(window.PSICO_MATERIAL_EDITOR?.editButton?.(k)||''):'')+'</div>'+
-   (organizer?.tabs||'')+examNotice+adminNotice+
+   (organizer?.tabs||'')+adminNotice+
    (weekly?organizer.body:'<div class="library-group" style="margin-top:0;--group-accent:'+color(k)+'">'+organizedSubjectMaterials(archiveDocs,false,k)+'</div>'+references)+
    '</section></div></div>';
  }
@@ -4246,9 +4255,8 @@ function renderLibrary(embedded=false){
     '<div class="course-detail-banner" aria-hidden="true">Ψ</div>'+
     '<div class="course-detail-body">'+
     '<span class="eyebrow">Psicologia PUCRS · 2026/2 · Acervo completo</span><h1 class="h1">'+esc(subj.name)+'</h1>'+
-    '<p>Arquivos da disciplina para consulta, com destaque para os temas das últimas provas.</p>'+libraryProgressMarkup(progress)+'</div></section>'+
-    (familyTopics.length?'<h2 style="font-size:16px;margin:0 0 7px">Conteúdos da prova</h2><div class="course-syllabus">'+familyTopics.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':'')+
-    '<div class="pm-exam-info" role="note"><strong>Como identificar os materiais da prova</strong><p>O marcador <span class="pm-exam-badge">Cai na prova</span> indica o foco das últimas avaliações. Outros documentos estão disponíveis para consulta, mas não entram nas atividades atuais.</p></div>'+'<div class="course-materials-title"><h2>Acervo da disciplina</h2><span>'+docs.length+' publicado(s)</span></div>'+
+    '<p>Arquivos e leituras da disciplina para consulta.</p>'+libraryProgressMarkup(progress)+'</div></section>'+
+    '<div class="course-materials-title"><h2>Acervo da disciplina</h2><span>'+docs.length+' publicado(s)</span></div>'+
     '<section class="course-detail-resources">'+(docs.length?organizedSubjectMaterials(docs,true,selected):
      '<div class="course-empty">Nenhum material publicado nesta disciplina.</div>')+'</section>'+
     '<p class="course-library-note">O progresso considera conteúdos revisados, podcasts, flashcards lembrados, simulados, estudos dirigidos e casos. Materiais e textos não entram no cálculo.</p></div>';
@@ -5474,11 +5482,12 @@ function renderThirdSemester(){
    '<div class="subject-hub-heading"><span class="subject-hub-kicker">'+period+(subj.code?' · '+esc(subj.code):'')+(subj.hours?' · '+subj.hours+'h':'')+'</span>'+
    '<h1>'+esc(subj.name)+'</h1><p class="subject-hub-date">Calendário da disciplina ainda não cadastrado.</p></div></header>';
   if(area==='docs'){
-   const docs=visibleMaterialVersions(DB.materials.filter(m=>m.subject===subjectId&&m.available&&m._libraryUpload?.exam_scope!==false));
+   const docs=visibleMaterialVersions(DB.materials.filter(m=>m.subject===subjectId&&m.available));
+   const organizer=window.PSICO_COURSE_MANAGER?.weeklyView?.(period,subjectId,docs,docCard);
    return top+'<div class="subject-hub-area">'+
     '<button type="button" class="subject-hub-back" data-action="subjectArea:home">← Voltar às opções</button>'+
     '<section class="section" id="docs"><div class="sectiontop"><h2>Materiais e textos</h2></div>'+
-    (docs.length?'<div class="doclist">'+docs.map(docCard).join('')+'</div>':'<div class="subject-hub-empty">Nenhum material cadastrado nesta disciplina.</div>')+
+    (organizer?.tabs||'')+(organizer?.weekly?organizer.body:(docs.length?'<div class="doclist">'+docs.map(docCard).join('')+'</div>':'<div class="subject-hub-empty">Nenhum material cadastrado nesta disciplina.</div>'))+
     '</section></div></div>';
   }
   if(area&&titles[area])return top+'<div class="subject-hub-area">'+

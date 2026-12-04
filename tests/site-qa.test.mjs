@@ -2192,3 +2192,24 @@ test('Mapas Mentais: símbolo no cabeçalho tem dimensões fixas, contorno e cor
  assert.match(source,/\.brand>svg\{display:block;width:18px;height:18px;flex-basis:18px\}/);
  assert.match(source,/<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"/);
 });
+
+test('Materiais por semanas usam quadrados fechados e expansão após a linha selecionada',()=>{
+ const source=read('course-week-manager.js'),styles=read('course-week-manager.css');
+ const fn=source.match(/function weekPanelOrder\(index,columns,total\)\{[\s\S]*?\n\}/);
+ assert.ok(fn);
+ const ctx={};vm.runInNewContext(fn[0]+';this.order=weekPanelOrder',ctx);
+ assert.equal(ctx.order(0,4,10),7);
+ assert.equal(ctx.order(5,4,10),15);
+ assert.equal(ctx.order(9,4,10),19);
+ assert.match(source,/data-pm-week-tile/);
+ assert.match(source,/aria-expanded="false" aria-controls="pm-week-panel-/);
+ assert.match(source,/data-pm-week-panel/);
+ assert.match(source,/data-pm-week-kind|data-week-kind/);
+ assert.match(source,/aria-label="'\+esc\(g.label\)\+'" hidden/);
+ assert.match(styles,/\.pm-week-panel\{grid-column:1\/-1/);
+ assert.match(source,/new ResizeObserver/);
+ assert.doesNotMatch(html,/Cai na prova<\/(?:span|small)>/);
+ assert.match(html,/pm-exam-neon 3.8s ease-in-out infinite/);
+ assert.match(html,/#main #tests \.examcard/);
+ assert.doesNotThrow(()=>new vm.Script(source));
+});
