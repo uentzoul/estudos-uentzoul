@@ -2172,3 +2172,11 @@ test('Integração visual mantém os editores sem moldura externa e preserva as 
  assert.match(css,/prefers-reduced-motion:reduce/);
  assert.match(read('caderno.js'),/ps-rail-chevron/);
 });
+
+test('Mapas Mentais: símbolo no cabeçalho tem dimensões fixas, contorno e cor do tema também no celular',()=>{
+ const source=read('mapa-mental.html');
+ assert.match(source,/\.brand\{[^}]*display:inline-flex;align-items:center/);
+ assert.match(source,/\.brand>svg\{[^}]*width:22px;height:22px;flex:0 0 22px;fill:none;stroke:var\(--accent\)/);
+ assert.match(source,/\.brand>svg\{display:block;width:18px;height:18px;flex-basis:18px\}/);
+ assert.match(source,/<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"/);
+});
