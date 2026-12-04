@@ -1712,9 +1712,9 @@ test('Compartilhamento em lote envia convites distintos para o mesmo arquivo',as
 
 test('Meu Espaço aplica o tema antes da renderização e evita o primeiro paint branco',()=>{
  const space=read('meu-espaco.html');
- assert.match(space,/<html lang="pt-BR" data-theme="dark">/);
+ assert.match(space,/<html lang="pt-BR" data-theme="dark" data-ps-surface="workspace">/);
  assert.ok(space.indexOf('parent.document.documentElement.dataset.theme')<space.indexOf(':root{color-scheme'));
- assert.match(space,/html\{background:#181723;color-scheme:dark\}/);
+ assert.match(space,/html\{background:#111322;color-scheme:dark\}/);
  assert.match(space,/frame\.dataset\.workspaceReady='true'/);
  assert.match(html,/#psicoWorkspaceFrame:not\(\[data-workspace-ready="true"\]\)\{visibility:hidden\}/);
  assert.match(html,/html\[data-theme="dark"\] #psicoWorkspaceFrame\{background:#181723;color-scheme:dark\}/);
