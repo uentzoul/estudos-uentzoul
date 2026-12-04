@@ -297,3 +297,19 @@ test('Sumário clicável é criado automaticamente por livro e respeita páginas
  assert.doesNotMatch(view,/data-psb-tab="upload"/);
  assert.equal(h.stats(),0);
  });
+
+test('Estante e catálogo exibem o mesmo acervo sem antecipar downloads',()=>{
+ const h=harness();h.verify();h.w.PSICO_BOOK_LIBRARY.render();
+ const tab={dataset:{psbTab:'books'},closest(s){return s==='#psbLibrary'||s==='[data-psb-tab]'?this:null}};
+ for(const handler of h.listeners.click||[])handler({target:tab,preventDefault(){}});
+ const view=h.w.PSICO_BOOK_LIBRARY.render(),count=h.w.PSICO_BOOK_LIBRARY.books().length;
+ assert.match(view,/psb-cabinet-crown/);
+ assert.match(view,/psb-catalogue-list/);
+ assert.equal((view.match(/data-psb-book-card=/g)||[]).length,count);
+ assert.equal((view.match(/data-psb-catalogue=/g)||[]).length,count);
+ assert.equal(h.stats(),0);
+ assert.match(main,/await launchBookScene\(b,myToken\)/);
+ assert.match(main,/prefers-reduced-motion: reduce/);
+ assert.match(css,/\.psb-cinematic-hinge/);
+ new vm.Script(main,{filename:'biblioteca-livros.js'});
+});

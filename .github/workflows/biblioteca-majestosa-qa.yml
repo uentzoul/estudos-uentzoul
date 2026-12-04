@@ -1,0 +1,16 @@
+name: Validar biblioteca majestosa
+on:
+  push:
+    branches: [biblioteca-majestosa]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check biblioteca-livros.js
+      - run: node --test tests/biblioteca-livros.test.mjs tests/biblioteca-audiobooks.test.mjs tests/public-study-access.test.mjs
