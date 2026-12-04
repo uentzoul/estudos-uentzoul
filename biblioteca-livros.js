@@ -81,7 +81,7 @@ async function cachedPut(store,key,value){
  }catch(_){return false;}
 }
 let activeShelf='home',query='',activeBook=null,documentPDF=null,documentBlob=null,documentBlobs=[],page=1;
-let zoom=1,dragX=0,readerBusy=false,openToken=0,pageToken=0;
+let zoom=1,dragX=0,readerBusy=false,openToken=0,pageToken=0,chapterStartPage=null;
 let loadedKeys=new Set(),coverUrls=new Map(),slideDirection=1;
 let bookScene=null;
  let pdfPromise=null,lastError='',lastBookId=null,lastUserId='',downloadPct=0;
@@ -303,9 +303,13 @@ function logicalSpread(n,total,two,solo){
  const base=solo?(n%2===0?n:n-1):(n%2===1?n:n-1);
  return [base,base+1].filter(p=>p<=total);
 }
+function openingSpread(n,total,two,solo,chapterStart){
+ const spread=logicalSpread(n,total,two,solo);
+ return chapterStart===n&&spread[0]!==n?[n]:spread;
+}
 function spreadPages(){
  if(!documentPDF)return [page];
- return logicalSpread(page,bookPageCount(),isTwoPage(),hasSoloCover());
+ return openingSpread(page,bookPageCount(),isTwoPage(),hasSoloCover(),chapterStartPage);
 }
 function reader(){
  const b=activeBook;
@@ -426,7 +430,7 @@ async function renderOpeningLeaf(pdf,map,num,token){
  canvas.className='psb-cinematic-content';
  return canvas;
 }
-async function launchBookScene(book,token,pdf,map,readingPage){
+async function launchBookScene(book,token,pdf,map,readingPage,chapterStart=null){
  if(!allowed()||token!==openToken||document.hidden||!window.matchMedia||window.matchMedia('(prefers-reduced-motion: reduce)').matches||window.PsicoMotion?.enabled?.()===false)return;
  const source=shelfCard(book.id)?.querySelector('.psb-cover-frame');
  if(!source||typeof source.animate!=='function')return;
@@ -436,7 +440,7 @@ async function launchBookScene(book,token,pdf,map,readingPage){
  const first=map[0]||{cols:1,rows:1};
  const solo=book.id==='piaget-seis-estudos'||(first.cols===1&&first.rows===1);
  const two=!mobileBookReader()&&vw>=820&&(document.getElementById('psbLibrary')?.clientWidth||0)>790;
- const ids=logicalSpread(readingPage,total,two,solo);
+ const ids=openingSpread(readingPage,total,two,solo,chapterStart);
  let previews;
  try{previews=await Promise.all(ids.map(n=>renderOpeningLeaf(pdf,map,n,token)));}catch(_){return;}
  // Never animate empty sheets; the native reader remains the fallback.
@@ -563,10 +567,10 @@ async function openBook(id,targetChapter=null){
     requestedPage=at+1;
    }
    const readingPage=requestedPage??Math.min(newMap.length||next.numPages,getSavedPage(b,newMap));
-   await launchBookScene(b,myToken,next,newMap,readingPage);
+   await launchBookScene(b,myToken,next,newMap,readingPage,requestedPage);
     if(myToken!==openToken||!allowed()){clearBookScene();await next.destroy().catch(()=>{});return;}
     documentPDF=next;documentBlob=multiple?null:blobs[0];documentBlobs=blobs;activeBook=b;leafMap=newMap;lastBookId=b.id;
-   b.pages=bookPageCount();page=requestedPage??Math.min(bookPageCount(),getSavedPage(b));zoom=1;
+   b.pages=bookPageCount();page=readingPage;chapterStartPage=requestedPage;zoom=1;
   const card=document.querySelector('#psbLibrary [data-psb-book-card="'+b.id+'"]');
   if(card)card.classList.add('is-opening');
   // No fixed animation delay: availability and PDF readiness determine navigation.
@@ -574,13 +578,14 @@ async function openBook(id,targetChapter=null){
   requestRender();
   void cacheCover(b);
  }catch(err){
+   if(myToken!==openToken)return;
   clearBookScene();
    lastError=err?.message||'Não foi possível abrir o livro.';
   setCardLoading(b,false);
   const el=document.querySelector('#psbLibrary [data-psb-book-card="'+b.id+'"]');
   if(el)el.classList.remove('is-opening');
   showNote(lastError);
- }finally{readerBusy=false;}
+ }finally{if(myToken===openToken)readerBusy=false;}
 }
 async function cacheCover(b){
  if(b.cover||coverUrls.has(b.id)||!documentPDF)return;
@@ -594,7 +599,7 @@ async function cacheCover(b){
 }
 function closeBook(silent=false){
   clearBookScene();
- ++openToken;++pageToken;lastDrawnPage=null;
+ ++openToken;++pageToken;lastDrawnPage=null;readerBusy=false;chapterStartPage=null;
  const old=documentPDF;
  for(const job of renderTasks){try{job.cancel()}catch(_){}}
  renderTasks=[];
@@ -702,7 +707,10 @@ async function draw(){
 function turn(next){
  if(!documentPDF||!activeBook)return;
  const cover=hasSoloCover(),count=bookPageCount();
- if(isTwoPage()){
+ const isolatedChapterStart=chapterStartPage===page&&isTwoPage()&&logicalSpread(page,count,true,cover)[0]!==page;
+ chapterStartPage=null;
+ if(isolatedChapterStart){page=Math.max(1,Math.min(count,page+(next>0?1:-1)));}
+ else if(isTwoPage()){
   if(next>0)page=cover&&page===1?2:page+2;
   else page=cover&&page===2?1:page-2;
   page=Math.max(1,Math.min(count,page));
@@ -713,6 +721,7 @@ function turn(next){
 }
 function goPage(n){
  if(!documentPDF||!activeBook)return;
+ chapterStartPage=null;
  page=Math.min(bookPageCount(),Math.max(1,Math.floor(Number(n)||1)));
  if(isTwoPage()){
   if(hasSoloCover()&&page>1&&page%2!==0)page--;
@@ -861,8 +870,8 @@ function enterWithReveal(navigate,event,button,{center=false,onComplete}={}){
 }
 function prepareBooksShelf(){
  if(!allowed())return false;
- if(lastUserId!==user()){closeBook(true);lastUserId=user();}
+ if(lastUserId!==user()||activeBook||readerBusy){closeBook(true);lastUserId=user();}
  activeShelf='books';query='';lastError='';return true;
 }
-window.PSICO_BOOK_LIBRARY={render,afterRender,enterWithReveal,prepareBooksShelf,previewCover:id=>{const b=BOOKS.find(x=>x.id===id);return b&&!b.pending?cover(b,0):'';},openChapter:(id,title)=>{if(!allowed()||readerBusy)return;activeShelf='books';query='';lastError='';requestRender();return openBook(id,title);},hasAccess:allowed,books:()=>allBooks().map(({id,title,author,subject,pages,part,cover,colors,pending})=>({id,title,author,subject,pages,part,cover,colors,pending:!!pending})),isOpen:()=>!!activeBook,getReaderContext:()=>allowed()&&documentPDF&&activeBook?{pdf:documentPDF,book:activeBook,leafMap,total:bookPageCount(),currentPage:()=>page,goPage}:null,reset:()=>{closeBook(true);activeShelf='home';query='';}};
+window.PSICO_BOOK_LIBRARY={render,afterRender,enterWithReveal,prepareBooksShelf,previewCover:id=>{const b=BOOKS.find(x=>x.id===id);return b&&!b.pending?cover(b,0):'';},openChapter:(id,title)=>{if(!allowed()||typeof title!=='string'||!title.trim())return;if(!prepareBooksShelf())return;requestRender();return openBook(id,title);},hasAccess:allowed,books:()=>allBooks().map(({id,title,author,subject,pages,part,cover,colors,pending})=>({id,title,author,subject,pages,part,cover,colors,pending:!!pending})),isOpen:()=>!!activeBook,getReaderContext:()=>allowed()&&documentPDF&&activeBook?{pdf:documentPDF,book:activeBook,leafMap,total:bookPageCount(),currentPage:()=>page,goPage}:null,reset:()=>{closeBook(true);activeShelf='home';query='';}};
 })();
