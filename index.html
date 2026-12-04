@@ -2683,6 +2683,22 @@ html .dashboard-hero.slogan-hero .slogan-title-accent{color:var(--blue)}
 .home-class-block:hover{background:var(--soft)}
 .home-day-empty{color:var(--muted);font-size:13px;margin:4px 0 0}
 .home-reading .home-day-head{margin-bottom:10px}
+.home-reading-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:none}
+.home-reading-add{font:inherit;font-size:11px;font-weight:650;color:var(--blue);border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:5px 8px;white-space:nowrap;cursor:pointer}
+.home-reading-add:hover{border-color:var(--blue)}
+#dailyReadingDialog{width:min(560px,calc(100% - 24px));max-height:85dvh;overflow:auto;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 20px 70px #0005}
+#dailyReadingDialog::backdrop{background:#0007}
+#dailyReadingDialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#dailyReadingDialog h2{font-size:19px;margin:0}
+#dailyReadingDialog p{font-size:12px;color:var(--muted)}
+#dailyReadingDialog form{display:grid;gap:12px}
+#dailyReadingDialog label{display:grid;gap:5px;font-size:12px;font-weight:600}
+#dailyReadingDialog input,#dailyReadingDialog select{width:100%;min-width:0;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit}
+#dailyReadingDialog button{cursor:pointer}
+.daily-reading-list{display:grid;gap:7px;margin:12px 0}
+.daily-reading-list>div{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;font-size:12px}
+.daily-reading-list small{display:block;color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:480px){.home-reading-actions{gap:6px}.home-reading-add span{display:none}}
 .home-day-head .home-section-link{display:inline-flex;align-items:center;justify-content:flex-end;gap:7px;flex:none;white-space:nowrap;padding:5px 0;border:0;background:transparent!important;box-shadow:none!important;border-radius:0;color:var(--muted);font-size:12px;font-weight:600;line-height:1.4;transition:color .18s ease}
 .home-section-link .home-link-label{border-bottom:1px solid transparent;transition:border-color .18s ease}
 .home-section-link svg,.home-reading-arrow{width:15px;height:15px;flex:none;display:block;transition:transform .24s cubic-bezier(.2,.7,.3,1),color .18s ease;stroke:currentColor;fill:none}
@@ -3751,7 +3767,8 @@ const HOME_READING_CHAPTERS={
  social:{book:'hall-identidade',title:'A identidade cultural na pós-modernidade',chapter:'A identidade em questão'},
  avaliacao:{book:'censo-2',title:'Censo da Psicologia Brasileira — Volume 2',chapter:'Capítulo 16 — Práticas de avaliação psicológica'},
  meta:{book:'macedo-neurose',title:'Neurose: leituras psicanalíticas',chapter:'4. Pulsão: entrelaçamentos entre sujeito, vida e morte'},
- demo:{book:'macedo-neurose',title:'Neurose: leituras psicanalíticas',author:'Mônica Medeiros Kother Macedo (org.)',chapter:'2. Metapsicologia: diretrizes cartográficas à complexidade psíquica',readingLabel:'Capítulos 2 e 3',description:'Metapsicologia · De qual sexualidade falamos?',cover:'https://imgv2-2-f.scribdassets.com/img/word_document/640747959/original/2279098431/1?v=1'}
+ demo:{book:'macedo-neurose',title:'Neurose: leituras psicanalíticas',author:'Mônica Medeiros Kother Macedo (org.)',chapter:'2. Metapsicologia: diretrizes cartográficas à complexidade psíquica',readingLabel:'Capítulos 2 e 3',description:'Metapsicologia · De qual sexualidade falamos?',cover:'https://imgv2-2-f.scribdassets.com/img/word_document/640747959/original/2279098431/1?v=1'},
+ demo2:{book:'vygotsky-formacao',title:'A formação social da mente',author:'Lev S. Vygotsky',chapter:'2. O desenvolvimento da percepção e da atenção',readingLabel:'Capítulo 2'}
 };
 const HOME_SHORT_SUBJECT={avaliacao:'Avaliação Psicológica',familia:'Psicologia da Família',grupos:'Psicologia de Grupos',meta:'Metapsicologia',social:'Psicologia Social',tcc:'TCC'};
 let homeRenderedDate='';
@@ -3792,7 +3809,12 @@ function renderHomeToday(){
   const name=DB.subjects[b.subject]?.name||b.subject;
   return '<button type="button" class="home-class-block" style="--start:'+pos(b.start)+';--duration:'+((b.end-b.start)/(timeline.end-timeline.start)*100).toFixed(5)+'%;--class-color:'+esc(color(b.subject))+'" data-action="subject:'+esc(b.subject)+'" aria-label="'+esc(name+', '+b.startLabel+' às '+b.endLabel)+'" title="'+esc(name)+'"><strong>'+esc((preview?{etica:'Ética e Legislação',grupos2:'Psicologia dos Grupos II',psicopatologia:'Psicopatologia'}[b.subject]:null)||HOME_SHORT_SUBJECT[b.subject]||name)+'</strong><time>'+esc(b.startLabel)+'–'+esc(b.endLabel)+'</time></button>';
  }).join('')+'</div>':'<p class="home-day-empty">'+(known?'Nenhuma aula na grade semanal para este dia.':'Ainda não há horários cadastrados para este semestre.')+'</p>';
- const readings=preview?[{...HOME_READING_CHAPTERS.demo,key:'demo',official:false}]:known?homeReadingChoice(date,weekday,AGENDA_LESSONS_2026_2,Object.keys(DB.subjects).map(s=>({s,d:DB.subjects[s].date})).concat(AGENDA_EXTRA_EXAMS_2026_2.filter(e=>e.kind!=='original'))):[];
+ const dailyAPI=typeof window!=='undefined'?window.PSICO_DAILY_READINGS:null;
+ const admin=typeof window!=='undefined'&&window.uentzoulAdminConfig?.isAdmin?.()===true;
+ const scheduled=dailyAPI?.items(date)||[];
+ const baseReadings=preview?['demo','demo2'].filter(key=>HOME_READING_CHAPTERS[key]).map(key=>({...HOME_READING_CHAPTERS[key],key,official:false})):known?homeReadingChoice(date,weekday,AGENDA_LESSONS_2026_2,Object.keys(DB.subjects).map(s=>({s,d:DB.subjects[s].date})).concat(AGENDA_EXTRA_EXAMS_2026_2.filter(e=>e.kind!=='original'))):[];
+ const readings=[...scheduled,...baseReadings.filter(r=>!scheduled.some(x=>x.book===r.book&&x.chapter===r.chapter))];
+ const addReading=admin?'<button class="home-reading-add" type="button" data-action="home-reading-manage" aria-label="Adicionar ou gerenciar leituras do dia" title="Adicionar leitura">+ <span>Leitura</span></button>':'';
  const readingRows=readings.map(r=>{
   const item=r.key?HOME_READING_CHAPTERS[r.key]:null;
   const book=r.book||item?.book,cover=book?window.PSICO_BOOK_LIBRARY?.previewCover?.(book):'';
@@ -3802,8 +3824,8 @@ function renderHomeToday(){
   '<span class="home-reading-copy"><strong>'+esc(r.title)+'</strong>'+(r.author?'<span class="home-reading-author">'+esc(r.author)+'</span>':'')+'<span class="home-reading-chapter">'+esc(r.readingLabel||r.chapter)+'</span>'+(r.description?'<span class="home-reading-description">'+esc(r.description)+'</span>':'')+'</span>'+
   '<svg class="home-reading-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>';
  }).join('');
- return '<div class="home-daily" data-home-preview="'+(preview?'true':'false')+'"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading"><div class="home-day-head"><div><h2 id="homeDayHeading">Aulas de hoje</h2><p>'+esc(dateLabel)+(preview?' · Simulação administrativa (horários fictícios)':' · Horário habitual da grade')+'</p></div>'+(agendaAvailable()?'<button class="home-section-link" type="button" data-action="agenda-tab:horarios"><span class="home-link-label">Horários da semana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>':'')+'</div>'+schedule+'</section>'+
- '<section class="home-day-panel home-reading" aria-labelledby="homeReadingHeading"><div class="home-day-head"><div><h2 id="homeReadingHeading">Leitura do dia</h2><p>'+ (preview?'Simulação administrativa · leitura fictícia':readings.some(r=>r.official)?'Referência do cronograma':readings.length?'Sugestão de revisão · sem leitura indicada hoje':'Nenhuma leitura indicada para este dia')+'</p></div><button class="home-section-link" type="button" data-action="page:books"><span class="home-link-label">Biblioteca</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div>'+ (readingRows||'<p class="home-day-empty">Os livros continuam disponíveis na Biblioteca.</p>')+'</section></div>';
+ return '<div class="home-daily" data-home-preview="'+(preview?'true':'false')+'" data-home-admin="'+String(admin)+'" data-reading-date="'+esc(date)+'"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading"><div class="home-day-head"><div><h2 id="homeDayHeading">Aulas</h2><p>'+esc(dateLabel)+(preview?' · Simulação administrativa (horários fictícios)':' · Horário habitual da grade')+'</p></div>'+(agendaAvailable()?'<button class="home-section-link" type="button" data-action="agenda-tab:horarios"><span class="home-link-label">Horários da semana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>':'')+'</div>'+schedule+'</section>'+
+ '<section class="home-day-panel home-reading" aria-labelledby="homeReadingHeading"><div class="home-day-head"><div><h2 id="homeReadingHeading">Leitura do dia</h2><p>'+ (scheduled.length?scheduled.length+(scheduled.length===1?' leitura programada':' leituras programadas')+(preview?' · inclui prévia administrativa':''):preview?'Simulação administrativa · leituras fictícias':readings.some(r=>r.official)?'Referência do cronograma':readings.length?'Sugestão de revisão · sem leitura indicada hoje':'Nenhuma leitura indicada para este dia')+'</p></div><div class="home-reading-actions">'+addReading+'<button class="home-section-link" type="button" data-action="page:books"><span class="home-link-label">Biblioteca</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div></div>'+ (readingRows||'<p class="home-day-empty">Os livros continuam disponíveis na Biblioteca.</p>')+'</section></div>';
 }
 setInterval(()=>{if(current.page==='home'&&homeRenderedDate&&homeRenderedDate!==homeLocalDate())render()},60000);
 
@@ -5439,7 +5461,7 @@ window.uentzoulAdminBridge={
   if(current.page==='subject'&&current.subjectArea==='topics')render();
  },
  adminLibrary:()=>libraryAdminPanel(),
- refreshNav:()=>{renderNav();if(current.page==='subject'&&current.subjectArea==='docs')scheduleDocsRefresh();if(current.page==='home'&&semester==='2027/1'){const daily=document.querySelector('#main .home-daily');const preview=homeLocalDate()<'2027-01-01'&&window.uentzoulAdminConfig?.isAdmin?.()===true;if(daily&&daily.dataset.homePreview!==String(preview))render()}},
+ refreshNav:()=>{renderNav();if(current.page==='subject'&&current.subjectArea==='docs')scheduleDocsRefresh();if(current.page==='home'&&semester==='2027/1'){const daily=document.querySelector('#main .home-daily');const preview=homeLocalDate()<'2027-01-01'&&window.uentzoulAdminConfig?.isAdmin?.()===true;if(daily&&(daily.dataset.homePreview!==String(preview)||daily.dataset.homeAdmin!==String(window.uentzoulAdminConfig?.isAdmin?.()===true)))render()}},
  rerenderAdmin:()=>{if(current.page==='admin')render()},
  goHome:()=>go('home')
 };
@@ -5845,9 +5867,9 @@ function downloadEpisodeAction(k,i){if(!DB.audio[k]||!Number.isInteger(i)||i<0||
 /* Recuperar os episódios baixados quando o site é aberto novamente. */
 const podcastDBOpening=openPodcastDB().then(()=>{const tx=podcastDB.transaction(POD_DB_STORE,'readonly'),req=tx.objectStore(POD_DB_STORE).getAllKeys();req.onsuccess=()=>{req.result.forEach(key=>episodeReady.add(key));if(isPodcastView())updatePickedAudioLabels()};return podcastDB}).catch(e=>{console.warn('Cache local indisponível',e);return null;});
 function openHomeReading(key){
- const item=Object.hasOwn(HOME_READING_CHAPTERS,key)?HOME_READING_CHAPTERS[key]:null;
+ const item=Object.hasOwn(HOME_READING_CHAPTERS,key)?HOME_READING_CHAPTERS[key]:window.PSICO_DAILY_READINGS?.item(key,homeLocalDate());
  if(!item)return;
- if(key==='demo'&&(semester!=='2027/1'||homeLocalDate()>='2027-01-01'||window.uentzoulAdminConfig?.isAdmin?.()!==true))return;
+ if((key==='demo'||key==='demo2')&&(semester!=='2027/1'||homeLocalDate()>='2027-01-01'||window.uentzoulAdminConfig?.isAdmin?.()!==true))return;
  const row=document.querySelector('[data-action="home-reading:'+key+'"]');
  if(current.page!=='home'||row?.dataset.opening==='true')return;
  const library=window.PSICO_BOOK_LIBRARY;
@@ -5871,6 +5893,7 @@ function openHomeReading(key){
  }else{navigate();openSelected();}
 }
 function onAction(act){
+ if(act==='home-reading-manage'){if(window.uentzoulAdminConfig?.isAdmin?.()===true)void window.PSICO_DAILY_READINGS?.manage(homeLocalDate());return;}
  if(act.startsWith('home-reading:')){
   openHomeReading(act.slice('home-reading:'.length));
   return;
@@ -9398,6 +9421,7 @@ window.addEventListener('message',function(event){
 <script src="biblioteca-review.js?v=20261120-review-v1" defer></script>
 <script src="biblioteca-upload.js?v=20261120-member-release-v1" defer></script>
 <script src="biblioteca-livros.js?v=20261204-exact-chapter-v1" defer></script>
+<script src="daily-readings.js?v=20261204-multi-v1" defer></script>
 <script src="biblioteca-audiobooks.js?v=20261120-members-v1" defer></script>
 <script id="pm-mobile-drawer-js" src="mobile-drawer.js?v=20261203-motion-nav-1" defer></script>
 <script id="pm-chat-mobile-js" src="chat-mobile-viewport.js?v=20261117-group-call-v5" defer></script>
