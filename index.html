@@ -2218,7 +2218,7 @@ html[data-theme="dark"] .tz-library-download{background:#26374c;border-color:#45
 <link rel="stylesheet" href="course-week-manager.css?v=20261204-moodle-grid-v1">
 <script src="materiais-editor.js?v=20261118-no-blink-v6"></script>
 <script src="course-week-manager.js?v=20261204-moodle-grid-v1"></script>
-<script src="psico-study.js?v=20261205-study-4"></script>
+<script src="psico-study.js?v=20261205-study-5"></script>
 <link rel="stylesheet" href="members-drawer-tab.css?v=20261113-1">
 <link rel="stylesheet" href="sidebar-actions.css?v=20261113-1">
 <link rel="stylesheet" href="mobile-polish.css?v=20261115-chat-mobile-grid-v3">
@@ -4181,7 +4181,6 @@ function expireP3PodcastNotice(){
 if(Date.now()<P3_PODCAST_NOTICE_END)setTimeout(expireP3PodcastNotice,P3_PODCAST_NOTICE_END-Date.now());
 document.addEventListener('visibilitychange',expireP3PodcastNotice);
 window.addEventListener('focus',expireP3PodcastNotice);
-function studyHubButtons(k){return '<div class="st-hub-tools"><button type="button" data-study-open="class" data-study-subject="'+esc(k)+'">▤ &nbsp; Modo Aula</button><button type="button" data-study-open="study" data-study-subject="'+esc(k)+'">▧ &nbsp; Mesa de Estudos</button></div>'}
 window.PSICO_STUDY?.configure({
  notify:message=>toast(message),
  context:()=>({semester,subjects:Object.fromEntries(Object.entries(DB.subjects).map(([k,v])=>[k,v.name]))}),
@@ -4224,7 +4223,7 @@ function renderSubject(k){
    '<span class="p3-podcast-update-icon" aria-hidden="true">♫</span>'+
    '<span class="p3-podcast-update-copy"><small>NOVIDADE · PROVA 3</small><strong>Podcasts atualizados!</strong><span>Os podcasts foram atualizados para os conteúdos da Prova 3. Acesse os seis novos episódios e revise a matéria.</span></span>'+
    '<span class="p3-podcast-update-link">Ouvir podcasts <span aria-hidden="true">→</span></span></button>':'';
-  return top+p3PodcastNotice+studyHubButtons(k)+'<p class="subject-hub-area-intro">Escolha uma área para consultar os materiais.</p>'+metaTrail+
+  return top+p3PodcastNotice+'<p class="subject-hub-area-intro">Escolha uma área para consultar os materiais.</p>'+metaTrail+
    '<nav class="subject-hub-menu" aria-label="Áreas de estudo de '+esc(subj.name)+'">'+
    choices.map(item=>'<button type="button" class="subject-hub-card'+(item[0]==='docs'?' subject-docs-full':'')+'" data-action="subjectArea:'+item[0]+'">'+
     '<span class="subject-hub-card-icon" aria-hidden="true">'+item[1]+'</span>'+
@@ -4281,7 +4280,7 @@ function renderSubject(k){
    ' '+(scheduledCount===1?'material está oculto':'materiais estão ocultos')+
    ' para estudantes e visitantes até a data de liberação.</div>':'';
   return top+'<div class="subject-hub-area">'+back+
-   studyHubButtons(k)+'<section class="section" id="docs"><div class="sectiontop"><h2>Materiais e textos</h2>'+(!weekly?(window.PSICO_MATERIAL_EDITOR?.editButton?.(k)||''):'')+'</div>'+
+   '<section class="section" id="docs"><div class="sectiontop"><h2>Materiais e textos</h2>'+(!weekly?(window.PSICO_MATERIAL_EDITOR?.editButton?.(k)||''):'')+'</div>'+
    (organizer?.tabs||'')+adminNotice+
    (weekly?organizer.body:'<div class="library-group" style="margin-top:0;--group-accent:'+color(k)+'">'+organizedSubjectMaterials(archiveDocs,false,k)+'</div>'+references)+
    '</section></div></div>';
@@ -5700,7 +5699,7 @@ function renderThirdSemester(){
    const organizer=window.PSICO_COURSE_MANAGER?.weeklyView?.(period,subjectId,docs,docCard);
    return top+'<div class="subject-hub-area">'+
     '<button type="button" class="subject-hub-back" data-action="subjectArea:home">← Voltar às opções</button>'+
-    studyHubButtons(subjectId)+'<section class="section" id="docs"><div class="sectiontop"><h2>Materiais e textos</h2></div>'+
+    '<section class="section" id="docs"><div class="sectiontop"><h2>Materiais e textos</h2></div>'+
     (organizer?.tabs||'')+(organizer?.weekly?organizer.body:(docs.length?'<div class="doclist">'+docs.map(docCard).join('')+'</div>':'<div class="subject-hub-empty">Nenhum material cadastrado nesta disciplina.</div>'))+
     '</section></div></div>';
   }
@@ -5718,7 +5717,7 @@ function renderThirdSemester(){
    ['podcasts','♫','Podcasts','Áudios da disciplina'],
    ['topics','☷','Conteúdos para revisar','Conceitos e temas das aulas']
   ];
-  return top+studyHubButtons(subjectId)+'<p class="subject-hub-area-intro">Selecione uma área para consultar os materiais quando estiverem cadastrados.</p>'+
+  return top+'<p class="subject-hub-area-intro">Selecione uma área para consultar os materiais quando estiverem cadastrados.</p>'+
     '<nav class="subject-hub-menu" aria-label="Áreas de estudo de '+esc(subj.name)+'">'+
     sections.map(([id,icon,title,desc])=>'<button type="button" class="subject-hub-card'+(id==='docs'?' subject-docs-full':'')+'" data-action="subjectArea:'+id+'">'+
     '<span class="subject-hub-card-icon" aria-hidden="true">'+icon+'</span>'+
@@ -5836,7 +5835,7 @@ function render(){
    const frame=document.createElement('iframe');
    frame.id='psicoWorkspaceFrame';frame.title='Meu Espaço · PsicoDocs, PsicoSlides, Caderno e Concentração';frame.allow='fullscreen; microphone';frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='same-origin';
    frame.addEventListener('load',()=>{try{const d=frame.contentDocument;if(d?.getElementById('app')?.childElementCount&&d.documentElement.dataset.theme===document.documentElement.dataset.theme)frame.dataset.workspaceReady='true';else if(d?.readyState==='complete'&&!d?.getElementById('app'))frame.dataset.workspaceReady='true'}catch(_){frame.dataset.workspaceReady='true'}});
-   frame.src='./meu-espaco.html?v=20261205-study-2';$('main').replaceChildren(frame);
+   frame.src='./meu-espaco.html?v=20261205-study-5';$('main').replaceChildren(frame);
   }
   return;
  }
