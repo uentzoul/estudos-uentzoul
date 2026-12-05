@@ -126,16 +126,17 @@ test('DAS/ARR usa prazos absolutos em 60, 120 e 144 Hz; direção mantida e soft
  '\nwindow.__tzTest={reset,press,release,frame,advanceInput,settings,allow:()=>{approved=true;},state:()=>({x:piece.x,y:piece.y,pieces,horizontal,pressed})};\n})();');
  assert.notEqual(altered,script);
  function createGame(){
-  let time=1000,paints=0;
+  let time=1000,paints=0,previews=0;
   const noop=()=>{},ctx={clearRect:()=>paints++,fillRect:noop,beginPath:noop,moveTo:noop,lineTo:noop,stroke:noop,strokeRect:noop,save:noop,restore:noop};
+  const previewCtx={...ctx,clearRect:()=>previews++};
   const els=new Map();
-  const id=k=>{if(!els.has(k))els.set(k,{textContent:'',innerHTML:'',value:'',hidden:false,addEventListener:noop,getContext:()=>ctx,append:noop,width:k==='board'?300:120,height:k==='board'?600:76});return els.get(k)};
-  const document={getElementById:id,addEventListener:noop,querySelectorAll:()=>[],createElement:()=>({textContent:'',append:noop})};
+  const id=k=>{if(!els.has(k))els.set(k,{textContent:'',innerHTML:'',value:'',hidden:false,addEventListener:noop,getContext:()=>k==='board'?ctx:previewCtx,append:noop,width:k==='board'?300:120,height:k==='board'?600:76});return els.get(k)};
+  const document={getElementById:id,addEventListener:noop,querySelectorAll:selector=>selector==='[data-next]'?Array.from({length:5},(_,i)=>id('next-'+i)):[],createElement:()=>({textContent:'',append:noop})};
   const crypto={getRandomValues:a=>{for(let i=0;i<a.length;i++)a[i]=i*17+21}};
   const window={addEventListener:noop,crypto};
   vm.runInNewContext(altered,{document,window,localStorage:{getItem:()=>null,setItem:noop},performance:{now:()=>time},requestAnimationFrame:noop,crypto,console});
   const g=window.__tzTest;g.reset();g.allow();
-  return {g,at:t=>{time=t},paintCount:()=>paints};
+  return {g,at:t=>{time=t},paintCount:()=>paints,previewCount:()=>previews};
  }
  for(const hz of [60,120,144]){
   const {g,at}=createGame();
@@ -144,11 +145,16 @@ test('DAS/ARR usa prazos absolutos em 60, 120 e 144 Hz; direção mantida e soft
   at(1154);g.advanceInput(1154);
   assert.equal(g.state().x,start+3,'três repetições no mesmo prazo em '+hz+' Hz');
  }
- const {g,at,paintCount}=createGame();
+ const {g,at,paintCount,previewCount}=createGame();
  g.press('left');at(1040);g.press('right');at(1070);g.release('right');
  assert.equal(g.state().horizontal,'left');assert.ok(g.state().pressed.left);
  g.reset();g.settings.softDrop='instant';g.press('down');
  assert.ok(g.state().y>=15,'queda chega ao chão sem aguardar um frame');
  assert.equal(g.state().pieces,0,'queda suave não trava a peça');
- const before=paintCount();g.frame();assert.ok(paintCount()-before<=1);
+ const before=paintCount(),beforePreview=previewCount();g.frame();
+ assert.equal(paintCount()-before,1,'somente o tabuleiro é redesenhado uma vez');
+ assert.equal(previewCount()-beforePreview,6,'Hold e cinco próximas peças são renderizados separadamente');
+ const boardAfter=paintCount(),previewAfter=previewCount();at(1086);g.frame();
+ assert.equal(paintCount(),boardAfter,'tabuleiro imóvel não é redesenhado');
+ assert.equal(previewCount(),previewAfter,'prévia inalterada não é redesenhada');
 });
