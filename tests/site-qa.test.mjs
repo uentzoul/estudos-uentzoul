@@ -2316,3 +2316,11 @@ test('Auditoria dos editores mantém controles reais e diálogos no lugar de pro
 
 
 test('Arquivo no Canva abre ações reais de salvar e copiar a apresentação',()=>{const source=read('meu-espaco.html');assert.match(source,/data-ps-canva-file/);assert.match(source,/psOpenDeckMenu\('file',file\)/);assert.match(source,/case 'save':syncObjects\(\);flush\(\)/);assert.match(source,/function psDeckCopy\(\)/);assert.match(source,/project\.slides\.map\(deckCloneSlide\)/);});
+
+
+test('Canva oferece ações entre slides e usa transição de entrada do slide da direita',()=>{
+ const source=read('meu-espaco.html'),start=source.indexOf('function cvGapIndex('),end=source.indexOf('function cvRailGaps(',start);const index=vm.runInNewContext(source.slice(start,end)+';cvGapIndex');const slides=[{id:'a'},{id:'b'},{id:'c'}];assert.equal(index(slides,'a','b'),1);assert.equal(index(slides,'b','c'),2);assert.equal(index(slides,'a','c'),-1);assert.equal(index(slides,'b','a'),-1);assert.match(source,/data-cv-gap="insert"/);assert.match(source,/data-cv-gap="transition"/);assert.match(source,/active\.slides\.splice\(i,0,deckLayout\('blank'/);assert.match(source,/pair\[1\]\.transition=clean/);assert.match(source,/dmPresent\(after,before,stage\.lastElementChild\)/);assert.match(source,/\.cv-rail-gap:hover button/);assert.match(source,/psDeckTabs\(mode\);cvRailGaps\(\)/);
+});
+test('Exclusão de arquivos do workspace usa confirmação interna e revalida conta e alvo',()=>{
+ const source=read('meu-espaco.html');assert.match(source,/function wsConfirmDelete\(f,who\)/);assert.match(source,/ws-delete-dialog/);assert.match(source,/id="wsDeleteCancel"/);assert.match(source,/id="wsDeleteConfirm"/);assert.match(source,/accepted&&owner===who&&account\(\)===who&&files\.includes\(f\)/);assert.match(source,/await wsConfirmDelete\(f,who\)/);assert.match(source,/if\(f\)void wsDeleteLocal\(f\)/);assert.doesNotMatch(source,/confirm\('Excluir "|confirm\(f\._owner===who\?'Excluir/);
+});
