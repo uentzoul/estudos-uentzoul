@@ -1234,7 +1234,13 @@ function cvOpenDesign(){
  dialog('Design da apresentação','<div id="cvDesignGallery"><p class="cv-gallery-intro">Explore os modelos. A cada abertura, uma nova seleção aparece primeiro.</p><input class="cv-search" id="cvSearch" type="search" placeholder="Buscar modelos de apresentação" aria-label="Buscar modelos"><div class="cv-tabs" role="group" aria-label="Origem dos modelos">'+[['canva','Canva'],['powerpoint','PowerPoint'],['google','Apresentações do Google']].map(([k,n])=>'<button type="button" data-cv-design="'+k+'" aria-pressed="'+(cvDesignTab===k)+'">'+n+' <span class="pt-source-count">('+(k==='canva'?ptDriveCatalog.length:ptThemeCount(k))+')</span></button>').join('')+'</div><div id="cvDesignResults" aria-live="polite"></div></div>','<button type="button" class="subtle" data-pt-close>Fechar</button>');
  d.querySelector('h2').id='cvDesignTitle';d.setAttribute('aria-labelledby','cvDesignTitle');
  const trigger=document.querySelector('[data-cv-pane="design"]');trigger?.setAttribute('aria-expanded','true');trigger?.setAttribute('aria-pressed','true');
- d.addEventListener('close',()=>{ptSession++;ptClearDrivePreviews();d.classList.remove('cv-design-dialog');d.removeAttribute('aria-labelledby');trigger?.setAttribute('aria-expanded','false');trigger?.setAttribute('aria-pressed','false')},{once:true});
+ const outside=e=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
+ let startedOutside=false;
+ const onPointerDown=e=>{startedOutside=e.button===0&&outside(e)};
+ const onBackdropClick=e=>{if(startedOutside&&outside(e))closeDialog();startedOutside=false};
+ d.addEventListener('pointerdown',onPointerDown);
+ d.addEventListener('click',onBackdropClick);
+ d.addEventListener('close',()=>{d.removeEventListener('pointerdown',onPointerDown);d.removeEventListener('click',onBackdropClick);ptSession++;ptClearDrivePreviews();d.classList.remove('cv-design-dialog');d.removeAttribute('aria-labelledby');trigger?.setAttribute('aria-expanded','false');trigger?.setAttribute('aria-pressed','false')},{once:true});
  cvDesignRender()
 }
 function cvImmersive(on){try{const frame=window.frameElement;if(!frame||frame.id!=='psicoWorkspaceFrame')return;const props=['position','inset','width','height','max-width','max-height','margin','border','border-radius','z-index','background','display'];if(on){if(frame.dataset.deckImmersive==='true')return;frame.dataset.deckPreviousStyle=frame.getAttribute('style')||'';frame.dataset.deckImmersive='true';const values=['fixed','0','100vw','100dvh','none','none','0','0','0','100000','var(--bg, #f8f7fa)','block'];props.forEach((p,i)=>frame.style.setProperty(p,values[i],'important'))}else if(frame.dataset.deckImmersive==='true'){const old=frame.dataset.deckPreviousStyle||'';old?frame.setAttribute('style',old):frame.removeAttribute('style');delete frame.dataset.deckPreviousStyle;delete frame.dataset.deckImmersive}}catch(_){}}
