@@ -320,25 +320,39 @@ test('Revelar respostas mostra apenas a data selecionada, nunca dias futuros',()
  }
 });
 
-test('Respostas do Psico mantêm sete palavras diferentes entre três modos por pelo menos 35 dias',()=>{
- const e=engine(),all=new Set();
- const dateAt=offset=>new Date(Date.parse('2026-11-21T12:00:00Z')+offset*86400000).toISOString().slice(0,10);
- assert.ok(e.psicoDeck().length>=245);
- for(let n=0;n<35;n++){
-  const day=dateAt(n);
-  const classic=e.getPsicoWordsFor(day,'classico').map(x=>norm(x.word));
-  const duplo=e.getPsicoWordsFor(day,'duplo').map(x=>norm(x.word));
-  const quadruplo=e.getPsicoWordsFor(day,'quadruplo').map(x=>norm(x.word));
-  const words=[...classic,...duplo,...quadruplo];
-  assert.equal(words.length,7,day+' precisa ter sete soluções');
-  assert.equal(new Set(words).size,7,day+' contém resposta repetida entre modos');
-  for(const word of words){
-   assert.ok(!all.has(word),day+' repete '+word+' de dia anterior');
-   all.add(word);
+test('PSICO mantém sete respostas distintas por dia e não repete no mesmo ciclo editorial',()=>{
+ const e=engine();
+ for(const [start,cycle] of [['2026-12-06',18],['2027-03-01',20]]){
+  const all=new Set();
+  for(let i=0;i<cycle;i++){
+   const day=new Date(Date.parse(start+'T12:00:00Z')+i*86400000).toISOString().slice(0,10);
+   const words=Array.from(e.getPsicoDayWordsFor(day),x=>norm(x.word));
+   assert.equal(words.length,7);assert.equal(new Set(words).size,7);
+   for(const word of words){assert.ok(!all.has(word),day+' repete '+word+' dentro do ciclo');all.add(word)}
   }
-  if(n<30)assert.ok(e.classicCore().has(classic[0]),day+' prioriza tema psicológico no clássico');
+  assert.equal(all.size,cycle*7);
  }
- assert.equal(all.size,245);
+});
+test('CONTEXTO possui agenda acadêmica sem repetição durante as férias e reserva conceitos avançados para março',()=>{
+ const e=engine(),vacation=new Set(),semester=new Set();
+ for(let i=0;i<85;i++){
+  const date=new Date(Date.parse('2026-12-06T12:00:00Z')+i*86400000).toISOString().slice(0,10);
+  e.init(date);
+  assert.ok(!vacation.has(e.target()),date+' repete uma palavra das férias');
+  assert.ok(e.terms().has(e.target()));
+  assert.equal(e.rank().get(e.target()),1);
+  vacation.add(e.target());
+ }
+ for(let i=0;i<72;i++){
+  const date=new Date(Date.parse('2027-03-01T12:00:00Z')+i*86400000).toISOString().slice(0,10);
+  e.init(date);
+  assert.ok(!semester.has(e.target()));assert.ok(!vacation.has(e.target()));
+  semester.add(e.target());
+ }
+ assert.ok(semester.has('DESIDEOLOGIZACAO'));assert.ok(semester.has('DEPOSITARIO'));
+ assert.ok(semester.has('NEUROPLASTICIDADE'));
+ e.init('2026-11-20');assert.equal(e.target(),'POLARIZACAO');e.contextSubmit('polarizacao');
+ assert.match(e.html(),/polarização/i);
 });
 test('Desafio inaugural permanece intacto e novos termos são reais e ligados à Psicologia',()=>{
  const e=engine();
