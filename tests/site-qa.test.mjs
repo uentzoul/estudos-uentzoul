@@ -1689,8 +1689,7 @@ test('Primeiro semestre usa a interface comum em todas as áreas e preserva seus
  win.PSICO_PRACTICE={flashcards:(id,topics,period)=>'<div data-flash="'+id+'">'+period+' '+topics.length+'</div>',cases:id=>'<div data-case="'+id+'"></div>'};
  win.renderStudyGuide=id=>'<div data-guide="'+id+'"></div>';
  const ctx={window:win,DB:db,current,semester:'2026/1',getSubject:id=>db.subjects[id],currentExamKeys:new Set(),readyExamsFor:id=>db.exams.filter(e=>e.subject===id),color:()=> '#637bb2',semesterLabel:()=> '1º semestre',esc:escapeHtml,topicProgressKey:(id,i)=>'topic:'+id+':'+i,doneCount:keys=>keys.length?1:0,isDone:key=>key.endsWith(':0'),doneBox:key=>'<input data-done="'+key+'">',fmtPct:(a,b)=>b?Math.round(100*a/b):0,visibleMaterialVersions:x=>x,docCard:()=>'',isCurrentExamMaterial:()=>false,adminScheduledMaterial:()=>false,organizedSubjectMaterials:()=>'<div data-materials></div>',renderAudio:()=>'<section class="podcasts-minimal"></section>',examCard:e=>'<div data-exam="'+e.id+'"></div>'};
- const studyHelper=html.slice(html.indexOf('function studyHubButtons(k){'),html.indexOf('window.PSICO_STUDY?.configure('));
- const render=vm.runInNewContext(studyHelper+'\n'+renderSource+'\nrenderSubject',ctx);
+ const render=vm.runInNewContext(renderSource+'\nrenderSubject',ctx);
  for(const id of Object.keys(raw)){
   current.subjectArea='home';let result=render(id);
   for(const area of ['docs','guided','tests','flash','cases','podcasts','topics'])assert.ok(result.includes('data-action="subjectArea:'+area+'"'),id+' '+area);
@@ -2334,7 +2333,7 @@ test('Ensaio oferece observações descritivas sem pontuar a apresentação',()=
 });
 
 
-test('Mesa de Estudos conecta caderno e materiais sem misturar permissões',()=>{
+test('Modo Aula unificado conecta caderno e materiais sem misturar permissões',()=>{
  const source=read('psico-study.js'),index=read('index.html'),notebook=read('caderno.js'),workspace=read('meu-espaco.html');
  const document={head:{append(){}},createElement:()=>({}),addEventListener(){}},window={};
  vm.runInNewContext(source,{window,document});
@@ -2361,9 +2360,10 @@ test('Mesa de Estudos conecta caderno e materiais sem misturar permissões',()=>
   assert.match(html,/RECONSTRUÇÃO DIDÁTICA/);assert.match(html,/não é uma transcrição/);assert.match(html,/declara consentimento/);assert.ok(html.includes(c.doi));
  }
  assert.match(api.lab('social','2026/2'),/Casos em curadoria/);
- assert.match(index,/PSICO_STUDY\?\.configure/);assert.match(index,/data-study-open="class"/);assert.match(index,/createSignedUrl\(record\.storage_path,120\)/);
+ assert.match(index,/PSICO_STUDY\?\.configure/);assert.doesNotMatch(index,/data-study-open=|studyHubButtons\(/);assert.match(index,/createSignedUrl\(record\.storage_path,120\)/);
  assert.match(source,/if\(!access\(\)\|\|user\(\)!==s\.user\)/);
  assert.match(source,/ResizeObserver/);assert.match(source,/devicePixelRatio/);assert.match(source,/setPointerCapture/);
  assert.match(notebook,/studyOriginalLayout/);assert.match(notebook,/PSICO_NOTEBOOK_STUDY/);
- assert.match(workspace,/data-do="study"/);
+ assert.match(workspace,/data-do="study"/);assert.match(workspace,/<strong>Modo Aula<\/strong>/);assert.doesNotMatch(workspace,/Mesa de Estudos/);assert.match(workspace,/PSICO_STUDY\.open\(\x27class\x27\)/);
+ assert.match(notebook,/railOpen=!studyMode/);assert.match(notebook,/studyManualZoom\|\|editing/);assert.match(notebook,/commit:\(\)=>\{if\(editing\)saveEditor\(false\)/);assert.match(source,/\.st-file-title/);assert.match(source,/base\.width>base\.height\?Math\.min/);
 });
