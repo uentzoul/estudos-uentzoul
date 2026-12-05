@@ -182,6 +182,30 @@ def deck_checks(page, f, mode, device, report):
         assert f.locator("#rail [data-slide]").count() == 2
         assert f.locator("#slide .objtext").first.inner_text() == "Memória e aprendizagem"
         report.append("ensaio completo, relatório, banca e preservação dos slides")
+        f.evaluate("""() => {
+          window.__rhVoice = [];
+          window.SpeechRecognition = class {
+            constructor(){window.__rhVoice.push(this)}
+            start(){this.onstart?.()}
+            abort(){this.aborted=true}
+            emit(text){const r=[{transcript:text}];r.isFinal=true;this.onresult?.({resultIndex:0,results:[r]})}
+          };
+        }""")
+        click(f, '[data-rh="open"]')
+        f.locator('input[name="rhMode"][value="voice"]').check()
+        click(f, '[data-rh="start"]')
+        f.evaluate("window.__rhVoice.at(-1).emit('Primeira página')")
+        assert "Primeira página" in f.locator("#rhTranscript").input_value()
+        click(f, '[data-rh="next"]')
+        assert f.evaluate("window.__rhVoice[0].aborted") is True
+        f.evaluate("window.__rhVoice[0].emit('Não deve aparecer')")
+        f.evaluate("window.__rhVoice.at(-1).emit('Segunda página')")
+        assert f.locator("#rhTranscript").input_value() == "Segunda página"
+        click(f, '[data-rh="finish"]')
+        assert "2/2" in f.locator(".rh-metrics").inner_text()
+        click(f, '[data-rh="close"]')
+        click(f, '[data-rh="discard"]')
+        report.append("reconhecimento simulado: separação por slide e encerramento do microfone")
     if mode == "canva":
         click(f, '[data-ps-canva-file]')
         shown(f, "#psOfficeMenu")
