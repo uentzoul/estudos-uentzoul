@@ -2341,7 +2341,18 @@ test('Mesa de Estudos conecta caderno e materiais sem misturar permissões',()=>
  const api=window.PSICO_STUDY;
  assert.equal(typeof api.open,'function');
  assert.equal(api.cases.length,2);
- assert.equal(api.chooseShortcuts().prev,'key:Alt+PageUp');assert.equal(api.chooseShortcuts(['key:Alt+PageDown']).next,'key:Control+Alt+PageDown');assert.equal(api.chooseShortcuts(['key:Alt+PageUp','key:Control+Alt+PageDown','key:Alt+Shift+PageUp']),null);
+ assert.equal(api.chooseShortcuts().prev,true);assert.equal(api.chooseShortcuts(['key:Control+Alt+AltLeft']).next,false);assert.equal(api.chooseShortcuts(['key:Control+Meta+MetaLeft']).prev,false);
+ const ev=(type,code,ctrlKey=false,altKey=false,metaKey=false,extra={})=>({type,code,ctrlKey,altKey,metaKey,...extra});
+ const chord=api.createMaterialChord(),feed=(...events)=>Array.from(events,chord.feed).join(',');
+ assert.equal(feed(ev('keydown','ControlLeft',true),ev('keydown','AltLeft',true,true),ev('keyup','AltLeft',true),ev('keyup','ControlLeft')),'0,0,0,1');
+ assert.equal(feed(ev('keydown','ControlLeft',true),ev('keydown','MetaLeft',true,false,true),ev('keyup','ControlLeft',false,false,true),ev('keyup','MetaLeft')),'0,0,0,-1');
+ assert.equal(feed(ev('keydown','AltLeft',false,true),ev('keydown','ControlLeft',true,true),ev('keyup','ControlLeft',false,true),ev('keyup','AltLeft')),'0,0,0,1');
+ assert.equal(feed(ev('keydown','ControlLeft',true),ev('keydown','AltLeft',true,true),ev('keydown','KeyA',true,true),ev('keyup','KeyA',true,true),ev('keyup','AltLeft',true),ev('keyup','ControlLeft')),'0,0,0,0,0,0');
+ assert.equal(feed(ev('keydown','ControlLeft',true),ev('keydown','MetaLeft',true,false,true),ev('keydown','KeyD',true,false,true),ev('keyup','KeyD',true,false,true),ev('keyup','MetaLeft',true),ev('keyup','ControlLeft')),'0,0,0,0,0,0');
+ assert.equal(feed(ev('keydown','ControlLeft',true),ev('keydown','AltRight',true,true),ev('keyup','AltRight',true),ev('keyup','ControlLeft')),'0,0,0,0');
+ assert.equal(feed(ev('keydown','ControlLeft',true),ev('keydown','AltLeft',true,true,false,{getModifierState:()=>true}),ev('keyup','AltLeft',true),ev('keyup','ControlLeft')),'0,0,0,0');
+ assert.equal(feed(ev('keydown','ControlLeft',true),ev('keydown','AltLeft',true,true)), '0,0');chord.reset();assert.equal(feed(ev('keyup','AltLeft',true),ev('keyup','ControlLeft')),'0,0');
+ assert.equal(feed(ev('keydown','ControlLeft',true),ev('keydown','AltLeft',true,true),ev('keydown','AltLeft',true,true,false,{repeat:true}),ev('keyup','AltLeft',true),ev('keyup','ControlLeft')),'0,0,0,0,1');
  for(const c of api.cases){
   assert.match(c.url,/^https:\/\/pmc\.ncbi\.nlm\.nih\.gov\/articles\//);
   assert.match(c.doi,/^10\./);assert.equal(c.license,'CC BY');
