@@ -1250,7 +1250,7 @@ function cvArtSVG(a){return '<svg xmlns="http://www.w3.org/2000/svg" width="100"
 function cvArtURL(a){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cvArtSVG(a))}
 function cvArtRender(){
  const root=$('cvArtResults');if(!root)return;
- const q=ptNorm(cvArtSearch).trim();const list=cvArtCatalog.filter(a=>(cvArtGroup==='Todos'||a[2]===cvArtGroup)&&q.split(/\\s+/).every(word=>ptNorm(a.slice(1,4).join(' ')).includes(word)));
+ const q=ptNorm(cvArtSearch).trim();const list=cvArtCatalog.filter(a=>(cvArtGroup==='Todos'||a[2]===cvArtGroup)&&q.split(/\s+/).every(word=>ptNorm(a.slice(1,4).join(' ')).includes(word)));
  root.innerHTML='<p class="cv-art-count">'+list.length+' ilustrações</p><div class="cv-art-grid">'+list.map(a=>'<button type="button" data-cv-art="'+escape(a[0])+'" title="'+escape(a[1])+'" aria-label="Inserir '+escape(a[1])+'"><span class="cv-art-preview"><img src="'+escape(cvArtURL(a))+'" alt="" loading="lazy" decoding="async"></span><span>'+escape(a[1])+'</span></button>').join('')+'</div>'+(list.length?'':'<p class="cv-hint">Nenhuma ilustração encontrada.</p>')
 }
 function cvArtPanel(){return '<section class="cv-art-library"><h4>Ilustrações</h4><p class="cv-hint">Artes originais da Psicoteca para suas apresentações.</p><input id="cvArtSearch" class="cv-search" type="search" aria-label="Buscar ilustrações" placeholder="Buscar elementos" value="'+escape(cvArtSearch)+'"><div class="cv-art-filters" role="group" aria-label="Categorias de ilustrações">'+cvArtGroups.map(g=>'<button type="button" data-cv-art-group="'+escape(g)+'" aria-pressed="'+(g===cvArtGroup)+'">'+escape(g)+'</button>').join('')+'</div><div id="cvArtResults" aria-live="polite"></div></section>'}
