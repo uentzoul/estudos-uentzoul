@@ -227,8 +227,8 @@ html.tz-embed #app:fullscreen{padding:20px 10px;max-width:none}
    </section>
    <section data-setting-pane="game" hidden>
     <h3>Game settings</h3><p class="drawer-hint">Ajusta a sensibilidade e a apresentação do tabuleiro.</p>
-    <div class="settings-row"><label for="das">DAS (ms)</label><input id="das" type="number" min="0" max="500" step="5" value="120"></div>
-    <div class="settings-row"><label for="arr">ARR (ms)</label><input id="arr" type="number" min="0" max="200" step="5" value="20"></div>
+    <div class="settings-row"><label for="das">DAS (ms)</label><input id="das" type="number" min="0" max="500" step="1" value="133"></div>
+    <div class="settings-row"><label for="arr">ARR (ms)</label><input id="arr" type="number" min="0" max="200" step="1" value="10"></div>
     <div class="settings-row"><label for="softDrop">Soft-drop</label><select id="softDrop"><option value="slow">Slow</option><option value="medium">Medium</option><option value="fast">Fast</option><option value="ultra">Ultra</option><option value="instant">Instant</option></select></div>
     <div class="settings-row"><label for="gridStyle">Grid</label><select id="gridStyle"><option value="none">None</option><option value="standard">Standard</option><option value="partial">Partial</option><option value="vertical">Vertical</option><option value="full">Full</option></select></div>
     <div class="setting-toggles"><label><input id="ghostEnabled" type="checkbox" checked> Ghost piece</label><label><input id="dasCancel" type="checkbox" checked> DAS direction cancellation</label></div>
@@ -319,6 +319,7 @@ var READY_MS=1500,GO_MS=400;
 // Jstris level 1 gravity and the default L1/L2/L3 lock delays (ms).
 var GRAVITY_MS=900,LOCK_IDLE_MS=500,LOCK_MOVE_MS=5000,PIECE_MAX_MS=20000;
 var gravityAt=0,pieceBornAt=0,groundSince=null,lockSince=null;
+var horizontal=null,inputClock=0,boardDirty=true,previewKey="";
 function resetPieceTiming(now){
  gravityAt=pieceBornAt=now;groundSince=lockSince=null;
 }
@@ -332,15 +333,16 @@ function tickGravity(now){
  if(!piece||phase!=="running")return;
  if(now-pieceBornAt>=PIECE_MAX_MS){hardDrop();return;}
  if(now-gravityAt>=GRAVITY_MS){
-  gravityAt=now;
-  if(valid(piece,piece.x,piece.y+1,piece.r)){piece.y++;draw();}
+  var steps=Math.min(HEIGHT,Math.floor((now-gravityAt)/GRAVITY_MS));
+  gravityAt+=steps*GRAVITY_MS;
+  for(var i=0;i<steps;i++){if(!valid(piece,piece.x,piece.y+1,piece.r))break;piece.y++;draw();}
  }
  syncGround(now);
  if(groundSince!==null&&(now-lockSince>=LOCK_IDLE_MS||now-groundSince>=LOCK_MOVE_MS)){
   playSfx("drop");lockPiece();
  }
 }
-var settings={das:120,arr:20,softDrop:"fast",skin:"pixel",grid:"standard",ghost:true,sound:false,volume:35,showPps:true,dasCancel:true},pressed={},touchTimers={};
+var settings={das:133,arr:10,softDrop:"fast",skin:"pixel",grid:"standard",ghost:true,sound:false,volume:35,showPps:true,dasCancel:true},pressed={},touchTimers={};
 var DEFAULT_BINDINGS={left:"ArrowLeft",right:"ArrowRight",down:"ArrowDown",drop:"Space",ccw:"KeyZ",cw:"ArrowUp",half:"KeyA",hold:"KeyC",restart:"KeyD"};
 var BINDINGS=Object.assign({},DEFAULT_BINDINGS);
 var board=byId("board"),ctx=board.getContext("2d");
@@ -390,12 +392,12 @@ function tickCountdown(now){
  }
  if(countdownLabel!=="ready"){countdownLabel="ready";el.className="overlay countdown";el.hidden=false;el.innerHTML="<strong>Prepare...</strong>";}
 }
-function move(dx,dy){
+function move(dx,dy,at){
  if(!piece||phase==="countdown"||phase==="lost"||phase==="won")return false;
  startClock();
  if(valid(piece,piece.x+dx,piece.y+dy,piece.r)){
   piece.x+=dx;piece.y+=dy;
-  var now=performance.now();if(dy>0)gravityAt=now;
+  var now=at??performance.now();if(dy>0)gravityAt=now;
   syncGround(now,dx?"slide":null);draw();return true;
  }
  return false;
@@ -425,7 +427,7 @@ function hardDrop(){
 function endGame(){
  if(phase==="running")elapsed=performance.now()-startedAt;
  phase="lost";goUntil=0;announce("Fim de jogo");
- Object.keys(pressed).forEach(function(k){delete pressed[k];});
+ clearInputs();
  var el=byId("overlay");el.className="overlay";el.hidden=false;
  el.innerHTML="<strong>FIM DE JOGO</strong><span>Novo jogo para reiniciar</span>";
 }
@@ -460,7 +462,7 @@ function finish(){
 }
 function announce(label){byId("statusPill").textContent=label;}
 function reset(startImmediately){
- Object.keys(pressed).forEach(function(k){delete pressed[k];});
+ clearInputs();
  Object.keys(touchTimers).forEach(function(k){clearInterval(touchTimers[k]);delete touchTimers[k];});
  grid=freshBoard();queue=[];piece=null;hold=null;holdUsed=false;lines=0;pieces=0;keyCount=0;startedAt=0;elapsed=0;phase="ready";countdownLabel="";goUntil=0;
  nextPiece();byId("overlay").hidden=false;byId("overlay").className="overlay";
@@ -517,7 +519,9 @@ function paintPixel(c,px,py,size,color,ghost){
 }
 function cell(c,x,y,size,color,ghost){paintCell(c,x*size,y*size,size,color,ghost);}
 
-function draw(){
+function draw(){boardDirty=true;}
+function renderBoard(){
+ boardDirty=false;
  ctx.clearRect(0,0,board.width,board.height);
  ctx.fillStyle="#000";ctx.fillRect(0,0,board.width,board.height);
  ctx.strokeStyle="#282828";ctx.lineWidth=settings.grid==="full"?1.2:.8;
@@ -540,8 +544,8 @@ function draw(){
    if(gy>=0)cell(ctx,gx,gy,SIZE,COLORS[piece.type],false);
   });
  }
- drawPreview(byId("hold"),hold);
- document.querySelectorAll("[data-next]").forEach(function(canvas,i){drawPreview(canvas,queue[i]);});
+ var previews=JSON.stringify([settings.skin,hold,queue.slice(0,5)]);
+ if(previews!==previewKey){previewKey=previews;drawPreview(byId("hold"),hold);document.querySelectorAll("[data-next]").forEach(function(canvas,i){drawPreview(canvas,queue[i]);});}
 }
 function drawPreview(canvas,type){
  var c=canvas.getContext("2d");c.clearRect(0,0,canvas.width,canvas.height);
@@ -555,56 +559,100 @@ function drawPreview(canvas,type){
   paintCell(c,xx,yy,d,COLORS[type],false);
  });
 }
+function setText(id,value){var el=byId(id);if(el.textContent!==value)el.textContent=value;}
 function updateUI(){
- byId("lines").textContent=String(Math.max(0,TARGET-lines));
- byId("pieces").textContent=pieces.toString();
- byId("runInfo").textContent=pieces+" peças";
+ setText("lines",String(Math.max(0,TARGET-lines)));
+ setText("pieces",pieces.toString());
+ setText("runInfo",pieces+" peças");
  var ms=phase==="running"?performance.now()-startedAt:elapsed;
- byId("timer").textContent=(ms/1000).toFixed(2);
- byId("pps").textContent=(ms>0?(pieces/(ms/1000)):0).toFixed(2);byId("ppsRow").hidden=!settings.showPps;byId("kpp").textContent=(pieces?keyCount/pieces:0).toFixed(2);
+ setText("timer",(ms/1000).toFixed(2));
+ setText("pps",(ms>0?(pieces/(ms/1000)):0).toFixed(2));if(byId("ppsRow").hidden===settings.showPps)byId("ppsRow").hidden=!settings.showPps;setText("kpp",(pieces?keyCount/pieces:0).toFixed(2));
 }
 // A queda suave acumula deslocamentos entre frames: não limita a 1 linha por tela.
 // Uma única renderização por lote mantém a resposta rápida mesmo em 60 Hz.
 var SOFT_DROP_MS={slow:80,medium:32,fast:5,ultra:1,instant:0};
-function softDropRows(maxRows){
+function softDropRows(maxRows,at){
  if(!piece||phase==="countdown"||phase==="lost"||phase==="won")return 0;
  startClock();
  var moved=0;
  while(moved<maxRows&&valid(piece,piece.x,piece.y+1,piece.r)){piece.y++;moved++;}
- if(moved){var now=performance.now();gravityAt=now;syncGround(now);draw();}
+ if(moved){var now=at??performance.now();gravityAt=now;syncGround(now);draw();}
  return moved;
+}
+// Repeat deadlines use absolute milliseconds rather than the rendered frame count.
+function repeatSteps(next,interval,now){
+ if(now+0.000001<next)return {count:0,next:next};
+ if(interval===0)return {count:WIDTH,next:now};
+ var count=1+Math.floor((now-next+0.000001)/interval);
+ return {count:count,next:next+count*interval};
+}
+function horizontalMove(direction,count,at){
+ var dx=direction==="left"?-1:1;
+ for(var i=0;i<Math.min(WIDTH,count);i++)if(!move(dx,0,at))break;
+}
+function advanceInput(now){
+ if(phase!=="running")return;
+ now=Math.max(inputClock,now);inputClock=now;
+ var h=horizontal&&pressed[horizontal],d=pressed.down,arr=settings.arr,sd=SOFT_DROP_MS[settings.softDrop]??SOFT_DROP_MS.fast;
+ var hInstant=h&&arr===0&&now>=h.next,dInstant=d&&sd===0;
+ var limit=WIDTH+HEIGHT+8;
+ while(limit-->0&&phase==="running"){
+  var ht=h&&arr>0?h.next:Infinity,dt=d&&sd>0?d.next:Infinity;
+  if(Math.min(ht,dt)>now+0.000001)break;
+  if(ht<=dt){
+   var hs=repeatSteps(ht,arr,Math.min(now,dt));h.next=hs.next;
+   horizontalMove(horizontal,hs.count,ht+(hs.count-1)*arr);
+  }else{
+   var ds=repeatSteps(dt,sd,Math.min(now,ht-0.000002));d.next=ds.next;
+   if(!ds.count){d.next=dt+sd;continue}
+   softDropRows(Math.min(HEIGHT,ds.count),dt+(ds.count-1)*sd);
+  }
+ }
+ if(hInstant)horizontalMove(horizontal,WIDTH,now);
+ if(dInstant)softDropRows(HEIGHT,now);
+ if(h&&arr>0&&h.next<=now)h.next=repeatSteps(h.next,arr,now).next;
+ if(d&&sd>0&&d.next<=now)d.next=repeatSteps(d.next,sd,now).next;
+ tickGravity(now);
 }
 function frame(){
  if(!approved)return;
- if(phase==="countdown")tickCountdown(performance.now());
- if(phase==="running"){updateUI();var now=performance.now();if(goUntil&&now>=goUntil){goUntil=0;byId("overlay").hidden=true;byId("overlay").className="overlay";}Object.keys(pressed).forEach(function(key){
-   var p=pressed[key];if(!p)return;
-   if(key==="down"){
-    var interval=SOFT_DROP_MS[settings.softDrop]??SOFT_DROP_MS.fast;
-    if(interval===0){softDropRows(HEIGHT);p.last=now;}
-    else{
-     var elapsed=Math.max(0,now-p.last),steps=Math.min(HEIGHT,Math.floor(elapsed/interval));
-     if(steps>0){softDropRows(steps);p.last=now-elapsed%interval;}
-    }
-    return;
-   }
-   if(now-p.started<settings.das)return;
-   if(settings.arr===0){while(move(key==="left"?-1:1,0)){};p.last=now;return;}
-   if(now-p.last>=settings.arr){move(key==="left"?-1:1,0);p.last=now;}
-  });
-  tickGravity(performance.now());
+ var now=performance.now();
+ if(phase==="countdown")tickCountdown(now);
+ if(phase==="running"){
+  advanceInput(now);updateUI();
+  if(goUntil&&now>=goUntil){goUntil=0;byId("overlay").hidden=true;byId("overlay").className="overlay";}
  }
+ if(boardDirty)renderBoard();
  requestAnimationFrame(frame);
 }
-function press(direction){
+function press(direction,at){
  if(pressed[direction])return;
- if(settings.dasCancel&&(direction==="left"||direction==="right"))release(direction==="left"?"right":"left");
- if(direction==="left"||direction==="right")move(direction==="left"?-1:1,0);
- else if(direction==="down")move(0,1);
- var now=performance.now();
- pressed[direction]={started:now,last:now};
+ var now=at??performance.now();advanceInput(now);if(phase!=="running")return;
+ if(direction==="left"||direction==="right"){
+  var previous=horizontal&&pressed[horizontal];
+  if(previous&&settings.dasCancel)previous.next=now+settings.das;
+  var deadline=!settings.dasCancel&&previous?Math.max(now,previous.next):now+settings.das;
+  pressed[direction]={started:now,next:deadline};
+  horizontal=direction;horizontalMove(direction,1,now);
+  if(settings.das===0&&settings.arr===0)horizontalMove(direction,WIDTH,now);
+ }else if(direction==="down"){
+  var interval=SOFT_DROP_MS[settings.softDrop]??SOFT_DROP_MS.fast;
+  pressed.down={started:now,next:now+interval};
+  softDropRows(interval===0?HEIGHT:1,now);
+ }
 }
-function release(direction){delete pressed[direction];}
+function release(direction,at){
+ if(!pressed[direction])return;
+ var now=at??performance.now();advanceInput(now);delete pressed[direction];
+ if(direction!==horizontal)return;
+ var other=direction==="left"?"right":"left";horizontal=pressed[other]?other:null;
+ if(horizontal&&phase==="running"){
+  var p=pressed[other];horizontalMove(other,1,now);
+  p.next=settings.dasCancel?now+settings.das:Math.max(now,p.next);
+  if(settings.das===0&&settings.arr===0)horizontalMove(other,WIDTH,now);
+ }
+}
+function clearInputs(){pressed={};horizontal=null;inputClock=performance.now();}
 
 function actionFor(code){
  for(var action in BINDINGS)if(BINDINGS[action]===code)return action;
@@ -621,7 +669,7 @@ document.addEventListener("keydown",function(e){
  if(action==="restart"){if(!e.repeat)reset(true);return;}
  if(phase==="ready"){if(!e.repeat)beginCountdown();return;}
  if(phase!=="running")return;
- if(!e.repeat)keyCount++;
+ if(!e.repeat){advanceInput(performance.now());if(phase!=="running")return;keyCount++;}
  if(action==="left"||action==="right"||action==="down"){
   if(!e.repeat)press(action);
   return;
@@ -632,14 +680,15 @@ document.addEventListener("keydown",function(e){
  else if(action==="half")rotate(2);
  else if(action==="drop")hardDrop();
  else if(action==="hold")holdPiece();
- else if(action==="restart")reset(true);
+ if(phase==="running"&&((horizontal&&pressed[horizontal]&&settings.arr===0)||pressed.down&&settings.softDrop==="instant"))advanceInput(performance.now());
 });
 document.addEventListener("keyup",function(e){
  var action=actionFor(e.code);
  if(action==="left"||action==="right"||action==="down")release(action);
 });
+document.addEventListener("visibilitychange",function(){if(document.hidden)clearInputs();});
 window.addEventListener("blur",function(){
- Object.keys(pressed).forEach(function(k){delete pressed[k];});
+ clearInputs();
  Object.keys(touchTimers).forEach(function(k){clearInterval(touchTimers[k]);delete touchTimers[k];});
 });
 document.querySelectorAll("[data-touch]").forEach(function(btn){
@@ -677,7 +726,7 @@ function playSfx(kind){
  }catch(_){}
 }
 var SETTINGS_KEY="tetriszoul-settings-v2";
-var SETTINGS_DEFAULT={das:120,arr:20,softDrop:"fast",skin:"pixel",grid:"standard",ghost:true,sound:false,volume:35,showPps:true,dasCancel:true};
+var SETTINGS_DEFAULT={das:133,arr:10,softDrop:"fast",skin:"pixel",grid:"standard",ghost:true,sound:false,volume:35,showPps:true,dasCancel:true};
 function saveCurrentSettings(){
  writeJson(SETTINGS_KEY,{options:settings,keys:BINDINGS,pixelDefaultApplied:true});
 }
@@ -716,7 +765,7 @@ function showTab(tab){
 function showSettings(open){
  byId("settingsDrawer").hidden=!open;
  byId("settingsToggle").setAttribute("aria-expanded",String(open));
- if(open){Object.keys(pressed).forEach(function(a){release(a);});byId("settingsDrawer").scrollIntoView({behavior:"smooth",block:"nearest"});}
+ if(open){clearInputs();byId("settingsDrawer").scrollIntoView({behavior:"smooth",block:"nearest"});}
  else byId("settingsToggle").focus({preventScroll:true});
 }
 function setVisualSettings(){
@@ -731,7 +780,7 @@ function setVisualSettings(){
 function settingsLoad(){
  var saved=readJson(SETTINGS_KEY,null);
  if(saved?.options)Object.assign(settings,saved.options);
- else {var previous=readJson("tetriszoul-settings-v1",{});settings.das=previous.das??120;settings.arr=previous.arr??20;}
+ else {var previous=readJson("tetriszoul-settings-v1",{});settings.das=previous.das??133;settings.arr=previous.arr??10;}
  if(saved?.keys)Object.keys(DEFAULT_BINDINGS).forEach(function(a){if(typeof saved.keys[a]==="string")BINDINGS[a]=saved.keys[a];});
  settings.das=clamp(Number(settings.das)||0,0,500);
  settings.arr=clamp(Number(settings.arr)||0,0,200);
