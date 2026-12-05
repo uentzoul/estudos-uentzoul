@@ -5,6 +5,8 @@ Original PPTX and embedded fonts are temporary; only cover WebP and metadata are
 """
 import concurrent.futures as cf
 import html
+import hashlib
+import unicodedata
 import io
 import json
 import os
@@ -43,6 +45,34 @@ OVERRIDES = {
     "Psychology of Business Decisions"
   ]
 }
+
+CATEGORY_RULES = [["Psicologia forense e ética",["forens","criminal","crime","criminolog","juridic","legal psych","court","justice","judici","pericia","pericial","ethic","etica","deontolog","law enforcement","tribunal","delito","crimin"]],["Neurociência e cognição",["neuro","brain","cerebr","cognition","cognicao","cognitive processes","memory","memoria","attention","atencao","perception","percepcao","nervous system","sistema nervoso","executive function","funcoes executivas","neuron","neuronio"]],["Desenvolvimento, família e educação",["child","crianc","infancia","adolesc","parenting","parental","famil","school","escol","educa","learning","aprendiz","developmental","desenvolvimento humano","autism","autismo","adhd","tdah","pediatric","pediatr","attachment","apego","early childhood","idoso","ageing","aging","envelhecimento","bullying"]],["Psicologia social, grupos e trabalho",["social psych","psicologia social","community","comunidade","group therapy","terapia de grupo","group dynamics","dinamica de grupo","organizational","organizacional","workplace","trabalho","lideranca","leadership","teamwork","trabalho em equipe","human resources","recursos humanos","social media","redes sociais","diversity","diversidade","inclusion","inclusao","prejudice","preconceito","behavioral economics","business decisions","decisoes de negocios","comportamento do consumidor","consumer behavior","social impact"]],["Clínica, terapias e avaliação",["psychotherapy","psicoterapia","therapy","terapia","therapist","terapeuta","clinical psych","psicologia clinica","clinical case","caso clinico","assessment","avaliacao psicologica","psychometric","psicometr","cognitive behavioral","cognitivo comportamental","psychoanalysis","psicanal","behavior therapy","behavioral therapy","intervention","intervencao","counseling","aconselhamento","diagnos","treatment","tratamento","anamnese","psychological test","teste psicologico"]],["Saúde mental e bem-estar",["mental health","saude mental","anxiety","ansiedade","depression","depressao","stress","estresse","burnout","mindfulness","meditacao","meditation","wellbeing","well-being","bem estar","bem-estar","self care","self-care","autocuidado","emocion","emotion","suicide","suicid","setembro amarelo","janeiro branco","trauma","grief","luto","disorder","transtorno","addiction","dependencia","resilien","sleep","sono","mental clutter","sobrecarga mental","eating disorder","transtornos alimentares"]],["Saúde, medicina e qualidade de vida",["medical","medic","hospital","nursing","enfermagem","nutrition","nutricao","physical health","saude fisica","public health","saude publica","healthcare","health care","saude","clinic","clinica","disease","doenca","wellness","fitness","exercise","exercicio","patient","paciente","health","anatom","physiology","fisiologia","cancer","diabetes","prevention","prevencao"]],["Pesquisa, TCC e seminários",["thesis","tese","dissert","research","pesquisa","scientific","cientific","methodology","metodologia","literature review","revisao de literatura","conference","conferencia","academic","academico","seminar","seminario","tcc","monografia","defesa","bibliographic","bibliograf","case study","estudo de caso","article","artigo","statistic","estatistic"]],["Psicologia geral e comportamento",["psychology","psicologia","psychological","psicologico","behavior","behaviour","comportamento","personality","personalidade","motivation","motivacao","psychologist","psicologo","human mind","mente humana","human behavior","comportamento humano","psychology project","projeto de psicologia","perception","psycholog"]],["Projetos e modelos versáteis",["project","projeto","presentation","apresentacao","pitch deck","portfolio","business","negocio","marketing","strategy","estrategia","proposal","proposta","team","equipe","group project","trabalho em grupo","creative","criativo","design","report","relatorio","workshop","oficina"]]]
+
+def normalize(text):
+    return re.sub(r"[^a-z0-9]+"," ",unicodedata.normalize("NFKD",text or "").encode("ascii","ignore").decode().lower()).strip()
+
+def classify(title,context=""):
+    def weight(value, terms):
+        n=" "+normalize(value)+" "
+        return sum((3 if " " in normalize(k) else 1) for k in terms if " "+normalize(k) in n)
+    scores=[weight(title,terms)*9+min(weight(context,terms),12) for _,terms in CATEGORY_RULES]
+    return CATEGORY_RULES[scores.index(max(scores))][0] if max(scores)>0 else CATEGORY_RULES[-1][0]
+
+def fingerprint(z):
+    # Ignore ZIP container timestamps and document metadata; include all actual presentation parts.
+    h=hashlib.sha256()
+    for name in sorted(n for n in z.namelist() if n.startswith("ppt/") and not n.endswith("/")):
+        h.update(name.encode());h.update(b"\x00");h.update(hashlib.sha256(z.read(name)).digest())
+    return h.hexdigest()
+
+def full_context(z):
+    texts=[]
+    for name in sorted(n for n in z.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml",n)):
+        try:
+            root=ET.fromstring(z.read(name))
+            texts.extend(t.text or "" for t in root.findall(".//a:t",NS))
+        except Exception:continue
+    return " ".join(texts)[:50000]
 
 def title_case(s):
     s = re.sub(r"\s+", " ", s).strip(" .:–—")
@@ -167,17 +197,22 @@ def render_cover(z,ppt,tmp,dest):
 def process(row,prior):
     id=row["id"]
     if not re.fullmatch(r"[A-Za-z0-9_-]{10,100}",id):raise ValueError("identificador inválido")
-    if prior and prior.get("complete") and prior.get("preview") and (OUT/prior["preview"]).is_file() and prior.get("bytes")==row["bytes"]:return dict(prior,cached=True)
+    if prior and prior.get("preview") and (OUT/prior["preview"]).is_file() and prior.get("bytes")==row["bytes"] and (prior.get("fingerprint") or row["bytes"]>50_000_000):return dict(prior,cached=True)
     with tempfile.TemporaryDirectory(prefix="canva-cover-") as td:
         tmp=Path(td);ppt=tmp/(id+".pptx");download(id,ppt,row["bytes"])
         with zipfile.ZipFile(ppt) as z:
             if len(z.infolist())>15000 or sum(x.file_size for x in z.infolist())>350_000_000:raise ValueError("PPTX excessivamente grande")
             title,context=get_title(z)
+            context=full_context(z) or context
+            digest=fingerprint(z)
             if id in OVERRIDES:title=OVERRIDES[id][1]
+            category=classify(title,context)
+            if prior and prior.get("complete") and prior.get("preview") and (OUT/prior["preview"]).is_file() and prior.get("bytes")==row["bytes"]:
+                return dict(prior,fingerprint=digest,category=category,cached=True)
             preview=id+".webp"
             try: source=render_cover(z,ppt,tmp,OUT/preview)
             except Exception as e:preview=None;source="unavailable";print(f"Cover error {id}: {type(e).__name__}",flush=True)
-            return dict(id=id,bytes=row["bytes"],originalTitle=title,context=context,preview=preview,previewSource=source)
+            return dict(id=id,bytes=row["bytes"],originalTitle=title,context=context,category=category,fingerprint=digest,preview=preview,previewSource=source)
 
 def translate_rows(rows):
     import argostranslate.package as package
@@ -195,7 +230,9 @@ def translate_rows(rows):
                 except Exception as e:print(f"Translation package {lang}: {type(e).__name__}",flush=True)
     except Exception as e:print("Translation setup:",type(e).__name__,flush=True)
     for row in rows:
-        if row.pop("cached",False):continue
+        if row.pop("cached",False):
+            if not row.get("category"):row["category"]=classify(row.get("title","")+" "+row.get("originalTitle",""))
+            continue
         title=row.get("originalTitle","")
         context=row.pop("context","")
         if not title:row["title"]="Apresentação sem título";row["complete"]=False;continue
@@ -215,6 +252,7 @@ def translate_rows(rows):
                     row["title"]=title_case(value);row["translation"]="automatic-pt"
                 except Exception:row["title"]=title_case(title);row["translation"]="pending"
             else:row["title"]=title_case(title);row["translation"]="pending"
+        row["category"]=row.get("category") or classify(title,context)
         row["title"]=row["title"][:140]
         row["originalTitle"]=title[:180]
         row["complete"]=bool(row.get("preview") and row["translation"]!="pending")
@@ -227,7 +265,7 @@ def main():
     old=OUT/"catalog.json"
     previous={x["id"]:x for x in json.loads(old.read_text()).get("items",[])} if old.exists() else {}
     results={};failures=[]
-    with cf.ThreadPoolExecutor(max_workers=4) as pool:
+    with cf.ThreadPoolExecutor(max_workers=6) as pool:
         tasks={pool.submit(process,row,previous.get(row["id"])):row for row in catalog}
         for n,future in enumerate(cf.as_completed(tasks),1):
             row=tasks[future]
@@ -237,8 +275,20 @@ def main():
                 if row["id"] in previous:results[row["id"]]=dict(previous[row["id"]],cached=True)
             print(f"{n}/{len(catalog)} processed",flush=True)
     rows=translate_rows([results[x["id"]] for x in catalog if x["id"] in results])
+    # Stable first occurrence, favoring an existing accessible model with a real preview.
+    # Preserve source IDs in metadata so already imported presentations do not lose their fonts.
+    groups={}
+    for row in rows:
+        row.pop("duplicateOf",None)
+        if row.get("fingerprint"):groups.setdefault(row["fingerprint"],[]).append(row)
+    for copies in groups.values():
+        if len(copies)<2:continue
+        canonical=next((x for x in copies if x.get("preview") and x.get("originalTitle") and x["bytes"]<=50_000_000),None)
+        if not canonical:continue
+        for row in copies:
+            if row is not canonical:row["duplicateOf"]=canonical["id"]
     counts=Counter(x.get("translation","unknown") for x in rows)
-    summary={"total":len(catalog),"processed":len(rows),"previews":sum(bool(x.get("preview")) for x in rows),"translated":sum(x.get("translation") in ("verified","original-pt","automatic-pt") for x in rows),"downloadFailures":failures}
+    summary={"total":len(catalog),"processed":len(rows),"previews":sum(bool(x.get("preview")) for x in rows),"translated":sum(x.get("translation") in ("verified","original-pt","automatic-pt") for x in rows),"downloadFailures":failures,"duplicates":sum(bool(x.get("duplicateOf")) for x in rows),"categories":dict(Counter(x.get("category",CATEGORY_RULES[-1][0]) for x in rows if not x.get("duplicateOf")))}
     old.write_text(json.dumps({"summary":summary,"items":rows},ensure_ascii=False,indent=2)+"\n")
     print(summary,dict(counts),flush=True)
     if os.getenv("GITHUB_STEP_SUMMARY"):

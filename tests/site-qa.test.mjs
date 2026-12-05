@@ -1772,7 +1772,7 @@ test('Templates ficam exclusivamente dentro do editor de apresentações',()=>{
  assert.match(source,/data-pt-mode="drive"/);
  assert.match(source,/loading="eager"/); // Twelve covers per page are decoded immediately; avoids hidden lazy-loading deadlock.
  const catalog=JSON.parse(source.match(/const ptDriveCatalog=(\[[^\n]+\]);/)[1]);
- assert.equal(catalog.length,385);
+ assert.equal(catalog.length,737);
  assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length);
  assert.ok(catalog.every(x=>/^[\w-]{10,100}$/.test(x.id)&&x.bytes>0));
  assert.match(source,/functions\.invoke\('psico-template-pptx'/);
@@ -2051,7 +2051,7 @@ test('Miniaturas Canva permanecem carregadas após aplicar um modelo e vetores s
 test('Catálogo Canva usa títulos reais, pesquisa bilíngue e capas estáticas',()=>{
  const source=read('meu-espaco.html');
  const catalog=JSON.parse(source.match(/const ptDriveCatalog=(\[[^\n]+\]);/)[1]);
- assert.equal(catalog.length,385);
+ assert.equal(catalog.length,737);
  assert.equal(catalog[0].title,'Projeto de Psicologia');
  assert.equal(catalog[8].title,'Mindfulness na Saúde Mental e Recuperação');
  assert.match(source,/assets\/canva-catalog\/catalog\.json/);
@@ -2273,4 +2273,12 @@ test('Mapa mental: linhas livres, setas, conexão a objetos e tutorial de treino
  assert.match(source,/function renderGuide\(/);assert.match(source,/function startPractice\(/);assert.match(source,/if\(practice\)\{if\(\$\('save'\)\)/);
  assert.match(source,/data-edge-handle/);assert.match(source,/function boardBounds\(/);assert.match(source,/validPoint\(e.p1\)/);
  assert.match(source,/btn\('line','Linha \(L\)'/);assert.match(source,/btn\('arrow','Seta \(A\)'/);
+});
+
+
+test('Canva tem dez temas, catálogo sem IDs repetidos e oculta duplicatas e modelos não processados',()=>{
+ const source=read('meu-espaco.html'),catalog=JSON.parse(source.match(/const ptDriveCatalog=(\[[^\n]+\]);/)[1]),themes=JSON.parse(source.match(/const ptCanvaCategories=(\[[^\n]+\]);/)[1]);
+ assert.equal(themes.length,10);assert.equal(new Set(themes).size,10);assert.ok(themes.includes('Psicologia forense e ética'));assert.ok(themes.includes('Saúde mental e bem-estar'));
+ const visible=vm.runInNewContext(source.match(/function ptDriveVisible\(\)\{[^\n]+\}/)[0]+';ptDriveVisible()', {ptDriveCatalog:[{id:'a'},{id:'b',duplicateOf:'a'},{id:'c',pending:true}]});assert.equal(visible.length,1);assert.equal(visible[0].id,'a');
+ assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length);assert.match(source,/cvCanvaCategory/);assert.match(source,/ptCanvaMatches\(x,q\)/);
 });

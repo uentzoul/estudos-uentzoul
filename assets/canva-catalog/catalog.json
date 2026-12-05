@@ -4,7 +4,19 @@
     "processed": 385,
     "previews": 385,
     "translated": 370,
-    "downloadFailures": []
+    "downloadFailures": [],
+    "categories": {
+      "Psicologia geral e comportamento": 120,
+      "Pesquisa, TCC e seminários": 19,
+      "Saúde mental e bem-estar": 118,
+      "Projetos e modelos versáteis": 76,
+      "Psicologia social, grupos e trabalho": 16,
+      "Clínica, terapias e avaliação": 7,
+      "Saúde, medicina e qualidade de vida": 5,
+      "Desenvolvimento, família e educação": 8,
+      "Neurociência e cognição": 15,
+      "Psicologia forense e ética": 1
+    }
   },
   "items": [
     {
@@ -15,7 +27,8 @@
       "previewSource": "rendered",
       "title": "Projeto de Psicologia",
       "translation": "verified",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "11pLXwVZYxpyFAc9MYvBGcawjcklY9FUz",
@@ -25,7 +38,8 @@
       "previewSource": "rendered",
       "title": "Defesa da Tese",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "1oadR_o_PpG4z6G4L7DltJjfvm_1eOKo3",
@@ -35,7 +49,8 @@
       "previewSource": "rendered",
       "title": "Projeto de Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1upB43oLLPDf0XsP3Xm7ZxQS9lJDha82t",
@@ -45,7 +60,8 @@
       "previewSource": "rendered",
       "title": "Defesa de Tese",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "1yJisAbkXEszrTIw6gfSMn9Lom770UMpU",
@@ -55,7 +71,8 @@
       "previewSource": "rendered",
       "title": "VOCÊ CONHECE O janeiro branco?",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1HfVZFZjTcwEZ_W1onuWjYjvcNwh-JlEk",
@@ -65,7 +82,8 @@
       "previewSource": "rendered",
       "title": "Setembro Amarelo",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1Y3FmzaUTzKMWbuA-lNe0n8QH02FjJfyH",
@@ -75,7 +93,8 @@
       "previewSource": "rendered",
       "title": "Pitch Deck",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1ZF9lq4ASaFQRS2H7WkZ0ddwr8H714J9Q",
@@ -85,7 +104,8 @@
       "previewSource": "drive",
       "title": "O impacto das redes sociais na aprendizagem",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia social, grupos e trabalho"
     },
     {
       "id": "1k_U5Gtw41DVBQ-9-wQK-kcayoTolTNN3",
@@ -95,7 +115,8 @@
       "previewSource": "rendered",
       "title": "Mindfulness na Saúde Mental e Recuperação",
       "translation": "verified",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1AVQ4kPnI-X3wm7Z9dMmFfC1RM5pbzpXk",
@@ -105,7 +126,8 @@
       "previewSource": "rendered",
       "title": "Entendendo a Sobrecarga Mental",
       "translation": "verified",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1FkZGzsutL-6u4lNNGco8EN1IMGNjKWyW",
@@ -115,7 +137,8 @@
       "previewSource": "rendered",
       "title": "Terapia online",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Clínica, terapias e avaliação"
     },
     {
       "id": "1OpTzs0IdCMt8BeM4FoRltl_tr0oASm5s",
@@ -125,7 +148,8 @@
       "previewSource": "rendered",
       "title": "Apresentação do Projeto Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1OTyE9XJPIMoUUI8Zt_qnhW56qlDuHkQH",
@@ -135,7 +159,8 @@
       "previewSource": "rendered",
       "title": "Estratégia das Redes Sociais",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia social, grupos e trabalho"
     },
     {
       "id": "1CTjoCcLSTLCrL5-OnicMr7MppnvIaqQe",
@@ -145,7 +170,8 @@
       "previewSource": "rendered",
       "title": "Queda",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1acHaebXdMj9RONCQG26FbzLQ_fjQVds9",
@@ -155,7 +181,8 @@
       "previewSource": "rendered",
       "title": "Práticas Do Bem-Viver Para O Ano Inteiro",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1ATQaUPnKHkjvtBoO37dLez-7jejUIwLb",
@@ -165,7 +192,8 @@
       "previewSource": "rendered",
       "title": "Compreender a Ansiedade",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "116wZ9hjsh7QqG8n61cbiCtXhBrIPTm_m",
@@ -175,7 +203,8 @@
       "previewSource": "rendered",
       "title": "Setembro e o cuidado com a saúde mental",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1jI3SMZuMgM-3UlY4singGE3U21H1pDTo",
@@ -185,7 +214,8 @@
       "previewSource": "rendered",
       "title": "Coworking De Saúde",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde, medicina e qualidade de vida"
     },
     {
       "id": "1HS0RyMJclM2QPVDOtXrbCxKmfqAiFSMx",
@@ -195,7 +225,8 @@
       "previewSource": "rendered",
       "title": "Estudos de Lazer",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1KOF4bgF0eYVQFlT0JVagKDhiOqTPeiu1",
@@ -205,7 +236,8 @@
       "previewSource": "rendered",
       "title": "O mundo emocional das crianças",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Desenvolvimento, família e educação"
     },
     {
       "id": "1XUH-rphm-mxEeC01omVR4lHeoWCbSdGE",
@@ -215,7 +247,8 @@
       "previewSource": "rendered",
       "title": "A Psicologia da Aprendizagem",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "16DoRVxi5UEOeOWeB-MZmzarK2PVxWU6O",
@@ -225,7 +258,8 @@
       "previewSource": "rendered",
       "title": "Psicologia em nossa vida diária",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1wDmWusp3FXp1Vr3mDPYXtJfDd2eaD2FU",
@@ -235,7 +269,8 @@
       "previewSource": "rendered",
       "title": "Defesa de Tese",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "1Ftl44HmEib7TVtUDHXzdqP1aLS-gcP23",
@@ -245,7 +280,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1VSTB8XeiK3KoGCmaBE-_RMCSsk1ZBHOF",
@@ -255,7 +291,8 @@
       "previewSource": "drive",
       "title": "Compreender a Depressão",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "13FSikDAvRLkyiaD2knCv6AD5GUk2eRox",
@@ -265,7 +302,8 @@
       "previewSource": "rendered",
       "title": "A Psicologia da Tomada de Decisão",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1m0cJBjbMaVxUG_UiKgB2LZR9ghLjyZFC",
@@ -275,7 +313,8 @@
       "previewSource": "rendered",
       "title": "Consciência emocional",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "15F2qpLsQmaHdKYpYXVQLAagVj45uzf6N",
@@ -285,7 +324,8 @@
       "previewSource": "rendered",
       "title": "Aprenda Melhor E Mais Rápido",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1XRspvwVDThYDgp2-7hrgtMmqJELyWhMx",
@@ -295,7 +335,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1gCe-jreKWmvHcKmOTaIoF4NJVjHimBAe",
@@ -305,7 +346,8 @@
       "previewSource": "rendered",
       "title": "Apresentação em Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1KUmjb749mXr7VwU8K2VcwHYhZRj_FiWX",
@@ -315,7 +357,8 @@
       "previewSource": "rendered",
       "title": "Descobrir a Mente da Criança",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Desenvolvimento, família e educação"
     },
     {
       "id": "1AfMSIScNoGAl5uaCSgHIwamwsr0L2jlp",
@@ -325,7 +368,8 @@
       "previewSource": "rendered",
       "title": "Entender a Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1sQwNYyrJTcRYLWOr6O15yMhIXUCu0IFU",
@@ -335,7 +379,8 @@
       "previewSource": "rendered",
       "title": "Ciência Cognitiva",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1wJanDHRXPD7o9xLNPISKL7weZMlbaWC-",
@@ -345,7 +390,8 @@
       "previewSource": "rendered",
       "title": "Inteligência emocional",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1KPtg10H44zIgFnZqWzPQHC576iG-YrUi",
@@ -355,7 +401,8 @@
       "previewSource": "rendered",
       "title": "A evolução da psicologia ao longo do tempo",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1GMXbrqhWDzVYUCTnhLtb9z33XTyxlQUp",
@@ -365,7 +412,8 @@
       "previewSource": "rendered",
       "title": "Trabalho de conclusão",
       "translation": "pending",
-      "complete": false
+      "complete": false,
+      "category": "Psicologia social, grupos e trabalho"
     },
     {
       "id": "1q15DDquv3S79OGqMb-095nS7agGk1AAp",
@@ -375,7 +423,8 @@
       "previewSource": "rendered",
       "title": "Cores teoria intro",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1TbYXd_ZdJ3uPmCXV8Q7wOitoDgeE5XeT",
@@ -385,7 +434,8 @@
       "previewSource": "rendered",
       "title": "Psicologia da Sustentabilidade",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "13fXG12orweCMTv51YZxoxop5TazqiNsC",
@@ -395,7 +445,8 @@
       "previewSource": "rendered",
       "title": "Pensamento crítico",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1KJQqDCuc-HUX7anu8C2h288AxTyo5HRf",
@@ -405,7 +456,8 @@
       "previewSource": "rendered",
       "title": "Psicologia Social",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia social, grupos e trabalho"
     },
     {
       "id": "1h3-IG9HEZqgkPOKnGbBC1kHzVe2XLgMl",
@@ -415,7 +467,8 @@
       "previewSource": "rendered",
       "title": "Cuidar da sua mente também é um ato de coragem",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "13BMXT4DZwbQA91eJjInp5RcNm0T5-mm_",
@@ -425,7 +478,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1S7gSYepx1a_G-qNUeCg21GAKNW-lO6wC",
@@ -435,7 +489,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1NPZTKy3k-mHnmkxTjTdH_I-qApeXcMRg",
@@ -445,7 +500,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "15-TZYRrn4UKLowNYtCg0VRY6HKh27iE_",
@@ -455,7 +511,8 @@
       "previewSource": "rendered",
       "title": "Psicologia de tomada de decisão",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1Cv8wWHHeD8srsofyrZlJUtZulsSx5i1B",
@@ -465,7 +522,8 @@
       "previewSource": "rendered",
       "title": "Projeto de Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1rySD72FgZ8JtgTg1kRSe2_PnfTsEH-Fe",
@@ -475,7 +533,8 @@
       "previewSource": "rendered",
       "title": "Treinar o Cérebro",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Neurociência e cognição"
     },
     {
       "id": "1-D31x-nmI2u2iZwTr15iM-jX4w7xDI09",
@@ -485,7 +544,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1pvC0gye5P_tmRPD1S1yGZlj5raBfsDx9",
@@ -495,7 +555,8 @@
       "previewSource": "rendered",
       "title": "Inteligência Artificial na Psicologia",
       "translation": "pending",
-      "complete": false
+      "complete": false,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "13JuC3eBGZmICYYRVr0LCA5cobJ-9_ocv",
@@ -505,7 +566,8 @@
       "previewSource": "rendered",
       "title": "Apresentação em Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1DSg4ultX6YTrWfYGBSflPxfUxJ7LfPBG",
@@ -515,7 +577,8 @@
       "previewSource": "rendered",
       "title": "Projeto de Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1pFxt7QfxdFj3RtIbqjXIewY_pZzFxZu1",
@@ -525,7 +588,8 @@
       "previewSource": "rendered",
       "title": "Projeto de Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1GUEQC8MR5ypZ5_-cOCHvuq7dMHqVQfFI",
@@ -535,7 +599,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1jqX9TprxcTPCO9Ahfxo-cO1GyZEYpypR",
@@ -545,7 +610,8 @@
       "previewSource": "rendered",
       "title": "Psicologia Infantil Compreendendo o Mundo das Crianças",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1PuOCtEWGEnOqq8Aog-zYvpZ7oTuNwjkp",
@@ -555,7 +621,8 @@
       "previewSource": "rendered",
       "title": "Neuromarketing A Interseção de Neurociência e Marketing",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Neurociência e cognição"
     },
     {
       "id": "10BtUdYhKHbXjvsmSDaLf9ULM1b1kwOP5",
@@ -565,7 +632,8 @@
       "previewSource": "rendered",
       "title": "Dentro do cérebro humano",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Neurociência e cognição"
     },
     {
       "id": "1mQD2b7M3NJXuhsNv2JfkNi_FJ5DCe1uF",
@@ -575,7 +643,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1NaAmaHYQ95MpaYe-Igiq0txMi1WrZqWK",
@@ -585,7 +654,8 @@
       "previewSource": "rendered",
       "title": "Florista Hera Arranjos Florais",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "138kg6GYRMDfo0Fb1QPU0E8JeTWinAlAO",
@@ -595,7 +665,8 @@
       "previewSource": "drive",
       "title": "Perturbação bipolar",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1HQ5l1SrpODK4TCHydD-ijNj0zwdpZWI3",
@@ -605,7 +676,8 @@
       "previewSource": "rendered",
       "title": "Saúde mental e bem - estar",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1CC0PmHw6fMxfuPUaUC-FPvLU9ymBjX99",
@@ -615,7 +687,8 @@
       "previewSource": "rendered",
       "title": "Distúrbio de Stress Pós-Traumático",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1D-14aB8x_yHMsikM9lb4iB_g62ywjbzz",
@@ -625,7 +698,8 @@
       "previewSource": "rendered",
       "title": "Inteligência",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1L7Y91VRuJ1JCGYKYq0bVoH7KJUaFEiCq",
@@ -635,7 +709,8 @@
       "previewSource": "rendered",
       "title": "Compreender o Narcisismo",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1uVfW622RTpYu7_mK14IpXzCUccLMaabS",
@@ -645,7 +720,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "197bu_SA7mGc_dh0WaAsgBf0tIYxByCLX",
@@ -655,7 +731,8 @@
       "previewSource": "rendered",
       "title": "Thesis Defense",
       "translation": "pending",
-      "complete": false
+      "complete": false,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "1xEaz0WeR2Nzh9Yzgooh9duCuM03btdIF",
@@ -665,7 +742,8 @@
       "previewSource": "rendered",
       "title": "Compreender a Saúde Mental dos Homens",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1Ht4RilIKEJo9z5la9EWYCToCylXixli6",
@@ -675,7 +753,8 @@
       "previewSource": "rendered",
       "title": "Cérebro",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Neurociência e cognição"
     },
     {
       "id": "1n2AEw3SiYV-3WRofXOfoHardgQMTxXBP",
@@ -685,7 +764,8 @@
       "previewSource": "rendered",
       "title": "Compreender a Depressão",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "15DwzRd4L89vZb6aoEUzuO-xqqHxdaSNO",
@@ -695,7 +775,8 @@
       "previewSource": "drive",
       "title": "Defesa da Tese",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "1KRPA5KjvzJWqDNqYfCAcCvFx8QWFVyxi",
@@ -705,7 +786,8 @@
       "previewSource": "rendered",
       "title": "A Psicologia do Medo",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "10U8oYPkZAqyubeGDljJR1b4Y53pnlB5v",
@@ -715,7 +797,8 @@
       "previewSource": "rendered",
       "title": "Projeto de Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1qdiE_kKds_uYie4jQQafT27k3KXVX-ne",
@@ -725,7 +808,8 @@
       "previewSource": "rendered",
       "title": "FACULDADE DO OESTE Compreender os Sonhos",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "14kjHlyzOCVfCvjefFX4KectXF6eGMPSd",
@@ -735,7 +819,8 @@
       "previewSource": "rendered",
       "title": "Consultoria Em Moda",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1R_DLgF2ivK1gkTx4UvikaXppJl0imCya",
@@ -745,7 +830,8 @@
       "previewSource": "rendered",
       "title": "Proposta comercial",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1Xj7GgCFle1xn6OE9nTZsEzpUqLto3WRw",
@@ -755,7 +841,8 @@
       "previewSource": "rendered",
       "title": "Inteligente Emocional",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1bQyREg5vaW_qacvaopuplm6dnrz6atNJ",
@@ -765,7 +852,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "11GUNvEgUpE9JhIHpJU6XXZVOR80wk1sN",
@@ -775,7 +863,8 @@
       "previewSource": "rendered",
       "title": "Viagem de Psicologia e Análise Comportamental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1NsGtuk63fpI73NAoRxQhMlcV0uUPZG2W",
@@ -785,7 +874,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1bHQU8Wyrx8O6dF98aK5LqEai4O3Gdr1o",
@@ -795,7 +885,8 @@
       "previewSource": "rendered",
       "title": "Perturbações da ansiedade",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1yyy5lPwG43hkKBZDdCblPXUE72bzRpPZ",
@@ -805,7 +896,8 @@
       "previewSource": "rendered",
       "title": "Comportamento Humano",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1WPfEKIQYVPLhaqihJLjQ1v5c2Fd0XCs9",
@@ -815,7 +907,8 @@
       "previewSource": "rendered",
       "title": "Projeto de Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1gQgeav0vpHEcTiH9kO_i_dsCfXfU6chn",
@@ -825,7 +918,8 @@
       "previewSource": "rendered",
       "title": "Desbloquear a Mente Criminal",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia forense e ética"
     },
     {
       "id": "1RPkdcGhfismQZ_4T0j1qvYoErYYTh_gT",
@@ -835,7 +929,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1zZap57aapd-M7Avh0pjS4y7tD0uHoTH6",
@@ -845,7 +940,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1jCRC28Lq3W7AbCNsxAjwDHlngvojSRIs",
@@ -855,7 +951,8 @@
       "previewSource": "rendered",
       "title": "Projeto de Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1lUISJFHNzF5nhpze-oYlA2uSbWyGNpBb",
@@ -865,7 +962,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "14xbXeYRTo_QGXQa9IQ7w3xJFfRMUfPpW",
@@ -875,7 +973,8 @@
       "previewSource": "rendered",
       "title": "Apresentação da Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1FLHwhIokO3yWw4L7an54B6y2FoSENloI",
@@ -885,7 +984,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1XEPHMvm93LXveHRTm5duRE2AT8CG7yp9",
@@ -895,7 +995,8 @@
       "previewSource": "rendered",
       "title": "Defesa de TCC",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "1Z0YkC0yf_Q7JKV59VUAbcM11XKN3ARCl",
@@ -905,7 +1006,8 @@
       "previewSource": "rendered",
       "title": "Janeiro Branco PROMOVENDO A SAÚDE MENTAL NO AMBIENTE DE TRABALHO",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1yQkPCrk0FDehluQgvoYKAWVvfkkYPc2p",
@@ -915,7 +1017,8 @@
       "previewSource": "rendered",
       "title": "Processo Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1vO58ViUIvnApGTda4Fs_6I2TcRtq-9B8",
@@ -925,7 +1028,8 @@
       "previewSource": "rendered",
       "title": "Wardiere Inc. Desbloqueando o Mundo da MBTI Descubra a ciência da personalidade",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1tGqx2HNd8n0CJxe7f8JoTjoFTCa8IfeX",
@@ -935,7 +1039,8 @@
       "previewSource": "rendered",
       "title": "Apresentação do Projeto Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1mLWt7FvakPYZnbxh0ENaNya5sUUKR4qZ",
@@ -945,7 +1050,8 @@
       "previewSource": "rendered",
       "title": "Psicologia Infantil",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1iVTN18-dJNdZDpmoG7k2uaq42G4h2j0b",
@@ -955,7 +1061,8 @@
       "previewSource": "rendered",
       "title": "PSICOLOGIA DO CONSUMIDORES DE BEAUTY",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1jxCy0NfmDRGsxOVJKi-sD-pgETQmhaFT",
@@ -965,7 +1072,8 @@
       "previewSource": "rendered",
       "title": "Construindo Resiliência Emocional",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1bMMSH5t-6OqgrkPrgnfSnKYb3uTdP-uI",
@@ -975,7 +1083,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1AOOSMagxbBSEm_0tzAZlWY4w5R6zmPvM",
@@ -985,7 +1094,8 @@
       "previewSource": "rendered",
       "title": "Reflita sobre isso Você pode descobrir novos interesses para explorar",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1PYPzR0No3tyuT1kqpdnxLRsYoTmrDHom",
@@ -995,7 +1105,8 @@
       "previewSource": "rendered",
       "title": "Projeto de Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1q2tuAnOW67P9J19XGH5DpCcGD78AtCLq",
@@ -1005,7 +1116,8 @@
       "previewSource": "rendered",
       "title": "Consciência interpessoal",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1UKs7IkUQBnZ-ftoLrVMaDMmBDxAah3ug",
@@ -1015,7 +1127,8 @@
       "previewSource": "rendered",
       "title": "Thesis Defense",
       "translation": "pending",
-      "complete": false
+      "complete": false,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "1bKWgVYI_lj71OFr5U3XEv8KBVidjLuH5",
@@ -1025,7 +1138,8 @@
       "previewSource": "rendered",
       "title": "A Psicologia do Comportamento de Compras Online",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1vsMMDdMHF6mC_N2zZu8kgBEQUkt8JHdO",
@@ -1035,7 +1149,8 @@
       "previewSource": "rendered",
       "title": "Aprender Melhor",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1Vqq1PCplx_J4D-nnQUghgEGmis467sYo",
@@ -1045,7 +1160,8 @@
       "previewSource": "rendered",
       "title": "Aldenaire & Parceiros",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1sfbtUGt53ChPQg_xyHtCeDJ09udCVfcF",
@@ -1055,7 +1171,8 @@
       "previewSource": "rendered",
       "title": "Persona Complexidade Hierarquia Construa profundidade progressivamente desde a demografia superficial até a inteligência comportamental prof",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "11Q00PNR5W1VhyTUZyQ8WebTYsjsv6zgD",
@@ -1065,7 +1182,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1KIFxODzKre36AYLVJTOJAahzYQUqiIMa",
@@ -1075,7 +1193,8 @@
       "previewSource": "rendered",
       "title": "Bem-estar islâmico",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1DuaMPGsTmfObeuC7yX0uAJvLcqJXqIWW",
@@ -1085,7 +1204,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1GYWZeDHeEZMlNnR-j-uVVdJLrEuJ312I",
@@ -1095,7 +1215,8 @@
       "previewSource": "rendered",
       "title": "INTELIGÊNCIA EMOCIONAL por Isabel Meirelles",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1GHnnl0UcpMT5YrqYguA8iJiQagS614lQ",
@@ -1105,7 +1226,8 @@
       "previewSource": "rendered",
       "title": "Vergonha e Estigma",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1-QiZiRuMQoPhNRTysx7TdSDpWFrC3FGb",
@@ -1115,7 +1237,8 @@
       "previewSource": "rendered",
       "title": "Projeto de Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1ARhqRS-n5AE715gi4eh0Qe63NdhfRTK2",
@@ -1125,7 +1248,8 @@
       "previewSource": "rendered",
       "title": "A Psicologia da Sustentabilidade",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1L0zcLDZ6KUSyfqWFvIkYVgNRp_-J6-nI",
@@ -1135,7 +1259,8 @@
       "previewSource": "rendered",
       "title": "De mensagens a movimentos: a tipografia e as grandes questões",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1qMQvfOzq2Mk7AQAXxtHoRXaQHDTVHMsJ",
@@ -1145,7 +1270,8 @@
       "previewSource": "rendered",
       "title": "Psicologia Social",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia social, grupos e trabalho"
     },
     {
       "id": "1MywKuSwl3h1TXWgU9o_DznVqKlieLIsC",
@@ -1155,7 +1281,8 @@
       "previewSource": "rendered",
       "title": "Design E Tecnologia",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1taD4k6q_2XUALhVG4JQmYocHzabagVtj",
@@ -1165,7 +1292,8 @@
       "previewSource": "rendered",
       "title": "Boas-vindas",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1v4PMfy0guA06_CJSe-fTRJO7ytMg-fRI",
@@ -1175,7 +1303,8 @@
       "previewSource": "rendered",
       "title": "Projeto de Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "13PH_gTpapMaFVR2cjbhIEcYL0Phrm_we",
@@ -1185,7 +1314,8 @@
       "previewSource": "rendered",
       "title": "Apresentação do Projeto Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1R34z6wMP3semPkohB-hZ6gUEXoEOosGO",
@@ -1195,7 +1325,8 @@
       "previewSource": "rendered",
       "title": "Projeto de Sicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1R3K2EnuGhLpfehc7qzr2RMW6l6vx4w9-",
@@ -1205,7 +1336,8 @@
       "previewSource": "rendered",
       "title": "A ARQUITETURA DE UM RH DE SUCESSO Do alicerce à estratégia",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "15zRsaYbc5-Ou64k4d5_X2CI94BhbPVJM",
@@ -1215,7 +1347,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1JnJNLl0kUK1h8JSvLXlsPu6t80uqc5Aa",
@@ -1225,7 +1358,8 @@
       "previewSource": "rendered",
       "title": "Psicologia Islâmica",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1L-bOyyGgipHH7KDCg5llQE-gLB0SzDB9",
@@ -1235,7 +1369,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "10EybRezqVLLm9Y741VJxNT22GlI3ryhc",
@@ -1245,7 +1380,8 @@
       "previewSource": "rendered",
       "title": "Adhd",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Desenvolvimento, família e educação"
     },
     {
       "id": "1VG0RG9i-qDVFXdJGhyxWTZYRHU0GCE8U",
@@ -1255,7 +1391,8 @@
       "previewSource": "rendered",
       "title": "Apresentação do Projeto Bem-Estar INTELIGÊNCIA EMOCIONAL",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1nUnDxKZ0HnfzSl4gqWi2y0yGCfjQTxdg",
@@ -1265,7 +1402,8 @@
       "previewSource": "rendered",
       "title": "A psicologia das amizades de infância Compreender crianças, amizades e desenvolvimento de pares",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Desenvolvimento, família e educação"
     },
     {
       "id": "1rF8deVUmk7uqVtd9udmW4vwovntDegHa",
@@ -1275,7 +1413,8 @@
       "previewSource": "rendered",
       "title": "Como parar de adiar",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1OvRzy7VmEoIj1qpiZwtGsbOvrrBVJqrP",
@@ -1285,7 +1424,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1NrNT0T7-czYSNChViLlP-pK7KGdb_SKS",
@@ -1295,7 +1435,8 @@
       "previewSource": "rendered",
       "title": "Stellar Studio Drama & Emoções",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1BRDQo0R6lFrIk0Rpz4DBCiO8JMPdDmyA",
@@ -1305,7 +1446,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental: Compreender e Promover o Bem-Estar",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1ton9kSZPkUJ5xj0DOp1rUrGyZr5F93aC",
@@ -1315,7 +1457,8 @@
       "previewSource": "rendered",
       "title": "Psicologia na vida",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1MBurDVt-bZEl5DU0TYb6E62oc1m3M49w",
@@ -1325,7 +1468,8 @@
       "previewSource": "rendered",
       "title": "Como parar de pensar demais",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1G-eTCftOJQVNsV0Wjh71xZ4mKLkK0ThG",
@@ -1335,7 +1479,8 @@
       "previewSource": "rendered",
       "title": "Psicologia do esporte e desempenho",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1boBcW8h8MkQaWmbadde0Et0wCy5HMvPq",
@@ -1345,7 +1490,8 @@
       "previewSource": "rendered",
       "title": "Psicologia e Saúde Médica",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde, medicina e qualidade de vida"
     },
     {
       "id": "1A19M2IbJUmhexl_wHK0g-dc7TqKs4J4k",
@@ -1355,7 +1501,8 @@
       "previewSource": "rendered",
       "title": "Projeto de Psicologia de Consultoria da União",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1KtRCw2Z5wrEFTqDuhf5bs0hN5-RfVeJK",
@@ -1365,7 +1512,8 @@
       "previewSource": "rendered",
       "title": "Cuidar da Ligação",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1kyTiJtsT9AO8IqLpJnY36ORuBJ7u8Bfv",
@@ -1375,7 +1523,8 @@
       "previewSource": "rendered",
       "title": "Consciência em Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1_sjoblbEUiLNTD7mLzJbtcSTzwYrjsGD",
@@ -1385,7 +1534,8 @@
       "previewSource": "rendered",
       "title": "Motivação",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1LMuFw5knRn8_hHfYctfJBcS4x8sk4BCE",
@@ -1395,7 +1545,8 @@
       "previewSource": "rendered",
       "title": "Regulamento emocional",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1JK419-jt2oD9yHlBf0l6o4mAdNKAVBzU",
@@ -1405,7 +1556,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1IL5nhTCrC-vu89O7GngtejxCH96RA9AO",
@@ -1415,7 +1567,8 @@
       "previewSource": "rendered",
       "title": "O que é o Dementia?",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1aSFMv2tUeXNrIo9zddyvSJFcwyWkppaD",
@@ -1425,7 +1578,8 @@
       "previewSource": "rendered",
       "title": "Inteligência emocional",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "13o14kW_NwgJ1l-CWhoVQf1Vtuis8aTq2",
@@ -1435,7 +1589,8 @@
       "previewSource": "rendered",
       "title": "Aprendizagem social-emocional",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Desenvolvimento, família e educação"
     },
     {
       "id": "1jwjZZkYVgBr-Ilvk9v3Gxvz3j8Ry0c6N",
@@ -1445,7 +1600,8 @@
       "previewSource": "rendered",
       "title": "Consciência em Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "15JGOn0iFdYosiWbTaviES5_VGYo7AHAT",
@@ -1455,7 +1611,8 @@
       "previewSource": "rendered",
       "title": "A psicologia do sono e dos sonhos",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1Pt9S6G2bA86Txe00rUbgKadCwLiebK_f",
@@ -1465,7 +1622,8 @@
       "previewSource": "rendered",
       "title": "Thesis Defense Presentation",
       "translation": "pending",
-      "complete": false
+      "complete": false,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "1nLPs4hB2B1-32Aa_1B-QOZ-vk7LzsaTe",
@@ -1475,7 +1633,8 @@
       "previewSource": "rendered",
       "title": "Influência social",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1nw6qeu_sLOg88O6jIzdes3PRRs8mWsL0",
@@ -1485,7 +1644,8 @@
       "previewSource": "rendered",
       "title": "Perspectivas de comportamento humano",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "12o2P2V-0GDV1_9m7M0Xqbwn7q370NCIZ",
@@ -1495,7 +1655,8 @@
       "previewSource": "rendered",
       "title": "Consciência em Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1hGGIe6AqW5eiN9r-VDv8hajD7j4krRrP",
@@ -1505,7 +1666,8 @@
       "previewSource": "rendered",
       "title": "Projeto de Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1ZG5rRfb096iki1SLqS23EbmN3rpH3E5N",
@@ -1515,7 +1677,8 @@
       "previewSource": "rendered",
       "title": "Cérebro esquerdo e Cérebro direito",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Neurociência e cognição"
     },
     {
       "id": "1XNNK-0Qn0P_AlTKn7zoMIaFbz1jK_YT7",
@@ -1525,7 +1688,8 @@
       "previewSource": "rendered",
       "title": "Respiração Profunda",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1OBgK4reK_cBW4-pi6-OX_3u7BERctU1V",
@@ -1535,7 +1699,8 @@
       "previewSource": "rendered",
       "title": "Todo comportamento conta uma história",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1SkP_RLafYs5a8H8rkFdFuFLFu8S3J6d8",
@@ -1545,7 +1710,8 @@
       "previewSource": "rendered",
       "title": "APRESENTAR TIPOS DE PESSOALIDADE Conheça a si mesmo, conheça os outros",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "13KepLYDpd1qJQ9Tu2G34Mk2UZYGhE3R3",
@@ -1555,7 +1721,8 @@
       "previewSource": "rendered",
       "title": "Desbloquear o mundo do MBTI",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "13OXM6RCoWZcqPbStp02PjlBwXjM5Hr8r",
@@ -1565,7 +1732,8 @@
       "previewSource": "rendered",
       "title": "Sentimentos e emoções",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1JAD0QxOsa_o5pdKVNNkHPo4rxljleRrU",
@@ -1575,7 +1743,8 @@
       "previewSource": "rendered",
       "title": "Encontrar conforto em si mesmo",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "12SW6A1boqknvEe1fijaUPztMU7EY8GMd",
@@ -1585,7 +1754,8 @@
       "previewSource": "rendered",
       "title": "Cuidar de Nossa Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1rIkU7q_XTy6ocrCCFcE_I1lTo6IvJOdR",
@@ -1595,7 +1765,8 @@
       "previewSource": "rendered",
       "title": "Saúde mental para adolescentes na era digital",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1k7HXN_LHyalBD6IDzAO7WZOupSysm_rR",
@@ -1605,7 +1776,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1eT_TxDNIHkfFXpzoiZsOToCiY0RpY5cG",
@@ -1615,7 +1787,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1PjX4HpXFZ1PpxWi_VCHKtyxeRd-eUqda",
@@ -1625,7 +1798,8 @@
       "previewSource": "rendered",
       "title": "Terapia Artística",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Clínica, terapias e avaliação"
     },
     {
       "id": "1_QuXSkgIRsEi4ixGeDHcQUqPDY7VUBzC",
@@ -1635,7 +1809,8 @@
       "previewSource": "rendered",
       "title": "Insights da Psicologia da Marca",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1-swjNKNRMfdMb6R0zSc3I797iI9BgC-O",
@@ -1645,7 +1820,8 @@
       "previewSource": "rendered",
       "title": "Entender a Mente Humana",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1J-2lKVoiDJ1YX4Nyyh7AFudUxkfbu6nV",
@@ -1655,7 +1831,8 @@
       "previewSource": "rendered",
       "title": "Neuromarketing",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Neurociência e cognição"
     },
     {
       "id": "1N8C-fOb9-4EUAgjR4sAiN9qE82pwQqoy",
@@ -1665,7 +1842,8 @@
       "previewSource": "rendered",
       "title": "A psicologia da vida cotidiana",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1uj1yI044sZrcWfyJJ615LMF9z79vOoOF",
@@ -1675,7 +1853,8 @@
       "previewSource": "rendered",
       "title": "The Human Mind",
       "translation": "pending",
-      "complete": false
+      "complete": false,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1bNOflfuAQuPMeCurja7PrLuTBzzyrhRS",
@@ -1685,7 +1864,8 @@
       "previewSource": "rendered",
       "title": "Reconhecendo e gerenciando emoções",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "16_eB0OWBfQX3S4e3BpzpJeige4jW1pOw",
@@ -1695,7 +1875,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1IKVyX73zck5dGpF4gcJ4TvnZzxHniBaX",
@@ -1705,7 +1886,8 @@
       "previewSource": "rendered",
       "title": "A psicologia da motivação",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1p5IseE4ssIZp48Pf_baV4VKPR5jnCHlg",
@@ -1715,7 +1897,8 @@
       "previewSource": "rendered",
       "title": "A importância da saúde mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "18gg-FS5UKQHZuu8SfjnacbJzBj2XSX4K",
@@ -1725,7 +1908,8 @@
       "previewSource": "rendered",
       "title": "Treinamento do Cérebro",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Neurociência e cognição"
     },
     {
       "id": "15c0LQSuxg6KJiLfWojx4hb7LqjgAdRoU",
@@ -1735,7 +1919,8 @@
       "previewSource": "rendered",
       "title": "Bem - estar mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1gtmX_Mo04rEsiX4_qgrhOE7nLRqc32pG",
@@ -1745,7 +1930,8 @@
       "previewSource": "rendered",
       "title": "Manter a Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "114ZoygG6pQhqD0zNNDsDDt-eWwRqeduI",
@@ -1755,7 +1941,8 @@
       "previewSource": "rendered",
       "title": "Compreender o Narcisismo",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1GR0l-ksdCsahYxHMwiquVS9_iqYeQAVd",
@@ -1765,7 +1952,8 @@
       "previewSource": "rendered",
       "title": "Compreender o COMPORTAMENTO DOG",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "13kPyau6PhrO8_CLxTVpzaGrIgC2ng6vF",
@@ -1775,7 +1963,8 @@
       "previewSource": "rendered",
       "title": "Psicologia Infantil",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "177TYkIogUmixDC3w37LRLhq6GPOJWvA3",
@@ -1785,7 +1974,8 @@
       "previewSource": "rendered",
       "title": "A Psicologia da Cor no Marketing",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1L3OB_a47Az0wRy1Ib1ghIFvseqxoAy4C",
@@ -1795,7 +1985,8 @@
       "previewSource": "rendered",
       "title": "Consciência em Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "19hEtTU8q1AFk-8Bo8iMH9V61u3Vkpsce",
@@ -1805,7 +1996,8 @@
       "previewSource": "rendered",
       "title": "Understanding Stress And Finding Calm",
       "translation": "pending",
-      "complete": false
+      "complete": false,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "170RrdSdGGjYJ-3fXzp_AQUgcdyP5Tsx3",
@@ -1815,7 +2007,8 @@
       "previewSource": "rendered",
       "title": "Samurai",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1BbrVMPo3y5w9P5NKMQ8vNgtg2Q5X1YYs",
@@ -1825,7 +2018,8 @@
       "previewSource": "rendered",
       "title": "Autoconsciência",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1UkclvzP8OdR9DJY7jts6-5-zdiSo-bdA",
@@ -1835,7 +2029,8 @@
       "previewSource": "rendered",
       "title": "Tipo de Personalidade",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1tk0Df4tO3YI0lzEzjhxE_j3vRWPTFSY7",
@@ -1845,7 +2040,8 @@
       "previewSource": "rendered",
       "title": "Sentir & Expressão",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "17iODH7yotFbnFQ2EAMDsUH9zay7F4dnd",
@@ -1855,7 +2051,8 @@
       "previewSource": "rendered",
       "title": "Introdução à Psicologia Humana",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "19i1KvzP0p4MahIuPUHk7yfK9GZVOpBQ_",
@@ -1865,7 +2062,8 @@
       "previewSource": "rendered",
       "title": "Questões de Saúde Mental: Consciência, Ação e Defesa",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1E5EoJqdE1lOyipki8_wswyeNh3JX1gth",
@@ -1875,7 +2073,8 @@
       "previewSource": "rendered",
       "title": "Viagem de Análise Psicológica",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1o_WImhPGd2KD6UBJZ_BwwMbiU9fKjfA_",
@@ -1885,7 +2084,8 @@
       "previewSource": "rendered",
       "title": "Encontrar equilíbrio na vida diária",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1LP-fHifaVJUpzJomJJDnkWkv9dAp6Fw9",
@@ -1895,7 +2095,8 @@
       "previewSource": "rendered",
       "title": "A mentalidade de compra",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1xNqqJPYxpHRVHI6hWBXcrb8te8Y0Dhu3",
@@ -1905,7 +2106,8 @@
       "previewSource": "rendered",
       "title": "Como encontrar mais alegria em seu trabalho",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia social, grupos e trabalho"
     },
     {
       "id": "1ilhDJJXWVqt2a8HAXq1T60awpCKCB1SA",
@@ -1915,7 +2117,8 @@
       "previewSource": "rendered",
       "title": "O Impacto das Mídias Sociais na Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1c5QETLBUZtLR8RWxmAxphQ6Amx4-xTDO",
@@ -1925,7 +2128,8 @@
       "previewSource": "rendered",
       "title": "Construir uma mente mais saudável",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde, medicina e qualidade de vida"
     },
     {
       "id": "1PFdOk2cGEu92XWB-AvL3ujrbj4fs9Aob",
@@ -1935,7 +2139,8 @@
       "previewSource": "rendered",
       "title": "Que tipo de inteligente você é?",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1MjcMkwYH7eMvPJ5sumfdIkUE-ZCUTjA6",
@@ -1945,7 +2150,8 @@
       "previewSource": "rendered",
       "title": "O Poder de Podcasting",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1w9Nclxg4QOzs9eLerc4CbAG24z36q9dU",
@@ -1955,7 +2161,8 @@
       "previewSource": "rendered",
       "title": "Considerações finais",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "17JWtmmfy58lJeqz59eLFd7sYT3pFCyxf",
@@ -1965,7 +2172,8 @@
       "previewSource": "rendered",
       "title": "A Psicologia da Tipografia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1Wj3mR7v4xa5fUs0KwXSZFbB2CnZdYUUU",
@@ -1975,7 +2183,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1hWwDfHDv6dNtAuCYPzWlpAUnlIsJ1-ic",
@@ -1985,7 +2194,8 @@
       "previewSource": "rendered",
       "title": "Entender a Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1Kecm8YVK1tNRHzUhwWsGpozeqe08vtnG",
@@ -1995,7 +2205,8 @@
       "previewSource": "rendered",
       "title": "Compreender o Processo de Aconselhamento",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Clínica, terapias e avaliação"
     },
     {
       "id": "1Wxsw9E-DypiVI5Di-X0msH8K4gE7_I8-",
@@ -2005,7 +2216,8 @@
       "previewSource": "rendered",
       "title": "Psicologia por trás do reconhecimento visual da marca Como diferentes funções cerebrais processam e retêm imagens de marca memoráveis",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1QDFKvIuiMQByv4zlopU0uBo9xAxlD5rL",
@@ -2015,7 +2227,8 @@
       "previewSource": "rendered",
       "title": "A importância da saúde mental Uma jornada para a consciência e bem-estar",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1NH-C1NApMJwgah3NHkqVwgq7-nIF4erh",
@@ -2025,7 +2238,8 @@
       "previewSource": "rendered",
       "title": "A importância da saúde mental Uma jornada para a consciência e bem-estar",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1wXKIHa3UTY6Qf0Qi4tbE63BSqONmp9Tg",
@@ -2035,7 +2249,8 @@
       "previewSource": "rendered",
       "title": "& Vazio sobreestimulado",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1aiIyj58_HSb7r-lWSgAxe7UvUkwK5ypU",
@@ -2045,7 +2260,8 @@
       "previewSource": "rendered",
       "title": "Teste Cérebro Esquerdo VS Direito",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Neurociência e cognição"
     },
     {
       "id": "1VspZGndUTZgWX_MUSYat5sGAWSYSJ8D8",
@@ -2055,7 +2271,8 @@
       "previewSource": "rendered",
       "title": "Pesquisa em Psicologia Cognitiva",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1Y380gZQXJr1qQrOfR0GeWJfva8YAQuZe",
@@ -2065,7 +2282,8 @@
       "previewSource": "rendered",
       "title": "O Poder do Otimismo",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1cI5CR-1R524rafUjzzrrniMIvT2qPai6",
@@ -2075,7 +2293,8 @@
       "previewSource": "rendered",
       "title": "A importância da saúde mental na era moderna",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1pdA1YHgWrm1ZUOgZ8-sWpDP9cWI9N-f4",
@@ -2085,7 +2304,8 @@
       "previewSource": "rendered",
       "title": "Cuidar da Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1yhDzy3tLmC9Ij2e_5EZepNvRLqJ88eWS",
@@ -2095,7 +2315,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "19J2yc8UsV5O5BG5iV27EP_077EjUdpir",
@@ -2105,7 +2326,8 @@
       "previewSource": "rendered",
       "title": "CSI da vida real: Ciência da Psicologia Forense - Ano 10",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1iPnbLwq7JlcO67fK02UI1_AIDkxK_mp7",
@@ -2115,7 +2337,8 @@
       "previewSource": "rendered",
       "title": "Os efeitos das mídias sociais na saúde mental dos estudantes",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1_5ndEApR2xjXGY7VjHofr15SnoKozGPO",
@@ -2125,7 +2348,8 @@
       "previewSource": "rendered",
       "title": "Defesa da Tese",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "16_7ZNhvrUymAb5W9yiMOuFa_Jc8Rh72E",
@@ -2135,7 +2359,8 @@
       "previewSource": "rendered",
       "title": "Identificando minhas emoções sel apresentação",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1x8Fv6-k87UscVQuDaNeB2vUmyofJlSKc",
@@ -2145,7 +2370,8 @@
       "previewSource": "rendered",
       "title": "Condicionamento clássico",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1_M-4aqsPJ7-s-mYQwtV_D3VN2c6DCCh_",
@@ -2155,7 +2381,8 @@
       "previewSource": "rendered",
       "title": "Tudo Sobre a demência",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1AQhsJ2oaxj4iXQ6ngr3IvmdUg92t9tEG",
@@ -2165,7 +2392,8 @@
       "previewSource": "rendered",
       "title": "Fadiga Mental : Causas de Falha",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1FQrVr5TxcWdjKFhQLZJB0K_841VzifLK",
@@ -2175,7 +2403,8 @@
       "previewSource": "rendered",
       "title": "Apresentação do SEL DE GESTÃO EMOCIONAL",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1ljoIl2zTTPYoej7iNYIgQlE__Ug2awHP",
@@ -2185,7 +2414,8 @@
       "previewSource": "rendered",
       "title": "Enraizados juntos na cura",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "10MrcInNU5vwFrqj7m_Kf8KrkJveoUDdM",
@@ -2195,7 +2425,8 @@
       "previewSource": "rendered",
       "title": "Linguística",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "10bb87AVEuFp-HPNuddutIDYDjxvBUlEJ",
@@ -2205,7 +2436,8 @@
       "previewSource": "rendered",
       "title": "Sentindo - o Fora",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1qdX2iHI8vEC1wDdpZNcFWfd2XYfmUgGT",
@@ -2215,7 +2447,8 @@
       "previewSource": "rendered",
       "title": "Consciência em Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1e8gJ9X3NcsyZtVB-clIXVsfbzhfzC9Zk",
@@ -2225,7 +2458,8 @@
       "previewSource": "rendered",
       "title": "Understanding Post-Traumatic Stress Disorder",
       "translation": "pending",
-      "complete": false
+      "complete": false,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1itORw1aax7h5njoAnWMyPLLSpbwRtE-1",
@@ -2235,7 +2469,8 @@
       "previewSource": "rendered",
       "title": "Ajudar seu filho a dormir em paz",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Desenvolvimento, família e educação"
     },
     {
       "id": "1gZgi9tLVEGJDRmqIGC8sxVNugiFaPBDr",
@@ -2245,7 +2480,8 @@
       "previewSource": "rendered",
       "title": "A importância da inteligência emocional no cotidiano",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "15amNUdW2VFHPK9ZcXYIunheKOqtTyhm8",
@@ -2255,7 +2491,8 @@
       "previewSource": "rendered",
       "title": "Artistas usam cores para transmitir suas emoções! Cada matiz expressa um sentimento, humor e conceito distintos dentro de sua obra de arte",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "17JVocma03Zacmdmh40UNm5nRWWFV7Pnh",
@@ -2265,7 +2502,8 @@
       "previewSource": "rendered",
       "title": "Apresentação por: Estelle Darcy O papel do exercício no reforço da saúde mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1FTl1TkmLrVD6Y8-6OlyhARQ2xwBl5XIM",
@@ -2275,7 +2513,8 @@
       "previewSource": "rendered",
       "title": "A Ciência do Eu",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1rxAj36Yu96q286SPwMtG9QVPlM3tzeOR",
@@ -2285,7 +2524,8 @@
       "previewSource": "rendered",
       "title": "Falar sobre a Consciência em Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1NFR3CO4PcL6VY2j4gt_AWo3lEJHKrElG",
@@ -2295,7 +2535,8 @@
       "previewSource": "rendered",
       "title": "A psicologia da tomada de decisão em negócios",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1lmpxLC9jGDlitkLY1z9wDKcuSql77ij1",
@@ -2305,7 +2546,8 @@
       "previewSource": "rendered",
       "title": "Mente saudável, vida saudável",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde, medicina e qualidade de vida"
     },
     {
       "id": "1CbOKpVtvPFsjYbnZ7CemRLv_3PXjhUWd",
@@ -2315,7 +2557,8 @@
       "previewSource": "rendered",
       "title": "Entender a Mente Humana",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1IZFKFUQ_WrLUy_7qTFTDpR1X5IUnaOMN",
@@ -2325,7 +2568,8 @@
       "previewSource": "rendered",
       "title": "Apresentação da defesa da tese",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "1nU9A-ka55rOAndWSrk34CrcKClXKt2PC",
@@ -2335,7 +2579,8 @@
       "previewSource": "rendered",
       "title": "ESTRATÉGIA DE CALMING 5-4-3-2-1 Técnica de Aterragem",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1KJDWXcnVV7gNG4MXRM-XvHqKBlZa43bw",
@@ -2345,7 +2590,8 @@
       "previewSource": "rendered",
       "title": "T no consumo ypografia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1gxSyJ7Gug-pDZdNUeUfdNgepOF-9AZI-",
@@ -2355,7 +2601,8 @@
       "previewSource": "rendered",
       "title": "Defesa da Tese",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "1XDViiobDvqzb9gzNVFc8UAkGf5fgb8I0",
@@ -2365,7 +2612,8 @@
       "previewSource": "rendered",
       "title": "Introdução a Transtornos de Ansiedade",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1jThUxc6yUYO2G5CV0ohNz8djMLISwqvG",
@@ -2375,7 +2623,8 @@
       "previewSource": "rendered",
       "title": "Começando o Caminho Para o Bem-Estar",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "15GT1uTTmN19wPBoOVYPOpVt73BiaVBIO",
@@ -2385,7 +2634,8 @@
       "previewSource": "rendered",
       "title": "Mente de crescimento vs mentalidade fixa",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1Khw8vom14rDZ4_JrLFUwplfW5pWPM0zF",
@@ -2395,7 +2645,8 @@
       "previewSource": "rendered",
       "title": "Questões de Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1XzaChKzfw4kd4ydZxVLuVCSyzhbpnoTO",
@@ -2405,7 +2656,8 @@
       "previewSource": "rendered",
       "title": "Neuromarketing: A Ciência do Comportamento do Consumidor",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia social, grupos e trabalho"
     },
     {
       "id": "1zqs2Cgg9I3Sz5zJ8e16cHcOQAbS9PpzC",
@@ -2415,7 +2667,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1fiYxXuOE6Hn4WVxSF1SaD0agRuhSEjG1",
@@ -2425,7 +2678,8 @@
       "previewSource": "rendered",
       "title": "Assuntos Mentais",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1tuqxsvs9NsjQJgMflVFz-A7wM5hrWSlT",
@@ -2435,7 +2689,8 @@
       "previewSource": "rendered",
       "title": "Entender o Comportamento Humano",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "11TBIVV1tDw3PiKaNoShoMvVJyHuv0ijr",
@@ -2445,7 +2700,8 @@
       "previewSource": "rendered",
       "title": "A Importância da Consciência em Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1DPZmbs74h4IZR7tCjFfB9QVlVZS-fHCC",
@@ -2455,7 +2711,8 @@
       "previewSource": "rendered",
       "title": "Compreender o Narcisismo Um mergulho profundo em tipos e traços",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "12uC3PSEMlbODlKAuFNrNk-CZsc_maOGN",
@@ -2465,7 +2722,8 @@
       "previewSource": "drive",
       "title": "Priorize a Saúde Mental no Local de Trabalho",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "15QDdIQRdUqTXSKxyKFwdv1V_AfMaEip-",
@@ -2475,7 +2733,8 @@
       "previewSource": "rendered",
       "title": "Assuntos Mentais",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1DGA8mHlT67g5rOFWHCq9efvV3iasGNcR",
@@ -2485,7 +2744,8 @@
       "previewSource": "rendered",
       "title": "Entender a Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1MvA_EULqJfMuWT0lkc6sOgoRDI-V4WlD",
@@ -2495,7 +2755,8 @@
       "previewSource": "rendered",
       "title": "A importância da saúde mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "14HyBklqsUTK1zb3Jk1MZtwwrU1dJJV0J",
@@ -2505,7 +2766,8 @@
       "previewSource": "rendered",
       "title": "Consciência em Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1gAx6n6rMbrd807_Lq_El6NGC1wTVeZ-j",
@@ -2515,7 +2777,8 @@
       "previewSource": "rendered",
       "title": "Psicologia dos Desnotados",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1vmNz7DWYVgy9CqmzDOG8l0oOsYulFFX-",
@@ -2525,7 +2788,8 @@
       "previewSource": "rendered",
       "title": "A psicologia da motivação",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1DJQn8dXErFCo-hb7wFOTem7ZDU9hLGHV",
@@ -2535,7 +2799,8 @@
       "previewSource": "rendered",
       "title": "Ciência comportamental e unidade humana A psicologia da motivação",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1IG_RrR4_yrQ7nnoBVirAr_GNRaYspXzT",
@@ -2545,7 +2810,8 @@
       "previewSource": "rendered",
       "title": "Estúdio Shodwe Compreendendo Emoções",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1EslUzAp8qN4D9sd8QaZr6juRoJz1Lagy",
@@ -2555,7 +2821,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1DlIH5EAptJvAxRQaLeVJAt_JKCX77KLS",
@@ -2565,7 +2832,8 @@
       "previewSource": "rendered",
       "title": "A importância da saúde mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "11RzKhf4Q1bMCQXum0MGZiCzw4Z0QrfDY",
@@ -2575,7 +2843,8 @@
       "previewSource": "rendered",
       "title": "A psicologia da liderança: motivando sua equipe",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1DMeceEBHcGNfH0hroFYq43w4drE4sXSg",
@@ -2585,7 +2854,8 @@
       "previewSource": "rendered",
       "title": "O poder do noivado",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "10fYPWm2DzsvFjDtID0mEU3YJH2fKApmE",
@@ -2595,7 +2865,8 @@
       "previewSource": "rendered",
       "title": "Compreender as Emoções",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1GdkbBnoY5WHJJ1B64bAP5qWWk8d1SxlD",
@@ -2605,7 +2876,8 @@
       "previewSource": "rendered",
       "title": "Compreender a Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1L_PYN-rg6buTCbBQizOnU2LyGYmRlpXO",
@@ -2615,7 +2887,8 @@
       "previewSource": "rendered",
       "title": "Navegando pela Paisagem Interna",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1o8rNW6lx_Ua8jZSum3Z2_s4KmhwryATk",
@@ -2625,7 +2898,8 @@
       "previewSource": "rendered",
       "title": "A Psicologia da Produtividade Entendendo como nosso meio ambiente e hábitos moldam o modo como trabalhamos",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1ozUKAbdtqOY4vt5QEzzO3cN4GUJEX2Fe",
@@ -2635,7 +2909,8 @@
       "previewSource": "rendered",
       "title": "Entender a Saúde Mental Uma Viagem Para Conscientização, Cuidado e Cura",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1D7dlaUJ5vZytqvOdVrie_Jt4B1sxEq3X",
@@ -2645,7 +2920,8 @@
       "previewSource": "rendered",
       "title": "Citando Fontes 101: Por Que Importa",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1Ca_5vEU58HVehD0bdvPhMlbEz3mpVi5I",
@@ -2655,7 +2931,8 @@
       "previewSource": "rendered",
       "title": "Tipos de Personalidade",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1MPOIohM2yDIDzrTfGmlhXJUraXIssU6B",
@@ -2665,7 +2942,8 @@
       "previewSource": "rendered",
       "title": "Regulamento emocional",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "12Qhi6gYQTcY4osS9_n66TM3YHtTN6Alu",
@@ -2675,7 +2953,8 @@
       "previewSource": "rendered",
       "title": "Consciência em Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1mqPgU33QoxatkPJ4W0xqh4CnmRM7igzp",
@@ -2685,7 +2964,8 @@
       "previewSource": "rendered",
       "title": "Perturbações da ansiedade",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1380NYzxUHl2D288e33c9lT0MWD4DW9Vv",
@@ -2695,7 +2975,8 @@
       "previewSource": "rendered",
       "title": "Psicologia do Conforto Térmico Percepção humana e resposta cognitiva na arquitetura moderna",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1U-SPJWns73eD-8cXQkunNMZI29c7ZHor",
@@ -2705,7 +2986,8 @@
       "previewSource": "rendered",
       "title": "A Ciência por trás da Procrastinação",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1KX0Oh1hoi05bo9fBLwp1FFnERuU8OjeI",
@@ -2715,7 +2997,8 @@
       "previewSource": "rendered",
       "title": "Cuidar de Nossa Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1l2SmGe0JhmCWgUor3hQvtgOuSXox3b3S",
@@ -2725,7 +3008,8 @@
       "previewSource": "rendered",
       "title": "O Impacto das Mídias Sociais na Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1vHUlmxeBz_ozF9v5Sc0BTisWRD4OpLCc",
@@ -2735,7 +3019,8 @@
       "previewSource": "rendered",
       "title": "Apresentação do Auto Amor A Ciência do Eu",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1mrUbLvcLkXXXLurW3HbSrF_YklCii9Va",
@@ -2745,7 +3030,8 @@
       "previewSource": "rendered",
       "title": "Defesa da Tese",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "1g8n-2qXJXpWnoRQB3aKsr5vAZkHDNxK2",
@@ -2755,7 +3041,8 @@
       "previewSource": "drive",
       "title": "Bem-estar Remoto Um guia para o autocuidado no local de trabalho no novo \"novo normal\"",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1eJqq8hcR9uYTHlGv_z7WD-Ymsjq7fCBY",
@@ -2765,7 +3052,8 @@
       "previewSource": "rendered",
       "title": "DESENVOLVIMENTO DA ESPANHA DE VIDA Do Pré-Natal ao Idoso",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Desenvolvimento, família e educação"
     },
     {
       "id": "1UOckd2B5g2F0O-jmL2-JBS_G06LFJORQ",
@@ -2775,7 +3063,8 @@
       "previewSource": "rendered",
       "title": "Funções, Desafios e Soluções de SAÚDE MENTAL",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1JZDXlk6n_MhSjwryonV3YKqAEB3L3YID",
@@ -2785,7 +3074,8 @@
       "previewSource": "rendered",
       "title": "Apresentação da defesa da tese",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "10Xf6Tr3hQmZvXLGL46x9tfMJydLfxGRy",
@@ -2795,7 +3085,8 @@
       "previewSource": "rendered",
       "title": "Consciência em Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1uNadkplJkw-e22wIqVOKHFP5xXzyvQ6r",
@@ -2805,7 +3096,8 @@
       "previewSource": "rendered",
       "title": "Compreender o Narcisismo",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1ZPwAtn7F5cOdFPh7z1DefG0v7bky2x8W",
@@ -2815,7 +3107,8 @@
       "previewSource": "rendered",
       "title": "COMO manusear a ansiedade no trabalho",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1UjGO94jjOGKYtZtdNwORTP3x21Tb2Fq1",
@@ -2825,7 +3118,8 @@
       "previewSource": "rendered",
       "title": "Consciência em Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1GdH6PIroOAeioEpIR4zb_Sod7wmPm2c-",
@@ -2835,7 +3129,8 @@
       "previewSource": "rendered",
       "title": "Psicologia das Decisões de Negócios",
       "translation": "verified",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia social, grupos e trabalho"
     },
     {
       "id": "10rzYqBQHslX_Hm5rMShkDNFT1jYdpHDN",
@@ -2845,7 +3140,8 @@
       "previewSource": "rendered",
       "title": "A Psicologia da Sustentabilidade",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1Ty3lwtFtij88i9wj27w3fsiF_WgwrF8I",
@@ -2855,7 +3151,8 @@
       "previewSource": "drive",
       "title": "Professora Marcela Amaral INTRODUÇÃO À PSICOLOGIA História e Principais Abordagens",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1zOuIDvFQaeHA9nrxDerMUFJxusHHbZzU",
@@ -2865,7 +3162,8 @@
       "previewSource": "rendered",
       "title": "Trabalho de psicologia",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia social, grupos e trabalho"
     },
     {
       "id": "1yPmu_bebvyKN_48BI3M9WG6wtlPaFkBM",
@@ -2875,7 +3173,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1Q22_-YwmR6IFHFTPIM7ydLwzWbwiK6Gw",
@@ -2885,7 +3184,8 @@
       "previewSource": "rendered",
       "title": "Avaliação psicológica",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Clínica, terapias e avaliação"
     },
     {
       "id": "1lnLwFZYHr0O1bvRW108XZn3Na1euJZwG",
@@ -2895,7 +3195,8 @@
       "previewSource": "rendered",
       "title": "Terapia Cognitivo-Comportamental: Um Guia Prático",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Clínica, terapias e avaliação"
     },
     {
       "id": "1ZmkWV_5la2A9tc3K-y7eK57yfBp6b9cj",
@@ -2905,7 +3206,8 @@
       "previewSource": "rendered",
       "title": "Consciência em Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1-VPma7C0EJVU4PBwPJJ3g3hov27iKkeQ",
@@ -2915,7 +3217,8 @@
       "previewSource": "rendered",
       "title": "Personalidade da Individualidade",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1n6KJDSOO2zkJX0NBDALTt1Rnc2C3NAir",
@@ -2925,7 +3228,8 @@
       "previewSource": "drive",
       "title": "Os benefícios importantes da psicologia no crescimento",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1cSsONpgnSooGpjWe9oPLjLgdGk8mQccn",
@@ -2935,7 +3239,8 @@
       "previewSource": "rendered",
       "title": "Apresentação do Projeto Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1P5MwQeVruwz-6__o2jLmg_PWqihdr1uV",
@@ -2945,7 +3250,8 @@
       "previewSource": "rendered",
       "title": "Psicologia e Auto-melhoramento",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1qToDypKTaxTx_rFxhhC-WAh7vHPb21Rc",
@@ -2955,7 +3261,8 @@
       "previewSource": "drive",
       "title": "Inteligência emocional",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1jc8RU1_Ifx-A7OLhFlsglHFH93QJR-_w",
@@ -2965,7 +3272,8 @@
       "previewSource": "rendered",
       "title": "O Cérebro Humano",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Neurociência e cognição"
     },
     {
       "id": "1eR2OZoW5R6jQLx3ITlKg9x2YXtuQyPKR",
@@ -2975,7 +3283,8 @@
       "previewSource": "rendered",
       "title": "Entender a Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1qHlTVfMQsrjE9OgGrQAsX_GEwoVpIl2J",
@@ -2985,7 +3294,8 @@
       "previewSource": "rendered",
       "title": "Saúde mental",
       "translation": "pending",
-      "complete": false
+      "complete": false,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1YgyrhW1Du5ozhJtedxJO7EB0uZKg8ueO",
@@ -2995,7 +3305,8 @@
       "previewSource": "rendered",
       "title": "Introdução",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1ZrTyz4IaHbp8IFbzGCyC2RpaGz09b9yK",
@@ -3005,7 +3316,8 @@
       "previewSource": "rendered",
       "title": "Conhecendo os NEURO TRANS MISSORES",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Neurociência e cognição"
     },
     {
       "id": "1x_ovYcHptHqKrFN8tcT01pkA-zkEJq4a",
@@ -3015,7 +3327,8 @@
       "previewSource": "rendered",
       "title": "O Poder da Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1Vv8_GG_NyhgSg6dHn4HwSotJ3D-9733U",
@@ -3025,7 +3338,8 @@
       "previewSource": "drive",
       "title": "Trabalho de Conclusão do Curso O impacto do uso das redes sociais na autoestima de jovens adultos",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia social, grupos e trabalho"
     },
     {
       "id": "1VYnD57vcCHeWwmBPTFv_UQsjZOajfx5n",
@@ -3035,7 +3349,8 @@
       "previewSource": "rendered",
       "title": "Os benefícios importantes da psicologia no crescimento",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1GRr8BhyJf7e47dWAPkMYkRitRu4Zht36",
@@ -3045,7 +3360,8 @@
       "previewSource": "rendered",
       "title": "Medo do julgamento",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1oqcYWLMpcOG1-HtJApJ9to3wNGfxo7P3",
@@ -3055,7 +3371,8 @@
       "previewSource": "rendered",
       "title": "Apresentação",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1ElFhlSA-LkYP8Wm2_ki-l0XfsmZDh5xP",
@@ -3065,7 +3382,8 @@
       "previewSource": "drive",
       "title": "A importância da inteligência emocional",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1RvjPoKapqkgaGSpk4_ZiKPrjgl-1LYAg",
@@ -3075,7 +3393,8 @@
       "previewSource": "rendered",
       "title": "Aba",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1eevzKDUyjUG79YAZ1PUzCgwtBlW4GJsI",
@@ -3085,7 +3404,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1fagWNyhAG799dO91hF4QI4RnHql_oHtN",
@@ -3095,7 +3415,8 @@
       "previewSource": "drive",
       "title": "PSICOLOGIA E Desenvolvimento Infantil",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1xLdhrOsZYbYupDGHlDTfMPmAbjNgrgmE",
@@ -3105,7 +3426,8 @@
       "previewSource": "rendered",
       "title": "Trabalho de psicologia",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia social, grupos e trabalho"
     },
     {
       "id": "1yPCS_eiSSyj1Aa4QubXcdQI8vTWZSicA",
@@ -3115,7 +3437,8 @@
       "previewSource": "rendered",
       "title": "Psicologia infantil",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1r0C2DIS0jBFq6l1mtOhI4VHmHnBF_YLD",
@@ -3125,7 +3448,8 @@
       "previewSource": "rendered",
       "title": "Roda de conversa SAÚDE MENTAL NA VIDA REAL",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1Orje4kXMrVFF4xuV9kPuBsMwkH0kkwVU",
@@ -3135,7 +3459,8 @@
       "previewSource": "rendered",
       "title": "O que eu estou sentindo?",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1pNFB4v5Wx7gI9UiELuDKvUC0f4ug9Lpb",
@@ -3145,7 +3470,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1JwHrbrB9COs3MxVYm5y7UejsoZI6BR-I",
@@ -3155,7 +3481,8 @@
       "previewSource": "rendered",
       "title": "Psicologia O Papel da Psicologia no Crescimento",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1M3ya_I2MtpL5tGNcGorI_fATqa8PUxcW",
@@ -3165,7 +3492,8 @@
       "previewSource": "rendered",
       "title": "Entender a saúde mental num mundo moderno",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1kt1aZx6OcQSWXt6vdeO6u62O9EPtGnN_",
@@ -3175,7 +3503,8 @@
       "previewSource": "rendered",
       "title": "Defesa da Tese",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "14R_Ymg55q0aKACLFwKrlcF-3ceNA-hz9",
@@ -3185,7 +3514,8 @@
       "previewSource": "rendered",
       "title": "Neuro Marketing",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Neurociência e cognição"
     },
     {
       "id": "1qcEZ4HiHSEL1v_WciLtDVwxbJ7omB8j-",
@@ -3195,7 +3525,8 @@
       "previewSource": "rendered",
       "title": "Trabalho de conclusão curso de psicologia",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia social, grupos e trabalho"
     },
     {
       "id": "1adMxmwrYMhN1TKAp-Ar2ZIhWLU0G2Rir",
@@ -3205,7 +3536,8 @@
       "previewSource": "rendered",
       "title": "Congresso De Neurociências",
       "translation": "pending",
-      "complete": false
+      "complete": false,
+      "category": "Neurociência e cognição"
     },
     {
       "id": "1i5q8XxFpz9JlWJ_KRnXYmmOKuHlqTBWI",
@@ -3215,7 +3547,8 @@
       "previewSource": "rendered",
       "title": "Compreender Transtornos Mentais",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1IpEcUU5hQvQZtdYaSDo9QA7WdOFsZTzS",
@@ -3225,7 +3558,8 @@
       "previewSource": "rendered",
       "title": "Apresentação De Tcc",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "1pSCDZFlo0vcb5B7sstbLevNHTjmHPbqR",
@@ -3235,7 +3569,8 @@
       "previewSource": "rendered",
       "title": "Neuro Psico Logia",
       "translation": "pending",
-      "complete": false
+      "complete": false,
+      "category": "Neurociência e cognição"
     },
     {
       "id": "1xxx8QldBFfuSq0_lLg0iqJEgOmH4g-RA",
@@ -3245,7 +3580,8 @@
       "previewSource": "rendered",
       "title": "Controle emocional",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1-5oHaQna_N6HmJPgisDqe6XRL7BV2x5x",
@@ -3255,7 +3591,8 @@
       "previewSource": "rendered",
       "title": "Psicologia Social",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia social, grupos e trabalho"
     },
     {
       "id": "1aGSzcMR4dc_Bn8LtKwIYoxcDKKbA_mN1",
@@ -3265,7 +3602,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1A7gXxFMWbFvoFK2lMBwHYKiIDQ79lnVc",
@@ -3275,7 +3613,8 @@
       "previewSource": "rendered",
       "title": "Inteligência emocional",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1cGzdM1MIyEyrd7JhSxJ53uLABybxvCUp",
@@ -3285,7 +3624,8 @@
       "previewSource": "rendered",
       "title": "Burnout",
       "translation": "pending",
-      "complete": false
+      "complete": false,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1x9h1n_9nD18MmIrK9YaRv-niOKFmH_LK",
@@ -3295,7 +3635,8 @@
       "previewSource": "rendered",
       "title": "Curso de Psicologia",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1oaxLEXJhUuMREwzrChLRuwOstoa7owmq",
@@ -3305,7 +3646,8 @@
       "previewSource": "rendered",
       "title": "HISTÓRIA DA Psychology",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1PWVytwjX7g3Az3eMtuizJFUjfEZtp_M3",
@@ -3315,7 +3657,8 @@
       "previewSource": "rendered",
       "title": "Janeiro Branco",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1NX7Pome38KrqfYp1vUYgb-WYoc2ppJK7",
@@ -3325,7 +3668,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental Adolescência",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1ogpcb6lCLiWDNXhqfrUMphLDqPqd2fuX",
@@ -3335,7 +3679,8 @@
       "previewSource": "rendered",
       "title": "Guia de Boas-Vindas da sua terapia",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Clínica, terapias e avaliação"
     },
     {
       "id": "1L-A-qcFCL9M9t6ebMh_J5HHGMpcbGJYK",
@@ -3345,7 +3690,8 @@
       "previewSource": "rendered",
       "title": "De si",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1VjSsxRmhqPBnEAgPkZkpI0Yrde1wtkYA",
@@ -3355,7 +3701,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1Cl2d4YwRAKdn9lOkQkp98QdmmQ4vpLog",
@@ -3365,7 +3712,8 @@
       "previewSource": "rendered",
       "title": "Apresentação de tcc",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "1HVDjR_h_NckzeFp1RExGKwe6TUYDtRob",
@@ -3375,7 +3723,8 @@
       "previewSource": "rendered",
       "title": "ANSIEDADE no vestibular",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1RHlF40aaqDLCxTi_zR4KUt3LBmuHjCGa",
@@ -3385,7 +3734,8 @@
       "previewSource": "rendered",
       "title": "Proposta de avaliação de risco PSICOSSOCIAL",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1Utu9NWU-Y6VWskRv9tzQyUiyOPyjH_Zx",
@@ -3395,7 +3745,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1XKVElgBdxk5EAVvjYV-Z01N-LgNyFLDR",
@@ -3405,7 +3756,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1QCvPlbqJP1BogOv6MKAHjUU1zfiaJBHg",
@@ -3415,7 +3767,8 @@
       "previewSource": "rendered",
       "title": "Os benefícios importantes da psicologia no crescimento",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1xJ082iYUOA2WcvPcn08Kp5SObY3jbZ1H",
@@ -3425,7 +3778,8 @@
       "previewSource": "rendered",
       "title": "Emoções e SAÚDE MENTAL",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1quuTsRVi2ZqnLlBPiDz1usNLi7kV5m2P",
@@ -3435,7 +3789,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1MsnCFHKtOwPM7qggeGpYnvFGK4UaAjk8",
@@ -3445,7 +3800,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1NzZz2gx7felSzFIiM4c3d-KaGvAa02hO",
@@ -3455,7 +3811,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1hp9haqiMW7LTvI7tWfx-_-All_MwMMIR",
@@ -3465,7 +3822,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1YClHrqaGMjijIBVoa_FU0pf1h4Y_Zh-7",
@@ -3475,7 +3833,8 @@
       "previewSource": "rendered",
       "title": "Conheça os nossos serviços",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1uWOg-GWkwfK3-RN_ZlF_WM9nWmMWlCfs",
@@ -3485,7 +3844,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1Uubknu59oM6PwZgbszwzLINCHLi5bfGX",
@@ -3495,7 +3855,8 @@
       "previewSource": "rendered",
       "title": "Saúde Mental Sensibilização E Bem-Estar",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1zEQaAgoldjXEXtKC90I2cEDS4UQjwgA4",
@@ -3505,7 +3866,8 @@
       "previewSource": "rendered",
       "title": "Trabalho De Neurociências",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Neurociência e cognição"
     },
     {
       "id": "1VTLA9JRlP2sAeZ6wIDWeqmQJF6dC79Fh",
@@ -3515,7 +3877,8 @@
       "previewSource": "rendered",
       "title": "COMPORTADOR Decodificação do Comportamento Humano",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1eyI6DO37KpaxQ6x0bmVK-RkgY1_28gW5",
@@ -3525,7 +3888,8 @@
       "previewSource": "drive",
       "title": "Projeto de Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "13YJI0lJBQF6uRssA3_tlXrXFeNoXRt4M",
@@ -3535,7 +3899,8 @@
       "previewSource": "rendered",
       "title": "Consciência em Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1rX1IwVtC6w8itLEg18twSiNW8BdP_ipi",
@@ -3545,7 +3910,8 @@
       "previewSource": "rendered",
       "title": "Psicologia do Projeto",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1fyynm6Pzspv61yNtHL_NbaQOzgK--Hs-",
@@ -3555,7 +3921,8 @@
       "previewSource": "rendered",
       "title": "Psicologia Infantil",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1GmWyhVqGMoCCLAj4PASv-4W7Z8hRWLUP",
@@ -3565,7 +3932,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1ySmuK8quokren1OLsymlu2XykENjFxCb",
@@ -3575,7 +3943,8 @@
       "previewSource": "rendered",
       "title": "Regulamento emocional",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1_GcU_O-E3HpnkggPzLHNvG1iwiC2fIQ5",
@@ -3585,7 +3954,8 @@
       "previewSource": "rendered",
       "title": "Saúde mental e trabalho",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "14PMZMcczrtgj00jd5bDgwVeA4o6Ju1NF",
@@ -3595,7 +3965,8 @@
       "previewSource": "rendered",
       "title": "Compreender os Transtornos da Ansiedade",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1qbdE5pHAeFHRTcYraZvjvtfK29aKZ52a",
@@ -3605,7 +3976,8 @@
       "previewSource": "rendered",
       "title": "O Universo Da Meditação",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1IhQgnHbyDGZhlU6gOvQ95T6jMd4cUJp4",
@@ -3615,7 +3987,8 @@
       "previewSource": "drive",
       "title": "Por que fazemos o que fazemos",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1T5HrSyo_bqihn2f13GBegaOxbXv_BY8r",
@@ -3625,7 +3998,8 @@
       "previewSource": "rendered",
       "title": "Terapia online",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Clínica, terapias e avaliação"
     },
     {
       "id": "1v60i49WX0rH2b8CqLuzxYxYk64dMwdhV",
@@ -3635,7 +4009,8 @@
       "previewSource": "rendered",
       "title": "Trabalho de conclusão de curso psicologia",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia social, grupos e trabalho"
     },
     {
       "id": "14IIrgrxbItaHky5-vPfYRFxePcVTYfGJ",
@@ -3645,7 +4020,8 @@
       "previewSource": "rendered",
       "title": "Psicologia Social",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia social, grupos e trabalho"
     },
     {
       "id": "1UU0rbXmXyoq0bawUW6S99nKL0FTMrh5X",
@@ -3655,7 +4031,8 @@
       "previewSource": "rendered",
       "title": "Apresentação do Projeto PSICOLOGIA",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "12IRlr6056NnCyQlg6-y_4yCgyS6p2xJl",
@@ -3665,7 +4042,8 @@
       "previewSource": "rendered",
       "title": "Defesa da Tese",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "1c7_2msEzQdwZw6UsNQdqXLJBR1zlOi_D",
@@ -3675,7 +4053,8 @@
       "previewSource": "rendered",
       "title": "Saúde mental",
       "translation": "pending",
-      "complete": false
+      "complete": false,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1d_g1PjUcxfK2aYXEEgZ5lsrpqRNqiywq",
@@ -3685,7 +4064,8 @@
       "previewSource": "rendered",
       "title": "Defesa de Tese",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "1DE9906lJPhHIkiBcaApQJehlQzk2Dte1",
@@ -3695,7 +4075,8 @@
       "previewSource": "rendered",
       "title": "Defesa de Tese",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Pesquisa, TCC e seminários"
     },
     {
       "id": "1DPm247zHmZ0TAoEDubfhQxvDTnZx7b8_",
@@ -3705,7 +4086,8 @@
       "previewSource": "rendered",
       "title": "Cerebrum",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Neurociência e cognição"
     },
     {
       "id": "1LhKvlPx6h8VhLMqVhvd06e-YQSFWgwrK",
@@ -3715,7 +4097,8 @@
       "previewSource": "rendered",
       "title": "A Psicologia da T ipografia",
       "translation": "pending",
-      "complete": false
+      "complete": false,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1E3E43UMJaEH2THWWn6f_8y_AuTl-rkFi",
@@ -3725,7 +4108,8 @@
       "previewSource": "rendered",
       "title": "Compreender a mente desencadeando o potencial humano através da ciência",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "1x2xmzX9ADjQ46EAjED6BucAE6UlE2QsE",
@@ -3735,7 +4119,8 @@
       "previewSource": "rendered",
       "title": "Lucy HardingSente a emoção humana",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "13Y4d8D8qmh6Pp2sCd6MfTfNqtpTueGGD",
@@ -3745,7 +4130,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "pending",
-      "complete": false
+      "complete": false,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1kY1ZAPJF2sBsea7wfWRUzxb5h9owSv3d",
@@ -3755,7 +4141,8 @@
       "previewSource": "drive",
       "title": "Perturbação da ansiedade",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1z17IxDgrUTRx9dNU-b8xO__J0BPo8SmN",
@@ -3765,7 +4152,8 @@
       "previewSource": "rendered",
       "title": "Psicologia aplicada: Ferramentas para a vida cotidiana",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1H-UJbAm9kgYzUpDjibIr-dxX47cQpPKr",
@@ -3775,7 +4163,8 @@
       "previewSource": "rendered",
       "title": "Compreender o mundo das crianças Psicologia infantil",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1APGKvgm8Q7DjB29SDjG2RozRibFbXDn1",
@@ -3785,7 +4174,8 @@
       "previewSource": "rendered",
       "title": "Apresentação de TCC O impacto das redes sociais na saúde mental de estudantes universitários",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia social, grupos e trabalho"
     },
     {
       "id": "15slwjBDYn0xpLyw88vo6SK-cuFtmyO60",
@@ -3795,7 +4185,8 @@
       "previewSource": "rendered",
       "title": "Projeto de Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1DfnO4kxOGjbnJjf0FbMXIDgY7w4Tz_wq",
@@ -3805,7 +4196,8 @@
       "previewSource": "rendered",
       "title": "Libertar - se",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Projetos e modelos versáteis"
     },
     {
       "id": "10dl7-DN5mVPYclM79zLbUMxcOyF4e_cw",
@@ -3815,7 +4207,8 @@
       "previewSource": "rendered",
       "title": "FAÇA PARTE DA NOSSA cooperativa de saúde",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde, medicina e qualidade de vida"
     },
     {
       "id": "1SiuM26rezIKKqv85vpGNuYlS-HwK9jDc",
@@ -3825,7 +4218,8 @@
       "previewSource": "rendered",
       "title": "Consciência em Saúde Mental",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Saúde mental e bem-estar"
     },
     {
       "id": "1JnkaCVFVFx4vZQNDBcXIs15phEtv50qM",
@@ -3835,7 +4229,8 @@
       "previewSource": "rendered",
       "title": "Psicologia",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1uHM_ctrI4UVvH0gFvDRZpx8z0fM2ntNv",
@@ -3845,7 +4240,8 @@
       "previewSource": "rendered",
       "title": "Sobre a Psicologia Controle Sua Mente",
       "translation": "automatic-pt",
-      "complete": true
+      "complete": true,
+      "category": "Psicologia geral e comportamento"
     },
     {
       "id": "1l5jwfW9jCHfZyto2tnXSc02qoocTSrNu",
@@ -3855,7 +4251,8 @@
       "previewSource": "drive",
       "title": "Tdah Na Psicologia",
       "translation": "original-pt",
-      "complete": true
+      "complete": true,
+      "category": "Desenvolvimento, família e educação"
     }
   ]
 }
