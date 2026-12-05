@@ -627,7 +627,7 @@ function frame(){
 }
 function press(direction,at){
  if(pressed[direction])return;
- var now=at??performance.now();advanceInput(now);if(phase!=="running")return;
+ var now=at??performance.now();if(phase==="ready")startClock();advanceInput(now);if(phase!=="running")return;
  if(direction==="left"||direction==="right"){
   var previous=horizontal&&pressed[horizontal];
   if(previous&&settings.dasCancel)previous.next=now+settings.das;
