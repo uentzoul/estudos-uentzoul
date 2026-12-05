@@ -60,7 +60,7 @@ try{
   els.map(el=>getComputedStyle(el).getPropertyValue('--nb-book-cover').trim()));
  assert.equal(new Set(colors).size,6,'Cada matéria deve ter sua própria cor');
  const columns=await f.locator('.nb-shelf-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
- assert.equal(columns,3,'Estante desktop deve organizar as seis capas em 3 colunas');
+ assert.equal(columns,4,'Estante desktop deve organizar as capas em 4 colunas conforme o layout aprovado');
  for(const title of await f.locator('.nb-shelf-title').all()){
   const state=await title.evaluate(el=>{
    const font=getComputedStyle(el),ctx=document.createElement('canvas').getContext('2d');
