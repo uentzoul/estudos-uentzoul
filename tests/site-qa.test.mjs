@@ -2331,3 +2331,26 @@ test('Ensaio oferece observações descritivas sem pontuar a apresentação',()=
  const slides=[{title:'Memória',terms:['memoria','aprendizagem']},{title:'Atenção',terms:['atencao']},{title:'Visual',terms:[]}];const records=[{ms:60000,text:'A memória e aprendizagem, né, né.',gaps:[3200],speech:true,visited:true},{ms:30000,text:'atenção',manual:true,visited:true},{ms:0,text:'',visited:false}];const a=api.rhAnalyze(slides,records,2);assert.equal(a.ms,90000);assert.equal(a.rows.filter(r=>r.visited).length,2);assert.equal('coverage' in a,false);assert.equal(a.words,7);assert.equal(a.fillers[0].count,2);assert.equal('gaps' in a,false);assert.equal(api.rhFormat(90000),'01:30');assert.equal(api.rhAnalyze(slides,[],null).words,0);assert.equal('wpm' in a,false);assert.equal(api.rhAnalyze(slides,[],null).target,null);assert.equal(api.rhBuildQuestions(slides,records).length,3);assert.match(api.rhBuildQuestions(slides,records)[0].prompt,/slide/);assert.equal(api.rhBuildQuestions([{title:'Visual',terms:[]}],[]).length,1);
  assert.match(source,/data-rh="open"/);assert.match(source,/function rhStopVoice\(/);assert.match(source,/rhRecognitionEpoch/);assert.match(source,/app\.inert=true/);assert.match(source,/function rhExport\(/);assert.match(source,/structuredClone\(s\)/);assert.match(source,/window\.SpeechRecognition\|\|window\.webkitSpeechRecognition/);assert.match(read('index.html'),/frame\.allow='fullscreen; microphone'/);
 });
+
+
+test('Mesa de Estudos conecta caderno e materiais sem misturar permissões',()=>{
+ const source=read('psico-study.js'),index=read('index.html'),notebook=read('caderno.js'),workspace=read('meu-espaco.html');
+ const document={head:{append(){}},createElement:()=>({}),addEventListener(){}},window={};
+ vm.runInNewContext(source,{window,document});
+ const api=window.PSICO_STUDY;
+ assert.equal(typeof api.open,'function');
+ assert.equal(api.cases.length,2);
+ for(const c of api.cases){
+  assert.match(c.url,/^https:\/\/pmc\.ncbi\.nlm\.nih\.gov\/articles\//);
+  assert.match(c.doi,/^10\./);assert.equal(c.license,'CC BY');
+  assert.ok(c.dialogue.length>2);
+  const html=api.lab(c.subject,c.semester);
+  assert.match(html,/RECONSTRUÇÃO DIDÁTICA/);assert.match(html,/não é uma transcrição/);assert.match(html,/declara consentimento/);assert.ok(html.includes(c.doi));
+ }
+ assert.match(api.lab('social','2026/2'),/Casos em curadoria/);
+ assert.match(index,/PSICO_STUDY\?\.configure/);assert.match(index,/data-study-open="class"/);assert.match(index,/createSignedUrl\(record\.storage_path,120\)/);
+ assert.match(source,/if\(!access\(\)\|\|user\(\)!==s\.user\)/);
+ assert.match(source,/ResizeObserver/);assert.match(source,/devicePixelRatio/);assert.match(source,/setPointerCapture/);
+ assert.match(notebook,/studyOriginalLayout/);assert.match(notebook,/PSICO_NOTEBOOK_STUDY/);
+ assert.match(workspace,/data-do="study"/);
+});
