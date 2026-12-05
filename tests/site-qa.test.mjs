@@ -2308,3 +2308,8 @@ test('PsicoDocs e Psycho Slides oferecem identidades persistentes sem recriar o 
  const modes=source.slice(source.indexOf('const PS_EDITOR_MODES='),source.indexOf('function psUiSelector('));const ctx={owner:'user',localStorage:{getItem:()=>null}};vm.createContext(ctx);vm.runInContext(modes+';this.mode=psUiMode',ctx);assert.equal(ctx.mode('doc'),'docs');assert.equal(ctx.mode('deck'),'canva');ctx.localStorage.getItem=()=> 'word';assert.equal(ctx.mode('doc'),'word');assert.equal(ctx.mode('deck'),'canva');
  const switcher=source.slice(source.indexOf("const el=e.target.closest('[data-ps-editor-ui]')"),source.indexOf("document.addEventListener('click',e=>{\n const tab=e.target.closest('[data-ps-deck-tab]')"));assert.doesNotMatch(switcher,/app\.innerHTML|active\.slides\s*=|active\.html\s*=/);
 });
+
+
+test('Auditoria dos editores mantém controles reais e diálogos no lugar de prompts',()=>{
+ const s=read('meu-espaco.html');assert.match(s,/function psSlideBackground\(/);assert.match(s,/case 'background':psSlideBackground\(\)/);assert.match(s,/function psSlideLink\(/);assert.match(s,/id="psSaveComment"/);assert.match(s,/function psDeckSelectionControls\(/);assert.ok(s.includes('ps-motion-ribbon'));assert.match(s,/psDocTab=docTab;psDocTabs\('word'\)/);assert.match(s,/psDeckTab=slideTab;psDeckTabs\('powerpoint'\)/);assert.match(s,/function vComment\(existing=null\)/);
+});
