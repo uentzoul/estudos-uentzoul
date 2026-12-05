@@ -199,8 +199,49 @@ function applyPsicoEditorialDays(deck){
  return result;
 }
 const PSICO_ANSWER_DECK=applyPsicoEditorialDays(buildPsicoAnswerDeck());
+
+// Agenda editorial a partir de 06/12/2026. As datas anteriores não mudam.
+const EDITORIAL_START="2026-12-06",SEMESTER_START="2027-03-01";
+const CONTEXT_EDITORIAL_GROUPS=[{"name":"Avaliação psicológica","holiday":["anamnese","entrevista","devolutiva","laudo","parecer","testagem","observação","demanda","diagnóstico","sigilo","perícia","validade","confiabilidade","instrumento","mensuração"],"semester":["psicometria","normatização","padronização","fidedignidade","triangulação","prognóstico","rastreio","heterorrelato","autorrelato","ancoragem"]},{"name":"Comportamento e aprendizagem","holiday":["reforço","punição","extinção","condicionamento","estímulo","resposta","modelagem","generalização","contingência","discriminação","habituação","aprendizagem","esquiva","reforçamento","consequência"],"semester":["contracondicionamento","dessensibilização","discriminação","encadeamento","operante","respondente","saciação","habituação","reforçador","esquiva"]},{"name":"Cognição e terapia cognitiva","holiday":["esquema","crença","cognição","interpretação","distorção","enfrentamento","ruminação","autoeficácia","automatismo","reestruturação","desesperança","autocrítica","antecipação","flexibilidade","pensamento"],"semester":["metacognição","catastrofização","hipervigilância","descentramento","reatribuição","absolutismo","desqualificação","automonitoramento","conceptualização","privação"]},{"name":"Psicanálise e metapsicologia","holiday":["recalque","pulsão","libido","inconsciente","neurose","angústia","narcisismo","superego","desejo","fantasia","defesa","resistência","transferência","identificação","ambivalência"],"semester":["sublimação","contratransferência","regressão","projeção","deslocamento","condensação","elaboração","clivagem","preconsciente","metapsicologia","introjeção","formação"]},{"name":"Família e desenvolvimento","holiday":["parentalidade","filiação","recasamento","divórcio","apego","separação","conjugalidade","monoparentalidade","vínculo","ciclo","violência","segredo","autonomia","adolescência","individuação"],"semester":["triangulação","transgeracionalidade","coparentalidade","lealdade","intergeracionalidade","diferenciação","emaranhamento","homeostase","fronteiras","genograma"]},{"name":"Grupos, humanismo e Psicologia Social","holiday":["coesão","liderança","pertencimento","mediação","conformidade","ideologia","preconceito","polarização","alienação","empatia","congruência","autenticidade","facilitação","cooperação","socialização"],"semester":["desideologização","fatalismo","ideologização","depositante","depositário","depositado","operatividade","subjetivação","naturalização","opressão","conscientização","reciprocidade"]},{"name":"Cognição, neurociência e psicopatologia","holiday":["atenção","percepção","memória","linguagem","motivação","impulsividade","resiliência","temperamento","autocontrole","personalidade","concentração","desenvolvimento","processamento","habituação"],"semester":["neuroplasticidade","propriocepção","neurotransmissão","mielinização","lateralização","neurogênese","interocepção","neuropsicologia","dissociação","despersonalização","comorbidade","anedonia"]}];
+const CONTEXT_LABELS=new Map(["avaliação","psicológica","perícia","diagnóstico","observação","estímulo","reforço","punição","extinção","hábito","análise","generalização","consequência","cognição","crença","interpretação","emoção","distorção","estratégia","privação","preconsciente","pulsão","família","divórcio","filiação","vínculo","violência","geração","separação","liderança","coesão","papéis","cooperação","mediação","comunicação","dinâmica","interação","libertação","polarização","mídia","opiniões","viés","influência","congruência","aceitação","experiência","consideração","infância","adolescência","memória","atenção","percepção","motivação","ética","resolução","documentação","psicólogo","ciúme","angústia","solidão","insegurança","esperança","frustração","gratidão","volição","persistência","esforço","autorregulação","decisão","equilíbrio","superação","autoeficácia","confiança","diálogo","rejeição","insônia","cansaço","vigília","concentração","distração","esquecimento","lembrança","imaginação","caráter","autoconfiança","traços","gênero","saúde","psiquiatra","prevenção","adaptação","estresse","depressão","autenticidade","prática","práxis","sensação","ação","ações","noção","juízo","razão","condição","identificação"].map(word=>[cleanTerm(word),word]));
+for(const g of CONTEXT_EDITORIAL_GROUPS)for(const word of [...g.holiday,...g.semester])CONTEXT_LABELS.set(cleanTerm(word),word);
+const uniqueEditorial=(items)=>[...new Map(items.map(x=>[cleanTerm(x),x])).values()];
+const CONTEXT_HOLIDAY=shuffle(uniqueEditorial(CONTEXT_EDITORIAL_GROUPS.flatMap(g=>g.holiday)),20261206);
+const holidayKeys=new Set(CONTEXT_HOLIDAY.map(cleanTerm));
+const CONTEXT_SEMESTER=shuffle(uniqueEditorial(CONTEXT_EDITORIAL_GROUPS.flatMap(g=>g.semester)).filter(x=>!holidayKeys.has(cleanTerm(x))),20270301);
+function editorialContextWord(targetDay){
+ if(targetDay<EDITORIAL_START)return null;
+ const start=targetDay<SEMESTER_START?EDITORIAL_START:SEMESTER_START,deck=targetDay<SEMESTER_START?CONTEXT_HOLIDAY:CONTEXT_SEMESTER;
+ return deck[(dayNumber(targetDay)-dayNumber(start))%deck.length];
+}
+const PSICO_SUPPLEMENT=[{"word":"CISÃO","area":"Psicanálise","hint":"Separação de representações ou aspectos incompatíveis da experiência psíquica."},{"word":"GLIAS","area":"Bases Biológicas","hint":"Células gliais que contribuem para o funcionamento do sistema nervoso."},{"word":"LOBOS","area":"Bases Biológicas","hint":"Divisões anatômicas do córtex cerebral."},{"word":"AXIAL","area":"Bases Biológicas","hint":"Relativo ao eixo do corpo."},{"word":"FIBRA","area":"Bases Biológicas","hint":"Estrutura alongada, como uma fibra nervosa."},{"word":"GENES","area":"Bases Biológicas","hint":"Unidades de informação hereditária."},{"word":"FETAL","area":"Desenvolvimento","hint":"Relativo ao período do desenvolvimento anterior ao nascimento."},{"word":"TÔNUS","area":"Bases Biológicas","hint":"Estado de tensão de base de músculos."},{"word":"ÓRGÃO","area":"Bases Biológicas","hint":"Estrutura corporal composta por tecidos com funções específicas."},{"word":"ABALO","area":"Emoções","hint":"Perturbação emocional diante de um acontecimento."},{"word":"CRIVO","area":"Avaliação Psicológica","hint":"Critério empregado para examinar ou selecionar informações."},{"word":"MOTIM","area":"Psicologia de Grupos","hint":"Revolta coletiva."},{"word":"ÁTONO","area":"Bases Biológicas","hint":"Que apresenta ausência ou redução de tônus."},{"word":"ÓBITO","area":"Psicologia da Saúde","hint":"Morte de uma pessoa."},{"word":"LÁBIL","area":"Psicopatologia","hint":"Que apresenta instabilidade, como na labilidade afetiva."}];
+for(const item of PSICO_SUPPLEMENT)PSICO_GUESS_WORDS.add(clean(item.word));
+const PSICO_EDITORIAL_ENTRY=new Map([...DATA.wordBank,...PSICO_SUPPLEMENT].map(item=>[clean(item.word),item]));
+const PSICO_HOLIDAY_WORDS=["GRUPO","MENTE","SONHO","LAUDO","TESTE","ÉTICA","MORAL","CULPA","CRISE","CICLO","CASAL","APEGO","AFETO","NORMA","PODER","IDEAL","CORPO","HUMOR","RAIVA","TRAÇO","PAPEL","TÉDIO","OLHAR","OUVIR","PERDA","EXAME","RISCO","FOBIA","VÍCIO","CAUSA","REGRA","REDES","MÍDIA","GESTO","SINAL","APOIO","MEDOS","DADOS","METAS","SAÚDE","RAZÃO","NOÇÃO","CALMA","CHORO","BRIGA","LAÇOS","TOQUE","FUGIR","GANHO","TENSO","JUÍZO","NEGAR","MEDIR","ÂNIMO","ÂNSIA","MÁGOA","CIÚME","SUSTO","PAVOR","TEMOR","FÚRIA","ABUSO","SURTO","MANIA","LUTOS","AFAGO","PULSO","NERVO","MORTE","DRAMA","VISÃO","TÁTIL","AROMA","SABOR","RETER","NOTAR","ERROS","RUÍDO","NEXOS","AÇÕES","EVITA","INIBE","REAGE","IMITA","HÁBIL","ÊXITO","LÍDER","COESO","CLIMA","PACTO","ORDEM","BOATO","RUMOR","UNIDO","IGUAL","DIGNO","JUSTO","FALSO","HONRA","RENDA","POBRE","ETNIA","DEVER","CREDO","MITOS","MASSA","BEBÊS","IDOSO","IDOSA","PARTO","FETOS","FALTA","SIGNO","LAPSO","MÉDIA","TAXAS","FATOR","ITENS","PROVA","RIGOR","CENAS","LEITO","VALIA","ABALO","CRIVO","FETAL","ÓBITO","GENES","FIBRA","LOBOS","ÓRGÃO"];
+const PSICO_SEMESTER_WORDS=["ÉDIPO","TOTEM","GOZOS","CISÃO","LÁBIL","ÁTONO","TÔNUS","GLIAS","AXIAL"];
+function makeEditorialPsicoDeck(words,seed){
+ const entries=uniqueEditorial(words).map(w=>PSICO_EDITORIAL_ENTRY.get(clean(w))).filter(x=>x&&isPsicoGuess(x.word));
+ const shuffled=shuffle(entries,seed);
+ // Use a multiple of seven so a cycle never repeats a word on one day.
+ return shuffled.slice(0,Math.floor(shuffled.length/7)*7);
+}
+const PSICO_HOLIDAY_DECK=makeEditorialPsicoDeck(PSICO_HOLIDAY_WORDS,20261206);
+const PSICO_SEMESTER_DECK=makeEditorialPsicoDeck([...PSICO_HOLIDAY_WORDS,...PSICO_SEMESTER_WORDS],20270301);
+function editorialPsicoDay(targetDay){
+ if(targetDay<EDITORIAL_START)return null;
+ const start=targetDay<SEMESTER_START?EDITORIAL_START:SEMESTER_START;
+ const deck=targetDay<SEMESTER_START?PSICO_HOLIDAY_DECK:PSICO_SEMESTER_DECK;
+ const offset=(dayNumber(targetDay)-dayNumber(start))*7%deck.length;
+ const daily=deck.slice(offset,offset+7);
+ // Give the classic board a recognizable discipline concept when possible.
+ const preferred=daily.findIndex(item=>PSICO_CLASSIC_CORE.has(clean(item.word)));
+ if(preferred>0)[daily[0],daily[preferred]]=[daily[preferred],daily[0]];
+ return daily;
+}
+
 function getPsicoDayWordsFor(targetDay){
  if(targetDay===ARCHIVE_START)return Object.values(PSICO_LAUNCH_WORDS).flat().map(psicoEntry);
+ const editorial=editorialPsicoDay(targetDay);if(editorial)return editorial;
  const offset=Math.max(0,dayNumber(targetDay)-dayNumber(PSICO_NEW_DECK_START));
  const from=(offset*7)%PSICO_ANSWER_DECK.length;
  return Array.from({length:7},(_,i)=>PSICO_ANSWER_DECK[(from+i)%PSICO_ANSWER_DECK.length]);
@@ -429,7 +470,7 @@ function updateAdminAnswers(){
  const solutions=getAdminAnswersFor(day);
  const detail=active==="conexo"?
   '<div class="admin-answers-groups">'+solutions.map(g=>'<div><strong>'+esc(g.title)+'</strong><small>'+g.terms.map(esc).join(" · ")+'</small></div>').join("")+'</div>':
-  '<div class="admin-answers-words">'+solutions.map((term,i)=>'<span><b>'+(active==="psico"&&solutions.length>1?(i+1)+'. ':"")+esc(term)+'</b></span>').join("")+'</div>';
+  '<div class="admin-answers-words">'+solutions.map((term,i)=>'<span><b>'+(active==="psico"&&solutions.length>1?(i+1)+'. ':"")+esc(active==="contexto"?displayTerm(term):term)+'</b></span>').join("")+'</div>';
  panel.innerHTML='<div class="admin-answers-heading"><strong>Respostas — '+esc(gameLabel)+'</strong><small>Somente administradores · data selecionada</small></div>'+
   '<div class="admin-answers-list"><section class="admin-answers-day"><strong class="admin-answers-date">'+esc(dateLabel(day))+'</strong>'+detail+'</section></div>';
  requestHeight();
@@ -858,11 +899,11 @@ function conexoDragEnd(e){
 }
 function displayTerm(value){
  const v=cleanTerm(value),found=contextTerms.get(v);
- return found?.label||String(value??"").toLowerCase();
+ return found?.label||CONTEXT_LABELS.get(v)||String(value??"").normalize("NFC").toLowerCase();
 }
 function getContextAnswerFor(targetDay){
  const n=dayNumber(targetDay);
- const answer=cleanTerm(targetDay===ARCHIVE_START?"polarizacao":TARGETS[((n*11+5)%TARGETS.length+TARGETS.length)%TARGETS.length]);
+ const answer=cleanTerm(editorialContextWord(targetDay)||(targetDay===ARCHIVE_START?"polarizacao":TARGETS[((n*11+5)%TARGETS.length+TARGETS.length)%TARGETS.length]));
  if(!isContextWord(answer))throw Error("Resposta do Contexto deve ter uma palavra: "+answer);
  return answer;
 }
@@ -871,9 +912,18 @@ function initContexto(){
  DATA.semanticDomains.forEach((domain,i)=>domain.terms.forEach(term=>{
   const key=cleanTerm(term);
   if(!isContextWord(key))return;
-  if(!contextTerms.has(key))contextTerms.set(key,{label:term,domains:new Set()});
+  if(!contextTerms.has(key))contextTerms.set(key,{label:CONTEXT_LABELS.get(key)||term,domains:new Set()});
   contextTerms.get(key).domains.add(i);
  }));
+ if(day>=EDITORIAL_START){
+  CONTEXT_EDITORIAL_GROUPS.forEach((group,i)=>{
+   const domain=DATA.semanticDomains.length+i;
+   for(const term of [...group.holiday,...group.semester]){
+    const key=cleanTerm(term);if(!contextTerms.has(key))contextTerms.set(key,{label:term,domains:new Set()});
+    contextTerms.get(key).domains.add(domain);
+   }
+  });
+ }
  contextTarget=getContextAnswerFor(day);
  if(!contextTerms.has(contextTarget))throw Error("Resposta do Contexto não cadastrada: "+contextTarget);
  const target=contextTerms.get(contextTarget);
@@ -883,6 +933,7 @@ function initContexto(){
   let common=0;
   for(const d of target.domains)if(entry.domains.has(d))common++;
   let score=common*140;
+  if(day>=EDITORIAL_START){for(const domain of target.domains)if(domain>=DATA.semanticDomains.length&&entry.domains.has(domain))score+=240;}
   const nearby=NEAR[contextTarget.toLowerCase()]||[];
   const index=nearby.indexOf(word.toLowerCase());
   if(index>=0)score+=330-index*8;
@@ -948,7 +999,8 @@ function contextRankTerm(guess){
 function contextHints(){
  const item=contextTerms.get(contextTarget);
  const first=[...item.domains][0];
- return DATA.semanticDomains[first]?.name||"Conteúdo das disciplinas";
+ const preferred=[...item.domains].find(i=>i>=DATA.semanticDomains.length);
+ return (preferred!==undefined?CONTEXT_EDITORIAL_GROUPS[preferred-DATA.semanticDomains.length]?.name:DATA.semanticDomains[first]?.name)||"Conteúdo das disciplinas";
 }
 function renderContexto(){
  const st=states.contexto;
@@ -985,7 +1037,7 @@ function contextSubmit(text){
  }
  if(st.guesses.some(g=>cleanTerm(g.word)===guess)){setFeedback("contexto","Você já tentou essa palavra.","error");return;}
  reportGame("contexto",true);
- st.guesses.push({word:guess});st.won=guess===contextTarget;st.done=st.won;
+ st.guesses.push({word:contextTerms.get(guess)?.label||String(text).trim().normalize("NFC").toLowerCase()});st.won=guess===contextTarget;st.done=st.won;
  if(st.guesses.length>500)st.guesses=st.guesses.slice(-500);
  store("contexto");
  feedback={game:"contexto",message:st.won?"Boa! Encontrou a palavra.":"Palpite registrado.",kind:st.won?"ok":""};
