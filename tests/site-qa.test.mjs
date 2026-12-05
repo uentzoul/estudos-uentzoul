@@ -1787,7 +1787,10 @@ test('Templates ficam exclusivamente dentro do editor de apresentações',()=>{
 test('Apresentações tem layouts vazios editáveis e menu de contexto de slides',()=>{
  const source=read('meu-espaco.html');
  assert.match(source,/slides:kind==='deck'\?\[deckLayout\('title'\)\]:\[\]/);
- assert.doesNotMatch(source,/id="notes"|Notas do apresentador/);
+ assert.doesNotMatch(source,/id="notes"/,'não renderizar painel permanente de notas');
+ assert.match(source,/function psDeckNotes\(\)/,'notas opcionais em diálogo');
+ assert.match(source,/dialog\('Notas do apresentador'/);
+ assert.match(source,/id="psSlideNotes"/);
  assert.match(source,/document\.addEventListener\('contextmenu'/);
  assert.match(source,/data-deck-menu/);
  assert.match(source,/function deckIsBlank\(/);
