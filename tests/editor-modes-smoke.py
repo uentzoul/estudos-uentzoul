@@ -325,6 +325,21 @@ def study_checks(browser):
         page.locator('[data-st=file]').set_input_files({"name":"aula.pdf","mimeType":"application/pdf","buffer":b"%PDF-1.4"})
         page.locator(".st-paper canvas").wait_for()
         assert "1 de 3" in page.locator(".st-page").inner_text()
+        # Digitar numa folha real e folhear o material sem tirar o foco.
+        nb.locator('[data-nb-action="text"]').click()
+        sheet=nb.locator("#nbSheet")
+        sheet.click(position={"x":sheet.bounding_box()["width"]*.35,"y":sheet.bounding_box()["height"]*.18})
+        editor=nb.locator("#nbEditorText")
+        editor.wait_for(state="visible")
+        editor.fill("Anotação durante a aula")
+        editor.press("Alt+PageDown")
+        page.wait_for_function("document.querySelector('.st-page').textContent.includes('2 de 3')")
+        assert editor.evaluate("el=>el===document.activeElement"), "atalho retirou o foco da escrita"
+        assert editor.input_value()=="Anotação durante a aula", "atalho alterou a anotação"
+        editor.press("Alt+PageUp")
+        page.wait_for_function("document.querySelector('.st-page').textContent.includes('1 de 3')")
+        assert editor.evaluate("el=>el===document.activeElement")
+        report.append("folhear durante a digitação sem alterar foco ou texto")
         a=page.locator(".st-material").bounding_box()
         d=page.locator(".st-divider").bounding_box()
         n=page.locator(".st-notebook").bounding_box()
@@ -350,20 +365,20 @@ def study_checks(browser):
         screenshot(page,"desktop-modo-aula-fixture")
         report.append("divisão redimensionável, navegação e controles de foco com leitor simulado")
         page.locator("[data-st=close]").click()
-        assert page.locator("#psStudyDialog").count()==0
+        page.locator("#psStudyDialog").wait_for(state="detached")
         page.evaluate("document.getElementById('lab').innerHTML=PSICO_STUDY.lab('familia','2026/2')")
         page.locator("[data-st-case-action=next]").click()
-        assert page.locator(".st-dialogue .st-turn").count()==1
+        page.wait_for_function("document.querySelectorAll('.st-dialogue .st-turn').length===1")
         page.locator("[data-st-case-action=all]").click()
-        assert page.locator(".st-dialogue .st-turn").count()==6
-        assert "não é uma transcrição" in page.locator(".st-case").inner_text()
+        page.wait_for_function("document.querySelectorAll('.st-dialogue .st-turn').length===6")
+        assert "não é uma transcrição" in page.locator(".st-case").inner_text(), page.locator(".st-case").inner_text()
         screenshot(page,"desktop-laboratorio")
         report.append("diálogo progressivo e aviso de reconstrução")
         assert not errors,errors
         RESULTS.append({"device":"desktop","mode":"study","status":"passed","checks":report,"error":None,"pageerrors":errors})
     except Exception as exc:
         screenshot(page,"desktop-modo-aula-falha")
-        RESULTS.append({"device":"desktop","mode":"study","status":"failed","checks":report,"error":str(exc),"pageerrors":errors})
+        RESULTS.append({"device":"desktop","mode":"study","status":"failed","checks":report,"error":repr(exc),"pageerrors":errors})
     finally:
         print(json.dumps(RESULTS[-1],ensure_ascii=False),flush=True)
         ctx.close()
