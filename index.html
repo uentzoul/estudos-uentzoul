@@ -2218,7 +2218,7 @@ html[data-theme="dark"] .tz-library-download{background:#26374c;border-color:#45
 <link rel="stylesheet" href="course-week-manager.css?v=20261204-moodle-grid-v1">
 <script src="materiais-editor.js?v=20261118-no-blink-v6"></script>
 <script src="course-week-manager.js?v=20261204-moodle-grid-v1"></script>
-<script src="psico-study.js?v=20261205-study-1"></script>
+<script src="psico-study.js?v=20261205-study-2"></script>
 <link rel="stylesheet" href="members-drawer-tab.css?v=20261113-1">
 <link rel="stylesheet" href="sidebar-actions.css?v=20261113-1">
 <link rel="stylesheet" href="mobile-polish.css?v=20261115-chat-mobile-grid-v3">
@@ -4183,6 +4183,7 @@ document.addEventListener('visibilitychange',expireP3PodcastNotice);
 window.addEventListener('focus',expireP3PodcastNotice);
 function studyHubButtons(k){return '<div class="st-hub-tools"><button type="button" data-study-open="class" data-study-subject="'+esc(k)+'">▤ &nbsp; Modo Aula</button><button type="button" data-study-open="study" data-study-subject="'+esc(k)+'">▧ &nbsp; Mesa de Estudos</button></div>'}
 window.PSICO_STUDY?.configure({
+ notify:message=>toast(message),
  context:()=>({semester,subjects:Object.fromEntries(Object.entries(DB.subjects).map(([k,v])=>[k,v.name]))}),
  materials:subject=>{if(!window.PSICO_ACADEMIC_ACCESS?.verified?.())return [];return visibleMaterialVersions(DB.materials.filter(m=>m.available&&(!subject||m.subject===subject))).filter(m=>m._libraryUpload?(/\.pdf$/i.test(m._libraryUpload.filename||m._libraryUpload.storage_path||'')||m._libraryUpload.mime_type==='application/pdf'):/\.pdf(?:[?#]|$)/i.test(m.url||'')).map(m=>({key:m._libraryKey||m.url,title:materialDisplayTitle(m)}))},
  resolve:async key=>{if(!window.PSICO_ACADEMIC_ACCESS?.verified?.())throw Error('Vincule seu e-mail acadêmico.');const m=visibleMaterialVersions(DB.materials.filter(x=>x.available)).find(x=>(x._libraryKey||x.url)===key);if(!m)throw Error('Material indisponível.');if(!m._libraryUpload){const url=new URL(m.url,location.href);if(!['https:','http:'].includes(url.protocol)||! /\.pdf$/i.test(url.pathname))throw Error('Material não é PDF.');return url.href}const record=libraryRecords.get(m._libraryKey)||m._libraryUpload;if(!/^materials\/[a-f0-9-]+\.pdf$/i.test(record.storage_path||''))throw Error('Arquivo PDF indisponível.');const client=geClient();if(!client)throw Error('Entre em sua conta.');const {data,error}=await client.storage.from(TZ_LIBRARY_BUCKET).createSignedUrl(record.storage_path,120);if(error||!data?.signedUrl||!window.PSICO_ACADEMIC_ACCESS?.verified?.())throw Error('Acesso ao PDF indisponível.');return data.signedUrl}
@@ -5835,7 +5836,7 @@ function render(){
    const frame=document.createElement('iframe');
    frame.id='psicoWorkspaceFrame';frame.title='Meu Espaço · PsicoDocs, PsicoSlides, Caderno e Concentração';frame.allow='fullscreen; microphone';frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='same-origin';
    frame.addEventListener('load',()=>{try{const d=frame.contentDocument;if(d?.getElementById('app')?.childElementCount&&d.documentElement.dataset.theme===document.documentElement.dataset.theme)frame.dataset.workspaceReady='true';else if(d?.readyState==='complete'&&!d?.getElementById('app'))frame.dataset.workspaceReady='true'}catch(_){frame.dataset.workspaceReady='true'}});
-   frame.src='./meu-espaco.html?v=20261205-elements-library-v1';$('main').replaceChildren(frame);
+   frame.src='./meu-espaco.html?v=20261205-study-2';$('main').replaceChildren(frame);
   }
   return;
  }
