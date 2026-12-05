@@ -1,0 +1,68 @@
+name: Indexar elementos originais Canva
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build-canva-elements.py'
+      - '.github/workflows/canva-elements.yml'
+permissions:
+  contents: write
+concurrency:
+  group: canva-elements
+  cancel-in-progress: false
+jobs:
+  elements:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar decodificadores de imagens
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcairo2
+          python -m pip install 'Pillow>=10,<13' requests defusedxml cairosvg
+      - name: Validar a extração de imagens incorporadas
+        run: |
+          python -m py_compile scripts/build-canva-elements.py
+          python - <<'PY'
+          import importlib.util, tempfile, zipfile, io
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+          spec=importlib.util.spec_from_file_location('elements','scripts/build-canva-elements.py')
+          m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+          with tempfile.TemporaryDirectory() as td:
+              m.THUMBS=Path(td)/'thumbs';m.THUMBS.mkdir()
+              image=Image.new('RGBA',(100,100));ImageDraw.Draw(image).ellipse((10,10,90,90),fill='red')
+              b=io.BytesIO();image.save(b,'PNG')
+              p=Path(td)/'test.pptx'
+              ns='xmlns:p="'+m.NS['p']+'" xmlns:a="'+m.NS['a']+'" xmlns:r="'+m.NS['r']+'"'
+              def shape(w,h,name):
+                  return '<p:pic><p:nvPicPr><p:cNvPr id="1" name="'+name+'"/></p:nvPicPr><p:blipFill><a:blip r:embed="rId1"/></p:blipFill><p:spPr><a:xfrm><a:ext cx="'+str(w)+'" cy="'+str(h)+'"/></a:xfrm></p:spPr></p:pic>'
+              with zipfile.ZipFile(p,'w') as z:
+                  z.writestr('ppt/presentation.xml','<p:presentation '+ns+'><p:sldSz cx="1000" cy="600"/></p:presentation>')
+                  z.writestr('ppt/slides/slide1.xml','<p:sld '+ns+'><p:cSld><p:spTree>'+shape(1000,600,'Background')+shape(200,150,'Brain')+shape(200,150,'Brain')+'</p:spTree></p:cSld></p:sld>')
+                  z.writestr('ppt/slides/_rels/slide1.xml.rels','<Relationships><Relationship Id="rId1" Target="../media/image1.png"/></Relationships>')
+                  z.writestr('ppt/media/image1.png',b.getvalue())
+              with zipfile.ZipFile(p) as z:
+                  items,slides=m.extract(z,{'id':'test-model','title':'Modelo de teste'})
+              assert slides==1 and len(items)==1 and items[0]['title']=='Cérebro',items
+              assert (m.THUMBS/(items[0]['id']+'.webp')).is_file()
+          print('Extração, filtro de fundo, deduplicação e nome de origem verificados.')
+          PY
+      - name: Examinar os PowerPoints originais e gerar catálogo
+        run: python scripts/build-canva-elements.py
+      - name: Publicar índice e miniaturas, sem duplicar arquivos PPTX originais
+        run: |
+          git config user.name 'PsicoTeca catalog'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/canva-elements/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Indexar elementos incorporados nos modelos Canva existentes'
+          git pull --rebase origin main
+          git push origin HEAD:main
