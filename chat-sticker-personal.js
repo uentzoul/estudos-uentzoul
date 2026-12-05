@@ -6,8 +6,9 @@ window.__pmStickerPersonalLoaded=true;
 const BUCKET='uentzoul-stickers',MAX_PACKS=20,MAX_FILES=30,MAX_BYTES=1048576;
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 let installed=false,modal=null,busy=false,preview=null,mode='upload';
-const clientReady=()=>typeof client!=='undefined'&&client&&typeof onlineUser!=='undefined'&&onlineUser?.id&&!onlineUser.is_anonymous;
-const currentUser=()=>clientReady()?onlineUser.id:null;
+// The messenger is scoped inside an IIFE; use its public auth bridge.
+const getClient=()=>window.uentzoulAIAuth?.client?.()||null;
+const currentUser=()=>{const user=window.uentzoulAIAuth?.user?.();return getClient()&&user?.id&&!user.is_anonymous?user.id:null};
 const escaped=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function codeFrom(text){
  const raw=String(text||'').trim();
@@ -85,8 +86,8 @@ function renderPreview(result){
 }
 async function countPacks(){
  const uid=currentUser();if(!uid)throw Error('Entre na sua conta para adicionar pacotes.');
- const {count,error}=await client.from('uentzoul_sticker_packs')
-  .select('id',{head:true,count:'exact'}).eq('owner_id',uid);
+ const {count,error}=await getClient().from('uentzoul_sticker_packs')
+  .select('id',{head:true,count:'exact'}).eq('owner_id',uid).eq('enabled',true);
  if(error)throw error;
  return count||0;
 }
@@ -95,21 +96,21 @@ async function listOwn(){
  const target=modal.querySelector('[data-pm-pack-list]');
  const countElement=modal.querySelector('[data-pm-pack-count]');
  if(!target)return;
- const {data,error}=await client.from('uentzoul_sticker_packs')
+ const {data,error}=await getClient().from('uentzoul_sticker_packs')
   .select('id,title,enabled,source_type,source_code,created_at').eq('owner_id',currentUser())
-  .order('created_at',{ascending:false}).limit(30);
+  .eq('enabled',true).order('created_at',{ascending:false}).limit(MAX_PACKS);
  if(!modal||!target.isConnected)return;
  if(error){target.textContent='Não foi possível carregar seus pacotes.';return;}
  const items=data||[];
- if(countElement)countElement.textContent='('+items.length+'/'+MAX_PACKS+')';
  const active=items.filter(p=>p.enabled&&UUID.test(p.id));
+ if(countElement)countElement.textContent='('+active.length+'/'+MAX_PACKS+')';
  if(!active.length){target.innerHTML='<p>Tu ainda não adicionou nenhum pacote.</p>';return;}
  target.innerHTML=active.map(p=>
   '<div class="pm-pack-managed-item"><span>'+escaped(p.title)+'</span>'+
   '<button type="button" data-pm-pack-remove="'+escaped(p.id)+'" aria-label="Remover '+escaped(p.title)+' da minha biblioteca">Remover</button></div>').join('');
 }
 async function invoke(action,code,extras={}){
- const {data,error}=await client.functions.invoke('stickerly-pack',{body:{action,code,...extras}});
+ const {data,error}=await getClient().functions.invoke('stickerly-pack',{body:{action,code,...extras}});
  if(error)throw new Error(await messageFor(error));
  if(data?.error)throw new Error(data.error);
  return data;
@@ -179,34 +180,37 @@ async function uploadPersonal(){
  if(!name||name.length>80){status('Informe um nome para o pacote.',true);return;}
  if(!selected.length||selected.length>MAX_FILES){status('Selecione de 1 a 30 imagens.',true);return;}
  lock(true);status('Preparando imagens…');
- let packId=null,complete=0,errors=0;
+ let packId=null,complete=0,errors=0,firstError=null;
+ const uid=currentUser(),api=getClient();
  try{
+  if(!uid||!api)throw Error('Entre na sua conta para criar um pacote.');
   if(await countPacks()>=MAX_PACKS)throw Error('Limite de 20 pacotes por conta atingido.');
   const files=[];
   for(const file of selected)files.push(await convert(file));
-  const uid=currentUser();
-  const {data,error}=await client.from('uentzoul_sticker_packs')
+  if(currentUser()!==uid)throw Error('Sua sessão mudou. Entre novamente.');
+  const {data,error}=await api.from('uentzoul_sticker_packs')
    .insert({title:name,owner_id:uid,source_type:'upload',description:'Pacote de imagens próprias',enabled:true,position:0})
    .select('id').single();
   if(error||!data?.id)throw error||Error('Falha ao criar o pacote.');
   packId=data.id;
   for(let i=0;i<files.length;i++){
+   if(currentUser()!==uid)throw Error('Sua sessão mudou. Entre novamente.');
    const item=files[i],id=crypto.randomUUID();
    const path='packs/'+uid+'/'+packId+'/'+id+'.'+item.ext;
    status('Adicionando figurinha '+(i+1)+' de '+files.length+'…');
    try{
-    const {error:uploadErr}=await client.storage.from(BUCKET).upload(path,item.blob,
+    const {error:uploadErr}=await getClient().storage.from(BUCKET).upload(path,item.blob,
       {upsert:false,contentType:item.type,cacheControl:'31536000'});
     if(uploadErr)throw uploadErr;
-    const {error:dbErr}=await client.from('uentzoul_stickers')
+    const {error:dbErr}=await getClient().from('uentzoul_stickers')
      .insert({id,pack_id:packId,title:'Figurinha '+(i+1),storage_path:path,mime_type:item.type,position:i,enabled:true});
-    if(dbErr){await client.storage.from(BUCKET).remove([path]);throw dbErr;}
+    if(dbErr){await getClient().storage.from(BUCKET).remove([path]);throw dbErr;}
     complete++;
-   }catch(error){console.warn('Figurinha própria não importada',error);errors++;}
+   }catch(error){console.warn('Figurinha própria não importada',error);firstError??=error;errors++;}
   }
   if(!complete){
-   await client.from('uentzoul_sticker_packs').delete().eq('id',packId).eq('owner_id',uid);
-   packId=null;throw Error('Nenhuma imagem pôde ser adicionada. Verifique os formatos e tente novamente.');
+   await getClient().from('uentzoul_sticker_packs').delete().eq('id',packId).eq('owner_id',uid);
+   packId=null;throw Error('Nenhuma imagem pôde ser adicionada. '+(firstError?await messageFor(firstError):'Verifique os formatos e tente novamente.'));
   }
   status('Pacote criado com '+complete+' figurinhas.'+(errors?' '+errors+' não foram adicionadas.':''));
   modal.querySelector('#pmPackName').value='';
@@ -220,7 +224,7 @@ async function removePack(id){
  if(!window.confirm('Remover este pacote da tua biblioteca? As figurinhas já enviadas continuarão visíveis nas conversas.'))return;
  lock(true);status('Removendo da biblioteca…');
  try{
-  const {error}=await client.from('uentzoul_sticker_packs').update({enabled:false})
+  const {error}=await getClient().from('uentzoul_sticker_packs').update({enabled:false})
    .eq('id',id).eq('owner_id',currentUser());
   if(error)throw error;
   status('Pacote removido da biblioteca. As mensagens antigas foram preservadas.');
@@ -229,23 +233,24 @@ async function removePack(id){
  finally{lock(false);}
 }
 function open(){
- if(!currentUser())return;
- if(modal){modal.querySelector('#pmPackCode')?.focus();return;}
+ if(!currentUser()){if(typeof window.uentzoulAIAuth?.openLogin==='function')window.uentzoulAIAuth.openLogin();else alert('Entre na sua conta para criar um pacote.');return;}
+ if(modal){modal.querySelector(mode==='upload'?'#pmPackName':'#pmPackCode')?.focus();return;}
  const wrapper=document.createElement('div');
  wrapper.innerHTML=modalHTML();modal=wrapper.firstElementChild;
  document.body.appendChild(modal);
  mode='upload';preview=null;busy=false;
  modal.querySelector('#pmPackFiles')?.addEventListener('change',e=>{const n=e.target.files?.length||0;const summary=modal?.querySelector('#pmPackFilesSummary');if(summary)summary.textContent=n?n+' imagem(ns) selecionada(s)':'Nenhuma imagem selecionada'});
  document.addEventListener('keydown',onKey);
+ modal.querySelector('#pmPackName')?.focus();
  void listOwn();
 }
 function onClick(event){
  const target=event.target;
  if(!(target instanceof Element))return;
  if(target.closest('[data-pm-sticker-add]')){
-  event.preventDefault();event.stopPropagation();open();return;
+  event.preventDefault();event.stopImmediatePropagation();open();return;
  }
- if(!modal)return;
+ if(!modal||!modal.contains(target))return;
  if(target===modal||target.closest('[data-pm-pack-close]')){event.preventDefault();close();return;}
  const change=target.closest('[data-pm-pack-mode]');
  if(change){event.preventDefault();switchMode(change.dataset.pmPackMode);return;}
@@ -256,25 +261,12 @@ function onClick(event){
  if(remove){event.preventDefault();void removePack(remove.dataset.pmPackRemove);return;}
 }
 function mount(){
- if(installed||typeof dmComposer!=='function'||!window.uentzoulStickerPacks)return false;
+ if(installed)return;
  installed=true;
- const base=dmComposer;
- dmComposer=function(...args){
-  const html=base.apply(this,args);
-  if(typeof html!=='string'||!html.includes('id="pmStickerPanel"')||html.includes('data-pm-sticker-add'))return html;
-  const needle='<header class="pm-sticker-head"><strong>Figurinhas</strong>';
-  if(!html.includes(needle))return html;
-  return html.replace(needle,needle+
-    '<button type="button" class="pm-sticker-add-pack" data-pm-sticker-add title="Adicionar pacote" aria-label="Adicionar pacote de figurinhas">'+
-    '<span aria-hidden="true">+</span><span>Adicionar pacote</span></button>');
- };
- document.addEventListener('click',onClick);
+ // The actual drawer already contains the add button. Delegate at window capture
+ // so other chat handlers cannot swallow the click before it reaches us.
+ window.addEventListener('click',onClick,true);
  window.uentzoulStickerPersonal={open,codeFrom};
- return true;
 }
-if(!mount()){
- let tries=0;const timer=setInterval(()=>{
-  if(mount()||++tries>30)clearInterval(timer);
- },250);
-}
+mount();
 })();
