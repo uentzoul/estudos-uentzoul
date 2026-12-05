@@ -20,10 +20,9 @@ def local_page(ctx, theme):
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.goto(BASE + "/__editor_audit__", wait_until="domcontentloaded")
-    frame = page.frame(name="editor")
-    if frame is None:
-        page.wait_for_selector("iframe")
-        frame = page.frame(name="editor")
+    page.frame_locator('iframe[name="editor"]').locator(".ws-studio").wait_for()
+    frame = page.locator('iframe[name="editor"]').element_handle().content_frame()
+    assert frame is not None
     frame.locator(".ws-studio").wait_for()
     return page, frame, errors
 
@@ -99,6 +98,13 @@ def doc_checks(page, f, mode, device, report):
     if device != "desktop":
         screenshot(page, device+"-"+mode)
         return
+    select_text(f, "#page")
+    click(f, '#vRibbon [data-v="comment"]')
+    shown(f, "#psCommentText")
+    f.locator("#psCommentText").fill("Comentário de teste")
+    click(f, "#psSaveComment")
+    assert f.locator('#page mark[data-v-comment="Comentário de teste"]').count() == 1
+    report.append("comentário salvo no documento")
     if mode == "docs":
         for tab in ["file","home","view","insert","format","review","layout","help"]:
             docs_menu(f, tab)
@@ -146,6 +152,11 @@ def deck_checks(page, f, mode, device, report):
     assert f.locator("#slide .objtext").first.inner_text() == before
     report.append("troca sem perder conteúdo")
     if mode == "canva":
+        click(f, '[data-ps-canva-file]')
+        shown(f, "#psOfficeMenu")
+        click(f, '#psOfficeMenu [data-ps-deck-action="save"]')
+        assert f.locator("#psOfficeMenu").count() == 0
+        report.append("menu Arquivo e salvar")
         for pane in ["elements","text","uploads","tools","projects"]:
             click(f, '[data-cv-pane="'+pane+'"]')
             shown(f, "#cvPanel")
@@ -158,6 +169,16 @@ def deck_checks(page, f, mode, device, report):
         assert f.locator("#slide .slideobject").count() == n+1
         click(f, '[data-cv-pane-close]')
         report.append("inserção de texto")
+        click(f, '[data-cv-pane="tools"]')
+        click(f, '#cvPanel [data-ps-deck-action="notes"]')
+        shown(f, "#psSlideNotes")
+        f.locator("#psSlideNotes").fill("Nota de teste")
+        click(f, "#psSaveNotes")
+        click(f, '#cvPanel [data-ps-deck-action="notes"]')
+        assert f.locator("#psSlideNotes").input_value() == "Nota de teste"
+        close_dialog(f)
+        report.append("notas salvas e reabertas")
+        click(f, '[data-cv-pane-close]')
         click(f, '[data-cv-pane="design"]')
     elif mode == "powerpoint":
         for tab in ["home","insert","design","transition","animation","present","review","view"]:
@@ -198,6 +219,7 @@ def deck_checks(page, f, mode, device, report):
     shown(f, "#cvDesignGallery")
     assert f.locator("#cvCanvaCategory [data-cv-topic]").count() == 3
     shown(f, "#cvDesignResults .cv-design-pagination")
+    f.locator("#dialog").evaluate("async el=>{await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})))}")
     g1=geometry(f,"#cvDesignResults .cv-design-pagination")
     f.locator(".cv-design-scroll").evaluate("el=>el.scrollTop=el.scrollHeight")
     g2=geometry(f,"#cvDesignResults .cv-design-pagination")

@@ -2313,3 +2313,6 @@ test('PsicoDocs e Psycho Slides oferecem identidades persistentes sem recriar o 
 test('Auditoria dos editores mantém controles reais e diálogos no lugar de prompts',()=>{
  const s=read('meu-espaco.html');assert.match(s,/function psSlideBackground\(/);assert.match(s,/case 'background':psSlideBackground\(\)/);assert.match(s,/function psSlideLink\(/);assert.match(s,/id="psSaveComment"/);assert.match(s,/function psDeckSelectionControls\(/);assert.ok(s.includes('ps-motion-ribbon'));assert.match(s,/psDocTab=docTab;psDocTabs\('word'\)/);assert.match(s,/psDeckTab=slideTab;psDeckTabs\('powerpoint'\)/);assert.match(s,/function vComment\(existing=null\)/);
 });
+
+
+test('Arquivo no Canva abre ações reais de salvar e copiar a apresentação',()=>{const source=read('meu-espaco.html');assert.match(source,/data-ps-canva-file/);assert.match(source,/psOpenDeckMenu\('file',file\)/);assert.match(source,/case 'save':syncObjects\(\);flush\(\)/);assert.match(source,/function psDeckCopy\(\)/);assert.match(source,/project\.slides\.map\(deckCloneSlide\)/);});
