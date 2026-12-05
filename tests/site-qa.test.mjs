@@ -1391,7 +1391,8 @@ test('Início usa períodos originais, sem juntar aulas consecutivas, e abre cap
  assert.ok(daily);
  const dailyCtx={semester:'2026/1',homeRenderedDate:'old',homeLocalDate:()=> '2026-12-01',esc:x=>String(x),agendaAvailable:()=>false};
  vm.createContext(dailyCtx);
- vm.runInContext(daily[0]+';this.daily=renderHomeToday',dailyCtx);
+ const planSource=html.slice(html.indexOf('const HOME_PREVIEW_ROTATIONS='),html.indexOf("let homeRenderedDate='';"));
+ vm.runInContext(planSource+daily[0]+';this.daily=renderHomeToday',dailyCtx);
  for(const semester of ['2026/1','2026/2']){
   dailyCtx.semester=semester;dailyCtx.homeRenderedDate='old';
   assert.equal(dailyCtx.daily(),'');assert.equal(dailyCtx.homeRenderedDate,'');
@@ -1433,7 +1434,7 @@ test('Início usa períodos originais, sem juntar aulas consecutivas, e abre cap
  assert.ok(action);
  const calls=[],readingItem=dailyCtx.HOME_READING_CHAPTERS.demo;
  const routeCtx={HOME_READING_CHAPTERS:{demo:readingItem},semester:'2027/1',homeLocalDate:()=> '2026-12-31',current:{page:'home'},document:{querySelector:()=>null},go:page=>calls.push(page),window:{uentzoulAdminConfig:{isAdmin:()=>true},PSICO_ACADEMIC_ACCESS:{verified:()=>false},PSICO_BOOK_LIBRARY:{openChapter:(...args)=>calls.push(args)}}};
- vm.createContext(routeCtx);vm.runInContext(action[0]+';this.openReading=openHomeReading',routeCtx);
+ vm.createContext(routeCtx);vm.runInContext(planSource+action[0]+';this.openReading=openHomeReading',routeCtx);
  routeCtx.openReading('demo');assert.deepEqual(calls.splice(0),['books']);
  routeCtx.window.PSICO_ACADEMIC_ACCESS.verified=()=>true;
  routeCtx.window.PSICO_BOOK_LIBRARY.prepareBooksShelf=()=>calls.push('prepare-shelf');
@@ -2281,4 +2282,13 @@ test('Canva tem dez temas, catálogo sem IDs repetidos e oculta duplicatas e mod
  assert.equal(themes.length,10);assert.equal(new Set(themes).size,10);assert.ok(themes.includes('Psicologia forense e ética'));assert.ok(themes.includes('Saúde mental e bem-estar'));
  const visible=vm.runInNewContext(source.match(/function ptDriveVisible\(\)\{[^\n]+\}/)[0]+';ptDriveVisible()', {ptDriveCatalog:[{id:'a'},{id:'b',duplicateOf:'a'},{id:'c',pending:true}]});assert.equal(visible.length,1);assert.equal(visible[0].id,'a');
  assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length);assert.match(source,/cvCanvaCategory/);assert.match(source,/ptCanvaMatches\(x,q\)/);
+});
+
+
+test('Prévia administrativa da Home muda diariamente e só usa capítulos navegáveis',()=>{
+ const source=html.slice(html.indexOf('const HOME_PREVIEW_ROTATIONS='),html.indexOf("let homeRenderedDate='';"));
+ const ctx={window:{}};vm.createContext(ctx);vm.runInContext(source+';this.plan=homePreviewPlan;'+read('biblioteca-capitulos-revisados.js'),ctx);
+ const allowed=new Set(['inteligencia','basesbiologicas','psicopatologia','observacao','grupos2','psiquismo','escolar','etica']),used=new Set(),counts=new Set(),schedules=new Set();let previous;
+ for(let day=5;day<=31;day++){const date='2026-12-'+String(day).padStart(2,'0'),p=ctx.plan(date);assert.ok(p);assert.equal(JSON.stringify(p),JSON.stringify(ctx.plan(date)));assert.ok(p.subjects.every(s=>allowed.has(s)));assert.equal(p.subjects.length,p.slots.length);assert.ok(p.slots.every((s,i)=>s>=0&&s<3&&(i===0||s>p.slots[i-1])));const sig=JSON.stringify([p.subjects,p.slots]);assert.notEqual(sig,previous);previous=sig;schedules.add(sig);counts.add(p.readings.length);for(const r of p.readings){assert.ok(r.key.startsWith('preview-'+date+'-'));assert.ok(ctx.window.PSICO_BOOK_VERIFIED_TOC[r.book].some(c=>c.title===r.chapter&&!c.missing));const k=r.book+'|'+r.chapter;assert.ok(!used.has(k),k);used.add(k);}}
+ assert.ok(schedules.size>=10);assert.deepEqual([...counts].sort(),[1,2,3]);assert.equal(ctx.plan('2027-01-01'),null);assert.equal(ctx.plan('2026-12-04'),null);assert.match(html,/window.addEventListener\('focus',refreshHomeDate\)/);
 });
