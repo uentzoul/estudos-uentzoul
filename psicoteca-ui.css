@@ -49,3 +49,24 @@ html[data-ps-surface="focus"] .spotify-toggle{top:50%;translate:0 -50%;border-ra
 /* Keep native focus visibility, reduce unnecessary repaint of an empty embed. */
 html[data-ps-surface="notebook"] .nb-drawer:before{display:none}
 @media(prefers-reduced-motion:reduce){#uentzoulCadernoFrame.nb-frame-ready{transition:none!important}}
+
+/* Light mode: readable secondary copy, including disabled navigation.
+   Deliberately scoped to chrome; colored banners, book covers and authored content are excluded. */
+html:not([data-theme="dark"]){--ps-ui-muted:#535c73;--ps-ui-accent:#5146b6;--muted:#535c73}
+html:not([data-theme="dark"]) .dashboard-hero.slogan-hero.home-brand-hero .home-brand-semester{color:var(--ps-ui-muted)!important;opacity:1;font-weight:550}
+html:not([data-theme="dark"]) .home-brand-page{color:var(--ps-ui-muted);opacity:1}
+html:not([data-theme="dark"]) :is(.home-day-head p,.home-day-empty,.home-reading-copy>span,.home-section-link,.home-privacy,.home-reading-more,.home-reading-more-label,.agenda-availability-note){color:var(--ps-ui-muted)!important}
+html:not([data-theme="dark"]) #nav :is(.sidebtn.agenda-locked,#navCadernoPreview.nb-phone-locked:disabled,#navExtrasGames.pm-extras-phone-locked:disabled){opacity:1!important;filter:none;color:#626b7f!important}
+html:not([data-theme="dark"]) #nav .sidebtn.agenda-locked :is(.nav-label,.agenda-availability-note){opacity:1;color:#626b7f!important}
+html:not([data-theme="dark"]) #nav .sidebtn.agenda-locked svg{opacity:1;color:#626b7f}
+html:not([data-theme="dark"]) :is(.sidebtn,.semester-current,.semester-option,.home-day-panel,.subjectcard,.subject-hub-card,.library-card,.doc,.topicunit,.examcard,.dm-contact,.dm-group-entry,.ps-settings,.ps-help) :is(.muted,.caption,.hint,.docnote,.docmeta,.meta,.subtle-text){color:var(--ps-ui-muted)}
+html:not([data-theme="dark"]) :is(.subjectcard,.subject-hub-card) :is(.subjectcard-meta,.subjectcard-body small,.subjectcard-body p,.subject-hub-card-copy small,.subject-hub-card-copy p){color:var(--ps-ui-muted)}
+html:not([data-theme="dark"]) :is(.ps-settings,.ps-help,.home-day-panel,.material-block,.subject-hub,.library-page,.dm-shell,.agenda-page,.pc2-page,.as-page,.tz-page) :is(input,textarea)::placeholder{color:#626b7f;opacity:1}
+html:not([data-theme="dark"]) .pm-week-grid.has-open-section .pm-week-tile[aria-expanded="false"]{opacity:1}
+html:not([data-theme="dark"]) .pst-studio{--pst-muted:#554e65}
+html:not([data-theme="dark"]) .pst-studio .pst-cue:not(.current){opacity:1;color:var(--pst-muted)!important}
+html:not([data-theme="dark"]) .pst-studio .pst-cue.current{color:var(--pst-ink)!important;opacity:1}
+html:not([data-theme="dark"]) .pst-studio .pst-cue small{color:var(--pst-muted)}
+html:not([data-theme="dark"])[data-ps-surface="workspace"] :is(.v-save,.v-statusbar,.v-outlineempty,.v-outlineitem,.library-card-meta,.library-empty,.cv-hint,.cv-art-count,.cv-art-grid button>small,.pt-note,.pt-card small,.deck-inspector label){color:var(--ps-ui-muted)}
+html:not([data-theme="dark"])[data-ps-surface="notebook"]{--nb-muted:var(--ps-ui-muted)}
+html:not([data-theme="dark"])[data-ps-surface="workspace"] :is(.v-ribbon,.cv-panel,.library-top,.library-content) :is(input,textarea)::placeholder{color:#626b7f;opacity:1}
