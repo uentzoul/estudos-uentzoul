@@ -168,7 +168,9 @@ def deck_checks(page, f, mode, device, report):
         click(f, '[data-rh="pause"]')
         click(f, '[data-rh="finish"]')
         shown(f, ".rh-report")
-        assert "2/2" in f.locator(".rh-metrics").inner_text()
+        assert "Observações sobre a fala" in f.locator(".rh-report").inner_text()
+        assert "Correspondência" not in f.locator(".rh-report").inner_text()
+        assert f.locator(".rh-metrics").count() == 0
         screenshot(page, device+"-ensaio-relatorio")
         click(f, '[data-rh="questions"]')
         shown(f, ".rh-question-title")
