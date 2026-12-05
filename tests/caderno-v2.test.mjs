@@ -32,7 +32,9 @@ test('Texto é editado diretamente no caderno sem caixa de envio flutuante',()=>
  assert.match(script,/const W=780,H=1240,L=34,START=28,ROWS=30,FIRST_LINE=3/);
  assert.match(script,/line<FIRST_LINE/);
  assert.match(script,/const line=editing\.line,top=START\+line\*L-3,fsize=26/);
- assert.match(script,/if\(event\.key==='Enter'&&!event\.shiftKey&&!event\.isComposing\)/);
+ assert.match(script,/if\(event\.isComposing\)return;/);
+ assert.match(script,/plain=!event\.ctrlKey&&!event\.metaKey&&!event\.altKey/);
+ assert.match(script,/if\(event\.key==='Enter'&&!event\.shiftKey&&plain\)/);
  assert.match(style,/\.nb-inline-edit\{/);
 });
 test('Enter preserva zoom e só acompanha a linha fora da visualização',()=>{
@@ -275,7 +277,8 @@ test('Post-its têm paleta e seleção, Ctrl+Z, Delete e menu contextual de acor
  assert.match(script,/\[\['fix','✧ Corrigir traço'\]\]/);
 });
 test('Trabalhos mantém Em breve, mas o Caderno público não tem marcador',()=>{
- assert.match(nav,/jobs\.querySelector\('\.nav-upcoming-tip'\)\?\.remove\(\)/);
+ assert.match(nav,/document\.querySelectorAll\('#nav \.nav-upcoming'\)\.forEach\(item=>/);
+ assert.match(nav,/item\.querySelector\('\.nav-upcoming-tip'\)\?\.remove\(\)/);
  assert.match(nav,/badge\.className='nb-preview-label'/);
  assert.match(nav,/#navUpcomingFloatingTip\{display:none!important\}/);
 });
@@ -412,7 +415,7 @@ test('Título da aula desaparece e a data ocupa a segunda linha física',()=>{
  assert.doesNotMatch(script,/case 'prev':if\(data\.page===0\)backToBooks\(\)/);
 });
 test('Correção local protege o usuário mesmo sem resposta da IA',()=>{
- const basic=vm.runInNewContext('('+fn('function fallbackBasic(', 'function restoreTextTabs(')+')');
+ const basic=vm.runInNewContext('('+fn('function fallbackBasic(', 'function preserveTypedEnding(')+')');
  assert.equal(basic('boa tarde rapaziada'),'Boa tarde, rapaziada.');
  assert.equal(basic('oi pessoal'),'Oi pessoal.');
  assert.equal(basic('nao posso'),'Não posso.');
@@ -458,7 +461,8 @@ test('Capas dimensionam palavras inteiras e moldura ocupa altura do viewport',()
  assert.match(script,/ctx\.measureText\(word\)\.width/);
  assert.match(style,/hyphens:none!important/);
  assert.match(nav,/function fitNotebookHeight\(\)/);
- assert.match(nav,/window\.innerHeight-top-6/);
+ assert.match(nav,/Math\.max\(380,Math\.floor\(window\.innerHeight-top\)\)/);
+ assert.match(nav,/frame\.style\.height=h\+'px'/);
 });
 
 
@@ -521,7 +525,7 @@ test('Três fontes com duas letras de forma e cursiva conectada',()=>{
  assert.match(script,/data-nb-action="joined"[^>]*>Letra cursiva/);
  assert.match(style,/family=Dancing\+Script/);
  assert.match(style,/\.nb-note\.joined/);
- assert.match(script,/if\(!\['print','cursive','joined'\]\.includes/);
+ assert.match(script,/notebookFont=value=>\['print','cursive','joined'\]\.includes\(value\)\?value:NOTEBOOK_DEFAULT_FONT/);
 });
 test('Esc deixa a folha neutra e voltar na primeira não abre o menu de cadernos',()=>{
  assert.match(script,/data\.mode='none'/);
@@ -727,7 +731,7 @@ test('Tutorial guiado inicia na estante, percorre ferramentas e pode ser fechado
 test('Revisão gramatical aceita texto antigo, botão manual e aplica IA sem perder formatação',async()=>{
  const start=script.indexOf('async function grammarError('),end=script.indexOf('function saveEditor(',start);
  assert.ok(start>=0&&end>start,'Implementação completa do corretor está disponível');
- const source=script.slice(start,end);
+ const source=fn('function preserveTypedEnding(', 'function restoreTextTabs(')+'\n'+script.slice(start,end);
  const note={id:'note1',text:'psicologia e importante.',font:'cursive',ink:'blue',
   line:3,size:1,reviewed:false};
  const pageData={notes:[note]},calls={saved:0,shown:0,corrected:0};
@@ -843,5 +847,5 @@ test('Personalização de cadernos exige conta e preserva as páginas e cores sa
  assert.ok(script.includes('data.books.push(created)'));
  assert.ok(script.includes('data.curriculumSeeded=true'));
  assert.ok(html.includes('caderno.css?v=20261203-personalizar-estante-v1'));
- assert.ok(nav.includes('caderno.html?v=20261203-personalizar-estante-v1'));
+ assert.match(nav,/caderno\.html\?v=[a-z0-9-]+&semester=/);
 });
