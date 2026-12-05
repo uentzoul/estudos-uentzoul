@@ -2277,11 +2277,17 @@ test('Mapa mental: linhas livres, setas, conexão a objetos e tutorial de treino
 });
 
 
-test('Canva tem dez temas, catálogo sem IDs repetidos e oculta duplicatas e modelos não processados',()=>{
+test('Galeria separa Psicologia de outros temas e mantém paginação fora da rolagem',()=>{
  const source=read('meu-espaco.html'),catalog=JSON.parse(source.match(/const ptDriveCatalog=(\[[^\n]+\]);/)[1]),themes=JSON.parse(source.match(/const ptCanvaCategories=(\[[^\n]+\]);/)[1]);
- assert.equal(themes.length,10);assert.equal(new Set(themes).size,10);assert.ok(themes.includes('Psicologia forense e ética'));assert.ok(themes.includes('Saúde mental e bem-estar'));
+ assert.deepEqual(themes,['Psicologia','Outros temas']);
  const visible=vm.runInNewContext(source.match(/function ptDriveVisible\(\)\{[^\n]+\}/)[0]+';ptDriveVisible()', {ptDriveCatalog:[{id:'a'},{id:'b',duplicateOf:'a'},{id:'c',pending:true}]});assert.equal(visible.length,1);assert.equal(visible[0].id,'a');
- assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length);assert.match(source,/cvCanvaCategory/);assert.match(source,/ptCanvaMatches\(x,q\)/);
+ const ctx={ptNorm:s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};vm.createContext(ctx);
+ const logic=source.slice(source.indexOf('function ptIsPsychology('),source.indexOf('function cvTopicButtons('));vm.runInContext(logic+';this.topic=ptTopic',ctx);
+ for(const title of ['Psychology Project','Ansiedade','Neurociência','Psicologia forense','Saúde mental','Emotional Intelligence','Terapia online','Sychology Project'])assert.equal(ctx.topic({title}),'Psicologia',title);
+ for(const title of ['Pitch Deck','Group Project','Defesa de Tese','Proposta comercial','Brainstorm','Reunião escolar','Novembro azul','Axis'])assert.equal(ctx.topic({title}),'Outros temas',title);
+ assert.equal(new Set(catalog.map(x=>x.id)).size,catalog.length);assert.match(source,/ptCanvaMatches\(x,q\)/);
+ const gallery=source.slice(source.indexOf('function cvOpenDesign(){'),source.indexOf('function cvImmersive('));assert.ok(gallery.indexOf('class="cv-tabs"')<gallery.indexOf('id="cvCanvaCategory"'));assert.ok(gallery.indexOf('id="cvCanvaCategory"')<gallery.indexOf('id="cvDesignResults"'));
+ assert.match(source,/\.cv-design-scroll\{[^}]*overflow:auto/);assert.match(source,/\.cv-design-pagination\{[^}]*flex:none/);assert.match(source,/function cvPinPagination\(root\)/);assert.match(source,/data-cv-topic/);
 });
 
 
