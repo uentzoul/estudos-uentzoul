@@ -3169,7 +3169,7 @@ function activeAgendaSemester(){
   if(Date.now()>=Date.parse(starts))active=id;
  return active;
 }
-const agendaAvailable=()=>semester===activeAgendaSemester();
+const agendaAvailable=()=>semester==='2027/1'||semester===activeAgendaSemester();
 let lastActiveAgendaSemester=activeAgendaSemester();
 function refreshAgendaAvailability(){
  const now=activeAgendaSemester();
@@ -3181,6 +3181,7 @@ function refreshAgendaAvailability(){
 }
 function agendaLockedMessage(){
  const semesterNow=activeAgendaSemester();
+ if(semesterNow==='2026/2')return 'Disponível no segundo e terceiro semestres';
  const ordinal={'2026/1':'primeiro','2026/2':'segundo','2027/1':'terceiro'}[semesterNow]||semesterNow;
  return 'Apenas '+ordinal+' semestre disponível';
 }
@@ -4441,7 +4442,7 @@ function renderAudio(embedded=false){
 
 const AGENDA_LESSONS_2026_2=[{"d":"2026-11-03","s":"avaliacao","t":"Entrevista de devolução","r":[{"n":"Nobre e colaboradores — caso clínico de devolução","c":"Avaliação psicológica e desenvolvimento humano: casos clínicos (2019), p. 211–228","p":0},{"n":"Entrevista simulada de devolução","c":"Vídeo previsto no cronograma","u":"https://youtu.be/NR6Vidww50M"}]},{"d":"2026-11-04","s":"social","t":"Marcadores sociais: gênero e sexualidade","r":[]},{"d":"2026-11-04","s":"familia","t":"Atendimento familiar na clínica","r":[],"note":"Palestra de estagiárias, sem leitura indicada no cronograma."},{"d":"2026-11-05","s":"avaliacao","t":"Avaliação no contexto organizacional","r":[],"note":"Palestra de Gabryellen Fraga Des Essarts; sem texto indicado."},{"d":"2026-11-05","s":"social","t":"Apresentação — Grupo 2","r":[],"note":"Discussão coletiva; sem leitura específica indicada."},{"d":"2026-11-09","s":"meta","t":"Segunda teoria do aparelho psíquico","r":[{"n":"Laplanche e Pontalis — Vocabulário da Psicanálise","c":"Verbetes selecionados; termos não individualizados no cronograma.","p":1,"docs":[{"key":"meta::Vocabulário da Psicanálise — Laplanche e Pontalis","label":"Abrir Vocabulário da Psicanálise"}]},{"n":"Roudinesco e Plon — Dicionário de Psicanálise","c":"Verbetes selecionados; termos não individualizados no cronograma.","p":1,"docs":[{"key":"meta::Dicionário de Psicanálise — Roudinesco e Plon","label":"Abrir Dicionário de Psicanálise"}]}]},{"d":"2026-11-09","s":"familia","t":"Atendimento familiar no hospital","r":[],"note":"Palestra; o cronograma não indica leitura."},{"d":"2026-11-10","s":"avaliacao","t":"Avaliação psicológica no contexto hospitalar","r":[],"note":"Palestra de Kamilla Antunes Gonçalves; sem texto indicado."},{"d":"2026-11-10","s":"grupos","t":"Apresentação T1 — Rogers e grupos comunitários","r":[],"note":"O plano registra “texto a definir”."},{"d":"2026-11-11","s":"familia","t":"Atendimento familiar na escola","r":[],"note":"Palestra; sem texto-base individualizado."},{"d":"2026-11-11","s":"social","t":"Tecnologias da informação e subjetividade","r":[]},{"d":"2026-11-12","s":"tcc","t":"Terapia de Aceitação e Compromisso — aula 2","r":[{"n":"Hayes e colaboradores (2008) — ACT","c":"Leitura indicada no cronograma. Capítulo ou página não discriminado.","p":8}]},{"d":"2026-11-12","s":"avaliacao","t":"Avaliação psicológica no contexto forense","r":[],"note":"Palestra de Simone Lemes; sem texto indicado."},{"d":"2026-11-12","s":"social","t":"Apresentação — Grupo 3","r":[],"note":"Discussão coletiva; sem texto-base específico."},{"d":"2026-11-16","s":"familia","t":"Atendimento familiar no contexto jurídico","r":[],"note":"Palestra prevista; sem texto-base específico."},{"d":"2026-11-16","s":"meta","t":"Dualismos pulsionais","r":[{"n":"Macedo (2015), Neurose: leituras psicanalíticas","c":"Cap. 4 — “Pulsão: entrelaçamentos entre sujeito, vida e morte”, p. 95–103.","p":12,"docs":[{"key":"meta::Neurose - parte I","label":"Abrir Neurose — parte I (localizar capítulo 4)"}]},{"n":"Laplanche e Pontalis / Roudinesco e Plon","c":"Verbetes selecionados sobre pulsão; o plano não lista verbetes individualmente.","p":10,"docs":[{"key":"meta::Vocabulário da Psicanálise — Laplanche e Pontalis","label":"Abrir Vocabulário da Psicanálise"},{"key":"meta::Dicionário de Psicanálise — Roudinesco e Plon","label":"Abrir Dicionário de Psicanálise"}]},{"n":"Freud (1933), Novas conferências introdutórias","c":"Conferência XXXII, indicada no cronograma.","p":12,"docs":[{"key":"meta::Pulsão — slides","label":"Abrir slides que citam a Conferência XXXII"}]}]},{"d":"2026-11-17","s":"grupos","t":"Apresentação de trabalhos; grupos virtuais e revisão de conteúdos","r":[{"n":"Pieruccini, Ângela (2005)","c":"“Dinâmica dos Grupos aplicada em grupos virtuais: possibilidade ou ficção?”, Revista da SBDG, n. 2, p. 42–49."}],"note":"A apresentação de trabalhos foi confirmada. O cronograma original também prevê grupos virtuais e revisão; a distribuição entre os períodos não foi especificada."},{"d":"2026-11-17","s":"avaliacao","t":"Avaliação psicológica de pessoas trans","r":[],"note":"Palestra de Nathália de Souza Ávila; sem texto especificado."},{"d":"2026-11-18","s":"familia","t":"Atendimento familiar na Assistência Social","r":[],"note":"Previsto no cronograma original; a data também foi informada posteriormente para a Prova 2. Confira no Moodle.","conflict":true},{"d":"2026-11-18","s":"social","t":"Aula expositivo-dialogada — tema não informado","r":[],"note":"O plano informa aula, mas não registra o tema ou texto de leitura."},{"d":"2026-11-19","s":"tcc","t":"Atualidades em TCCs","r":[],"note":"Previsto no cronograma original; a data também foi informada posteriormente para a Prova 2. Confira no Moodle.","conflict":true},{"d":"2026-11-19","s":"avaliacao","t":"Ética na avaliação psicológica","r":[]},{"d":"2026-11-19","s":"social","t":"Apresentação — Grupo 4","r":[],"note":"Discussão coletiva; sem texto específico."},{"d":"2026-11-23","s":"familia","t":"Discussão sobre as palestras","r":[],"note":"Retomada dos atendimentos familiar clínico, hospitalar, escolar, jurídico e assistência social."},{"d":"2026-11-24","s":"avaliacao","t":"Palestra — Conselho de Orientação e Fiscalização (COF)","r":[],"note":"Atividade informada no cronograma; sem leitura específica."},{"d":"2026-11-25","s":"social","t":"Integração dos conteúdos","r":[]},{"d":"2026-12-02","s":"familia","t":"Entrega de notas e avaliação da disciplina","r":[],"note":"Sem leitura indicada."},{"d":"2026-12-02","s":"social","t":"Devolutiva de notas","r":[],"note":"Aula destinada à devolutiva."},{"d":"2026-12-03","s":"avaliacao","t":"Fechamento da disciplina","r":[],"note":"Sem nova leitura."}];
 const AGENDA_EXTRA_EXAMS_2026_2=[{"d":"2026-11-25","s":"familia","t":"Prova 2 — data do cronograma original","kind":"original"},{"d":"2026-11-26","s":"tcc","t":"Prova 2 — data do cronograma original","kind":"original"},{"d":"2026-11-26","s":"social","t":"Avaliação 4 — conforme plano enviado","kind":"original"},{"d":"2026-11-30","s":"familia","t":"PS (substituição)","kind":"ps"},{"d":"2026-11-30","s":"meta","t":"Prova de substituição","kind":"ps"},{"d":"2026-12-01","s":"grupos","t":"Prova substitutiva (PS)","kind":"ps"},{"d":"2026-12-01","s":"avaliacao","t":"Prova substitutiva cumulativa","kind":"ps"},{"d":"2026-12-03","s":"tcc","t":"Prova de substituição","kind":"ps"},{"d":"2026-12-07","s":"familia","t":"G2","kind":"g2"},{"d":"2026-12-07","s":"meta","t":"G2","kind":"g2"},{"d":"2026-12-08","s":"grupos","t":"G2","kind":"g2"},{"d":"2026-12-08","s":"avaliacao","t":"G2","kind":"g2"},{"d":"2026-12-09","s":"social","t":"PS","kind":"ps"},{"d":"2026-12-10","s":"tcc","t":"G2","kind":"g2"},{"d":"2026-12-16","s":"social","t":"G2","kind":"g2"}];
-let calendarView='provas',calendarShowPast=false;
+let calendarView='provas',calendarShowPast=false,thirdAgendaMonth=3;
 function calendarNiceDate(date){return new Date(date+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'short'}).replace(/^\w/,ch=>ch.toUpperCase())}
 function calendarShortDate(date){return new Date(date+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}
 function agendaSubjectLabel(k){return DB.subjects[k]?.name||k}
@@ -4479,7 +4480,8 @@ function calendarExamRow(e){
 function agendaMonthCalendar(year,month,events){
  const first=new Date(year,month-1,1),count=new Date(year,month,0).getDate();
  const offset=(first.getDay()+6)%7,slots=Math.ceil((offset+count)/7)*7;
- const monthName=month===11?'Novembro':'Dezembro';
+ const monthLabel=new Intl.DateTimeFormat('pt-BR',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(year,month-1,15)));
+ const monthName=monthLabel.charAt(0).toUpperCase()+monthLabel.slice(1);
  const byDay=new Map();
  for(const event of events){if(!byDay.has(event.d))byDay.set(event.d,[]);byDay.get(event.d).push(event);}
  const short={tcc:'TCC',familia:'Família',meta:'Metapsicologia',grupos:'Grupos',social:'Social',avaliacao:'Avaliação'};
@@ -4499,7 +4501,7 @@ function agendaMonthCalendar(year,month,events){
    '<div class="agenda-cal-events">'+items+'</div></div>';
  }
  return '<section class="agenda-calendar" aria-label="Calendário de '+monthName+' de '+year+'">'+
-  '<header class="agenda-calendar-top"><h2>'+monthName+' '+year+'</h2><span>Provas e avaliações</span></header>'+
+  '<header class="agenda-calendar-top"><h2>'+monthName+' '+year+'</h2><span>Provas e trabalhos</span></header>'+
   '<div class="agenda-calendar-weekdays" aria-hidden="true">'+['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(d=>'<span>'+d+'</span>').join('')+'</div>'+
   '<div class="agenda-calendar-grid">'+cells+'</div></section>';
 }
@@ -4526,6 +4528,7 @@ const CLASS_WEEK_2026_2={
  5:[]
 };
 function renderClassSchedule(embedded=false){
+ if(semester==='2027/1')return '<section class="section"><div class="subject-hub-empty" role="status">Ainda não há horários de aula definidos.</div></section>';
  const weekdayName=new Date().toLocaleDateString('en-US',{weekday:'long',timeZone:'America/Sao_Paulo'});
  const weekdayNumber={Sunday:0,Monday:1,Tuesday:2,Wednesday:3,Thursday:4,Friday:5,Saturday:6}[weekdayName];
  const available=semester==='2026/2';
@@ -4576,7 +4579,7 @@ function renderCalendar(){
  }
  const upcoming=lessons.filter(e=>calendarShowPast||e.d>=today);
  const tabs='<div class="agenda-switch" role="tablist" aria-label="Tipo de agenda">'+
- [['provas','▤','Provas e avaliações','Provas, trabalhos e apresentações'],['horarios','◷','Horários de aula','Grade semanal das disciplinas'],['conteudos','▦','Conteúdos das aulas','Conteúdo previsto e leituras']].map(([id,icon,name,sub])=>
+ [['provas','▤','Provas e trabalhos','Provas, trabalhos e apresentações'],['horarios','◷','Horários de aula','Grade semanal das disciplinas'],['conteudos','▦','Conteúdos das aulas','Conteúdo previsto e leituras']].map(([id,icon,name,sub])=>
  '<button type="button" class="agenda-switch-button" role="tab" aria-selected="'+(calendarView===id)+'" data-action="agenda-tab:'+id+'"><span class="agenda-switch-icon" aria-hidden="true">'+icon+'</span><span class="agenda-switch-copy"><strong>'+name+'</strong><small>'+sub+'</small></span></button>').join('')+'</div>';
  const caveat='<div class="agenda-caveat">Atenção às datas: Família e TCC tiveram alterações informadas depois da publicação dos cronogramas. O plano enviado de Psicologia Social também traz datas e numeração de avaliação diferentes. Confira o Moodle para confirmar alterações.</div>';
  const novemberExams=exams.filter(e=>e.d.startsWith('2026-11'));
@@ -5695,10 +5698,11 @@ function renderThirdSemester(){
  }
  if(current.page==='calendar'){
   const tabs='<div class="agenda-switch" role="tablist" aria-label="Tipo de agenda">'+
-   [['provas','▤','Provas e avaliações','Datas das avaliações'],['horarios','◷','Horários de aula','Grade semanal'],['conteudos','▦','Conteúdos das aulas','Conteúdo previsto e leituras']].map(([id,icon,title,desc])=>
+   [['provas','▤','Provas e trabalhos','Datas de provas e trabalhos'],['horarios','◷','Horários de aula','Grade semanal'],['conteudos','▦','Conteúdos das aulas','Conteúdo previsto e leituras']].map(([id,icon,title,desc])=>
    '<button type="button" class="agenda-switch-button" role="tab" aria-selected="'+(calendarView===id)+'" data-action="agenda-tab:'+id+'"><span class="agenda-switch-icon" aria-hidden="true">'+icon+'</span><span class="agenda-switch-copy"><strong>'+title+'</strong><small>'+desc+'</small></span></button>').join('')+'</div>';
-  const body=calendarView==='horarios'?renderClassSchedule(true):
-    '<section class="section"><div class="subject-hub-empty">'+(calendarView==='provas'?'As datas das avaliações de '+period+' ainda não foram informadas.':'Os conteúdos e as leituras de '+period+' ainda não foram informados.')+'</div></section>';
+  const empty='<section class="section"><div class="subject-hub-empty" role="status">'+(calendarView==='provas'?'Nenhuma prova ou trabalho informado.':'Nenhum conteúdo de aula informado.')+'</div></section>';
+   const thirdCalendar='<div class="agenda-calendar-layout"><div class="agenda-toolbar" aria-label="Navegação do calendário"><button type="button" class="agenda-toggle" data-action="agenda-month:prev" aria-label="Mês anterior" '+(thirdAgendaMonth<=1?'disabled':'')+'>← Anterior</button><button type="button" class="agenda-toggle" data-action="agenda-month:next" aria-label="Próximo mês" '+(thirdAgendaMonth>=12?'disabled':'')+'>Próximo →</button></div>'+agendaMonthCalendar(2027,thirdAgendaMonth,[])+'<p class="agenda-calendar-note" role="status">Nenhuma prova ou trabalho informado para este mês.</p></div>';
+   const body=calendarView==='horarios'?renderClassSchedule(true):calendarView==='provas'&&period==='2027/1'?thirdCalendar:empty;
   return head(period+' · '+ordinal+' semestre','Agenda e Horários','As informações serão preenchidas conforme os cronogramas forem publicados.')+
     tabs+'<div role="tabpanel">'+body+'</div>';
  }
@@ -6076,6 +6080,7 @@ function onAction(act,source=null){
   if(tab==='provas'||tab==='horarios'||tab==='conteudos'){calendarView=tab;go('calendar')}
   return;
  }
+ if(act==='agenda-month:prev'||act==='agenda-month:next'){if(semester==='2027/1'){thirdAgendaMonth=Math.max(1,Math.min(12,thirdAgendaMonth+(act==='agenda-month:next'?1:-1)));calendarView='provas';go('calendar')}return}
  if(act==='agenda-past'){calendarShowPast=!calendarShowPast;go('calendar');return}
  if(act.startsWith('agenda-topic:')){
   const [,subject,indexString]=act.split(':');
