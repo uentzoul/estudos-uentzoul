@@ -151,6 +151,37 @@ def deck_checks(page, f, mode, device, report):
     switch(f, "deck", mode)
     assert f.locator("#slide .objtext").first.inner_text() == before
     report.append("troca sem perder conteúdo")
+    if mode == "canva" and device == "desktop":
+        click(f, '[data-do="add-slide"]')
+        f.locator("#slide .objtext").first.fill("Memória e aprendizagem")
+        click(f, '[data-rh="open"]')
+        shown(f, "#psRehearsal")
+        f.locator('input[name="rhMode"][value="manual"]').check()
+        f.locator("#rhTarget").fill("3")
+        click(f, '[data-rh="start"]')
+        shown(f, "#rhTotal")
+        f.locator("#rhTranscript").fill("Psicologia, né.")
+        click(f, '[data-rh="next"]')
+        f.locator("#rhTranscript").fill("A memória ajuda a aprendizagem.")
+        click(f, '[data-rh="pause"]')
+        assert f.locator("#rhTimeState").inner_text() == "Pausado"
+        click(f, '[data-rh="pause"]')
+        click(f, '[data-rh="finish"]')
+        shown(f, ".rh-report")
+        assert "2/2" in f.locator(".rh-metrics").inner_text()
+        screenshot(page, device+"-ensaio-relatorio")
+        click(f, '[data-rh="questions"]')
+        shown(f, ".rh-question-title")
+        f.locator("#rhTranscript").fill("A memória participa da aprendizagem.")
+        click(f, '[data-rh="check-answer"]')
+        shown(f, "#rhFeedback")
+        click(f, '[data-rh="report"]')
+        click(f, '[data-rh="close"]')
+        click(f, '[data-rh="discard"]')
+        assert f.locator("#psRehearsal").count() == 0
+        assert f.locator("#rail [data-slide]").count() == 2
+        assert f.locator("#slide .objtext").first.inner_text() == "Memória e aprendizagem"
+        report.append("ensaio completo, relatório, banca e preservação dos slides")
     if mode == "canva":
         click(f, '[data-ps-canva-file]')
         shown(f, "#psOfficeMenu")

@@ -5822,7 +5822,7 @@ function render(){
  if(current.page==='workspace'){
   if(!document.getElementById('psicoWorkspaceFrame')){
    const frame=document.createElement('iframe');
-   frame.id='psicoWorkspaceFrame';frame.title='Meu Espaço · PsicoDocs, PsicoSlides, Caderno e Concentração';frame.allow='fullscreen';frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='same-origin';
+   frame.id='psicoWorkspaceFrame';frame.title='Meu Espaço · PsicoDocs, PsicoSlides, Caderno e Concentração';frame.allow='fullscreen; microphone';frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='same-origin';
    frame.addEventListener('load',()=>{try{const d=frame.contentDocument;if(d?.getElementById('app')?.childElementCount&&d.documentElement.dataset.theme===document.documentElement.dataset.theme)frame.dataset.workspaceReady='true';else if(d?.readyState==='complete'&&!d?.getElementById('app'))frame.dataset.workspaceReady='true'}catch(_){frame.dataset.workspaceReady='true'}});
    frame.src='./meu-espaco.html?v=20261205-elements-library-v1';$('main').replaceChildren(frame);
   }
