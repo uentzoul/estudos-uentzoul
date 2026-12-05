@@ -13,13 +13,8 @@ const escaped=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>
 function codeFrom(text){
  const raw=String(text||'').trim();
  if(/^[a-z0-9]{4,16}$/i.test(raw))return raw.toUpperCase();
- try{
-  const normalized=/^https?:\/\//i.test(raw)?raw:'https://'+raw;
-  const url=new URL(normalized);
-  const m=url.pathname.match(/^\/s\/([a-z0-9]{4,16})\/?$/i);
-  if(url.protocol==='https:'&&['sticker.ly','www.sticker.ly'].includes(url.hostname)&&m)return m[1].toUpperCase();
- }catch(_){}
- return '';
+ const match=raw.match(/^(?:https:\/\/)?(?:www\.)?sticker\.ly\/s\/([a-z0-9]{4,16})\/?(?:[?#][^\s]*)?$/i);
+ return match?match[1].toUpperCase():'';
 }
 function status(text,error=false){
  const node=modal?.querySelector('[data-pm-pack-status]');
