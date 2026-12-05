@@ -294,6 +294,80 @@ def deck_checks(page, f, mode, device, report):
     report.append("galeria compartilhada e paginação fora da rolagem")
     screenshot(page, device+"-"+mode)
 
+def study_checks(browser):
+    ctx=browser.new_context(viewport={"width":1440,"height":900})
+    ctx.route("**/*", lambda route: route.continue_() if route.request.url.startswith(BASE) or route.request.url.startswith(("data:", "blob:")) else route.abort())
+    page=ctx.new_page()
+    errors=[]
+    page.on("pageerror",lambda err:errors.append(str(err)))
+    page.route("**/__study_audit__",lambda route:route.fulfill(status=200,content_type="text/html",body="""<!doctype html><html data-theme="dark"><head></head><body>
+    <script>
+    window.uentzoulAIAuth={user:()=>({id:'qa-study',is_anonymous:false}),client:()=>null};
+    window.PSICO_ACADEMIC_ACCESS={verified:()=>false};window.PSICO_NOTEBOOK_IS_PHONE=()=>false;
+    // PDF.js API fixture: checks layout and interactions, not decoding of a real PDF.
+    window.pdfjsLib={GlobalWorkerOptions:{},getDocument:()=>({destroy(){},promise:Promise.resolve({numPages:3,destroy(){},getPage:async()=>({getViewport:({scale})=>({width:960*scale,height:540*scale}),render:({canvasContext})=>{canvasContext.fillStyle='#fafafa';canvasContext.fillRect(0,0,canvasContext.canvas.width,canvasContext.canvas.height);return {promise:Promise.resolve(),cancel(){}}}})})})};
+    </script><script src="/psico-study.js"></script><script>
+    PSICO_STUDY.configure({context:()=>({semester:'2026/2',subjects:{familia:'Psicologia da Família',tcc:'TCC'}}),materials:()=>[],resolve:async()=>{throw Error('no access')}});
+    </script><button id="start" onclick="PSICO_STUDY.open('class','familia')">Abrir aula</button><div id="lab"></div>
+    </body></html>"""))
+    report=[]
+    try:
+        page.goto(BASE+"/__study_audit__",wait_until="domcontentloaded")
+        page.locator("#start").click()
+        page.locator("#psStudyDialog[open]").wait_for()
+        nb=page.frame_locator(".st-frame")
+        nb.locator("#nbBookHeading").wait_for()
+        assert "Família" in nb.locator("#nbBookHeading").inner_text()
+        assert nb.locator("#nbWorkspace").is_visible()
+        assert page.locator("[data-st=subject]").is_disabled()
+        assert "Vincule" in page.locator("[data-st=material]").inner_text()
+        report.append("caderno real da disciplina e materiais protegidos")
+        page.locator('[data-st=file]').set_input_files({"name":"aula.pdf","mimeType":"application/pdf","buffer":b"%PDF-1.4"})
+        page.locator(".st-paper canvas").wait_for()
+        assert "1 de 3" in page.locator(".st-page").inner_text()
+        a=page.locator(".st-material").bounding_box()
+        d=page.locator(".st-divider").bounding_box()
+        n=page.locator(".st-notebook").bounding_box()
+        assert a and d and n and a["x"]+a["width"]<=n["x"]
+        assert a["height"]>300 and n["height"]>300
+        page.mouse.move(d["x"]+d["width"]/2,d["y"]+d["height"]/2)
+        page.mouse.down()
+        page.mouse.move(d["x"]+120,d["y"]+d["height"]/2,steps=8)
+        page.mouse.up()
+        assert page.locator(".st-material").bounding_box()["width"]>a["width"]+50
+        page.locator("[data-st=next]").click()
+        page.wait_for_function("document.querySelector('.st-page').textContent.includes('2 de 3')")
+        page.locator("[data-st=tools]").click()
+        assert not page.locator(".st-material .st-toolbar").first.is_visible()
+        assert not nb.locator("#nbTools").is_visible()
+        page.locator("[data-st=tools]").click()
+        page.locator("[data-st=focus]").click()
+        assert not page.locator(".st-notebook").is_visible()
+        page.locator("[data-st=focus]").click()
+        assert not page.locator(".st-material").is_visible()
+        page.locator("[data-st=focus]").click()
+        assert page.locator(".st-material").is_visible() and page.locator(".st-notebook").is_visible()
+        screenshot(page,"desktop-modo-aula-fixture")
+        report.append("divisão redimensionável, navegação e controles de foco com leitor simulado")
+        page.locator("[data-st=close]").click()
+        assert page.locator("#psStudyDialog").count()==0
+        page.evaluate("document.getElementById('lab').innerHTML=PSICO_STUDY.lab('familia','2026/2')")
+        page.locator("[data-st-case-action=next]").click()
+        assert page.locator(".st-dialogue .st-turn").count()==1
+        page.locator("[data-st-case-action=all]").click()
+        assert page.locator(".st-dialogue .st-turn").count()==6
+        assert "não é uma transcrição" in page.locator(".st-case").inner_text()
+        screenshot(page,"desktop-laboratorio")
+        report.append("diálogo progressivo e aviso de reconstrução")
+        assert not errors,errors
+        RESULTS.append({"device":"desktop","mode":"study","status":"passed","checks":report,"error":None,"pageerrors":errors})
+    except Exception as exc:
+        screenshot(page,"desktop-modo-aula-falha")
+        RESULTS.append({"device":"desktop","mode":"study","status":"failed","checks":report,"error":str(exc),"pageerrors":errors})
+    finally:
+        print(json.dumps(RESULTS[-1],ensure_ascii=False),flush=True)
+        ctx.close()
+
 with sync_playwright() as p:
     configs = [
         ("desktop", p.chromium, {"viewport":{"width":1440,"height":900}}, "light"),
@@ -325,6 +399,8 @@ with sync_playwright() as p:
                 RESULTS.append({"device":device,"mode":mode,"status":status,"checks":report,"error":problem,"pageerrors":errors})
                 print(json.dumps(RESULTS[-1],ensure_ascii=False),flush=True)
                 ctx.close()
+        if device=="desktop":
+            study_checks(browser)
         browser.close()
 (OUT/"resultado.json").write_text(json.dumps(RESULTS,ensure_ascii=False,indent=2),encoding="utf-8")
 if any(r["status"]=="failed" for r in RESULTS):
