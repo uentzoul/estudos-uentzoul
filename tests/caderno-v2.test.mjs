@@ -616,7 +616,8 @@ test('Caderno permite computador e tablet, mas bloqueia telefone mesmo autentica
 });
 
 test('Caderno ainda intocado abre em Editar; caderno com conteúdo inicia em leitura',()=>{
- assert.match(script,/editEnabled=!activeBook\(\)\.pages\.some\(hasPageContent\)/);
+ assert.match(script,/editEnabled=studyMode\|\|!activeBook\(\)\.pages\.some\(hasPageContent\)/);
+ assert.match(script,/data\.mode=studyMode\?'text':'none'/);
  assert.match(script,/editEnabled=!activeBook\(\)\.pages\.some\(hasPageContent\);\s*data\.mode='none';/);
  assert.match(script,/const hasPageContent=p=>!!\(String\(p\?\.date\|\|''\)\.trim\(\)/);
  assert.match(script,/refreshTools\(\);syncNotebookUI\(\)/);
