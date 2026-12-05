@@ -39,19 +39,35 @@ html[data-study=true] .nb-tools .nb-tool{min-height:28px;font-size:11px;padding:
 html[data-study=true] .nb-tools .nb-icon-tool{width:29px;height:29px;font-size:15px}
 html[data-study=true] .nb-workspace{min-height:0;flex:1}
 html[data-study=true] .nb-view{min-height:0;min-width:0}
-html[data-study=true] .nb-stage{padding:12px 12px 36px}
+html[data-study=true] .nb-stage{width:max-content;min-width:100%;padding:22px 20px 44px;justify-content:center;align-items:flex-start}
+html[data-study=true] .nb-workspace.rail-open .nb-stage{padding:22px 20px 44px}
+html[data-study=true] .nb-sheet-wrap{margin:0 auto}
+html[data-study=true] .nb-stage.nb-double{justify-content:center;padding:22px 20px 44px}
+html[data-study=true] .nb-page-rail{top:8px;bottom:8px;width:174px;transform:translateX(-174px)}
+html[data-study=true] .nb-page-rail.is-open{transform:translateX(0)}
+html[data-study=true] .nb-rail-tab{left:174px;width:23px;height:62px;border-radius:0 8px 8px 0}
+html[data-study=true] .nb-rail-inner{box-shadow:0 7px 24px #0003}
+html[data-study=true] .nb-view{scrollbar-width:thin}
+html[data-study=true] .nb-shelf-heading h2{font-size:clamp(19px,4vw,26px)}
+html[data-study=true] .nb-shelf-heading-row{flex-wrap:wrap;gap:10px}
+html[data-study=true] .nb-tools{scrollbar-width:thin}
+html[data-study=true] .nb-page-control{max-width:100%;flex-shrink:0}
+html[data-study=true] .nb-top-right{min-width:0}
+html[data-study=true] .nb-status{white-space:normal;overflow-wrap:anywhere}
+html[data-study=true] .nb-format-panel{top:clamp(70px,18vh,132px);bottom:auto;overscroll-behavior:contain}
+@media(max-width:440px){html[data-study=true] .nb-stage,html[data-study=true] .nb-workspace.rail-open .nb-stage{padding:18px 16px 38px}html[data-study=true] .nb-top{padding:6px 8px}html[data-study=true] .nb-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}html[data-study=true] .nb-tools{max-height:28dvh}}
 html[data-study=true] .nb-page-control{gap:6px;flex-wrap:wrap;padding:5px 8px;font-size:11px}
 html[data-study=true] .nb-page-btn{font-size:11px;padding:5px 8px}
 html[data-study=true] .nb-zoom{max-width:100%}
 html[data-study=true] .nb-shelf{overflow:auto;min-height:0;flex:1}
 html[data-study=true] .nb-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 html[data-study=true] .nb-page-control[hidden],html[data-study=true] .nb-tools[hidden],html[data-study=true] .nb-workspace[hidden],html[data-study=true] .nb-shelf[hidden]{display:none!important}
-html[data-study=true] .nb-format-panel{position:fixed;top:auto;left:12px;right:12px;width:auto;max-width:calc(100% - 24px);max-height:45vh;overflow:auto;z-index:70}
+html[data-study=true] .nb-format-panel{position:fixed;left:12px;right:12px;width:auto;max-width:calc(100% - 24px);max-height:45vh;overflow:auto;z-index:70}
 </style>
 </head>
 <body><div id="nbRoot" class="nb-guard" role="status">Carregando os cadernos da sua conta…</div>
 <script src="caderno-pdf.js?v=20261201-psicoteca-identidade-v1" defer></script>
-<script src="caderno.js?v=20261205-study-4" defer></script>
+<script src="caderno.js?v=20261205-study-5" defer></script>
 <script src="caderno-tutorial.js?v=20261201-psicoteca-identidade-v1" defer></script><script>
 (function(){
 'use strict';
