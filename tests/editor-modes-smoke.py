@@ -308,7 +308,7 @@ def study_checks(browser):
     window.pdfjsLib={GlobalWorkerOptions:{},getDocument:()=>({destroy(){},promise:Promise.resolve({numPages:3,destroy(){},getPage:async()=>({getViewport:({scale})=>({width:960*scale,height:540*scale}),render:({canvasContext})=>{canvasContext.fillStyle='#fafafa';canvasContext.fillRect(0,0,canvasContext.canvas.width,canvasContext.canvas.height);return {promise:Promise.resolve(),cancel(){}}}})})})};
     </script><script src="/psico-study.js"></script><script>
     PSICO_STUDY.configure({context:()=>({semester:'2026/2',subjects:{familia:'Psicologia da Família',tcc:'TCC'}}),materials:()=>[],resolve:async()=>{throw Error('no access')}});
-    </script><button id="start" onclick="PSICO_STUDY.open('class','familia')">Abrir aula</button><div id="lab"></div>
+    </script><button id="start" onclick="PSICO_STUDY.open('class')">Abrir aula</button><div id="lab"></div>
     </body></html>"""))
     report=[]
     try:
@@ -316,15 +316,36 @@ def study_checks(browser):
         page.locator("#start").click()
         page.locator("#psStudyDialog[open]").wait_for()
         nb=page.frame_locator(".st-frame")
-        nb.locator("#nbBookHeading").wait_for()
+        nb.locator('[data-nb-shelf-book]').first.wait_for(state="visible")
+        nb.get_by_role("button",name="Abrir Psicologia da Família",exact=True).click()
+        nb.locator("#nbWorkspace").wait_for(state="visible")
         assert "Família" in nb.locator("#nbBookHeading").inner_text()
-        assert nb.locator("#nbWorkspace").is_visible()
-        assert page.locator("[data-st=subject]").is_disabled()
+        assert page.locator("[data-st=subject]").is_enabled()
+        page.locator("[data-st=subject]").select_option("familia")
+        rail=nb.locator("#nbPageRail")
+        rail_toggle=nb.locator('[data-nb-action="toggleRail"]')
+        assert rail_toggle.get_attribute("aria-expanded")=="false"
+        # A folha deve ter margem visível dos dois lados.
+        nb.locator("#nbSheet").evaluate("""el=>new Promise((resolve,reject)=>{
+          let count=0;const wait=()=>{const r=el.getBoundingClientRect(),v=el.closest('.nb-view').getBoundingClientRect();
+            if(r.left-v.left>=16 && v.right-r.right>=16)resolve(true);
+            else if(++count>100)reject(Error('Folha sem respiro: '+JSON.stringify([r.left-v.left,v.right-r.right])));
+            else setTimeout(wait,40)};wait()})""")
+        rail_toggle.click()
+        assert rail_toggle.get_attribute("aria-expanded")=="true"
+        assert "is-open" in rail.get_attribute("class")
+        rail_toggle.click()
+        assert rail_toggle.get_attribute("aria-expanded")=="false"
+        report.append("estante e filtro independentes; folhas fechadas e margem visível no caderno")
         assert "Vincule" in page.locator("[data-st=material]").inner_text()
         report.append("caderno real da disciplina e materiais protegidos")
         page.locator('[data-st=file]').set_input_files({"name":"aula.pdf","mimeType":"application/pdf","buffer":b"%PDF-1.4"})
         page.locator(".st-paper canvas").wait_for()
         assert "1 de 3" in page.locator(".st-page").inner_text()
+        slide=page.locator(".st-paper canvas").bounding_box()
+        viewport=page.locator(".st-view").bounding_box()
+        assert slide and viewport and slide["width"]<viewport["width"] and slide["height"]<viewport["height"]
+        assert page.locator(".st-file-title").inner_text()=="aula.pdf"
         # Digitar numa folha real e folhear o material sem tirar o foco.
         nb.locator('[data-nb-action="text"]').click()
         sheet=nb.locator("#nbSheet")
@@ -363,6 +384,8 @@ def study_checks(browser):
         assert editor.evaluate("el=>el===document.activeElement")
         assert editor.input_value()=="Anotação durante a aula"
         report.append("folhear durante a digitação sem alterar foco ou texto; terceira tecla e Alt direito ignorados")
+        nb.locator('[data-nb-action="zoomOut"]').click()
+        custom_zoom=nb.locator("#nbZoomText").inner_text()
         a=page.locator(".st-material").bounding_box()
         d=page.locator(".st-divider").bounding_box()
         n=page.locator(".st-notebook").bounding_box()
@@ -373,6 +396,8 @@ def study_checks(browser):
         page.mouse.move(d["x"]+120,d["y"]+d["height"]/2,steps=8)
         page.mouse.up()
         assert page.locator(".st-material").bounding_box()["width"]>a["width"]+50
+        page.wait_for_timeout(350)
+        assert nb.locator("#nbZoomText").inner_text()==custom_zoom,"redimensionamento restaurou o zoom manual"
         page.locator("[data-st=next]").click()
         page.wait_for_function("document.querySelector('.st-page').textContent.includes('2 de 3')")
         page.locator("[data-st=tools]").click()
@@ -386,7 +411,7 @@ def study_checks(browser):
         page.locator("[data-st=focus]").click()
         assert page.locator(".st-material").is_visible() and page.locator(".st-notebook").is_visible()
         screenshot(page,"desktop-modo-aula-fixture")
-        report.append("divisão redimensionável, navegação e controles de foco com leitor simulado")
+        report.append("divisão redimensionável, zoom manual preservado, slides ajustados à área e controles de foco com leitor simulado")
         page.locator("[data-st=close]").click()
         page.locator("#psStudyDialog").wait_for(state="detached")
         page.evaluate("document.getElementById('lab').innerHTML=PSICO_STUDY.lab('familia','2026/2')")
