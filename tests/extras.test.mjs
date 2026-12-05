@@ -322,7 +322,7 @@ test('Revelar respostas mostra apenas a data selecionada, nunca dias futuros',()
 
 test('PSICO tem agenda clássica independente e seis respostas extras únicas por dia e ciclo',()=>{
  const e=engine(), forbidden=new Set(['RONCO','DEDOS','NETAS','ROTAS','SORRI','QUERO']);
- const dates=[["2026-12-06",85,42],["2027-03-01",79,44]];
+ const dates=[["2026-12-06",85,42],["2027-03-01",171,44]];
  for(const [start,classicCycle,multiCycle] of dates){
   const classics=new Set(),extras=new Set();
   for(let i=0;i<Math.max(classicCycle,multiCycle);i++){
@@ -337,6 +337,15 @@ test('PSICO tem agenda clássica independente e seis respostas extras únicas po
   assert.equal(classics.size,classicCycle);
   assert.equal(extras.size,multiCycle*6);
  }
+});
+test('Clássico reserva o acervo acadêmico para março, sem repetir respostas das férias',()=>{
+ const e=engine(),holiday=new Set(),semester=new Set();
+ const at=(start,i)=>new Date(Date.parse(start+'T12:00:00Z')+i*86400000).toISOString().slice(0,10);
+ for(let i=0;i<85;i++)holiday.add(norm(e.getPsicoWordsFor(at('2026-12-06',i),'classico')[0].word));
+ for(let i=0;i<171;i++)semester.add(norm(e.getPsicoWordsFor(at('2027-03-01',i),'classico')[0].word));
+ assert.equal(holiday.size,85);assert.equal(semester.size,171);
+ for(const word of semester)assert.ok(!holiday.has(word),word+' consumida nas férias');
+ for(const word of ['EDIPO','CISAO','LAPSO','TOTEM','FOBIA','LAUDO','ETICA','LABIL','GLIAS'])assert.ok(semester.has(word)&&!holiday.has(word),word);
 });
 test('CONTEXTO possui agenda acadêmica sem repetição durante as férias e reserva conceitos avançados para março',()=>{
  const e=engine(),vacation=new Set(),semester=new Set();
