@@ -24,10 +24,34 @@ html[data-nb-motion="off"] .nb-tool,html[data-nb-motion="off"] .nb-format-panel,
 html[data-nb-motion="off"]::view-transition-group(*),html[data-nb-motion="off"]::view-transition-old(*),html[data-nb-motion="off"]::view-transition-new(*){animation-duration:0s!important}
 @media(prefers-reduced-motion:reduce){.nb-primary-tools .nb-icon-tool,.nb-format-trigger .nb-menu-chevron{transition:none!important;scale:none!important;rotate:none!important}}
 </style><link rel="stylesheet" href="psicoteca-ui.css?v=20261203-coherence-v2">
+<style>
+html[data-study=true],html[data-study=true] body{height:100%;overflow:hidden}
+html[data-study=true] #nbRoot.nb-app{height:100dvh;min-height:0;max-height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+html[data-study=true] .nb-top{flex-wrap:wrap;gap:6px;padding:8px 10px;min-height:0;align-items:center}
+html[data-study=true] .nb-brand{min-width:0;flex:1}
+html[data-study=true] .nb-brand h1{font-size:15px;line-height:1.25;max-width:100%;overflow-wrap:anywhere}
+html[data-study=true] .nb-brand p{display:none}
+html[data-study=true] .nb-top-right{gap:5px;flex-wrap:wrap}
+html[data-study=true] .nb-status{max-width:150px;font-size:10px}
+html[data-study=true] .nb-tools{gap:5px;padding:5px 8px;max-height:34dvh;overflow:auto;align-items:center;flex:none}
+html[data-study=true] .nb-tools .nb-toolgroup{gap:4px}
+html[data-study=true] .nb-tools .nb-tool{min-height:28px;font-size:11px;padding:5px 7px}
+html[data-study=true] .nb-tools .nb-icon-tool{width:29px;height:29px;font-size:15px}
+html[data-study=true] .nb-workspace{min-height:0;flex:1}
+html[data-study=true] .nb-view{min-height:0;min-width:0}
+html[data-study=true] .nb-stage{padding:12px 12px 36px}
+html[data-study=true] .nb-page-control{gap:6px;flex-wrap:wrap;padding:5px 8px;font-size:11px}
+html[data-study=true] .nb-page-btn{font-size:11px;padding:5px 8px}
+html[data-study=true] .nb-zoom{max-width:100%}
+html[data-study=true] .nb-shelf{overflow:auto;min-height:0;flex:1}
+html[data-study=true] .nb-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-study=true] .nb-page-control[hidden],html[data-study=true] .nb-tools[hidden],html[data-study=true] .nb-workspace[hidden],html[data-study=true] .nb-shelf[hidden]{display:none!important}
+html[data-study=true] .nb-format-panel{position:fixed;top:auto;left:12px;right:12px;width:auto;max-width:calc(100% - 24px);max-height:45vh;overflow:auto;z-index:70}
+</style>
 </head>
 <body><div id="nbRoot" class="nb-guard" role="status">Carregando os cadernos da sua conta…</div>
 <script src="caderno-pdf.js?v=20261201-psicoteca-identidade-v1" defer></script>
-<script src="caderno.js?v=20261203-coherence-v2" defer></script>
+<script src="caderno.js?v=20261205-study-1" defer></script>
 <script src="caderno-tutorial.js?v=20261201-psicoteca-identidade-v1" defer></script><script>
 (function(){
 'use strict';
