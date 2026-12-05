@@ -320,17 +320,22 @@ test('Revelar respostas mostra apenas a data selecionada, nunca dias futuros',()
  }
 });
 
-test('PSICO mantém sete respostas distintas por dia e não repete no mesmo ciclo editorial',()=>{
- const e=engine();
- for(const [start,cycle] of [['2026-12-06',18],['2027-03-01',20]]){
-  const all=new Set();
-  for(let i=0;i<cycle;i++){
+test('PSICO tem agenda clássica independente e seis respostas extras únicas por dia e ciclo',()=>{
+ const e=engine(), forbidden=new Set(['RONCO','DEDOS','NETAS','ROTAS','SORRI','QUERO']);
+ const dates=[["2026-12-06",85,42],["2027-03-01",79,44]];
+ for(const [start,classicCycle,multiCycle] of dates){
+  const classics=new Set(),extras=new Set();
+  for(let i=0;i<Math.max(classicCycle,multiCycle);i++){
    const day=new Date(Date.parse(start+'T12:00:00Z')+i*86400000).toISOString().slice(0,10);
+   if(start==='2026-12-06'&&day>='2027-03-01')break;
    const words=Array.from(e.getPsicoDayWordsFor(day),x=>norm(x.word));
    assert.equal(words.length,7);assert.equal(new Set(words).size,7);
-   for(const word of words){assert.ok(!all.has(word),day+' repete '+word+' dentro do ciclo');all.add(word)}
+   assert.ok(words.every(w=>w.length===5&&!forbidden.has(w)));
+   if(i<classicCycle){assert.ok(!classics.has(words[0]),day+' repete Clássico');classics.add(words[0])}
+   if(i<multiCycle)for(const word of words.slice(1)){assert.ok(!extras.has(word),day+' repete extra');extras.add(word)}
   }
-  assert.equal(all.size,cycle*7);
+  assert.equal(classics.size,classicCycle);
+  assert.equal(extras.size,multiCycle*6);
  }
 });
 test('CONTEXTO possui agenda acadêmica sem repetição durante as férias e reserva conceitos avançados para março',()=>{
