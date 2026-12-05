@@ -680,7 +680,8 @@ test('Pacotes pessoais mantêm biblioteca por conta e links seguros do Sticker.l
  const js=read('chat-sticker-personal.js'),css=read('chat-sticker-personal.css');
  assert.match(html,/chat-sticker-personal\.js\?v=/);
  assert.match(html,/chat-sticker-personal\.css\?v=/);
- for(const term of [/data-pm-sticker-add/,/data-pm-pack-import/,/data-pm-pack-upload/,/uentzoul_sticker_packs/,/uentzoul_stickers/,/owner_id/,/stickerly-pack/,/source_type:'upload'/,/enabled:false/])assert.match(js,term);
+ for(const term of [/data-pm-sticker-add/,/data-pm-pack-import/,/uentzoul_sticker_packs/,/owner_id/,/stickerly-pack/,/confirmedRights:true/,/enabled:false/,/Código do Sticker.ly/])assert.match(js,term);
+ assert.doesNotMatch(js,/data-pm-pack-upload|pmPackFiles|uploadPersonal|Imagens próprias|data-pm-pack-mode/);
  assert.match(css,/max-width:600px/);
  assert.doesNotThrow(()=>new vm.Script(js));
  const parser=js.match(/function codeFrom\(text\)\{[\s\S]*?\n\}/)?.[0];
