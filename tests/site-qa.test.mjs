@@ -1689,7 +1689,8 @@ test('Primeiro semestre usa a interface comum em todas as áreas e preserva seus
  win.PSICO_PRACTICE={flashcards:(id,topics,period)=>'<div data-flash="'+id+'">'+period+' '+topics.length+'</div>',cases:id=>'<div data-case="'+id+'"></div>'};
  win.renderStudyGuide=id=>'<div data-guide="'+id+'"></div>';
  const ctx={window:win,DB:db,current,semester:'2026/1',getSubject:id=>db.subjects[id],currentExamKeys:new Set(),readyExamsFor:id=>db.exams.filter(e=>e.subject===id),color:()=> '#637bb2',semesterLabel:()=> '1º semestre',esc:escapeHtml,topicProgressKey:(id,i)=>'topic:'+id+':'+i,doneCount:keys=>keys.length?1:0,isDone:key=>key.endsWith(':0'),doneBox:key=>'<input data-done="'+key+'">',fmtPct:(a,b)=>b?Math.round(100*a/b):0,visibleMaterialVersions:x=>x,docCard:()=>'',isCurrentExamMaterial:()=>false,adminScheduledMaterial:()=>false,organizedSubjectMaterials:()=>'<div data-materials></div>',renderAudio:()=>'<section class="podcasts-minimal"></section>',examCard:e=>'<div data-exam="'+e.id+'"></div>'};
- const render=vm.runInNewContext(renderSource+'\nrenderSubject',ctx);
+ const studyHelper=html.slice(html.indexOf('function studyHubButtons(k){'),html.indexOf('window.PSICO_STUDY?.configure('));
+ const render=vm.runInNewContext(studyHelper+'\n'+renderSource+'\nrenderSubject',ctx);
  for(const id of Object.keys(raw)){
   current.subjectArea='home';let result=render(id);
   for(const area of ['docs','guided','tests','flash','cases','podcasts','topics'])assert.ok(result.includes('data-action="subjectArea:'+area+'"'),id+' '+area);
@@ -2340,6 +2341,7 @@ test('Mesa de Estudos conecta caderno e materiais sem misturar permissões',()=>
  const api=window.PSICO_STUDY;
  assert.equal(typeof api.open,'function');
  assert.equal(api.cases.length,2);
+ assert.equal(api.chooseShortcuts().prev,'key:Alt+PageUp');assert.equal(api.chooseShortcuts(['key:Alt+PageDown']).next,'key:Control+Alt+PageDown');assert.equal(api.chooseShortcuts(['key:Alt+PageUp','key:Control+Alt+PageDown','key:Alt+Shift+PageUp']),null);
  for(const c of api.cases){
   assert.match(c.url,/^https:\/\/pmc\.ncbi\.nlm\.nih\.gov\/articles\//);
   assert.match(c.doi,/^10\./);assert.equal(c.license,'CC BY');
