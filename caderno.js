@@ -83,7 +83,7 @@ function selectedSemester(){
 const SEMESTER=selectedSemester();
 const studyParams=new URLSearchParams(location.search),studyMode=studyParams.get('study')==='1',studySubject=studyParams.get('subject')||'';
 if(studyMode)document.documentElement.dataset.study='true';
-let studyToolsHidden=false,studyOpened=false;
+let studyToolsHidden=false,studyOpened=false,studyOriginalLayout=null,studyOriginalZoom=null;
 const SEMESTER_LABEL={'2026/1':'1º semestre','2026/2':'2º semestre','2027/1':'3º semestre'}[SEMESTER];
 const STORE=SEMESTER==='2026/2'?'uentzoul:caderno:alpha2:'+userId:
  'psicomoodle:caderno:'+SEMESTER+':alpha1:'+userId;
@@ -199,12 +199,13 @@ function serializable(){
   }
   book.pages=cleaned;
  }
- return {...data,pages:undefined};
+ return {...data,layout:studyMode&&studyOriginalLayout?studyOriginalLayout:data.layout,zoom:studyMode&&studyOriginalZoom!==null?studyOriginalZoom:data.zoom,pages:undefined};
 }
 function restoreState(serialized){
  const previousPreference=notebookFont(data.fontPreference);
- const saved=JSON.parse(serialized);
+ const saved=JSON.parse(serialized),studyLayout=studyOpened?data.layout:null,studyZoom=studyOpened?data.zoom:null;
  data={...defaults(),...saved,curriculumSeeded:true};
+ if(studyMode&&studyOpened){data.layout=studyLayout;data.zoom=studyZoom}
  data.fontPreference=notebookFont(saved.fontPreference??previousPreference);
  data.font=data.fontPreference;
  if(!Array.isArray(data.books)||!data.books.length)data.books=defaults().books;
@@ -3301,8 +3302,8 @@ syncTheme();window.matchMedia('(prefers-color-scheme:dark)').addEventListener?.(
 setInterval(syncTheme,1100);
 renderAll();
 setZoom(data.zoom,false);
-function studyFit(){if(!studyMode||shelfOpen||!view.clientWidth)return;setZoom(Math.max(.42,Math.min(1.15,(view.clientWidth-28)/W)),false);}
-function openStudyBook(){if(!studyMode||studyOpened)return;studyOpened=true;const id=SUBJECT_BOOKS.find(b=>b.id.replace(/^materia-(?:20\d{2}-[12]-)?/,'').replace(/^metapsicologia$/,'meta')===studySubject)?.id;if(id&&data.books.some(b=>b.id===id)){openShelfBook(id,null,false);setEditEnabled(true);data.mode='text';refreshTools();syncNotebookUI();}else showShelf(false);studyFit();}
+function studyFit(){if(!studyMode||shelfOpen||!view.clientWidth)return;setZoom(Math.max(.42,Math.min(1.15,(view.clientWidth-28)/(W*(data.layout==='book'?2:1)))),false);}
+function openStudyBook(){if(!studyMode||studyOpened)return;studyOpened=true;studyOriginalLayout=data.layout;studyOriginalZoom=data.zoom;data.layout='single';const id=SUBJECT_BOOKS.find(b=>b.id.replace(/^materia-(?:20\d{2}-[12]-)?/,'').replace(/^metapsicologia$/,'meta')===studySubject)?.id;if(id&&data.books.some(b=>b.id===id)){openShelfBook(id,null,false);setEditEnabled(true);data.mode='text';refreshTools();syncNotebookUI();}else showShelf(false);studyFit();}
 if(studyMode){window.PSICO_NOTEBOOK_STUDY={tools(hidden){studyToolsHidden=!!hidden;syncNotebookUI()},fit:studyFit};const ro=new ResizeObserver(()=>{if(!editing)studyFit()});ro.observe(view);if(!notebookClient())openStudyBook();}
 void loadCloud();
 window.addEventListener('online',()=>{
