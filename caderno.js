@@ -2548,7 +2548,6 @@ function bindShortcut(event){
  if(event.key==='Escape'){listening='';updateShortcutsList();return}
  if(['Control','Alt','Shift','Meta','Tab'].includes(event.key))return;
  const code=shortcutEventString(event);
- const studyKeys=studySyncKeys();if(studyKeys&&(code===studyKeys.prev||code===studyKeys.next)){$('nbShortcutHint').textContent='Este atalho folheia o material no Modo Aula. Escolha outro.';return}
  const reserved=/^key:(?:Control|Meta)\+(?:Key[WRLT]|Digit[0-9])$/.test(code)||
   /^key:Alt\+Arrow(?:Left|Right)$/.test(code)||event.key==='F5';
  if(reserved){$('nbShortcutHint').textContent='Este atalho é reservado pelo navegador. Escolha outro.';return}
@@ -3306,7 +3305,7 @@ renderAll();
 setZoom(data.zoom,false);
 function studyFit(){if(!studyMode||shelfOpen||!view.clientWidth)return;setZoom(Math.max(.42,Math.min(1.15,(view.clientWidth-28)/(W*(data.layout==='book'?2:1)))),false);}
 function openStudyBook(){if(!studyMode||studyOpened)return;studyOpened=true;studySyncKeys();studyOriginalLayout=data.layout;studyOriginalZoom=data.zoom;data.layout='single';const id=SUBJECT_BOOKS.find(b=>b.id.replace(/^materia-(?:20\d{2}-[12]-)?/,'').replace(/^metapsicologia$/,'meta')===studySubject)?.id;if(id&&data.books.some(b=>b.id===id)){openShelfBook(id,null,false);setEditEnabled(true);data.mode='text';refreshTools();syncNotebookUI();}else showShelf(false);studyFit();}
-if(studyMode){window.PSICO_NOTEBOOK_STUDY={tools(hidden){studyToolsHidden=!!hidden;syncNotebookUI()},fit:studyFit,syncKeys:studySyncKeys};document.addEventListener('keydown',event=>{if(listening||root.querySelector('.nb-book-custom-dialog[open]')||!$('nbShortcutsDialog').hidden)return;try{parent.PSICO_STUDY?.handleMaterialKey(event,window)}catch(_){}},true);const ro=new ResizeObserver(()=>{if(!editing)studyFit()});ro.observe(view);if(!notebookClient())openStudyBook();}
+if(studyMode){window.PSICO_NOTEBOOK_STUDY={tools(hidden){studyToolsHidden=!!hidden;syncNotebookUI()},fit:studyFit,syncKeys:studySyncKeys,isOpen:()=>!shelfOpen};const resetStudyKeys=()=>{try{parent.PSICO_STUDY?.resetMaterialKeys(window)}catch(_){}};for(const type of ['keydown','keyup'])document.addEventListener(type,event=>{if(listening||root.querySelector('.nb-book-custom-dialog[open]')||!$('nbShortcutsDialog').hidden){resetStudyKeys();return}try{parent.PSICO_STUDY?.handleMaterialKey(event,window)}catch(_){}},true);document.addEventListener('pointerdown',resetStudyKeys,true);document.addEventListener('visibilitychange',resetStudyKeys);window.addEventListener('blur',resetStudyKeys);const ro=new ResizeObserver(()=>{if(!editing)studyFit()});ro.observe(view);if(!notebookClient())openStudyBook();}
 void loadCloud();
 window.addEventListener('online',()=>{
  if(!cloudReady)void loadCloud();
