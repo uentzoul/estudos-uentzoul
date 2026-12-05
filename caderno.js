@@ -81,6 +81,9 @@ function selectedSemester(){
  return Object.hasOwn(SEMESTERS,value)?value:'2026/2';
 }
 const SEMESTER=selectedSemester();
+const studyParams=new URLSearchParams(location.search),studyMode=studyParams.get('study')==='1',studySubject=studyParams.get('subject')||'';
+if(studyMode)document.documentElement.dataset.study='true';
+let studyToolsHidden=false,studyOpened=false;
 const SEMESTER_LABEL={'2026/1':'1º semestre','2026/2':'2º semestre','2027/1':'3º semestre'}[SEMESTER];
 const STORE=SEMESTER==='2026/2'?'uentzoul:caderno:alpha2:'+userId:
  'psicomoodle:caderno:'+SEMESTER+':alpha1:'+userId;
@@ -330,7 +333,7 @@ function reportNotebookRoute(){
  }catch(_){}
 }
 function syncNotebookUI(){
- reportNotebookRoute();
+ if(!studyMode)reportNotebookRoute();
  const writtenDate=String(page().date||'');
  const readDate=$('nbPaperDateRead');
  if(readDate){readDate.hidden=!writtenDate;readDate.textContent=writtenDate?new Date(writtenDate+'T12:00:00').toLocaleDateString('pt-BR'):'';}
@@ -340,7 +343,7 @@ function syncNotebookUI(){
  root.classList.toggle('nb-editing',!shelfOpen&&editEnabled);
  $('nbShelf').hidden=!shelfOpen;
  $('nbWorkspace').hidden=shelfOpen;
- $('nbTools').hidden=shelfOpen||!editEnabled;
+ $('nbTools').hidden=shelfOpen||!editEnabled||studyMode&&studyToolsHidden;
  root.querySelector('.nb-page-control').hidden=shelfOpen||galleryOpen;
  $('nbEditToggle').hidden=shelfOpen;
  $('nbEditToggle').textContent=editEnabled?'✓ Concluir edição':'✎ Editar';
@@ -494,7 +497,7 @@ async function loadCloud(){
  }catch(_){
   status('Nuvem indisponível · anotações mantidas neste dispositivo','error');
   clearTimeout(retryTimer);retryTimer=setTimeout(()=>{retryTimer=null;void loadCloud()},15000);
- }finally{cloudLoading=false;}
+ }finally{cloudLoading=false;if(studyMode&&!studyOpened)openStudyBook();}
 }
 function status(message,kind){
  const e=document.getElementById('nbStatus');if(!e)return;
@@ -3298,6 +3301,9 @@ syncTheme();window.matchMedia('(prefers-color-scheme:dark)').addEventListener?.(
 setInterval(syncTheme,1100);
 renderAll();
 setZoom(data.zoom,false);
+function studyFit(){if(!studyMode||shelfOpen||!view.clientWidth)return;setZoom(Math.max(.42,Math.min(1.15,(view.clientWidth-28)/W)),false);}
+function openStudyBook(){if(!studyMode||studyOpened)return;studyOpened=true;const id=SUBJECT_BOOKS.find(b=>b.id.replace(/^materia-(?:20\d{2}-[12]-)?/,'').replace(/^metapsicologia$/,'meta')===studySubject)?.id;if(id&&data.books.some(b=>b.id===id)){openShelfBook(id,null,false);setEditEnabled(true);data.mode='text';refreshTools();syncNotebookUI();}else showShelf(false);studyFit();}
+if(studyMode){window.PSICO_NOTEBOOK_STUDY={tools(hidden){studyToolsHidden=!!hidden;syncNotebookUI()},fit:studyFit};const ro=new ResizeObserver(()=>{if(!editing)studyFit()});ro.observe(view);if(!notebookClient())openStudyBook();}
 void loadCloud();
 window.addEventListener('online',()=>{
  if(!cloudReady)void loadCloud();
