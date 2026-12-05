@@ -103,6 +103,9 @@ jobs:
               if page.is_file():
                   source = page.read_text(encoding='utf-8')
                   page.write_text(ui_asset.sub(lambda m: m.group(1) + '?v=' + build, source), encoding='utf-8')
+          # Version the independent sticker-pack handler and stylesheet.
+          sticker_asset = re.compile(r'(chat-sticker-personal\.(?:js|css))(?:\?v=[A-Za-z0-9_-]+)?(?=["\x27])')
+          html = sticker_asset.sub(lambda m: m.group(1) + '?v=' + build, html)
           path.write_text(html, encoding='utf-8')
           Path('site-version.txt').write_text(build + '\n', encoding='utf-8')
           print('Publicando versão', build)
