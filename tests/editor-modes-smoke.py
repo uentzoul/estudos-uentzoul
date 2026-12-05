@@ -300,7 +300,7 @@ def study_checks(browser):
     page=ctx.new_page()
     errors=[]
     page.on("pageerror",lambda err:errors.append(str(err)))
-    page.route("**/__study_audit__",lambda route:route.fulfill(status=200,content_type="text/html",body="""<!doctype html><html data-theme="dark"><head></head><body>
+    page.route("**/__study_audit__",lambda route:route.fulfill(status=200,content_type="text/html",body="""<!doctype html><html data-theme="dark"><head><meta charset="utf-8"></head><body>
     <script>
     window.uentzoulAIAuth={user:()=>({id:'qa-study',is_anonymous:false}),client:()=>null};
     window.PSICO_ACADEMIC_ACCESS={verified:()=>false};window.PSICO_NOTEBOOK_IS_PHONE=()=>false;
@@ -332,14 +332,37 @@ def study_checks(browser):
         editor=nb.locator("#nbEditorText")
         editor.wait_for(state="visible")
         editor.fill("Anotação durante a aula")
-        editor.press("Alt+PageDown")
+        def chord(second):
+            page.keyboard.down("ControlLeft")
+            page.keyboard.down(second)
+            page.keyboard.up(second)
+            page.keyboard.up("ControlLeft")
+        # Não muda de página ao pressionar, apenas depois de soltar o par.
+        page.keyboard.down("ControlLeft")
+        page.keyboard.down("AltLeft")
+        assert "1 de 3" in page.locator(".st-page").inner_text()
+        page.keyboard.up("AltLeft")
+        assert "1 de 3" in page.locator(".st-page").inner_text()
+        page.keyboard.up("ControlLeft")
         page.wait_for_function("document.querySelector('.st-page').textContent.includes('2 de 3')")
         assert editor.evaluate("el=>el===document.activeElement"), "atalho retirou o foco da escrita"
         assert editor.input_value()=="Anotação durante a aula", "atalho alterou a anotação"
-        editor.press("Alt+PageUp")
+        chord("MetaLeft")
         page.wait_for_function("document.querySelector('.st-page').textContent.includes('1 de 3')")
         assert editor.evaluate("el=>el===document.activeElement")
-        report.append("folhear durante a digitação sem alterar foco ou texto")
+        # Terceira tecla cancela o acorde; Alt direito não é Alt esquerdo.
+        page.keyboard.down("ControlLeft")
+        page.keyboard.down("AltLeft")
+        page.keyboard.down("ShiftLeft")
+        page.keyboard.up("ShiftLeft")
+        page.keyboard.up("AltLeft")
+        page.keyboard.up("ControlLeft")
+        assert "1 de 3" in page.locator(".st-page").inner_text()
+        chord("AltRight")
+        assert "1 de 3" in page.locator(".st-page").inner_text()
+        assert editor.evaluate("el=>el===document.activeElement")
+        assert editor.input_value()=="Anotação durante a aula"
+        report.append("folhear durante a digitação sem alterar foco ou texto; terceira tecla e Alt direito ignorados")
         a=page.locator(".st-material").bounding_box()
         d=page.locator(".st-divider").bounding_box()
         n=page.locator(".st-notebook").bounding_box()
