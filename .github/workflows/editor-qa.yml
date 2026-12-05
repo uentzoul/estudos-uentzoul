@@ -1,0 +1,44 @@
+name: Auditoria dedicada dos cinco editores
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'meu-espaco.html'
+      - 'tests/editor-modes-smoke.py'
+      - '.github/workflows/editor-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: editor-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  editors:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar navegadores
+        run: |
+          pip install --disable-pip-version-check playwright==1.56.0
+          python -m playwright install --with-deps chromium webkit
+      - name: Servir cópia local
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/psico-editor-http.log 2>&1 &
+          sleep 2
+      - name: Testar os cinco modos em desktop, Android e iPhone
+        run: python tests/editor-modes-smoke.py
+      - name: Guardar evidências
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cinco-editores-evidencias
+          path: qa-artifacts/editors/
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,244 @@
+"""Browser checks for editor identities. Local fake account; no production data or cloud writes."""
+import json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+BASE = "http://127.0.0.1:8765"
+OUT = Path("qa-artifacts/editors")
+OUT.mkdir(parents=True, exist_ok=True)
+MODES = ["docs", "word", "canva", "powerpoint", "google"]
+RESULTS = []
+PARENT = """<!doctype html><html data-theme="light"><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0"><script>
+window.uentzoulAIAuth={user:()=>({id:"qa-editors",is_anonymous:false}),client:()=>null};
+</script><iframe name="editor" id="psicoWorkspaceFrame" style="width:100vw;height:100dvh;border:0" src="/meu-espaco.html"></iframe></body></html>"""
+
+def local_page(ctx, theme):
+    page = ctx.new_page()
+    page.set_default_timeout(7000)
+    page.route("**/__editor_audit__", lambda route: route.fulfill(
+        status=200, content_type="text/html", body=PARENT.replace('data-theme="light"', 'data-theme="'+theme+'"')))
+    errors = []
+    page.on("pageerror", lambda err: errors.append(str(err)))
+    page.goto(BASE + "/__editor_audit__", wait_until="domcontentloaded")
+    frame = page.frame(name="editor")
+    if frame is None:
+        page.wait_for_selector("iframe")
+        frame = page.frame(name="editor")
+    frame.locator(".ws-studio").wait_for()
+    return page, frame, errors
+
+def click(f, selector):
+    f.locator(selector).first.click()
+
+def shown(f, selector):
+    f.locator(selector).first.wait_for(state="visible")
+
+def pick(f, selector, value):
+    f.locator(selector).first.select_option(value)
+
+def select_text(f, selector):
+    f.locator(selector).first.evaluate("""el=>{el.focus();const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.dispatchEvent(new Event('selectionchange'))}""")
+
+def switch(f, kind, mode):
+    pick(f, 'select[data-ps-editor-ui="'+kind+'"]', mode)
+    shown(f, ('#verso' if kind == 'doc' else '#deckStudio')+'[data-editor-ui="'+mode+'"]')
+
+def screenshot(page, name):
+    page.screenshot(path=str(OUT / (name+".png")), animations="disabled")
+
+def geometry(f, selector):
+    return f.locator(selector).first.evaluate("""el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,iw:innerWidth,ih:innerHeight}}""")
+
+def check_visible_in_viewport(f, selector):
+    g = geometry(f, selector)
+    assert g["w"] > 0 and g["h"] > 0 and g["x"] >= -2 and g["x"]+g["w"] <= g["iw"]+2, (selector, g)
+
+def close_dialog(f):
+    if f.locator("#dialog[open]").count():
+        f.locator("#dialog").press("Escape")
+        f.locator("#dialog[open]").wait_for(state="hidden")
+
+def docs_menu(f, tab, action=None):
+    click(f, '.v-tabs [data-v-tab="'+tab+'"]')
+    shown(f, "#vMenu")
+    assert f.locator("#vMenu button, #vMenu summary, #vMenu select").count() > 0, tab
+    if action:
+        click(f, "#vMenu "+action)
+    else:
+        click(f, '.v-tabs [data-v-tab="'+tab+'"]')
+
+def google_menu(f, tab, action=None):
+    click(f, '[data-ps-deck-tab="'+tab+'"]')
+    shown(f, "#psOfficeMenu")
+    assert f.locator("#psOfficeMenu button").count() > 0, tab
+    if action:
+        click(f, "#psOfficeMenu "+action)
+    else:
+        f.locator("#psOfficeMenu button").first.press("Escape")
+
+def doc_checks(page, f, mode, device, report):
+    click(f, '[data-do="library-doc"]')
+    click(f, '[data-do="new-doc"]')
+    shown(f, "#page")
+    switch(f, "doc", mode)
+    check_visible_in_viewport(f, 'select[data-ps-editor-ui="doc"]')
+    if device != "desktop":
+        click(f, '[data-v="phone-edit"]')
+        shown(f, "#vRibbon")
+    f.locator("#page").fill("Auditoria Psicoteca")
+    select_text(f, "#page")
+    click(f, '#vRibbon [data-cmd="bold"]')
+    assert f.locator("#page b,#page strong,#page [style*='font-weight']").count() > 0
+    report.append("texto e negrito")
+    initial = f.locator("#page").inner_html()
+    switch(f, "doc", "word" if mode == "docs" else "docs")
+    assert f.locator("#page").inner_html() == initial
+    switch(f, "doc", mode)
+    assert f.locator("#page").inner_html() == initial
+    report.append("troca sem perder texto e formatação")
+    if device != "desktop":
+        screenshot(page, device+"-"+mode)
+        return
+    if mode == "docs":
+        for tab in ["file","home","view","insert","format","review","layout","help"]:
+            docs_menu(f, tab)
+        report.append("oito menus com comandos")
+        docs_menu(f, "insert", '[data-v="table"]')
+        shown(f, "#vTableRows")
+        f.locator("#vTableRows").fill("2")
+        f.locator("#vTableCols").fill("2")
+        click(f, '#dialog [data-v="table-confirm"]')
+        assert f.locator("#page table tr").count() == 2
+        report.append("tabela 2×2")
+        docs_menu(f, "review", '[data-v="count"]')
+        shown(f, "#dialog[open]")
+        close_dialog(f)
+    else:
+        for tab in ["home","insert","design","layout","review","view","help"]:
+            click(f, '[data-v-tab="'+tab+'"].v-tab')
+            assert f.locator("#vRibbon .ps-office-group").count() > 0, tab
+            assert f.locator("#vRibbon button, #vRibbon select").count() > 0, tab
+        report.append("sete faixas com comandos")
+        click(f, '.v-tabs [data-v-tab="layout"]')
+        click(f, '#vRibbon [data-v="landscape"]')
+        assert "Paisagem" in f.locator("#vDimensions").inner_text()
+        report.append("orientação da página")
+        click(f, '.v-tabs [data-v-tab="insert"]')
+        click(f, '#vRibbon [data-v="table"]')
+        shown(f, "#vTableRows")
+        click(f, '#dialog [data-v="table-confirm"]')
+        assert f.locator("#page table").count() == 1
+        report.append("inserção de tabela")
+    screenshot(page, device+"-"+mode)
+
+def deck_checks(page, f, mode, device, report):
+    click(f, '[data-do="library-deck"]')
+    click(f, '[data-do="new-deck"]')
+    shown(f, "#slide")
+    switch(f, "deck", mode)
+    check_visible_in_viewport(f, 'select[data-ps-editor-ui="deck"]')
+    txt = f.locator("#slide .objtext").first
+    txt.fill("Psicologia")
+    before = txt.inner_text()
+    switch(f, "deck", "powerpoint" if mode == "canva" else "canva")
+    assert f.locator("#slide .objtext").first.inner_text() == before
+    switch(f, "deck", mode)
+    assert f.locator("#slide .objtext").first.inner_text() == before
+    report.append("troca sem perder conteúdo")
+    if mode == "canva":
+        for pane in ["elements","text","uploads","tools","projects"]:
+            click(f, '[data-cv-pane="'+pane+'"]')
+            shown(f, "#cvPanel")
+            assert f.locator("#cvPanel .cv-panel-body").inner_text().strip(), pane
+            click(f, '[data-cv-pane-close]')
+        report.append("cinco painéis")
+        click(f, '[data-cv-pane="text"]')
+        n = f.locator("#slide .slideobject").count()
+        click(f, '[data-cv-text="title"]')
+        assert f.locator("#slide .slideobject").count() == n+1
+        click(f, '[data-cv-pane-close]')
+        report.append("inserção de texto")
+        click(f, '[data-cv-pane="design"]')
+    elif mode == "powerpoint":
+        for tab in ["home","insert","design","transition","animation","present","review","view"]:
+            click(f, '[data-ps-deck-tab="'+tab+'"]')
+            assert f.locator("#deckRibbon .ps-office-group").count() > 0, tab
+            assert f.locator("#deckRibbon button, #deckRibbon select").count() > 0, tab
+        report.append("oito faixas com comandos")
+        click(f, '[data-ps-deck-tab="transition"]')
+        pick(f, '#deckRibbon [data-dm="effect"]', "fade")
+        assert f.locator('#deckRibbon [data-dm="effect"]').input_value() == "fade"
+        report.append("transição configurável")
+        click(f, '[data-ps-deck-tab="home"]')
+        click(f, '#deckRibbon [data-do="add-slide"]')
+        assert f.locator("#rail [data-slide]").count() == 2
+        report.append("novo slide")
+        click(f, '[data-ps-deck-tab="design"]')
+        click(f, '#deckRibbon [data-ps-deck-action="background"]')
+        shown(f, "#psBgColor")
+        click(f, '#dialog [data-ps-bg="#ece8fa"]')
+        click(f, "#psBgApply")
+        assert f.locator("#slide").evaluate("el=>getComputedStyle(el).backgroundColor") == "rgb(236, 232, 250)"
+        report.append("cor de fundo aplicada")
+        click(f, '#deckRibbon [data-ps-deck-action="design"]')
+    else:
+        for tab in ["file","edit","view","insert","slide","format","arrange","tools","help"]:
+            google_menu(f, tab)
+        report.append("nove menus com comandos")
+        google_menu(f, "slide", '[data-do="add-slide"]')
+        assert f.locator("#rail [data-slide]").count() == 2
+        report.append("novo slide")
+        google_menu(f, "slide", '[data-ps-deck-action="background"]')
+        shown(f, "#psBgColor")
+        click(f, '#dialog [data-ps-bg="#ece8fa"]')
+        click(f, "#psBgApply")
+        assert f.locator("#slide").evaluate("el=>getComputedStyle(el).backgroundColor") == "rgb(236, 232, 250)"
+        report.append("cor de fundo aplicada")
+        google_menu(f, "slide", '[data-ps-deck-action="design"]')
+    shown(f, "#cvDesignGallery")
+    assert f.locator("#cvCanvaCategory [data-cv-topic]").count() == 3
+    shown(f, "#cvDesignResults .cv-design-pagination")
+    g1=geometry(f,"#cvDesignResults .cv-design-pagination")
+    f.locator(".cv-design-scroll").evaluate("el=>el.scrollTop=el.scrollHeight")
+    g2=geometry(f,"#cvDesignResults .cv-design-pagination")
+    assert abs(g1["y"]-g2["y"]) <= 1, (g1,g2)
+    screenshot(page, device+"-"+mode+"-galeria")
+    close_dialog(f)
+    report.append("galeria compartilhada e paginação fora da rolagem")
+    screenshot(page, device+"-"+mode)
+
+with sync_playwright() as p:
+    configs = [
+        ("desktop", p.chromium, {"viewport":{"width":1440,"height":900}}, "light"),
+        ("android", p.chromium, {**p.devices["Pixel 7"]}, "dark"),
+        ("iphone", p.webkit, {**p.devices["iPhone 13"]}, "light"),
+    ]
+    for device, engine, opts, theme in configs:
+        browser=engine.launch(headless=True)
+        for mode in MODES:
+            ctx=browser.new_context(**opts)
+            ctx.route("**/*", lambda route: route.continue_() if route.request.url.startswith(BASE) or route.request.url.startswith(("data:", "blob:")) else route.abort())
+            report=[]; errors=[]; page=None
+            try:
+                page, frame, errors=local_page(ctx,theme)
+                if mode in ("docs","word"):
+                    doc_checks(page,frame,mode,device,report)
+                else:
+                    deck_checks(page,frame,mode,device,report)
+                assert not errors, errors
+                status="passed"
+                problem=None
+            except Exception as exc:
+                status="failed"
+                problem=str(exc)
+                if page:
+                    try: screenshot(page,device+"-"+mode+"-falha")
+                    except Exception: pass
+            finally:
+                RESULTS.append({"device":device,"mode":mode,"status":status,"checks":report,"error":problem,"pageerrors":errors})
+                print(json.dumps(RESULTS[-1],ensure_ascii=False),flush=True)
+                ctx.close()
+        browser.close()
+(OUT/"resultado.json").write_text(json.dumps(RESULTS,ensure_ascii=False,indent=2),encoding="utf-8")
+if any(r["status"]=="failed" for r in RESULTS):
+    raise SystemExit(1)
