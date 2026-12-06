@@ -3912,7 +3912,26 @@ function renderHomeBrand(){
  return '<header class="dashboard-hero slogan-hero home-brand-hero home-brand-pending" aria-label="Página inicial da PsicoTeca"><div class="hero-copy"><div class="home-brand-page">Página inicial</div><div class="slogan-lockup"><span class="slogan-logo" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path class="home-brand-trace" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.2" d="'+mark+'"/><path class="home-brand-solid" fill="currentColor" fill-rule="evenodd" d="'+mark+'"/></svg></span><div class="slogan-identity"><h1 class="slogan-title" aria-label="PsicoTeca">'+letters+'</h1></div></div><p class="home-brand-semester">Psicologia PUCRS <span aria-hidden="true">·</span> '+esc(semester)+'</p></div><div class="ps-home-account-slot">'+(window.PSICO_SETTINGS_HELP?.homeAccount()||'')+'</div></header>';
 }
 
-// Atualizações de conta, conteúdos ou semestre não podem desmontar o logo animado.
+// Preservar a identidade dos elementos animados durante a hidratação da conta,
+// leituras e progresso: recriá-los reiniciava o CSS de entrada em opacity:0.
+const HOME_STABLE_SURFACES=['.home-daily','.home-day-panel','#homeCourses','.library-page','.course-intro','.course-grid','.course-card','.home-privacy'];
+function syncHomeChildren(parent,incoming,start=parent.firstChild){
+ let cursor=start;
+ for(const next of Array.from(incoming.childNodes)){
+  if(!cursor){parent.appendChild(next);continue}
+  const following=cursor.nextSibling;
+  if(!cursor.isEqualNode(next)){
+   const stable=cursor.nodeType===1&&next.nodeType===1&&cursor.tagName===next.tagName&&HOME_STABLE_SURFACES.some(s=>cursor.matches(s)&&next.matches(s));
+   if(stable){
+    for(const attr of Array.from(cursor.attributes))if(!next.hasAttribute(attr.name))cursor.removeAttribute(attr.name);
+    for(const attr of Array.from(next.attributes))if(cursor.getAttribute(attr.name)!==attr.value)cursor.setAttribute(attr.name,attr.value);
+    syncHomeChildren(cursor,next);
+   }else cursor.replaceWith(next);
+  }
+  cursor=following;
+ }
+ while(cursor){const following=cursor.nextSibling;cursor.remove();cursor=following}
+}
 function renderHomeContent(markup){
  const main=$('main'),old=main.querySelector(':scope > .home-brand-hero');
  if(!old||!markup.startsWith('<header class="dashboard-hero slogan-hero home-brand-hero')){main.innerHTML=markup;return}
@@ -3921,12 +3940,12 @@ function renderHomeContent(markup){
  const next=fragment.content.querySelector('.home-brand-hero');
  if(!next){main.innerHTML=markup;return}
  const term=old.querySelector('.home-brand-semester'),newTerm=next.querySelector('.home-brand-semester');
- if(term&&newTerm)term.innerHTML=newTerm.innerHTML;
+ if(term&&newTerm&&term.innerHTML!==newTerm.innerHTML)term.innerHTML=newTerm.innerHTML;
  const account=old.querySelector('.ps-home-account-slot'),newAccount=next.querySelector('.ps-home-account-slot');
  if(account&&newAccount&&account.innerHTML!==newAccount.innerHTML){account.innerHTML=newAccount.innerHTML;delete account.dataset.accountMarkup}
  next.remove();
- for(const node of Array.from(main.childNodes))if(node!==old)node.remove();
- main.append(fragment.content);
+ syncHomeChildren(main,fragment.content,old.nextSibling);
+ window.PsicoHomeMotion?.refresh();
 }
 function renderHome(){
  return renderHomeBrand()+renderHomeToday()+
