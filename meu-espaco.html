@@ -1037,7 +1037,7 @@ html[data-theme=dark] .workspace-hub.ws-studio .ws-tool.ws-study{--ws-hue:#91c5b
  .workspace-hub.ws-studio .ws-studio-footer{padding-top:7px}
 }
 </style>
-</head><body><main id="app"></main><dialog id="dialog" class="dialog"></dialog><input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden><input type="file" id="importFile" accept=".psico,.json" hidden>
+<style>html[data-study-tool] .library-top{flex-wrap:wrap}html[data-study-tool] .tool-library{max-width:100%;min-width:0;padding-inline:12px}html[data-study-tool] .library-card{min-width:0}html[data-study-tool] .library-back{display:none!important}</style></head><body><main id="app"></main><dialog id="dialog" class="dialog"></dialog><input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden><input type="file" id="importFile" accept=".psico,.json" hidden>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),app=$('app'),escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1100,7 +1100,10 @@ const blankSlide=()=>deckLayout('title');
 function create(kind){if(!owner){host()?.uentzoulAIAuth?.openLogin?.();return}const f={id:uid(),kind,title:kind==='doc'?'Documento sem título':'Apresentação sem título',updated:Date.now(),html:'<p><br></p>',slides:kind==='deck'?[deckLayout('title')]:[]};f._draft=true;files.unshift(f);open(f.id);setStatus('Documento em branco · ainda não salvo')}
 function open(id){const next=files.find(f=>f.id===id);if(!next)return;if(next.recoveryOf){delete next.recoveryOf;persist()}if(active&&active.id!==id)flush();active=next;libraryKind=active.kind;recordRoute('editor',active.kind,active.id);deckTab='home';deckZoom=100;deckInspector=false;slideIndex=0;selected=null;history=[];future=[];if(active.kind==='doc'){vTab='home';vFocus=false;vZoom=100;vFit=true;vOutline=false;vRuler=true;mobilePrint=false}if(active._cloud&&active._owner!==owner){active._access=null;editor();void wsResolveAccess(active)}else editor()}
 
-const WS_ROUTE_KEY='psico_workspace_reload_v2';
+const studyTool=new URLSearchParams(location.search).get('studyTool');
+const WS_ROUTE_KEY='psico_workspace_reload_v2'+(['doc','deck'].includes(studyTool)?':study:'+studyTool:'');
+if(['doc','deck'].includes(studyTool))document.documentElement.dataset.studyTool=studyTool;
+window.PSICO_STUDY_EDITOR={commit:()=>{if(active)flush()}};
 let wsPendingRoute=null;
 function wsRememberRoute(route){try{sessionStorage.setItem(WS_ROUTE_KEY,JSON.stringify({view:route.view,kind:route.kind||null,id:route.id||null,owner:route.owner||null}))}catch(_){}}
 function wsReloadRoute(){try{const h=host()||window;if(h.__psicoWorkspaceReloadConsumed)return null;h.__psicoWorkspaceReloadConsumed=true;const n=h.performance.getEntriesByType('navigation')[0];if(n?.type!=='reload'&&!h.sessionStorage.getItem('psico_spotify_focus_return'))return null;const r=JSON.parse(sessionStorage.getItem(WS_ROUTE_KEY)||'null');return r&&['home','focus','mindmap','library','editor'].includes(r.view)?r:null}catch(_){return null}}
@@ -2592,7 +2595,7 @@ document.addEventListener('keydown',e=>{if(!rhSession)return;const root=rhRoot()
 document.addEventListener('visibilitychange',()=>{if(rhSession?.phase==='live'&&document.hidden&&rhSession.running)rhPause();else if(rhSession?.phase==='questions'&&document.hidden){rhSession.voiceWanted=false;rhStopVoice();rhUpdateVoiceButton();rhVoiceStatus('Microfone desligado')}});
 window.addEventListener('pagehide',()=>rhClose(true));
 
-window.addEventListener('pagehide',()=>{if(active){flush();if(active._cloud&&(active._dirty||active._saving||active._conflict))wsBackup(active,active._conflict?'rascunho em conflito':'rascunho de recuperação')}});window.addEventListener('blur',()=>{if(active)flush()});try{host()?.addEventListener('uentzoul:auth',syncAccount);new MutationObserver(syncTheme).observe(host().document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(_){}setInterval(syncAccount,1500);const initialOwner=owner;const initialLoad=load();const restoreInitial=()=>{if(owner!==initialOwner)return;const reloadRoute=wsReloadRoute();if(reloadRoute)wsRestoreReload(reloadRoute);else if(window.history.state?.workspaceRoute)applyWorkspaceRoute(window.history.state.workspaceRoute);else home()};if(initialLoad)void initialLoad.then(restoreInitial);else restoreInitial();
+window.addEventListener('pagehide',()=>{if(active){flush();if(active._cloud&&(active._dirty||active._saving||active._conflict))wsBackup(active,active._conflict?'rascunho em conflito':'rascunho de recuperação')}});window.addEventListener('blur',()=>{if(active)flush()});try{host()?.addEventListener('uentzoul:auth',syncAccount);new MutationObserver(syncTheme).observe(host().document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(_){}setInterval(syncAccount,1500);const initialOwner=owner;const initialLoad=load();const restoreInitial=()=>{if(owner!==initialOwner)return;if(['doc','deck'].includes(studyTool)){let saved=null;try{saved=JSON.parse(sessionStorage.getItem(WS_ROUTE_KEY)||'null')}catch(_){}if(saved?.kind===studyTool&&saved?.owner===owner&&saved.view==='editor')wsRestoreReload(saved);else library(studyTool);return}const reloadRoute=wsReloadRoute();if(reloadRoute)wsRestoreReload(reloadRoute);else if(window.history.state?.workspaceRoute)applyWorkspaceRoute(window.history.state.workspaceRoute);else home()};if(initialLoad)void initialLoad.then(restoreInitial);else restoreInitial();
 // Reveal the parent iframe only after the themed workspace has been rendered.
 try{const frame=window.frameElement;if(frame?.id==='psicoWorkspaceFrame'){frame.dataset.workspaceReady='true'}}catch(_){}
 })();
