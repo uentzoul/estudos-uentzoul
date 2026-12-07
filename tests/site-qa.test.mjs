@@ -2382,3 +2382,16 @@ test('Modo Aula unificado conecta caderno e materiais sem misturar permissões',
  assert.match(workspace,/data-do="study"/);assert.match(workspace,/<strong>Modo Aula<\/strong>/);assert.doesNotMatch(workspace,/Mesa de Estudos/);assert.match(workspace,/PSICO_STUDY\.open\(\x27class\x27\)/);
  assert.match(notebook,/railOpen=!studyMode/);assert.match(notebook,/studyManualZoom\|\|editing/);assert.match(notebook,/commit:\(\)=>\{if\(editing\)saveEditor\(false\)/);assert.match(source,/\.st-file-title/);assert.match(source,/base\.width>base\.height\?Math\.min/);
 });
+
+test('Fundo geométrico padrão é compartilhado pelas rotas sem alterar superfícies especiais',()=>{
+ const index=read('index.html'),workspace=read('meu-espaco.html'),extras=read('extras.html'),css=read('extras.css');
+ const geometry=index.slice(index.indexOf('<style id="psico-home-faceted-glass">'),index.indexOf('<style id="psico-standard-geometry-embeds">'));
+ assert.ok(geometry.includes('[data-pm-route="calendar"]'));assert.ok(geometry.includes('[data-pm-route="subject"]'));
+ assert.ok(geometry.includes('[data-pm-route="workspace"]'));assert.ok(geometry.includes('[data-pm-route="extras"]'));
+ assert.ok(geometry.includes(':has(#main.vr-active)'));
+ for(const page of ['books','library','messages','settings','admin','notebook'])assert.ok(!geometry.includes('[data-pm-route="'+page+'"]'));
+ assert.equal((geometry.match(/url\("data:image\/svg\+xml,/g)||[]).length,4);
+ assert.match(workspace,/data-shared-geometry="1"\]:has\(#app > \.workspace-hub\)/);
+ assert.match(extras,/frameElement\?\.id==="psicoExtrasFrame"/);
+ assert.match(css,/data-shared-geometry="1"\]:not\(\[data-study="1"\]\)/);
+});
