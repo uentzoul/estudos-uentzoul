@@ -2456,11 +2456,13 @@ test('Marca ampliada anima em ciclo somente sob hover sem deformar as letras',()
  const css=html.slice(start,html.indexOf('</style>',start));
  assert.match(css,/flex:0 0 clamp\(96px,16\.5vh,146px\)/);
  assert.match(css,/font-size:clamp\(48px,min\(10\.6vh,7\.8vw\),105px\)/);
- assert.match(css,/\.main:has\(>\.home-brand-hero\)\{padding-top:12px!important\}/);
- assert.match(css,/height:var\(--brand-original-slot\);min-height:0!important;padding:0 0 4px!important/);
+ assert.match(css,/\.main:has\(>\.home-brand-hero\)\{padding-top:26px!important\}/);
+ assert.match(css,/height:calc\(var\(--brand-original-slot\) - 14px\);min-height:0!important;padding:0 0 4px!important/);
  assert.match(css,/--brand-original-slot:calc\(clamp\(62px,10\.5vh,94px\) \+ 39px \+ clamp\(9px,2\.1vh,20px\) \+ clamp\(12px,2\.1vh,21px\) \+ 36px\)/);
- assert.match(css,/flex:1 1 0;min-height:0;cursor:default/);
- assert.match(css,/--brand-original-slot:133px/);
+ assert.match(css,/flex:0 1 auto;min-height:0;cursor:default/);
+ assert.match(css,/gap:clamp\(8px,1\.5vh,14px\);justify-content:center/);
+ assert.match(css,/--brand-original-slot:141px/);
+ assert.match(css,/padding-top:13px!important/);
  assert.doesNotMatch(css,/min-height:clamp\(110px/);
  assert.match(css,/cursor:default;user-select:none/);
  assert.match(css,/@media\(hover:hover\) and \(pointer:fine\) and \(prefers-reduced-motion:no-preference\)/);
