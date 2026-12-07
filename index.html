@@ -2992,30 +2992,34 @@ html:is([data-ps-motion="minimal"],[data-ps-motion="off"]) .home-brand-playing .
 
 
 <style id="psico-brand-hover">
-/* Marca maior, centralizada, com área de interação imóvel. */
-html .dashboard-hero.slogan-hero.home-brand-hero .slogan-lockup{gap:clamp(16px,2.1vw,30px);min-height:clamp(90px,15vh,132px);cursor:default;user-select:none;-webkit-user-select:none}
+/* Amplia a composição inteira. O alvo do mouse e a geometria permanecem imóveis. */
+html .dashboard-hero.slogan-hero.home-brand-hero .hero-copy{gap:7px}
+html .dashboard-hero.slogan-hero.home-brand-hero .home-brand-page{font-size:12px}
+html .dashboard-hero.slogan-hero.home-brand-hero .slogan-lockup{gap:clamp(18px,2.5vw,34px);min-height:clamp(110px,17.5vh,158px);cursor:default;user-select:none;-webkit-user-select:none}
 html .dashboard-hero.slogan-hero.home-brand-hero .slogan-lockup *{cursor:default;user-select:none;-webkit-user-select:none}
-html .dashboard-hero.slogan-hero.home-brand-hero .slogan-logo{flex:0 0 clamp(82px,14.4vh,126px);width:clamp(82px,14.4vh,126px);height:clamp(82px,14.4vh,126px)}
-html .dashboard-hero.slogan-hero.home-brand-hero .slogan-title{font-size:clamp(46px,8.4vh,80px)}
-html .dashboard-hero.slogan-hero.home-brand-hero .slogan-logo,
-html .dashboard-hero.slogan-hero.home-brand-hero .slogan-identity{transform-origin:center center}
+html .dashboard-hero.slogan-hero.home-brand-hero .slogan-logo{flex:0 0 clamp(96px,16.5vh,146px);width:clamp(96px,16.5vh,146px);height:clamp(96px,16.5vh,146px);transform-origin:center}
+html .dashboard-hero.slogan-hero.home-brand-hero .slogan-title{font-size:clamp(48px,min(10.6vh,7.8vw),105px)}
 @media(max-width:760px){
- html .dashboard-hero.slogan-hero.home-brand-hero .slogan-lockup{gap:clamp(9px,3vw,18px);min-height:clamp(80px,21vw,108px)}
- html .dashboard-hero.slogan-hero.home-brand-hero .slogan-logo{flex-basis:clamp(62px,20vw,90px);width:clamp(62px,20vw,90px);height:clamp(62px,20vw,90px)}
- html .dashboard-hero.slogan-hero.home-brand-hero .slogan-title{font-size:clamp(29px,9.5vw,51px)}
+ html .dashboard-hero.slogan-hero.home-brand-hero .hero-copy{gap:5px}
+ html .dashboard-hero.slogan-hero.home-brand-hero .slogan-lockup{gap:clamp(10px,3.3vw,20px);min-height:clamp(90px,24vw,116px)}
+ html .dashboard-hero.slogan-hero.home-brand-hero .slogan-logo{flex-basis:clamp(70px,22vw,100px);width:clamp(70px,22vw,100px);height:clamp(70px,22vw,100px)}
+ html .dashboard-hero.slogan-hero.home-brand-hero .slogan-title{font-size:clamp(30px,10vw,57px)}
+}
+@keyframes psicoBrandSymbolPulse{
+ 0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 transparent)}
+ 50%{transform:scale(1.035);filter:drop-shadow(0 0 7px color-mix(in srgb,var(--blue) 24%,transparent))}
+}
+@keyframes psicoBrandLetterLight{
+ 0%,100%,65%{color:var(--ink)}
+ 30%{color:color-mix(in srgb,var(--ink) 64%,var(--blue) 36%)}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- html.app-ready:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .home-brand-hero:not(.home-brand-pending):not(.home-brand-playing) .slogan-lockup>.slogan-logo{
-  transition:transform .42s cubic-bezier(.2,.8,.25,1);
- }
- html.app-ready:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .home-brand-hero:not(.home-brand-pending):not(.home-brand-playing) .slogan-lockup>.slogan-identity{
-  transition:transform .48s cubic-bezier(.2,.75,.25,1);
- }
  html.app-ready:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .home-brand-hero:not(.home-brand-pending):not(.home-brand-playing) .slogan-lockup:hover>.slogan-logo{
-  transform:rotate(-5deg) scale(1.065);
+  animation:psicoBrandSymbolPulse 2.8s ease-in-out infinite;
  }
- html.app-ready:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .home-brand-hero:not(.home-brand-pending):not(.home-brand-playing) .slogan-lockup:hover>.slogan-identity{
-  transform:scaleX(1.035);
+ html.app-ready:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .home-brand-hero:not(.home-brand-pending):not(.home-brand-playing) .slogan-lockup:hover .home-brand-letter>span{
+  animation:psicoBrandLetterLight 2.8s ease-in-out infinite;
+  animation-delay:calc(var(--home-letter,0) * 85ms);
  }
 }
 </style>

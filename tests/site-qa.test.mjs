@@ -2450,18 +2450,22 @@ test('Design das apresentações prioriza a galeria e mantém paginação fora d
 });
 
 
-test('Marca ampliada da Psicoteca tem reações complementares sem movimentar o layout',()=>{
+test('Marca ampliada anima em ciclo somente sob hover sem deformar as letras',()=>{
  const start=html.indexOf('<style id="psico-brand-hover">');
  assert.ok(start>=0);
  const css=html.slice(start,html.indexOf('</style>',start));
- assert.match(css,/flex:0 0 clamp\(82px,14\.4vh,126px\)/);
- assert.match(css,/gap:clamp\(16px,2\.1vw,30px\)/);
+ assert.match(css,/flex:0 0 clamp\(96px,16\.5vh,146px\)/);
+ assert.match(css,/font-size:clamp\(48px,min\(10\.6vh,7\.8vw\),105px\)/);
+ assert.match(css,/min-height:clamp\(110px,17\.5vh,158px\)/);
  assert.match(css,/cursor:default;user-select:none/);
  assert.match(css,/@media\(hover:hover\) and \(pointer:fine\) and \(prefers-reduced-motion:no-preference\)/);
  assert.match(css,/\.home-brand-hero:not\(\.home-brand-pending\):not\(\.home-brand-playing\)/);
- assert.match(css,/\.slogan-lockup:hover>\.slogan-logo\{\s*transform:rotate\(-5deg\) scale\(1\.065\)/);
- assert.match(css,/\.slogan-lockup:hover>\.slogan-identity\{\s*transform:scaleX\(1\.035\)/);
- assert.doesNotMatch(css,/infinite|animation-play-state|\.slogan-lockup:hover\{/);
+ assert.match(css,/\.slogan-lockup:hover>\.slogan-logo\{\s*animation:psicoBrandSymbolPulse 2\.8s ease-in-out infinite/);
+ assert.match(css,/\.slogan-lockup:hover \.home-brand-letter>span\{\s*animation:psicoBrandLetterLight 2\.8s ease-in-out infinite/);
+ assert.match(css,/animation-delay:calc\(var\(--home-letter,0\) \* 85ms\)/);
+ assert.doesNotMatch(css,/scaleX|scaleY|rotate\(|translate|animation-play-state/);
+ const letters=css.slice(css.indexOf('@keyframes psicoBrandLetterLight'),css.indexOf('@media(hover:hover)'));
+ assert.doesNotMatch(letters,/transform|scale|filter|font-size/);
  assert.match(html,/<div class="slogan-lockup" title="">/);
  assert.match(css,/@media\(max-width:760px\)/);
 });
