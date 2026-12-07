@@ -779,3 +779,14 @@ html.psb-library-reveal::view-transition-new(root){animation:psb-library-reveal 
  #psbReader .psb-pages{padding:4px}
  #psbReader.psb-focused .psb-pages{padding:0}
 }
+
+/* Zoom local: o conteúdo ampliado rola dentro do leitor, nunca no layout do site. */
+#psbReader{min-width:0;max-width:100%;contain:inline-size}
+#psbReader .psb-reading-stage{min-width:0;max-width:100%;overflow:hidden;overscroll-behavior:contain;touch-action:pan-x pan-y}
+#psbReader .psb-pages{min-width:0;min-height:0;overscroll-behavior:contain;touch-action:pan-x pan-y;overflow:auto;flex:1 1 0;justify-content:safe center;align-items:safe center}
+#psbReader.psb-zoomed .psb-pages{justify-content:safe center;align-items:safe center;cursor:grab}
+#psbReader.psb-zoomed .psb-sheet{max-height:none;max-width:none;flex:0 0 auto;margin:0;justify-content:flex-start;align-items:flex-start}
+#psbReader.psb-zoomed .psb-sheet canvas{flex:none;max-width:none;max-height:none}
+#psbReader .psb-pages.psb-panning,#psbReader .psb-pages.psb-panning *{cursor:grabbing!important;user-select:none}
+#psbReader #psbZoomCount{font-variant-numeric:tabular-nums;min-width:53px;cursor:pointer}
+@media(max-width:760px){#psbReader .psb-pages{flex-direction:column;justify-content:flex-start;align-items:safe center}#psbReader.psb-zoomed .psb-pages{justify-content:flex-start;align-items:safe center}}

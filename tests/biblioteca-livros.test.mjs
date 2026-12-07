@@ -312,6 +312,9 @@ test('Estante e catálogo exibem o mesmo acervo sem antecipar downloads',()=>{
  assert.match(main,/prefers-reduced-motion: reduce/);
  assert.match(css,/\.psb-cinematic-hinge/);
  new vm.Script(main,{filename:'biblioteca-livros.js'});
+ const api=harness().w.PSICO_BOOK_LIBRARY;
+ assert.equal(api.clampBookZoom(10),6);assert.equal(api.clampBookZoom(.1),.65);assert.equal(api.clampBookZoom(2.456),2.46);
+ assert.match(main,/addEventListener\('wheel'/);assert.match(main,/passive:false,capture:true/);assert.match(main,/restoreBookAnchor\(spread,anchor\)/);assert.match(css,/overscroll-behavior:contain;touch-action:pan-x pan-y/);
 });
 
 test('Abertura reproduz a página real e respeita capa isolada, página salva e capítulo',()=>{
