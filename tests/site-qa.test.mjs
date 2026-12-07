@@ -2344,6 +2344,12 @@ test('Modo Aula unificado conecta caderno e materiais sem misturar permissões',
  vm.runInNewContext(source,{window,document});
  const api=window.PSICO_STUDY;
  assert.equal(typeof api.open,'function');
+ assert.equal(api.localPDFError({name:'Aula 1.PDF',type:'',size:4096}),'');
+ assert.equal(api.localPDFError({name:'Slides',type:'application/pdf',size:4096}),'');
+ assert.match(api.localPDFError({name:'Aula.pptx',type:'',size:4096}),/PDF/);
+ assert.match(api.localPDFError({name:'Aula.pdf',size:0}),/vazio/);
+ assert.match(api.localPDFError({name:'Aula.pdf',size:101*1024*1024}),/100 MB/);
+ assert.match(source,/installLocalImport\(s\)/);assert.match(source,/dataTransfer\.files/);
  assert.equal(api.cases.length,2);
  assert.equal(api.chooseShortcuts().prev,true);assert.equal(api.chooseShortcuts(['key:Control+Alt+AltLeft']).next,false);assert.equal(api.chooseShortcuts(['key:Control+Meta+MetaLeft']).prev,false);
  const ev=(type,code,ctrlKey=false,altKey=false,metaKey=false,extra={})=>({type,code,ctrlKey,altKey,metaKey,...extra});
