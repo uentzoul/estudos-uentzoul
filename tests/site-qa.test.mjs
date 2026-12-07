@@ -2446,3 +2446,17 @@ test('Design das apresentações prioriza a galeria e mantém paginação fora d
  assert.match(source,/root\.prepend\(scroll\);pagination\.classList\.add\('cv-design-pagination'\)/);
  assert.doesNotMatch(source,/<p class="cv-gallery-intro">/);
 });
+
+
+test('Marca da Psicoteca flutua em conjunto com hover único e respeita a redução de movimento',()=>{
+ const start=html.indexOf('<style id="psico-brand-hover">');
+ assert.ok(start>=0);
+ const css=html.slice(start,html.indexOf('</style>',start));
+ assert.match(css,/@media\(hover:hover\) and \(pointer:fine\) and \(prefers-reduced-motion:no-preference\)/);
+ assert.match(css,/\.home-brand-hero:not\(\.home-brand-pending\):not\(\.home-brand-playing\)/);
+ assert.match(css,/\.slogan-lockup:hover>:is\(\.slogan-logo,\.slogan-identity\)/);
+ assert.match(css,/animation:psicoBrandHover 2\.6s ease-in-out infinite paused/);
+ assert.match(css,/--psico-brand-hover-lift:4px/);
+ assert.match(css,/animation-play-state:running/);
+ assert.doesNotMatch(css,/\.home-brand-letter:hover|\.slogan-lockup:hover\{[^}]*translate/);
+});

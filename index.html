@@ -2993,6 +2993,27 @@ html:is([data-ps-motion="minimal"],[data-ps-motion="off"]) .home-brand-playing :
 html:is([data-ps-motion="minimal"],[data-ps-motion="off"]) .home-brand-playing .home-brand-trace{opacity:0}
 </style>
 
+
+<style id="psico-brand-hover">
+/* Uma única área de hover, imóvel: símbolo e palavra respiram juntos.
+   A amplitude volta a zero suavemente mesmo se o cursor sair no meio do ciclo. */
+@property --psico-brand-hover-lift{syntax:"<length>";inherits:false;initial-value:0px}
+@keyframes psicoBrandHover{
+ 0%,100%{translate:0 0}
+ 50%{translate:0 calc(-1 * var(--psico-brand-hover-lift,0px))}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html.app-ready:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .home-brand-hero:not(.home-brand-pending):not(.home-brand-playing) .slogan-lockup>:is(.slogan-logo,.slogan-identity){
+  --psico-brand-hover-lift:0px;
+  transition:--psico-brand-hover-lift .36s cubic-bezier(.2,.75,.25,1);
+  animation:psicoBrandHover 2.6s ease-in-out infinite paused;
+ }
+ html.app-ready:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .home-brand-hero:not(.home-brand-pending):not(.home-brand-playing) .slogan-lockup:hover>:is(.slogan-logo,.slogan-identity){
+  --psico-brand-hover-lift:4px;
+  animation-play-state:running;
+ }
+}
+</style>
 <style id="psico-home-fixed-geometry">
 /* Reserve the actual daily card footprint before auth, readings or cover requests finish. */
 html[data-pm-route="home"]{scrollbar-gutter:stable}
