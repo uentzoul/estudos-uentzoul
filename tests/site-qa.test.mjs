@@ -2431,3 +2431,18 @@ test('Rotina inicial reserva as dimensões antes da autenticação e mantém as 
  assert.match(html,/class="home-day-body home-reading-body"/);
  assert.match(html,/<\/svg><\/button><\/div><div id="homeReadingPopover"/);
 });
+
+
+test('Design das apresentações prioriza a galeria e mantém paginação fora da área rolável',()=>{
+ const source=read('meu-espaco.html');
+ const css=source.slice(source.indexOf('<style id="cv-design-gallery-compact">'),source.indexOf('</style>',source.indexOf('<style id="cv-design-gallery-compact">')));
+ assert.match(css,/grid-template-rows:auto minmax\(0,1fr\)/);
+ assert.match(css,/\.dialogactions\{position:absolute;top:10px;right:16px/);
+ assert.match(css,/\.cv-design-scroll\{flex:1 1 0;min-height:0;overflow-y:auto/);
+ assert.match(css,/\.cv-design-pagination\{flex:0 0 auto;min-height:32px/);
+ assert.match(css,/\.pt-drive-cover\{grid-column:1\/-1;width:100%;aspect-ratio:16\/9/);
+ assert.match(css,/repeat\(4,minmax\(0,1fr\)\)/);
+ assert.match(css,/@media\(max-width:760px\)/);
+ assert.match(source,/root\.prepend\(scroll\);pagination\.classList\.add\('cv-design-pagination'\)/);
+ assert.doesNotMatch(source,/<p class="cv-gallery-intro">/);
+});
