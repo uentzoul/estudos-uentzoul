@@ -82,7 +82,7 @@ async function cachedPut(store,key,value){
 }
 let activeShelf='home',query='',activeBook=null,documentPDF=null,documentBlob=null,documentBlobs=[],page=1;
 let zoom=1,dragX=0,readerBusy=false,openToken=0,pageToken=0,chapterStartPage=null;
-let zoomAnchor=null,zoomFrame=0,pan=null,pinch=null;
+let zoomAnchor=null,zoomFrame=0,zoomSettleTimer=0,pan=null,pinch=null;
 let loadedKeys=new Set(),coverUrls=new Map(),slideDirection=1;
 let bookScene=null;
  let pdfPromise=null,lastError='',lastBookId=null,lastUserId='',downloadPct=0;
@@ -604,7 +604,7 @@ function closeBook(silent=false){
  const old=documentPDF;
  for(const job of renderTasks){try{job.cancel()}catch(_){}}
  renderTasks=[];
- documentPDF=null;documentBlob=null;documentBlobs=[];activeBook=null;leafMap=[];focused=false;zoom=1;zoomAnchor=null;pan=null;pinch=null;if(zoomFrame){cancelAnimationFrame(zoomFrame);zoomFrame=0}cachedForActive=false;
+ documentPDF=null;documentBlob=null;documentBlobs=[];activeBook=null;leafMap=[];focused=false;zoom=1;zoomAnchor=null;pan=null;pinch=null;cancelZoomPreview();cachedForActive=false;
  window.PSICO_BOOK_TOC?.close?.();
  if(document.fullscreenElement?.id==='psbReader'){try{document.exitFullscreen?.()}catch(_){}}
  document.documentElement.classList.remove('psb-mode-book');
@@ -626,12 +626,13 @@ function readerPageEffect(sheet,direction){
 async function draw(){
  const reader=document.getElementById('psbReader');
  if(!documentPDF||!reader||!allowed())return;
- const token=++pageToken,ids=spreadPages();
+ cancelZoomPreview();
+ const token=++pageToken,ids=spreadPages(),targetZoom=zoom;
  const direction=lastDrawnPage===null?0:Math.sign(ids[0]-lastDrawnPage);
  const anchor=direction?null:zoomAnchor;if(direction)zoomAnchor=null;
  reader.classList.toggle('psb-zoomed',zoom>1.01);
  for(const sheet of reader.querySelectorAll('[data-psb-sheet]'))for(const a of sheet.getAnimations?.()||[])a.cancel();
- let rendered=0;
+ let rendered=0;const readyPages=[];
  for(const job of renderTasks){try{job.cancel()}catch(_){}}
  renderTasks=[];
  const sheets=[...reader.querySelectorAll('[data-psb-sheet]')];
@@ -676,18 +677,21 @@ async function draw(){
    const base=pdfPage.getViewport({scale:1,rotation});
    const cols=leaf.cols||1,rows=leaf.rows||1;
    const leafWidth=base.width/cols,leafHeight=base.height/rows;
-   let factor=(mobile?availableWidth/leafWidth:Math.min(availableWidth/leafWidth,availableHeight/leafHeight))*zoom;
+   let factor=(mobile?availableWidth/leafWidth:Math.min(availableWidth/leafWidth,availableHeight/leafHeight))*targetZoom;
    factor=Math.min(Math.max(factor,.08),12);
    const dpr=Math.min(Math.max(1,window.devicePixelRatio||1),mobile?3:2,Math.sqrt(16000000/Math.max(1,leafWidth*leafHeight*factor*factor)));
    const viewport=pdfPage.getViewport({scale:factor*dpr,rotation});
-   const canvas=sheets[i].querySelector('canvas');
-   const ctx=canvas?.getContext('2d',{alpha:false});
-   if(!canvas||!ctx)return;
+   const visible=sheets[i].querySelector('canvas[data-psb-canvas]');
+   if(!visible)return;
+   // Renderizar fora da tela: nunca apagar o bitmap que a pessoa está lendo.
+   const canvas=visible.cloneNode(false),ctx=canvas.getContext('2d',{alpha:false});
+   if(!ctx)return;
    const rasterW=viewport.width/cols,rasterH=viewport.height/rows;
    canvas.width=Math.max(1,Math.round(rasterW));
    canvas.height=Math.max(1,Math.round(rasterH));
    canvas.style.width=Math.round(leafWidth*factor)+'px';
    canvas.style.height=Math.round(leafHeight*factor)+'px';
+   canvas.dataset.fitWidth=String(leafWidth*factor/targetZoom);canvas.dataset.fitHeight=String(leafHeight*factor/targetZoom);
    const x=(leaf.index%cols)*rasterW,y=Math.floor(leaf.index/cols)*rasterH;
    const job=pdfPage.render({canvasContext:ctx,viewport,
     ...(cols>1||rows>1?{transform:[1,0,0,1,-x,-y]}:{})});
@@ -695,21 +699,24 @@ async function draw(){
    if(token!==pageToken||!allowed())return;
    pagesToCleanup.add(pdfPage);
    rendered++;
-   sheets[i].querySelector('.psb-opening-preview')?.remove();
-   if(direction)readerPageEffect(sheets[i],direction);
+   readyPages.push({visible,canvas,sheet:sheets[i]});
   }catch(e){
    if(token===pageToken&&e?.name!=='RenderingCancelledException')
     showNote('Erro ao renderizar a página. Tente novamente.');
   }
  }));
  if(token===pageToken&&allowed()){
+  // Trocar os bitmaps prontos juntos, numa única atualização visual.
+  for(const {visible,canvas,sheet} of readyPages){if(!visible.isConnected)continue;visible.replaceWith(canvas);sheet.querySelector('.psb-opening-preview')?.remove();if(direction)readerPageEffect(sheet,direction)}
   if(rendered===ids.length)lastDrawnPage=ids[0];
   if(anchor&&zoomAnchor===anchor){restoreBookAnchor(spread,anchor);zoomAnchor=null;}
+  reader.classList.remove('psb-zoom-preview');
   for(const p of pagesToCleanup)p.cleanup();
  }
 }
 function turn(next){
  if(!documentPDF||!activeBook)return;
+ cancelZoomPreview();zoomAnchor=null;
  const cover=hasSoloCover(),count=bookPageCount();
  const isolatedChapterStart=chapterStartPage===page&&isTwoPage()&&logicalSpread(page,count,true,cover)[0]!==page;
  chapterStartPage=null;
@@ -725,6 +732,7 @@ function turn(next){
 }
 function goPage(n){
  if(!documentPDF||!activeBook)return;
+ cancelZoomPreview();zoomAnchor=null;
  chapterStartPage=null;
  page=Math.min(bookPageCount(),Math.max(1,Math.floor(Number(n)||1)));
  if(isTwoPage()){
@@ -754,6 +762,27 @@ function restoreBookAnchor(spread,a){
  spread.scrollLeft+=b.left+b.width*a.u-r.left-a.x;
  spread.scrollTop+=b.top+b.height*a.v-r.top-a.y;
 }
+function cancelZoomPreview(){
+ if(zoomFrame){cancelAnimationFrame(zoomFrame);zoomFrame=0}
+ if(zoomSettleTimer){clearTimeout(zoomSettleTimer);zoomSettleTimer=0}
+}
+function previewBookZoom(){
+ zoomFrame=0;
+ const spread=document.getElementById('psbPages'),reader=document.getElementById('psbReader');
+ if(!spread||!reader||!allowed()||!activeBook)return;
+ reader.classList.toggle('psb-zoomed',zoom>1.01);
+ reader.classList.add('psb-zoom-preview');
+ for(const canvas of spread.querySelectorAll('.psb-sheet:not([hidden]) canvas[data-psb-canvas]')){
+  const w=Number(canvas.dataset.fitWidth),h=Number(canvas.dataset.fitHeight);
+  if(w>0&&h>0){canvas.style.width=Math.round(w*zoom)+'px';canvas.style.height=Math.round(h*zoom)+'px'}
+ }
+ if(zoomAnchor)restoreBookAnchor(spread,zoomAnchor);
+}
+function finishBookZoom(){
+ if(zoomSettleTimer){clearTimeout(zoomSettleTimer);zoomSettleTimer=0}
+ if(zoomFrame){cancelAnimationFrame(zoomFrame);previewBookZoom()}
+ if(allowed()&&activeBook&&documentPDF)void draw();
+}
 function zoomBookTo(value,x,y){
  if(!allowed()||!activeBook||!documentPDF)return;
  const spread=document.getElementById('psbPages'),next=clampBookZoom(value);
@@ -761,9 +790,13 @@ function zoomBookTo(value,x,y){
  zoomAnchor=zoomAnchor||bookAnchor(spread,x,y);
  zoom=next;
  syncBookZoomControls();
- document.getElementById('psbReader')?.classList.toggle('psb-zoomed',zoom>1.01);
- if(zoomFrame)cancelAnimationFrame(zoomFrame);
- zoomFrame=requestAnimationFrame(()=>{zoomFrame=0;void draw()});
+ // Invalidar qualquer rasterização antiga; manter o canvas visível intacto.
+ ++pageToken;for(const job of renderTasks){try{job.cancel()}catch(_){}}renderTasks=[];
+ if(!zoomFrame)zoomFrame=requestAnimationFrame(previewBookZoom);
+ if(zoomSettleTimer)clearTimeout(zoomSettleTimer);
+ // Enquanto a barra se move, só redimensionar o bitmap já pronto.
+ // Renderizar em alta resolução após a interação, sem flashes.
+ zoomSettleTimer=setTimeout(finishBookZoom,180);
 }
 function syncBookZoomControls(){const count=document.getElementById('psbZoomCount'),slider=document.getElementById('psbZoomSlider'),value=Math.round(zoom*100);if(count&&document.activeElement!==count)count.value=String(value);if(slider){slider.value=String(value);slider.style.setProperty('--psb-zoom-progress',((value-65)/535*100)+'%');slider.setAttribute('aria-valuetext',value+'%')}}
 function setZoom(delta){zoomBookTo(zoom+delta*.01)}
@@ -830,7 +863,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
  if(!allowed()||!e.target.closest('#psbLibrary'))return;
  if(e.target.id==='psbPageInput')goPage(e.target.value);
- if(e.target.id==='psbZoomCount'||e.target.id==='psbZoomSlider'){const raw=e.target.value.trim();if(raw)zoomBookTo(Number(raw)/100);e.target.value=String(Math.round(zoom*100));}
+ if(e.target.id==='psbZoomCount'||e.target.id==='psbZoomSlider'){const raw=e.target.value.trim();if(raw)zoomBookTo(Number(raw)/100);e.target.value=String(Math.round(zoom*100));if(zoomSettleTimer||zoomFrame)finishBookZoom();}
 });
 document.addEventListener('click',e=>{
  if(!allowed()||!e.target.closest('#psbLibrary'))return;

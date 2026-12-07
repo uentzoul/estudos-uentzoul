@@ -395,3 +395,14 @@ test('Leitura do Dia começa na folha exata e biblioteca conserva a dupla normal
  assert.match(main,/page=readingPage;chapterStartPage=requestedPage/);
  assert.match(main,/return openBook\(id,title\)/);
 });
+
+test('Zoom contínuo reutiliza a imagem visível e troca apenas rasterizações completas',()=>{
+ assert.match(main,/requestAnimationFrame\(previewBookZoom\)/);
+ assert.match(main,/setTimeout\(finishBookZoom,180\)/);
+ assert.match(main,/const canvas=visible\.cloneNode\(false\)/);
+ assert.match(main,/readyPages\.push\(\{visible,canvas,sheet:sheets\[i\]\}\)/);
+ assert.match(main,/visible\.replaceWith\(canvas\)/);
+ assert.match(main,/canvas\.dataset\.fitWidth/);
+ assert.match(css,/overflow-anchor:none;scrollbar-gutter:stable/);
+ new vm.Script(main,{filename:'biblioteca-livros.js'});
+});

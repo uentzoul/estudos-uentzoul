@@ -807,3 +807,7 @@ html.psb-library-reveal::view-transition-new(root){animation:psb-library-reveal 
 #psbReader .psb-zoom-reset svg{width:15px;height:15px}
 @media(max-width:960px){#psbReader .psb-reader-bottom{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}#psbReader .psb-cached-label{display:none}#psbReader .psb-zoom-group{justify-content:center}#psbReader .psb-zoom-slider{width:90px}}
 @media(max-width:400px){#psbReader .psb-zoom-group{gap:3px}#psbReader .psb-zoom-slider{width:75px}}
+
+/* A prévia do zoom mantém a imagem anterior, sem transições concorrentes. */
+#psbReader .psb-pages{overflow-anchor:none;scrollbar-gutter:stable}
+#psbReader.psb-zoom-preview .psb-sheet,#psbReader.psb-zoom-preview .psb-sheet canvas{animation:none!important;transition:none!important}
