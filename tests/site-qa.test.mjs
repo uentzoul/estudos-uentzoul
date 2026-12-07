@@ -2144,10 +2144,15 @@ test('Início compacto usa a mesma marca animada em todos os semestres e mantém
  assert.match(first,/home-brand-pending/);
  assert.match(next,/home-brand-pending/);
  assert.match(html,/function startVisibleBrand\(hero\)/);
- assert.match(html,/mobile\.matches\?180:50/);
+ assert.match(html,/startedBrands\.has\(hero\)/);
+ assert.match(html,/window\.addEventListener\('pageshow',queue\)/);
+ assert.doesNotMatch(html,/hero\.classList\.add\('home-brand-playing'\)/);
  assert.match(html,/animation-delay:var\(--home-letter-delay,\.48s\)/);
  assert.match(html,/root\.classList\.contains\('app-ready'\)/);
- assert.match(html,/for\(const node of Array\.from\(main\.childNodes\)\)if\(node!==old\)node\.remove\(\)/);
+ assert.match(html,/syncHomeChildren\(main,fragment\.content,old\.nextSibling\)/);
+ assert.match(html,/~ \.home-daily\{animation:psicoHomeReveal/);
+ assert.match(html,/~ #homeCourses \.course-grid\{animation:psicoHomeReveal/);
+ assert.doesNotMatch(html,/~ #homeCourses \.course-card\{animation:psicoHomeReveal/);
  assert.equal((first.match(/style="--home-letter:/g)||[]).length,9);
  assert.match(first,/aria-label="PsicoTeca"/);
  assert.match(first,/Página inicial/);
@@ -2298,7 +2303,7 @@ test('Prévia administrativa da Home muda diariamente e só usa capítulos naveg
  const source=html.slice(html.indexOf('const HOME_PREVIEW_ROTATIONS='),html.indexOf("let homeRenderedDate='';"));
  const ctx={window:{}};vm.createContext(ctx);vm.runInContext(source+';this.plan=homePreviewPlan;'+read('biblioteca-capitulos-revisados.js'),ctx);
  const allowed=new Set(['inteligencia','basesbiologicas','psicopatologia','observacao','grupos2','psiquismo','escolar','etica']),used=new Set(),counts=new Set(),schedules=new Set();let previous;
- for(let day=5;day<=31;day++){const date='2026-12-'+String(day).padStart(2,'0'),p=ctx.plan(date);assert.ok(p);assert.equal(JSON.stringify(p),JSON.stringify(ctx.plan(date)));assert.ok(p.subjects.every(s=>allowed.has(s)));assert.equal(p.subjects.length,p.slots.length);assert.ok(p.slots.every((s,i)=>s>=0&&s<3&&(i===0||s>p.slots[i-1])));const sig=JSON.stringify([p.subjects,p.slots]);assert.notEqual(sig,previous);previous=sig;schedules.add(sig);counts.add(p.readings.length);for(const r of p.readings){assert.ok(r.key.startsWith('preview-'+date+'-'));assert.ok(ctx.window.PSICO_BOOK_VERIFIED_TOC[r.book].some(c=>c.title===r.chapter&&!c.missing));const k=r.book+'|'+r.chapter;assert.ok(!used.has(k),k);used.add(k);}}
+ for(let day=5;day<=31;day++){const date='2026-12-'+String(day).padStart(2,'0'),p=ctx.plan(date);assert.ok(p);assert.equal(JSON.stringify(p),JSON.stringify(ctx.plan(date)));assert.ok(p.subjects.every(s=>allowed.has(s)));assert.equal(p.subjects.length,3);assert.deepEqual(Array.from(p.slots),[0,1,2]);assert.ok(p.slots.every((s,i)=>s>=0&&s<3&&(i===0||s>p.slots[i-1])));const sig=JSON.stringify([p.subjects,p.slots]);assert.notEqual(sig,previous);previous=sig;schedules.add(sig);counts.add(p.readings.length);for(const r of p.readings){assert.ok(r.key.startsWith('preview-'+date+'-'));assert.ok(ctx.window.PSICO_BOOK_VERIFIED_TOC[r.book].some(c=>c.title===r.chapter&&!c.missing));const k=r.book+'|'+r.chapter;assert.ok(!used.has(k),k);used.add(k);}}
  assert.ok(schedules.size>=10);assert.deepEqual([...counts].sort(),[1,2,3]);assert.equal(ctx.plan('2027-01-01'),null);assert.equal(ctx.plan('2026-12-04'),null);assert.match(html,/window.addEventListener\('focus',refreshHomeDate\)/);
 });
 
