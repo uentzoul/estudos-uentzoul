@@ -455,7 +455,7 @@ function switchGame(game){
 }
 
 function installExtrasWideHost(){
- if(window.parent===window||new URLSearchParams(location.search).get('study')==='1')return;
+ if(window.parent===window||document.documentElement?.dataset?.study==='1')return;
  try{
   const parent=window.parent,doc=parent.document;
   if(parent.location.origin!==location.origin||!doc?.head||!doc?.body||!doc.createElement)return;
