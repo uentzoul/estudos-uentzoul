@@ -1096,6 +1096,7 @@ html[data-shared-geometry="1"]:has(#app > .workspace-hub) #app{background:transp
 }
 @media(max-width:330px){#dialog.cv-design-dialog #cvDesignResults .pt-grid{grid-template-columns:1fr}}
 </style>
+<style id="ps-deck-export-style">.ps-deck-export{display:grid;gap:6px;min-width:min(310px,72vw)}.ps-deck-export label{margin:7px 0 4px;font-weight:650;font-size:13px}.ps-deck-export select{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.ps-deck-export p.ps-export-hint{margin:3px 0 8px;font-size:12px;line-height:1.45}.ps-deck-export #psDeckExportProgress{margin:4px 0 0;font-size:12px;color:var(--accent);min-height:1em}.ps-deck-export #psDeckExportPages[hidden]{display:none}</style>
 </head><body><main id="app"></main><dialog id="dialog" class="dialog"></dialog><input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden><input type="file" id="importFile" accept=".psico,.json" hidden>
 <script>
 (()=>{'use strict';
@@ -2089,6 +2090,82 @@ function syncObjects(){if(!active||active.kind!=='deck')return;document.querySel
 function pick(id){const changed=selected!==id;selected=id;document.querySelectorAll('#slide .slideobject').forEach(n=>n.classList.toggle('selected',n.dataset.obj===id));const o=active?.slides[slideIndex]?.objects.find(o=>o.id===id);if(o&&$('objectColor'))$('objectColor').value=o.color;if($('deckInspector'))deckInspectorDraw();if(changed&&$('deckStudio')?.classList.contains('cv-studio')){deckRibbon();dmUpdate()}}
 function addObject(kind,src){checkpoint();const o={id:uid(),kind,x:15,y:25,w:kind==='text'?65:30,h:kind==='text'?18:30,size:3,color:kind==='shape'?'#c8b7eb':'#28243a',html:'',...(kind==='text'?{_placeholder:true,placeholder:'Clique para adicionar texto'}:{}),src:src||''};active.slides[slideIndex].objects.push(o);selected=o.id;drawSlide();flush()}
 function download(name,data,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+
+/* Shared download panel for the three presentation editor skins. */
+const psDeckExportFormats=[
+ ['pdf','PDF (.pdf)','Páginas 16:9 com o visual dos slides preservado.'],
+ ['pptx','PowerPoint (.pptx)','Slides como imagens de alta resolução. Os elementos não são editáveis no PowerPoint.'],
+ ['png','PNG (.png)','Imagem em alta qualidade, sem perdas.'],
+ ['jpg','JPG (.jpg)','Imagem compacta, ideal para compartilhar.'],
+ ['html','Página da Web (.html)','Apresentação para abrir no navegador.'],
+ ['psico','Cópia editável (.psico)','Preserva os elementos para continuar editando na Psicoteca.']
+];
+const psDeckExportLibraries={
+ canvas:['https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',()=>globalThis.html2canvas],
+ pdf:['https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js',()=>globalThis.jspdf?.jsPDF],
+ pptx:['https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js',()=>globalThis.PptxGenJS||globalThis.pptxgen],
+ zip:['https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',()=>globalThis.JSZip]
+};
+const psDeckExportLoads=new Map();
+function psDeckExportLibrary(key){
+ const [url,get]=psDeckExportLibraries[key];if(get())return Promise.resolve(get());
+ if(psDeckExportLoads.has(key))return psDeckExportLoads.get(key);
+ const promise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=url;script.crossOrigin='anonymous';script.referrerPolicy='no-referrer';if(key==='zip')script.integrity='sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==';let timer;
+ const fail=()=>{clearTimeout(timer);script.remove();reject(Error('Não foi possível carregar o componente de exportação. Verifique a conexão e tente novamente.'))};
+ script.onload=()=>{clearTimeout(timer);get()?resolve(get()):fail()};script.onerror=fail;timer=setTimeout(fail,20000);document.head.append(script)}).catch(e=>{psDeckExportLoads.delete(key);throw e});
+ psDeckExportLoads.set(key,promise);return promise
+}
+async function psDeckExportCanvas(slide,render){
+ const stage=document.createElement('div');stage.className='ps-deck-export-stage';stage.setAttribute('aria-hidden','true');stage.inert=true;
+ stage.style.cssText='position:fixed;top:0;left:0;width:1280px;height:720px;z-index:-1;pointer-events:none;container-type:inline-size;overflow:hidden;background:#fff;';
+ stage.innerHTML=slideHTML(slide,false,true);const node=stage.firstElementChild;
+ node.style.cssText+=';width:1280px;height:720px;container-type:inline-size;box-shadow:none;border:0;overflow:hidden;';
+ document.body.append(stage);
+ try{
+ for(const el of node.querySelectorAll('.slideobject .objtext')){const o=slide.objects.find(x=>x.id===el.parentElement.dataset.obj);if(o)el.style.fontSize=(Number(o.size)*12.8)+'px'}
+ await Promise.all([...node.querySelectorAll('img')].map(img=>img.decode().catch(()=>{if(!img.complete||!img.naturalWidth)throw Error('Uma imagem do slide não pôde ser carregada.')})));
+ if(document.fonts?.ready)await document.fonts.ready;
+ return await render(node,{scale:1.5,width:1280,height:720,windowWidth:Math.max(1280,innerWidth),windowHeight:Math.max(720,innerHeight),backgroundColor:slide.bg,logging:false,useCORS:false,allowTaint:false})
+ }finally{stage.remove()}
+}
+function psDeckExportOpen(initial='pdf'){
+ if(active?.kind!=='deck'||!wsCanEdit(active))return;
+ syncObjects();flush();const project=active,who=owner,current=slideIndex,d=$('dialog');
+ const options=psDeckExportFormats.map(([id,label])=>'<option value="'+id+'">'+escape(label)+'</option>').join('');
+ dialog('Fazer download','<div class="ps-deck-export"><label for="psDeckExportFormat">Tipo de arquivo</label><select id="psDeckExportFormat">'+options+'</select><p id="psDeckExportHint" class="ps-export-hint"></p><div id="psDeckExportPages"><label for="psDeckExportScope">Páginas</label><select id="psDeckExportScope"><option value="all">Todos os slides ('+project.slides.length+')</option><option value="current">Slide atual ('+(current+1)+')</option></select></div><p id="psDeckExportProgress" role="status" aria-live="polite"></p></div>','<button type="button" class="subtle" data-do="close-dialog">Cancelar</button><button type="button" class="primary" id="psDeckExportApply">Fazer download</button>');
+ const fmt=$('psDeckExportFormat'),scope=$('psDeckExportScope'),pages=$('psDeckExportPages'),hint=$('psDeckExportHint'),progress=$('psDeckExportProgress'),apply=$('psDeckExportApply'),cancel=d.querySelector('[data-do="close-dialog"]');
+ fmt.value=psDeckExportFormats.some(x=>x[0]===initial)?initial:'pdf';
+ const refresh=()=>{const id=fmt.value;pages.hidden=!['pdf','pptx','png','jpg'].includes(id);hint.textContent=psDeckExportFormats.find(x=>x[0]===id)[2]+(['png','jpg'].includes(id)&&scope.value==='all'&&project.slides.length>1?' Vários slides são baixados em um arquivo ZIP.':'')};fmt.addEventListener('change',refresh);scope.addEventListener('change',refresh);refresh();
+ let busy=false;const prevent=e=>{if(busy)e.preventDefault()};d.addEventListener('cancel',prevent);d.addEventListener('close',()=>d.removeEventListener('cancel',prevent),{once:true});
+ apply.addEventListener('click',async()=>{
+ if(busy||active!==project||owner!==who||account()!==who)return;
+ const id=fmt.value;if(id==='psico'){exportFile(project);closeDialog();return}if(id==='html'){exportHTML();closeDialog();return}
+ if(project._draft&&!hasDraftContent(project)){toast('Adicione conteúdo ou um título antes de exportar.');return}
+ busy=true;fmt.disabled=scope.disabled=apply.disabled=cancel.disabled=true;progress.textContent='Preparando exportação…';
+ const valid=()=>active===project&&owner===who&&account()===who&&d.open&&apply.isConnected;
+ try{
+ const indices=scope.value==='current'?[current]:project.slides.map((_,i)=>i),slides=indices.map(i=>structuredClone(project.slides[i])),name=(project.title||'Apresentação').replace(/[\\/:*?"<>|]/g,'_').slice(0,180);
+ const render=await psDeckExportLibrary('canvas');let pdf,pptx,zip;
+ if(id==='pdf'){const PDF=await psDeckExportLibrary('pdf');pdf=new PDF({orientation:'landscape',unit:'pt',format:[960,540],compress:true})}
+ if(id==='pptx'){const PPTX=await psDeckExportLibrary('pptx');pptx=new PPTX();pptx.layout='LAYOUT_WIDE';pptx.title=project.title}
+ if(['png','jpg'].includes(id)&&slides.length>1){const ZIP=await psDeckExportLibrary('zip');zip=new ZIP()}
+ ptEnsureSlideFonts(slides);await Promise.allSettled([...ptFontLoads.values()]);if(!valid())return;
+ for(let i=0;i<slides.length;i++){
+ if(!valid())return;progress.textContent='Exportando slide '+(i+1)+' de '+slides.length+'…';
+ const canvas=await psDeckExportCanvas(slides[i],render);if(!valid())return;
+ if(id==='pdf'){if(i)pdf.addPage([960,540],'landscape');pdf.addImage(canvas.toDataURL('image/jpeg',.95),'JPEG',0,0,960,540)}
+ else if(id==='pptx'){const page=pptx.addSlide();page.addImage({data:canvas.toDataURL('image/png'),x:0,y:0,w:13.333333,h:7.5});if(slides[i].notes)page.addNotes(String(slides[i].notes))}
+ else{const type=id==='png'?'image/png':'image/jpeg',blob=await new Promise(resolve=>canvas.toBlob(resolve,type,.94));if(!blob)throw Error('Não foi possível gerar a imagem.');if(!valid())return;const file=name+' - Slide '+(indices[i]+1)+'.'+id;if(zip)zip.file(file,blob);else download(file,blob,type)}
+ canvas.width=canvas.height=0
+ }
+ if(!valid())return;
+ if(pdf)pdf.save(name+'.pdf');else if(pptx)await pptx.writeFile({fileName:name+'.pptx'});else if(zip){const blob=await zip.generateAsync({type:'blob'});if(!valid())return;download(name+' - '+id.toUpperCase()+'.zip',blob,'application/zip')}
+ if(valid()){closeDialog();toast('Exportação concluída.')}
+ }catch(e){if(valid())progress.textContent=String(e.message||'Não foi possível exportar. Tente novamente.')}
+ finally{busy=false;if(apply.isConnected)fmt.disabled=scope.disabled=apply.disabled=cancel.disabled=false}
+ });fmt.focus()
+}
+
 function exportFile(f){if(f._draft&&!hasDraftContent(f)){toast('Adicione conteúdo ou um título antes de exportar.');return}if(f._cloud)f={id:f.id,kind:f.kind,title:f.title,updated:f.updated,html:f.html,slides:f.slides,layout:f.layout};download(f.title.replace(/[\\/:*?"<>|]/g,'_')+'.psico',JSON.stringify({format:'psicoteca-workspace-v1',file:f},null,2),'application/json')}
 function exportHTML(){if(!active)return;flush();const title=escape(active.title);if(active.kind==='doc'){download(active.title+'.html','<!doctype html><meta charset="utf-8"><title>'+title+'</title><style>body{max-width:760px;margin:50px auto;font:11pt/1.15 Arial,sans-serif}p,div{margin:0;line-height:inherit}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #aaa;padding:8px}</style>'+sanitize(active.html),'text/html')}else{const html=active.slides.map(s=>'<section style="position:relative;aspect-ratio:16/9;container-type:inline-size;background:'+escape(s.bg)+';margin:0 0 30px;overflow:hidden;page-break-after:always">'+s.objects.filter(o=>!o._placeholder||meaningfulHtml(o.html)).map(o=>'<div style="position:absolute;display:flex;align-items:center;left:'+o.x+'%;top:'+o.y+'%;width:'+o.w+'%;height:'+o.h+'%;font-size:'+o.size+'cqw;color:'+escape(o.color)+';'+(ptFont(o.font)?'font-family:'+ptFont(o.font)+';':'')+(o.kind==='shape'?'background:'+escape(o.color)+';border-radius:'+ptRadius(o.geometry)+';':'')+'">'+(o.kind==='image'?'<img style="width:100%;height:100%;object-fit:contain" src="'+escape(o.src)+'">':o.kind==='text'?sanitize(o.html):'')+'</div>').join('')+'</section>').join('');download(active.title+'.html','<!doctype html><meta charset="utf-8"><title>'+title+'</title><style>body{max-width:1100px;margin:30px auto;font:16px Arial}@media print{body{margin:0}section{margin:0!important}}</style>'+html,'text/html')}}
 function dialog(title,body,actions){const d=$('dialog');d.setAttribute('aria-labelledby','psDialogTitle');d.innerHTML='<h2 id="psDialogTitle">'+title+'</h2>'+body+'<div class="dialogactions">'+actions+'</div>';if(!d.open)d.showModal()}
@@ -2113,7 +2190,7 @@ function present(){
 let dmPreviousSlide=null;
 function showPresentation(){const n=$('presentation');if(n){dmStop();n.innerHTML='<div class="slidewrap">'+slideHTML(active.slides[presentIndex],false)+'</div><div class="presentnav"><button data-do="prev-present">←</button><button data-do="next-present">→</button><button data-do="close-present">Sair</button></div>';const s=active.slides[presentIndex];dmPresent(s,dmPreviousSlide,n.querySelector('#presentSlide'));dmPreviousSlide=s}}
 function presentStep(n){const next=Math.max(0,Math.min(active.slides.length-1,presentIndex+n));if(next===presentIndex)return;presentIndex=next;showPresentation()}
-function act(a){if(a==='study'){const h=host();if(h?.PSICO_STUDY)h.PSICO_STUDY.open('class');else toast('Abra o Modo Aula pelo site principal.');return}if(active&&!wsCanEdit(active)&&!['home','workspace-home','library-doc','library-deck','close-dialog'].includes(a))return;if(a==='mindmap'){mindmapView();return}if(a==='focus'){focusView();return}if(a==='share'){void wsShare();return}if(a==='ws-conflict'){void wsResolve();return}if(deckAction(a))return;if(a==='home'||a==='workspace-home'){if(active)flush();workspaceBack()}else if(a==='library-doc'||a==='library-deck'){if(active)flush();library(a==='library-doc'?'doc':'deck')}else if(a==='notebook'){const h=host();if(!h){toast('Abra o Caderno a partir do site principal.');return}const b=h.document.getElementById('navCadernoPreview');if(b?.disabled){toast('O Caderno está disponível no computador ou tablet, conforme as regras atuais do site.');return}if(h.PSICO_NOTEBOOK_OPEN)h.PSICO_NOTEBOOK_OPEN();else b?.click()}else if(a==='new-doc'||a==='new-deck')create(a==='new-doc'?'doc':'deck');else if(a==='import'){if(!owner){host()?.uentzoulAIAuth?.openLogin?.();return}$('importFile').click()}else if(a==='drive')dialog('Google Drive','<p>A integração ainda não está habilitada. Cada pessoa deverá autorizar o acesso ao próprio Drive. Por enquanto, os arquivos são locais; você pode exportar uma cópia e carregá-la manualmente no Drive.</p>','<button class="primary" data-do="close-dialog">Entendi</button>');else if(a==='close-dialog')closeDialog();else if(a==='export'){flush();dialog('Exportar arquivo','<p>Guarde uma cópia editável para reabrir no Meu Espaço, ou exporte uma versão HTML para visualização e impressão.</p>','<button class="subtle" data-do="close-dialog">Cancelar</button><button class="subtle" data-do="html">HTML</button><button class="primary" data-do="backup">Cópia editável</button>')}else if(a==='backup'){exportFile(active);closeDialog()}else if(a==='html'){exportHTML();closeDialog()}else if(a==='print'){flush();window.print()}else if(a==='present')present();else if(a==='prev-present')presentStep(-1);else if(a==='next-present')presentStep(1);else if(a==='close-present'){closePresentation()}else if(a==='add-slide'){deckInsert('body')}else if(a==='duplicate-slide'){checkpoint();const copy=deckCloneSlide(active.slides[slideIndex]);active.slides.splice(slideIndex+1,0,copy);slideIndex++;selected=null;drawSlide();flush()}else if(a==='delete-slide'&&active.slides.length>1){checkpoint();active.slides.splice(slideIndex,1);slideIndex=Math.min(slideIndex,active.slides.length-1);selected=null;drawSlide();flush()}}
+function act(a){if(a==='study'){const h=host();if(h?.PSICO_STUDY)h.PSICO_STUDY.open('class');else toast('Abra o Modo Aula pelo site principal.');return}if(active&&!wsCanEdit(active)&&!['home','workspace-home','library-doc','library-deck','close-dialog'].includes(a))return;if(a==='mindmap'){mindmapView();return}if(a==='focus'){focusView();return}if(a==='share'){void wsShare();return}if(a==='ws-conflict'){void wsResolve();return}if(deckAction(a))return;if(a==='home'||a==='workspace-home'){if(active)flush();workspaceBack()}else if(a==='library-doc'||a==='library-deck'){if(active)flush();library(a==='library-doc'?'doc':'deck')}else if(a==='notebook'){const h=host();if(!h){toast('Abra o Caderno a partir do site principal.');return}const b=h.document.getElementById('navCadernoPreview');if(b?.disabled){toast('O Caderno está disponível no computador ou tablet, conforme as regras atuais do site.');return}if(h.PSICO_NOTEBOOK_OPEN)h.PSICO_NOTEBOOK_OPEN();else b?.click()}else if(a==='new-doc'||a==='new-deck')create(a==='new-doc'?'doc':'deck');else if(a==='import'){if(!owner){host()?.uentzoulAIAuth?.openLogin?.();return}$('importFile').click()}else if(a==='drive')dialog('Google Drive','<p>A integração ainda não está habilitada. Cada pessoa deverá autorizar o acesso ao próprio Drive. Por enquanto, os arquivos são locais; você pode exportar uma cópia e carregá-la manualmente no Drive.</p>','<button class="primary" data-do="close-dialog">Entendi</button>');else if(a==='close-dialog')closeDialog();else if(a==='export'){if(active?.kind==='deck'){psDeckExportOpen();return}flush();dialog('Exportar arquivo','<p>Guarde uma cópia editável para reabrir no Meu Espaço, ou exporte uma versão HTML para visualização e impressão.</p>','<button class="subtle" data-do="close-dialog">Cancelar</button><button class="subtle" data-do="html">HTML</button><button class="primary" data-do="backup">Cópia editável</button>')}else if(a==='backup'){exportFile(active);closeDialog()}else if(a==='html'){exportHTML();closeDialog()}else if(a==='print'){flush();window.print()}else if(a==='present')present();else if(a==='prev-present')presentStep(-1);else if(a==='next-present')presentStep(1);else if(a==='close-present'){closePresentation()}else if(a==='add-slide'){deckInsert('body')}else if(a==='duplicate-slide'){checkpoint();const copy=deckCloneSlide(active.slides[slideIndex]);active.slides.splice(slideIndex+1,0,copy);slideIndex++;selected=null;drawSlide();flush()}else if(a==='delete-slide'&&active.slides.length>1){checkpoint();active.slides.splice(slideIndex,1);slideIndex=Math.min(slideIndex,active.slides.length-1);selected=null;drawSlide();flush()}}
 document.addEventListener('selectionchange',remember);document.addEventListener('pointerdown',e=>{if(e.target.closest('.toolbar button,.deck-ribbon [data-cmd]')){e.preventDefault();remember()}const n=e.target.closest('#slide .slideobject');if(!n||!active)return;pick(n.dataset.obj);if(e.target.closest('.objtext')&&!e.altKey)return;const o=active.slides[slideIndex].objects.find(o=>o.id===selected),bounds=$('slide').getBoundingClientRect();checkpoint();drag={id:o.id,x:e.clientX,y:e.clientY,ox:o.x,oy:o.y,ow:o.w,oh:o.h,bounds,resize:e.target.classList.contains('resize')};n.setPointerCapture(e.pointerId);e.preventDefault()});
 document.addEventListener('pointermove',e=>{if(!drag)return;const o=active.slides[slideIndex].objects.find(o=>o.id===drag.id),n=document.querySelector('#slide .slideobject.selected');if(!o||!n)return;const dx=(e.clientX-drag.x)/drag.bounds.width*100,dy=(e.clientY-drag.y)/drag.bounds.height*100;if(drag.resize){o.w=Math.max(3,Math.min(100-o.x,drag.ow+dx));o.h=Math.max(3,Math.min(100-o.y,drag.oh+dy));n.style.width=o.w+'%';n.style.height=o.h+'%'}else{o.x=Math.max(0,Math.min(100-o.w,drag.ox+dx));o.y=Math.max(0,Math.min(100-o.h,drag.oy+dy));n.style.left=o.x+'%';n.style.top=o.y+'%'}});
 function finishDrag(){if(drag){drag=null;flush();if($('deckInspector'))deckInspectorDraw()}}document.addEventListener('pointerup',finishDrag);document.addEventListener('pointercancel',finishDrag);
@@ -2471,7 +2548,7 @@ function psCloseDeckMenu(){const menu=$('psOfficeMenu');if(menu)menu.remove();do
 function psDeckMenuRows(tab){
  const a=(label,icon,action)=>[label,icon,'data-do="'+action+'"'],c=(label,icon,action)=>[label,icon,'data-cmd="'+action+'"'],p=(label,icon,action)=>[label,icon,'data-ps-deck-action="'+action+'"'];
  const map={
- file:[a('Nova apresentação','new','new-deck'),a('Abrir apresentações','folder','library-deck'),a('Importar cópia editável','import','import'),null,p('Salvar agora','check','save'),p('Fazer uma cópia','copy','copy-deck'),a('Compartilhar','share','share'),a('Fazer download / Exportar','export','export'),null,p('Painel de slides','outline','pages'),a('Ajustar zoom','fit','deck-zoom-fit')],
+ file:[a('Nova apresentação','new','new-deck'),a('Abrir apresentações','folder','library-deck'),a('Importar cópia editável','import','import'),null,p('Salvar agora','check','save'),p('Fazer uma cópia','copy','copy-deck'),a('Compartilhar','share','share'),p('Fazer download…','export','export-panel'),p('PDF (.pdf)','page','export-pdf'),p('PowerPoint (.pptx)','page','export-pptx'),p('PNG (.png)','image','export-png'),p('JPG (.jpg)','image','export-jpg'),p('Página da Web (.html)','page','export-html'),p('Cópia editável (.psico)','copy','export-psico'),null,p('Painel de slides','outline','pages'),a('Ajustar zoom','fit','deck-zoom-fit')],
  edit:[c('Desfazer','undo','undo'),c('Refazer','redo','redo'),null,p('Recortar objeto','cut','cut-object'),p('Copiar objeto','copy','copy-object'),p('Colar objeto','paste','paste-object')],
  view:[a('Apresentar','page','present'),p('Painel de slides','outline','pages'),a('Ajustar zoom','fit','deck-zoom-fit'),a('Propriedades','margin','toggle-inspector'),p('Notas do apresentador','page','notes')],
  insert:[c('Imagem','image','image'),c('Caixa de texto','page','text'),c('Forma','margin','shape'),p('Elementos','table','elements'),c('Link','link','createLink')],
@@ -2511,6 +2588,7 @@ function psDeckNotes(){
 }
 function psDeckAction(action){
  if(!active||active.kind!=='deck'||!wsCanEdit(active))return;
+ if(action.startsWith('export-')){psDeckExportOpen(action==='export-panel'?'pdf':action.slice(7));return}
  switch(action){
  case 'save':syncObjects();flush();toast('Apresentação salva.');break;
  case 'copy-deck':psDeckCopy();break;
