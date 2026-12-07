@@ -2344,6 +2344,7 @@ test('Modo Aula unificado conecta caderno e materiais sem misturar permissões',
  vm.runInNewContext(source,{window,document});
  const api=window.PSICO_STUDY;
  assert.equal(typeof api.open,'function');
+ assert.match(source,/class="st-back" data-st="close"/);assert.match(source,/class="st-brand" data-st="close"/);
  assert.equal(api.normalizeStudy({left:'mindmap',right:'notebook'}).left,'library');
  assert.equal(api.normalizeStudy({left:'material',right:'mindmap'}).right,'library');
  assert.match(source,/biblioteca-modo-aula\.html/);assert.match(source,/st-editor-picker/);assert.doesNotMatch(source,/Psycho Slides/);

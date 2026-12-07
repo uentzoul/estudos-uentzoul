@@ -331,7 +331,7 @@ function reader(){
  '<div class="psb-pager"><button class="psb-mobile-turn" data-psb-prev type="button" aria-label="Página anterior">'+prev+'</button><button data-psb-first type="button" title="Primeira página" aria-label="Primeira página">'+svg('M6 5v14m13-14-7 7 7 7')+'</button>'+
  '<label class="psb-pager-input"><input id="psbPageInput" type="number" min="1" max="'+count+'" value="'+page+'" aria-label="Ir para a página"> <span>de '+count+'</span></label>'+
  '<button data-psb-last type="button" title="Última página" aria-label="Última página">'+svg('M18 5v14M5 5l7 7-7 7')+'</button><button class="psb-mobile-turn" data-psb-next type="button" aria-label="Próxima página">'+next+'</button></div>'+
- '<div class="psb-zoom-group" role="group" aria-label="Zoom"><button type="button" data-psb-zoom="-1" aria-label="Reduzir zoom" title="Reduzir zoom">'+svg('M5 12h14')+'</button><button type="button" class="psb-zoom-count" id="psbZoomCount" data-psb-reset-zoom title="Ajustar página (100%)" aria-label="Restaurar zoom">'+Math.round(zoom*100)+'%</button><button type="button" data-psb-zoom="1" aria-label="Aumentar zoom" title="Aumentar zoom">'+svg('M5 12h14M12 5v14')+'</button></div></footer>'+
+ '<div class="psb-zoom-group" role="group" aria-label="Zoom"><button type="button" data-psb-zoom="-1" aria-label="Reduzir zoom" title="Reduzir zoom">'+svg('M5 12h14')+'</button><input type="range" class="psb-zoom-slider" id="psbZoomSlider" min="65" max="600" step="1" value="'+Math.round(zoom*100)+'" aria-label="Ampliação do livro" title="Arraste para ajustar o zoom com precisão"><label class="psb-zoom-field" title="Digite a porcentagem de ampliação"><input id="psbZoomCount" type="number" min="65" max="600" step="1" value="'+Math.round(zoom*100)+'" aria-label="Porcentagem de zoom"><span aria-hidden="true">%</span></label><button type="button" class="psb-zoom-reset" data-psb-reset-zoom title="Ajustar página (100%)" aria-label="Restaurar zoom">'+svg('M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5')+'</button><button type="button" data-psb-zoom="1" aria-label="Aumentar zoom" title="Aumentar zoom">'+svg('M5 12h14M12 5v14')+'</button></div></footer>'+
  '</section>';
 }
 function render(){
@@ -654,7 +654,7 @@ async function draw(){
   }
  }
  const pageInput=reader.querySelector('#psbPageInput');if(pageInput){pageInput.value=String(page);pageInput.max=bookPageCount();}
- const zoomText=reader.querySelector('#psbZoomCount');if(zoomText)zoomText.textContent=Math.round(zoom*100)+'%';
+ syncBookZoomControls();
  window.PSICO_BOOK_TOC?.sync?.();
  const noPrev=page<=1,noNext=ids[ids.length-1]>=bookPageCount();
  reader.querySelectorAll('[data-psb-prev]').forEach(btn=>btn.toggleAttribute('disabled',noPrev));
@@ -760,12 +760,13 @@ function zoomBookTo(value,x,y){
  if(!spread||next===zoom)return;
  zoomAnchor=zoomAnchor||bookAnchor(spread,x,y);
  zoom=next;
- const count=document.getElementById('psbZoomCount');if(count)count.textContent=Math.round(zoom*100)+'%';
+ syncBookZoomControls();
  document.getElementById('psbReader')?.classList.toggle('psb-zoomed',zoom>1.01);
  if(zoomFrame)cancelAnimationFrame(zoomFrame);
  zoomFrame=requestAnimationFrame(()=>{zoomFrame=0;void draw()});
 }
-function setZoom(delta){zoomBookTo(zoom*Math.pow(1.18,delta))}
+function syncBookZoomControls(){const count=document.getElementById('psbZoomCount'),slider=document.getElementById('psbZoomSlider'),value=Math.round(zoom*100);if(count&&document.activeElement!==count)count.value=String(value);if(slider){slider.value=String(value);slider.style.setProperty('--psb-zoom-progress',((value-65)/535*100)+'%');slider.setAttribute('aria-valuetext',value+'%')}}
+function setZoom(delta){zoomBookTo(zoom+delta*.01)}
 
 function syncReaderMode(){
  const el=document.getElementById('psbReader');if(!el)return;
@@ -822,9 +823,14 @@ document.addEventListener('input',e=>{
  if(!allowed()||!e.target.closest('#psbLibrary'))return;
  if(e.target.id==='psbSearch'){query=e.target.value;filterShelf();}
 });
+document.addEventListener('input',e=>{
+ if(!allowed()||!activeBook||e.target.id!=='psbZoomSlider')return;
+ zoomBookTo(Number(e.target.value)/100);
+});
 document.addEventListener('change',e=>{
  if(!allowed()||!e.target.closest('#psbLibrary'))return;
  if(e.target.id==='psbPageInput')goPage(e.target.value);
+ if(e.target.id==='psbZoomCount'||e.target.id==='psbZoomSlider'){const raw=e.target.value.trim();if(raw)zoomBookTo(Number(raw)/100);e.target.value=String(Math.round(zoom*100));}
 });
 document.addEventListener('click',e=>{
  if(!allowed()||!e.target.closest('#psbLibrary'))return;
@@ -868,6 +874,7 @@ document.addEventListener('touchmove',e=>{
 for(const event of ['touchend','touchcancel'])document.addEventListener(event,e=>{if(e.touches.length<2)pinch=null});
 document.addEventListener('keydown',e=>{
  if(!allowed()||!activeBook||!document.getElementById('psbReader'))return;
+ if(e.target.id==='psbZoomCount'&&e.key==='Enter'){e.preventDefault();e.target.blur();return;}
  if((e.ctrlKey||e.metaKey)&&['+','=','-','0'].includes(e.key)&&e.target.closest?.('#psbReader')){e.preventDefault();if(e.key==='0')zoomBookTo(1);else setZoom(e.key==='-'?-1:1);return;}
  if(e.key==='Escape'&&window.PSICO_BOOK_TOC?.isOpen?.()){e.preventDefault();window.PSICO_BOOK_TOC.closePanel();return;}
  if(e.target.closest?.('input,textarea,select,[contenteditable=true]'))return;

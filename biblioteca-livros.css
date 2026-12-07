@@ -790,3 +790,20 @@ html.psb-library-reveal::view-transition-new(root){animation:psb-library-reveal 
 #psbReader .psb-pages.psb-panning,#psbReader .psb-pages.psb-panning *{cursor:grabbing!important;user-select:none}
 #psbReader #psbZoomCount{font-variant-numeric:tabular-nums;min-width:53px;cursor:pointer}
 @media(max-width:760px){#psbReader .psb-pages{flex-direction:column;justify-content:flex-start;align-items:safe center}#psbReader.psb-zoomed .psb-pages{justify-content:flex-start;align-items:safe center}}
+
+/* Ajuste fino de zoom no rodapé: não interfere com a área do PDF. */
+#psbReader .psb-reader-bottom{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+#psbReader .psb-zoom-group{display:flex;justify-content:flex-end;align-items:center;gap:5px;min-width:0;flex-wrap:nowrap}
+#psbReader .psb-zoom-slider{appearance:none;flex:1 1 112px;width:clamp(65px,9vw,132px);min-width:45px;max-width:132px;height:18px;padding:0;margin:0;cursor:pointer;background:transparent;accent-color:#c99a5f}
+#psbReader .psb-zoom-slider::-webkit-slider-runnable-track{height:4px;border-radius:5px;background:linear-gradient(to right,#c99a5f var(--psb-zoom-progress,6.54%),#927c6555 var(--psb-zoom-progress,6.54%))}
+#psbReader .psb-zoom-slider::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border:1px solid #d6b17c;border-radius:50%;background:#f0d0a0;margin-top:-4.5px;box-shadow:0 1px 4px #0003}
+#psbReader .psb-zoom-slider::-moz-range-track{height:4px;border-radius:5px;background:#927c6555}
+#psbReader .psb-zoom-slider::-moz-range-progress{height:4px;background:#c99a5f}
+#psbReader .psb-zoom-slider::-moz-range-thumb{width:13px;height:13px;border:1px solid #d6b17c;border-radius:50%;background:#f0d0a0}
+#psbReader .psb-zoom-field{display:inline-flex;align-items:center;gap:1px;white-space:nowrap;flex:0 0 auto;font-size:11px;color:inherit}
+#psbReader #psbZoomCount{appearance:textfield;min-width:0;width:34px;border:0;border-radius:4px;background:transparent;color:inherit;padding:3px 1px;font:inherit;text-align:right;cursor:text;font-variant-numeric:tabular-nums}
+#psbReader #psbZoomCount::-webkit-inner-spin-button,#psbReader #psbZoomCount::-webkit-outer-spin-button{appearance:none;margin:0}
+#psbReader .psb-zoom-group button{flex:none;padding:5px;min-width:26px}
+#psbReader .psb-zoom-reset svg{width:15px;height:15px}
+@media(max-width:960px){#psbReader .psb-reader-bottom{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}#psbReader .psb-cached-label{display:none}#psbReader .psb-zoom-group{justify-content:center}#psbReader .psb-zoom-slider{width:90px}}
+@media(max-width:400px){#psbReader .psb-zoom-group{gap:3px}#psbReader .psb-zoom-slider{width:75px}}

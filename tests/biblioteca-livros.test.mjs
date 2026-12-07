@@ -358,6 +358,9 @@ test('Paleta da Biblioteca é restrita à rota e a busca faz parte do balcão do
 test('Leitor aproveita a janela e destaca modo livro, com zoom e paginação separados',()=>{
  assert.match(main,/class="psb-focus-primary" data-psb-focus/);
  assert.match(main,/class="psb-zoom-group" role="group" aria-label="Zoom"/);
+ assert.match(main,/type="range" class="psb-zoom-slider" id="psbZoomSlider" min="65" max="600" step="1"/);
+ assert.match(main,/function setZoom\(delta\)\{zoomBookTo\(zoom\+delta\*\.01\)\}/);
+ assert.match(main,/id="psbZoomCount" type="number"/);
  assert.match(main,/height-\(focused\?112:16\)/);
  assert.match(css,/#psbReader:not\(\.psb-focused\)\{height:100%;max-height:none;min-height:0;width:100%/);
  assert.match(css,/#psbReader \.psb-reader-tools \[data-psb-focus\]\{gap:10px;[^}]*#eed2a0/);
