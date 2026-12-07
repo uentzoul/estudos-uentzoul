@@ -55,13 +55,13 @@ html.app-ready[data-ps-intro="active"] #main .ps-home-account-slot{opacity:var(-
 `;
 document.head.append(style);
 root.dataset.psIntro='active';
-let finished=false,started=false,frame=0,watchdog=0,zero=0,dirty=true,layer=null,shapes=[],contentObserver=null,sizeObserver=null;
+let finished=false,started=false,frame=0,watchdog=0,zero=0,layer=null,shapes=[];
 const rootObserver=new MutationObserver(()=>{if(!motion.enabled())finish();else if(root.classList.contains('app-ready'))start()});
 rootObserver.observe(root,{attributes:true,attributeFilter:['class','data-ps-motion']});
 function finish(){
  if(finished)return;finished=true;
  cancelAnimationFrame(frame);clearTimeout(watchdog);
- rootObserver.disconnect();contentObserver?.disconnect();sizeObserver?.disconnect();
+ rootObserver.disconnect();
  layer?.remove();shapes=[];
  root.dataset.psIntro='done';
  for(const name of Object.keys(phases))root.style.removeProperty('--pi-'+name);
@@ -69,12 +69,11 @@ function finish(){
  document.removeEventListener('keydown',finish,true);
  document.removeEventListener('focusin',finish,true);
  document.removeEventListener('visibilitychange',visibility);
- window.removeEventListener('resize',invalidate);
- window.removeEventListener('scroll',invalidate,true);
+ window.removeEventListener('resize',finish);
+ window.removeEventListener('scroll',finish,true);
  window.removeEventListener('pagehide',finish);
 }
 function visibility(){if(document.hidden)finish()}
-function invalidate(){dirty=true}
 function start(){
  if(started||finished)return;started=true;
  if(!motion.enabled()||document.hidden){finish();return}
@@ -82,17 +81,13 @@ function start(){
   const side=document.getElementById('siteSidebar'),main=document.getElementById('main');
   if(!side||!main){finish();return}
   layer=document.createElementNS(ns,'svg');layer.id='psicoFirstDrawing';layer.setAttribute('aria-hidden','true');layer.setAttribute('focusable','false');document.body.append(layer);
-  contentObserver=new MutationObserver(invalidate);
-  for(const node of [side,main])contentObserver.observe(node,{childList:true,subtree:true});
-  if(window.ResizeObserver){sizeObserver=new ResizeObserver(invalidate);sizeObserver.observe(side);sizeObserver.observe(main)}
-  document.fonts?.ready.then(invalidate,()=>{});
+  // Capture final reserved boxes once. Late content never moves a running stroke.
+  collect();
   zero=performance.now();watchdog=setTimeout(finish,total+350);
-  // The first animation frame happens before the initial visible paint.
   frame=requestAnimationFrame(tick);
  }catch(_){finish()}
 }
 function collect(){
- dirty=false;
  const vw=document.documentElement.clientWidth,vh=window.innerHeight;
  layer.setAttribute('viewBox','0 0 '+vw+' '+vh);
  const next=[],frag=document.createDocumentFragment();
@@ -124,7 +119,8 @@ function collect(){
  [...(side?.querySelectorAll('#subjectNav .sidebtn,.navlbl')||[])].forEach((el,i)=>add(el,'subjects',Math.min(i,9)*16,el.classList.contains('navlbl'),sideBox));
  if(main?.querySelector('.home-brand-hero')){
   [...main.querySelectorAll('.home-day-panel')].forEach((el,i)=>add(el,'daily',i*45));
-  [...main.querySelectorAll('.home-class-block,.home-reading-row')].filter(el=>!el.closest('#homeReadingPopover')).forEach((el,i)=>add(el,'daily',85+Math.min(i,4)*20,el.classList.contains('home-reading-row')));
+  // Draw reserved content areas, not the variable rows returned after authentication.
+  [...main.querySelectorAll('.home-day-body')].forEach((el,i)=>add(el,'daily',85+i*35,true));
   add(main.querySelector('.course-intro'),'heading',0,true);
   [...main.querySelectorAll('.course-card')].forEach((el,i)=>add(el,'cards',Math.min(i,10)*23));
   add(main.querySelector('.ps-home-account-slot button'),'nav',70);
@@ -139,7 +135,6 @@ function tick(now){
   if(!motion.enabled()||document.hidden){finish();return}
   const t=Math.max(0,now-zero);
   if(t>=total){finish();return}
-  if(dirty)collect();
   for(const [name,[start,end]] of Object.entries(phases))root.style.setProperty('--pi-'+name,String(introProgress(t,start,end)));
   for(const {path,phase,delay} of shapes){
    const [start,end]=phases[phase];
@@ -156,8 +151,8 @@ document.addEventListener('pointerdown',finish,{capture:true,passive:true});
 document.addEventListener('keydown',finish,true);
 document.addEventListener('focusin',finish,true);
 document.addEventListener('visibilitychange',visibility);
-window.addEventListener('resize',invalidate,{passive:true});
-window.addEventListener('scroll',invalidate,{capture:true,passive:true});
+window.addEventListener('resize',finish,{passive:true});
+window.addEventListener('scroll',finish,{capture:true,passive:true});
 window.addEventListener('pagehide',finish,{once:true});
 if(root.classList.contains('app-ready'))start();
 })();

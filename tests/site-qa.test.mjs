@@ -2400,7 +2400,7 @@ test('Fundo geométrico padrão é compartilhado pelas rotas sem alterar superf�
 test('Primeira pintura desenha os contornos reais e usa uma linha do tempo sem reiniciar os cartões',()=>{
  const source=read('psicoteca-motion.js');
  assert.doesNotThrow(()=>new vm.Script(source));
- assert.match(html,/psicoteca-motion\.js\?v=20261207-first-drawing-1/);
+ assert.match(html,/psicoteca-motion\.js\?v=20261207-fixed-drawing-2/);
  assert.match(source,/root\.dataset\.psIntro='active'/);
  assert.match(source,/if\(started\|\|finished\)return/);
  assert.match(source,/root\.classList\.contains\('app-ready'\)/);
@@ -2411,10 +2411,23 @@ test('Primeira pintura desenha os contornos reais e usa uma linha do tempo sem r
  assert.match(source,/root\.dataset\.psIntro='done'/);
  assert.match(source,/document\.addEventListener\('pointerdown',finish/);
  assert.match(source,/prefers-reduced-motion:no-preference/);
- assert.match(source,/contentObserver=new MutationObserver\(invalidate\)/);
+ assert.equal((source.match(/\bcollect\(\);/g)||[]).length,1,'captura única, sem redesenhar quando chegam os dados');
+ assert.doesNotMatch(source,/if\(dirty\)collect\(\)/);
  const ramp=vm.runInNewContext(source.slice(source.indexOf('function introProgress('),source.indexOf("const style=document.createElement('style')",source.indexOf('function introProgress(')))+';introProgress');
  assert.equal(ramp(0,100,200),0);
  assert.equal(ramp(150,100,200),.5);
  assert.equal(ramp(300,100,200),1);
- for(const sel of ['#siteSidebar','#subjectNav','.home-day-panel','.course-card','.home-reading-row'])assert.ok(source.includes(sel),sel);
+ for(const sel of ['#siteSidebar','#subjectNav','.home-day-panel','.course-card','.home-day-body'])assert.ok(source.includes(sel),sel);
+});
+
+test('Rotina inicial reserva as dimensões antes da autenticação e mantém as disciplinas no lugar',()=>{
+ const css=html.slice(html.indexOf('<style id="psico-home-fixed-geometry">'),html.indexOf('<style id="pm-library-motion-css">'));
+ assert.match(css,/height:var\(--daily-panel-height\)/);
+ assert.match(css,/grid-template-rows:var\(--daily-head-height\) minmax\(0,1fr\)/);
+ assert.match(css,/\.home-day-body\{min-height:0;min-width:0;overflow:auto/);
+ assert.match(css,/\.home-reading-primary\{min-height:0;flex:1 1 auto;overflow:auto/);
+ assert.match(css,/@media\(max-width:760px\)/);
+ assert.match(html,/class="home-day-body home-schedule-body"/);
+ assert.match(html,/class="home-day-body home-reading-body"/);
+ assert.match(html,/<\/svg><\/button><\/div><div id="homeReadingPopover"/);
 });

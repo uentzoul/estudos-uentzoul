@@ -2848,7 +2848,7 @@ html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!importan
 .library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 85%,#000)}
 html[data-theme="dark"] .library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 65%,#fff)}
 </style>
-<script src="psicoteca-motion.js?v=20261207-first-drawing-1"></script>
+<script src="psicoteca-motion.js?v=20261207-fixed-drawing-2"></script>
 <link rel="stylesheet" href="psicoteca-navigation.css?v=20261203-home-mobile-2">
 <script src="psicoteca-navigation.js?v=20261203-nav-1" defer></script>
 <style id="pm-home-motion-css">
@@ -2991,6 +2991,30 @@ html[data-ps-motion="minimal"] .home-brand-pending .home-brand-solid{clip-path:n
 html[data-ps-motion="minimal"] .home-brand-pending .home-brand-letter>span{transform:none}
 html:is([data-ps-motion="minimal"],[data-ps-motion="off"]) .home-brand-playing :is(.home-brand-trace,.home-brand-solid,.home-brand-letter>span){animation:none!important}
 html:is([data-ps-motion="minimal"],[data-ps-motion="off"]) .home-brand-playing .home-brand-trace{opacity:0}
+</style>
+
+<style id="psico-home-fixed-geometry">
+/* Reserve the actual daily card footprint before auth, readings or cover requests finish. */
+html[data-pm-route="home"]{scrollbar-gutter:stable}
+#main:has(>.home-brand-hero) .home-daily{--daily-panel-height:192px;--daily-head-height:42px}
+#main:has(>.home-brand-hero) .home-day-panel{box-sizing:border-box;height:var(--daily-panel-height);min-height:0;display:grid;grid-template-rows:var(--daily-head-height) minmax(0,1fr);align-content:start;gap:5px}
+#main:has(>.home-brand-hero) .home-day-head{height:var(--daily-head-height);min-height:0;margin:0;align-items:flex-start}
+#main:has(>.home-brand-hero) .home-day-head>div:first-child{min-width:0}
+#main:has(>.home-brand-hero) .home-day-head p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#main:has(>.home-brand-hero) .home-day-body{min-height:0;min-width:0;overflow:auto;scrollbar-width:thin}
+#main:has(>.home-brand-hero) .home-reading-body{display:flex;flex-direction:column;gap:4px;overflow:hidden}
+#main:has(>.home-brand-hero) .home-reading-primary{min-height:0;flex:1 1 auto;overflow:auto;scrollbar-width:thin}
+#main:has(>.home-brand-hero) .home-reading-more{flex:0 0 auto}
+#main:has(>.home-brand-hero) .home-reading-mini .psb-cover-frame{aspect-ratio:.68}
+#main:has(>.home-brand-hero) .home-reading-mini img{max-width:100%;max-height:100%;object-fit:cover}
+#main:has(>.home-brand-hero) .home-reading-primary:focus-within{outline-offset:-2px}
+@media(max-width:1120px){
+ #main:has(>.home-brand-hero) .home-daily{--daily-panel-height:270px;--daily-head-height:48px}
+}
+@media(max-width:760px){
+ #main:has(>.home-brand-hero) .home-daily{--daily-panel-height:264px;--daily-head-height:48px}
+ #main:has(>.home-brand-hero) .home-reading{height:192px}
+}
 </style>
 <style id="pm-library-motion-css">
 /* Motion 05 — biblioteca, leitor e materiais; sem alterar links ou permissões. */
@@ -3971,9 +3995,9 @@ function renderHomeToday(){
   '<svg class="home-reading-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>';
  });
  const multi=readingRows.length>1;
- const readingContent=readingRows.length?'<div class="home-reading-primary'+(multi?' has-more':'')+'">'+readingRows[0]+'</div>'+(multi?'<button id="homeReadingMore" class="home-reading-more" type="button" aria-expanded="false" aria-controls="homeReadingPopover" data-home-reading-toggle><span>'+(readingRows.length===2?'Mais 1 leitura para hoje':'Mais '+(readingRows.length-1)+' leituras para hoje')+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="homeReadingPopover" popover="manual" role="region" aria-labelledby="homeReadingPopoverHeading" data-open="false"><div class="home-reading-pop-head"><strong id="homeReadingPopoverHeading">Leituras de hoje · '+readingRows.length+'</strong><button type="button" data-home-reading-close aria-label="Fechar leituras">×</button></div>'+readingRows.join('')+'</div>':''):'<p class="home-day-empty">Os livros continuam disponíveis na Biblioteca.</p>';
- return '<div class="home-daily" data-home-preview="'+(preview?'true':'false')+'" data-home-admin="'+String(admin)+'" data-reading-date="'+esc(date)+'"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading"><div class="home-day-head"><div><h2 id="homeDayHeading">Aulas</h2><p>'+esc(dateLabel)+(preview?' · Simulação administrativa (horários fictícios)':' · Horário habitual da grade')+'</p></div>'+(agendaAvailable()?'<button class="home-section-link" type="button" data-action="agenda-tab:horarios"><span class="home-link-label">Horários da semana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>':'')+'</div>'+schedule+'</section>'+
- '<section class="home-day-panel home-reading" aria-labelledby="homeReadingHeading"><div class="home-day-head"><div><h2 id="homeReadingHeading">Leitura do dia</h2><p>'+ (scheduled.length?scheduled.length+(scheduled.length===1?' leitura programada':' leituras programadas')+(preview?' · inclui prévia administrativa':''):preview?'Simulação administrativa · leituras fictícias':readings.some(r=>r.official)?'Referência do cronograma':readings.length?'Sugestão de revisão · sem leitura indicada hoje':'Nenhuma leitura indicada para este dia')+'</p></div><div class="home-reading-actions">'+addReading+'<button class="home-section-link" type="button" data-action="page:books"><span class="home-link-label">Biblioteca</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div></div>'+ readingContent+'</section></div>';
+ const readingContent=readingRows.length?'<div class="home-reading-primary'+(multi?' has-more':'')+'">'+readingRows[0]+'</div>'+(multi?'<button id="homeReadingMore" class="home-reading-more" type="button" aria-expanded="false" aria-controls="homeReadingPopover" data-home-reading-toggle><span>'+(readingRows.length===2?'Mais 1 leitura para hoje':'Mais '+(readingRows.length-1)+' leituras para hoje')+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div id="homeReadingPopover" popover="manual" role="region" aria-labelledby="homeReadingPopoverHeading" data-open="false"><div class="home-reading-pop-head"><strong id="homeReadingPopoverHeading">Leituras de hoje · '+readingRows.length+'</strong><button type="button" data-home-reading-close aria-label="Fechar leituras">×</button></div>'+readingRows.join('')+'</div>':''):'<p class="home-day-empty">Os livros continuam disponíveis na Biblioteca.</p>';
+ return '<div class="home-daily" data-home-preview="'+(preview?'true':'false')+'" data-home-admin="'+String(admin)+'" data-reading-date="'+esc(date)+'"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading"><div class="home-day-head"><div><h2 id="homeDayHeading">Aulas</h2><p>'+esc(dateLabel)+(preview?' · Simulação administrativa (horários fictícios)':' · Horário habitual da grade')+'</p></div>'+(agendaAvailable()?'<button class="home-section-link" type="button" data-action="agenda-tab:horarios"><span class="home-link-label">Horários da semana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>':'')+'</div><div class="home-day-body home-schedule-body">'+schedule+'</div></section>'+
+ '<section class="home-day-panel home-reading" aria-labelledby="homeReadingHeading"><div class="home-day-head"><div><h2 id="homeReadingHeading">Leitura do dia</h2><p>'+ (scheduled.length?scheduled.length+(scheduled.length===1?' leitura programada':' leituras programadas')+(preview?' · inclui prévia administrativa':''):preview?'Simulação administrativa · leituras fictícias':readings.some(r=>r.official)?'Referência do cronograma':readings.length?'Sugestão de revisão · sem leitura indicada hoje':'Nenhuma leitura indicada para este dia')+'</p></div><div class="home-reading-actions">'+addReading+'<button class="home-section-link" type="button" data-action="page:books"><span class="home-link-label">Biblioteca</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div></div>'+ '<div class="home-day-body home-reading-body">'+readingContent+(multi?'':'</div>')+'</section></div>';
 }
 function homeReadingPopoverPosition(){
  const trigger=document.getElementById('homeReadingMore'),panel=document.getElementById('homeReadingPopover');
