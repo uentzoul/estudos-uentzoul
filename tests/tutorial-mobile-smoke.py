@@ -41,8 +41,8 @@ def run(browser, name, settings):
         page.locator("#pmTourLaunch").click()
         page.locator(".pm-spotlight-popover").wait_for(state="visible", timeout=15000)
         step_count = int(page.locator(".pm-spotlight-counter").inner_text().split("/")[-1].strip())
-        if step_count != 27:
-            issues.append(f"Visitante móvel deveria ter 27 etapas, encontrou {step_count}")
+        if step_count != 28:
+            issues.append(f"Visitante móvel deveria ter 28 etapas, encontrou {step_count}")
         for step in range(step_count):
             page.wait_for_timeout(650)
             state = page.evaluate("""() => {
@@ -54,7 +54,7 @@ def run(browser, name, settings):
                     title:document.querySelector('#pmSpotlightTitle')?.textContent,
                     counter:document.querySelector('.pm-spotlight-counter')?.textContent,
                     panel:b?{top:b.top,bottom:b.bottom,height:b.height}:null,
-                    actions:ab?{top:ab.top,bottom:ab.bottom}:null,
+                    actions:ab?{top:ab.top,bottom:ab.bottom,left:ab.left,right:ab.right}:null,
                     vw:innerWidth,vh:innerHeight,
                     scrollWidth:document.documentElement.scrollWidth,
                     smoothCalls:window.__pmTourScrollCalls||[],
@@ -71,6 +71,8 @@ def run(browser, name, settings):
                 issues.append(f"Etapa {step+1}: painel fora da área visível: {panel}")
             if not actions or actions["top"] < (panel or {}).get("top",0)-3 or actions["bottom"] > (panel or {}).get("bottom",0)+3:
                 issues.append(f"Etapa {step+1}: ações fora do painel: {actions}")
+            if actions and (actions["left"] < -3 or actions["right"] > state["vw"]+3):
+                issues.append(f"Etapa {step+1}: ações cortadas lateralmente")
             if state["vacationLoading"] and state["ringVisible"]:
                 issues.append(f"Etapa {step+1}: recorte falso sobre o carregamento da revisão")
             if state["scrollWidth"] > state["vw"]+5:

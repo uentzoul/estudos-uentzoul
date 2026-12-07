@@ -479,3 +479,47 @@ html.pm-tour-running[data-pm-tour-step="8"] .agenda-classrow.pm-tour-day-lesson:
   max-height:min(48dvh,320px)!important;
  }
 }
+
+/* Unified guide panel — scroll the explanation, not the page or the controls. */
+html.pm-tour-running .pm-spotlight-popover{
+ display:flex;flex-direction:column;overflow:hidden;gap:0;
+ width:min(386px,calc(100vw - 24px));max-height:calc(100dvh - 24px);
+ border-radius:15px;padding:17px 19px 14px;
+}
+html.pm-tour-running .pm-spotlight-popover::before{display:none}
+html.pm-tour-running .pm-spotlight-head,
+html.pm-tour-running .pm-spotlight-popover h2,
+html.pm-tour-running .pm-spotlight-track,
+html.pm-tour-running .pm-spotlight-actions{flex:0 0 auto}
+html.pm-tour-running .pm-spotlight-copy{
+ flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;
+ touch-action:pan-y;scrollbar-width:thin;overflow-wrap:anywhere;
+}
+html.pm-tour-running .pm-spotlight-copy:focus-visible{outline:2px solid var(--accent,#8068ba);outline-offset:-2px;border-radius:5px}
+html.pm-tour-running .pm-spotlight-body{font-size:13px;line-height:1.58;margin:0 0 5px}
+html.pm-tour-running .pm-spotlight-track{margin:12px 0}
+html.pm-tour-running .pm-spotlight-actions{position:static;gap:6px}
+html.pm-tour-running .pm-spotlight-actions button{min-height:38px}
+html.pm-tour-running .pm-spotlight-ring,
+html.pm-tour-running .pm-spotlight-sidebar-ring{transition:none}
+@media(max-width:760px){
+ html.pm-tour-running[data-pm-tour-step][data-pm-tour-scene][data-pm-tour-auth] .pm-spotlight-popover{
+  left:10px!important;right:10px!important;width:auto!important;max-width:none!important;
+  max-height:min(47dvh,355px)!important;
+  padding:12px 14px!important;overflow:hidden!important;touch-action:pan-y!important;
+  bottom:max(10px,env(safe-area-inset-bottom))!important;
+ }
+ html.pm-tour-running[data-pm-tour-step][data-pm-tour-scene][data-pm-tour-auth] .pm-spotlight-head{
+  align-items:center;margin-bottom:5px!important;
+ }
+ html.pm-tour-running .pm-spotlight-kicker{display:inline-block!important;font-size:9px;letter-spacing:.08em}
+ html.pm-tour-running .pm-spotlight-copy{touch-action:pan-y!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch}
+ html.pm-tour-running .pm-spotlight-actions{position:static!important;min-height:40px;padding:8px 0 0!important;margin-top:8px}
+ html.pm-tour-running .pm-spotlight-actions button{min-height:38px!important;padding:6px 8px!important;font-size:11px!important}
+ html.pm-tour-running .pm-spotlight-close{width:32px;height:32px}
+ html.pm-tour-running .pm-spotlight-body{margin:0!important}
+}
+@media(max-width:350px){
+ html.pm-tour-running[data-pm-tour-step][data-pm-tour-scene][data-pm-tour-auth] .pm-spotlight-popover{left:7px!important;right:7px!important;padding:10px!important;max-height:min(52dvh,350px)!important}
+ html.pm-tour-running .pm-spotlight-actions button{padding:6px!important;font-size:10.5px!important}
+}

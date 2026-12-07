@@ -9,8 +9,8 @@ const steps=[
  {page:'home',find:'#homeCourses [data-action="subject:avaliacao"]',title:'Escolha uma disciplina',body:'Cada cartão abre uma disciplina com seus materiais e atividades. Durante o tutorial, apenas observe o cartão destacado. Clique em Próximo para conhecer a disciplina de Avaliação Psicológica.',tip:'Depois de concluir o tutorial, você poderá abrir qualquer disciplina livremente.'},
  {page:'subject',find:'.subject-hub-menu',title:'Tudo de uma matéria em um só lugar',body:'A disciplina reúne trilha de estudos, materiais e textos, estudos dirigidos, simulados, flashcards, casos, podcasts e conteúdos para revisar. No primeiro semestre, a trilha é voltada a relembrar o que foi estudado; no segundo, ela também ajuda na preparação para as provas.',tip:'Uma boa sequência é começar pela trilha e praticar com questões depois.'},
  {page:'subject',tab:'docs',find:'#docs .doc-compact .donecontrol',fallback:'#docs .doclist .doc-compact, #docs .sectiontop',title:'Materiais e textos',body:'Encontre textos, artigos, slides, capítulos e roteiros da disciplina. Para liberar materiais restritos, vincule uma única vez seu e-mail acadêmico @edu.pucrs.br à conta da PsicoTeca. Continue usando seu login habitual: não é necessário entrar com Outlook. Use “Marcar como visto” para organizar as leituras.',tip:'A marcação é pessoal e manual: abrir um arquivo ou link externo não o marca automaticamente como visto.'},
- {page:'calendar',tab:'provas',find:'.agenda-switch',title:'Agenda e horários',body:'A agenda reúne três consultas: datas das avaliações, grade semanal de aulas e conteúdos previstos para cada encontro. Vamos conhecer cada uma.'},
- {page:'calendar',tab:'provas',find:'.agenda-calendar-layout',fallback:'[data-action="agenda-tab:provas"]',title:'Provas e avaliações',body:'Veja as datas das provas no calendário, confira a disciplina correspondente e consulte informações sobre avaliações e substitutivas.',tip:'As datas podem mudar. Confirme eventuais alterações no Moodle oficial.'},
+ {page:'calendar',tab:'provas',find:'.agenda-switch',title:'Agenda e horários',body:'A agenda reúne três consultas: datas de provas e trabalhos, grade semanal de aulas e conteúdos previstos para cada encontro. Vamos conhecer cada uma.'},
+ {page:'calendar',tab:'provas',find:'.agenda-calendar-layout',fallback:'[data-action="agenda-tab:provas"]',title:'Provas e trabalhos',body:'Veja as datas das provas no calendário, confira a disciplina correspondente e consulte informações sobre avaliações e substitutivas.',tip:'As datas podem mudar. Confirme eventuais alterações no Moodle oficial.'},
  {page:'calendar',tab:'horarios',find:'.schedule-day',fallback:'[data-action="agenda-tab:horarios"]',title:'Horários das aulas',body:'Esta visão mostra os dias da semana, as disciplinas e os respectivos horários. Consulte-a para organizar a rotina de aulas.',tip:'Use as abas acima para alternar entre as diferentes visões da agenda.'},
  {page:'calendar',tab:'conteudos',find:'.agenda-daygroup[data-agenda-date="2026-11-16"]',fallback:'.agenda-daygroup, [data-action="agenda-tab:conteudos"]',title:'Conteúdo de cada dia',body:'Confira os assuntos previstos nas aulas e as leituras indicadas nos cronogramas. Quando houver uma revisão correspondente no site, você poderá abri-la por aqui.',tip:'Use “Incluir aulas anteriores” para consultar os registros já passados.'},
  {page:'subject',tab:'tests',find:'.subject-sim-ready .examcard',fallback:'.subject-sim-ready, #tests',title:'Cinco simulados para cada prova',body:'Na aba Simulados prontos, cada disciplina reúne cinco modelos para treinar. Responda às questões, entregue sua tentativa e consulte a correção para descobrir o que precisa revisar.'},
@@ -33,7 +33,7 @@ const mobileCopy=[
  {title:'Trilha de estudos',body:'Siga a trilha da matéria para relembrar os conteúdos ou se preparar para a prova, conforme o semestre.'},
  {title:'Materiais e textos',body:'Vincule o e-mail acadêmico da PUCRS uma vez para liberar os materiais. Não precisa entrar com Outlook. Marque os textos estudados manualmente.'},
  {title:'Agenda e horários',body:'Alterne entre provas, horários de aula e conteúdos de cada dia.'},
- {title:'Provas e avaliações',body:'Confira as datas das provas. Se houver mudanças, consulte o Moodle oficial.'},
+ {title:'Provas e trabalhos',body:'Confira as datas das provas. Se houver mudanças, consulte o Moodle oficial.'},
  {title:'Horários das aulas',body:'Veja os dias da semana, as matérias e os horários das aulas.'},
  {title:'Conteúdo de cada dia',body:'Consulte os temas e as leituras previstos para cada aula.'},
  {title:'Simulados prontos',body:'Cada prova tem cinco simulados. Responda e confira a correção.'},
@@ -105,12 +105,13 @@ const mobileGuestSteps=[
 
 /* Cenas adicionais não alteram os índices das cenas antigas. */
 const workspaceGuide=[
- {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-overview',baseIndex:19,workspaceTarget:'.workspace-hub h1',title:'Meu Espaço: sua central de criação',body:'Abra Meu Espaço para acessar cinco ferramentas independentes: Docs, Apresentações, Caderno, Mapas Mentais e Concentração. Organize trabalhos acadêmicos e estudos pessoais no mesmo lugar.',tip:'Entre na conta para criar e acessar os arquivos pessoais.',mobile:'Cinco ferramentas em um só lugar: Docs, Apresentações, Caderno, Mapas Mentais e Concentração.'},
- {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-docs',baseIndex:20,workspaceTarget:'[data-do="library-doc"]',title:'Docs: escreva seus trabalhos',body:'Nosso editor combina recursos inspirados no Microsoft Word e no Google Docs. Crie documentos em branco, formate textos, títulos e listas, organize páginas e insira elementos. Use para resumos, fichamentos e trabalhos. Compartilhe documentos com colegas pela opção Compartilhar. Arquivos vazios não são salvos desnecessariamente.',tip:'Entre na conta para criar, salvar e compartilhar documentos.',mobile:'Editor inspirado no Word e Google Docs: crie resumos, fichamentos e trabalhos, formate textos e compartilhe com colegas.'},
- {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-deck',baseIndex:21,workspaceTarget:'[data-do="library-deck"]',title:'Apresentações: seu estúdio de slides',body:'Nossa versão de um editor de apresentações reúne ideias do Canva, do PowerPoint e do Google Apresentações. Crie uma apresentação em branco e abra Design. Escolha modelos Canva, inclusive modelos originalmente premium, ou os temas do PowerPoint e do Google Apresentações com seus diferentes layouts. Personalize os textos e elementos e apresente em tela cheia.',tip:'Canva abre primeiro. O catálogo exibe as quantidades disponíveis de cada fonte. A PsicoTeca não é um serviço oficial dessas plataformas.',mobile:'Editor inspirado no Canva, PowerPoint e Google Apresentações. Em Design, escolha as três bibliotecas, incluindo modelos Canva originalmente premium. Edite e apresente em tela cheia.'},
+ {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-overview',baseIndex:19,workspaceTarget:'.workspace-hub h1',title:'Meu Espaço: sua central de criação',body:'Abra Meu Espaço para acessar seis ferramentas: PsicoDocs, PsicoSlides, Caderno, Mapas Mentais, Concentração e Modo Aula. Organize trabalhos acadêmicos e estudos pessoais no mesmo lugar.',tip:'Entre na conta para criar e acessar os arquivos pessoais.',mobile:'Seis ferramentas: PsicoDocs, PsicoSlides, Caderno, Mapas Mentais, Concentração e Modo Aula.'},
+ {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-docs',baseIndex:20,workspaceTarget:'[data-do="library-doc"]',title:'PsicoDocs: escreva seus trabalhos',body:'Nosso editor combina recursos inspirados no Microsoft Word e no Google Docs. Crie documentos em branco, formate textos, títulos e listas, organize páginas e insira elementos. Use para resumos, fichamentos e trabalhos. Compartilhe documentos com colegas pela opção Compartilhar. Arquivos vazios não são salvos desnecessariamente.',tip:'Entre na conta para criar, salvar e compartilhar documentos.',mobile:'Editor inspirado no Word e Google Docs: crie resumos, fichamentos e trabalhos, formate textos e compartilhe com colegas.'},
+ {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-deck',baseIndex:21,workspaceTarget:'[data-do="library-deck"]',title:'PsicoSlides: seu estúdio de slides',body:'Nossa versão de um editor de apresentações reúne ideias do Canva, do PowerPoint e do Google Apresentações. Crie uma apresentação em branco e abra Design. Escolha modelos Canva, inclusive modelos originalmente premium, ou os temas do PowerPoint e do Google Apresentações com seus diferentes layouts. Personalize os textos e elementos e apresente em tela cheia.',tip:'Canva abre primeiro. O catálogo exibe as quantidades disponíveis de cada fonte. A PsicoTeca não é um serviço oficial dessas plataformas.',mobile:'Editor inspirado no Canva, PowerPoint e Google Apresentações. Em Design, escolha as três bibliotecas, incluindo modelos Canva originalmente premium. Edite e apresente em tela cheia.'},
  {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-notebook',baseIndex:22,workspaceTarget:'[data-do="notebook"]',title:'Cadernos digitais por disciplina',body:'Abra a estante de cadernos, escolha uma matéria e use Editar para escrever nas pautas, desenhar, inserir post-its e organizar as folhas. A Letra de forma 2 é a fonte inicial e pode ser trocada. Use Voltar ou Cadernos para retornar à estante. Há também um tutorial próprio do Caderno.',tip:'Disponível em computadores e tablets com conta conectada, não em celulares.',mobile:'Cadernos por disciplina, com escrita, desenho, post-its e folhas. Disponíveis no computador e tablet com conta conectada.'},
  {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-mindmap',baseIndex:23,workspaceTarget:'[data-do="mindmap"]',title:'Mapas Mentais: conecte conceitos',body:'Crie mapas e esquemas visuais para relacionar conceitos de Psicologia, organizar ideias de trabalhos e sintetizar conteúdos. Distribua elementos no quadro, conecte ideias e reorganize as relações conforme seu estudo evolui.',mobile:'Crie mapas e esquemas visuais em um quadro. Conecte conceitos, organize trabalhos e prepare revisões.'},
  {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-focus',baseIndex:24,workspaceTarget:'[data-do="focus"]',title:'Concentração: estude no seu ritmo',body:'Configure o timer de foco e os intervalos, escolha um ambiente e combine com sons de chuva, ondas, lareira, jazz ou lo-fi. Ajuste o volume e use o modo imersivo ou tela cheia. O painel Spotify permite vincular sua conta e acessar playlists conforme a integração e os dispositivos disponíveis.',tip:'A reprodução do Spotify depende da conta e dos dispositivos compatíveis.',mobile:'Configure o timer, pausas, ambientes e sons naturais, jazz ou lo-fi. Ajuste o volume ou use o modo imersivo.'}
+ ,{page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-class',baseIndex:30,workspaceTarget:'[data-do="study"]',title:'Modo Aula: material e caderno lado a lado',body:'Abra Modo Aula em Meu Espaço para acompanhar o material da aula enquanto faz anotações no caderno, sem alternar entre janelas. Ajuste o zoom conforme sua necessidade.',mobile:'O Modo Aula reúne material e caderno lado a lado para acompanhar a aula no computador.'}
 ];
 const moreGuide=[
  {page:'subject',find:'.subject-hub-menu [data-action="subjectArea:flashcards"]',fallback:'.subject-hub-menu',tourScene:'practice-cards',baseIndex:25,title:'Flashcards e prática',body:'Revise conceitos com cartões de perguntas e respostas. Explore também os estudos dirigidos e outras atividades disponíveis dentro de cada disciplina.',mobile:'Revise conceitos com flashcards e consulte as atividades da disciplina.'},
@@ -203,7 +204,7 @@ function build(){
  '<div class="pm-spotlight-ring" aria-hidden="true"></div>'+
  '<section class="pm-spotlight-popover" role="dialog" aria-modal="true" aria-labelledby="pmSpotlightTitle" tabindex="-1">'+
  '<div class="pm-spotlight-head"><span class="pm-spotlight-kicker">TOUR PELA PSICOTECA</span><button type="button" class="pm-spotlight-close" data-pmtour="close" aria-label="Fechar tutorial">×</button></div>'+
- '<h2 id="pmSpotlightTitle"></h2><p class="pm-spotlight-body"></p><p class="pm-spotlight-tip"></p>'+
+ '<h2 id="pmSpotlightTitle"></h2><div class="pm-spotlight-copy" tabindex="0" aria-label="Explicação da etapa"><p class="pm-spotlight-body"></p><p class="pm-spotlight-tip"></p></div>'+
  '<div class="pm-spotlight-track"><span></span></div>'+
  '<div class="pm-spotlight-actions"><button type="button" class="pm-spotlight-skip" data-pmtour="close">Pular</button><span class="pm-spotlight-counter"></span>'+
  '<button type="button" class="pm-spotlight-back" data-pmtour="back">Voltar</button>'+
@@ -320,7 +321,7 @@ function mondayClassRow(){
   group.querySelector('.agenda-classrow')||group;
 }
 function findNode(step){
- if(step.workspaceTarget){const node=workspaceCard(step);if(node)return {node,login:false};}
+ if(step.workspaceTarget){const node=workspaceCard(step);return {node,login:false};}
  if(step.tourScene==='guest-message'){
   const signIn=targetNode('#main .dm-login-panel [data-account-action="open"]')||
    targetNode('#main .dm-login-panel');
@@ -403,60 +404,26 @@ function cutout(r,sideRect){
 }
 function positionPopover(r){
  const w=innerWidth,h=innerHeight;
- if(w<=760){
-  // No celular a explicação fica sempre em uma área própria, presa ao rodapé.
+ if(tourMobile){
   balloon.style.width='';balloon.style.left='';balloon.style.top='';balloon.style.bottom='';
-  balloon.dataset.side='dock';
-  return;
+  balloon.dataset.side='dock';return;
  }
- balloon.style.bottom='';
- if(index!==2)balloon.style.width='';
- const pop=balloon.getBoundingClientRect();
- const pw=pop.width,ph=pop.height,gap=17;
- const spaceBottom=h-r.bottom,spaceTop=r.top,spaceRight=w-r.right,spaceLeft=r.left;
- if(index===7&&w>=1050){
-  // Materiais por dia: destaque à esquerda e explicação no espaço reservado à direita.
-  const group=available('#main .agenda-daygroup[data-agenda-date="2026-11-16"]');
-  const gr=group?.getBoundingClientRect();
-  if(gr){
-   const x=Math.max(12,gr.right+16);
-   const panelWidth=Math.min(345,w-x-14);
-   if(panelWidth>=260){
-    balloon.style.width=panelWidth+'px';
-    const h2=balloon.getBoundingClientRect().height;
-    const lesson=mondayClassRow()?.getBoundingClientRect();
-    const preferredTop=lesson?lesson.top:gr.top;
-    balloon.dataset.side='right';
-    balloon.style.left=Math.round(x)+'px';
-    balloon.style.top=Math.round(clamp(preferredTop,12,Math.max(12,h-h2-12)))+'px';
-    return;
-   }
-  }
- }
- if(originalIndex()===2 && w>=800){
-  balloon.style.width=Math.min(370,Math.max(310,w*.26))+'px';
-  const box=balloon.getBoundingClientRect();
-  const menu=available('#main .subject-hub-menu');
-  const menuRect=menu?.getBoundingClientRect();
-  const rightEdge=menuRect?.right||r.right;
-  const x=clamp(rightEdge+18,12,w-box.width-12);
-  let y=clamp(r.top+24,12,Math.max(12,h-box.height-12));
-  if(x<rightEdge-4&&menuRect)y=clamp(menuRect.top-box.height-18,12,Math.max(12,h-box.height-12));
-  balloon.dataset.side='floating';
-  balloon.style.left=Math.round(x)+'px';
-  balloon.style.top=Math.round(y)+'px';
-  return;
- }
- balloon.style.width='';
- let x,y,side='bottom';
- if(spaceBottom>=ph+gap+8){x=clamp(r.left,12,w-pw-12);y=r.bottom+gap;}
- else if(spaceTop>=ph+gap+8){x=clamp(r.left,12,w-pw-12);y=r.top-ph-gap;side='top';}
- else if(spaceRight>=pw+gap+8){x=r.right+gap;y=clamp(r.top,12,h-ph-12);side='right';}
- else if(spaceLeft>=pw+gap+8){x=r.left-pw-gap;y=clamp(r.top,12,h-ph-12);side='left';}
- else{x=clamp((w-pw)/2,8,w-pw-8);y=r.top>h/2?12:Math.max(12,h-ph-12);side='floating';}
- balloon.dataset.side=side;
- balloon.style.left=Math.round(x)+'px';
- balloon.style.top=Math.round(clamp(y,8,Math.max(8,h-ph-8)))+'px';
+ balloon.style.bottom='';balloon.style.width='';
+ const pop=balloon.getBoundingClientRect(),pw=pop.width,ph=pop.height,gap=16,pad=12;
+ const cx=(r.left+r.right-pw)/2,cy=(r.top+r.bottom-ph)/2;
+ const candidates=[
+  {side:'right',x:r.right+gap,y:cy},
+  {side:'left',x:r.left-pw-gap,y:cy},
+  {side:'bottom',x:cx,y:r.bottom+gap},
+  {side:'top',x:cx,y:r.top-ph-gap}
+ ].map(c=>{
+  const x=clamp(c.x,pad,Math.max(pad,w-pw-pad)),y=clamp(c.y,pad,Math.max(pad,h-ph-pad));
+  const overlap=Math.max(0,Math.min(x+pw,r.right)-Math.max(x,r.left))*Math.max(0,Math.min(y+ph,r.bottom)-Math.max(y,r.top));
+  return {...c,x,y,score:overlap*100+Math.abs(x-c.x)+Math.abs(y-c.y)};
+ }).sort((a,b)=>a.score-b.score);
+ const best=candidates[0];
+ balloon.dataset.side=best.side;
+ balloon.style.left=Math.round(best.x)+'px';balloon.style.top=Math.round(best.y)+'px';
 }
 function mobileShowcase(){
  const popup=balloon.getBoundingClientRect();
@@ -548,7 +515,13 @@ function layout(scrollTarget=false){
   return;
  }
  const found=findNode(runSteps[index]),node=found.node;
- if(!node)return;
+ if(!node){
+  spot.style.display='none';if(sidebarSpot)sidebarSpot.hidden=true;
+  shell.querySelector('.pm-spotlight-svg').setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);
+  shell.querySelector('.pm-spotlight-path').setAttribute('d','M 0 0 H '+innerWidth+' V '+innerHeight+' H 0 Z');
+  if(!tourMobile)positionPopover({left:innerWidth/2,right:innerWidth/2,top:innerHeight/2,bottom:innerHeight/2,width:0,height:0});
+  return;
+ }
  if(originalIndex()===7&&node.matches('.agenda-classrow'))node.classList.add('pm-tour-day-lesson');
  const mobile=tourMobile;
  if(mobile){
@@ -600,6 +573,7 @@ function renderCopy(step){
  const mobile=tourMobile;
  const extra=mobile?'':(found.login?(step.login||'Entre na sua conta para usar este recurso.'):(step.tip||''));
  shell.querySelector('.pm-spotlight-body').textContent=step.body;
+ shell.querySelector('.pm-spotlight-copy').scrollTop=0;
  // No celular há um único texto curto; no desktop mantemos as dicas.
  const hint=shell.querySelector('.pm-spotlight-tip');
  hint.textContent=extra;
@@ -689,6 +663,7 @@ function close(){
  delete document.documentElement.dataset.pmTourScene;
   delete document.documentElement.dataset.pmTourAuth;
  document.querySelectorAll('#nav .pm-tour-nav-current').forEach(el=>el.classList.remove('pm-tour-nav-current'));
+ document.querySelectorAll('.pm-tour-day-lesson').forEach(el=>el.classList.remove('pm-tour-day-lesson'));
  if(sidebarSpot)sidebarSpot.hidden=true;
  if(changedSemester&&originSemester)q('.semester-option[data-semester="'+originSemester+'"]')?.click();
  changedSemester=false;
@@ -734,7 +709,7 @@ function blockManualScroll(event){
 }
 function blockScrollKeys(event){
  if(!active)return;
- if(!tourMobile&&event.target?.closest?.('.pm-spotlight-popover'))return;
+ if(event.target?.closest?.('.pm-spotlight-copy'))return;
  if([' ','Spacebar','PageUp','PageDown','Home','End','ArrowUp','ArrowDown'].includes(event.key)){
   event.preventDefault();
  }
@@ -745,7 +720,7 @@ function keys(event){
  if(event.key==='ArrowRight'&&document.activeElement?.tagName!=='INPUT'){event.preventDefault();move(1);return}
  if(event.key==='ArrowLeft'&&document.activeElement?.tagName!=='INPUT'){event.preventDefault();move(-1);return}
  if(event.key!=='Tab')return;
- const nodes=[...shell.querySelectorAll('button:not([disabled])')];
+ const nodes=[...shell.querySelectorAll('button:not([disabled]), .pm-spotlight-copy[tabindex="0"]')];
  const first=nodes[0],last=nodes[nodes.length-1];
  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
  if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
