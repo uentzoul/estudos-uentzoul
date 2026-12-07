@@ -2992,17 +2992,16 @@ html:is([data-ps-motion="minimal"],[data-ps-motion="off"]) .home-brand-playing .
 
 
 <style id="psico-brand-hover">
-/* Reaproveitar o espaço original: 48px de topo, altura da marca antiga,
-   duas linhas de 11px e seus gaps/paddings. A marca cresce PARA CIMA,
-   nunca aumenta o orçamento vertical total que antecede a rotina. */
-html .app>.main:has(>.home-brand-hero){padding-top:12px!important}
+/* Título e marca formam um grupo centralizado. A folga superior é
+   compensada na altura do hero, mantendo a rotina no mesmo lugar. */
+html .app>.main:has(>.home-brand-hero){padding-top:26px!important}
 html .dashboard-hero.slogan-hero.home-brand-hero:has(.ps-home-account-slot){
  --brand-original-slot:calc(clamp(62px,10.5vh,94px) + 39px + clamp(9px,2.1vh,20px) + clamp(12px,2.1vh,21px) + 36px);
- box-sizing:border-box;height:var(--brand-original-slot);min-height:0!important;padding:0 0 4px!important
+ box-sizing:border-box;height:calc(var(--brand-original-slot) - 14px);min-height:0!important;padding:0 0 4px!important
 }
-html .dashboard-hero.slogan-hero.home-brand-hero .hero-copy{height:100%;gap:3px;justify-content:flex-start}
+html .dashboard-hero.slogan-hero.home-brand-hero .hero-copy{height:100%;gap:clamp(8px,1.5vh,14px);justify-content:center}
 html .dashboard-hero.slogan-hero.home-brand-hero .home-brand-page{font-size:12px;flex:none;line-height:1.4}
-html .dashboard-hero.slogan-hero.home-brand-hero .slogan-lockup{gap:clamp(18px,2.5vw,34px);flex:1 1 0;min-height:0;cursor:default;user-select:none;-webkit-user-select:none}
+html .dashboard-hero.slogan-hero.home-brand-hero .slogan-lockup{gap:clamp(18px,2.5vw,34px);flex:0 1 auto;min-height:0;cursor:default;user-select:none;-webkit-user-select:none}
 html .dashboard-hero.slogan-hero.home-brand-hero .slogan-lockup *{cursor:default;user-select:none;-webkit-user-select:none}
 html .dashboard-hero.slogan-hero.home-brand-hero .slogan-logo{flex:0 0 clamp(96px,16.5vh,146px);width:clamp(96px,16.5vh,146px);height:clamp(96px,16.5vh,146px);max-height:100%;transform-origin:center}
 html .dashboard-hero.slogan-hero.home-brand-hero .slogan-title{font-size:clamp(48px,min(10.6vh,7.8vw),105px)}
@@ -3010,9 +3009,9 @@ html .dashboard-hero.slogan-hero.home-brand-hero .slogan-title{font-size:clamp(4
  html .dashboard-hero.slogan-hero.home-brand-hero:has(.ps-home-account-slot){--brand-original-slot:calc(clamp(62px,10.5vh,94px) + 39px + 20px + 36px)}
 }
 @media(max-width:760px){
- html .app>.main:has(>.home-brand-hero){padding-top:7px!important}
- html .dashboard-hero.slogan-hero.home-brand-hero:has(.ps-home-account-slot){--brand-original-slot:133px}
- html .dashboard-hero.slogan-hero.home-brand-hero .hero-copy{gap:3px}
+ html .app>.main:has(>.home-brand-hero){padding-top:13px!important}
+ html .dashboard-hero.slogan-hero.home-brand-hero:has(.ps-home-account-slot){--brand-original-slot:141px}
+ html .dashboard-hero.slogan-hero.home-brand-hero .hero-copy{gap:7px}
  html .dashboard-hero.slogan-hero.home-brand-hero .slogan-lockup{gap:clamp(10px,3.3vw,20px);min-height:0}
  html .dashboard-hero.slogan-hero.home-brand-hero .slogan-logo{flex-basis:clamp(70px,22vw,100px);width:clamp(70px,22vw,100px);height:clamp(70px,22vw,100px)}
  html .dashboard-hero.slogan-hero.home-brand-hero .slogan-title{font-size:clamp(30px,10vw,57px)}
