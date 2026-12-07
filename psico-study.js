@@ -98,6 +98,11 @@ html[data-theme=dark] #psStudyDialog{--st-bg:var(--bg,#141827);--st-card:var(--p
 #psStudyDialog .st-import-overlay small{font-size:12px;color:var(--st-muted)}
 #psStudyDialog .st-import-error{padding:8px 12px;font-size:12px;line-height:1.4;color:var(--st-ink);border-bottom:1px solid var(--st-line);background:var(--st-bg)}
 @media(max-width:600px){#psStudyDialog .st-file-head{flex-wrap:wrap}#psStudyDialog .st-file-head .st-primary{flex:0 1 auto}#psStudyDialog .st-import-drop{padding:12px 8px}}
+
+#psStudyDialog .st-editor-picker{position:relative;min-width:116px;padding:0;border-inline:1px solid var(--st-line)}
+#psStudyDialog .st-editor-picker select{appearance:none;width:100%;height:100%;min-height:42px;padding:9px 27px 9px 10px;cursor:pointer;color:var(--st-ink);font:600 11px/1.25 system-ui;border:0;background:transparent}
+#psStudyDialog .st-editor-picker svg{position:absolute;right:7px;top:50%;width:18px;height:18px;transform:translateY(-50%);pointer-events:none;color:var(--st-accent)}
+#psStudyDialog .st-editor-picker:focus-within{outline:2px solid var(--st-accent);outline-offset:-2px}
 `;document.head.append(style);
 const art='<svg viewBox="0 0 220 130" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 27h91v68H12zM117 18c29-9 54-2 91 10v86c-37-12-62-19-91-10-29-9-54-2-91 10"/><path d="M117 18v86M23 38h69M25 47h44M25 57h51M136 39c18-3 35 2 52 8M136 52c18-3 35 2 52 8M136 65c18-3 35 2 52 8"/><circle cx="83" cy="75" r="9"/><path d="M10 120h200" stroke-dasharray="3 5"/></svg>';
 const labArt='<svg class="st-lab-art" viewBox="0 0 220 140" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M26 123V65a84 84 0 0 1 168 0v58M46 123V66a64 64 0 0 1 128 0v57"/><path d="M56 95h45v-23a13 13 0 0 0-26 0v23M67 95v24m23-24v24M119 95h45v-23a13 13 0 0 0-26 0v23M130 95v24m23-24v24M98 112h24M110 112v18"/><path d="M70 31q16-15 33 0v13H91l-7 7v-7H70zM119 37q15-15 31 0v13h-11l-7 7v-7h-13z"/></svg>';
@@ -199,13 +204,15 @@ async function draw(s){if(session!==s||!s.doc)return;const view=s.el.querySelect
 async function load(s,source){s.chord.reset();const seq=++s.loadSeq;s.renderSeq++;s.task?.cancel?.();s.loading?.destroy?.();s.doc?.destroy?.();s.doc=null;s.drawnPage=null;s.el.querySelector('.st-import-error').hidden=true;controls(s);blank(s,'Abrindo material','Preparando a visualização em alta resolução.');try{let bytes,title;if(source instanceof File){const error=localPDFError(source);if(error)throw Error(error);bytes=new Uint8Array(await source.arrayBuffer());title=source.name;s.restricted=false}else{if(!access()||user()!==s.user)throw Error('Vincule o e-mail acadêmico para acessar os materiais da disciplina.');s.restricted=true;const material=s.materials[Number(source)];if(!material)throw Error('Selecione um material.');title=material.title;const url=await config.resolve(material.key);if(!access()||user()!==s.user)throw Error('Acesso acadêmico indisponível.');const res=await fetch(url,{credentials:'omit'});if(!res.ok)throw Error('Material indisponível.');bytes=new Uint8Array(await res.arrayBuffer())}if(session!==s||seq!==s.loadSeq)return;const lib=await getPDF();if(session!==s||seq!==s.loadSeq)return;s.loading=lib.getDocument({data:bytes,isEvalSupported:false});const doc=await s.loading.promise;if(session!==s||seq!==s.loadSeq){doc.destroy();return}s.doc=doc;s.page=1;s.zoom=1;s.title=title;controls(s);await draw(s)}catch(e){if(session===s&&seq===s.loadSeq){blank(s,'Material não aberto',e?.message||'Confira o arquivo e a conexão.',true);status(s,'Escolha outro PDF para continuar.')}}}
 function setSplit(s,value){const n=Math.min(75,Math.max(25,value));s.split=n;s.el.querySelector('.st-main').style.setProperty('--st-split',n+'fr');s.el.querySelector('.st-main').style.setProperty('--st-other',(100-n)+'fr');s.el.querySelector('.st-divider').setAttribute('aria-valuenow',String(Math.round(n)))}
 
-const studyTools=['material','notebook','doc','deck','mindmap','focus','extras'];
-const studyNames={material:'Material',notebook:'Caderno',doc:'PsicoDocs',deck:'Psycho Slides',mindmap:'Mapas mentais',focus:'Concentração',extras:'Extras'};
-const studyPrimary=['material','notebook','doc','mindmap','focus','extras'];
+const studyTools=['material','notebook','doc','deck','library','focus','extras'];
+const studyNames={material:'Material',notebook:'Caderno',doc:'PsicoDocs',deck:'Psico Slides',library:'Biblioteca',focus:'Concentração',extras:'Extras'};
+const studyPrimary=['material','notebook','doc','library','focus','extras'];
 const studyPrefKey='psicoteca_study_layout_v1';
 function normalizeStudy(v){
- const left=studyTools.includes(v?.left)?v.left:'material';
- const right=studyTools.includes(v?.right)&&v.right!==left?v.right:left==='notebook'?'material':'notebook';
+ const migrate=tool=>tool==='mindmap'?'library':tool;
+ const first=migrate(v?.left),second=migrate(v?.right);
+ const left=studyTools.includes(first)?first:'material';
+ const right=studyTools.includes(second)&&second!==left?second:left==='notebook'?'material':'notebook';
  return {left,right,split:Number.isFinite(v?.split)?Math.max(25,Math.min(75,v.split)):50,updated:Number(v?.updated)||0};
 }
 function readStudy(who){
@@ -229,14 +236,14 @@ function saveStudy(s){
 }
 function studyTabbar(side){
  const nav=document.createElement('nav');nav.className='st-tabs';nav.dataset.side=side;nav.setAttribute('aria-label','Ferramentas do lado '+(side==='left'?'esquerdo':'direito'));
- nav.innerHTML=studyPrimary.map(tool=>tool==='doc'?'<div class="st-tab" data-editor-group><button type="button" data-study-doc style="font:inherit;background:none;color:inherit;border:0;padding:0;cursor:pointer">PsicoDocs</button><select aria-label="Escolher editor" data-study-editor style="width:18px"><option value="doc">PsicoDocs</option><option value="deck">Psycho Slides</option></select></div>':'<button type="button" class="st-tab" data-study-tool="'+tool+'" aria-pressed="false">'+studyNames[tool]+'</button>').join('');
+ nav.innerHTML=studyPrimary.map(tool=>tool==='doc'?'<div class="st-tab st-editor-picker" data-editor-group><select aria-label="Escolher entre PsicoDocs e Psico Slides" data-study-editor><option value="" disabled>PsicoDocs / Slides</option><option value="doc">PsicoDocs</option><option value="deck">Psico Slides</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>':'<button type="button" class="st-tab" data-study-tool="'+tool+'" aria-pressed="false">'+studyNames[tool]+'</button>').join('');
  return nav;
 }
 function studyPane(s,tool){
  if(s.panes[tool])return s.panes[tool];
  const pane=document.createElement('section');pane.className='st-pane';pane.setAttribute('aria-label',studyNames[tool]);pane.hidden=true;
  const frame=document.createElement('iframe');frame.className='st-tool-frame';frame.title=studyNames[tool];frame.referrerPolicy='same-origin';frame.allow='fullscreen';
- const urls={doc:'meu-espaco.html?v=20261207-study&studyTool=doc',deck:'meu-espaco.html?v=20261207-study&studyTool=deck',mindmap:'mapa-mental.html?v=20261204-guide-wires-v1',focus:'concentracao.html?v=20261204-hd-scenes-v1',extras:'extras.html?v=20261207-study&study=1'};
+ const urls={doc:'meu-espaco.html?v=20261207-study&studyTool=doc',deck:'meu-espaco.html?v=20261207-study&studyTool=deck',library:'biblioteca-modo-aula.html?v=20261207-books-v1',focus:'concentracao.html?v=20261204-hd-scenes-v1',extras:'extras.html?v=20261207-study&study=1'};
  pane.append(frame);s.el.querySelector('.st-main').append(pane);frame.src=urls[tool];s.panes[tool]=pane;return pane;
 }
 function applyStudy(s){
@@ -246,8 +253,8 @@ function applyStudy(s){
   const tool=s.layout[side],pane=studyPane(s,tool);pane.hidden=false;pane.dataset.side=side;
   const nav=s.el.querySelector('.st-tabs[data-side='+side+']');
   for(const b of nav.querySelectorAll('[data-study-tool]'))b.setAttribute('aria-pressed',String(b.dataset.studyTool===tool));
-  const editor=nav.querySelector('[data-study-editor]'),group=editor.parentElement,button=group.querySelector('[data-study-doc]');
-  editor.value=tool==='deck'?'deck':'doc';button.textContent=tool==='deck'?'Psycho Slides':'PsicoDocs';group.setAttribute('aria-pressed',String(tool==='doc'||tool==='deck'));
+  const editor=nav.querySelector('[data-study-editor]'),group=editor.parentElement;
+  editor.value=['doc','deck'].includes(tool)?tool:'';group.setAttribute('aria-pressed',String(tool==='doc'||tool==='deck'));
  }
  if(s.doc)requestAnimationFrame(()=>{if(session===s)void draw(s)});
 }
@@ -262,7 +269,7 @@ function setupStudy(s){
  s.panes={material:main.querySelector('.st-material'),notebook:main.querySelector('.st-notebook')};
  for(const side of ['left','right']){
   const nav=studyTabbar(side);main.append(nav);
-  nav.addEventListener('click',e=>{const b=e.target.closest('[data-study-tool]');if(b)switchStudy(s,side,b.dataset.studyTool);else if(e.target.closest('[data-study-doc]'))switchStudy(s,side,nav.querySelector('select').value)});
+  nav.addEventListener('click',e=>{const b=e.target.closest('[data-study-tool]');if(b)switchStudy(s,side,b.dataset.studyTool)});
   nav.addEventListener('change',e=>{if(e.target.matches('[data-study-editor]'))switchStudy(s,side,e.target.value)});
  }
  s.layout=readStudy(s.user);setSplit(s,s.layout.split);applyStudy(s);

@@ -2308,7 +2308,7 @@ test('Prévia administrativa da Home muda diariamente e só usa capítulos naveg
 });
 
 
-test('PsicoDocs e Psycho Slides oferecem identidades persistentes sem recriar o arquivo ao alternar',()=>{
+test('PsicoDocs e Psico Slides oferecem identidades persistentes sem recriar o arquivo ao alternar',()=>{
  const source=read('meu-espaco.html');assert.match(source,/const PS_EDITOR_MODES=\{doc:\[\['docs','Google Docs'\],\['word','Word'\]\],deck:\[\['canva','Canva'\],\['powerpoint','PowerPoint'\],\['google','Apresentações Google'\]\]\}/);assert.match(source,/const PS_EDITOR_DEFAULT=\{doc:'docs',deck:'canva'\}/);assert.match(source,/psUiSelector\('doc'\)/);assert.match(source,/psUiSelector\('deck'\)/);assert.match(source,/psApplyDocUi\(psUiMode\('doc'\)\)/);assert.match(source,/psApplyDeckUi\(psUiMode\('deck'\)\)/);assert.match(source,/psico-editor-ui-v1:/);assert.match(source,/function psDeckRibbon\(/);assert.match(source,/function psWordRibbon\(/);assert.match(source,/case 'design':cvOpenDesign\(\)/);assert.match(source,/data-editor-ui=powerpoint/);assert.match(source,/data-editor-ui=google/);assert.match(source,/data-editor-ui=word/);assert.match(source,/psOfficeMenu/);assert.match(source,/psSaveNotes/);assert.match(source,/grid-column:1;grid-row:2/);assert.match(source,/psDialogTitle/);
  const modes=source.slice(source.indexOf('const PS_EDITOR_MODES='),source.indexOf('function psUiSelector('));const ctx={owner:'user',localStorage:{getItem:()=>null}};vm.createContext(ctx);vm.runInContext(modes+';this.mode=psUiMode',ctx);assert.equal(ctx.mode('doc'),'docs');assert.equal(ctx.mode('deck'),'canva');ctx.localStorage.getItem=()=> 'word';assert.equal(ctx.mode('doc'),'word');assert.equal(ctx.mode('deck'),'canva');
  const switcher=source.slice(source.indexOf("const el=e.target.closest('[data-ps-editor-ui]')"),source.indexOf("document.addEventListener('click',e=>{\n const tab=e.target.closest('[data-ps-deck-tab]')"));assert.doesNotMatch(switcher,/app\.innerHTML|active\.slides\s*=|active\.html\s*=/);
@@ -2344,6 +2344,9 @@ test('Modo Aula unificado conecta caderno e materiais sem misturar permissões',
  vm.runInNewContext(source,{window,document});
  const api=window.PSICO_STUDY;
  assert.equal(typeof api.open,'function');
+ assert.equal(api.normalizeStudy({left:'mindmap',right:'notebook'}).left,'library');
+ assert.equal(api.normalizeStudy({left:'material',right:'mindmap'}).right,'library');
+ assert.match(source,/biblioteca-modo-aula\.html/);assert.match(source,/st-editor-picker/);assert.doesNotMatch(source,/Psycho Slides/);
  assert.equal(api.localPDFError({name:'Aula 1.PDF',type:'',size:4096}),'');
  assert.equal(api.localPDFError({name:'Slides',type:'application/pdf',size:4096}),'');
  assert.match(api.localPDFError({name:'Aula.pptx',type:'',size:4096}),/PDF/);

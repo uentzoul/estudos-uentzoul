@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark" data-study-library="1">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Biblioteca · Modo Aula · Psicoteca</title>
+<link rel="stylesheet" href="biblioteca-livros.css?v=20261203-mobile-reader-v1">
+<style>
+:root{--bg:#f5f3ef;--paper:#fffdf9;--ink:#262d30;--muted:#626c72;--line:#dedbd4}
+html[data-theme=dark]{--bg:#191e29;--paper:#222b37;--ink:#e8ebef;--muted:#aeb9c7;--line:#394453;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 system-ui,sans-serif}button,input,textarea{font:inherit}
+#studyBooks{min-width:0;min-height:100dvh}
+#studyBooks .psb-library{min-height:0;padding:8px 10px 18px;max-width:none}
+#studyBooks .psb-library:has(#psbReader){padding:0}
+#studyBooks .psb-main-head,#studyBooks .psb-back,#studyBooks .psb-catalogue,#studyBooks .psb-shelf-note{display:none}
+#studyBooks .psb-subhead{padding:6px 2px 10px;align-items:center;gap:8px}
+#studyBooks .psb-subhead h2{font-size:20px;margin:0 0 4px}
+#studyBooks .psb-subhead p{font-size:11px;line-height:1.35}
+#studyBooks .psb-search-desk{padding:10px;margin:0 0 12px}
+#studyBooks .psb-search-heading{display:none}
+#studyBooks .psb-acervo-layout{display:block}
+#studyBooks #psbShelf{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0}
+#studyBooks #psbShelf .psb-book{min-width:0;padding:12px 7px 8px}
+#studyBooks #psbReader{height:100dvh;max-height:none;min-height:0;border:0;border-radius:0;box-shadow:none}
+#studyBooks #psbReader .psb-reader-top{gap:6px;padding:6px 8px;grid-template-columns:auto minmax(0,1fr) auto}
+#studyBooks #psbReader .psb-reader-tools{display:flex;gap:4px}
+#studyBooks #psbReader .psb-reader-tools [data-psb-focus]{display:none}
+#studyBooks #psbReader .psb-reader-tools button{padding:5px 7px;min-width:34px;min-height:34px;font-size:11px}
+#studyBooks #psbReader .psb-reader-exit{padding:5px;gap:4px;font-size:11px}
+#studyBooks #psbReader .psb-tool-desktop{display:none}
+#studyBooks #psbReader .psb-reader-bottom{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding:6px}
+#studyBooks #psbReader .psb-cached-label{display:none}
+#studyBooks #psbReader .psb-reader-bottom button{padding:4px;min-width:27px}
+#studyBooks #psbReaderViewport{min-height:0;flex:1}
+.study-gate{max-width:410px;margin:12vh auto 0;padding:24px;text-align:center;border:1px solid var(--line);background:var(--paper);border-radius:12px}
+.study-gate h2{font-size:20px;line-height:1.25;margin:0 0 12px}
+.study-gate p{color:var(--muted)}
+.study-action{border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:8px 12px;cursor:pointer;font-weight:600}
+.study-page-text{position:absolute;z-index:40;inset:60px 8px 65px;display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 25px #0003}
+.study-page-text[hidden]{display:none}
+.study-page-text header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.study-page-text textarea{flex:1;min-height:0;resize:none;background:var(--bg);color:var(--ink);padding:10px;border:1px solid var(--line);border-radius:6px}
+.study-page-text p{font-size:11px;color:var(--muted);margin:0}
+@media(max-width:420px){#studyBooks #psbShelf{grid-template-columns:repeat(2,minmax(0,1fr))}#studyBooks #psbReader .psb-reader-top{display:flex;flex-wrap:wrap}#studyBooks #psbReader .psb-reader-title{flex:1 1 100px;min-width:0}#studyBooks .psb-library{padding-inline:6px}}
+</style>
+</head>
+<body><main id="studyBooks" aria-label="Biblioteca no Modo Aula"><p class="study-gate">Carregando o acervo…</p></main>
+<script>
+(function(){
+ 'use strict';
+ const host=(()=>{try{return parent!==window&&parent.location.origin===location.origin?parent:null}catch(_){return null}})();
+ const root=document.getElementById('studyBooks');
+ const owner=host?.uentzoulAIAuth?.user?.()?.id||null;
+ const authorized=()=>!!owner&&host?.uentzoulAIAuth?.user?.()?.id===owner&&host?.PSICO_ACADEMIC_ACCESS?.verified?.()===true&&!!host.document.getElementById('psStudyDialog')?.open;
+ window.PSICO_ACADEMIC_ACCESS={verified:authorized};
+ window.uentzoulAIAuth={user:()=>authorized()?host.uentzoulAIAuth.user():null,client:()=>authorized()?host.uentzoulAIAuth.client():null};
+ // Reusa o catálogo de livros, sem habilitar administração nesta superfície.
+ window.uentzoulAdminConfig={isAdmin:()=>false};
+ function theme(){document.documentElement.dataset.theme=host?.document.documentElement.dataset.theme==='light'?'light':'dark'}
+ theme();if(host)new MutationObserver(theme).observe(host.document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ let currentAccess=false,started=false;
+ function gate(){
+  root.innerHTML='<section class="study-gate"><h2>Biblioteca de livros</h2><p>Vincule o e-mail acadêmico da PUCRS à sua conta para consultar os livros enquanto estuda. Seu login habitual continua o mesmo.</p><button class="study-action" type="button" id="studyLink">Abrir Biblioteca para vincular</button></section>';
+  document.getElementById('studyLink').onclick=()=>{if(!host)return;host.PSICO_STUDY?.close();host.document.querySelector('#navBookLibraryAdmin')?.click()};
+ }
+ function addTextTool(){
+  const reader=document.getElementById('psbReader'),tools=reader?.querySelector('.psb-reader-tools');
+  if(!tools||tools.querySelector('[data-study-text]'))return;
+  const btn=document.createElement('button');btn.type='button';btn.dataset.studyText='1';btn.textContent='Texto';btn.title='Selecionar texto da página';tools.append(btn);
+  btn.addEventListener('click',async()=>{
+   if(!authorized())return;
+   const ctx=window.PSICO_BOOK_LIBRARY?.getReaderContext?.();if(!ctx)return;
+   const page=ctx.currentPage(),leaf=ctx.leafMap[page-1]||{source:page,cols:1,rows:1};
+   const panel=document.createElement('section');panel.className='study-page-text';panel.setAttribute('aria-label','Texto selecionável da página');
+   panel.innerHTML='<header><strong>Texto da página '+page+'</strong><button type="button" class="study-action">Fechar</button></header><p role="status">Extraindo texto disponível…</p><textarea readonly aria-label="Texto da página" spellcheck="false"></textarea>';
+   reader.querySelector('.study-page-text')?.remove();reader.append(panel);panel.querySelector('button').onclick=()=>panel.remove();
+   const status=panel.querySelector('p'),area=panel.querySelector('textarea');
+   try{
+    if(leaf.cols!==1||leaf.rows!==1){status.textContent='Esta página digitalizada não oferece texto selecionável neste modo.';return}
+    const source=await ctx.pdf.getPage(leaf.source),data=await source.getTextContent();
+    if(!authorized()||!panel.isConnected||window.PSICO_BOOK_LIBRARY?.getReaderContext?.()?.pdf!==ctx.pdf){panel.remove();return}
+    const result=data.items.map(i=>typeof i.str==='string'?i.str+(i.hasEOL?'\n':' '):'').join('').trim();
+    area.value=result;status.textContent=result?'Selecione um trecho e copie com Ctrl+C.':'Este exemplar não tem uma camada de texto nesta página.';
+   }catch(_){if(panel.isConnected)status.textContent='Não foi possível extrair o texto desta página.'}
+  });
+ }
+ function render(){
+  if(!authorized()){gate();return}
+  const api=window.PSICO_BOOK_LIBRARY;if(!api)return;
+  if(api.isOpen()&&document.getElementById('psbReader'))return;
+  root.innerHTML=api.render();void api.afterRender();addTextTool();
+ }
+ window.uentzoulAdminBridge={refreshCurrent:()=>{if(!authorized()){gate();return}const api=window.PSICO_BOOK_LIBRARY;if(!api)return;root.innerHTML=api.render();void api.afterRender();addTextTool()}};
+ function sync(){
+  if(!started)return;
+  const access=authorized();
+  if(access===currentAccess)return;currentAccess=access;
+  if(!access){window.PSICO_BOOK_LIBRARY?.reset();gate();return}
+  window.PSICO_BOOK_LIBRARY?.prepareBooksShelf();render();
+ }
+ window.addEventListener('DOMContentLoaded',()=>{started=true;if(authorized()){currentAccess=true;window.PSICO_BOOK_LIBRARY.prepareBooksShelf();render()}else gate();setInterval(sync,500)});
+ window.addEventListener('pagehide',()=>window.PSICO_BOOK_LIBRARY?.reset());
+})();
+</script>
+<script src="biblioteca-upload.js?v=20261202-academic-gate"></script>
+<script src="biblioteca-livros.js?v=20261204-exact-chapter-v1"></script>
+</body></html>
