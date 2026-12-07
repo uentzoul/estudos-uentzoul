@@ -3097,6 +3097,28 @@ html:not([data-theme="dark"])[data-pm-route="home"] #main{
 @media print, (forced-colors:active){
  html.app-ready:not([data-theme="dark"])[data-pm-route="home"] body{background-image:none}
 }
+
+/* Match the dark home glass: same opacity, blur and mobile behavior. */
+html:not([data-theme="dark"])[data-pm-route="home"] #siteSidebar,
+html:not([data-theme="dark"])[data-pm-route="home"] #main > .home-daily > .home-day-panel{
+ background:#f5f5fa!important;border-color:rgba(117,113,147,.19)!important;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ html:not([data-theme="dark"])[data-pm-route="home"] #siteSidebar{
+  background:rgba(255,255,255,.48)!important;-webkit-backdrop-filter:blur(26px) saturate(112%);backdrop-filter:blur(26px) saturate(112%);
+ }
+ html:not([data-theme="dark"])[data-pm-route="home"] #main > .home-daily > .home-day-panel{
+  background:rgba(255,255,255,.42)!important;-webkit-backdrop-filter:blur(28px) saturate(112%);backdrop-filter:blur(28px) saturate(112%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+ }
+ @media(max-width:760px){
+  html:not([data-theme="dark"])[data-pm-route="home"] #siteSidebar{background:rgba(255,255,255,.76)!important;-webkit-backdrop-filter:blur(22px) saturate(110%);backdrop-filter:blur(22px) saturate(110%)}
+  html:not([data-theme="dark"])[data-pm-route="home"] #main > .home-daily > .home-day-panel{background:rgba(255,255,255,.51)!important;-webkit-backdrop-filter:blur(22px) saturate(110%);backdrop-filter:blur(22px) saturate(110%)}
+ }
+}
+@media print, (forced-colors:active){
+ html:not([data-theme="dark"])[data-pm-route="home"] #siteSidebar,
+ html:not([data-theme="dark"])[data-pm-route="home"] #main > .home-daily > .home-day-panel{background:var(--paper)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
 </style>
 
 </head>
