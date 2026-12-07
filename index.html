@@ -3071,6 +3071,15 @@ html[data-theme="dark"][data-pm-route="home"] #siteSidebar,html[data-theme="dark
  html.app-ready[data-theme="dark"][data-pm-route="home"] body{background-image:none}
  html[data-theme="dark"][data-pm-route="home"] #siteSidebar,html[data-theme="dark"][data-pm-route="home"] #main > .home-daily > .home-day-panel{background:var(--paper)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
+
+/* The discipline list belongs to the sidebar itself, not a second surface.
+   Preserve the existing item highlights, colors, spacing and mobile drawer. */
+html #siteSidebar #subjectNav.menu,
+html[data-theme="dark"] #siteSidebar #subjectNav.menu{
+ background:transparent!important;
+ border-color:transparent!important;
+ box-shadow:none!important;
+}
 </style>
 
 </head>
