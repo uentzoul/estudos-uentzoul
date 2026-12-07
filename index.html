@@ -2880,8 +2880,6 @@ html .dashboard-hero.slogan-hero.home-brand-hero .slogan-title{display:flex;alig
 html .dashboard-hero.slogan-hero.home-brand-hero .slogan-title-accent{color:var(--ink)}
 .home-brand-letter{display:inline-block;overflow:hidden;padding:0 .018em .035em 0}
 .home-brand-letter>span{display:block}
-.home-brand-semester{margin:0;font-size:11px;line-height:1.4;color:var(--muted)}
-.home-brand-semester span{padding-inline:3px}
 .home-brand-trace{opacity:0;stroke-dasharray:1;stroke-dashoffset:0}
 .home-brand-solid{clip-path:inset(0 0 0 0)}
 .home-brand-pending .home-brand-solid{clip-path:inset(0 100% 0 0)}
@@ -2980,7 +2978,6 @@ html[data-ps-motion="off"] .home-brand-pending .home-brand-letter>span{transform
  html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) .home-brand-solid{animation:psicoBrandFill .55s .4s cubic-bezier(.2,.7,.2,1) both}
  html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) .home-brand-letter>span{animation:psicoBrandLetter .46s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--home-letter-delay,.48s)}
  html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) .home-brand-page{--home-reveal-rise:0px;animation:psicoHomeReveal .4s ease-out both}
- html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) .home-brand-semester{--home-reveal-rise:0px;animation:psicoHomeReveal .5s .45s ease-out both}
  html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) ~ .home-daily{animation:psicoHomeReveal .55s .52s cubic-bezier(.2,.75,.25,1) both}
  html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) ~ #homeCourses .course-intro{--home-reveal-rise:0px;animation:psicoHomeReveal .44s .68s ease-out both}
  html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) ~ #homeCourses .course-grid{animation:psicoHomeReveal .56s .78s cubic-bezier(.2,.75,.25,1) both}
@@ -2995,22 +2992,30 @@ html:is([data-ps-motion="minimal"],[data-ps-motion="off"]) .home-brand-playing .
 
 
 <style id="psico-brand-hover">
-/* Uma única área de hover, imóvel: símbolo e palavra respiram juntos.
-   A amplitude volta a zero suavemente mesmo se o cursor sair no meio do ciclo. */
-@property --psico-brand-hover-lift{syntax:"<length>";inherits:false;initial-value:0px}
-@keyframes psicoBrandHover{
- 0%,100%{translate:0 0}
- 50%{translate:0 calc(-1 * var(--psico-brand-hover-lift,0px))}
+/* Marca maior, centralizada, com área de interação imóvel. */
+html .dashboard-hero.slogan-hero.home-brand-hero .slogan-lockup{gap:clamp(16px,2.1vw,30px);min-height:clamp(90px,15vh,132px);cursor:default;user-select:none;-webkit-user-select:none}
+html .dashboard-hero.slogan-hero.home-brand-hero .slogan-lockup *{cursor:default;user-select:none;-webkit-user-select:none}
+html .dashboard-hero.slogan-hero.home-brand-hero .slogan-logo{flex:0 0 clamp(82px,14.4vh,126px);width:clamp(82px,14.4vh,126px);height:clamp(82px,14.4vh,126px)}
+html .dashboard-hero.slogan-hero.home-brand-hero .slogan-title{font-size:clamp(46px,8.4vh,80px)}
+html .dashboard-hero.slogan-hero.home-brand-hero .slogan-logo,
+html .dashboard-hero.slogan-hero.home-brand-hero .slogan-identity{transform-origin:center center}
+@media(max-width:760px){
+ html .dashboard-hero.slogan-hero.home-brand-hero .slogan-lockup{gap:clamp(9px,3vw,18px);min-height:clamp(80px,21vw,108px)}
+ html .dashboard-hero.slogan-hero.home-brand-hero .slogan-logo{flex-basis:clamp(62px,20vw,90px);width:clamp(62px,20vw,90px);height:clamp(62px,20vw,90px)}
+ html .dashboard-hero.slogan-hero.home-brand-hero .slogan-title{font-size:clamp(29px,9.5vw,51px)}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- html.app-ready:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .home-brand-hero:not(.home-brand-pending):not(.home-brand-playing) .slogan-lockup>:is(.slogan-logo,.slogan-identity){
-  --psico-brand-hover-lift:0px;
-  transition:--psico-brand-hover-lift .36s cubic-bezier(.2,.75,.25,1);
-  animation:psicoBrandHover 2.6s ease-in-out infinite paused;
+ html.app-ready:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .home-brand-hero:not(.home-brand-pending):not(.home-brand-playing) .slogan-lockup>.slogan-logo{
+  transition:transform .42s cubic-bezier(.2,.8,.25,1);
  }
- html.app-ready:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .home-brand-hero:not(.home-brand-pending):not(.home-brand-playing) .slogan-lockup:hover>:is(.slogan-logo,.slogan-identity){
-  --psico-brand-hover-lift:4px;
-  animation-play-state:running;
+ html.app-ready:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .home-brand-hero:not(.home-brand-pending):not(.home-brand-playing) .slogan-lockup>.slogan-identity{
+  transition:transform .48s cubic-bezier(.2,.75,.25,1);
+ }
+ html.app-ready:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .home-brand-hero:not(.home-brand-pending):not(.home-brand-playing) .slogan-lockup:hover>.slogan-logo{
+  transform:rotate(-5deg) scale(1.065);
+ }
+ html.app-ready:is([data-ps-motion="balanced"],[data-ps-motion="full"]) .home-brand-hero:not(.home-brand-pending):not(.home-brand-playing) .slogan-lockup:hover>.slogan-identity{
+  transform:scaleX(1.035);
  }
 }
 </style>
@@ -4064,7 +4069,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshHom
 function renderHomeBrand(){
  const mark='M9 5H32C47 5 56 14 56 28C56 42 46 49 32 49H20V59H9Z M21 39C21 31 21 24 25 20C30 15 38 16 44 12V34C35 33 26 35 21 39Z M21 43C27 37 35 35 44 37V40C35 39 27 40 21 43Z';
  const letters=Array.from('PsicoTeca').map((letter,i)=>'<span class="home-brand-letter'+(i>=5?' slogan-title-accent':'')+'" aria-hidden="true"><span style="--home-letter:'+i+';--home-letter-delay:'+(480+i*75)+'ms">'+letter+'</span></span>').join('');
- return '<header class="dashboard-hero slogan-hero home-brand-hero home-brand-pending" aria-label="Página inicial da PsicoTeca"><div class="hero-copy"><div class="home-brand-page">Página inicial</div><div class="slogan-lockup"><span class="slogan-logo" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path class="home-brand-trace" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.2" d="'+mark+'"/><path class="home-brand-solid" fill="currentColor" fill-rule="evenodd" d="'+mark+'"/></svg></span><div class="slogan-identity"><h1 class="slogan-title" aria-label="PsicoTeca">'+letters+'</h1></div></div><p class="home-brand-semester">Psicologia PUCRS <span aria-hidden="true">·</span> '+esc(semester)+'</p></div><div class="ps-home-account-slot">'+(window.PSICO_SETTINGS_HELP?.homeAccount()||'')+'</div></header>';
+ return '<header class="dashboard-hero slogan-hero home-brand-hero home-brand-pending" aria-label="Página inicial da PsicoTeca"><div class="hero-copy"><div class="home-brand-page">Página inicial</div><div class="slogan-lockup" title=""><span class="slogan-logo" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path class="home-brand-trace" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.2" d="'+mark+'"/><path class="home-brand-solid" fill="currentColor" fill-rule="evenodd" d="'+mark+'"/></svg></span><div class="slogan-identity"><h1 class="slogan-title" aria-label="PsicoTeca">'+letters+'</h1></div></div></div><div class="ps-home-account-slot">'+(window.PSICO_SETTINGS_HELP?.homeAccount()||'')+'</div></header>';
 }
 
 // Preservar a identidade dos elementos animados durante a hidratação da conta,
@@ -4094,8 +4099,6 @@ function renderHomeContent(markup){
  fragment.innerHTML=markup;
  const next=fragment.content.querySelector('.home-brand-hero');
  if(!next){main.innerHTML=markup;return}
- const term=old.querySelector('.home-brand-semester'),newTerm=next.querySelector('.home-brand-semester');
- if(term&&newTerm&&term.innerHTML!==newTerm.innerHTML)term.innerHTML=newTerm.innerHTML;
  const account=old.querySelector('.ps-home-account-slot'),newAccount=next.querySelector('.ps-home-account-slot');
  if(account&&newAccount&&account.innerHTML!==newAccount.innerHTML){account.innerHTML=newAccount.innerHTML;delete account.dataset.accountMarkup}
  next.remove();

@@ -1369,7 +1369,9 @@ test('Banner inicial exibe PsicoTeca e a marca canônica em todos os semestres',
   assert.ok(markup.includes('M9 5H32C47 5 56 14 56 28C56 42 46 49 32 49H20V59H9Z M21 39C21 31 21 24 25 20C30 15 38 16 44 12V34C35 33 26 35 21 39Z M21 43C27 37 35 35 44 37V40C35 39 27 40 21 43Z'),'mesmo desenho do cabeçalho');
   const letters=[...markup.matchAll(/<span style="--home-letter:\d+;--home-letter-delay:\d+ms">([^<]+)<\/span>/g)].map(x=>x[1]).join('');
   assert.equal(letters,'PsicoTeca');
-  assert.ok(markup.includes(semester));
+  assert.match(markup,/Página inicial/);
+  assert.doesNotMatch(markup,/home-brand-semester|Psicologia PUCRS/);
+  assert.doesNotMatch(markup,new RegExp(semester));
  }
  assert.equal((html.match(/return renderHomeBrand\(\)\+renderHomeToday\(\)\+/g)||[]).length,2);
  assert.doesNotMatch(html,/<span class="slogan-logo" aria-hidden="true">Ψ<\/span>/);
@@ -2448,15 +2450,18 @@ test('Design das apresentações prioriza a galeria e mantém paginação fora d
 });
 
 
-test('Marca da Psicoteca flutua em conjunto com hover único e respeita a redução de movimento',()=>{
+test('Marca ampliada da Psicoteca tem reações complementares sem movimentar o layout',()=>{
  const start=html.indexOf('<style id="psico-brand-hover">');
  assert.ok(start>=0);
  const css=html.slice(start,html.indexOf('</style>',start));
+ assert.match(css,/flex:0 0 clamp\(82px,14\.4vh,126px\)/);
+ assert.match(css,/gap:clamp\(16px,2\.1vw,30px\)/);
+ assert.match(css,/cursor:default;user-select:none/);
  assert.match(css,/@media\(hover:hover\) and \(pointer:fine\) and \(prefers-reduced-motion:no-preference\)/);
  assert.match(css,/\.home-brand-hero:not\(\.home-brand-pending\):not\(\.home-brand-playing\)/);
- assert.match(css,/\.slogan-lockup:hover>:is\(\.slogan-logo,\.slogan-identity\)/);
- assert.match(css,/animation:psicoBrandHover 2\.6s ease-in-out infinite paused/);
- assert.match(css,/--psico-brand-hover-lift:4px/);
- assert.match(css,/animation-play-state:running/);
- assert.doesNotMatch(css,/\.home-brand-letter:hover|\.slogan-lockup:hover\{[^}]*translate/);
+ assert.match(css,/\.slogan-lockup:hover>\.slogan-logo\{\s*transform:rotate\(-5deg\) scale\(1\.065\)/);
+ assert.match(css,/\.slogan-lockup:hover>\.slogan-identity\{\s*transform:scaleX\(1\.035\)/);
+ assert.doesNotMatch(css,/infinite|animation-play-state|\.slogan-lockup:hover\{/);
+ assert.match(html,/<div class="slogan-lockup" title="">/);
+ assert.match(css,/@media\(max-width:760px\)/);
 });
