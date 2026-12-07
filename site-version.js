@@ -71,7 +71,7 @@ function setup(){
   const style=document.createElement('link');
   style.id='pm-tutorial-styles';
   style.rel='stylesheet';
-  style.href='spotlight-tour.css?v=20261115-smooth-mobile-v29';
+  style.href='spotlight-tour.css?v=20261207-guide-refinement';
   document.head.appendChild(style);
  }
  if(!document.getElementById('pm-ai-sidebar-polish')){
@@ -107,7 +107,7 @@ function setup(){
  if(!document.getElementById('pm-tutorial-script')){
   const script=document.createElement('script');
   script.id='pm-tutorial-script';
-  script.src='spotlight-tour.js?v=20261203-meu-espaco';
+  script.src='spotlight-tour.js?v=20261207-guide-refinement';
   script.async=true;
   document.head.appendChild(script);
  }

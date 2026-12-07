@@ -442,8 +442,8 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  const tour=read('spotlight-tour.js');
  const vacation=read('revisao-ferias.js');
  const loader=read('site-version.js');
- const currentScript='spotlight-tour.js?v=20261203-meu-espaco';
- const currentCSS='spotlight-tour.css?v=20261115-smooth-mobile-v29';
+ const currentScript='spotlight-tour.js?v=20261207-guide-refinement';
+ const currentCSS='spotlight-tour.css?v=20261207-guide-refinement';
  assert.ok(html.includes(currentScript),'HTML precisa carregar o tutorial corrigido');
  assert.ok(html.includes(currentCSS),'HTML deve usar a mesma versão dos estilos');
  assert.ok(loader.includes(currentScript),'Carregador não pode depender de uma versão antiga');
@@ -1903,7 +1903,7 @@ test('Concentração oferece três faixas de jazz e três lo-fi com créditos, l
  assert.ok(source.includes('audio.loop=true'));
  assert.ok(source.includes('sounds.filter(item=>!item.group)'));
  assert.ok(source.includes("soundGroups.get(item.group||'Sons ambientes')"));
- assert.match(workspace,/concentracao\.html\?v=20261204-hd-scenes-v1/);
+ assert.match(workspace,/concentracao\.html\?v=20261207-mobile-scroll-timer/);
 });
 
 test('Podcast mobile mantém player e transcrição, com opções secundárias recolhidas',()=>{
@@ -1950,7 +1950,7 @@ test('Editor de apresentações usa a tela inteira, painéis recolhíveis e pág
  const source=read('meu-espaco.html');
  assert.match(source,/function cvImmersive\(on\)/);
  assert.match(source,/cvImmersive\(true\)/);
- assert.match(source,/function resetView\(\)\{cvImmersive\(false\)/);
+ assert.match(source,/function resetView\(\)\{wsFocusCleanup\?\.\(\);cvImmersive\(false\)/);
  assert.match(source,/class="cv-nav"/);
  assert.match(source,/id="cvPanel"/);
  assert.match(source,/data-cv-pages/);
