@@ -679,6 +679,7 @@ html[data-pm-route="books"] #siteSidebar .semester-dropdown{background:#38281d!i
 html[data-pm-route="books"] #siteSidebar .semester-option{color:#e5d0b2!important;background:transparent!important}
 html[data-pm-route="books"] #siteSidebar .semester-option:is(:hover,[aria-current="true"]){background:#513722!important;color:#f7dfba!important}
 html[data-pm-route="books"] #siteSidebar .semester-option-check{color:#e1b879!important}
+html[data-pm-route="books"] #siteSidebar .semester-chevron{color:#e1b879!important}
 html[data-pm-route="books"] :is(.theme-topbar,.pm-mobile-header,.pm-mobile-topbar,.pm-mobile-drawer,.pm-mobile-menu-toggle,.pm-mobile-drawer-close,.pm-account-button,.pm-notification-button,.mobile-profile-button,.mobile-theme-toggle,.account-trigger,.notification-bell){background:#302219!important;color:#e8d1af!important;border-color:#765437!important}
 html[data-pm-route="books"] :is(.academic-access-card,.academic-access-domain,.panel){background:#302219!important;color:#f3e6d1!important;border-color:#765437!important}
 html[data-pm-route="books"] .academic-access :is(h1,.academic-access-copy,.academic-access-foot,.academic-access-kicker,.academic-access-domain strong){color:#e7d0af!important}
