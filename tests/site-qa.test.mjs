@@ -2395,3 +2395,26 @@ test('Fundo geométrico padrão é compartilhado pelas rotas sem alterar superf�
  assert.match(extras,/frameElement\?\.id==="psicoExtrasFrame"/);
  assert.match(css,/data-shared-geometry="1"\]:not\(\[data-study="1"\]\)/);
 });
+
+
+test('Primeira pintura desenha os contornos reais e usa uma linha do tempo sem reiniciar os cartões',()=>{
+ const source=read('psicoteca-motion.js');
+ assert.doesNotThrow(()=>new vm.Script(source));
+ assert.match(html,/psicoteca-motion\.js\?v=20261207-first-drawing-1/);
+ assert.match(source,/root\.dataset\.psIntro='active'/);
+ assert.match(source,/if\(started\|\|finished\)return/);
+ assert.match(source,/root\.classList\.contains\('app-ready'\)/);
+ assert.match(source,/path\.setAttribute\('pathLength','1'\)/);
+ assert.match(source,/stroke-dashoffset/);
+ assert.match(source,/getBoundingClientRect\(\)/);
+ assert.match(source,/pointer-events:none/);
+ assert.match(source,/root\.dataset\.psIntro='done'/);
+ assert.match(source,/document\.addEventListener\('pointerdown',finish/);
+ assert.match(source,/prefers-reduced-motion:no-preference/);
+ assert.match(source,/contentObserver=new MutationObserver\(invalidate\)/);
+ const ramp=vm.runInNewContext(source.slice(source.indexOf('function introProgress('),source.indexOf("const style=document.createElement('style')",source.indexOf('function introProgress(')))+';introProgress');
+ assert.equal(ramp(0,100,200),0);
+ assert.equal(ramp(150,100,200),.5);
+ assert.equal(ramp(300,100,200),1);
+ for(const sel of ['#siteSidebar','#subjectNav','.home-day-panel','.course-card','.home-reading-row'])assert.ok(source.includes(sel),sel);
+});

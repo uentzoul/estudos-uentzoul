@@ -22,3 +22,142 @@ window.addEventListener('storage',e=>{if(e.key===key||e.key===null){preference=r
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+
+/* Psicoteca: primeira pintura desenhada, com uma única linha do tempo por documento. */
+(function(){
+'use strict';
+const root=document.documentElement,motion=window.PsicoMotion;
+if(!motion?.enabled()||document.hidden||!window.requestAnimationFrame)return;
+const ns='http://www.w3.org/2000/svg';
+const phases={shell:[70,490],nav:[210,720],subjects:[340,850],daily:[490,1050],heading:[600,1070],cards:[720,1320],footer:[1040,1460],other:[320,950]};
+const total=1510;
+function introProgress(t,start,end){const x=Math.max(0,Math.min(1,(t-start)/(end-start)));return x*x*(3-2*x)}
+const style=document.createElement('style');
+style.id='psico-first-drawing-css';
+style.textContent=`
+/* Only the initial document entrance owns these opacities. Layout stays intact. */
+html[data-ps-intro] #main:has(>.home-brand-hero) :is(.home-daily,.course-intro,.course-grid,.home-privacy){animation:none!important}
+@media(prefers-reduced-motion:no-preference){
+html.app-ready[data-ps-intro="active"] #siteSidebar{opacity:var(--pi-shell,0)!important}
+html.app-ready[data-ps-intro="active"] #siteSidebar :is(#nav,.semester-selector,.sidebar-appearance,.mobile-subject-slot){opacity:var(--pi-nav,0)!important}
+html.app-ready[data-ps-intro="active"] #siteSidebar :is(#subjectNav,.navlbl,.sidebarfoot){opacity:var(--pi-subjects,0)!important}
+html.app-ready[data-ps-intro="active"] #main .home-day-panel{opacity:var(--pi-daily,0)!important}
+html.app-ready[data-ps-intro="active"] #main :is(.course-intro,.course-empty){opacity:var(--pi-heading,0)!important}
+html.app-ready[data-ps-intro="active"] #main .course-card{opacity:var(--pi-cards,0)!important}
+html.app-ready[data-ps-intro="active"] #main .home-privacy{opacity:var(--pi-footer,0)!important}
+html.app-ready[data-ps-intro="active"] #main:not(:has(>.home-brand-hero)){opacity:var(--pi-other,0)!important}
+html.app-ready[data-ps-intro="active"] #main .ps-home-account-slot{opacity:var(--pi-nav,0)!important}
+}
+#psicoFirstDrawing{position:fixed;inset:0;width:100%;height:100%;z-index:110;pointer-events:none;overflow:hidden;color:var(--ink);contain:strict}
+#psicoFirstDrawing rect,#psicoFirstDrawing path{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+@media(prefers-reduced-motion:reduce){#psicoFirstDrawing{display:none}}
+`;
+document.head.append(style);
+root.dataset.psIntro='active';
+let finished=false,started=false,frame=0,watchdog=0,zero=0,dirty=true,layer=null,shapes=[],contentObserver=null,sizeObserver=null;
+const rootObserver=new MutationObserver(()=>{if(!motion.enabled())finish();else if(root.classList.contains('app-ready'))start()});
+rootObserver.observe(root,{attributes:true,attributeFilter:['class','data-ps-motion']});
+function finish(){
+ if(finished)return;finished=true;
+ cancelAnimationFrame(frame);clearTimeout(watchdog);
+ rootObserver.disconnect();contentObserver?.disconnect();sizeObserver?.disconnect();
+ layer?.remove();shapes=[];
+ root.dataset.psIntro='done';
+ for(const name of Object.keys(phases))root.style.removeProperty('--pi-'+name);
+ document.removeEventListener('pointerdown',finish,true);
+ document.removeEventListener('keydown',finish,true);
+ document.removeEventListener('focusin',finish,true);
+ document.removeEventListener('visibilitychange',visibility);
+ window.removeEventListener('resize',invalidate);
+ window.removeEventListener('scroll',invalidate,true);
+ window.removeEventListener('pagehide',finish);
+}
+function visibility(){if(document.hidden)finish()}
+function invalidate(){dirty=true}
+function start(){
+ if(started||finished)return;started=true;
+ if(!motion.enabled()||document.hidden){finish();return}
+ try{
+  const side=document.getElementById('siteSidebar'),main=document.getElementById('main');
+  if(!side||!main){finish();return}
+  layer=document.createElementNS(ns,'svg');layer.id='psicoFirstDrawing';layer.setAttribute('aria-hidden','true');layer.setAttribute('focusable','false');document.body.append(layer);
+  contentObserver=new MutationObserver(invalidate);
+  for(const node of [side,main])contentObserver.observe(node,{childList:true,subtree:true});
+  if(window.ResizeObserver){sizeObserver=new ResizeObserver(invalidate);sizeObserver.observe(side);sizeObserver.observe(main)}
+  document.fonts?.ready.then(invalidate,()=>{});
+  zero=performance.now();watchdog=setTimeout(finish,total+350);
+  // The first animation frame happens before the initial visible paint.
+  frame=requestAnimationFrame(tick);
+ }catch(_){finish()}
+}
+function collect(){
+ dirty=false;
+ const vw=document.documentElement.clientWidth,vh=window.innerHeight;
+ layer.setAttribute('viewBox','0 0 '+vw+' '+vh);
+ const next=[],frag=document.createDocumentFragment();
+ function add(el,phase,delay=0,line=false,clip=null){
+  if(!el||next.length>=52||!el.getClientRects().length)return;
+  const box=el.getBoundingClientRect(),cs=getComputedStyle(el);
+  if(cs.visibility==='hidden'||box.width<5||box.height<5||box.right<=0||box.left>=vw||box.bottom<=0||box.top>=vh)return;
+  // Skip rows outside the sidebar scrollport, or almost entirely clipped.
+  if(clip&&(box.bottom<=clip.top||box.top>=clip.bottom||box.right<=clip.left||box.left>=clip.right))return;
+  const x=Math.max(.7,box.left,clip?.left??0),y=Math.max(.7,box.top,clip?.top??0);
+  const w=Math.min(vw-.7,box.right,clip?.right??vw)-x,h=Math.min(vh-.7,box.bottom,clip?.bottom??vh)-y;
+  if(w<5||h<5)return;
+  const path=document.createElementNS(ns,line?'path':'rect');
+  if(line)path.setAttribute('d','M '+x+' '+(y+h-1)+' H '+(x+w));
+  else{
+   const radius=Math.min(16,w/2,h/2,parseFloat(cs.borderTopLeftRadius)||0);
+   for(const [k,v] of Object.entries({x,y,width:w,height:h,rx:radius}))path.setAttribute(k,String(v));
+  }
+  path.setAttribute('pathLength','1');path.setAttribute('stroke-dasharray','1');path.setAttribute('stroke-dashoffset','1');
+  const accent=cs.getPropertyValue('--course-accent').trim()||cs.getPropertyValue('--class-color').trim();
+  if(accent)path.style.stroke=accent;
+  frag.append(path);next.push({path,phase,delay});
+ }
+ const side=document.getElementById('siteSidebar'),main=document.getElementById('main');
+ const sideBox=side?.getBoundingClientRect();
+ add(side,'shell');
+ add(side?.querySelector('.semester-current'),'nav',0,false,sideBox);
+ [...(side?.querySelectorAll('#nav .sidebtn,.mobile-brand-actions button,.mobile-subject-toggle')||[])].forEach((el,i)=>add(el,'nav',Math.min(i,8)*18,false,sideBox));
+ [...(side?.querySelectorAll('#subjectNav .sidebtn,.navlbl')||[])].forEach((el,i)=>add(el,'subjects',Math.min(i,9)*16,el.classList.contains('navlbl'),sideBox));
+ if(main?.querySelector('.home-brand-hero')){
+  [...main.querySelectorAll('.home-day-panel')].forEach((el,i)=>add(el,'daily',i*45));
+  [...main.querySelectorAll('.home-class-block,.home-reading-row')].filter(el=>!el.closest('#homeReadingPopover')).forEach((el,i)=>add(el,'daily',85+Math.min(i,4)*20,el.classList.contains('home-reading-row')));
+  add(main.querySelector('.course-intro'),'heading',0,true);
+  [...main.querySelectorAll('.course-card')].forEach((el,i)=>add(el,'cards',Math.min(i,10)*23));
+  add(main.querySelector('.ps-home-account-slot button'),'nav',70);
+ }else{
+  [...(main?.children||[])].slice(0,12).forEach((el,i)=>add(el,'other',Math.min(i,7)*30));
+ }
+ layer.replaceChildren(frag);shapes=next;
+}
+function tick(now){
+ if(finished)return;
+ try{
+  if(!motion.enabled()||document.hidden){finish();return}
+  const t=Math.max(0,now-zero);
+  if(t>=total){finish();return}
+  if(dirty)collect();
+  for(const [name,[start,end]] of Object.entries(phases))root.style.setProperty('--pi-'+name,String(introProgress(t,start,end)));
+  for(const {path,phase,delay} of shapes){
+   const [start,end]=phases[phase];
+   const draw=introProgress(t,start-150+delay,Math.min(end-110,start+300+delay));
+   const fade=1-introProgress(t,end-210,end+70);
+   path.setAttribute('stroke-dashoffset',String(1-draw));
+   path.setAttribute('opacity',String(.65*fade));
+  }
+  frame=requestAnimationFrame(tick);
+ }catch(_){finish()}
+}
+// An interaction skips the opening rather than trapping focus or swallowing a click.
+document.addEventListener('pointerdown',finish,{capture:true,passive:true});
+document.addEventListener('keydown',finish,true);
+document.addEventListener('focusin',finish,true);
+document.addEventListener('visibilitychange',visibility);
+window.addEventListener('resize',invalidate,{passive:true});
+window.addEventListener('scroll',invalidate,{capture:true,passive:true});
+window.addEventListener('pagehide',finish,{once:true});
+if(root.classList.contains('app-ready'))start();
+})();
