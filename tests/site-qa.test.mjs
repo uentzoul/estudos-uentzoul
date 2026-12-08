@@ -2094,6 +2094,10 @@ test('Temas Google têm manifesto separado e passam pela mesma verificação de 
 test('Concentração usa MP3 locais verificados e mantém fallback e pré-carregamento limitado',()=>{
  const source=read('concentracao.html'),manifest=JSON.parse(read('scripts/focus-audio-sources.json'));
  assert.equal(manifest.length,12);assert.equal(new Set(manifest.map(x=>x.id)).size,12);
+ const jazz=manifest.find(x=>x.id==='jazz-brunch');assert.equal(jazz.title,'Jazz Brunch');assert.equal(jazz.license,'CC BY 3.0');
+ assert.ok(source.includes(jazz.file));assert.ok(!source.includes('Night on the Docks - Piano'));
+ assert.match(source,/if\(priority\)warmSound\(priority,true\)/);
+ assert.match(read('scripts/build-focus-audio.py'),/silenceremove=start_periods=1/);
  assert.match(source,/assets\/focus-audio\/catalog\.json/);
  assert.match(source,/localSounds\.has\(item\.id\)\?\[localAudioPath\(item\.id\)\]/);
  assert.match(source,/audio\.preload='metadata'/);

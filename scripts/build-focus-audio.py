@@ -54,9 +54,12 @@ def process(row):
     with tempfile.TemporaryDirectory() as td:
         src=Path(td)/"original.audio";dest=Path(td)/"optimized.mp3"
         url=fetch(row,src);duration=probe(src)
-        subprocess.run(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-y","-i",str(src),"-map","0:a:0","-vn","-c:a","libmp3lame","-b:a","128k" if row.get("group") else "96k","-ar","44100","-ac","2",str(dest)],timeout=180,check=True)
+        # Only the replacement track is trimmed; preserve the other original recordings.
+        fast_start=id=="jazz-brunch"
+        audio_filter=["-af","silenceremove=start_periods=1:start_duration=0.08:start_threshold=-45dB:start_silence=0.04"] if fast_start else []
+        subprocess.run(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-y","-i",str(src),"-map","0:a:0","-vn",*audio_filter,"-c:a","libmp3lame","-b:a","96k" if fast_start or not row.get("group") else "128k","-ar","44100","-ac","2",str(dest)],timeout=180,check=True)
         actual=probe(dest)
-        if abs(actual-duration)>1.5:raise ValueError("Duração alterada")
+        if actual>duration+1.5 or duration-actual>(12 if fast_start else 1.5):raise ValueError("Duração alterada além do limite")
         dest.replace(target)
         return {**row,"file":target.name,"originalFile":row["file"],"sourceUrl":url,"duration":round(actual,2),"bytes":target.stat().st_size,"conversion":"MP3"}
 def main():

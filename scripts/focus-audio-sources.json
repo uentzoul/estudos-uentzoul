@@ -48,14 +48,14 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Cafe_ambiance.ogg"
   },
   {
-    "id": "jazz-piano",
-    "name": "Jazz · Piano noturno",
+    "id": "jazz-brunch",
+    "name": "Jazz · Café tranquilo",
     "group": "Jazz",
-    "title": "Night on the Docks - Piano",
-    "file": "Night on the Docks - Piano (ISRC USUAN1100135).mp3",
+    "title": "Jazz Brunch",
+    "file": "Jazz Brunch (ISRC USUAN1700074).mp3",
     "author": "Kevin MacLeod",
     "license": "CC BY 3.0",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Night_on_the_Docks_-_Piano_%28ISRC_USUAN1100135%29.mp3"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Jazz_Brunch_%28ISRC_USUAN1700074%29.mp3"
   },
   {
     "id": "jazz-lounge",

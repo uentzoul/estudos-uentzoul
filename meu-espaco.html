@@ -1358,7 +1358,7 @@ function mindmapView(){resetView();recordRoute('mindmap');libraryKind=null;docum
 window.addEventListener('message',e=>{const frame=$('psicoMindmapFrame');if(e.origin===location.origin&&frame&&e.source===frame.contentWindow&&e.data?.type==='psico-mindmap-back')workspaceBack()});
 function focusView(){
  resetView();recordRoute('focus');libraryKind=null;document.title='Concentração · PsicoTeca';
- app.innerHTML='<iframe id="psicoFocusFrame" src="./concentracao.html?v=20261207-mobile-scroll-timer" title="Ambiente de concentração" allow="fullscreen" allowfullscreen style="display:block;border:0;width:100%;height:100dvh;min-height:0;background:#171624"></iframe>';
+ app.innerHTML='<iframe id="psicoFocusFrame" src="./concentracao.html?v=20261207-jazz-brunch" title="Ambiente de concentração" allow="fullscreen" allowfullscreen style="display:block;border:0;width:100%;height:100dvh;min-height:0;background:#171624"></iframe>';
  const inner=$('psicoFocusFrame'),mq=matchMedia('(max-width:760px)');
  let outer=null,h=null,header=null,observer=null;
  try{outer=window.frameElement;if(outer?.id==='psicoWorkspaceFrame'){h=parent;header=h.document.querySelector('.pm-mobile-topbar');
