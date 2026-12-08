@@ -4002,6 +4002,10 @@ function homePreviewPlan(date){
  const readings=entries.filter(Boolean).map((entry,i)=>({...entry,key:'preview-'+date+'-'+i}));
  return {subjects:rotation.subjects,slots:rotation.slots,readings};
 }
+function homePreviewAllowed(){
+ if(typeof window==='undefined')return false;
+ return window.uentzoulAdminConfig?.isAdmin?.()===true||window.uentzoulAIAuth?.user?.()?.id==='b3bbd131-5c97-46bd-b711-c1cff3348bfb';
+}
 let homeRenderedDate='';
 function homeLocalDate(now=new Date()){
  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(p=>[p.type,p.value]));
@@ -4030,8 +4034,8 @@ function renderHomeToday(){
  const date=homeLocalDate();homeRenderedDate=date;
  const weekday=new Date(date+'T12:00:00-03:00').getUTCDay();
  const dateLabel=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Sao_Paulo'}).format(new Date(date+'T12:00:00-03:00'));
- // Prévia temporária: somente administrador confirmado pelo RPC existente; sem gravar na agenda.
- const preview=date<'2027-01-01'&&typeof window!=='undefined'&&window.uentzoulAdminConfig?.isAdmin?.()===true;
+ // Prévia temporária: administradores confirmados e conta individual de demonstração; sem gravar na agenda.
+ const preview=date<'2027-01-01'&&homePreviewAllowed();
  const known=semester==='2026/2';
  const plan=preview&&date>='2026-12-05'?homePreviewPlan(date):null;
  const timeline=preview?homeClassTimeline(plan?plan.subjects.map(subject=>({subject})): [{subject:'etica'},{subject:'grupos2'},{subject:'psicopatologia'}],plan?plan.slots.map(i=>CLASS_PERIODS_2026_2[i]):CLASS_PERIODS_2026_2):known?homeClassTimeline(CLASS_WEEK_2026_2[weekday]||[],CLASS_PERIODS_2026_2):null;
@@ -5870,7 +5874,7 @@ window.uentzoulAdminBridge={
   if(current.page==='subject'&&current.subjectArea==='topics')render();
  },
  adminLibrary:()=>libraryAdminPanel(),
- refreshNav:()=>{renderNav();if(current.page==='subject'&&current.subjectArea==='docs')scheduleDocsRefresh();if(current.page==='home'&&semester==='2027/1'){const daily=document.querySelector('#main .home-daily');const preview=homeLocalDate()<'2027-01-01'&&window.uentzoulAdminConfig?.isAdmin?.()===true;if(daily&&(daily.dataset.homePreview!==String(preview)||daily.dataset.homeAdmin!==String(window.uentzoulAdminConfig?.isAdmin?.()===true)))render()}},
+ refreshNav:()=>{renderNav();if(current.page==='subject'&&current.subjectArea==='docs')scheduleDocsRefresh();if(current.page==='home'&&semester==='2027/1'){const daily=document.querySelector('#main .home-daily');const preview=homeLocalDate()<'2027-01-01'&&homePreviewAllowed();if(daily&&(daily.dataset.homePreview!==String(preview)||daily.dataset.homeAdmin!==String(window.uentzoulAdminConfig?.isAdmin?.()===true)))render()}},
  rerenderAdmin:()=>{if(current.page==='admin')render()},
  goHome:()=>go('home')
 };
@@ -6281,7 +6285,7 @@ const podcastDBOpening=openPodcastDB().then(()=>{const tx=podcastDB.transaction(
 function openHomeReading(key,source=null){
  const simulated=key==='demo'||key==='demo2'||key.startsWith('preview-');
  const date=homeLocalDate();
- if(simulated&&(semester!=='2027/1'||date>='2027-01-01'||window.uentzoulAdminConfig?.isAdmin?.()!==true))return;
+ if(simulated&&(semester!=='2027/1'||date>='2027-01-01'||!homePreviewAllowed()))return;
  const item=key.startsWith('preview-')?homePreviewPlan(date)?.readings.find(r=>r.key===key):Object.hasOwn(HOME_READING_CHAPTERS,key)?HOME_READING_CHAPTERS[key]:window.PSICO_DAILY_READINGS?.item(key,date);
  if(!item)return;
  const row=source||document.querySelector('[data-action="home-reading:'+key+'"]');
@@ -6295,7 +6299,7 @@ function openHomeReading(key,source=null){
   go('books');entered=true;
  };
  const openSelected=()=>{
-  if(entered&&(!simulated||(homeLocalDate()===date&&window.uentzoulAdminConfig?.isAdmin?.()===true))&&window.PSICO_ACADEMIC_ACCESS?.verified?.())void library?.openChapter?.(item.book,item.chapter);
+  if(entered&&(!simulated||(homeLocalDate()===date&&homePreviewAllowed()))&&window.PSICO_ACADEMIC_ACCESS?.verified?.())void library?.openChapter?.(item.book,item.chapter);
  };
  const origin=row?.querySelector('.home-reading-mini .psb-cover-frame')||row?.querySelector('.home-reading-mini')||row;
  if(origin&&library?.enterWithReveal){
