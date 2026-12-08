@@ -20,7 +20,7 @@
       "license": "CC BY 3.0",
       "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Oceanwavescrushing.ogg",
       "originalFile": "Oceanwavescrushing.ogg",
-      "duration": 120,
+      "duration": 120.0,
       "bytes": 1440749,
       "conversion": "MP3"
     },
@@ -44,7 +44,6 @@
       "license": "CC BY-SA 4.0",
       "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Birdsong_morning_01.ogg",
       "originalFile": "Birdsong morning 01.ogg",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Birdsong_morning_01.ogg",
       "duration": 432.6,
       "bytes": 5192037,
       "conversion": "MP3"
@@ -57,7 +56,6 @@
       "license": "Domínio público",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Forest_lawn_creek.ogg",
       "originalFile": "Forest lawn creek.ogg",
-      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Forest_lawn_creek.ogg",
       "duration": 449.07,
       "bytes": 5389836,
       "conversion": "MP3"
@@ -72,7 +70,6 @@
       "provider": "freesound",
       "soundId": 46310,
       "originalFile": "0105coffeehouse.wav",
-      "sourceUrl": "https://cdn.freesound.org/previews/46/46310_43834-hq.mp3",
       "duration": 380.6,
       "bytes": 4567919,
       "conversion": "MP3"
@@ -90,7 +87,6 @@
         "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Jazz%20Brunch.mp3"
       ],
       "originalFile": "Jazz Brunch (ISRC USUAN1700074).mp3",
-      "sourceUrl": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Jazz%20Brunch.mp3",
       "duration": 322.79,
       "bytes": 3874698,
       "conversion": "MP3"
@@ -105,15 +101,42 @@
       "license": "CC BY 3.0",
       "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Backbay_Lounge_%28ISRC_USUAN1700068%29.mp3",
       "originalFile": "Backbay Lounge (ISRC USUAN1700068).mp3",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Backbay_Lounge_%28ISRC_USUAN1700068%29.mp3",
       "duration": 266.55,
       "bytes": 4266223,
+      "conversion": "MP3"
+    },
+    {
+      "id": "jazz-brazil",
+      "name": "Jazz · Samba suave",
+      "group": "Jazz",
+      "title": "Samba Isobel",
+      "file": "jazz-brazil.mp3",
+      "author": "Kevin MacLeod",
+      "license": "CC BY 3.0",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Samba_Isobel_%28ISRC_USUAN1700071%29.mp3",
+      "originalFile": "Samba Isobel (ISRC USUAN1700071).mp3",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Samba_Isobel_%28ISRC_USUAN1700071%29.mp3",
+      "duration": 250.17,
+      "bytes": 4004160,
+      "conversion": "MP3"
+    },
+    {
+      "id": "lofi-rain",
+      "name": "Lo-fi · Janela embaçada",
+      "group": "Lo-fi",
+      "title": "Foggy Window",
+      "file": "lofi-rain.mp3",
+      "author": "Purrple Cat",
+      "license": "CC BY 4.0",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/85/Purrple_Cat_-_Foggy_Window.ogg/Purrple_Cat_-_Foggy_Window.ogg.mp3",
+      "originalFile": "Purrple Cat - Foggy Window.ogg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/85/Purrple_Cat_-_Foggy_Window.ogg/Purrple_Cat_-_Foggy_Window.ogg.mp3",
+      "duration": 192.76,
+      "bytes": 3085417,
       "conversion": "MP3"
     }
   ],
   "pending": [
-    "jazz-brazil",
-    "lofi-rain",
     "lofi-night",
     "lofi-study"
   ]
