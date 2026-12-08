@@ -75,3 +75,9 @@ html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #siteSidebar .semeste
  html[data-pm-left-collapsed="true"] #siteSidebar .sidebar-appearance{width:100%;margin:0 0 8px!important}
  html[data-pm-left-collapsed="true"] #siteSidebar .sidebar-theme-toggle{width:100%;height:36px;min-height:36px;padding:0!important}
 }
+
+/* Restore the saved rail width before measuring the opening; only user toggles animate. */
+html[data-pm-nav-ready="false"] #siteSidebar,
+html[data-ps-intro="active"] #siteSidebar{transition:none!important}
+html[data-pm-nav-ready="false"] #main,
+html[data-ps-intro="active"] #main{transition-property:none!important}

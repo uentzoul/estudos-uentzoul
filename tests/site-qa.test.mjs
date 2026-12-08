@@ -2415,10 +2415,17 @@ test('Fundo geométrico padrão é compartilhado pelas rotas sem alterar superf�
 test('Primeira pintura desenha os contornos reais e usa uma linha do tempo sem reiniciar os cartões',()=>{
  const source=read('psicoteca-motion.js');
  assert.doesNotThrow(()=>new vm.Script(source));
- assert.match(html,/psicoteca-motion\.js\?v=20261207-fixed-drawing-2/);
+ assert.match(html,/psicoteca-motion\.js\?v=20261207-sidebar-aware-3/);
  assert.match(source,/root\.dataset\.psIntro='active'/);
  assert.match(source,/if\(started\|\|finished\)return/);
  assert.match(source,/root\.classList\.contains\('app-ready'\)/);
+ assert.match(html,/dataset\.pmLeftCollapsed=String\(localStorage\.getItem\("psicoteca-left-collapsed-v1"\)==="1"\)/);
+ assert.ok(html.indexOf('dataset.pmLeftCollapsed=String')<html.indexOf('psicoteca-motion.js?v='));
+ assert.match(source,/root\.dataset\.pmNavReady!=='true'/);
+ assert.match(source,/frame=requestAnimationFrame\(\(\)=>\{frame=requestAnimationFrame/);
+ assert.match(source,/if\(collapsed\)\{\s*add\(side\?\.querySelector\('#pmNavCollapse'\)/);
+ assert.match(read('psicoteca-navigation.js'),/previous=current\(\);queue\(\);root\.dataset\.pmNavReady="true"/);
+ assert.match(read('psicoteca-navigation.css'),/html\[data-ps-intro="active"\] #siteSidebar\{transition:none!important\}/);
  assert.match(source,/path\.setAttribute\('pathLength','1'\)/);
  assert.match(source,/stroke-dashoffset/);
  assert.match(source,/getBoundingClientRect\(\)/);

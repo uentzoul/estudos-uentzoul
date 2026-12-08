@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
 <meta name="site-build" content="psicomoodle-study-review-20261119-v1">
-<script>document.documentElement.classList.add("js-enabled");window.PSICO_HOME_AUTH_PENDING=true;window.addEventListener("load",()=>{if(!document.documentElement.classList.contains("app-ready"))document.documentElement.classList.remove("js-enabled")},{once:true});try{document.documentElement.dataset.theme=localStorage.getItem("uentzoul_theme_v1")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<script>document.documentElement.classList.add("js-enabled");window.PSICO_HOME_AUTH_PENDING=true;document.documentElement.dataset.pmNavReady="false";try{document.documentElement.dataset.pmLeftCollapsed=String(localStorage.getItem("psicoteca-left-collapsed-v1")==="1")}catch(e){document.documentElement.dataset.pmLeftCollapsed="false"}window.addEventListener("load",()=>{if(!document.documentElement.classList.contains("app-ready"))document.documentElement.classList.remove("js-enabled")},{once:true});try{document.documentElement.dataset.theme=localStorage.getItem("uentzoul_theme_v1")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <title>PsicoTeca · Psicologia PUCRS</title>
 <style>
 /* O botão de Caderno ocupa a posição definitiva desde o primeiro paint.
@@ -2848,9 +2848,9 @@ html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!importan
 .library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 85%,#000)}
 html[data-theme="dark"] .library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 65%,#fff)}
 </style>
-<script src="psicoteca-motion.js?v=20261207-fixed-drawing-2"></script>
-<link rel="stylesheet" href="psicoteca-navigation.css?v=20261207-compact-rail">
-<script src="psicoteca-navigation.js?v=20261207-compact-rail" defer></script>
+<script src="psicoteca-motion.js?v=20261207-sidebar-aware-3"></script>
+<link rel="stylesheet" href="psicoteca-navigation.css?v=20261207-sidebar-aware-3">
+<script src="psicoteca-navigation.js?v=20261207-sidebar-aware-3" defer></script>
 <style id="pm-home-motion-css">
 /* Motion 03 — efeitos exclusivos da página inicial, sem alterar o layout. */
 html[data-pm-route="home"] #homeCourses .course-card{transition:box-shadow var(--pm-tab,240ms),border-color var(--pm-icon,180ms)}

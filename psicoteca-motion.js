@@ -55,9 +55,22 @@ html.app-ready[data-ps-intro="active"] #main .ps-home-account-slot{opacity:var(-
 `;
 document.head.append(style);
 root.dataset.psIntro='active';
-let finished=false,started=false,frame=0,watchdog=0,zero=0,layer=null,shapes=[];
-const rootObserver=new MutationObserver(()=>{if(!motion.enabled())finish();else if(root.classList.contains('app-ready'))start()});
-rootObserver.observe(root,{attributes:true,attributeFilter:['class','data-ps-motion']});
+let finished=false,started=false,scheduled=false,frame=0,watchdog=0,zero=0,layer=null,shapes=[];
+const rootObserver=new MutationObserver(()=>{if(!motion.enabled())finish();else requestStart()});
+rootObserver.observe(root,{attributes:true,attributeFilter:['class','data-ps-motion','data-pm-nav-ready','data-pm-left-collapsed']});
+function requestStart(){
+ if(started||finished||scheduled||!root.classList.contains('app-ready')||root.dataset.pmNavReady!=='true')return;
+ scheduled=true;
+ // The deferred navigation script inserts the toggle and restores the rail.
+ // Let its queued measurements and one paint finish before capturing any box.
+ frame=requestAnimationFrame(()=>{frame=requestAnimationFrame(()=>{scheduled=false;start()})});
+}
+function navigationFallback(){
+ if(root.dataset.pmNavReady!=='true')root.dataset.pmNavReady='true';
+ requestStart();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',navigationFallback,{once:true});
+else navigationFallback();
 function finish(){
  if(finished)return;finished=true;
  cancelAnimationFrame(frame);clearTimeout(watchdog);
@@ -114,6 +127,12 @@ function collect(){
  const side=document.getElementById('siteSidebar'),main=document.getElementById('main');
  const sideBox=side?.getBoundingClientRect();
  add(side,'shell');
+ // Use the actual compact rail geometry, including the newly inserted toggle.
+ const collapsed=matchMedia('(min-width:761px)').matches&&root.dataset.pmLeftCollapsed==='true';
+ if(collapsed){
+  add(side?.querySelector('#pmNavCollapse'),'nav',0,false,sideBox);
+  add(side?.querySelector('.sidebar-theme-toggle'),'nav',40,false,sideBox);
+ }
  add(side?.querySelector('.semester-current'),'nav',0,false,sideBox);
  [...(side?.querySelectorAll('#nav .sidebtn,.mobile-brand-actions button,.mobile-subject-toggle')||[])].forEach((el,i)=>add(el,'nav',Math.min(i,8)*18,false,sideBox));
  [...(side?.querySelectorAll('#subjectNav .sidebtn,.navlbl')||[])].forEach((el,i)=>add(el,'subjects',Math.min(i,9)*16,el.classList.contains('navlbl'),sideBox));
@@ -154,5 +173,5 @@ document.addEventListener('visibilitychange',visibility);
 window.addEventListener('resize',finish,{passive:true});
 window.addEventListener('scroll',finish,{capture:true,passive:true});
 window.addEventListener('pagehide',finish,{once:true});
-if(root.classList.contains('app-ready'))start();
+requestStart();
 })();
