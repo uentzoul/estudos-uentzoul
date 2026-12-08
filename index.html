@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="dark">
 <head>
+<style id="psico-first-paint-color">html:not(.app-ready){background:#151729}html[data-theme="light"]:not(.app-ready){background:#f7f7fa}</style>
+<script>document.documentElement.classList.add("js-enabled");window.PSICO_HOME_AUTH_PENDING=true;document.documentElement.dataset.pmNavReady="false";document.documentElement.dataset.pmRoute="home";window.addEventListener("DOMContentLoaded",()=>{if(document.documentElement.dataset.pmNavReady!=="true")document.documentElement.dataset.pmNavReady="true"},{once:true});try{document.documentElement.dataset.pmLeftCollapsed=String(localStorage.getItem("psicoteca-left-collapsed-v1")==="1")}catch(e){document.documentElement.dataset.pmLeftCollapsed="false"}window.addEventListener("load",()=>{if(!document.documentElement.classList.contains("app-ready"))document.documentElement.classList.remove("js-enabled")},{once:true});try{document.documentElement.dataset.theme=localStorage.getItem("uentzoul_theme_v1")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script>try{const m=location.hash.match(/^#psico-share=([0-9a-f-]{36})$/i);if(m){sessionStorage.setItem('psico_pending_shared_link',m[1]);history.replaceState(null,'',location.pathname+location.search);}}catch(_){}</script>
 <script src="chat-e2ee.js?v=20261203-storage-4"></script>
 <meta charset="utf-8">
@@ -15,7 +17,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
 <meta name="site-build" content="psicomoodle-study-review-20261119-v1">
-<script>document.documentElement.classList.add("js-enabled");window.PSICO_HOME_AUTH_PENDING=true;document.documentElement.dataset.pmNavReady="false";try{document.documentElement.dataset.pmLeftCollapsed=String(localStorage.getItem("psicoteca-left-collapsed-v1")==="1")}catch(e){document.documentElement.dataset.pmLeftCollapsed="false"}window.addEventListener("load",()=>{if(!document.documentElement.classList.contains("app-ready"))document.documentElement.classList.remove("js-enabled")},{once:true});try{document.documentElement.dataset.theme=localStorage.getItem("uentzoul_theme_v1")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+
 <title>PsicoTeca · Psicologia PUCRS</title>
 <style>
 /* O botão de Caderno ocupa a posição definitiva desde o primeiro paint.
@@ -156,6 +158,8 @@
 
 /* FALLBACK NATIVO — evita tela vazia em visores de arquivos do iOS/Android */
 html:not(.app-ready) .app{display:none!important}
+/* Publish the application shell once navigation has restored its final geometry. */
+html.js-enabled.app-ready[data-pm-nav-ready="false"] .app{display:none!important}
 html.app-ready #staticFallback{display:none!important}
 /* A leitura alternativa só aparece se JavaScript estiver desligado ou a inicialização falhar. */
 html.js-enabled:not(.app-ready) #staticFallback{display:none!important}
@@ -2848,7 +2852,7 @@ html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!importan
 .library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 85%,#000)}
 html[data-theme="dark"] .library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 65%,#fff)}
 </style>
-<script src="psicoteca-motion.js?v=20261207-sidebar-aware-3"></script>
+<script src="psicoteca-motion.js?v=20261208-static-first-paint-v1"></script>
 <link rel="stylesheet" href="psicoteca-navigation.css?v=20261207-sidebar-aware-3">
 <script src="psicoteca-navigation.js?v=20261207-sidebar-aware-3" defer></script>
 <style id="pm-home-motion-css">
@@ -2882,8 +2886,7 @@ html .dashboard-hero.slogan-hero.home-brand-hero .slogan-title-accent{color:var(
 .home-brand-letter>span{display:block}
 .home-brand-trace{opacity:0;stroke-dasharray:1;stroke-dashoffset:0}
 .home-brand-solid{clip-path:inset(0 0 0 0)}
-.home-brand-pending .home-brand-solid{clip-path:inset(0 100% 0 0)}
-.home-brand-pending .home-brand-letter>span{transform:translateY(112%)}
+
 .home-brand-playing .home-brand-trace{stroke-dashoffset:1;animation:psicoBrandTrace .85s cubic-bezier(.25,.65,.35,1) both,psicoBrandTraceOut .25s .8s forwards}
 .home-brand-playing .home-brand-solid{animation:psicoBrandFill .55s .4s cubic-bezier(.2,.7,.2,1) both}
 .home-brand-playing .home-brand-letter>span{animation:psicoBrandLetter .46s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--home-letter-delay,.48s);-webkit-backface-visibility:hidden;backface-visibility:hidden}
@@ -2969,25 +2972,7 @@ html[data-ps-motion="off"] .home-brand-playing .home-brand-trace,html[data-ps-mo
 html[data-ps-motion="off"] .home-brand-playing .home-brand-trace{opacity:0}
 html[data-ps-motion="off"] .home-brand-pending .home-brand-solid{clip-path:none}
 html[data-ps-motion="off"] .home-brand-pending .home-brand-letter>span{transform:none}
-/* Home entrance: CSS starts once, at the first app-ready paint.
-   Animate persistent groups rather than individual cards that async data can recreate. */
-@keyframes psicoHomeReveal{from{opacity:0;transform:translateY(var(--home-reveal-rise,4px))}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:no-preference){
- html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) .home-brand-pending .home-brand-trace,
- html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) .home-brand-playing .home-brand-trace{stroke-dashoffset:1;animation:psicoBrandTrace .85s cubic-bezier(.25,.65,.35,1) both,psicoBrandTraceOut .25s .8s forwards}
- html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) .home-brand-solid{animation:psicoBrandFill .55s .4s cubic-bezier(.2,.7,.2,1) both}
- html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) .home-brand-letter>span{animation:psicoBrandLetter .46s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--home-letter-delay,.48s)}
- html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) .home-brand-page{--home-reveal-rise:0px;animation:psicoHomeReveal .4s ease-out both}
- html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) ~ .home-daily{animation:psicoHomeReveal .55s .52s cubic-bezier(.2,.75,.25,1) both}
- html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) ~ #homeCourses .course-intro{--home-reveal-rise:0px;animation:psicoHomeReveal .44s .68s ease-out both}
- html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) ~ #homeCourses .course-grid{animation:psicoHomeReveal .56s .78s cubic-bezier(.2,.75,.25,1) both}
- html.app-ready:not([data-ps-motion="minimal"]):not([data-ps-motion="off"]) :is(.home-brand-pending,.home-brand-playing) ~ .home-privacy{--home-reveal-rise:0px;animation:psicoHomeReveal .36s .95s ease-out both}
-}
-@media(max-width:760px){#main{--home-reveal-rise:3px}}
-html[data-ps-motion="minimal"] .home-brand-pending .home-brand-solid{clip-path:none}
-html[data-ps-motion="minimal"] .home-brand-pending .home-brand-letter>span{transform:none}
-html:is([data-ps-motion="minimal"],[data-ps-motion="off"]) .home-brand-playing :is(.home-brand-trace,.home-brand-solid,.home-brand-letter>span){animation:none!important}
-html:is([data-ps-motion="minimal"],[data-ps-motion="off"]) .home-brand-playing .home-brand-trace{opacity:0}
+/* Home is rendered at its final opacity and position from the first paint. */
 </style>
 
 
@@ -3046,10 +3031,10 @@ html[data-pm-route="home"]{scrollbar-gutter:stable}
 /* Daily content waits for actual hydration; the reserved card and title remain visible. */
 #main .home-daily[data-home-schedule-ready="false"] .home-schedule :is(.home-day-body,.home-day-head p),
 #main .home-daily[data-home-reading-ready="false"] .home-reading :is(.home-day-body,.home-day-head p,.home-reading-add){visibility:hidden;opacity:0;pointer-events:none}
-@keyframes psicoDailyContentFade{from{opacity:0}to{opacity:1}}
+/* Transition the persistent content nodes only when their data becomes ready.
+   Re-rendering an already-ready panel must never replay a fade from zero. */
 @media(prefers-reduced-motion:no-preference){
- html.app-ready:is([data-ps-motion="balanced"],[data-ps-motion="full"]) #main .home-daily[data-home-schedule-ready="true"] .home-schedule :is(.home-day-body,.home-day-head p),
- html.app-ready:is([data-ps-motion="balanced"],[data-ps-motion="full"]) #main .home-daily[data-home-reading-ready="true"] .home-reading :is(.home-day-body,.home-day-head p,.home-reading-add){animation:psicoDailyContentFade .42s ease-out both}
+ html:is([data-ps-motion="balanced"],[data-ps-motion="full"]) #main .home-daily :is(.home-day-body,.home-day-head p,.home-reading-add){transition:opacity .32s ease-out}
 }
 #main:has(>.home-brand-hero) .home-reading-body{display:flex;flex-direction:column;gap:4px;overflow:hidden}
 #main:has(>.home-brand-hero) .home-reading-primary{min-height:0;flex:1 1 auto;overflow:auto;scrollbar-width:thin}
@@ -3125,7 +3110,7 @@ html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #main :is(.dm-message
 
 <style id="psico-home-faceted-glass">
 /* Fundo geométrico compartilhado pelas páginas de estrutura padrão. Biblioteca, comunicação, configurações e editores especializados mantêm suas superfícies. */
-html.app-ready[data-theme="dark"]:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body{
+html[data-theme="dark"]:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body{
  background-color:#151729;
  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201920%201000%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x2%3D%221%22%20y2%3D%22.9%22%3E%3Cstop%20stop-color%3D%22%23171b32%22%2F%3E%3Cstop%20offset%3D%22.46%22%20stop-color%3D%22%2327365b%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2038%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22v%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%231a1b30%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23302442%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233d2c54%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22s%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2321243f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2317182d%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22p%22%20x1%3D%22.2%22%20y1%3D%220%22%20x2%3D%22.8%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23392b51%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231c1b31%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221920%22%20height%3D%221000%22%20fill%3D%22%2317192c%22%2F%3E%3Cpath%20d%3D%22M0%200H572L454%20160%20234%20213%200%2085Z%22%20fill%3D%22url(%23b)%22%2F%3E%3Cpath%20d%3D%22M0%2085%20234%20213%20454%20160%20312%20306%200%20361Z%22%20fill%3D%22%2321243d%22%2F%3E%3Cpath%20d%3D%22M260%200H572L454%20160Z%22%20fill%3D%22%23252d4a%22%2F%3E%3Cpath%20d%3D%22M572%200H872L454%20160Z%22%20fill%3D%22url(%23s)%22%2F%3E%3Cpath%20d%3D%22M454%20160%20572%200%20507%2080Z%22%20fill%3D%22%23343053%22%2F%3E%3Cpath%20d%3D%22M872%200H1490L1295%20146%201110%20198%20748%20108Z%22%20fill%3D%22%23181a2e%22%2F%3E%3Cpath%20d%3D%22M1490%200H1920V102L1659%20181%201295%20146Z%22%20fill%3D%22url(%23v)%22%2F%3E%3Cpath%20d%3D%22M1490%200%201295%20146%201392%200Z%22%20fill%3D%22%233b2b54%22%2F%3E%3Cpath%20d%3D%22M1295%20146%201659%20181%201920%20102V320L1578%20261Z%22%20fill%3D%22%23211e39%22%2F%3E%3Cpath%20d%3D%22M748%20108%201110%20198%20957%20370%20454%20160Z%22%20fill%3D%22%23181a2e%22%2F%3E%3Cpath%20d%3D%22M454%20160%20957%20370%20652%20440%20312%20306Z%22%20fill%3D%22url(%23s)%22%2F%3E%3Cpath%20d%3D%22M1110%20198%201295%20146%201578%20261%201270%20408%20957%20370Z%22%20fill%3D%22%231d1c33%22%2F%3E%3Cpath%20d%3D%22M1578%20261%201920%20320V500L1270%20408Z%22%20fill%3D%22url(%23p)%22%2F%3E%3Cpath%20d%3D%22M0%20361%20312%20306%20652%20440%200%20578Z%22%20fill%3D%22%2317192e%22%2F%3E%3Cpath%20d%3D%22M652%20440%20957%20370%201270%20408%201040%20590Z%22%20fill%3D%22url(%23v)%22%2F%3E%3Cpath%20d%3D%22M0%20578%20652%20440%201040%20590%20580%201000H0Z%22%20fill%3D%22%23151729%22%2F%3E%3Cpath%20d%3D%22M1040%20590%201270%20408%201920%20500%201500%20798Z%22%20fill%3D%22%231d1b34%22%2F%3E%3Cpath%20d%3D%22M580%201000%201040%20590%201500%20798%201920%201000Z%22%20fill%3D%22%23191a30%22%2F%3E%3Cpath%20d%3D%22M1500%20798%201920%20500V1000Z%22%20fill%3D%22%23211e37%22%2F%3E%3C%2Fsvg%3E");
  background-position:center top;background-repeat:no-repeat;background-size:cover;background-attachment:fixed;
@@ -3141,7 +3126,7 @@ html[data-theme="dark"]:is([data-pm-route="home"],[data-pm-route="calendar"],[da
  }
 }
 @media print, (forced-colors:active){
- html.app-ready[data-theme="dark"]:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body{background-image:none}
+ html[data-theme="dark"]:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body{background-image:none}
  html[data-theme="dark"]:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) #siteSidebar,html[data-theme="dark"]:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) #main > .home-daily > .home-day-panel{background:var(--paper)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
@@ -3158,7 +3143,7 @@ html[data-theme="dark"] #siteSidebar #subjectNav.menu{
 <style id="psico-home-white-geometry">
 /* Versão clara do fundo geométrico compartilhado: mesmas facetas, tons neutros
    whites and restrained cool-gray/lavender shading. No card or layout changes. */
-html.app-ready:not([data-theme="dark"]):is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body{
+html:not([data-theme="dark"]):is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body{
  background-color:#f7f7fa;
  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201920%201000%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x2%3D%221%22%20y2%3D%22.9%22%3E%3Cstop%20stop-color%3D%22%23f5f6f9%22%2F%3E%3Cstop%20offset%3D%22.46%22%20stop-color%3D%22%23dce2ef%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1f3f8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22v%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%23f7f7fa%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23e6e3ef%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23dad7e7%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22s%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23e4e8f0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fafafd%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22p%22%20x1%3D%22.2%22%20y1%3D%220%22%20x2%3D%22.8%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23e1ddeb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f3f2f8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221920%22%20height%3D%221000%22%20fill%3D%22%23f7f7fa%22%2F%3E%3Cpath%20d%3D%22M0%200H572L454%20160%20234%20213%200%2085Z%22%20fill%3D%22url(%23b)%22%2F%3E%3Cpath%20d%3D%22M0%2085%20234%20213%20454%20160%20312%20306%200%20361Z%22%20fill%3D%22%23eceef4%22%2F%3E%3Cpath%20d%3D%22M260%200H572L454%20160Z%22%20fill%3D%22%23e1e6f0%22%2F%3E%3Cpath%20d%3D%22M572%200H872L454%20160Z%22%20fill%3D%22url(%23s)%22%2F%3E%3Cpath%20d%3D%22M454%20160%20572%200%20507%2080Z%22%20fill%3D%22%23dedaeb%22%2F%3E%3Cpath%20d%3D%22M872%200H1490L1295%20146%201110%20198%20748%20108Z%22%20fill%3D%22%23fbfbfe%22%2F%3E%3Cpath%20d%3D%22M1490%200H1920V102L1659%20181%201295%20146Z%22%20fill%3D%22url(%23v)%22%2F%3E%3Cpath%20d%3D%22M1490%200%201295%20146%201392%200Z%22%20fill%3D%22%23dfdaec%22%2F%3E%3Cpath%20d%3D%22M1295%20146%201659%20181%201920%20102V320L1578%20261Z%22%20fill%3D%22%23eeecf4%22%2F%3E%3Cpath%20d%3D%22M748%20108%201110%20198%20957%20370%20454%20160Z%22%20fill%3D%22%23fbfbfe%22%2F%3E%3Cpath%20d%3D%22M454%20160%20957%20370%20652%20440%20312%20306Z%22%20fill%3D%22url(%23s)%22%2F%3E%3Cpath%20d%3D%22M1110%20198%201295%20146%201578%20261%201270%20408%20957%20370Z%22%20fill%3D%22%23f5f3f8%22%2F%3E%3Cpath%20d%3D%22M1578%20261%201920%20320V500L1270%20408Z%22%20fill%3D%22url(%23p)%22%2F%3E%3Cpath%20d%3D%22M0%20361%20312%20306%20652%20440%200%20578Z%22%20fill%3D%22%23f7f8fb%22%2F%3E%3Cpath%20d%3D%22M652%20440%20957%20370%201270%20408%201040%20590Z%22%20fill%3D%22url(%23v)%22%2F%3E%3Cpath%20d%3D%22M0%20578%20652%20440%201040%20590%20580%201000H0Z%22%20fill%3D%22%23fafafd%22%2F%3E%3Cpath%20d%3D%22M1040%20590%201270%20408%201920%20500%201500%20798Z%22%20fill%3D%22%23edebf4%22%2F%3E%3Cpath%20d%3D%22M580%201000%201040%20590%201500%20798%201920%201000Z%22%20fill%3D%22%23f7f7fb%22%2F%3E%3Cpath%20d%3D%22M1500%20798%201920%20500V1000Z%22%20fill%3D%22%23eeecf4%22%2F%3E%3C%2Fsvg%3E");
  background-position:center top;background-repeat:no-repeat;background-size:cover;background-attachment:fixed;
@@ -3168,7 +3153,7 @@ html:not([data-theme="dark"]):is([data-pm-route="home"],[data-pm-route="calendar
  background-color:transparent!important;background-image:none!important;
 }
 @media print, (forced-colors:active){
- html.app-ready:not([data-theme="dark"]):is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body{background-image:none}
+ html:not([data-theme="dark"]):is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body{background-image:none}
 }
 
 /* Match the dark home glass: same opacity, blur and mobile behavior. */
@@ -3199,18 +3184,18 @@ html:not([data-theme="dark"]):is([data-pm-route="home"],[data-pm-route="calendar
 /* A viewport-sized layer avoids mobile WebKit's fixed background-attachment
    limitations. Reframe the existing facets for portrait, without changing desktop. */
 @media screen and (max-width:760px){
- html.app-ready:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body{
+ html:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body{
   isolation:isolate;
   background-image:none!important;
   background-attachment:scroll!important;
  }
- html.app-ready[data-theme="dark"]:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body{
+ html[data-theme="dark"]:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body{
   --ps-home-mobile-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201150%201000%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x2%3D%221%22%20y2%3D%22.9%22%3E%3Cstop%20stop-color%3D%22%23171b32%22%2F%3E%3Cstop%20offset%3D%22.46%22%20stop-color%3D%22%2327365b%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2038%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22v%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%231a1b30%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23302442%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233d2c54%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22s%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2321243f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2317182d%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22p%22%20x1%3D%22.2%22%20y1%3D%220%22%20x2%3D%22.8%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23392b51%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231c1b31%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221920%22%20height%3D%221000%22%20fill%3D%22%2317192c%22%2F%3E%3Cpath%20d%3D%22M0%200H572L454%20160%20234%20213%200%2085Z%22%20fill%3D%22url(%23b)%22%2F%3E%3Cpath%20d%3D%22M0%2085%20234%20213%20454%20160%20312%20306%200%20361Z%22%20fill%3D%22%2321243d%22%2F%3E%3Cpath%20d%3D%22M260%200H572L454%20160Z%22%20fill%3D%22%23252d4a%22%2F%3E%3Cpath%20d%3D%22M572%200H872L454%20160Z%22%20fill%3D%22url(%23s)%22%2F%3E%3Cpath%20d%3D%22M454%20160%20572%200%20507%2080Z%22%20fill%3D%22%23343053%22%2F%3E%3Cpath%20d%3D%22M872%200H1490L1295%20146%201110%20198%20748%20108Z%22%20fill%3D%22%23181a2e%22%2F%3E%3Cpath%20d%3D%22M1490%200H1920V102L1659%20181%201295%20146Z%22%20fill%3D%22url(%23v)%22%2F%3E%3Cpath%20d%3D%22M1490%200%201295%20146%201392%200Z%22%20fill%3D%22%233b2b54%22%2F%3E%3Cpath%20d%3D%22M1295%20146%201659%20181%201920%20102V320L1578%20261Z%22%20fill%3D%22%23211e39%22%2F%3E%3Cpath%20d%3D%22M748%20108%201110%20198%20957%20370%20454%20160Z%22%20fill%3D%22%23181a2e%22%2F%3E%3Cpath%20d%3D%22M454%20160%20957%20370%20652%20440%20312%20306Z%22%20fill%3D%22url(%23s)%22%2F%3E%3Cpath%20d%3D%22M1110%20198%201295%20146%201578%20261%201270%20408%20957%20370Z%22%20fill%3D%22%231d1c33%22%2F%3E%3Cpath%20d%3D%22M1578%20261%201920%20320V500L1270%20408Z%22%20fill%3D%22url(%23p)%22%2F%3E%3Cpath%20d%3D%22M0%20361%20312%20306%20652%20440%200%20578Z%22%20fill%3D%22%2317192e%22%2F%3E%3Cpath%20d%3D%22M652%20440%20957%20370%201270%20408%201040%20590Z%22%20fill%3D%22url(%23v)%22%2F%3E%3Cpath%20d%3D%22M0%20578%20652%20440%201040%20590%20580%201000H0Z%22%20fill%3D%22%23151729%22%2F%3E%3Cpath%20d%3D%22M1040%20590%201270%20408%201920%20500%201500%20798Z%22%20fill%3D%22%231d1b34%22%2F%3E%3Cpath%20d%3D%22M580%201000%201040%20590%201500%20798%201920%201000Z%22%20fill%3D%22%23191a30%22%2F%3E%3Cpath%20d%3D%22M1500%20798%201920%20500V1000Z%22%20fill%3D%22%23211e37%22%2F%3E%3C%2Fsvg%3E");
  }
- html.app-ready:not([data-theme="dark"]):is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body{
+ html:not([data-theme="dark"]):is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body{
   --ps-home-mobile-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201150%201000%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x2%3D%221%22%20y2%3D%22.9%22%3E%3Cstop%20stop-color%3D%22%23f5f6f9%22%2F%3E%3Cstop%20offset%3D%22.46%22%20stop-color%3D%22%23dce2ef%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1f3f8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22v%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%23f7f7fa%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23e6e3ef%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23dad7e7%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22s%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23e4e8f0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fafafd%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22p%22%20x1%3D%22.2%22%20y1%3D%220%22%20x2%3D%22.8%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23e1ddeb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f3f2f8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221920%22%20height%3D%221000%22%20fill%3D%22%23f7f7fa%22%2F%3E%3Cpath%20d%3D%22M0%200H572L454%20160%20234%20213%200%2085Z%22%20fill%3D%22url(%23b)%22%2F%3E%3Cpath%20d%3D%22M0%2085%20234%20213%20454%20160%20312%20306%200%20361Z%22%20fill%3D%22%23eceef4%22%2F%3E%3Cpath%20d%3D%22M260%200H572L454%20160Z%22%20fill%3D%22%23e1e6f0%22%2F%3E%3Cpath%20d%3D%22M572%200H872L454%20160Z%22%20fill%3D%22url(%23s)%22%2F%3E%3Cpath%20d%3D%22M454%20160%20572%200%20507%2080Z%22%20fill%3D%22%23dedaeb%22%2F%3E%3Cpath%20d%3D%22M872%200H1490L1295%20146%201110%20198%20748%20108Z%22%20fill%3D%22%23fbfbfe%22%2F%3E%3Cpath%20d%3D%22M1490%200H1920V102L1659%20181%201295%20146Z%22%20fill%3D%22url(%23v)%22%2F%3E%3Cpath%20d%3D%22M1490%200%201295%20146%201392%200Z%22%20fill%3D%22%23dfdaec%22%2F%3E%3Cpath%20d%3D%22M1295%20146%201659%20181%201920%20102V320L1578%20261Z%22%20fill%3D%22%23eeecf4%22%2F%3E%3Cpath%20d%3D%22M748%20108%201110%20198%20957%20370%20454%20160Z%22%20fill%3D%22%23fbfbfe%22%2F%3E%3Cpath%20d%3D%22M454%20160%20957%20370%20652%20440%20312%20306Z%22%20fill%3D%22url(%23s)%22%2F%3E%3Cpath%20d%3D%22M1110%20198%201295%20146%201578%20261%201270%20408%20957%20370Z%22%20fill%3D%22%23f5f3f8%22%2F%3E%3Cpath%20d%3D%22M1578%20261%201920%20320V500L1270%20408Z%22%20fill%3D%22url(%23p)%22%2F%3E%3Cpath%20d%3D%22M0%20361%20312%20306%20652%20440%200%20578Z%22%20fill%3D%22%23f7f8fb%22%2F%3E%3Cpath%20d%3D%22M652%20440%20957%20370%201270%20408%201040%20590Z%22%20fill%3D%22url(%23v)%22%2F%3E%3Cpath%20d%3D%22M0%20578%20652%20440%201040%20590%20580%201000H0Z%22%20fill%3D%22%23fafafd%22%2F%3E%3Cpath%20d%3D%22M1040%20590%201270%20408%201920%20500%201500%20798Z%22%20fill%3D%22%23edebf4%22%2F%3E%3Cpath%20d%3D%22M580%201000%201040%20590%201500%20798%201920%201000Z%22%20fill%3D%22%23f7f7fb%22%2F%3E%3Cpath%20d%3D%22M1500%20798%201920%20500V1000Z%22%20fill%3D%22%23eeecf4%22%2F%3E%3C%2Fsvg%3E");
  }
- html.app-ready:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body::before{
+ html:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body::before{
   content:"";
   position:fixed;
   inset:0;
@@ -3223,7 +3208,7 @@ html:not([data-theme="dark"]):is([data-pm-route="home"],[data-pm-route="calendar
  }
 }
 @media (forced-colors:active){
- html.app-ready:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body::before{display:none}
+ html:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) body::before{display:none}
 }
 </style>
 <style id="psico-standard-geometry-embeds">
@@ -4094,12 +4079,12 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshHom
 function renderHomeBrand(){
  const mark='M9 5H32C47 5 56 14 56 28C56 42 46 49 32 49H20V59H9Z M21 39C21 31 21 24 25 20C30 15 38 16 44 12V34C35 33 26 35 21 39Z M21 43C27 37 35 35 44 37V40C35 39 27 40 21 43Z';
  const letters=Array.from('PsicoTeca').map((letter,i)=>'<span class="home-brand-letter'+(i>=5?' slogan-title-accent':'')+'" aria-hidden="true"><span style="--home-letter:'+i+';--home-letter-delay:'+(480+i*75)+'ms">'+letter+'</span></span>').join('');
- return '<header class="dashboard-hero slogan-hero home-brand-hero home-brand-pending" aria-label="Página inicial da PsicoTeca"><div class="hero-copy"><div class="home-brand-page">Página inicial</div><div class="slogan-lockup" title=""><span class="slogan-logo" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path class="home-brand-trace" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.2" d="'+mark+'"/><path class="home-brand-solid" fill="currentColor" fill-rule="evenodd" d="'+mark+'"/></svg></span><div class="slogan-identity"><h1 class="slogan-title" aria-label="PsicoTeca">'+letters+'</h1></div></div></div><div class="ps-home-account-slot">'+(window.PSICO_SETTINGS_HELP?.homeAccount()||'')+'</div></header>';
+ return '<header class="dashboard-hero slogan-hero home-brand-hero" aria-label="Página inicial da PsicoTeca"><div class="hero-copy"><div class="home-brand-page">Página inicial</div><div class="slogan-lockup" title=""><span class="slogan-logo" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path class="home-brand-trace" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.2" d="'+mark+'"/><path class="home-brand-solid" fill="currentColor" fill-rule="evenodd" d="'+mark+'"/></svg></span><div class="slogan-identity"><h1 class="slogan-title" aria-label="PsicoTeca">'+letters+'</h1></div></div></div><div class="ps-home-account-slot">'+(window.PSICO_SETTINGS_HELP?.homeAccount()||'')+'</div></header>';
 }
 
 // Preservar a identidade dos elementos animados durante a hidratação da conta,
 // leituras e progresso: recriá-los reiniciava o CSS de entrada em opacity:0.
-const HOME_STABLE_SURFACES=['.home-daily','.home-day-panel','#homeCourses','.library-page','.course-intro','.course-grid','.course-card','.home-privacy'];
+const HOME_STABLE_SURFACES=['.home-daily','.home-day-panel','.home-day-head','.home-day-head>div','.home-day-head p','.home-day-body','#homeCourses','.library-page','.course-intro','.course-grid','.course-card','.home-privacy'];
 function syncHomeChildren(parent,incoming,start=parent.firstChild){
  let cursor=start;
  for(const next of Array.from(incoming.childNodes)){
@@ -9909,7 +9894,6 @@ const root=document.documentElement,main=document.getElementById('main'),mobile=
 if(!main)return;
 const motion=()=>window.PsicoMotion;
 let last='',pending=0,timer=0,anims=new Set();
- const startedBrands=new WeakSet();
 function route(){try{return window.uentzoulCurrentRoute?.()||{page:root.dataset.pmRoute}}catch(_){return {page:root.dataset.pmRoute}}}
 function stop(){for(const a of anims)a.cancel();anims.clear()}
 function animate(el,frames,options){if(!el||!motion()?.enabled()||document.hidden)return;const a=motion().animate(el,frames,options);if(!a)return;anims.add(a);const clean=()=>anims.delete(a);a.addEventListener('finish',clean,{once:true});a.addEventListener('cancel',clean,{once:true})}
@@ -9929,21 +9913,11 @@ function updateClock(){
  }else marker?.remove();
  for(const block of plot.querySelectorAll('.home-class-block')){const times=block.querySelector('time')?.textContent.split(/[–—-]/).map(clock)||[];block.classList.toggle('pm-home-current',times.length===2&&now>=times[0]&&now<times[1])}
 }
-function startVisibleBrand(hero){
- if(!hero?.classList.contains('home-brand-pending')||startedBrands.has(hero)||!root.classList.contains('app-ready'))return;
- startedBrands.add(hero);
- // A entrada já começou no CSS. Não alternar para outra classe animada após
- // DOMContentLoaded, load ou pageshow: isso podia reiniciar a pintura da marca.
- const finish=()=>hero.classList.remove('home-brand-pending');
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||['minimal','off'].includes(root.dataset.psMotion)){finish();return}
- setTimeout(finish,1800);
-}
 function refresh(){
  pending=0;const r=route();
  const hero=main.querySelector('.home-brand-hero'),courses=main.querySelector('#homeCourses');
  if(r.page!=='home'){last='';stop();clearInterval(timer);timer=0;return}
  if(!hero||!courses||!root.classList.contains('app-ready')||document.hidden||!hero.getClientRects().length)return;
- if(hero.classList.contains('home-brand-pending'))startVisibleBrand(hero);
  updateClock();
  if(main.querySelector('.home-time-plot')){if(!timer)timer=setInterval(updateClock,30000)}else{clearInterval(timer);timer=0}
  const key='home|'+(r.semester||'');
