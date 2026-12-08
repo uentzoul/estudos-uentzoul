@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
 <meta name="site-build" content="psicomoodle-study-review-20261119-v1">
-<script>document.documentElement.classList.add("js-enabled");window.addEventListener("load",()=>{if(!document.documentElement.classList.contains("app-ready"))document.documentElement.classList.remove("js-enabled")},{once:true});try{document.documentElement.dataset.theme=localStorage.getItem("uentzoul_theme_v1")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<script>document.documentElement.classList.add("js-enabled");window.PSICO_HOME_AUTH_PENDING=true;window.addEventListener("load",()=>{if(!document.documentElement.classList.contains("app-ready"))document.documentElement.classList.remove("js-enabled")},{once:true});try{document.documentElement.dataset.theme=localStorage.getItem("uentzoul_theme_v1")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <title>PsicoTeca · Psicologia PUCRS</title>
 <style>
 /* O botão de Caderno ocupa a posição definitiva desde o primeiro paint.
@@ -3043,6 +3043,14 @@ html[data-pm-route="home"]{scrollbar-gutter:stable}
 #main:has(>.home-brand-hero) .home-day-head>div:first-child{min-width:0}
 #main:has(>.home-brand-hero) .home-day-head p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #main:has(>.home-brand-hero) .home-day-body{min-height:0;min-width:0;overflow:auto;scrollbar-width:thin}
+/* Daily content waits for actual hydration; the reserved card and title remain visible. */
+#main .home-daily[data-home-schedule-ready="false"] .home-schedule :is(.home-day-body,.home-day-head p),
+#main .home-daily[data-home-reading-ready="false"] .home-reading :is(.home-day-body,.home-day-head p,.home-reading-add){visibility:hidden;opacity:0;pointer-events:none}
+@keyframes psicoDailyContentFade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ html.app-ready:is([data-ps-motion="balanced"],[data-ps-motion="full"]) #main .home-daily[data-home-schedule-ready="true"] .home-schedule :is(.home-day-body,.home-day-head p),
+ html.app-ready:is([data-ps-motion="balanced"],[data-ps-motion="full"]) #main .home-daily[data-home-reading-ready="true"] .home-reading :is(.home-day-body,.home-day-head p,.home-reading-add){animation:psicoDailyContentFade .42s ease-out both}
+}
 #main:has(>.home-brand-hero) .home-reading-body{display:flex;flex-direction:column;gap:4px;overflow:hidden}
 #main:has(>.home-brand-hero) .home-reading-primary{min-height:0;flex:1 1 auto;overflow:auto;scrollbar-width:thin}
 #main:has(>.home-brand-hero) .home-reading-more{flex:0 0 auto}
@@ -4023,6 +4031,8 @@ function renderHomeToday(){
  const dailyAPI=typeof window!=='undefined'?window.PSICO_DAILY_READINGS:null;
  const admin=typeof window!=='undefined'&&window.uentzoulAdminConfig?.isAdmin?.()===true;
  const scheduled=dailyAPI?.items(date)||[];
+ const scheduleReady=typeof window==='undefined'||(window.PSICO_HOME_AUTH_PENDING!==true&&(window.uentzoulAdminConfig?.isResolved?.()??true));
+ const readingReady=scheduleReady&&(dailyAPI?.ready?.(date)??!(typeof window!=='undefined'&&window.uentzoulAIAuth?.client?.()));
  const baseReadings=preview?(plan?plan.readings:['demo','demo2'].filter(key=>HOME_READING_CHAPTERS[key]).map(key=>({...HOME_READING_CHAPTERS[key],key,official:false}))):known?homeReadingChoice(date,weekday,AGENDA_LESSONS_2026_2,Object.keys(DB.subjects).map(s=>({s,d:DB.subjects[s].date})).concat(AGENDA_EXTRA_EXAMS_2026_2.filter(e=>e.kind!=='original'))):[];
  const readings=[...scheduled,...baseReadings.filter(r=>!scheduled.some(x=>x.book===r.book&&x.chapter===r.chapter))];
  const addReading=admin?'<button class="home-reading-add" type="button" data-action="home-reading-manage" aria-label="Adicionar ou gerenciar leituras do dia" title="Adicionar leitura">+ <span>Leitura</span></button>':'';
@@ -4037,7 +4047,7 @@ function renderHomeToday(){
  });
  const multi=readingRows.length>1;
  const readingContent=readingRows.length?'<div class="home-reading-primary'+(multi?' has-more':'')+'">'+readingRows[0]+'</div>'+(multi?'<button id="homeReadingMore" class="home-reading-more" type="button" aria-expanded="false" aria-controls="homeReadingPopover" data-home-reading-toggle><span>'+(readingRows.length===2?'Mais 1 leitura para hoje':'Mais '+(readingRows.length-1)+' leituras para hoje')+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div id="homeReadingPopover" popover="manual" role="region" aria-labelledby="homeReadingPopoverHeading" data-open="false"><div class="home-reading-pop-head"><strong id="homeReadingPopoverHeading">Leituras de hoje · '+readingRows.length+'</strong><button type="button" data-home-reading-close aria-label="Fechar leituras">×</button></div>'+readingRows.join('')+'</div>':''):'<p class="home-day-empty">Os livros continuam disponíveis na Biblioteca.</p>';
- return '<div class="home-daily" data-home-preview="'+(preview?'true':'false')+'" data-home-admin="'+String(admin)+'" data-reading-date="'+esc(date)+'"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading"><div class="home-day-head"><div><h2 id="homeDayHeading">Aulas</h2><p>'+esc(dateLabel)+(preview?' · Simulação administrativa (horários fictícios)':' · Horário habitual da grade')+'</p></div>'+(agendaAvailable()?'<button class="home-section-link" type="button" data-action="agenda-tab:horarios"><span class="home-link-label">Horários da semana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>':'')+'</div><div class="home-day-body home-schedule-body">'+schedule+'</div></section>'+
+ return '<div class="home-daily" data-home-schedule-ready="'+scheduleReady+'" data-home-reading-ready="'+readingReady+'" data-home-preview="'+(preview?'true':'false')+'" data-home-admin="'+String(admin)+'" data-reading-date="'+esc(date)+'"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading"><div class="home-day-head"><div><h2 id="homeDayHeading">Aulas</h2><p>'+esc(dateLabel)+(preview?' · Simulação administrativa (horários fictícios)':' · Horário habitual da grade')+'</p></div>'+(agendaAvailable()?'<button class="home-section-link" type="button" data-action="agenda-tab:horarios"><span class="home-link-label">Horários da semana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>':'')+'</div><div class="home-day-body home-schedule-body">'+schedule+'</div></section>'+
  '<section class="home-day-panel home-reading" aria-labelledby="homeReadingHeading"><div class="home-day-head"><div><h2 id="homeReadingHeading">Leitura do dia</h2><p>'+ (scheduled.length?scheduled.length+(scheduled.length===1?' leitura programada':' leituras programadas')+(preview?' · inclui prévia administrativa':''):preview?'Simulação administrativa · leituras fictícias':readings.some(r=>r.official)?'Referência do cronograma':readings.length?'Sugestão de revisão · sem leitura indicada hoje':'Nenhuma leitura indicada para este dia')+'</p></div><div class="home-reading-actions">'+addReading+'<button class="home-section-link" type="button" data-action="page:books"><span class="home-link-label">Biblioteca</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div></div>'+ '<div class="home-day-body home-reading-body">'+readingContent+(multi?'':'</div>')+'</section></div>';
 }
 function homeReadingPopoverPosition(){
@@ -6734,8 +6744,13 @@ async function loadOnlineLibrary(){
  }
  throw lastError||Error('O serviço de autenticação não pôde ser carregado.');
 }
+function settleHomeAuth(){
+ if(window.PSICO_HOME_AUTH_PENDING!==true)return;
+ window.PSICO_HOME_AUTH_PENDING=false;
+ if(document.querySelector('#main .home-daily'))window.uentzoulAdminBridge?.refreshCurrent?.();
+}
 async function initCloud(){
- if(!backendReady){cloudError='A configuração das contas online está incompleta.';if(!$('profileOverlay').hidden)renderModal();return}
+ if(!backendReady){settleHomeAuth();cloudError='A configuração das contas online está incompleta.';if(!$('profileOverlay').hidden)renderModal();return}
  if(client){cloudLoading=false;if(!$('profileOverlay').hidden)renderModal();return}
  if(cloudInitPromise)return cloudInitPromise;
  cloudLoading=true;cloudError='';
@@ -6788,7 +6803,7 @@ async function initCloud(){
    if(recoveryActive&&client){recoveryActive=false;recoveryReady=false;recoveryLinkError=true;showModal('recovery-error')}
    else if(oauthCallbackError&&client)showModal('oauth-error');
   }finally{
-   cloudLoading=false;cloudInitPromise=null;
+   cloudLoading=false;cloudInitPromise=null;settleHomeAuth();
    if(!$('profileOverlay').hidden)renderModal();
   }
  })();
@@ -9804,12 +9819,12 @@ window.addEventListener('message',function(event){
  if(Number.isFinite(height))iframe.style.height=Math.min(4500,Math.max(650,height))+'px';
 });
 </script>
-<script src="admin-config.js?v=20261123-notebook-log-v1"></script>
+<script src="admin-config.js?v=20261207-ready-fade-v1"></script>
 <script src="visit-path.js?v=20261123-notebook-log-v1" defer></script>
 <script src="biblioteca-review.js?v=20261120-review-v1" defer></script>
 <script src="biblioteca-upload.js?v=20261120-member-release-v1" defer></script>
 <script src="biblioteca-livros.js?v=20261207-stable-zoom-v3" defer></script>
-<script src="daily-readings.js?v=20261204-multi-v1" defer></script>
+<script src="daily-readings.js?v=20261207-ready-fade-v1" defer></script>
 <script src="biblioteca-audiobooks.js?v=20261120-members-v1" defer></script>
 <script id="pm-mobile-drawer-js" src="mobile-drawer.js?v=20261203-motion-nav-1" defer></script>
 <script id="pm-chat-mobile-js" src="chat-mobile-viewport.js?v=20261117-group-call-v5" defer></script>

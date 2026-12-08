@@ -19,9 +19,9 @@ async function load(date,force=false){
    if(error)throw error;
    const rows=data||[],old=cache.get(date);
    cache.set(date,{rows,at:Date.now()});
-   if(JSON.stringify(old?.rows||[])!==JSON.stringify(rows))notify(date);
+   if(!old||JSON.stringify(old.rows)!==JSON.stringify(rows))notify(date);
    return rows;
-  }catch(e){console.warn('Leituras do dia:',e);return cache.get(date)?.rows||[];}
+  }catch(e){console.warn('Leituras do dia:',e);if(!cache.has(date)){cache.set(date,{rows:[],at:Date.now()});notify(date);}return cache.get(date)?.rows||[];}
  })();
  pending.set(date,task);try{return await task;}finally{if(pending.get(date)===task)pending.delete(date);}
 }
@@ -85,7 +85,7 @@ async function manage(date){
   };
  }catch(e){status.textContent=e.message||'Falha ao carregar o catálogo.';}
 }
-window.PSICO_DAILY_READINGS={items,item,manage};
+window.PSICO_DAILY_READINGS={items,item,manage,ready:date=>cache.has(date)||(!client()&&window.PSICO_HOME_AUTH_PENDING!==true)};
 function refresh(){const date=home()?.dataset.readingDate;if(date)void load(date);}
 window.addEventListener('uentzoul:auth',refresh);window.addEventListener('focus',refresh);
 window.addEventListener('DOMContentLoaded',refresh,{once:true});setInterval(refresh,60000);refresh();

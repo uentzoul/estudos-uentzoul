@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 const TABLE='uentzoul_admin_topics',PRESENCE='uentzoul_presence';
-let admin=false,owner=null,checking=false,topics=[],topicsSignature='',presence=[],reports=[],busy=false,notice='',editing=null,lastPresence=0,lastReports=0;
+let admin=false,owner=null,verifiedOwner=null,checking=false,topics=[],topicsSignature='',presence=[],reports=[],busy=false,notice='',editing=null,lastPresence=0,lastReports=0;
 let extrasLog=[],extrasReady=false,extrasLoading=false,extrasError='';
 let accessLog=[],logOpen=false,logTab='online',lastLog=0,logError='',markingTest=false;
 let visitActivity=new Map(),visitActivityLoading=false,visitActivityError='',lastVisitActivity=0;
@@ -24,6 +24,8 @@ const user=()=>auth()?.user?.();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const subjects=()=>bridge()?.subjects?.()||{};
 function isAdmin(){return admin && owner===user()?.id;}
+function isResolved(){return !user()?.id||verifiedOwner===user().id;}
+function settleAdmin(id){if(verifiedOwner===id)return;verifiedOwner=id;if(document.querySelector('#main .home-daily'))bridge()?.refreshCurrent?.();}
 function updateNav(){
  const el=document.getElementById('navAdminConfig');
  if(el){el.hidden=!isAdmin();el.style.display=isAdmin()?'':'none';}
@@ -600,7 +602,7 @@ function refreshAdminPage(){
 async function refresh(){
  const c=client(),u=user();
  if(!c||!u){
-  if(owner){owner=null;admin=false;secretLogOpen=false;secretLogClicks=0;presence=[];accessLog=[];guestOnlineCount=null;topics=[];topicsSignature='';updateNav();}
+  if(owner){owner=null;verifiedOwner=null;admin=false;secretLogOpen=false;secretLogClicks=0;presence=[];accessLog=[];guestOnlineCount=null;topics=[];topicsSignature='';updateNav();}
   return;
  }
  if(checking)return;checking=true;
@@ -610,12 +612,12 @@ async function refresh(){
    const {data,error}=await c.rpc('uentzoul_is_admin');
    if(error)throw error;
    if(user()?.id!==u.id)return;
-   admin=data===true;updateNav();
+   admin=data===true;updateNav();settleAdmin(u.id);
    if(isAdmin())window.uentzoulLibraryManager?.refresh?.();
   }
   await loadTopics();
   if(isAdmin()&&document.getElementById('adminConfigPage')){await loadReports();if(logOpen)await Promise.all([loadPresence(),loadGuestOnline(),...(secretLogOpen?[loadAccess()]:[])]);}
- }catch(e){console.warn('Verificação de administrador:',e);if(user()?.id===owner){admin=false;updateNav();}}
+ }catch(e){console.warn('Verificação de administrador:',e);if(user()?.id===owner){admin=false;updateNav();settleAdmin(u.id);}}
  finally{checking=false;}
 }
 function formMarkup(){
@@ -766,7 +768,7 @@ setInterval(()=>{
  if(!isAdmin()||!logOpen||!document.getElementById('adminConfigPage')||document.visibilityState!=='visible')return;
  void loadPresence();void loadGuestOnline();if(secretLogOpen)void loadAccess();
 },20000);
-window.uentzoulAdminConfig={isAdmin,render,afterRender,refresh,loadPresence,loadReports};
+window.uentzoulAdminConfig={isAdmin,isResolved,render,afterRender,refresh,loadPresence,loadReports};
 let tries=0;
 const start=()=>{if(client()){refresh();heartbeat();guestPresenceHeartbeat()}else if(tries++<40)setTimeout(start,800)};
 start();
