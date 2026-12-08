@@ -107,7 +107,7 @@ function setup(){
  if(!document.getElementById('pm-tutorial-script')){
   const script=document.createElement('script');
   script.id='pm-tutorial-script';
-  script.src='spotlight-tour.js?v=20261207-guide-refinement';
+  script.src='spotlight-tour.js?v=20261208-stable-heading';
   script.async=true;
   document.head.appendChild(script);
  }
