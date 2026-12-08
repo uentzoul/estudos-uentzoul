@@ -136,6 +136,13 @@ def doc_checks(page, f, mode, device, report):
         assert f.locator("#page table").count() == 1
         report.append("inserção de tabela")
     screenshot(page, device+"-"+mode)
+    f.locator("#page").evaluate("""el => { el.innerHTML = Array.from({length: 95}, (_, i) => '<p>Parágrafo '+(i+1)+': texto para testar a paginação automática.</p>').join(''); el.dispatchEvent(new InputEvent('input', {bubbles:true, inputType:'insertFromPaste'})); }""")
+    f.wait_for_function("document.querySelectorAll('#page > .v-doc-page').length > 1")
+    assert f.locator("#page > .v-doc-page").evaluate_all("els => els.every(el => Math.abs(el.offsetHeight - els[0].offsetHeight) <= 1)")
+    assert "Parágrafo 95" in f.locator("#page").inner_text()
+    f.locator("#page").fill("Texto curto")
+    f.wait_for_function("document.querySelectorAll('#page > .v-doc-page').length === 1")
+    report.append("paginação automática e remoção de folhas excedentes")
 
 def deck_checks(page, f, mode, device, report):
     click(f, '[data-do="library-deck"]')

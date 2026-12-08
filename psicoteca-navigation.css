@@ -54,3 +54,24 @@ html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #siteSidebar .semeste
 
 /* Home: hide the desktop-only clock marker on the mobile vertical schedule. */
 @media (max-width:760px){.home-time-plot .pm-home-now{display:none!important}}
+
+@media(min-width:761px){
+ html[data-pm-left-collapsed="true"] #siteSidebar{width:76px!important;flex-basis:76px!important;min-width:76px!important;padding-inline:9px!important}
+ html[data-pm-left-collapsed="true"] #siteSidebar > .logo{gap:9px;margin:0 0 14px!important;align-items:center}
+ html[data-pm-left-collapsed="true"] #siteSidebar .semester-selector{width:100%;margin:0 0 9px!important;flex:none}
+ html[data-pm-left-collapsed="true"] #siteSidebar .semester-current{box-sizing:border-box;width:100%;min-height:44px;height:44px;padding:0!important;display:grid;place-items:center;border-radius:10px}
+ html[data-pm-left-collapsed="true"] #siteSidebar .semester-current-icon{display:none!important}
+ html[data-pm-left-collapsed="true"] #siteSidebar .semester-current::after{content:attr(data-compact-semester);font-size:15px;font-weight:750;line-height:1}
+ html[data-pm-left-collapsed="true"] #siteSidebar #semesterDropdown{box-sizing:border-box;margin-top:5px;padding:3px;display:grid;gap:3px}
+ html[data-pm-left-collapsed="true"] #siteSidebar #semesterDropdown[hidden]{display:none!important}
+ html[data-pm-left-collapsed="true"] #siteSidebar .semester-option{display:grid;place-items:center;min-height:32px;padding:4px!important;font-size:12px!important}
+ html[data-pm-left-collapsed="true"] #siteSidebar .semester-option>span:first-child{font-size:0!important;position:absolute}
+ html[data-pm-left-collapsed="true"] #siteSidebar .semester-option[data-semester="2026/1"]::after{content:"1º"}
+ html[data-pm-left-collapsed="true"] #siteSidebar .semester-option[data-semester="2026/2"]::after{content:"2º"}
+ html[data-pm-left-collapsed="true"] #siteSidebar .semester-option[data-semester="2027/1"]::after{content:"3º"}
+ html[data-pm-left-collapsed="true"] #siteSidebar :is(#nav,#subjectNav){gap:4px;align-items:stretch}
+ html[data-pm-left-collapsed="true"] #siteSidebar :is(#nav,#subjectNav)>.sidebtn{box-sizing:border-box;width:100%;min-height:38px;height:38px;flex:none;position:relative;padding:6px!important;border-radius:9px}
+ html[data-pm-left-collapsed="true"] #siteSidebar :is(#nav,#subjectNav)>.sidebtn>svg{width:19px;height:19px;flex:none;margin:0!important}
+ html[data-pm-left-collapsed="true"] #siteSidebar .sidebar-appearance{width:100%;margin:0 0 8px!important}
+ html[data-pm-left-collapsed="true"] #siteSidebar .sidebar-theme-toggle{width:100%;height:36px;min-height:36px;padding:0!important}
+}

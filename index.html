@@ -2849,8 +2849,8 @@ html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!importan
 html[data-theme="dark"] .library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 65%,#fff)}
 </style>
 <script src="psicoteca-motion.js?v=20261207-fixed-drawing-2"></script>
-<link rel="stylesheet" href="psicoteca-navigation.css?v=20261203-home-mobile-2">
-<script src="psicoteca-navigation.js?v=20261203-nav-1" defer></script>
+<link rel="stylesheet" href="psicoteca-navigation.css?v=20261207-compact-rail">
+<script src="psicoteca-navigation.js?v=20261207-compact-rail" defer></script>
 <style id="pm-home-motion-css">
 /* Motion 03 — efeitos exclusivos da página inicial, sem alterar o layout. */
 html[data-pm-route="home"] #homeCourses .course-card{transition:box-shadow var(--pm-tab,240ms),border-color var(--pm-icon,180ms)}
@@ -6378,6 +6378,7 @@ function triggerSubjectRipple(card,event){
  ripple.addEventListener('animationend',()=>ripple.remove(),{once:true});
 }
 document.addEventListener('click',e=>{
+ if(e.target.closest('#pmNavCollapse'))return;
  const trigger=e.target.closest('#semesterCurrent');
  if(trigger){
   e.preventDefault();
