@@ -7,6 +7,20 @@ const timing=Object.freeze({press:120,icon:180,menu:200,tab:240,panel:280,specia
 let preference='balanced',persistent=true,observer,queued=false;
 function read(){try{const v=localStorage.getItem(key);persistent=true;return levels.includes(v)?v:'balanced'}catch(e){persistent=false;return 'balanced'}}
 preference=read();
+function chooseQuality(pref,cores,memory){
+ if(['full','balanced','performance'].includes(pref))return pref;
+ const knownC=Number.isFinite(cores)&&cores>0,knownM=Number.isFinite(memory)&&memory>0;
+ if((knownC&&cores<=2)||(knownM&&memory<=2)||(knownC&&cores<=4&&knownM&&memory<=4))return 'performance';
+ if(knownM&&memory<=4)return 'balanced';
+ return 'full';
+}
+const qualityKey='psicoteca-quality-v1',qualityLevels=['auto','full','balanced','performance'];
+function readQuality(){try{const v=localStorage.getItem(qualityKey);return qualityLevels.includes(v)?v:'auto'}catch(_){return 'auto'}}
+let quality=readQuality();
+function applyQuality(){const mode=chooseQuality(quality,navigator.hardwareConcurrency,navigator.deviceMemory);root.dataset.psQuality=mode;document.querySelectorAll('[data-pm-quality]').forEach(n=>n.value=quality);document.querySelectorAll('[data-pm-quality-note]').forEach(n=>n.textContent=(quality==='auto'?'Automático: ':'')+({full:'Qualidade máxima',balanced:'Equilibrado',performance:'Alto desempenho'}[mode])+' · imagens e animações preservadas.')}
+function setQuality(v){if(!qualityLevels.includes(v))return false;quality=v;try{localStorage.setItem(qualityKey,v)}catch(_){}applyQuality();return true}
+window.PsicoQuality=Object.freeze({getPreference:()=>quality,effective:()=>root.dataset.psQuality,setPreference:setQuality});
+applyQuality();
 function effective(){return media.matches?'off':preference}
 function enabled(){return effective()==='balanced'||effective()==='full'}
 function duration(name){return enabled()?(name==='special'&&preference==='full'?600:timing[name]||timing.tab):0}
@@ -14,11 +28,11 @@ function cancel(){for(const a of active)a.cancel();active.clear()}
 function apply(){root.dataset.psMotion=effective();Object.keys(timing).forEach(n=>root.style.setProperty('--pm-'+n,duration(n)+'ms'));if(!enabled())cancel();document.querySelectorAll('[data-pm-pref]').forEach(n=>n.value=preference);document.querySelectorAll('[data-pm-note]').forEach(n=>n.textContent=media.matches?'Movimento reduzido do dispositivo ativo.':persistent?'Preferência salva neste navegador.':'Preferência desta sessão.')}
 function setPreference(v){if(!levels.includes(v))return false;preference=v;try{localStorage.setItem(key,v);persistent=true}catch(e){persistent=false}apply();return true}
 function animate(el,frames,options={}){if(!enabled()||document.hidden||typeof el?.animate!=='function')return null;const a=el.animate(frames,{duration:duration('tab'),easing:'cubic-bezier(.2,.8,.2,1)',...options});active.add(a);const clean=()=>active.delete(a);a.addEventListener('finish',clean,{once:true});a.addEventListener('cancel',clean,{once:true});return a}
-function mount(){queued=false;const row=document.querySelector('.sh-theme')?.closest('.sh-row');if(!row||row.parentElement.querySelector('[data-pm-pref]'))return;const node=document.createElement('div');node.className='sh-row';node.innerHTML='<div class="sh-row-copy"><strong>Intensidade das animações</strong><p data-pm-note></p></div><select class="sh-action" data-pm-pref aria-label="Intensidade das animações"><option value="minimal">Mínimo</option><option value="balanced">Equilibrado</option><option value="full">Completo</option></select>';row.after(node);node.querySelector('select').addEventListener('change',e=>setPreference(e.target.value));apply()}
+function mount(){queued=false;const row=document.querySelector('.sh-theme')?.closest('.sh-row');if(!row||row.parentElement.querySelector('[data-pm-pref]'))return;const node=document.createElement('div');node.className='sh-row';node.innerHTML='<div class="sh-row-copy"><strong>Intensidade das animações</strong><p data-pm-note></p></div><select class="sh-action" data-pm-pref aria-label="Intensidade das animações"><option value="minimal">Mínimo</option><option value="balanced">Equilibrado</option><option value="full">Completo</option></select>';row.after(node);node.querySelector('select').addEventListener('change',e=>setPreference(e.target.value));const qualityRow=document.createElement('div');qualityRow.className='sh-row';qualityRow.innerHTML='<div class="sh-row-copy"><strong>Desempenho e qualidade visual</strong><p data-pm-quality-note></p></div><select class="sh-action" data-pm-quality aria-label="Desempenho e qualidade visual"><option value="auto">Automático</option><option value="full">Qualidade máxima</option><option value="balanced">Equilibrado</option><option value="performance">Alto desempenho</option></select>';node.after(qualityRow);qualityRow.querySelector('select').addEventListener('change',e=>setQuality(e.target.value));applyQuality();apply()}
 function init(){mount();observer=new MutationObserver(records=>{if(queued)return;for(const r of records){if([...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.('.sh-theme,.sh-page')||n.querySelector?.('.sh-theme')))){queued=true;requestAnimationFrame(mount);break}}});observer.observe(document.body,{childList:true,subtree:true})}
 window.PsicoMotion=Object.freeze({getPreference:()=>preference,setPreference,effective,enabled,duration,animate,cancel});
 apply();if(media.addEventListener)media.addEventListener('change',apply);else media.addListener?.(apply);
-window.addEventListener('storage',e=>{if(e.key===key||e.key===null){preference=read();apply()}});
+window.addEventListener('storage',e=>{if(e.key===key||e.key===null){preference=read();apply()}if(e.key===qualityKey||e.key===null){quality=readQuality();applyQuality()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
@@ -148,19 +162,20 @@ function collect(){
  }
  layer.replaceChildren(frag);shapes=next;
 }
+let lastTick=-Infinity;const phaseValues=new Map();
 function tick(now){
  if(finished)return;
  try{
   if(!motion.enabled()||document.hidden){finish();return}
   const t=Math.max(0,now-zero);
   if(t>=total){finish();return}
-  for(const [name,[start,end]] of Object.entries(phases))root.style.setProperty('--pi-'+name,String(introProgress(t,start,end)));
-  for(const {path,phase,delay} of shapes){
+  const economy=root.dataset.psQuality==='performance';if(economy&&now-lastTick<30){frame=requestAnimationFrame(tick);return}lastTick=now;
+  for(const [name,[start,end]] of Object.entries(phases)){const value=String(introProgress(t,start,end));if(phaseValues.get(name)!==value){phaseValues.set(name,value);root.style.setProperty('--pi-'+name,value)}}
+  for(const shape of shapes){const {path,phase,delay}=shape;
    const [start,end]=phases[phase];
    const draw=introProgress(t,start-150+delay,Math.min(end-110,start+300+delay));
    const fade=1-introProgress(t,end-210,end+70);
-   path.setAttribute('stroke-dashoffset',String(1-draw));
-   path.setAttribute('opacity',String(.65*fade));
+   const offset=String(1-draw),opacity=String(.65*fade);if(shape.offset!==offset){shape.offset=offset;path.setAttribute('stroke-dashoffset',offset)}if(shape.opacity!==opacity){shape.opacity=opacity;path.setAttribute('opacity',opacity)}
   }
   frame=requestAnimationFrame(tick);
  }catch(_){finish()}

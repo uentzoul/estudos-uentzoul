@@ -2439,7 +2439,7 @@ test('Fundo geométrico padrão é compartilhado pelas rotas sem alterar superf�
 test('Primeira pintura desenha os contornos reais e usa uma linha do tempo sem reiniciar os cartões',()=>{
  const source=read('psicoteca-motion.js');
  assert.doesNotThrow(()=>new vm.Script(source));
- assert.match(html,/psicoteca-motion\.js\?v=20261208-stable-layout-v2/);
+ assert.match(html,/psicoteca-motion\.js\?v=20261208-quality-v1/);
  assert.match(source,/root\.dataset\.psIntro='active'/);
  assert.match(source,/if\(started\|\|finished\)return/);
  assert.match(source,/root\.classList\.contains\('app-ready'\)/);
@@ -2543,4 +2543,30 @@ test('Marca ampliada anima em ciclo somente sob hover sem deformar as letras',()
  assert.doesNotMatch(letters,/transform|scale|filter|font-size/);
  assert.match(html,/<div class="slogan-lockup" title="">/);
  assert.match(css,/@media\(max-width:760px\)/);
+});
+
+test('Qualidade gráfica é adaptativa e independente das animações',()=>{
+ const motion=read('psicoteca-motion.js');
+ const fn=motion.match(/function chooseQuality\([^]*?\n\}/)[0];
+ const choose=vm.runInNewContext(fn+';chooseQuality');
+ assert.equal(choose('auto',2,undefined),'performance');
+ assert.equal(choose('auto',4,4),'performance');
+ assert.equal(choose('auto',8,4),'balanced');
+ assert.equal(choose('auto',8,8),'full');
+ assert.equal(choose('auto',undefined,undefined),'full');
+ assert.equal(choose('full',2,2),'full');
+ assert.equal(choose('balanced',16,16),'balanced');
+ assert.match(motion,/data-pm-quality/);
+ assert.match(motion,/root\.dataset\.psQuality=mode/);
+ assert.match(motion,/shape\.offset!==offset/);
+ assert.match(motion,/phaseValues\.get\(name\)!==value/);
+ const css=html.match(/<style id="psico-adaptive-quality">([^]*?)<\/style>/)[1];
+ assert.doesNotMatch(css,/image-rendering|background-image|animation:none|display:none|font-size|grid-template/);
+ assert.match(css,/blur\(15px\)/);assert.match(css,/blur\(7px\)/);
+ assert.doesNotThrow(()=>new vm.Script(motion));
+ const focus=read('concentracao.html');
+ assert.doesNotMatch(focus.match(/function warmAll\(\)[^\n]+/)[0],/forEach|setTimeout/);
+ assert.match(focus,/warmSound\(item,true\);void playSound\(\)/);
+ const daily=read('daily-readings.js');assert.match(daily,/function refresh\(\)\{if\(document.hidden\)return/);
+ const podcast=read('podcast-studio.js');assert.match(podcast,/new MutationObserver\(queueUpdate\)/);assert.doesNotThrow(()=>new vm.Script(podcast));
 });

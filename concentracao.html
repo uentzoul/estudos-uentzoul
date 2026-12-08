@@ -168,6 +168,7 @@ const select=$('soundSelect'),toggle=$('soundToggle'),volume=$('soundVolume'),hi
 let selectedSound=null,playToken=0,wantsSound=false,loadTimer=null,localSounds=new Set(['jazz-brunch','cafe-quiet']),soundManifestReady=false,remoteSounds=new Map([['cafe-quiet','https://cdn.freesound.org/previews/46/46310_43834-hq.mp3']]);
 const localAudioPath=id=>'./assets/focus-audio/'+id+'.mp3?v='+(id==='jazz-brunch'||id==='cafe-quiet'?'3':'1');
 const limited=()=>navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||'');
+function focusQuality(){try{const parentQuality=window.parent!==window?window.parent.PsicoQuality?.effective?.():null;if(parentQuality)return parentQuality;const v=localStorage.getItem('psicoteca-quality-v1');if(['full','balanced','performance'].includes(v))return v;const cores=navigator.hardwareConcurrency,mem=navigator.deviceMemory;return (cores>0&&cores<=2)||(mem>0&&mem<=4)?'performance':'full'}catch(_){return 'full'}}
 function soundUi(){const playing=!!selectedSound&&wantsSound;toggle.textContent=playing?'Ⅱ':'▶';toggle.setAttribute('aria-label',playing?'Pausar som ambiente':'Reproduzir som ambiente');toggle.title=toggle.getAttribute('aria-label');toggle.disabled=!selectedSound;volume.disabled=!selectedSound}
 function clearSoundTimer(){clearTimeout(loadTimer);loadTimer=null}
 function stopSounds(){wantsSound=false;playToken++;clearSoundTimer();for(const a of tracks.values())a.pause();soundUi()}
@@ -199,7 +200,7 @@ for(const item of sounds){
 }
 function warmSound(item,full=false){const a=tracks.get(item.id);if(!a)return;if(full)a.preload='auto';if(!a.src)setSoundSource(a,item);else if(a!==selectedSound&&localSounds.has(item.id)&&!a.src.includes('/assets/focus-audio/'))setSoundSource(a,item);}
 let warmStarted=false;
-function warmAll(){if(warmStarted||!soundManifestReady||limited()||document.hidden)return;warmStarted=true;const priority=sounds.find(item=>item.id==='jazz-brunch');if(priority)warmSound(priority,true);const ordered=[...sounds.filter(item=>!item.group),...sounds.filter(item=>item.group&&item!==priority)];ordered.forEach((item,i)=>setTimeout(()=>{if(!document.hidden)warmSound(item)},(i+1)*230))}
+function warmAll(){if(warmStarted||!soundManifestReady||limited()||document.hidden||focusQuality()!=='full')return;warmStarted=true;const priority=sounds.find(item=>item.id==='jazz-brunch');if(priority)warmSound(priority,true)}
 fetch('./assets/focus-audio/catalog.json?v=20261208-local-verified',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(data=>{if(Array.isArray(data?.items)){localSounds=new Set([...localSounds,...data.items.filter(x=>sounds.some(s=>s.id===x.id)&&x.file===x.id+'.mp3').map(x=>x.id)]);for(const x of data.items)if(x.id==='cafe-quiet'&&/^https:\/\/(?:cdn\.|www\.)?freesound\.org\/previews\//.test(x.sourceUrl||''))remoteSounds.set(x.id,x.sourceUrl)}}).catch(()=>{}).finally(()=>{soundManifestReady=true;warmAll()});
 select.addEventListener('focus',warmAll);
 select.addEventListener('pointerenter',warmAll,{passive:true});

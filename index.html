@@ -2852,7 +2852,7 @@ html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!importan
 .library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 85%,#000)}
 html[data-theme="dark"] .library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 65%,#fff)}
 </style>
-<script src="psicoteca-motion.js?v=20261208-stable-layout-v2"></script>
+<script src="psicoteca-motion.js?v=20261208-quality-v1"></script>
 <link rel="stylesheet" href="psicoteca-navigation.css?v=20261207-sidebar-aware-3">
 <script src="psicoteca-navigation.js?v=20261207-sidebar-aware-3" defer></script>
 <style id="pm-home-motion-css">
@@ -3208,6 +3208,15 @@ html:not([data-theme="dark"]):is([data-pm-route="home"],[data-pm-route="calendar
 </style>
 
 
+<style id="psico-adaptive-quality">
+/* Full quality unchanged; no image or layout dimensions modified. */
+@media screen {
+ html[data-ps-quality="balanced"]:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) :is(#siteSidebar,#main > .home-daily > .home-day-panel){-webkit-backdrop-filter:blur(15px) saturate(112%)!important;backdrop-filter:blur(15px) saturate(112%)!important}
+ html[data-ps-quality="performance"]:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) :is(#siteSidebar,#main > .home-daily > .home-day-panel){-webkit-backdrop-filter:blur(7px) saturate(110%)!important;backdrop-filter:blur(7px) saturate(110%)!important}
+ html[data-ps-quality="performance"][data-theme="dark"]:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) :is(#siteSidebar,#main > .home-daily > .home-day-panel){background-color:rgba(29,30,48,.62)!important}
+ html[data-ps-quality="performance"]:not([data-theme="dark"]):is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) :is(#siteSidebar,#main > .home-daily > .home-day-panel){background-color:rgba(255,255,255,.62)!important}
+}
+</style>
 <style id="psico-home-mobile-geometry">
 /* A viewport-sized layer avoids mobile WebKit's fixed background-attachment
    limitations. Reframe the existing facets for portrait, without changing desktop. */
@@ -4102,7 +4111,7 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('resize',homeReadingPopoverPosition);
 document.addEventListener('scroll',homeReadingPopoverPosition,true);
-function refreshHomeDate(){if(current.page==='home'&&homeRenderedDate&&homeRenderedDate!==homeLocalDate()&&!document.querySelector('#main .home-daily [data-opening="true"]'))render()}
+function refreshHomeDate(){if(!document.hidden&&current.page==='home'&&homeRenderedDate&&homeRenderedDate!==homeLocalDate()&&!document.querySelector('#main .home-daily [data-opening="true"]'))render()}
 setInterval(refreshHomeDate,15000);
 window.addEventListener('focus',refreshHomeDate);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshHomeDate()});
@@ -9869,7 +9878,7 @@ window.addEventListener('message',function(event){
 <script src="biblioteca-review.js?v=20261120-review-v1" defer></script>
 <script src="biblioteca-upload.js?v=20261120-member-release-v1" defer></script>
 <script src="biblioteca-livros.js?v=20261207-stable-zoom-v3" defer></script>
-<script src="daily-readings.js?v=20261207-ready-fade-v1" defer></script>
+<script src="daily-readings.js?v=20261208-visible-v1" defer></script>
 <script src="biblioteca-audiobooks.js?v=20261120-members-v1" defer></script>
 <script id="pm-mobile-drawer-js" src="mobile-drawer.js?v=20261203-motion-nav-1" defer></script>
 <script id="pm-chat-mobile-js" src="chat-mobile-viewport.js?v=20261117-group-call-v5" defer></script>
@@ -9877,7 +9886,7 @@ window.addEventListener('message',function(event){
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <script id="pm-tutorial-script" src="spotlight-tour.js?v=20261208-stable-heading" defer></script>
-<script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261201-fullview2" defer></script><script src="podcast-studio.js?v=20261203-motion09" defer></script>
+<script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261201-fullview2" defer></script><script src="podcast-studio.js?v=20261208-quality-v1" defer></script>
 <script src="site-version.js?v=20261203-coherence-v2"></script>
 <script src="psico-notifications.js?v=20261203-v1" defer></script>
 <script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261202-picker-v3" defer></script>

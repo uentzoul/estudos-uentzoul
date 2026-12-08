@@ -86,7 +86,7 @@ async function manage(date){
  }catch(e){status.textContent=e.message||'Falha ao carregar o catálogo.';}
 }
 window.PSICO_DAILY_READINGS={items,item,manage,ready:date=>cache.has(date)||(!client()&&window.PSICO_HOME_AUTH_PENDING!==true)};
-function refresh(){const date=home()?.dataset.readingDate;if(date)void load(date);}
+function refresh(){if(document.hidden)return;const date=home()?.dataset.readingDate;if(date)void load(date);}
 window.addEventListener('uentzoul:auth',refresh);window.addEventListener('focus',refresh);
-window.addEventListener('DOMContentLoaded',refresh,{once:true});setInterval(refresh,60000);refresh();
+window.addEventListener('DOMContentLoaded',refresh,{once:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});setInterval(refresh,60000);refresh();
 })();
