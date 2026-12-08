@@ -341,7 +341,7 @@ test('Tutorial de férias cobre os dois semestres e não muda à força para o p
  assert.match(tour,/A revisão do 1º e do 2º semestres está liberada/);
  assert.doesNotMatch(tour,/27\/11|segundo ainda está em preparação|temporaryVacationSemester/);
  assert.match(tour,/currentSemester\?\.\(\)===1\?3:8/);
- assert.match(loader,/spotlight-tour\.js\?v=20261207-guide-refinement/);
+ assert.match(loader,/spotlight-tour\.js\?v=20261208-stable-heading/);
  assert.match(vacation,/const MONTHS=\{1:\[3,4,5,6\],2:\[8,9,10,11\]\}/);
 });
 
@@ -442,7 +442,7 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  const tour=read('spotlight-tour.js');
  const vacation=read('revisao-ferias.js');
  const loader=read('site-version.js');
- const currentScript='spotlight-tour.js?v=20261207-guide-refinement';
+ const currentScript='spotlight-tour.js?v=20261208-stable-heading';
  const currentCSS='spotlight-tour.css?v=20261207-guide-refinement';
  assert.ok(html.includes(currentScript),'HTML precisa carregar o tutorial corrigido');
  assert.ok(html.includes(currentCSS),'HTML deve usar a mesma versão dos estilos');
@@ -2143,20 +2143,24 @@ test('Permissões de arquivos compartilhados impedem edição por leitor ou ante
  assert.doesNotThrow(()=>new vm.Script(notifications));
 });
 
-test('Início compacto usa a mesma marca estática em todos os semestres e mantém somente a rotina e as disciplinas',()=>{
+test('Início compacto usa a mesma marca animada em todos os semestres e mantém somente a rotina e as disciplinas',()=>{
  const start=html.indexOf('function renderHomeBrand(){'),end=html.indexOf('function renderHomeContent(',start);
  assert.ok(start>=0&&end>start);
  const ctx={window:{},esc:x=>String(x),semester:'2026/2'};
  const brand=vm.runInNewContext(html.slice(start,end)+';renderHomeBrand',ctx);
  const first=brand(),next=brand();
- assert.equal(first,next,'a marca é determinística');
- assert.doesNotMatch(first,/home-brand-pending|home-brand-playing/);
- assert.doesNotMatch(html,/function startVisibleBrand\(hero\)/);
+ assert.match(first,/home-brand-pending/);
+ assert.match(next,/home-brand-pending/);
+ assert.match(html,/function startVisibleBrand\(hero\)/);
+ assert.match(html,/startedBrands\.has\(hero\)/);
  assert.match(html,/window\.addEventListener\('pageshow',queue\)/);
- assert.doesNotMatch(html,/animation:psicoHomeReveal/);
  assert.doesNotMatch(html,/hero\.classList\.add\('home-brand-playing'\)/);
+ assert.match(html,/animation-delay:var\(--home-letter-delay,\.48s\)/);
+ assert.match(html,/root\.classList\.contains\('app-ready'\)/);
  assert.match(html,/syncHomeChildren\(main,fragment\.content,old\.nextSibling\)/);
- assert.match(html,/animation:psicoBrandSymbolPulse/,'interação de hover continua disponível');
+ assert.match(html,/~ \.home-daily\{animation:psicoHomeReveal/);
+ assert.match(html,/~ #homeCourses \.course-grid\{animation:psicoHomeReveal/);
+ assert.doesNotMatch(html,/~ #homeCourses \.course-card\{animation:psicoHomeReveal/);
  assert.equal((first.match(/style="--home-letter:/g)||[]).length,9);
  assert.match(first,/aria-label="PsicoTeca"/);
  assert.match(first,/Página inicial/);
@@ -2416,21 +2420,58 @@ test('Fundo geométrico padrão é compartilhado pelas rotas sem alterar superf�
 });
 
 
-test('Primeira pintura é estática; nenhuma animação de entrada pode esconder a interface',()=>{
+test('Primeira pintura desenha os contornos reais e usa uma linha do tempo sem reiniciar os cartões',()=>{
  const source=read('psicoteca-motion.js');
  assert.doesNotThrow(()=>new vm.Script(source));
- assert.match(html,/psicoteca-motion\.js\?v=20261208-static-first-paint-v1/);
- assert.doesNotMatch(source,/psicoFirstDrawing|psico-first-drawing-css|psIntro='active'|--pi-shell/);
- assert.match(source,/window\.PsicoMotion=Object\.freeze/,'motor interativo preservado');
+ assert.match(html,/psicoteca-motion\.js\?v=20261208-stable-layout-v2/);
+ assert.match(source,/root\.dataset\.psIntro='active'/);
+ assert.match(source,/if\(started\|\|finished\)return/);
+ assert.match(source,/root\.classList\.contains\('app-ready'\)/);
  assert.match(html,/dataset\.pmLeftCollapsed=String\(localStorage\.getItem\("psicoteca-left-collapsed-v1"\)==="1"\)/);
  assert.ok(html.indexOf('dataset.pmLeftCollapsed=String')<html.indexOf('psicoteca-motion.js?v='));
- assert.match(html,/dataset\.pmNavReady="false"/);
- assert.match(html,/html\.js-enabled\.app-ready\[data-pm-nav-ready="false"\] \.app\{display:none!important\}/);
- assert.match(html,/DOMContentLoaded",\(\)=>\{if\(document\.documentElement\.dataset\.pmNavReady!=="true"\)document\.documentElement\.dataset\.pmNavReady="true"/);
+ assert.match(source,/root\.dataset\.pmNavReady!=='true'/);
+ assert.match(source,/frame=requestAnimationFrame\(\(\)=>\{frame=requestAnimationFrame/);
+ assert.match(source,/if\(collapsed\)\{\s*add\(side\?\.querySelector\('#pmNavCollapse'\)/);
  assert.match(read('psicoteca-navigation.js'),/previous=current\(\);queue\(\);root\.dataset\.pmNavReady="true"/);
- assert.match(read('psicoteca-navigation.css'),/html\[data-pm-nav-ready="false"\] #siteSidebar/);
- assert.doesNotMatch(html,/animation:psicoHomeReveal|animation:psicoDailyContentFade|home-brand-hero home-brand-pending"/);
- assert.match(html,/<style id="psico-first-paint-color">/);
+ assert.match(read('psicoteca-navigation.css'),/html\[data-ps-intro="active"\] #siteSidebar\{transition:none!important\}/);
+ assert.match(source,/path\.setAttribute\('pathLength','1'\)/);
+ assert.match(source,/stroke-dashoffset/);
+ assert.match(source,/getBoundingClientRect\(\)/);
+ assert.match(source,/pointer-events:none/);
+ assert.match(source,/root\.dataset\.psIntro='done'/);
+ assert.match(source,/document\.addEventListener\('pointerdown',finish/);
+ assert.match(source,/prefers-reduced-motion:no-preference/);
+ assert.equal((source.match(/\bcollect\(\);/g)||[]).length,1,'captura única, sem redesenhar quando chegam os dados');
+ assert.doesNotMatch(source,/if\(dirty\)collect\(\)/);
+ const ramp=vm.runInNewContext(source.slice(source.indexOf('function introProgress('),source.indexOf("const style=document.createElement('style')",source.indexOf('function introProgress(')))+';introProgress');
+ assert.equal(ramp(0,100,200),0);
+ assert.equal(ramp(150,100,200),.5);
+ assert.equal(ramp(300,100,200),1);
+ for(const sel of ['#siteSidebar','#subjectNav','.home-day-panel','.course-card','.home-day-body'])assert.ok(source.includes(sel),sel);
+});
+
+test('Cabeçalho das disciplinas reserva o tutorial desde o primeiro render e não muda a altura quando chega a conta',()=>{
+ const tour=read('spotlight-tour.js');
+ const entry=html.match(/function renderHomeTourEntry\(\)\{[\s\S]*?\n\}/)[0];
+ const markup=vm.runInNewContext(entry+';renderHomeTourEntry()');
+ assert.match(markup,/id="pmTourEntry"/);
+ assert.match(markup,/id="pmTourLaunch"/);
+ assert.match(html,/\(embedded\?renderHomeTourEntry\(\):''\)/,'segundo semestre inclui o tutorial no HTML inicial');
+ assert.match(html,/'<\/div>'\+renderHomeTourEntry\(\)\+'<\/div>'/,'primeiro e terceiro semestres incluem o tutorial no HTML inicial');
+ const css=html.slice(html.indexOf('<style id="psico-home-stable-course-heading">'),html.indexOf('<style id="psico-home-fixed-geometry">'));
+ assert.match(css,/grid-template-columns:minmax\(0,1fr\) auto/);
+ assert.match(css,/height:34px;min-height:34px;max-height:34px/);
+ assert.match(css,/height:36px;min-height:36px;max-height:36px/);
+ assert.match(css,/\.pm-tour-entry\{grid-column:2;grid-row:1/);
+ const mount=tour.match(/function insertEntry\(\)\{[\s\S]*?\n\}/)[0];
+ assert.doesNotMatch(mount,/insertBefore/,'o botão nunca cria uma linha acima do cabeçalho');
+ assert.match(mount,/if\(entry.parentNode!==intro\)intro.appendChild\(entry\)/);
+ const sync=html.match(/function syncHomeChildren\([^\n]+\)\{[\s\S]*?\n\}/)[0];
+ const current={nodeType:1,id:'pmTourEntry',nextSibling:null,isEqualNode:()=>false,replaceWith(){throw Error('Tutorial não pode ser remontado')}};
+ const incoming={nodeType:1,id:'pmTourEntry'};
+ const parent={firstChild:current};
+ vm.runInNewContext(sync+';syncHomeChildren(parent,incoming)',{parent,incoming:{childNodes:[incoming]}});
+ assert.match(html,/@keyframes psicoHomeReveal\{from\{opacity:0;transform:translateY\(0\)\}to\{opacity:1;transform:translateY\(0\)\}\}/,'animação do grupo não move as caixas verticalmente');
 });
 
 test('Rotina inicial reserva as dimensões antes da autenticação e mantém as disciplinas no lugar',()=>{
