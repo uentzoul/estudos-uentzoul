@@ -7442,9 +7442,31 @@ function dmWGroupAvatar(r,small){
  const cl='dm-group-avatar '+(small?'small':'');
  return r?.avatar_path?'<span class="'+cl+'"><img '+(r.avatar_path.startsWith('data:image/jpeg;base64,')?'src="'+esc(r.avatar_path)+'"':'data-dmw-media="'+esc(r.avatar_path)+'"')+' alt="Foto do grupo"></span>':'<span class="'+cl+'">👥</span>';
 }
-function dmWRows(){
- const direct=dmConversations(),seen=new Set(direct.map(x=>x.id));
- for(const p of dm.people){if(p.user_id!==dm.owner&&!seen.has(p.user_id)){seen.add(p.user_id);direct.push({id:p.user_id,last:null,unread:0})}}
+/* Conversas abertas explicitamente, isoladas por conta neste navegador. */
+const dmWOpenedPeers=new Map();
+function dmWOpened(owner){
+ if(!dmValid(owner))return new Set();
+ if(!dmWOpenedPeers.has(owner)){
+  let ids=[];
+  try{const saved=JSON.parse(localStorage.getItem('psicoteca_chat_opened_v1_'+owner)||'[]');if(Array.isArray(saved))ids=saved.filter(dmValid)}catch(_){}
+  dmWOpenedPeers.set(owner,new Set(ids));
+ }
+ return dmWOpenedPeers.get(owner);
+}
+function dmWRememberPeer(id){
+ const owner=onlineUser?.id;
+ if(!dmValid(owner)||!dmValid(id)||id===owner||concursoHiddenIds.has(id)||window.PSICO_COMMUNICATION.denied()||window.PSICO_COMMUNICATION.blocked(id))return;
+ const opened=dmWOpened(owner);opened.add(id);
+ try{localStorage.setItem('psicoteca_chat_opened_v1_'+owner,JSON.stringify([...opened]))}catch(_){}
+ dm.search='';
+}
+function dmWRows(includeDirectory=false){
+ const direct=dmConversations(),seen=new Set(direct.map(x=>x.id)),opened=dmWOpened(dm.owner);
+ for(const p of dm.people){
+  if(p.user_id!==dm.owner&&!seen.has(p.user_id)&&(includeDirectory||opened.has(p.user_id))){
+   seen.add(p.user_id);direct.push({id:p.user_id,last:null,unread:0});
+  }
+ }
  const groups=dm.rooms.filter(r=>r.kind==='group').map(r=>{
   const last=dm.roomMessages.reduce((latest,m)=>m.room_id===r.id&&(!latest||Date.parse(m.created_at)>Date.parse(latest.created_at))?m:latest,null);
   const read=dmW.reads.find(x=>x.room_id===r.id&&x.user_id===dm.owner);
@@ -7462,7 +7484,7 @@ function dmWPreview(m){
 }
 dmContactRows=function(){
  const term=dm.search.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
- const groups=dmWRows().filter(x=>{
+ const groups=dmWRows(Boolean(term)).filter(x=>{
   const name=x.type==='group'?x.room.name:dmPrettyPerson(x.id).display_name;
   return !term||name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(term);
  });
@@ -7475,7 +7497,7 @@ dmContactRows=function(){
   return '<div class="dm-contact '+(selected?'selected':'')+'"><button class="dm-contact-open" type="button" '+(isGroup?'data-dm-room':'data-dm-peer')+'="'+esc(x.id)+'">'+icon+
   '<span class="dm-contact-text"><strong>'+esc(name)+'</strong><small>'+esc(dmWPreview(x.last))+'</small></span>'+
   '<span class="dm-contact-meta">'+(x.last?'<time>'+esc(dmTime(x.last.created_at))+'</time>':'')+(x.unread?'<b class="dm-unread">'+(x.unread>99?'99+':x.unread)+'</b>':'')+'</span></button></div>';
- }).join(''):'<p class="dm-contact-empty">'+(term?'Nenhum resultado.':'Nenhuma conversa ainda.')+'</p>');
+ }).join(''):(term?'<p class="dm-contact-empty">Nenhum resultado.</p>':''));
 };
 function dmWMessage(id,type){return (type==='private'?dm.messages:dm.roomMessages).find(x=>x.id===id)}
 function dmWMedia(m){
@@ -7822,7 +7844,7 @@ dmAfterRender=async function(id){
 };
 const dmWOriginalOpenPeer=dmOpenPeer;
 dmOpenPeer=function(id){
- dmW.reply=null;dmW.panel=null;dmW.popup=null;dmW.menu=null;dmWOriginalOpenPeer(id);
+ dmWRememberPeer(id);dmW.reply=null;dmW.panel=null;dmW.popup=null;dmW.menu=null;dmWOriginalOpenPeer(id);
 };
 function dmWFileExt(file){
  return ({'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/gif':'gif','video/mp4':'mp4',
@@ -7949,6 +7971,7 @@ async function dmWForwardTo(target){
  }catch(e){if(path)await client.storage.from('uentzoul-chat-media').remove([path]);toast(e?.message||'Não foi possível encaminhar.')}
 }
 function dmWOpen(type,id){
+ if(type==='private'&&id)dmWRememberPeer(id);
  dmW.reply=null;dmW.panel=null;dmW.popup=null;dmW.menu=null;dmW.wallpaper=false;
  dm.mediaFile=null;dm.draft='';
  if(type==='global'){dm.tab='global';dm.roomId=DM_GLOBAL_ROOM;dm.peerId=null}
@@ -8006,7 +8029,7 @@ function dmWPopupHtml(){
    (!owner?'<button type="button" data-dmw-leave style="border:0;background:transparent;color:#b24b65;padding:12px 0;cursor:pointer">Sair do grupo</button>':'')+end;
  }
  if(dmW.popup==='forward'){
-  const rows=dmWRows().filter(x=>x.type==='private'||x.type==='group');
+  const rows=dmWRows(true).filter(x=>x.type==='private'||x.type==='group');
   return start+'<div class="dm-dialog-head"><h2>Encaminhar mensagem</h2>'+close+'</div><p>Escolha a conversa de destino.</p>'+
    '<div class="dm-dialog-list"><button type="button" class="dm-dialog-user" data-dmw-forward-target="global" style="background:var(--soft);cursor:pointer;text-align:left"><span class="dm-global-avatar small" aria-hidden="true">🌍</span><strong>Chat Geral</strong></button>'+
    rows.map(x=>{
