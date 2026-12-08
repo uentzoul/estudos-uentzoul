@@ -40,12 +40,14 @@
     "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Forest_lawn_creek.ogg"
   },
   {
-    "id": "cafe",
-    "name": "Cafeteria",
-    "file": "Cafe ambiance.ogg",
-    "author": "Marble Toast",
+    "id": "cafe-quiet",
+    "name": "Cafeteria tranquila",
+    "file": "0105coffeehouse.wav",
+    "author": "moxobna",
     "license": "CC0",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Cafe_ambiance.ogg"
+    "url": "https://freesound.org/people/moxobna/sounds/46310/",
+    "provider": "freesound",
+    "soundId": 46310
   },
   {
     "id": "jazz-brunch",
@@ -55,7 +57,10 @@
     "file": "Jazz Brunch (ISRC USUAN1700074).mp3",
     "author": "Kevin MacLeod",
     "license": "CC BY 3.0",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Jazz_Brunch_%28ISRC_USUAN1700074%29.mp3"
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Jazz_Brunch_%28ISRC_USUAN1700074%29.mp3",
+    "fallbackUrls": [
+      "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Jazz%20Brunch.mp3"
+    ]
   },
   {
     "id": "jazz-lounge",

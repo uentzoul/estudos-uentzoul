@@ -2096,6 +2096,7 @@ test('Concentração usa MP3 locais verificados e mantém fallback e pré-carreg
  assert.equal(manifest.length,12);assert.equal(new Set(manifest.map(x=>x.id)).size,12);
  const jazz=manifest.find(x=>x.id==='jazz-brunch');assert.equal(jazz.title,'Jazz Brunch');assert.equal(jazz.license,'CC BY 3.0');
  assert.ok(source.includes(jazz.file));assert.ok(!source.includes('Night on the Docks - Piano'));
+ const cafe=manifest.find(x=>x.id==='cafe-quiet');assert.equal(cafe.soundId,46310);assert.equal(cafe.license,'CC0');assert.ok(source.includes(cafe.file));assert.ok(source.includes(jazz.fallbackUrls[0]));
  assert.match(source,/if\(priority\)warmSound\(priority,true\)/);
  assert.match(read('scripts/build-focus-audio.py'),/silenceremove=start_periods=1/);
  assert.match(source,/assets\/focus-audio\/catalog\.json/);

@@ -2,6 +2,7 @@
 """Cache licensed existing tracks on the website, with original attribution."""
 import concurrent.futures as cf
 import hashlib
+import html
 import json
 import os
 from pathlib import Path
@@ -19,7 +20,17 @@ def fetch(row,dst):
     name=row["file"].replace(" ","_")
     h=hashlib.md5(name.encode()).hexdigest()
     original="https://upload.wikimedia.org/wikipedia/commons/"+h[0]+"/"+h[:2]+"/"+quote(name)
-    urls=list(dict.fromkeys([row["url"],original,"https://commons.wikimedia.org/wiki/Special:FilePath/"+quote(name)]))
+    if row.get("provider")=="freesound":
+        # The public CC0 preview is enough for ambient playback; no account or API key.
+        response=requests.get(row["url"],headers={"User-Agent":UA},timeout=(15,30))
+        response.raise_for_status()
+        page=html.unescape(response.text).replace("\\/","/")
+        sid=str(row["soundId"])
+        matches=re.findall(r'https?://(?:cdn\.|www\.)?freesound\.org/previews/\d+/'+sid+r'_\d+-(?:hq|lq)\.(?:mp3|ogg)',page)
+        urls=sorted(set(matches),key=lambda u:("-hq.mp3" not in u,"-hq" not in u))
+        if not urls:raise RuntimeError("Prévia pública Freesound não localizada")
+    else:
+        urls=list(dict.fromkeys([row["url"],*row.get("fallbackUrls",[]),original,"https://commons.wikimedia.org/wiki/Special:FilePath/"+quote(name)]))
     errors=[]
     for url in urls:
         for attempt in range(2):
@@ -56,9 +67,13 @@ def process(row):
         url=fetch(row,src);duration=probe(src)
         # Only the replacement track is trimmed; preserve the other original recordings.
         fast_start=id=="jazz-brunch"
-        audio_filter=["-af","silenceremove=start_periods=1:start_duration=0.08:start_threshold=-45dB:start_silence=0.04"] if fast_start else []
+        audio_filter=["-af","silenceremove=start_periods=1:start_duration=0.08:start_threshold=-45dB:start_silence=0.04"] if fast_start else (["-af","lowpass=f=3800,acompressor=threshold=0.10:ratio=2:attack=15:release=220,volume=0.65"] if id=="cafe-quiet" else [])
         subprocess.run(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-y","-i",str(src),"-map","0:a:0","-vn",*audio_filter,"-c:a","libmp3lame","-b:a","96k" if fast_start or not row.get("group") else "128k","-ar","44100","-ac","2",str(dest)],timeout=180,check=True)
         actual=probe(dest)
+        if fast_start and (actual>duration+1.5 or duration-actual>12):
+            # A failed trim must not make an otherwise valid licensed track unavailable.
+            subprocess.run(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-y","-i",str(src),"-map","0:a:0","-vn","-c:a","libmp3lame","-b:a","96k","-ar","44100","-ac","2",str(dest)],timeout=180,check=True)
+            actual=probe(dest)
         if actual>duration+1.5 or duration-actual>(12 if fast_start else 1.5):raise ValueError("Duração alterada além do limite")
         dest.replace(target)
         return {**row,"file":target.name,"originalFile":row["file"],"sourceUrl":url,"duration":round(actual,2),"bytes":target.stat().st_size,"conversion":"MP3"}
