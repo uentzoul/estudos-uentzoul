@@ -19,17 +19,36 @@ test('group membership change excludes removed participant',async()=>{const g={s
 test('global unchanged',async()=>{const x={sender_id:a,room_id:'00000000-0000-4000-8000-000000000001',body:'public',kind:'text'};assert.deepEqual(await E.sealRow(client(a),a,x),x)});
 test('keys available after reload through authorized session',async()=>{const x=store(await E.sealRow(client(a),a,r));E.clearMedia();assert.equal((await E.openRow(b,x,client(b))).body,r.body)});
 
-// Activity ordering is shared by private and group chats.
-test('conversation ordering follows latest activity',async()=>{
+// Activity ordering is shared by private and group chats; the directory is search-only.
+test('conversation ordering follows latest activity and excludes unstarted contacts',async()=>{
  const {readFileSync}=await import('node:fs');const {runInNewContext}=await import('node:vm');
  const source=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const direct=source.match(/function dmConversations\(\)\{[\s\S]*?\n\}/)[0];
- const rows=source.match(/function dmWRows\(\)\{[\s\S]*?\n\}/)[0];
+ const start=source.indexOf('const dmWOpenedPeers=new Map();');
+ const end=source.indexOf('function dmWPreview',start);
+ assert.ok(start>=0&&end>start);
+ const rows=source.slice(start,end);
  const at=n=>new Date(n*1000).toISOString();
- const dm={owner:'me',people:[{user_id:'me'},{user_id:'alice'},{user_id:'bob'},{user_id:'zoe'}],messages:[{sender_id:'me',recipient_id:'alice',created_at:at(1)},{sender_id:'bob',recipient_id:'me',created_at:at(3)},{sender_id:'alice',recipient_id:'me',created_at:at(5)}],rooms:[{id:'group',kind:'group',name:'Grupo',created_at:at(2)}],roomMessages:[{room_id:'group',created_at:at(1),sender_id:'alice'},{room_id:'group',created_at:at(4),sender_id:'me'}]};
- const context={dm,dmW:{reads:[]},dmValid:()=>true,dmPrettyPerson:id=>({display_name:id})};
- assert.equal(runInNewContext(direct+'\n'+rows+'\ndmWRows().map(x=>x.id).join(",")',context),'alice,group,bob,zoe');
+ const dm={owner:'me',people:[{user_id:'me'},{user_id:'alice'},{user_id:'bob'},{user_id:'zoe'}],messages:[{sender_id:'me',recipient_id:'alice',created_at:at(1)},{sender_id:'bob',recipient_id:'me',created_at:at(3)},{sender_id:'alice',recipient_id:'me',created_at:at(5)}],rooms:[{id:'group',kind:'group',name:'Grupo',created_at:at(2)}],roomMessages:[{room_id:'group',created_at:at(1),sender_id:'alice'},{room_id:'group',created_at:at(4),sender_id:'me'}],search:''};
+ const saved=new Map(),localStorage={getItem:key=>saved.get(key)??null,setItem:(key,value)=>saved.set(key,value)};
+ const onlineUser={id:'me'};
+ const context={dm,dmW:{reads:[]},dmValid:id=>typeof id==='string'&&!!id,dmPrettyPerson:id=>({display_name:id}),onlineUser,localStorage,concursoHiddenIds:new Set(),window:{PSICO_COMMUNICATION:{denied:()=>false,blocked:()=>false}}};
+ const execute=code=>runInNewContext(direct+'\n'+rows+'\n'+code,{...context});
+ assert.equal(execute('dmWRows().map(x=>x.id).join(",")'),'alice,group,bob');
+ assert.equal(execute('dmWRows(true).map(x=>x.id).join(",")'),'alice,group,bob,zoe');
  dm.roomMessages.push({room_id:'group',created_at:at(6),sender_id:'bob'});
- assert.equal(runInNewContext(direct+'\n'+rows+'\ndmWRows().map(x=>x.id).join(",")',context),'group,alice,bob,zoe');
+ assert.equal(execute('dmWRows().map(x=>x.id).join(",")'),'group,alice,bob');
+ dm.messages=[];dm.rooms=[];dm.roomMessages=[];
+ assert.equal(execute('dmWRows().length'),0);
+ assert.equal(execute('dmWRows(true).length'),3);
+ dm.search='zoe';
+ assert.equal(execute('dmWRememberPeer("zoe");dmWRows().map(x=>x.id).join(",")'),'zoe');
+ assert.equal(dm.search,'');
+ assert.equal(execute('dmWRows().map(x=>x.id).join(",")'),'zoe','opened chat persists on reload');
+ dm.owner='other';onlineUser.id='other';
+ assert.equal(execute('dmWRows().length'),0,'opened chats are isolated per account');
  assert.ok(source.includes("return rows+'<div class=\"dm-contact pm-maintenance-contact"));
+ assert.ok(source.includes('dmWRows(Boolean(term)).filter'));
+ assert.ok(source.includes('dmWRememberPeer(id);dmW.reply'));
+ assert.ok(source.includes("if(type==='private'&&id)dmWRememberPeer(id);"));
 });
