@@ -1905,7 +1905,7 @@ test('Concentração oferece três faixas de jazz e três lo-fi com créditos, l
  assert.ok(source.includes('audio.loop=true'));
  assert.ok(source.includes('sounds.filter(item=>!item.group)'));
  assert.ok(source.includes("soundGroups.get(item.group||'Sons ambientes')"));
- assert.match(workspace,/concentracao\.html\?v=20261207-mobile-scroll-timer/);
+ assert.match(workspace,/concentracao\.html\?v=20261208-local-verified/);
 });
 
 test('Podcast mobile mantém player e transcrição, com opções secundárias recolhidas',()=>{
@@ -2094,9 +2094,10 @@ test('Temas Google têm manifesto separado e passam pela mesma verificação de 
 test('Concentração usa MP3 locais verificados e mantém fallback e pré-carregamento limitado',()=>{
  const source=read('concentracao.html'),manifest=JSON.parse(read('scripts/focus-audio-sources.json'));
  assert.equal(manifest.length,12);assert.equal(new Set(manifest.map(x=>x.id)).size,12);
- const jazz=manifest.find(x=>x.id==='jazz-brunch');assert.equal(jazz.title,'Jazz Brunch');assert.equal(jazz.license,'CC BY 3.0');
+ const jazz=manifest.find(x=>x.id==='jazz-brunch');assert.equal(jazz.title,'Jazz Brunch');assert.equal(jazz.license,'CC BY 4.0');
  assert.ok(source.includes(jazz.file));assert.ok(!source.includes('Night on the Docks - Piano'));
  const cafe=manifest.find(x=>x.id==='cafe-quiet');assert.equal(cafe.soundId,46310);assert.equal(cafe.license,'CC0');assert.ok(source.includes(cafe.file));assert.ok(source.includes(jazz.fallbackUrls[0]));
+ const verified=JSON.parse(read('assets/focus-audio/catalog.json')).items;for(const id of ['jazz-brunch','cafe-quiet']){const item=verified.find(x=>x.id===id);assert.ok(item&&item.duration>0&&item.bytes>1000);assert.equal(item.file,id+'.mp3');}assert.ok(source.includes("localSounds=new Set(['jazz-brunch','cafe-quiet'])"));
  assert.match(source,/if\(priority\)warmSound\(priority,true\)/);
  assert.match(read('scripts/build-focus-audio.py'),/silenceremove=start_periods=1/);
  assert.match(source,/assets\/focus-audio\/catalog\.json/);

@@ -20,7 +20,7 @@
       "license": "CC BY 3.0",
       "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Oceanwavescrushing.ogg",
       "originalFile": "Oceanwavescrushing.ogg",
-      "duration": 120.0,
+      "duration": 120,
       "bytes": 1440749,
       "conversion": "MP3"
     },
@@ -84,7 +84,7 @@
       "title": "Jazz Brunch",
       "file": "jazz-brunch.mp3",
       "author": "Kevin MacLeod",
-      "license": "CC BY 3.0",
+      "license": "CC BY 4.0",
       "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Jazz_Brunch_%28ISRC_USUAN1700074%29.mp3",
       "fallbackUrls": [
         "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Jazz%20Brunch.mp3"

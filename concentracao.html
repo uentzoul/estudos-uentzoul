@@ -129,7 +129,7 @@ const scenes=[
  {id:'plain',name:'Sem fotografia'}
 ];
 const sounds=[{id:'rain',name:'Chuva',file:'Sound of rain.ogg',author:'Effib',license:'CC BY-SA 3.0'},{id:'sea',name:'Ondas',file:'Oceanwavescrushing.ogg',author:'Luftrum',license:'CC BY 3.0'},{id:'fire',name:'Lareira',file:'Campfire sound ambience.ogg',author:'Glaneur de sons',license:'CC BY 3.0'},{id:'birds',name:'Pássaros',file:'Birdsong morning 01.ogg',author:'Martin Thurnherr',license:'CC BY-SA 4.0'},{id:'creek',name:'Riacho',file:'Forest lawn creek.ogg',author:'Dsw4',license:'Domínio público'},{id:'cafe-quiet',name:'Cafeteria tranquila',file:'0105coffeehouse.wav',author:'moxobna',license:'CC0',sourcePage:'https://freesound.org/people/moxobna/sounds/46310/'},
- {"id":"jazz-brunch","name":"Jazz · Café tranquilo","group":"Jazz","title":"Jazz Brunch","file":"Jazz Brunch (ISRC USUAN1700074).mp3","author":"Kevin MacLeod","license":"CC BY 3.0"},
+ {"id":"jazz-brunch","name":"Jazz · Café tranquilo","group":"Jazz","title":"Jazz Brunch","file":"Jazz Brunch (ISRC USUAN1700074).mp3","author":"Kevin MacLeod","license":"CC BY 4.0","sourcePage":"https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1700074"},
  {"id":"jazz-lounge","name":"Jazz · Lounge","group":"Jazz","title":"Backbay Lounge","file":"Backbay Lounge (ISRC USUAN1700068).mp3","author":"Kevin MacLeod","license":"CC BY 3.0"},
  {"id":"jazz-brazil","name":"Jazz · Samba suave","group":"Jazz","title":"Samba Isobel","file":"Samba Isobel (ISRC USUAN1700071).mp3","author":"Kevin MacLeod","license":"CC BY 3.0"},
  {"id":"lofi-rain","name":"Lo-fi · Janela embaçada","group":"Lo-fi","title":"Foggy Window","file":"Purrple Cat - Foggy Window.ogg","author":"Purrple Cat","license":"CC BY 4.0"},
@@ -161,7 +161,7 @@ pic.addEventListener('error',()=>{const item=scenes.find(x=>x.id===scene);if(ite
 for(const item of scenes)option($('sceneSelect'),item.id,item.name);
 $('sceneSelect').onchange=e=>{say('');choose(e.target.value)};
 const select=$('soundSelect'),toggle=$('soundToggle'),volume=$('soundVolume'),hint=$('soundHint');
-let selectedSound=null,playToken=0,wantsSound=false,loadTimer=null,localSounds=new Set(),soundManifestReady=false,remoteSounds=new Map();
+let selectedSound=null,playToken=0,wantsSound=false,loadTimer=null,localSounds=new Set(['jazz-brunch','cafe-quiet']),soundManifestReady=false,remoteSounds=new Map([['cafe-quiet','https://cdn.freesound.org/previews/46/46310_43834-hq.mp3']]);
 const localAudioPath=id=>'./assets/focus-audio/'+id+'.mp3?v='+(id==='jazz-brunch'||id==='cafe-quiet'?'3':'1');
 const limited=()=>navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||'');
 function soundUi(){const playing=!!selectedSound&&wantsSound;toggle.textContent=playing?'Ⅱ':'▶';toggle.setAttribute('aria-label',playing?'Pausar som ambiente':'Reproduzir som ambiente');toggle.title=toggle.getAttribute('aria-label');toggle.disabled=!selectedSound;volume.disabled=!selectedSound}
@@ -196,7 +196,7 @@ for(const item of sounds){
 function warmSound(item,full=false){const a=tracks.get(item.id);if(!a)return;if(full)a.preload='auto';if(!a.src)setSoundSource(a,item);else if(a!==selectedSound&&localSounds.has(item.id)&&!a.src.includes('/assets/focus-audio/'))setSoundSource(a,item);}
 let warmStarted=false;
 function warmAll(){if(warmStarted||!soundManifestReady||limited()||document.hidden)return;warmStarted=true;const priority=sounds.find(item=>item.id==='jazz-brunch');if(priority)warmSound(priority,true);const ordered=[...sounds.filter(item=>!item.group),...sounds.filter(item=>item.group&&item!==priority)];ordered.forEach((item,i)=>setTimeout(()=>{if(!document.hidden)warmSound(item)},(i+1)*230))}
-fetch('./assets/focus-audio/catalog.json?v=20261207-quiet-cafe',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(data=>{if(Array.isArray(data?.items)){localSounds=new Set(data.items.filter(x=>sounds.some(s=>s.id===x.id)&&x.file===x.id+'.mp3').map(x=>x.id));for(const x of data.items)if(x.id==='cafe-quiet'&&/^https:\/\/(?:cdn\.|www\.)?freesound\.org\/previews\//.test(x.sourceUrl||''))remoteSounds.set(x.id,x.sourceUrl)}}).catch(()=>{}).finally(()=>{soundManifestReady=true;warmAll()});
+fetch('./assets/focus-audio/catalog.json?v=20261208-local-verified',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(data=>{if(Array.isArray(data?.items)){localSounds=new Set([...localSounds,...data.items.filter(x=>sounds.some(s=>s.id===x.id)&&x.file===x.id+'.mp3').map(x=>x.id)]);for(const x of data.items)if(x.id==='cafe-quiet'&&/^https:\/\/(?:cdn\.|www\.)?freesound\.org\/previews\//.test(x.sourceUrl||''))remoteSounds.set(x.id,x.sourceUrl)}}).catch(()=>{}).finally(()=>{soundManifestReady=true;warmAll()});
 select.addEventListener('focus',warmAll);
 select.addEventListener('pointerenter',warmAll,{passive:true});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)warmAll()});
