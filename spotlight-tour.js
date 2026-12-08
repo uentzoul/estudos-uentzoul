@@ -181,20 +181,14 @@ function mainReady(){return !!q('#main #homeCourses .course-intro')}
 function insertEntry(){
  if(!mainReady())return;
  const intro=q('#main #homeCourses .course-intro');
- const mobile=innerWidth<=760;
  let entry=byId('pmTourEntry');
  if(!entry){
   entry=document.createElement('div');entry.id='pmTourEntry';entry.className='pm-tour-entry';
   entry.innerHTML='<button type="button" id="pmTourLaunch" class="pm-tour-launch" aria-label="Iniciar tutorial guiado do site"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v15H6.5A2.5 2.5 0 0 1 4 16.5zM4 16.5A2.5 2.5 0 0 1 6.5 14H20M8 8h8"/></svg><span>Tutorial</span></button>';
  }
  entry.classList.toggle('is-first-visit',isFirstVisit());
- // Mobile: Tutorial entre o resumo do semestre e a apresentação das disciplinas.
- // Desktop: permanece na linha da descrição da Biblioteca.
- if(mobile){
-  if(entry.parentNode!==intro.parentNode||entry.nextElementSibling!==intro){
-   intro.parentNode.insertBefore(entry,intro);
-  }
- }else if(entry.parentNode!==intro)intro.appendChild(entry);
+ // Keep the same reserved header row on every viewport.
+ if(entry.parentNode!==intro)intro.appendChild(entry);
 }
 function build(){
  if(shell)return;
