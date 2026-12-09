@@ -1919,7 +1919,8 @@ test('Concentração oferece três faixas de jazz e três lo-fi com créditos, l
   }
  }
  assert.ok(source.includes('audio.loop=true'));
- assert.ok(source.includes('sounds.filter(item=>!item.group)'));
+ assert.equal(sounds.filter(item=>!item.group).length,6);
+ assert.ok(source.includes('for(const item of sounds)'));
  assert.ok(source.includes("soundGroups.get(item.group||'Sons ambientes')"));
  assert.match(workspace,/concentracao\.html\?v=20261208-local-verified/);
 });
@@ -1938,7 +1939,7 @@ test('Podcast mobile mantém player e transcrição, com opções secundárias r
  assert.ok(css.includes('.pst-studio.pst-playing .pst-disc{animation-play-state:running}'));
  assert.ok(css.includes('.pst-studio .pst-cues{flex:1;min-height:0;max-height:none'));
  assert.ok(html.includes('podcast-studio.css?v=20261202-smooth-wave'));
- assert.match(html,/podcast-studio\.js\?v=20261203-motion09/);
+ assert.match(html,/podcast-studio\.js\?v=20261208-quality-v1/);
  assert.doesNotThrow(()=>new vm.Script(studio));
 });
 
@@ -2569,4 +2570,19 @@ test('Qualidade gráfica é adaptativa e independente das animações',()=>{
  assert.match(focus,/warmSound\(item,true\);void playSound\(\)/);
  const daily=read('daily-readings.js');assert.match(daily,/function refresh\(\)\{if\(document.hidden\)return/);
  const podcast=read('podcast-studio.js');assert.match(podcast,/new MutationObserver\(queueUpdate\)/);assert.doesNotThrow(()=>new vm.Script(podcast));
+});
+
+test('Busca de elementos Canva prioriza identificação visual e aceita contexto do modelo',()=>{
+ const source=read('meu-espaco.html');
+ const start=source.indexOf('function cvArtTerms('),end=source.indexOf('async function cvArtLoad(',start);
+ const {cvArtRank,cvArtName}=vm.runInNewContext(source.slice(start,end)+';({cvArtRank,cvArtName})',{ptNorm:s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')});
+ const art={title:'Ilustração 1',visualTitle:'Cérebro',tags:['brain','mente','sistema nervoso'],modelTitle:'Psicologia',category:'Ilustrações'};
+ const context={title:'Detalhe 1',modelTitle:'Cérebro e aprendizagem',category:'Ícones e detalhes'};
+ assert.equal(cvArtRank(art,'cerebro'),3);
+ assert.equal(cvArtRank(art,'brain'),3);
+ assert.equal(cvArtRank(art,'sistema nervoso'),3);
+ assert.equal(cvArtRank(context,'cérebro'),1);
+ assert.equal(cvArtRank(art,'flor'),0);
+ assert.equal(cvArtName(art),'Cérebro');
+ assert.equal(cvArtName(context),'Detalhe 1');
 });
