@@ -89,14 +89,44 @@ html[data-focus-motion="off"] :is(.photo,.spotify-side,.modes button,.controls b
 @keyframes focusTimerComplete{0%,100%{color:#fff;text-shadow:0 0 8px #000e,0 0 19px #000c}50%{color:#ff626d;text-shadow:0 0 9px #a90924,0 0 24px #ff334e88,0 2px 18px #000c}}
 html[data-focus-motion="on"] .clock.timer-complete{animation:focusTimerComplete .7s ease-in-out 5}
 @media(prefers-reduced-motion:reduce){.clock.timer-complete{animation:none!important}}
+
+/* Visual background picker: independent scroll and native modal focus management. */
+.bottom .dock .scene-trigger{display:flex;align-items:center;gap:10px;text-align:left;background-image:none;padding:6px 12px 6px 7px}
+.scene-trigger-preview{width:49px;height:31px;border-radius:6px;overflow:hidden;flex:none;background:linear-gradient(135deg,#363146,#171624);border:1px solid #ffffff18}
+.scene-trigger-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.scene-trigger-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scene-trigger svg{width:17px;height:17px;flex:none;color:var(--accent)}
+.scene-dialog{color:#f7f4ff;color-scheme:dark;width:min(900px,calc(100% - 36px));max-width:none;max-height:min(82vh,760px);max-height:min(82dvh,760px);margin:auto;padding:0;border:1px solid #51465f;border-radius:20px;background:#211e2c;box-shadow:0 24px 90px #0009;overflow:hidden}
+.scene-dialog[open]{display:flex;flex-direction:column}
+.scene-dialog::backdrop{background:#090812b8}
+.scene-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:22px 24px 18px;border-bottom:1px solid #ffffff17;flex:none}
+.scene-dialog-kicker{font-size:10px;font-weight:700;letter-spacing:.14em;color:#c6b7fc;text-transform:uppercase;margin:0 0 5px}
+.scene-dialog-head h2{font-size:22px;line-height:1.2;letter-spacing:-.5px;margin:0 0 5px;font-weight:650}
+.scene-dialog-head p:last-child{margin:0;color:#cfc6db;font-size:13px}
+.scene-dialog-close{width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:10px;flex:none;background:#ffffff09}
+.scene-dialog-close svg{width:18px;height:18px}
+.scene-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:18px 24px 24px;overflow-y:auto;overscroll-behavior:contain;min-height:0;scrollbar-color:#625573 #211e2c}
+.scene-card{display:flex;flex-direction:column;min-width:0;padding:0;text-align:left;border:1px solid #ffffff18;border-radius:12px;overflow:hidden;background:#2c2738;color:#f7f4ff}
+.scene-card:hover{border-color:#a99bc9;background:#383047}
+.scene-card[aria-pressed=true]{border-color:#c6b7fc;background:#39304b;box-shadow:inset 0 0 0 1px #c6b7fc}
+.scene-card-media{display:grid;place-items:center;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#50475f,#171624 85%);color:#d9d1e4}
+.scene-card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.scene-card-media img[hidden]{display:none}
+.scene-card-fallback{font-size:12px;text-align:center;padding:8px}
+.scene-card-name{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:43px;font-size:13px;font-weight:600;line-height:1.3}
+.scene-card-check{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:#c6b7fc;color:#211e2c;font-size:13px;visibility:hidden}
+.scene-card[aria-pressed=true] .scene-card-check{visibility:visible}
+.scene-dialog button:focus-visible{outline:2px solid #dccbff;outline-offset:-3px}
+@media(max-width:650px){.scene-dialog{width:calc(100% - 20px);max-height:86vh;max-height:86dvh;border-radius:16px}.scene-dialog-head{padding:17px 15px 13px}.scene-dialog-head h2{font-size:19px}.scene-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 13px 16px}.scene-card-name{padding:8px;font-size:12px}.scene-card-check{width:18px;height:18px}.scene-trigger{font-size:14px}}
 </style>
 </head><body>
 <main class="stage" id="stage"><img class="photo" id="photo" alt="" referrerpolicy="no-referrer"><div class="shade"></div>
 <header class="top"><div class="brand"><button class="back" id="back" aria-label="Voltar ao Meu Espaço">←</button><div><strong>Concentração</strong><small>PsicoTeca · Meu Espaço</small></div></div><div class="top-actions"><button id="quiet" type="button" aria-pressed="false" title="Modo imersivo em tela cheia">Modo imersivo</button></div></header>
 <section class="focus"><div class="timer"><div class="modes" role="group" aria-label="Tipo de sessão"><button data-mode="focus" aria-pressed="true">Foco</button><button data-mode="short" aria-pressed="false">Pausa curta</button><button data-mode="long" aria-pressed="false">Pausa longa</button></div><div class="clock" id="clock" role="timer" aria-label="Tempo restante">25:00</div><div class="timer-progress" aria-hidden="true"><span id="timerProgress"></span></div><p class="subtitle" id="subtitle">Um momento para estudar sem distrações.</p><div class="controls"><button class="round" id="reset" aria-label="Reiniciar sessão" title="Reiniciar">↺</button><button class="play" id="play">Começar</button></div><label class="duration">Duração <input id="minutes" type="number" min="1" max="180" value="25" aria-label="Duração em minutos"> min</label><p class="notice" id="notice" role="status"></p></div></section>
-<footer class="bottom"><div class="dock"><section class="group"><h2><label for="sceneSelect">Ambiente</label></h2><select id="sceneSelect" class="focus-select" aria-label="Escolher ambiente"></select><p class="group-hint">16 cenários reais · escolha o fundo que preferir.</p></section><section class="group"><h2><label for="soundSelect">Som ambiente</label></h2><div class="selector-row sound-row"><select id="soundSelect" class="focus-select" aria-label="Escolher som ambiente"></select><button class="sound-toggle" id="soundToggle" aria-label="Reproduzir som ambiente" title="Reproduzir som ambiente" disabled>▶</button><label class="volume-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><input id="soundVolume" type="range" min="0" max="100" value="35" aria-label="Volume do som ambiente"><output id="soundPercent">35%</output></label></div><p class="group-hint" id="soundHint" role="status">Escolha um som para começar a ouvir.</p></section></div><div class="foot"><span id="credit"></span><span id="soundCredit"></span></div></footer>
+<footer class="bottom"><div class="dock"><section class="group"><h2 id="sceneLabel">Ambiente</h2><button type="button" id="sceneSelect" class="focus-select scene-trigger" aria-label="Escolher ambiente" aria-haspopup="dialog" aria-controls="sceneDialog" aria-expanded="false"><span class="scene-trigger-preview" id="scenePreview" aria-hidden="true"></span><span class="scene-trigger-name" id="sceneName"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg></button><p class="group-hint">16 cenários reais · explore a galeria de fundos.</p></section><section class="group"><h2><label for="soundSelect">Som ambiente</label></h2><div class="selector-row sound-row"><select id="soundSelect" class="focus-select" aria-label="Escolher som ambiente"></select><button class="sound-toggle" id="soundToggle" aria-label="Reproduzir som ambiente" title="Reproduzir som ambiente" disabled>▶</button><label class="volume-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><input id="soundVolume" type="range" min="0" max="100" value="35" aria-label="Volume do som ambiente"><output id="soundPercent">35%</output></label></div><p class="group-hint" id="soundHint" role="status">Escolha um som para começar a ouvir.</p></section></div><div class="foot"><span id="credit"></span><span id="soundCredit"></span></div></footer>
 <button class="spotify-toggle" id="spotifyToggle" type="button" aria-label="Abrir Spotify" aria-controls="spotifySide" aria-expanded="false" title="Spotify"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
 <aside id="spotifySide" class="spotify-side" aria-label="Spotify" inert><header><div><strong><svg class="spotify-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M5 9c5-1.8 10.5-1 14 1.1M6 13c4-1.3 8.2-.7 11.5 1.1M7 16.6c3.1-.8 6.6-.4 9.1 1" stroke="#171a19" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>Spotify</strong><small>Música para seus estudos</small></div><button type="button" id="spotifyClose" aria-label="Recolher Spotify">›</button></header><div class="spotify-body"><div id="spAccount"></div><div id="spPlayer" hidden><h3>Reprodução</h3><div class="sp-now"><strong id="spTrack">Nenhuma música ativa</strong><small id="spArtist"></small><a id="spTrackLink" class="sp-link" target="_blank" rel="noopener noreferrer" hidden>Abrir música no Spotify</a><div class="sp-controls"><button type="button" data-sp-action="previous" aria-label="Anterior">⏮</button><button type="button" data-sp-action="toggle" id="spPlay" aria-label="Reproduzir">▶</button><button type="button" data-sp-action="next" aria-label="Próxima">⏭</button></div><label>Dispositivo<select id="spDevice" aria-label="Dispositivo de reprodução"><option value="">Dispositivo ativo</option></select></label><button type="button" data-sp-action="refresh" class="sp-more">Atualizar dispositivos e reprodução</button></div><h3>Minhas playlists</h3><div id="spPlaylists"></div><button type="button" id="spMore" class="sp-more" hidden>Carregar mais playlists</button></div><h3>Reproduzir por link</h3><p>Cole o link de uma playlist do Spotify para abrir o player oficial, mesmo sem vincular uma conta.</p><div class="sp-paste"><input id="spLink" placeholder="Link da playlist" aria-label="Link da playlist Spotify" type="url"><button type="button" id="spEmbed">Abrir</button></div><div id="spEmbedSlot"></div><a class="sp-link" href="https://open.spotify.com/collection/playlists" target="_blank" rel="noopener noreferrer">Abrir minhas playlists no Spotify ↗</a><p class="sp-status" id="spStatus" role="status" aria-live="polite"></p></div></aside>
+<dialog id="sceneDialog" class="scene-dialog" aria-labelledby="sceneDialogTitle" aria-describedby="sceneDialogDesc"><header class="scene-dialog-head"><div><p class="scene-dialog-kicker">Concentração · Ambiente</p><h2 id="sceneDialogTitle">Escolha seu plano de fundo</h2><p id="sceneDialogDesc">Encontre um cenário para a sua próxima sessão de estudos.</p></div><button type="button" id="sceneClose" class="scene-dialog-close" aria-label="Fechar galeria" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div id="sceneGrid" class="scene-grid"></div></dialog>
 </main><script>
 (()=>{'use strict';
 
@@ -157,13 +187,38 @@ function credit(el,prefix,item,change){el.replaceChildren();if(!item?.file)retur
 function option(select,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)}
 let imageFallback=false;
 function sceneWidth(item,w=window.innerWidth,h=window.innerHeight,dpr=window.devicePixelRatio||1){const [nativeW,nativeH]=item.resolution||[3840,2160];const needed=Math.max(w,h*nativeW/nativeH)*Math.min(dpr,1.5);const tier=needed<=960?960:needed<=1920?1920:3840;return Math.min(nativeW,tier);}
-function choose(id){const item=scenes.find(x=>x.id===id)||scenes[0];scene=item.id;imageFallback=false;pic.classList.remove('ready');pic.removeAttribute('src');pic.style.objectPosition=item.position||'center';$('sceneSelect').value=scene;
+function choose(id){const item=scenes.find(x=>x.id===id)||scenes[0];scene=item.id;imageFallback=false;pic.classList.remove('ready');pic.removeAttribute('src');pic.style.objectPosition=item.position||'center';syncScenePicker(item);
  if(item.file){pic.src=file(item.file,sceneWidth(item));credit($('credit'),'Foto: ',item,'recorte e sombreado')}else $('credit').textContent='Ambiente neutro PsicoTeca';
  try{localStorage.setItem('psico_focus_scene_v1',scene)}catch(_){}}
 pic.addEventListener('load',()=>{const item=scenes.find(x=>x.id===scene);if(item?.file&&!imageFallback&&pic.naturalWidth<Math.min(sceneWidth(item),1920)*.75){imageFallback=true;pic.src=file(item.file);return}pic.classList.add('ready');focusPulse(pic,[{opacity:.35},{opacity:1}],380)});
 pic.addEventListener('error',()=>{const item=scenes.find(x=>x.id===scene);if(item?.file&&!imageFallback){imageFallback=true;const size=sceneWidth(item);pic.src=file(item.file,size>=item.resolution?.[0]?undefined:Math.min(item.resolution?.[0]||3840,Math.max(1920,size)));return}pic.classList.remove('ready');if(item?.file)say('Fotografia indisponível; ambiente neutro ativo.')});
-for(const item of scenes)option($('sceneSelect'),item.id,item.name);
-$('sceneSelect').onchange=e=>{say('');choose(e.target.value)};
+const sceneDialog=$('sceneDialog'),sceneGrid=$('sceneGrid'),sceneTrigger=$('sceneSelect'),sceneCards=new Map();
+function sceneThumbnail(item,width){
+ const img=document.createElement('img');img.alt='';img.decoding='async';img.loading='lazy';img.referrerPolicy='no-referrer';img.style.objectPosition=item.position||'center';
+ img.addEventListener('error',()=>{img.hidden=true},{once:true});img.src=file(item.file,width);return img;
+}
+function syncScenePicker(item){
+ $('sceneName').textContent=item.name;sceneTrigger.setAttribute('aria-label','Escolher ambiente: '+item.name);
+ const preview=$('scenePreview');preview.replaceChildren();if(item.file)preview.append(sceneThumbnail(item,320));
+ for(const [id,button] of sceneCards)button.setAttribute('aria-pressed',String(id===item.id));
+}
+function buildSceneGallery(){
+ if(sceneCards.size)return;
+ for(const item of scenes){
+  const button=document.createElement('button');button.type='button';button.className='scene-card';button.setAttribute('aria-pressed',String(item.id===scene));
+  const media=document.createElement('span');media.className='scene-card-media';media.setAttribute('aria-hidden','true');
+  const fallback=document.createElement('span');fallback.className='scene-card-fallback';fallback.textContent=item.file?'Prévia indisponível':'Ambiente neutro';media.append(fallback);
+  if(item.file)media.append(sceneThumbnail(item,480));
+  const label=document.createElement('span');label.className='scene-card-name';const name=document.createElement('span');name.textContent=item.name;
+  const check=document.createElement('span');check.className='scene-card-check';check.textContent='✓';check.setAttribute('aria-hidden','true');label.append(name,check);button.append(media,label);
+  button.addEventListener('click',()=>{if(item.id!==scene){say('');choose(item.id)}sceneDialog.close()});
+  sceneCards.set(item.id,button);sceneGrid.append(button);
+ }
+}
+sceneTrigger.addEventListener('click',()=>{if(sceneDialog.open)return;buildSceneGallery();sceneDialog.showModal();sceneTrigger.setAttribute('aria-expanded','true');sceneGrid.scrollTop=0;if(focusMotion())focusPulse(sceneDialog,[{opacity:.5,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],160)});
+$('sceneClose').addEventListener('click',()=>sceneDialog.close());
+sceneDialog.addEventListener('click',e=>{if(e.target!==sceneDialog)return;const r=sceneDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sceneDialog.close()});
+sceneDialog.addEventListener('close',()=>{sceneTrigger.setAttribute('aria-expanded','false');sceneTrigger.focus({preventScroll:true})});
 const select=$('soundSelect'),toggle=$('soundToggle'),volume=$('soundVolume'),hint=$('soundHint');
 let selectedSound=null,playToken=0,wantsSound=false,loadTimer=null,localSounds=new Set(['jazz-brunch','cafe-quiet']),soundManifestReady=false,remoteSounds=new Map([['cafe-quiet','https://cdn.freesound.org/previews/46/46310_43834-hq.mp3']]);
 const localAudioPath=id=>'./assets/focus-audio/'+id+'.mp3?v='+(id==='jazz-brunch'||id==='cafe-quiet'?'3':'1');

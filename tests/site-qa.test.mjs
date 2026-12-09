@@ -1922,7 +1922,7 @@ test('Concentração oferece três faixas de jazz e três lo-fi com créditos, l
  assert.equal(sounds.filter(item=>!item.group).length,6);
  assert.ok(source.includes('for(const item of sounds)'));
  assert.ok(source.includes("soundGroups.get(item.group||'Sons ambientes')"));
- assert.match(workspace,/concentracao\.html\?v=20261208-local-verified/);
+ assert.match(workspace,/concentracao\.html\?v=20261209-scene-gallery/);
 });
 
 test('Podcast mobile mantém player e transcrição, com opções secundárias recolhidas',()=>{
@@ -2585,4 +2585,23 @@ test('Busca de elementos Canva prioriza identificação visual e aceita contexto
  assert.equal(cvArtRank(art,'flor'),0);
  assert.equal(cvArtName(art),'Cérebro');
  assert.equal(cvArtName(context),'Detalhe 1');
+});
+
+
+test('Concentração apresenta galeria de ambientes com miniaturas, seleção acessível e scroll próprio',()=>{
+ const source=read('concentracao.html');
+ assert.match(source,/<dialog id="sceneDialog"[^>]+aria-labelledby="sceneDialogTitle"/);
+ assert.match(source,/<button[^>]+id="sceneSelect"[^>]+aria-haspopup="dialog"/);
+ assert.doesNotMatch(source,/<select[^>]+id="sceneSelect"/);
+ assert.match(source,/sceneThumbnail\(item,480\)/);
+ assert.match(source,/img\.loading='lazy'/);
+ assert.match(source,/sceneDialog\.showModal\(\)/);
+ assert.match(source,/sceneDialog\.close\(\)/);
+ assert.match(source,/sceneTrigger\.focus\(\{preventScroll:true\}\)/);
+ assert.match(source,/button\.setAttribute\('aria-pressed',String\(id===item\.id\)\)/);
+ assert.match(source,/\.scene-grid\{[^}]+overflow-y:auto/);
+ assert.match(source,/\.scene-grid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+ assert.match(source,/pic\.src=file\(item\.file,sceneWidth\(item\)\)/);
+ assert.match(source,/localStorage\.setItem\('psico_focus_scene_v1',scene\)/);
+ assert.doesNotThrow(()=>new vm.Script(source.slice(source.indexOf('<script>')+8,source.lastIndexOf('</script>'))));
 });
