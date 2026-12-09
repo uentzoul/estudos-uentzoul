@@ -161,6 +161,32 @@ def deck_checks(page, f, mode, device, report):
     if mode == "canva" and device == "desktop":
         click(f, '[data-do="add-slide"]')
         f.locator("#slide .objtext").first.fill("Memória e aprendizagem")
+        # Switch within the debounce window, retaining existing thumbnails and edits.
+        navigation = f.evaluate("""() => {
+          const rail=document.getElementById('rail');
+          const first=rail.querySelector('[data-slide="0"]');
+          const second=rail.querySelector('[data-slide="1"]');
+          const gap=rail.querySelector('.cv-rail-gap');
+          const field=document.querySelector('#slide .objtext');
+          field.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertText'}));
+          first.click();
+          const firstText=document.querySelector('#slide .objtext').textContent;
+          const selected=first.getAttribute('aria-current')==='true' &&
+            second.getAttribute('aria-current')==='false';
+          const preview=second.querySelector('.deck-mini').textContent;
+          second.click();
+          return {retained:first===rail.querySelector('[data-slide="0"]') &&
+            second===rail.querySelector('[data-slide="1"]') &&
+            gap===rail.querySelector('.cv-rail-gap'), selected, firstText, preview,
+            secondText:document.querySelector('#slide .objtext').textContent,
+            current:second.getAttribute('aria-current')};
+        }""")
+        assert navigation["retained"] and navigation["selected"], navigation
+        assert navigation["firstText"] == "Psicologia", navigation
+        assert "Memória e aprendizagem" in navigation["preview"], navigation
+        assert navigation["secondText"] == "Memória e aprendizagem", navigation
+        assert navigation["current"] == "true", navigation
+        report.append("navegação reaproveita miniaturas e preserva alterações pendentes")
         click(f, '[data-rh="open"]')
         shown(f, "#psRehearsal")
         f.locator('input[name="rhMode"][value="manual"]').check()
