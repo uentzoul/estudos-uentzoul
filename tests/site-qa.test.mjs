@@ -1379,7 +1379,7 @@ test('Banner inicial exibe PsicoTeca e a marca canônica em todos os semestres',
  assert.match(html,/\.slogan-logo>svg\{[^}]*width:100%;height:100%/);
 });
 
-test('Início usa períodos originais, sem juntar aulas consecutivas, e abre capítulo verificado',()=>{
+test('Início usa a grade real da turma, preserva os horários e abre capítulo verificado',()=>{
  const calc=html.match(/function homeClassTimeline\(lessons,periods\)\{[\s\S]*?\n\}/);
  assert.ok(calc);
  const ctx={};vm.createContext(ctx);
@@ -1394,7 +1394,21 @@ test('Início usa períodos originais, sem juntar aulas consecutivas, e abre cap
  const dailyCtx={semester:'2026/1',homeRenderedDate:'old',homeLocalDate:()=> '2026-12-01',esc:x=>String(x),agendaAvailable:()=>false};
  vm.createContext(dailyCtx);
  const planSource=html.slice(html.indexOf('const HOME_PREVIEW_ROTATIONS='),html.indexOf("let homeRenderedDate='';"));
- vm.runInContext(planSource+daily[0]+';this.daily=renderHomeToday',dailyCtx);
+ const groupSource=html.slice(html.indexOf('const CLASS_GROUPS_2027_1='),html.indexOf('function classGroupPicker()'));
+ Object.assign(dailyCtx,{homeClassTimeline:ctx.calc,CLASS_PERIODS_2026_2:[{start:'14:00',end:'15:30'},{start:'15:45',end:'17:15'},{start:'17:30',end:'19:00'}],DB:{subjects:{}},HOME_SHORT_SUBJECT:{},color:()=> '#123456'});
+ vm.runInContext(groupSource+planSource+daily[0]+';this.daily=renderHomeToday;this.blocks=classBlocks2027',dailyCtx);
+ const grid=day=>JSON.parse(JSON.stringify(dailyCtx.blocks(day)));
+ assert.deepEqual(grid(1),[{subject:'grupos2',first:0,span:2},{subject:'psiquismo',first:2,span:1}]);
+ assert.deepEqual(grid(2),[{subject:'observacao',first:1,span:1},{subject:'psicopatologia',first:2,span:1}]);
+ assert.deepEqual(grid(3),[{subject:'inteligencia',first:0,span:2},{subject:'psiquismo',first:2,span:1}]);
+ assert.deepEqual(grid(4),[{subject:'etica',first:0,span:1},{subject:'psicopatologia',first:1,span:1}]);
+ assert.deepEqual(grid(5),[]);
+ vm.runInContext("selectedClassGroup='347'",dailyCtx);
+ assert.deepEqual(grid(1),[{subject:'psicopatologia',first:1,span:1},{subject:'etica',first:2,span:1}]);
+ assert.deepEqual(grid(2),[{subject:'inteligencia',first:0,span:1},{subject:'grupos2',first:1,span:2}]);
+ assert.deepEqual(grid(3),[{subject:'psiquismo',first:0,span:2}]);
+ assert.deepEqual(grid(4),[{subject:'inteligencia',first:0,span:1},{subject:'observacao',first:1,span:1},{subject:'psicopatologia',first:2,span:1}]);
+ vm.runInContext("selectedClassGroup='357'",dailyCtx);
  for(const semester of ['2026/1','2026/2']){
   dailyCtx.semester=semester;dailyCtx.homeRenderedDate='old';
   assert.equal(dailyCtx.daily(),'');assert.equal(dailyCtx.homeRenderedDate,'');
@@ -1405,22 +1419,25 @@ test('Início usa períodos originais, sem juntar aulas consecutivas, e abre cap
  assert.match(third,/class="home-day-panel home-reading"/);
  assert.equal(dailyCtx.homeRenderedDate,'2026-12-01');
  assert.match(third,/data-home-preview="false"/);
- assert.doesNotMatch(third,/Simulação administrativa|Neurose: leituras psicanalíticas|home-class-block/);
+ assert.doesNotMatch(third,/Simulação administrativa|Neurose: leituras psicanalíticas/);
+ assert.equal((third.match(/class="home-class-block"/g)||[]).length,2);
+ assert.match(third,/Turma 357/);assert.match(third,/15:45–17:15/);
  Object.assign(dailyCtx,{HOME_READING_CHAPTERS:{demo:{book:'macedo-neurose',title:'Neurose: leituras psicanalíticas',author:'Mônica Medeiros Kother Macedo (org.)',chapter:'2. Metapsicologia: diretrizes cartográficas à complexidade psíquica',readingLabel:'Capítulos 2 e 3',description:'Metapsicologia · De qual sexualidade falamos?'}},window:{uentzoulAdminConfig:{isAdmin:()=>true},PSICO_BOOK_LIBRARY:{previewCover:()=>'<span class="psb-cover-frame"></span>'}},homeClassTimeline:ctx.calc,CLASS_PERIODS_2026_2:[{start:'14:00',end:'15:30'},{start:'15:45',end:'17:15'},{start:'17:30',end:'19:00'}],DB:{subjects:{etica:{name:'Ética e Legislação em Psicologia'},grupos2:{name:'Psicologia dos Grupos II'},psicopatologia:{name:'Concepções em Psicopatologia'}}},HOME_SHORT_SUBJECT:{},color:()=> '#123456'});
  const preview=dailyCtx.daily();
  assert.match(preview,/data-home-preview="true"/);
- assert.equal((preview.match(/class="home-class-block"/g)||[]).length,3);
+ assert.equal((preview.match(/class="home-class-block"/g)||[]).length,2);
  assert.match(preview,/Neurose: leituras psicanalíticas/);
  assert.match(preview,/Capítulos 2 e 3/);
  assert.match(preview,/home-reading-mini psb-book/);
  assert.match(preview,/data-action="home-reading:demo"/);
  assert.match(preview,/Simulação administrativa/);
  dailyCtx.window.uentzoulAdminConfig.isAdmin=()=>false;
- assert.doesNotMatch(dailyCtx.daily(),/Simulação administrativa|Neurose: leituras psicanalíticas|home-class-block/);
+ assert.doesNotMatch(dailyCtx.daily(),/Simulação administrativa|Neurose: leituras psicanalíticas/);
+ assert.equal((dailyCtx.daily().match(/class="home-class-block"/g)||[]).length,2);
  dailyCtx.window.uentzoulAIAuth={user:()=>({id:'b3bbd131-5c97-46bd-b711-c1cff3348bfb'})};
  const gustavoPreview=dailyCtx.daily();
  assert.match(gustavoPreview,/data-home-preview="true" data-home-admin="false"/);
- assert.equal((gustavoPreview.match(/class="home-class-block"/g)||[]).length,3);
+ assert.equal((gustavoPreview.match(/class="home-class-block"/g)||[]).length,2);
  assert.doesNotMatch(gustavoPreview,/data-action="home-reading-manage"/);
  dailyCtx.homeLocalDate=()=> '2027-01-01';
  assert.match(dailyCtx.daily(),/data-home-preview="false"/);
@@ -2272,7 +2289,10 @@ test('Múltiplas leituras mantêm uma linha visível e listam todas em janela su
  const fn=html.match(/function renderHomeToday\(\)\{[\s\S]*?\n\}/)[0];
  const rows=[{key:'scheduled-a',title:'Livro A',chapter:'Capítulo A',official:true},{key:'scheduled-b',title:'Livro B',chapter:'Capítulo B',official:true}];
  const ctx={semester:'2027/1',homeRenderedDate:'',homeLocalDate:()=> '2027-03-01',esc:String,agendaAvailable:()=>false,HOME_READING_CHAPTERS:{},window:{PSICO_DAILY_READINGS:{items:()=>rows},uentzoulAdminConfig:{isAdmin:()=>false}}};
- vm.runInNewContext(fn+';this.daily=renderHomeToday',ctx);
+ const groupSource=html.slice(html.indexOf('const CLASS_GROUPS_2027_1='),html.indexOf('function classGroupPicker()'));
+ const calc=html.match(/function homeClassTimeline\(lessons,periods\)\{[\s\S]*?\n\}/)[0];
+ Object.assign(ctx,{CLASS_PERIODS_2026_2:[{start:'14:00',end:'15:30'},{start:'15:45',end:'17:15'},{start:'17:30',end:'19:00'}],DB:{subjects:{}},HOME_SHORT_SUBJECT:{},color:()=> '#123456'});
+ vm.runInNewContext(groupSource+calc+fn+';this.daily=renderHomeToday',ctx);
  const multi=ctx.daily(),split=multi.indexOf('id="homeReadingPopover"');
  assert.match(multi,/data-home-schedule-ready="true" data-home-reading-ready="true"/);
  ctx.window.PSICO_HOME_AUTH_PENDING=true;
