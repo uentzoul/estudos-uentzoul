@@ -1906,6 +1906,9 @@ html[data-theme="dark"] #nav .nav-upcoming:focus-visible{background:#322b47;colo
 .schedule-day-heading small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
 .schedule-today{display:inline-block;background:#ede8ff;color:#6245a9;font-size:10px;font-weight:800;border-radius:999px;padding:5px 7px;white-space:nowrap}
 .schedule-day-content{display:grid;flex:1;gap:8px;padding:10px}
+.schedule-class-picker{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:750;color:var(--muted)}
+.schedule-class-picker select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 28px 9px 12px;cursor:pointer;max-width:100%}
+.schedule-class-picker select:focus-visible{outline:2px solid #9588d6;outline-offset:2px}
 /* Todos os quatro dias têm três trilhos com alturas equivalentes. Aulas duplas ocupam dois trilhos. */
 .schedule-day-content.is-period-grid{grid-template-rows:repeat(3,minmax(105px,1fr));min-height:355px}
 .schedule-lesson.is-extended{align-items:center;min-height:0}
@@ -4047,13 +4050,14 @@ function renderHomeToday(){
  const preview=date<'2027-01-01'&&homePreviewAllowed();
  const known=semester==='2026/2';
  const plan=preview&&date>='2026-12-05'?homePreviewPlan(date):null;
- const timeline=preview?homeClassTimeline(plan?plan.subjects.map(subject=>({subject})): [{subject:'etica'},{subject:'grupos2'},{subject:'psicopatologia'}],plan?plan.slots.map(i=>CLASS_PERIODS_2026_2[i]):CLASS_PERIODS_2026_2):known?homeClassTimeline(CLASS_WEEK_2026_2[weekday]||[],CLASS_PERIODS_2026_2):null;
+ const officialBlocks=classBlocks2027(weekday);
+ const timeline=homeClassTimeline(officialBlocks,officialBlocks.map(b=>({start:CLASS_PERIODS_2026_2[b.first].start,end:CLASS_PERIODS_2026_2[b.first+b.span-1].end})));
  const pos=n=>((n-timeline.start)/(timeline.end-timeline.start)*100).toFixed(5)+'%';
  const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
  const schedule=timeline?'<div class="home-time-plot" style="--hours:'+((timeline.end-timeline.start)/60)+'">'+timeline.ticks.map((t,i)=>'<div class="home-time-tick'+(i===0?' is-first':'')+(i===timeline.ticks.length-1?' is-last':'')+'" style="--pos:'+pos(t)+'"><time>'+clock(t)+'</time></div>').join('')+timeline.blocks.map(b=>{
   const name=DB.subjects[b.subject]?.name||b.subject;
-  return '<button type="button" class="home-class-block" style="--start:'+pos(b.start)+';--duration:'+((b.end-b.start)/(timeline.end-timeline.start)*100).toFixed(5)+'%;--class-color:'+esc(color(b.subject))+'" data-action="subject:'+esc(b.subject)+'" aria-label="'+esc(name+', '+b.startLabel+' às '+b.endLabel)+'" title="'+esc(name)+'"><strong>'+esc((preview?{etica:'Ética e Legislação',grupos2:'Psicologia dos Grupos II',psicopatologia:'Psicopatologia'}[b.subject]:null)||HOME_SHORT_SUBJECT[b.subject]||name)+'</strong><time>'+esc(b.startLabel)+'–'+esc(b.endLabel)+'</time></button>';
- }).join('')+'</div>':'<p class="home-day-empty">'+(known?'Nenhuma aula na grade semanal para este dia.':'Ainda não há horários cadastrados para este semestre.')+'</p>';
+  return '<button type="button" class="home-class-block" style="--start:'+pos(b.start)+';--duration:'+((b.end-b.start)/(timeline.end-timeline.start)*100).toFixed(5)+'%;--class-color:'+esc(color(b.subject))+'" data-action="subject:'+esc(b.subject)+'" aria-label="'+esc(name+', '+b.startLabel+' às '+b.endLabel)+'" title="'+esc(name)+'"><strong>'+esc(({etica:'Ética e Legislação',grupos2:'Psicologia dos Grupos II',psicopatologia:'Psicopatologia',inteligencia:'Avaliação Psicológica',psiquismo:'Psiquismo e Subjetividade',observacao:'Observação e Entrevista'}[b.subject])||HOME_SHORT_SUBJECT[b.subject]||name)+'</strong><time>'+esc(b.startLabel)+'–'+esc(b.endLabel)+'</time></button>';
+ }).join('')+'</div>':'<p class="home-day-empty">'+'Nenhuma aula cadastrada para a turma '+selectedClassGroup+' neste dia.'+'</p>';
  const dailyAPI=typeof window!=='undefined'?window.PSICO_DAILY_READINGS:null;
  const admin=typeof window!=='undefined'&&window.uentzoulAdminConfig?.isAdmin?.()===true;
  const scheduled=dailyAPI?.items(date)||[];
@@ -4073,7 +4077,7 @@ function renderHomeToday(){
  });
  const multi=readingRows.length>1;
  const readingContent=readingRows.length?'<div class="home-reading-primary'+(multi?' has-more':'')+'">'+readingRows[0]+'</div>'+(multi?'<button id="homeReadingMore" class="home-reading-more" type="button" aria-expanded="false" aria-controls="homeReadingPopover" data-home-reading-toggle><span>'+(readingRows.length===2?'Mais 1 leitura para hoje':'Mais '+(readingRows.length-1)+' leituras para hoje')+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div id="homeReadingPopover" popover="manual" role="region" aria-labelledby="homeReadingPopoverHeading" data-open="false"><div class="home-reading-pop-head"><strong id="homeReadingPopoverHeading">Leituras de hoje · '+readingRows.length+'</strong><button type="button" data-home-reading-close aria-label="Fechar leituras">×</button></div>'+readingRows.join('')+'</div>':''):'<p class="home-day-empty">Os livros continuam disponíveis na Biblioteca.</p>';
- return '<div class="home-daily" data-home-schedule-ready="'+scheduleReady+'" data-home-reading-ready="'+readingReady+'" data-home-preview="'+(preview?'true':'false')+'" data-home-admin="'+String(admin)+'" data-reading-date="'+esc(date)+'"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading"><div class="home-day-head"><div><h2 id="homeDayHeading">Aulas</h2><p>'+esc(dateLabel)+(preview?' · Simulação administrativa (horários fictícios)':' · Horário habitual da grade')+'</p></div>'+(agendaAvailable()?'<button class="home-section-link" type="button" data-action="agenda-tab:horarios"><span class="home-link-label">Horários da semana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>':'')+'</div><div class="home-day-body home-schedule-body">'+schedule+'</div></section>'+
+ return '<div class="home-daily" data-home-schedule-ready="'+scheduleReady+'" data-home-reading-ready="'+readingReady+'" data-home-preview="'+(preview?'true':'false')+'" data-home-admin="'+String(admin)+'" data-reading-date="'+esc(date)+'"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading"><div class="home-day-head"><div><h2 id="homeDayHeading">Aulas</h2><p>'+esc(dateLabel)+(' · Turma '+selectedClassGroup+' · Horário da grade')+'</p></div>'+(agendaAvailable()?'<button class="home-section-link" type="button" data-action="agenda-tab:horarios"><span class="home-link-label">Horários da semana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>':'')+'</div><div class="home-day-body home-schedule-body">'+schedule+'</div></section>'+
  '<section class="home-day-panel home-reading" aria-labelledby="homeReadingHeading"><div class="home-day-head"><div><h2 id="homeReadingHeading">Leitura do dia</h2><p>'+ (scheduled.length?scheduled.length+(scheduled.length===1?' leitura programada':' leituras programadas')+(preview?' · inclui prévia administrativa':''):preview?'Simulação administrativa · leituras fictícias':readings.some(r=>r.official)?'Referência do cronograma':readings.length?'Sugestão de revisão · sem leitura indicada hoje':'Nenhuma leitura indicada para este dia')+'</p></div><div class="home-reading-actions">'+addReading+'<button class="home-section-link" type="button" data-action="page:books"><span class="home-link-label">Biblioteca</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div></div>'+ '<div class="home-day-body home-reading-body">'+readingContent+(multi?'':'</div>')+'</section></div>';
 }
 function homeReadingPopoverPosition(){
@@ -4785,14 +4789,52 @@ const CLASS_WEEK_2026_2={
  4:[{subject:'avaliacao'},{subject:'tcc'},{subject:'social'}],
  5:[]
 };
+// Grade 2027/1 transcrita dos horários das turmas 357 e 347.
+const CLASS_GROUPS_2027_1={
+ '357':{room:'305',week:{
+  1:['grupos2','grupos2','psiquismo'],
+  2:[null,'observacao','psicopatologia'],
+  3:['inteligencia','inteligencia','psiquismo'],
+  4:['etica','psicopatologia',null]
+ }},
+ '347':{room:'303',week:{
+  1:[null,'psicopatologia','etica'],
+  2:['inteligencia','grupos2','grupos2'],
+  3:['psiquismo','psiquismo',null],
+  4:['inteligencia','observacao','psicopatologia']
+ }}
+};
+const CLASS_GROUP_PREF='psicoteca_class_group_2027_1';
+let selectedClassGroup='357';
+try{const saved=localStorage.getItem(CLASS_GROUP_PREF);if(Object.hasOwn(CLASS_GROUPS_2027_1,saved))selectedClassGroup=saved;}catch(e){}
+function classGroup2027(){return CLASS_GROUPS_2027_1[selectedClassGroup];}
+function classBlocks2027(day){
+ const slots=classGroup2027().week[day]||[];
+ return slots.reduce((out,subject,index)=>{
+  if(!subject)return out;
+  const prev=out[out.length-1];
+  if(prev&&prev.subject===subject&&prev.first+prev.span===index){prev.span++;return out;}
+  out.push({subject,first:index,span:1});return out;
+ },[]);
+}
+function classGroupPicker(){
+ return '<label class="schedule-class-picker">Turma <select data-class-group aria-label="Selecionar turma">'+Object.keys(CLASS_GROUPS_2027_1).sort((a,b)=>Number(a)-Number(b)).map(id=>'<option value="'+id+'"'+(selectedClassGroup===id?' selected':'')+'>Turma '+id+'</option>').join('')+'</select></label>';
+}
+document.addEventListener('change',e=>{
+ const target=e.target;
+ if(!target.matches?.('[data-class-group]')||semester!=='2027/1'||!Object.hasOwn(CLASS_GROUPS_2027_1,target.value))return;
+ selectedClassGroup=target.value;
+ try{localStorage.setItem(CLASS_GROUP_PREF,selectedClassGroup);}catch(e){}
+ if(current.page==='calendar'||current.page==='home')render();
+});
 function renderClassSchedule(embedded=false){
- if(semester==='2027/1')return '<section class="section"><div class="subject-hub-empty" role="status">Ainda não há horários de aula definidos.</div></section>';
+ const third=semester==='2027/1';
  const weekdayName=new Date().toLocaleDateString('en-US',{weekday:'long',timeZone:'America/Sao_Paulo'});
  const weekdayNumber={Sunday:0,Monday:1,Tuesday:2,Wednesday:3,Thursday:4,Friday:5,Saturday:6}[weekdayName];
- const available=semester==='2026/2';
- const days=(available?CLASS_WEEK_DAYS.filter(day=>(CLASS_WEEK_2026_2[day.day]||[]).length):[]).map(day=>{
-  const lessons=(available?CLASS_WEEK_2026_2[day.day]:[])||[];
-  const blocks=lessons.reduce((out,item,index)=>{
+ const available=third||semester==='2026/2';
+ const days=(available?CLASS_WEEK_DAYS.filter(day=>third?classBlocks2027(day.day).length:(CLASS_WEEK_2026_2[day.day]||[]).length):[]).map(day=>{
+  const lessons=third?(classGroup2027().week[day.day]||[]):((available?CLASS_WEEK_2026_2[day.day]:[])||[]);
+  const blocks=third?classBlocks2027(day.day):lessons.reduce((out,item,index)=>{
    const prev=out[out.length-1];
    if(prev&&prev.subject===item.subject&&prev.first+prev.span===index){prev.span++;return out;}
    out.push({subject:item.subject,first:index,span:1});
@@ -4807,7 +4849,7 @@ function renderClassSchedule(embedded=false){
     const start=CLASS_PERIODS_2026_2[item.first]?.start;
     const end=CLASS_PERIODS_2026_2[item.first+item.span-1]?.end;
     const hasTime=!!(start&&end);
-    return '<div class="schedule-lesson'+(item.span>1?' is-extended':'')+'" style="--class-color:'+esc(color(item.subject))+';grid-row:span '+item.span+'">'+
+    return '<div class="schedule-lesson'+(item.span>1?' is-extended':'')+'" style="--class-color:'+esc(color(item.subject))+';grid-row:'+(third?(item.first+1)+' / span '+item.span:'span '+item.span)+'">'+
      '<div class="schedule-lesson-text"><strong>'+esc(name)+'</strong>'+
      (hasTime?'<time>'+esc(start)+' às '+esc(end)+'</time>':
        '<span class="schedule-unconfirmed">Horário a confirmar</span>')+'</div>'+
@@ -4815,9 +4857,9 @@ function renderClassSchedule(embedded=false){
    }).join(''):'<p class="schedule-empty">Nenhuma aula cadastrada neste dia.</p>')+'</div></article>';
  }).join('');
  return '<section class="schedule-page">'+(embedded?'':head('ROTINA SEMANAL','Horários de aula','Disciplinas distribuídas por dia da semana · '+semester)) +
- '<div class="schedule-toolbar"><span class="schedule-legend">Horários no formato 24 horas · Brasília</span></div>'+
+ '<div class="schedule-toolbar"><span class="schedule-legend">Horários no formato 24 horas · Brasília'+(third?' · Prédio 11A · Sala '+classGroup2027().room:'')+'</span>'+(third?classGroupPicker():'')+'</div>'+
  '<div class="schedule-week">'+days+'</div>'+
- (available?'<p class="schedule-note">Horários organizados conforme a sequência de disciplinas cadastradas para 2026/2.</p>':
+ (third?'<p class="schedule-note">Grade semanal da turma '+selectedClassGroup+' · 2027/1. Disciplinas sem horário informado não são exibidas.</p>':available?'<p class="schedule-note">Horários organizados conforme a sequência de disciplinas cadastradas para 2026/2.</p>':
  '<p class="schedule-note">A grade de 2027/1 será preenchida quando forem definidos os horários do novo semestre.</p>')+
  '</section>';
 }
