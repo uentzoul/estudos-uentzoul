@@ -1421,7 +1421,22 @@ test('Início usa a grade real da turma, preserva os horários e abre capítulo 
  assert.match(third,/data-home-preview="false"/);
  assert.doesNotMatch(third,/Simulação administrativa|Neurose: leituras psicanalíticas/);
  assert.equal((third.match(/class="home-class-block"/g)||[]).length,2);
- assert.match(third,/Turma 357/);assert.match(third,/15:45–17:15/);
+ assert.match(third,/Turma 357/);assert.match(third,/14:00–17:15/);
+ assert.match(third,/segunda-feira, 1 de março/);
+ assert.match(third,/Próximas aulas/);
+ const nextDate=day=>vm.runInContext('homeClassDate2027('+JSON.stringify(day)+').date',dailyCtx);
+ assert.equal(nextDate('2026-12-10'),'2027-03-01');
+ assert.equal(nextDate('2027-02-28'),'2027-03-01');
+ assert.equal(nextDate('2027-03-01'),'2027-03-01');
+ assert.equal(nextDate('2027-03-02'),'2027-03-02');
+ assert.equal(nextDate('2027-03-05'),'2027-03-08');
+ assert.equal(nextDate('2027-03-06'),'2027-03-08');
+ vm.runInContext("HOME_CLASS_EXCLUDED_2027.add('2027-03-08')",dailyCtx);
+ assert.equal(nextDate('2027-03-05'),'2027-03-09');
+ vm.runInContext("HOME_CLASS_EXCLUDED_2027.clear();selectedClassGroup='347'",dailyCtx);
+ assert.match(dailyCtx.daily(),/15:45–17:15/);
+ assert.match(dailyCtx.daily(),/Turma 347/);
+ vm.runInContext("selectedClassGroup='357'",dailyCtx);
  Object.assign(dailyCtx,{HOME_READING_CHAPTERS:{demo:{book:'macedo-neurose',title:'Neurose: leituras psicanalíticas',author:'Mônica Medeiros Kother Macedo (org.)',chapter:'2. Metapsicologia: diretrizes cartográficas à complexidade psíquica',readingLabel:'Capítulos 2 e 3',description:'Metapsicologia · De qual sexualidade falamos?'}},window:{uentzoulAdminConfig:{isAdmin:()=>true},PSICO_BOOK_LIBRARY:{previewCover:()=>'<span class="psb-cover-frame"></span>'}},homeClassTimeline:ctx.calc,CLASS_PERIODS_2026_2:[{start:'14:00',end:'15:30'},{start:'15:45',end:'17:15'},{start:'17:30',end:'19:00'}],DB:{subjects:{etica:{name:'Ética e Legislação em Psicologia'},grupos2:{name:'Psicologia dos Grupos II'},psicopatologia:{name:'Concepções em Psicopatologia'}}},HOME_SHORT_SUBJECT:{},color:()=> '#123456'});
  const preview=dailyCtx.daily();
  assert.match(preview,/data-home-preview="true"/);
@@ -1449,7 +1464,9 @@ test('Início usa a grade real da turma, preserva os horários e abre capítulo 
  assert.match(dailyCtx.daily(),/data-home-preview="true"/);
  dailyCtx.homeLocalDate=()=> '2027-01-01';
  assert.match(dailyCtx.daily(),/data-home-preview="false"/);
- assert.doesNotMatch(dailyCtx.daily(),/Simulação administrativa|Neurose: leituras psicanalíticas|home-class-block/);
+ assert.doesNotMatch(dailyCtx.daily(),/Simulação administrativa|Neurose: leituras psicanalíticas/);
+ assert.match(dailyCtx.daily(),/segunda-feira, 1 de março/);
+ assert.equal((dailyCtx.daily().match(/class="home-class-block"/g)||[]).length,2);
  dailyCtx.homeLocalDate=()=> '2027-01-02';
  assert.match(dailyCtx.daily(),/data-home-preview="false"/);
  for(const semester of ['2026/1','2026/2']){dailyCtx.semester=semester;assert.equal(dailyCtx.daily(),'');}

@@ -4045,19 +4045,20 @@ function renderHomeToday(){
  if(semester!=='2027/1'){homeRenderedDate='';return '';}
  const date=homeLocalDate();homeRenderedDate=date;
  const weekday=new Date(date+'T12:00:00-03:00').getUTCDay();
- const dateLabel=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Sao_Paulo'}).format(new Date(date+'T12:00:00-03:00'));
+ const classDay=homeClassDate2027(date);
+ const dateLabel=classDay?new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Sao_Paulo'}).format(new Date(classDay.date+'T12:00:00-03:00')):'';
  // Prévia temporária: administradores confirmados e conta individual de demonstração; sem gravar na agenda.
  const preview=date<'2027-01-01'&&homePreviewAllowed();
  const known=semester==='2026/2';
  const plan=preview&&date>='2026-12-05'?homePreviewPlan(date):null;
- const officialBlocks=classBlocks2027(weekday);
+ const officialBlocks=classDay?.blocks||[];
  const timeline=homeClassTimeline(officialBlocks,officialBlocks.map(b=>({start:CLASS_PERIODS_2026_2[b.first].start,end:CLASS_PERIODS_2026_2[b.first+b.span-1].end})));
  const pos=n=>((n-timeline.start)/(timeline.end-timeline.start)*100).toFixed(5)+'%';
  const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
  const schedule=timeline?'<div class="home-time-plot" style="--hours:'+((timeline.end-timeline.start)/60)+'">'+timeline.ticks.map((t,i)=>'<div class="home-time-tick'+(i===0?' is-first':'')+(i===timeline.ticks.length-1?' is-last':'')+'" style="--pos:'+pos(t)+'"><time>'+clock(t)+'</time></div>').join('')+timeline.blocks.map(b=>{
   const name=DB.subjects[b.subject]?.name||b.subject;
   return '<button type="button" class="home-class-block" style="--start:'+pos(b.start)+';--duration:'+((b.end-b.start)/(timeline.end-timeline.start)*100).toFixed(5)+'%;--class-color:'+esc(color(b.subject))+'" data-action="subject:'+esc(b.subject)+'" aria-label="'+esc(name+', '+b.startLabel+' às '+b.endLabel)+'" title="'+esc(name)+'"><strong>'+esc(({etica:'Ética e Legislação',grupos2:'Psicologia dos Grupos II',psicopatologia:'Psicopatologia',inteligencia:'Avaliação Psicológica',psiquismo:'Psiquismo e Subjetividade',observacao:'Observação e Entrevista'}[b.subject])||HOME_SHORT_SUBJECT[b.subject]||name)+'</strong><time>'+esc(b.startLabel)+'–'+esc(b.endLabel)+'</time></button>';
- }).join('')+'</div>':'<p class="home-day-empty">'+'Nenhuma aula cadastrada para a turma '+selectedClassGroup+' neste dia.'+'</p>';
+ }).join('')+'</div>':'<p class="home-day-empty">'+'Nenhuma próxima aula cadastrada para a turma '+selectedClassGroup+'.'+'</p>';
  const dailyAPI=typeof window!=='undefined'?window.PSICO_DAILY_READINGS:null;
  const admin=typeof window!=='undefined'&&window.uentzoulAdminConfig?.isAdmin?.()===true;
  const scheduled=dailyAPI?.items(date)||[];
@@ -4077,7 +4078,7 @@ function renderHomeToday(){
  });
  const multi=readingRows.length>1;
  const readingContent=readingRows.length?'<div class="home-reading-primary'+(multi?' has-more':'')+'">'+readingRows[0]+'</div>'+(multi?'<button id="homeReadingMore" class="home-reading-more" type="button" aria-expanded="false" aria-controls="homeReadingPopover" data-home-reading-toggle><span>'+(readingRows.length===2?'Mais 1 leitura para hoje':'Mais '+(readingRows.length-1)+' leituras para hoje')+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div id="homeReadingPopover" popover="manual" role="region" aria-labelledby="homeReadingPopoverHeading" data-open="false"><div class="home-reading-pop-head"><strong id="homeReadingPopoverHeading">Leituras de hoje · '+readingRows.length+'</strong><button type="button" data-home-reading-close aria-label="Fechar leituras">×</button></div>'+readingRows.join('')+'</div>':''):'<p class="home-day-empty">Os livros continuam disponíveis na Biblioteca.</p>';
- return '<div class="home-daily" data-home-schedule-ready="'+scheduleReady+'" data-home-reading-ready="'+readingReady+'" data-home-preview="'+(preview?'true':'false')+'" data-home-admin="'+String(admin)+'" data-reading-date="'+esc(date)+'"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading"><div class="home-day-head"><div><h2 id="homeDayHeading">Aulas</h2><p>'+esc(dateLabel)+(' · Turma '+selectedClassGroup+' · Horário da grade')+'</p></div>'+(agendaAvailable()?'<button class="home-section-link" type="button" data-action="agenda-tab:horarios"><span class="home-link-label">Horários da semana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>':'')+'</div><div class="home-day-body home-schedule-body">'+schedule+'</div></section>'+
+ return '<div class="home-daily" data-home-schedule-ready="'+scheduleReady+'" data-home-reading-ready="'+readingReady+'" data-home-preview="'+(preview?'true':'false')+'" data-home-admin="'+String(admin)+'" data-reading-date="'+esc(date)+'"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading"><div class="home-day-head"><div><h2 id="homeDayHeading">Aulas</h2><p>'+(classDay?esc(dateLabel)+' · Turma '+selectedClassGroup+(classDay.date>date?' · Próximas aulas':' · Horário da grade'):'Turma '+selectedClassGroup)+'</p></div>'+(agendaAvailable()?'<button class="home-section-link" type="button" data-action="agenda-tab:horarios"><span class="home-link-label">Horários da semana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>':'')+'</div><div class="home-day-body home-schedule-body">'+schedule+'</div></section>'+
  '<section class="home-day-panel home-reading" aria-labelledby="homeReadingHeading"><div class="home-day-head"><div><h2 id="homeReadingHeading">Leitura do dia</h2><p>'+ (scheduled.length?scheduled.length+(scheduled.length===1?' leitura programada':' leituras programadas')+(preview?' · inclui prévia administrativa':''):preview?'Simulação administrativa · leituras fictícias':readings.some(r=>r.official)?'Referência do cronograma':readings.length?'Sugestão de revisão · sem leitura indicada hoje':'Nenhuma leitura indicada para este dia')+'</p></div><div class="home-reading-actions">'+addReading+'<button class="home-section-link" type="button" data-action="page:books"><span class="home-link-label">Biblioteca</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div></div>'+ '<div class="home-day-body home-reading-body">'+readingContent+(multi?'':'</div>')+'</section></div>';
 }
 function homeReadingPopoverPosition(){
@@ -4816,6 +4817,21 @@ function classBlocks2027(day){
   if(prev&&prev.subject===subject&&prev.first+prev.span===index){prev.span++;return out;}
   out.push({subject,first:index,span:1});return out;
  },[]);
+}
+// Data de referência da Home: antes do início, mostrar a primeira aula.
+const HOME_CLASS_START_2027='2027-03-01';
+// Inserir aqui datas sem aula quando o calendário acadêmico for disponibilizado.
+const HOME_CLASS_EXCLUDED_2027=new Set();
+function homeClassDate2027(today){
+ const start=today<HOME_CLASS_START_2027?HOME_CLASS_START_2027:today;
+ const cursor=new Date(start+'T12:00:00Z');
+ for(let i=0;i<370;i++){
+  const date=cursor.toISOString().slice(0,10),weekday=cursor.getUTCDay();
+  const blocks=classBlocks2027(weekday);
+  if(blocks.length&&!HOME_CLASS_EXCLUDED_2027.has(date))return {date,blocks};
+  cursor.setUTCDate(cursor.getUTCDate()+1);
+ }
+ return null;
 }
 function classGroupPicker(){
  return '<label class="schedule-class-picker">Turma <select data-class-group aria-label="Selecionar turma">'+Object.keys(CLASS_GROUPS_2027_1).sort((a,b)=>Number(a)-Number(b)).map(id=>'<option value="'+id+'"'+(selectedClassGroup===id?' selected':'')+'>Turma '+id+'</option>').join('')+'</select></label>';
