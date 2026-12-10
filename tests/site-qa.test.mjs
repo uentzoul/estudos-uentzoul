@@ -1399,14 +1399,14 @@ test('Início usa a grade real da turma, preserva os horários e abre capítulo 
  vm.runInContext(groupSource+planSource+daily[0]+';this.daily=renderHomeToday;this.blocks=classBlocks2027',dailyCtx);
  const grid=day=>JSON.parse(JSON.stringify(dailyCtx.blocks(day)));
  assert.deepEqual(grid(1),[{subject:'grupos2',first:0,span:2},{subject:'psiquismo',first:2,span:1}]);
- assert.deepEqual(grid(2),[{subject:'observacao',first:1,span:1},{subject:'psicopatologia',first:2,span:1}]);
+ assert.deepEqual(grid(2),[{subject:'escolar',first:0,span:1},{subject:'observacao',first:1,span:1},{subject:'psicopatologia',first:2,span:1}]);
  assert.deepEqual(grid(3),[{subject:'inteligencia',first:0,span:2},{subject:'psiquismo',first:2,span:1}]);
- assert.deepEqual(grid(4),[{subject:'etica',first:0,span:1},{subject:'psicopatologia',first:1,span:1}]);
+ assert.deepEqual(grid(4),[{subject:'etica',first:0,span:1},{subject:'psicopatologia',first:1,span:1},{subject:'escolar',first:2,span:1}]);
  assert.deepEqual(grid(5),[]);
  vm.runInContext("selectedClassGroup='347'",dailyCtx);
- assert.deepEqual(grid(1),[{subject:'psicopatologia',first:1,span:1},{subject:'etica',first:2,span:1}]);
+ assert.deepEqual(grid(1),[{subject:'escolar',first:0,span:1},{subject:'psicopatologia',first:1,span:1},{subject:'etica',first:2,span:1}]);
  assert.deepEqual(grid(2),[{subject:'inteligencia',first:0,span:1},{subject:'grupos2',first:1,span:2}]);
- assert.deepEqual(grid(3),[{subject:'psiquismo',first:0,span:2}]);
+ assert.deepEqual(grid(3),[{subject:'psiquismo',first:0,span:2},{subject:'escolar',first:2,span:1}]);
  assert.deepEqual(grid(4),[{subject:'inteligencia',first:0,span:1},{subject:'observacao',first:1,span:1},{subject:'psicopatologia',first:2,span:1}]);
  vm.runInContext("selectedClassGroup='357'",dailyCtx);
  for(const semester of ['2026/1','2026/2']){
@@ -1436,6 +1436,9 @@ test('Início usa a grade real da turma, preserva os horários e abre capítulo 
  vm.runInContext("HOME_CLASS_EXCLUDED_2027.clear();selectedClassGroup='347'",dailyCtx);
  assert.match(dailyCtx.daily(),/15:45–17:15/);
  assert.match(dailyCtx.daily(),/Turma 347/);
+ assert.match(dailyCtx.daily(),/data-action="subject:escolar"/);
+ assert.match(dailyCtx.daily(),/Psicologia Escolar e da Educação I/);
+ assert.match(dailyCtx.daily(),/14:00–15:30/);
  vm.runInContext("selectedClassGroup='357'",dailyCtx);
  Object.assign(dailyCtx,{HOME_READING_CHAPTERS:{demo:{book:'macedo-neurose',title:'Neurose: leituras psicanalíticas',author:'Mônica Medeiros Kother Macedo (org.)',chapter:'2. Metapsicologia: diretrizes cartográficas à complexidade psíquica',readingLabel:'Capítulos 2 e 3',description:'Metapsicologia · De qual sexualidade falamos?'}},window:{uentzoulAdminConfig:{isAdmin:()=>true},PSICO_BOOK_LIBRARY:{previewCover:()=>'<span class="psb-cover-frame"></span>'}},homeClassTimeline:ctx.calc,CLASS_PERIODS_2026_2:[{start:'14:00',end:'15:30'},{start:'15:45',end:'17:15'},{start:'17:30',end:'19:00'}],DB:{subjects:{etica:{name:'Ética e Legislação em Psicologia'},grupos2:{name:'Psicologia dos Grupos II'},psicopatologia:{name:'Concepções em Psicopatologia'}}},HOME_SHORT_SUBJECT:{},color:()=> '#123456'});
  const preview=dailyCtx.daily();

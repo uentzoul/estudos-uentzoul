@@ -4057,7 +4057,7 @@ function renderHomeToday(){
  const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
  const schedule=timeline?'<div class="home-time-plot" style="--hours:'+((timeline.end-timeline.start)/60)+'">'+timeline.ticks.map((t,i)=>'<div class="home-time-tick'+(i===0?' is-first':'')+(i===timeline.ticks.length-1?' is-last':'')+'" style="--pos:'+pos(t)+'"><time>'+clock(t)+'</time></div>').join('')+timeline.blocks.map(b=>{
   const name=DB.subjects[b.subject]?.name||b.subject;
-  return '<button type="button" class="home-class-block" style="--start:'+pos(b.start)+';--duration:'+((b.end-b.start)/(timeline.end-timeline.start)*100).toFixed(5)+'%;--class-color:'+esc(color(b.subject))+'" data-action="subject:'+esc(b.subject)+'" aria-label="'+esc(name+', '+b.startLabel+' às '+b.endLabel)+'" title="'+esc(name)+'"><strong>'+esc(({etica:'Ética e Legislação',grupos2:'Psicologia dos Grupos II',psicopatologia:'Psicopatologia',inteligencia:'Avaliação Psicológica',psiquismo:'Psiquismo e Subjetividade',observacao:'Observação e Entrevista'}[b.subject])||HOME_SHORT_SUBJECT[b.subject]||name)+'</strong><time>'+esc(b.startLabel)+'–'+esc(b.endLabel)+'</time></button>';
+  return '<button type="button" class="home-class-block" style="--start:'+pos(b.start)+';--duration:'+((b.end-b.start)/(timeline.end-timeline.start)*100).toFixed(5)+'%;--class-color:'+esc(color(b.subject))+'" data-action="subject:'+esc(b.subject)+'" aria-label="'+esc(name+', '+b.startLabel+' às '+b.endLabel)+'" title="'+esc(name)+'"><strong>'+esc(({etica:'Ética e Legislação',grupos2:'Psicologia dos Grupos II',psicopatologia:'Psicopatologia',inteligencia:'Avaliação Psicológica',psiquismo:'Psiquismo e Subjetividade',observacao:'Observação e Entrevista',escolar:'Psicologia Escolar e da Educação I'}[b.subject])||HOME_SHORT_SUBJECT[b.subject]||name)+'</strong><time>'+esc(b.startLabel)+'–'+esc(b.endLabel)+'</time></button>';
  }).join('')+'</div>':'<p class="home-day-empty">'+'Nenhuma próxima aula cadastrada para a turma '+selectedClassGroup+'.'+'</p>';
  const dailyAPI=typeof window!=='undefined'?window.PSICO_DAILY_READINGS:null;
  const admin=typeof window!=='undefined'&&window.uentzoulAdminConfig?.isAdmin?.()===true;
@@ -4794,14 +4794,14 @@ const CLASS_WEEK_2026_2={
 const CLASS_GROUPS_2027_1={
  '357':{room:'305',week:{
   1:['grupos2','grupos2','psiquismo'],
-  2:[null,'observacao','psicopatologia'],
+  2:['escolar','observacao','psicopatologia'],
   3:['inteligencia','inteligencia','psiquismo'],
-  4:['etica','psicopatologia',null]
+  4:['etica','psicopatologia','escolar']
  }},
  '347':{room:'303',week:{
-  1:[null,'psicopatologia','etica'],
+  1:['escolar','psicopatologia','etica'],
   2:['inteligencia','grupos2','grupos2'],
-  3:['psiquismo','psiquismo',null],
+  3:['psiquismo','psiquismo','escolar'],
   4:['inteligencia','observacao','psicopatologia']
  }}
 };
