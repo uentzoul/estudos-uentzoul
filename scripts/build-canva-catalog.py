@@ -10,6 +10,7 @@ import unicodedata
 import io
 import json
 import os
+import posixpath
 import re
 import struct
 import subprocess
@@ -78,11 +79,24 @@ def title_case(s):
     s = re.sub(r"\s+", " ", s).strip(" .:–—")
     return s[0].upper()+s[1:] if s else s
 
-def text_shapes(z, number=1):
+def ordered_slide_paths(z):
+    pres = ET.fromstring(z.read("ppt/presentation.xml"))
+    rels = ET.fromstring(z.read("ppt/_rels/presentation.xml.rels"))
+    targets = {r.get("Id"): r.get("Target") for r in rels if r.get("Type", "").endswith("/slide") and r.get("TargetMode") != "External"}
+    result = []
+    for slide in pres.findall("p:sldIdLst/p:sldId", NS):
+        target = targets.get(slide.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"))
+        if not target: raise ValueError("slide sem relação")
+        path = posixpath.normpath(target.lstrip("/") if target.startswith("/") else posixpath.join("ppt", target))
+        if not path.startswith("ppt/slides/") or path not in z.namelist(): raise ValueError("slide inválido")
+        result.append(path)
+    return result
+
+def text_shapes(z, path):
     pres = ET.fromstring(z.read("ppt/presentation.xml"))
     sz = pres.find("p:sldSz", NS)
     W, H = int(sz.get("cx")), int(sz.get("cy"))
-    root = ET.fromstring(z.read(f"ppt/slides/slide{number}.xml"))
+    root = ET.fromstring(z.read(path))
     rows = []
     for sp in root.findall(".//p:sp",NS):
         tx = sp.find("p:txBody",NS)
@@ -105,8 +119,8 @@ def is_heading(t):
 
 def get_title(z):
     texts=[]
-    for number in range(1, min(5,len([n for n in z.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml",n)]))+1):
-        try: rows=text_shapes(z,number)
+    for number, path in enumerate(ordered_slide_paths(z)[:5], 1):
+        try: rows=text_shapes(z,path)
         except Exception: continue
         texts.extend(x["text"] for x in rows if not re.search(r"lorem ipsum",x["text"],re.I))
         if number==1: first=rows
@@ -207,7 +221,7 @@ def process(row,prior):
             digest=fingerprint(z)
             if id in OVERRIDES:title=OVERRIDES[id][1]
             category=classify(title,context)
-            if prior and prior.get("complete") and prior.get("preview") and (OUT/prior["preview"]).is_file() and prior.get("bytes")==row["bytes"]:
+            if prior and prior.get("complete") and prior.get("preview")==id+".webp" and (OUT/prior["preview"]).is_file() and prior.get("fingerprint")==digest and prior.get("originalTitle")==title:
                 return dict(prior,fingerprint=digest,category=category,cached=True)
             preview=id+".webp"
             try: source=render_cover(z,ppt,tmp,OUT/preview)

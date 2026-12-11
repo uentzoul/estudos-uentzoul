@@ -2645,3 +2645,28 @@ test('Concentração apresenta galeria de ambientes com miniaturas, seleção ac
  assert.match(source,/localStorage\.setItem\('psico_focus_scene_v1',scene\)/);
  assert.doesNotThrow(()=>new vm.Script(source.slice(source.indexOf('<script>')+8,source.lastIndexOf('</script>'))));
 });
+
+
+test('A capa de cada tema nativo é o primeiro layout aberto, sem perder os demais',()=>{
+ const source=read('meu-espaco.html');
+ const start=source.indexOf('function ptThemeLayoutOrder('),end=source.indexOf('async function ptUseTheme(',start);
+ const order=vm.runInNewContext(source.slice(start,end)+';ptThemeLayoutOrder',{});
+ for(const name of ['powerpoint','google']){
+  const {items}=JSON.parse(read('assets/native-themes/'+name+'.json'));
+  for(const item of items){const layouts=order(item);assert.equal(layouts[0].preview,item.preview);assert.equal(layouts.length,item.layouts.length);assert.equal(new Set(layouts).size,item.layouts.length);assert.ok(item.layouts.every(l=>layouts.includes(l)));}
+ }
+ assert.throws(()=>order({preview:'unknown',layouts:[{preview:'a'}]}),/prévia/);
+ assert.match(source,/for\(const l of ptThemeLayoutOrder\(item\)\)/);
+});
+
+test('Canva verifica a identidade do arquivo antes de substituir a apresentação',async()=>{
+ const source=read('meu-espaco.html');const {webcrypto,createHash}=await import('node:crypto');
+ const block=source.slice(source.indexOf('async function ptVerifyDriveFingerprint('),source.indexOf('const ptKids='));
+ const verify=vm.runInNewContext(block+';ptVerifyDriveFingerprint',{crypto:webcrypto,TextEncoder,Uint8Array});
+ const files={'ppt/slides/slide2.xml':Buffer.from('B'),'ppt/slides/slide1.xml':Buffer.from('A'),'docProps/core.xml':Buffer.from('ignore')};
+ const reader=async name=>files[name];reader.names=Object.keys(files);
+ const h=createHash('sha256');for(const name of Object.keys(files).filter(n=>n.startsWith('ppt/')).sort()){h.update(name);h.update(Buffer.from([0]));h.update(createHash('sha256').update(files[name]).digest())}
+ const expected=h.digest('hex');await verify(reader,expected);files['ppt/slides/slide1.xml']=Buffer.from('X');await assert.rejects(verify(reader,expected),/não corresponde/);
+ assert.match(source,/blob\.size!==model\.bytes/);assert.match(source,/await ptVerifyDriveFingerprint\(read,meta\.fingerprint\)/);
+ assert.match(source,/m\.preview===x\.id\+'\.webp'/);
+});
