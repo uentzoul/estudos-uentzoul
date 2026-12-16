@@ -115,21 +115,20 @@ function waveState(cv,w,h,n){
 }
 function draw(cv,now,playing){
  if(!cv||!cv.clientWidth||!cv.clientHeight)return false;
- const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(compactWave.matches?1.5:2,devicePixelRatio||1),pw=Math.round(w*d),ph=Math.round(h*d);
+ const economy=document.documentElement.dataset.psQuality==='performance';
+ const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(economy?1:compactWave.matches?1.5:2,devicePixelRatio||1),pw=Math.round(w*d),ph=Math.round(h*d);
  if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}
  const g=cv.getContext('2d');if(!g)return false;
- const n=compactWave.matches?56:96,s=waveState(cv,w,h,n),dt=s.last?Math.min(100,Math.max(0,now-s.last)):16.7;s.last=now;
+ const n=economy?44:compactWave.matches?56:96,s=waveState(cv,w,h,n),dt=s.last?Math.min(100,Math.max(0,now-s.last)):16.7;s.last=now;
  const c=Math.min(w,h),r=c*.31,base=r+c*.026,a=audio(),peak=playing?interpolatedPeak(peaks,a?.currentTime||0):0,live=playing&&bins&&lastSignal>0&&now-lastSignal<400;
  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);g.lineCap='round';g.strokeStyle=subjectColor;g.lineWidth=Math.max(1.25,c*.0065);
  // One batched path for all rays instead of a separate canvas stroke per ray.
- g.globalAlpha=.84;g.beginPath();let settling=false;
+ g.globalAlpha=.84;g.beginPath();let settling=false;const motionOn=podcastMotion();
  for(let i=0;i<n;i++){
-  const theta=i/n*Math.PI*2,phase=now/850;
-  const harmonic=.54+.46*(.5+.5*Math.sin(theta*3+phase)*Math.cos(theta*5-phase*.7));
   const f=(1+Math.min(i,n-i)*1.5),lo=bins?Math.min(bins.length-1,Math.floor(f)):0,hi=bins?Math.min(bins.length-1,lo+1):0;
   const raw=!playing?0:live?(bins[lo]+(bins[hi]-bins[lo])*(f-Math.floor(f)))/255:peaks?peak:0;
   const target=Math.min(1,Math.pow(Math.max(0,raw),.72));
-  const value=!podcastMotion()?0:smoothWave(s.values[i],target,dt);s.values[i]=value;if(value>.005)settling=true;
+  const value=!motionOn?0:smoothWave(s.values[i],target,dt);s.values[i]=value;if(value>.005)settling=true;
   const length=Math.max(2,c*.014+value*c*.15),x=s.cos[i],y=s.sin[i];
   g.moveTo(w/2+x*base,h/2+y*base);g.lineTo(w/2+x*(base+length),h/2+y*(base+length))
  }
@@ -138,6 +137,10 @@ function draw(cv,now,playing){
 }
 function animate(now){
  frame=0;if(document.hidden)return;
+ if(document.documentElement.dataset.psQuality==='performance'&&now-lastDraw<32&&podcastMotion()){
+  frame=requestAnimationFrame(animate);return
+ }
+ lastDraw=now;
  const cv=dialog?.open?q('#pstSpectrum'):q('#psRadialWave');
  if(!cv?.offsetWidth)return;
  const a=audio(),playing=!!a&&!a.paused&&!a.ended;

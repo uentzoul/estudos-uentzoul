@@ -2225,7 +2225,7 @@ html[data-theme="dark"] .tz-library-download{background:#26374c;border-color:#45
 <link rel="stylesheet" href="course-week-manager.css?v=20261204-moodle-grid-v1">
 <script src="materiais-editor.js?v=20261118-no-blink-v6"></script>
 <script src="course-week-manager.js?v=20261204-moodle-grid-v1"></script>
-<script src="psico-study.js?v=20261207-header-v2"></script>
+<script src="psico-study.js?v=20261215-fluid-v1"></script>
 <link rel="stylesheet" href="members-drawer-tab.css?v=20261113-1">
 <link rel="stylesheet" href="sidebar-actions.css?v=20261113-1">
 <link rel="stylesheet" href="mobile-polish.css?v=20261115-chat-mobile-grid-v3">
@@ -2855,9 +2855,9 @@ html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!importan
 .library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 85%,#000)}
 html[data-theme="dark"] .library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 65%,#fff)}
 </style>
-<script src="psicoteca-motion.js?v=20261208-quality-v1"></script>
+<script src="psicoteca-motion.js?v=20261215-fluid-v1"></script>
 <link rel="stylesheet" href="psicoteca-navigation.css?v=20261207-sidebar-aware-3">
-<script src="psicoteca-navigation.js?v=20261207-sidebar-aware-3" defer></script>
+<script src="psicoteca-navigation.js?v=20261215-fluid-v1" defer></script>
 <style id="pm-home-motion-css">
 /* Motion 03 — efeitos exclusivos da página inicial, sem alterar o layout. */
 html[data-pm-route="home"] #homeCourses .course-card{transition:box-shadow var(--pm-tab,240ms),border-color var(--pm-icon,180ms)}
@@ -3215,7 +3215,7 @@ html:not([data-theme="dark"]):is([data-pm-route="home"],[data-pm-route="calendar
 /* Full quality unchanged; no image or layout dimensions modified. */
 @media screen {
  html[data-ps-quality="balanced"]:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) :is(#siteSidebar,#main > .home-daily > .home-day-panel){-webkit-backdrop-filter:blur(15px) saturate(112%)!important;backdrop-filter:blur(15px) saturate(112%)!important}
- html[data-ps-quality="performance"]:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) :is(#siteSidebar,#main > .home-daily > .home-day-panel){-webkit-backdrop-filter:blur(7px) saturate(110%)!important;backdrop-filter:blur(7px) saturate(110%)!important}
+ html[data-ps-quality="performance"]:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) :is(#siteSidebar,#main > .home-daily > .home-day-panel){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
  html[data-ps-quality="performance"][data-theme="dark"]:is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) :is(#siteSidebar,#main > .home-daily > .home-day-panel){background-color:rgba(29,30,48,.62)!important}
  html[data-ps-quality="performance"]:not([data-theme="dark"]):is([data-pm-route="home"],[data-pm-route="calendar"],[data-pm-route="workspace"],[data-pm-route="subject"],[data-pm-route="extras"],[data-pm-route="audio"],[data-pm-route="exams"],[data-pm-route="test"],[data-pm-route="ai"],:has(#main.vr-active)) :is(#siteSidebar,#main > .home-daily > .home-day-panel){background-color:rgba(255,255,255,.62)!important}
 }
@@ -4749,7 +4749,7 @@ function agendaMonthCalendar(year,month,events){
  for(const event of events){if(!byDay.has(event.d))byDay.set(event.d,[]);byDay.get(event.d).push(event);}
  const short={tcc:'TCC',familia:'Família',meta:'Metapsicologia',grupos:'Grupos',social:'Social',avaliacao:'Avaliação'};
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
- let cells='';
+ let cells='',mobileEvents='';
  for(let index=0;index<slots;index++){
   const day=index-offset+1,inMonth=day>=1&&day<=count;
   const date=inMonth?year+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0'):'';
@@ -4759,6 +4759,7 @@ function agendaMonthCalendar(year,month,events){
    return '<button type="button" class="agenda-cal-event" style="--calendar-accent:'+color(ev.s)+'" data-action="subject:'+ev.s+'" title="'+esc(agendaSubjectLabel(ev.s)+' — '+ev.t)+'">'+
      '<strong>'+esc(short[ev.s]||agendaSubjectLabel(ev.s))+'</strong><small>'+esc(subtitle)+'</small></button>';
   }).join('');
+  if(items)mobileEvents+='<div class="pm-event-row"><strong>Dia '+day+'</strong><div>'+items+'</div></div>';
   cells+='<div class="agenda-cal-day '+(!inMonth?'is-other-month':'')+(date===today?' is-today':'')+'"'+(date?' data-calendar-date="'+date+'"':'')+'>'+
    (inMonth?'<span class="agenda-cal-number" aria-label="Dia '+day+'">'+day+'</span>':'<span aria-hidden="true"> </span>')+
    '<div class="agenda-cal-events">'+items+'</div></div>';
@@ -4766,7 +4767,7 @@ function agendaMonthCalendar(year,month,events){
  return '<section class="agenda-calendar" aria-label="Calendário de '+monthName+' de '+year+'">'+
   '<header class="agenda-calendar-top"><h2>'+monthName+' '+year+'</h2><span>Provas e trabalhos</span></header>'+
   '<div class="agenda-calendar-weekdays" aria-hidden="true">'+['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(d=>'<span>'+d+'</span>').join('')+'</div>'+
-  '<div class="agenda-calendar-grid">'+cells+'</div></section>';
+  '<div class="agenda-calendar-grid">'+cells+'</div>'+(mobileEvents?'<div class="pm-month-events">'+mobileEvents+'</div>':'')+'</section>';
 }
 
 /* Horários semanais de 2026/2: os horários correspondem à ordem
@@ -9944,7 +9945,7 @@ window.addEventListener('message',function(event){
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <script id="pm-tutorial-script" src="spotlight-tour.js?v=20261208-stable-heading" defer></script>
-<script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261201-fullview2" defer></script><script src="podcast-studio.js?v=20261208-quality-v1" defer></script>
+<script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261201-fullview2" defer></script><script src="podcast-studio.js?v=20261215-fluid-v1" defer></script>
 <script src="site-version.js?v=20261203-coherence-v2"></script>
 <script src="psico-notifications.js?v=20261203-v1" defer></script>
 <script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261202-picker-v3" defer></script>
@@ -10023,7 +10024,7 @@ function startVisibleBrand(hero){
  // A entrada já começou no CSS. Não alternar para outra classe animada após
  // DOMContentLoaded, load ou pageshow: isso podia reiniciar a pintura da marca.
  const finish=()=>hero.classList.remove('home-brand-pending');
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||['minimal','off'].includes(root.dataset.psMotion)){finish();return}
+ if(root.dataset.psQuality==='performance'||matchMedia('(prefers-reduced-motion: reduce)').matches||['minimal','off'].includes(root.dataset.psMotion)){finish();return}
  setTimeout(finish,1800);
 }
 function refresh(){

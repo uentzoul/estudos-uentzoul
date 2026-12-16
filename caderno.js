@@ -2750,6 +2750,8 @@ document.addEventListener('pointerdown',event=>{
 },true);
 root.addEventListener('mousedown',event=>{
  if(editing&&event.target.closest('.nb-format-menu'))event.preventDefault();
+ // Evita que o fim da edição desloque os botões entre pressionar e soltar.
+ if(editing&&event.target.closest('.nb-zoom button'))event.preventDefault();
 });
 root.addEventListener('focusout',event=>{
  if(formatPointerActive||event.relatedTarget?.closest?.('.nb-format-menu'))return;

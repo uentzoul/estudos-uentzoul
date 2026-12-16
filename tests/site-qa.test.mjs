@@ -1959,7 +1959,7 @@ test('Concentração oferece três faixas de jazz e três lo-fi com créditos, l
  assert.equal(sounds.filter(item=>!item.group).length,6);
  assert.ok(source.includes('for(const item of sounds)'));
  assert.ok(source.includes("soundGroups.get(item.group||'Sons ambientes')"));
- assert.match(workspace,/concentracao\.html\?v=20261209-scene-gallery/);
+ assert.match(workspace,/concentracao\.html\?v=20261215-fluid-v1/);
 });
 
 test('Podcast mobile mantém player e transcrição, com opções secundárias recolhidas',()=>{
@@ -1976,7 +1976,7 @@ test('Podcast mobile mantém player e transcrição, com opções secundárias r
  assert.ok(css.includes('.pst-studio.pst-playing .pst-disc{animation-play-state:running}'));
  assert.ok(css.includes('.pst-studio .pst-cues{flex:1;min-height:0;max-height:none'));
  assert.ok(html.includes('podcast-studio.css?v=20261202-smooth-wave'));
- assert.match(html,/podcast-studio\.js\?v=20261208-quality-v1/);
+ assert.match(html,/podcast-studio\.js\?v=20261215-fluid-v1/);
  assert.doesNotThrow(()=>new vm.Script(studio));
 });
 
@@ -2480,7 +2480,7 @@ test('Fundo geométrico padrão é compartilhado pelas rotas sem alterar superf�
 test('Primeira pintura desenha os contornos reais e usa uma linha do tempo sem reiniciar os cartões',()=>{
  const source=read('psicoteca-motion.js');
  assert.doesNotThrow(()=>new vm.Script(source));
- assert.match(html,/psicoteca-motion\.js\?v=20261208-quality-v1/);
+ assert.match(html,/psicoteca-motion\.js\?v=20261215-fluid-v1/);
  assert.match(source,/root\.dataset\.psIntro='active'/);
  assert.match(source,/if\(started\|\|finished\)return/);
  assert.match(source,/root\.classList\.contains\('app-ready'\)/);
@@ -2603,7 +2603,7 @@ test('Qualidade gráfica é adaptativa e independente das animações',()=>{
  assert.match(motion,/phaseValues\.get\(name\)!==value/);
  const css=html.match(/<style id="psico-adaptive-quality">([^]*?)<\/style>/)[1];
  assert.doesNotMatch(css,/image-rendering|background-image|animation:none|display:none|font-size|grid-template/);
- assert.match(css,/blur\(15px\)/);assert.match(css,/blur\(7px\)/);
+ assert.match(css,/blur\(15px\)/);assert.match(css,/data-ps-quality="performance"[^{}]*\{[^}]*backdrop-filter:none!important/);
  assert.doesNotThrow(()=>new vm.Script(motion));
  const focus=read('concentracao.html');
  assert.doesNotMatch(focus.match(/function warmAll\(\)[^\n]+/)[0],/forEach|setTimeout/);
@@ -2669,4 +2669,36 @@ test('Canva verifica a identidade do arquivo antes de substituir a apresentaçã
  const expected=h.digest('hex');await verify(reader,expected);files['ppt/slides/slide1.xml']=Buffer.from('X');await assert.rejects(verify(reader,expected),/não corresponde/);
  assert.match(source,/blob\.size!==model\.bytes/);assert.match(source,/await ptVerifyDriveFingerprint\(read,meta\.fingerprint\)/);
  assert.match(source,/m\.preview===x\.id\+'\.webp'/);
+});
+
+test('Entrada leve evita a camada de contornos e preserva a escolha manual',()=>{
+ const src=read('psicoteca-motion.js');
+ const choose=vm.runInNewContext(src.match(/function chooseQuality\([^]*?\n\}/)[0]+';chooseQuality');
+ assert.equal(choose('auto',4,undefined),'balanced');
+ assert.equal(choose('performance',12,16),'performance');
+ assert.ok(src.includes("if(root.dataset.psQuality==='performance'||!motion?.enabled()"));
+ assert.ok(src.includes('if(!fades.length)for('));
+ assert.match(read('psicoteca-ui.css'),/prefers-reduced-motion:no-preference/);
+});
+
+test('Roteiro gera slides editáveis com ids próprios e texto escapado',()=>{
+ const s=read('meu-espaco.html');let id=0;
+ const src=s.slice(s.indexOf('function draftSections('),s.indexOf('function draftDialog('));
+ const api=vm.runInNewContext(src+';({draftSections,draftSlides})',{uid:()=>++id,deckLayout:()=>({id:++id}),escape:x=>x.replaceAll('<','&lt;')});
+ const slides=api.draftSlides(api.draftSections('Capa\n\nMemória\n<texto>\nExemplo'));
+ assert.equal(slides.length,2);
+ assert.equal(slides[1].objects[2].html,'&lt;texto><br>Exemplo');
+ assert.equal(new Set(slides.flatMap(x=>x.objects.map(o=>o.id))).size,5);
+ assert.throws(()=>api.draftSections(' '));
+ assert.throws(()=>api.draftSections('a'.repeat(86)));
+ assert.ok(api.draftSections('Conceito\n'+'texto '.repeat(140)).length>1)
+});
+
+test('Consulta ao material preserva acentos nas notas e normaliza a busca',()=>{
+ const s=read('psico-study.js');
+ const api=vm.runInNewContext(s.slice(s.indexOf('function guideWords('),s.indexOf('function guideReset('))+';({guideWords,guideHighlights})');
+ assert.equal(api.guideWords('O que é Memória?').join(' '),'memoria');
+ assert.equal(api.guideHighlights('Atenção. Atenção. Memória.'),'• Atenção.\n\n• Memória.');
+ assert.match(s,/s\.restricted&&!access\(\)\)\{guideReset\(s\)/);
+ assert.match(s,/async function load\(s,source\)\{guideReset\(s\)/)
 });

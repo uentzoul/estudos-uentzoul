@@ -618,7 +618,16 @@ test('Caderno permite computador e tablet, mas bloqueia telefone mesmo autentica
 test('Caderno ainda intocado abre em Editar; caderno com conteúdo inicia em leitura',()=>{
  assert.match(script,/editEnabled=studyMode\|\|!activeBook\(\)\.pages\.some\(hasPageContent\)/);
  assert.match(script,/data\.mode=studyMode\?'text':'none'/);
- assert.match(script,/editEnabled=!activeBook\(\)\.pages\.some\(hasPageContent\);\s*data\.mode='none';/);
+ // O Modo Aula tem sua própria regra. Exercitar os dois caminhos com e sem conteúdo.
+ const open=script.slice(script.indexOf('function openShelfBook('),script.indexOf('function persistNow('));
+ for(const studyMode of [false,true])for(const used of [false,true]){
+  const book={id:'a',pages:used?[{date:'hoje'}]:[]};
+  const ctx={studyMode,data:{books:[book]},activeBook:()=>book,hasPageContent:p=>!!p.date,
+   switchBook(){},refreshTools(){},syncNotebookUI(){},renderPageRail(){},requestAnimationFrame(){},view:{},shelfOpen:true};
+  vm.runInNewContext(open+";openShelfBook('a',null,false)",ctx);
+  assert.equal(ctx.editEnabled,studyMode||!used);
+  assert.equal(ctx.data.mode,studyMode?'text':'none')
+ }
  assert.match(script,/const hasPageContent=p=>!!\(String\(p\?\.date\|\|''\)\.trim\(\)/);
  assert.match(script,/refreshTools\(\);syncNotebookUI\(\)/);
 });

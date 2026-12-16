@@ -6,7 +6,24 @@ const cases=[
  {id:'family-bowen',semester:'2026/2',subject:'familia',title:'Quando o cuidado se mistura ao controle',topic:'Triangulação e diferenciação do self',authors:'Qiu Yuan Zhang, Hong Yi Wang, Yan Hong Liu e Hui Yan',year:2025,journal:'Frontiers in Psychiatry',article:'Case Report: An integrative approach to psychotherapy for the mother of a daughter with bulimia nervosa',doi:'10.3389/fpsyt.2025.1595758',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC12401911/',license:'CC BY',section:'4.2.2.1–4.2.2.2; declaração de ética',context:'O artigo descreve psicoterapia individual de uma cuidadora, com foco nas relações familiares e na diferenciação entre as necessidades próprias e as da filha.',dialogue:[['Pessoa atendida','Quando penso nas dificuldades da minha filha, fico preocupada e tento interferir nas decisões dela.'],['Psicóloga','Como essa preocupação aparece nas relações da família?'],['Pessoa atendida','Às vezes acabo levando para a relação com ela tensões que também existem no meu casamento.'],['Psicóloga','Podemos pensar no que pertence à relação conjugal e no que pertence à relação com sua filha?'],['Pessoa atendida','Quero conseguir cuidar dela sem decidir tudo por ela.'],['Psicóloga','Que formas de apoio respeitariam a autonomia dela e as suas próprias necessidades?']],notes:['A hipótese sistêmica considera as interações, não atribui a doença a um único familiar.','Observe a triangulação e a diferenciação do self.','A fala é uma reconstrução didática; o artigo não registra este diálogo literalmente.'],question:'Que diferenças existem entre oferecer apoio e assumir responsabilidade pelas escolhas de outra pessoa?'},
  {id:'cbt-social-anxiety',semester:'2026/2',subject:'tcc',title:'O ciclo da evitação',topic:'Conceitualização cognitivo-comportamental e ansiedade social',authors:'Feifei Xu e Hang Zhang',year:2025,journal:'Frontiers in Psychology',article:'A case report of cognitive behavioral therapy for social anxiety',doi:'10.3389/fpsyg.2025.1520581',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC12149179/',license:'CC BY',section:'2.2.3.3–2.2.3.5; declaração de ética',context:'O estudo descreve uma intervenção que relaciona antecipação de avaliações negativas, ansiedade e esquiva. As informações pessoais foram omitidas nesta adaptação.',dialogue:[['Pessoa atendida','Quando preciso conversar com outras pessoas, penso que vão me julgar. Prefiro evitar.'],['Psicóloga','O que acontece com a ansiedade quando você evita a situação?'],['Pessoa atendida','Ela diminui naquele momento, mas na próxima vez a preocupação volta.'],['Psicóloga','Como poderíamos observar essa relação entre o que você prevê, o que sente e o que faz?'],['Pessoa atendida','Talvez eu consiga perceber melhor o que realmente aconteceu, em vez de assumir que vai dar errado.'],['Psicóloga','Podemos pensar juntos em uma situação pequena que você considere possível explorar.']],notes:['Observe a relação entre pensamentos, emoções e comportamentos.','A esquiva pode produzir alívio imediato e manter o ciclo de ansiedade.','O diálogo é uma reconstrução didática, não uma transcrição ou protocolo clínico.'],question:'Como uma formulação colaborativa pode ajudar a compreender a função da esquiva?'}
 ];
-const css = `#psStudyDialog{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;border:0;padding:0;color:var(--st-ink);background:var(--st-bg);overflow:hidden;--st-bg:#f5f2ec;--st-card:#fffdf9;--st-ink:#272d2b;--st-muted:#65716b;--st-line:#d9ddd5;--st-accent:#416b5c}html[data-theme=dark] #psStudyDialog{--st-bg:#1b2422;--st-card:#25302d;--st-ink:#e9eee7;--st-muted:#b5c3b9;--st-line:#41504a;--st-accent:#a8cdb8}#psStudyDialog[open]{display:flex;flex-direction:column;animation:stEnter .3s ease-out}#psStudyDialog *{box-sizing:border-box}#psStudyDialog::backdrop{background:#172321b8}.st-head{display:flex;align-items:center;gap:12px;padding:11px clamp(12px,2vw,26px);border-bottom:1px solid var(--st-line);flex-wrap:wrap}.st-brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}.st-brand svg{width:32px;height:32px;flex:none}.st-brand strong{display:block;font-size:17px;line-height:1.2;letter-spacing:-.04em}.st-brand small{display:block;color:var(--st-muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;max-width:40vw;white-space:nowrap}.st-btn,.st-select{background:var(--st-card);color:var(--st-ink);border:1px solid var(--st-line);border-radius:8px;padding:8px 11px;font:inherit;min-height:36px;max-width:100%}.st-btn{cursor:pointer;transition:background .18s,transform .18s}.st-btn:hover{transform:translateY(-1px);background:var(--st-bg)}.st-btn:disabled{opacity:.45;cursor:not-allowed}.st-btn:focus-visible,.st-select:focus-visible{outline:2px solid var(--st-accent);outline-offset:2px}.st-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,var(--st-split,52fr)) 9px minmax(0,var(--st-other,48fr));overflow:hidden}.st-pane{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}.st-divider{background:var(--st-line);cursor:col-resize;touch-action:none;position:relative;outline:none}.st-divider:after{content:"";position:absolute;inset:45% 3px;border-left:2px dotted var(--st-muted)}.st-divider:focus-visible{background:var(--st-accent)}.st-toolbar{display:flex;align-items:center;gap:6px;padding:9px 10px;border-bottom:1px solid var(--st-line);flex-wrap:wrap}.st-toolbar select{flex:1;min-width:100px;max-width:100%}.st-toolbar label{font-size:12px}.st-toolbar .st-page{font-size:12px;color:var(--st-muted);font-variant-numeric:tabular-nums}.st-view{flex:1;min-height:0;overflow:auto;padding:16px;display:block;background:var(--st-bg)}.st-paper{margin:0 auto;width:max-content;max-width:none;box-shadow:0 6px 24px #0c171c25;line-height:0}.st-paper canvas{display:block;background:#fff}.st-blank{min-height:100%;display:grid;place-content:center;text-align:center;padding:20px;gap:12px;color:var(--st-muted)}.st-blank svg{width:140px;max-width:70%;margin:auto;color:var(--st-accent)}.st-blank h2{font:400 28px/1.2 Georgia,serif;color:var(--st-ink);margin:0}.st-blank p{max-width:330px;margin:0;line-height:1.6}.st-key-hint{font-size:11px;color:var(--st-muted);padding:5px 12px;margin:0;border-top:1px solid var(--st-line)}.st-note{font-size:12px;color:var(--st-muted);padding:6px 12px;margin:0;border-top:1px solid var(--st-line)}.st-frame{flex:1;min-height:0;width:100%;border:0;background:var(--st-card)}.st-main[data-focus=material]{grid-template-columns:minmax(0,1fr)}.st-main[data-focus=notebook]{grid-template-columns:minmax(0,1fr)}.st-main[data-focus=material] .st-notebook,.st-main[data-focus=notebook] .st-material,.st-main:not([data-focus=both]) .st-divider{display:none}.st-hidden-tools .st-toolbar{display:none}.st-lab{--lab-ink:var(--text,#283331);--lab-accent:#548075;max-width:1050px;margin:0 auto;animation:stEnter .3s ease-out}.st-lab-intro{display:grid;grid-template-columns:1fr minmax(100px,210px);gap:22px;align-items:center;border-bottom:1px solid var(--line,#cad0cb);padding:24px 0}.st-lab-intro h2{font:400 clamp(28px,4vw,44px)/1.1 Georgia,serif;margin:8px 0}.st-lab-intro p{max-width:650px;line-height:1.65}.st-lab-art{width:100%;color:var(--lab-accent)}.st-case{border:1px solid var(--line,#cad0cb);border-radius:16px;padding:clamp(16px,3vw,28px);margin:18px 0;background:var(--panel,transparent)}.st-case h3{font-size:22px;margin:6px 0}.st-case p{line-height:1.65}.st-case-tag{font-size:12px;color:var(--lab-accent);font-weight:650}.st-dialogue{display:grid;gap:14px;padding:20px 0}.st-turn{border:1px solid var(--line,#cad0cb);border-radius:14px;padding:12px 16px;width:84%;line-height:1.55;animation:stEnter .3s ease-out}.st-turn[data-role=therapist]{justify-self:end;border-left:3px solid var(--lab-accent)}.st-turn small{font-size:11px;font-weight:700;color:var(--lab-accent);display:block;margin-bottom:4px}.st-lab-actions{display:flex;flex-wrap:wrap;gap:8px}.st-lab-actions button{padding:8px 14px;border:1px solid var(--line,#cad0cb);border-radius:8px;background:transparent;color:inherit;cursor:pointer}.st-case details{margin:14px 0;line-height:1.6}.st-case summary{cursor:pointer;font-weight:600}.st-case a{overflow-wrap:anywhere}.st-empty{padding:22px;border:1px dashed var(--line,#cad0cb);border-radius:14px}.st-callout{margin:12px 0;font-size:12px;line-height:1.6;opacity:.85}.st-hub-tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.st-hub-tools button{padding:12px 16px;border:1px solid var(--line,#cad0cb);border-radius:12px;color:inherit;background:transparent;font:inherit;cursor:pointer}.st-hub-tools button:hover{border-color:var(--subject-accent,#548075)}@keyframes stEnter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media(max-width:760px){.st-main[data-focus=both]{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.st-divider{display:none}.st-head{gap:6px}.st-brand small{max-width:55vw}.st-btn,.st-select{font-size:12px;padding:7px}.st-lab-intro{grid-template-columns:1fr}.st-lab-art{max-width:120px}.st-turn{width:94%}}@media(prefers-reduced-motion:reduce){#psStudyDialog,.st-lab,.st-turn{animation:none!important}.st-btn{transition:none!important}}`;
+const css = `#psStudyDialog .st-guide{overflow:auto;padding:clamp(14px,3vw,32px);line-height:1.55;font-size:14px;overflow-wrap:anywhere}
+#psStudyDialog .st-guide :is(h2,h3){margin:0 0 6px;letter-spacing:-.025em}
+#psStudyDialog .st-guide h3{margin-top:24px;border-top:1px solid var(--st-line);padding-top:20px}
+#psStudyDialog .st-guide p{color:var(--st-muted);margin:4px 0 14px}
+#psStudyDialog .st-guide :is(input,textarea){box-sizing:border-box;display:block;width:100%;min-width:0;background:var(--st-bg);color:var(--st-ink);border:1px solid var(--st-line);padding:11px;border-radius:10px;font:inherit;resize:vertical}
+#psStudyDialog .st-guide textarea{margin:12px 0}
+#psStudyDialog .st-guide-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+#psStudyDialog .st-guide-row input{flex:1 1 185px}
+#psStudyDialog .st-guide .st-btn{height:auto;min-height:42px;padding:8px 12px}
+#psStudyDialog .st-voice{margin:14px 0}
+#psStudyDialog .st-voice summary{cursor:pointer;font-weight:600}
+#psStudyDialog .st-voice label{display:block;margin:12px 0}
+#psStudyDialog .st-voice input[type=checkbox]{display:inline;width:auto}
+#psStudyDialog .st-guide article{margin-top:12px;padding:14px;background:var(--st-bg);border-radius:10px}
+#psStudyDialog .st-guide article button{display:block;margin-top:10px}
+#psStudyDialog .st-guide label{font-weight:600}
+#psStudyDialog .st-guide input[type=file]{margin-top:6px;font-weight:400}
+#psStudyDialog{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;border:0;padding:0;color:var(--st-ink);background:var(--st-bg);overflow:hidden;--st-bg:#f5f2ec;--st-card:#fffdf9;--st-ink:#272d2b;--st-muted:#65716b;--st-line:#d9ddd5;--st-accent:#416b5c}html[data-theme=dark] #psStudyDialog{--st-bg:#1b2422;--st-card:#25302d;--st-ink:#e9eee7;--st-muted:#b5c3b9;--st-line:#41504a;--st-accent:#a8cdb8}#psStudyDialog[open]{display:flex;flex-direction:column;animation:stEnter .3s ease-out}#psStudyDialog *{box-sizing:border-box}#psStudyDialog::backdrop{background:#172321b8}.st-head{display:flex;align-items:center;gap:12px;padding:11px clamp(12px,2vw,26px);border-bottom:1px solid var(--st-line);flex-wrap:wrap}.st-brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}.st-brand svg{width:32px;height:32px;flex:none}.st-brand strong{display:block;font-size:17px;line-height:1.2;letter-spacing:-.04em}.st-brand small{display:block;color:var(--st-muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;max-width:40vw;white-space:nowrap}.st-btn,.st-select{background:var(--st-card);color:var(--st-ink);border:1px solid var(--st-line);border-radius:8px;padding:8px 11px;font:inherit;min-height:36px;max-width:100%}.st-btn{cursor:pointer;transition:background .18s,transform .18s}.st-btn:hover{transform:translateY(-1px);background:var(--st-bg)}.st-btn:disabled{opacity:.45;cursor:not-allowed}.st-btn:focus-visible,.st-select:focus-visible{outline:2px solid var(--st-accent);outline-offset:2px}.st-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,var(--st-split,52fr)) 9px minmax(0,var(--st-other,48fr));overflow:hidden}.st-pane{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}.st-divider{background:var(--st-line);cursor:col-resize;touch-action:none;position:relative;outline:none}.st-divider:after{content:"";position:absolute;inset:45% 3px;border-left:2px dotted var(--st-muted)}.st-divider:focus-visible{background:var(--st-accent)}.st-toolbar{display:flex;align-items:center;gap:6px;padding:9px 10px;border-bottom:1px solid var(--st-line);flex-wrap:wrap}.st-toolbar select{flex:1;min-width:100px;max-width:100%}.st-toolbar label{font-size:12px}.st-toolbar .st-page{font-size:12px;color:var(--st-muted);font-variant-numeric:tabular-nums}.st-view{flex:1;min-height:0;overflow:auto;padding:16px;display:block;background:var(--st-bg)}.st-paper{margin:0 auto;width:max-content;max-width:none;box-shadow:0 6px 24px #0c171c25;line-height:0}.st-paper canvas{display:block;background:#fff}.st-blank{min-height:100%;display:grid;place-content:center;text-align:center;padding:20px;gap:12px;color:var(--st-muted)}.st-blank svg{width:140px;max-width:70%;margin:auto;color:var(--st-accent)}.st-blank h2{font:400 28px/1.2 Georgia,serif;color:var(--st-ink);margin:0}.st-blank p{max-width:330px;margin:0;line-height:1.6}.st-key-hint{font-size:11px;color:var(--st-muted);padding:5px 12px;margin:0;border-top:1px solid var(--st-line)}.st-note{font-size:12px;color:var(--st-muted);padding:6px 12px;margin:0;border-top:1px solid var(--st-line)}.st-frame{flex:1;min-height:0;width:100%;border:0;background:var(--st-card)}.st-main[data-focus=material]{grid-template-columns:minmax(0,1fr)}.st-main[data-focus=notebook]{grid-template-columns:minmax(0,1fr)}.st-main[data-focus=material] .st-notebook,.st-main[data-focus=notebook] .st-material,.st-main:not([data-focus=both]) .st-divider{display:none}.st-hidden-tools .st-toolbar{display:none}.st-lab{--lab-ink:var(--text,#283331);--lab-accent:#548075;max-width:1050px;margin:0 auto;animation:stEnter .3s ease-out}.st-lab-intro{display:grid;grid-template-columns:1fr minmax(100px,210px);gap:22px;align-items:center;border-bottom:1px solid var(--line,#cad0cb);padding:24px 0}.st-lab-intro h2{font:400 clamp(28px,4vw,44px)/1.1 Georgia,serif;margin:8px 0}.st-lab-intro p{max-width:650px;line-height:1.65}.st-lab-art{width:100%;color:var(--lab-accent)}.st-case{border:1px solid var(--line,#cad0cb);border-radius:16px;padding:clamp(16px,3vw,28px);margin:18px 0;background:var(--panel,transparent)}.st-case h3{font-size:22px;margin:6px 0}.st-case p{line-height:1.65}.st-case-tag{font-size:12px;color:var(--lab-accent);font-weight:650}.st-dialogue{display:grid;gap:14px;padding:20px 0}.st-turn{border:1px solid var(--line,#cad0cb);border-radius:14px;padding:12px 16px;width:84%;line-height:1.55;animation:stEnter .3s ease-out}.st-turn[data-role=therapist]{justify-self:end;border-left:3px solid var(--lab-accent)}.st-turn small{font-size:11px;font-weight:700;color:var(--lab-accent);display:block;margin-bottom:4px}.st-lab-actions{display:flex;flex-wrap:wrap;gap:8px}.st-lab-actions button{padding:8px 14px;border:1px solid var(--line,#cad0cb);border-radius:8px;background:transparent;color:inherit;cursor:pointer}.st-case details{margin:14px 0;line-height:1.6}.st-case summary{cursor:pointer;font-weight:600}.st-case a{overflow-wrap:anywhere}.st-empty{padding:22px;border:1px dashed var(--line,#cad0cb);border-radius:14px}.st-callout{margin:12px 0;font-size:12px;line-height:1.6;opacity:.85}.st-hub-tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.st-hub-tools button{padding:12px 16px;border:1px solid var(--line,#cad0cb);border-radius:12px;color:inherit;background:transparent;font:inherit;cursor:pointer}.st-hub-tools button:hover{border-color:var(--subject-accent,#548075)}@keyframes stEnter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media(max-width:760px){.st-main[data-focus=both]{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.st-divider{display:none}.st-head{gap:6px}.st-brand small{max-width:55vw}.st-btn,.st-select{font-size:12px;padding:7px}.st-lab-intro{grid-template-columns:1fr}.st-lab-art{max-width:120px}.st-turn{width:94%}}@media(prefers-reduced-motion:reduce){#psStudyDialog,.st-lab,.st-turn{animation:none!important}.st-btn{transition:none!important}}`;
 const style=document.createElement('style');style.textContent=css+`/* Modo Aula: superfície, contraste e ritmo do Meu Espaço. */
 #psStudyDialog{--st-bg:var(--bg,#f6f7fa);--st-card:var(--paper,#fff);--st-ink:var(--ink,#1a2634);--st-muted:var(--muted,#637286);--st-line:var(--line,#e4e9f0);--st-accent:#64877a;--st-surface:color-mix(in srgb,var(--st-card) 90%,var(--st-accent));font-family:inherit;font-size:13px}
 html[data-theme=dark] #psStudyDialog{--st-bg:var(--bg,#141827);--st-card:var(--paper,#202638);--st-ink:var(--ink,#e9edf6);--st-muted:var(--muted,#a7b3c6);--st-line:var(--line,#303b4e);--st-accent:#a4c6b8}
@@ -193,8 +210,8 @@ for(const event of ['keydown','keyup'])document.addEventListener(event,e=>handle
 document.addEventListener('pointerdown',()=>resetMaterialKeys(),true);
 document.addEventListener('visibilitychange',()=>resetMaterialKeys());
 window.addEventListener?.('blur',()=>resetMaterialKeys());
-function noteFrame(s,subject){const frame=s.el.querySelector('.st-frame');frame.addEventListener('load',()=>{try{frame.contentWindow.PSICO_NOTEBOOK_STUDY?.tools(s.el.classList.contains('st-hidden-tools'));frame.contentWindow.PSICO_NOTEBOOK_STUDY?.syncKeys()}catch(_){}},{once:true});frame.src='caderno.html?v=20261205-study-5&study=1&semester='+encodeURIComponent(s.semester)+(subject?'&subject='+encodeURIComponent(subject):'');}
-function close(){const s=session;if(!s||s.closing)return;s.closing=true;try{s.el.querySelector('.st-frame').contentWindow.PSICO_NOTEBOOK_STUDY?.commit()}catch(_){}session=null;clearInterval(s.guard);s.resize?.disconnect();s.task?.cancel?.();s.loading?.destroy?.();s.doc?.destroy?.();for(const pane of Object.values(s.panes||{})){try{pane.querySelector('.st-tool-frame')?.contentWindow?.PSICO_STUDY_EDITOR?.commit?.()}catch(_){}}s.el.close();s.el.remove();s.trigger?.focus?.()}
+function noteFrame(s,subject){const frame=s.el.querySelector('.st-frame');frame.addEventListener('load',()=>{try{frame.contentWindow.PSICO_NOTEBOOK_STUDY?.tools(s.el.classList.contains('st-hidden-tools'));frame.contentWindow.PSICO_NOTEBOOK_STUDY?.syncKeys()}catch(_){}},{once:true});frame.src='caderno.html?v=20261215-fluid-v1&study=1&semester='+encodeURIComponent(s.semester)+(subject?'&subject='+encodeURIComponent(subject):'');}
+function close(){const s=session;if(!s||s.closing)return;s.closing=true;s.voiceRequest?.abort();try{s.el.querySelector('.st-frame').contentWindow.PSICO_NOTEBOOK_STUDY?.commit()}catch(_){}session=null;clearInterval(s.guard);s.resize?.disconnect();s.task?.cancel?.();s.loading?.destroy?.();s.doc?.destroy?.();for(const pane of Object.values(s.panes||{})){try{pane.querySelector('.st-tool-frame')?.contentWindow?.PSICO_STUDY_EDITOR?.commit?.()}catch(_){}}s.el.close();s.el.remove();s.trigger?.focus?.()}
 function status(s,msg){s.el.querySelector('.st-note').textContent=msg}
 function blank(s,title,text,action=false){const view=s.el.querySelector('.st-view');view.dataset.loaded='false';view.innerHTML='<div class="st-blank"><svg class="st-empty-art" viewBox="0 0 176 124" fill="none" aria-hidden="true"><rect x="8" y="24" width="130" height="83" rx="10" stroke="currentColor" opacity=".12" fill="currentColor"/><rect x="26" y="9" width="142" height="93" rx="9" fill="var(--st-card)" stroke="var(--st-line)"/><path d="M39 23h114v65H39z" fill="var(--st-surface)"/><path d="M50 72l23-19 17 13 24-29 26 35" stroke="var(--st-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="66" cy="39" r="6" fill="var(--st-accent)" opacity=".55"/><path d="M89 102v13m-20 0h40" stroke="var(--st-accent)" stroke-width="2" stroke-linecap="round"/></svg><h2>'+esc(title)+'</h2><p>'+esc(text)+'</p>'+(action?'<div class="st-import-drop"><button type="button" class="st-btn st-primary" data-st="local">Importar material do computador</button><small>Ou arraste o PDF baixado do Moodle para cá.</small><small>PDF · até 100 MB · arquivo privado, aberto no dispositivo</small></div>':'')+'</div>'}
 function localPDFError(file){
@@ -225,13 +242,13 @@ function installLocalImport(s){
  s.el.addEventListener('drop',e=>{if(isFile(e)){e.preventDefault();depth=0;overlay.hidden=true}});
 }
 function controls(s){const d=s.doc;s.el.querySelector('[data-st=prev]').disabled=!d||s.page<=1;s.el.querySelector('[data-st=next]').disabled=!d||s.page>=d.numPages;s.el.querySelector('.st-page').textContent=d?'Página '+s.page+' de '+d.numPages:'Sem documento';s.el.querySelector('.st-progress span').style.width=d?(s.page/d.numPages*100)+'%':'0%';s.el.querySelector('.st-zoom-value').textContent=Math.round(s.zoom*100)+'%';for(const a of ['minus','fit','plus'])s.el.querySelector('[data-st='+a+']').disabled=!d;const title=s.el.querySelector('.st-file-title');title.textContent=d?s.title:'Nenhum material aberto';title.title=d?s.title:'';s.el.querySelector('.st-overline').textContent=d?(s.restricted?'Material da disciplina':'Material pessoal · PDF'):'Material de aula'}
-async function draw(s){if(session!==s||!s.doc)return;const view=s.el.querySelector('.st-view');if(!view.clientWidth||!view.clientHeight)return;const seq=++s.renderSeq,pageNumber=s.page;s.task?.cancel?.();try{const p=await s.doc.getPage(pageNumber);if(session!==s||seq!==s.renderSeq)return;const base=p.getViewport({scale:1}),pad=parseFloat(getComputedStyle(view).paddingLeft)||0,padY=parseFloat(getComputedStyle(view).paddingTop)||0,width=Math.max(70,view.clientWidth-2*pad-2),height=Math.max(70,view.clientHeight-2*padY-2);const fit=base.width>base.height?Math.min(width/base.width,height/base.height):width/base.width,scale=fit*s.zoom,dpr=Math.min(2.5,window.devicePixelRatio||1,Math.sqrt(18000000/Math.max(1,base.width*base.height*scale*scale))),vp=p.getViewport({scale:scale*dpr}),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.floor(vp.width));canvas.height=Math.max(1,Math.floor(vp.height));canvas.style.width=Math.max(1,Math.floor(vp.width/dpr))+'px';canvas.style.height=Math.max(1,Math.floor(vp.height/dpr))+'px';const paper=document.createElement('div');paper.className='st-paper';paper.append(canvas);s.task=p.render({canvasContext:canvas.getContext('2d'),viewport:vp});await s.task.promise;if(session!==s||seq!==s.renderSeq)return;const changed=s.drawnPage!==pageNumber;view.dataset.loaded='true';if(changed)paper.classList.add('st-page-in');const oldX=view.scrollLeft,oldY=view.scrollTop;view.replaceChildren(paper);view.scrollLeft=changed?0:oldX;view.scrollTop=changed?0:oldY;s.drawnPage=pageNumber;controls(s);status(s,'PDF · '+(base.width>base.height?'Ajuste à tela':'Ajuste à largura'))}catch(e){if(e?.name!=='RenderingCancelledException'&&session===s&&seq===s.renderSeq)status(s,'Não foi possível renderizar esta página. Tente novamente.')}}
-async function load(s,source){s.chord.reset();const seq=++s.loadSeq;s.renderSeq++;s.task?.cancel?.();s.loading?.destroy?.();s.doc?.destroy?.();s.doc=null;s.drawnPage=null;s.el.querySelector('.st-import-error').hidden=true;controls(s);blank(s,'Abrindo material','Preparando a visualização em alta resolução.');try{let bytes,title;if(source instanceof File){const error=localPDFError(source);if(error)throw Error(error);bytes=new Uint8Array(await source.arrayBuffer());title=source.name;s.restricted=false}else{if(!access()||user()!==s.user)throw Error('Vincule o e-mail acadêmico para acessar os materiais da disciplina.');s.restricted=true;const material=s.materials[Number(source)];if(!material)throw Error('Selecione um material.');title=material.title;const url=await config.resolve(material.key);if(!access()||user()!==s.user)throw Error('Acesso acadêmico indisponível.');const res=await fetch(url,{credentials:'omit'});if(!res.ok)throw Error('Material indisponível.');bytes=new Uint8Array(await res.arrayBuffer())}if(session!==s||seq!==s.loadSeq)return;const lib=await getPDF();if(session!==s||seq!==s.loadSeq)return;s.loading=lib.getDocument({data:bytes,isEvalSupported:false});const doc=await s.loading.promise;if(session!==s||seq!==s.loadSeq){doc.destroy();return}s.doc=doc;s.page=1;s.zoom=1;s.title=title;controls(s);await draw(s)}catch(e){if(session===s&&seq===s.loadSeq){blank(s,'Material não aberto',e?.message||'Confira o arquivo e a conexão.',true);status(s,'Escolha outro PDF para continuar.')}}}
+async function draw(s){if(session!==s||!s.doc)return;const view=s.el.querySelector('.st-view');if(!view.clientWidth||!view.clientHeight)return;const seq=++s.renderSeq,pageNumber=s.page;s.task?.cancel?.();try{const p=await s.doc.getPage(pageNumber);if(session!==s||seq!==s.renderSeq)return;const base=p.getViewport({scale:1}),pad=parseFloat(getComputedStyle(view).paddingLeft)||0,padY=parseFloat(getComputedStyle(view).paddingTop)||0,width=Math.max(70,view.clientWidth-2*pad-2),height=Math.max(70,view.clientHeight-2*padY-2);const fit=base.width>base.height?Math.min(width/base.width,height/base.height):width/base.width,scale=fit*s.zoom,dpr=Math.min(window.PsicoQuality?.effective?.()==='performance'?1.5:2.5,window.devicePixelRatio||1,Math.sqrt(18000000/Math.max(1,base.width*base.height*scale*scale))),vp=p.getViewport({scale:scale*dpr}),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.floor(vp.width));canvas.height=Math.max(1,Math.floor(vp.height));canvas.style.width=Math.max(1,Math.floor(vp.width/dpr))+'px';canvas.style.height=Math.max(1,Math.floor(vp.height/dpr))+'px';const paper=document.createElement('div');paper.className='st-paper';paper.append(canvas);s.task=p.render({canvasContext:canvas.getContext('2d'),viewport:vp});await s.task.promise;if(session!==s||seq!==s.renderSeq)return;const changed=s.drawnPage!==pageNumber;view.dataset.loaded='true';if(changed)paper.classList.add('st-page-in');const oldX=view.scrollLeft,oldY=view.scrollTop;view.replaceChildren(paper);view.scrollLeft=changed?0:oldX;view.scrollTop=changed?0:oldY;s.drawnPage=pageNumber;controls(s);status(s,'PDF · '+(base.width>base.height?'Ajuste à tela':'Ajuste à largura'))}catch(e){if(e?.name!=='RenderingCancelledException'&&session===s&&seq===s.renderSeq)status(s,'Não foi possível renderizar esta página. Tente novamente.')}}
+async function load(s,source){guideReset(s);s.chord.reset();const seq=++s.loadSeq;s.renderSeq++;s.task?.cancel?.();s.loading?.destroy?.();s.doc?.destroy?.();s.doc=null;s.drawnPage=null;s.el.querySelector('.st-import-error').hidden=true;controls(s);blank(s,'Abrindo material','Preparando a visualização em alta resolução.');try{let bytes,title;if(source instanceof File){const error=localPDFError(source);if(error)throw Error(error);bytes=new Uint8Array(await source.arrayBuffer());title=source.name;s.restricted=false}else{if(!access()||user()!==s.user)throw Error('Vincule o e-mail acadêmico para acessar os materiais da disciplina.');s.restricted=true;const material=s.materials[Number(source)];if(!material)throw Error('Selecione um material.');title=material.title;const url=await config.resolve(material.key);if(!access()||user()!==s.user)throw Error('Acesso acadêmico indisponível.');const res=await fetch(url,{credentials:'omit'});if(!res.ok)throw Error('Material indisponível.');bytes=new Uint8Array(await res.arrayBuffer())}if(session!==s||seq!==s.loadSeq)return;const lib=await getPDF();if(session!==s||seq!==s.loadSeq)return;s.loading=lib.getDocument({data:bytes,isEvalSupported:false});const doc=await s.loading.promise;if(session!==s||seq!==s.loadSeq){doc.destroy();return}s.doc=doc;s.page=1;s.zoom=1;s.title=title;controls(s);await draw(s)}catch(e){if(session===s&&seq===s.loadSeq){blank(s,'Material não aberto',e?.message||'Confira o arquivo e a conexão.',true);status(s,'Escolha outro PDF para continuar.')}}}
 function setSplit(s,value){const n=Math.min(75,Math.max(25,value));s.split=n;s.el.querySelector('.st-main').style.setProperty('--st-split',n+'fr');s.el.querySelector('.st-main').style.setProperty('--st-other',(100-n)+'fr');s.el.querySelector('.st-divider').setAttribute('aria-valuenow',String(Math.round(n)))}
 
-const studyTools=['material','notebook','doc','deck','library','focus','extras'];
-const studyNames={material:'Material',notebook:'Caderno',doc:'PsicoDocs',deck:'Psico Slides',library:'Biblioteca',focus:'Concentração',extras:'Extras'};
-const studyPrimary=['material','notebook','doc','library','focus','extras'];
+const studyTools=['material','notebook','guide','doc','deck','library','focus','extras'];
+const studyNames={material:'Material',guide:'Revisão',notebook:'Caderno',doc:'PsicoDocs',deck:'Psico Slides',library:'Biblioteca',focus:'Concentração',extras:'Extras'};
+const studyPrimary=['material','notebook','guide','doc','library','focus','extras'];
 const studyPrefKey='psicoteca_study_layout_v1';
 function normalizeStudy(v){
  const migrate=tool=>tool==='mindmap'?'library':tool;
@@ -264,11 +281,163 @@ function studyTabbar(side){
  nav.innerHTML=studyPrimary.map(tool=>tool==='doc'?'<div class="st-tab st-editor-picker" data-editor-group><select aria-label="Escolher entre PsicoDocs e Psico Slides" data-study-editor><option value="" disabled>PsicoDocs / Slides</option><option value="doc">PsicoDocs</option><option value="deck">Psico Slides</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>':'<button type="button" class="st-tab" data-study-tool="'+tool+'" aria-pressed="false">'+studyNames[tool]+'</button>').join('');
  return nav;
 }
+// Consulta local. O índice pertence ao documento aberto e é descartado com ele.
+function guideWords(text){
+ return String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]{3,}/g)?.filter(w=>!['para','como','que','uma','das','dos','com','por','qual','quais','sobre','explique','significa','entre','esse','essa','isso','aula','foi','sao','tem','mais','esta','seu','sua','muito','tambem','pode','quando','ser','nos','nas','vamos','gente','entao','porque','cada','este','essa','pelo','pela','exemplo'].includes(w))||[]
+}
+function guideHighlights(text){
+ const chunks=text.split(/(?<=[.!?])\s+|\n+/).map(x=>x.trim()).filter(Boolean);
+ const counts=new Map();
+ for(const w of guideWords(text))counts.set(w,(counts.get(w)||0)+1);
+ const terms=[...counts].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([w])=>w);
+ const ranked=chunks.map((line,i)=>{
+  const words=new Set(guideWords(line));
+  return {line,i,score:terms.reduce((n,w)=>n+Number(words.has(w)),0)}
+ });
+ const selected=[...new Map(ranked.map(x=>[x.line,x])).values()].sort((a,b)=>b.score-a.score).slice(0,6).sort((a,b)=>a.i-b.i);
+ return selected.map(x=>'• '+x.line).join('\n\n')
+}
+function guideReset(s){
+ s.guideRun=(s.guideRun||0)+1;s.guidePages=new Map();
+ s.el.querySelector('[data-guide-results]')?.replaceChildren()
+}
+function mountGuide(s,pane){
+ pane.innerHTML=`<div class="st-guide">
+ <h2>Revisão da aula</h2>
+ <p>Consulte o PDF aberto em Material. A busca usa o texto do arquivo neste dispositivo.</p>
+ <form><label for="stQuestion">O que você quer entender?</label>
+ <div class="st-guide-row"><input id="stQuestion" maxlength="160" required placeholder="O que é memória de trabalho?"><button class="st-btn">Consultar PDF</button></div></form>
+ <div data-guide-results aria-live="polite"></div>
+ <h3>Notas da aula</h3>
+ <p>Cole a transcrição ou importe TXT, SRT ou VTT. Os trechos ficam nesta sessão até fechar o Modo Aula.</p>
+ <label class="st-guide-file">Importar transcrição<input type="file" accept=".txt,.srt,.vtt" data-transcript></label>
+ <details class="st-voice"><summary>Transcrever trecho de áudio</summary>
+ <p>Até 90 segundos e 10 MB por trecho. O áudio será enviado ao serviço de ditado da Psicoteca. Use apenas gravações autorizadas, sem dados sensíveis.</p>
+ <input type="file" data-audio aria-label="Trecho de áudio" accept="audio/webm,audio/ogg,audio/mp4,.m4a">
+ <label><input type="checkbox" data-consent> Tenho autorização para enviar este áudio.</label>
+ <button type="button" class="st-btn" data-send>Enviar e transcrever</button><p aria-live="polite" data-audio-msg></p></details>
+ <textarea data-guide-input maxlength="120000" rows="5" aria-label="Transcrição ou anotações" placeholder="Cole aqui as anotações da aula"></textarea>
+ <div class="st-guide-row"><button type="button" class="st-btn" data-outline>Destacar trechos</button><button type="button" class="st-btn" data-download>Baixar notas</button></div>
+ <p role="status"></p><textarea hidden data-notes rows="9" aria-label="Trechos selecionados para editar"></textarea>
+ </div>`;
+ const el=sel=>pane.querySelector(sel),out=el('[data-guide-results]'),input=el('[data-guide-input]'),notes=el('[data-notes]'),msg=el('[role=status]');
+ guideReset(s);
+ el('form').onsubmit=async e=>{
+  e.preventDefault();
+  const doc=s.doc,run=++s.guideRun,query=[...new Set(guideWords(el('input').value))];
+  const valid=()=>session===s&&s.doc===doc&&run===s.guideRun&&user()===s.user&&(!s.restricted||access());
+  if(!doc){out.textContent='Abra um PDF em Material e repita a consulta.';return}
+  if(!query.length){out.textContent='Inclua o nome de um conceito.';return}
+  const hits=[];let readable=false;
+  try{
+   for(let i=1;i<=doc.numPages&&valid();i++){
+    if(!s.guidePages.has(i)){
+     out.textContent='Lendo página '+i+' de '+doc.numPages+'…';
+     const page=await doc.getPage(i);if(!valid())return;
+     const content=await page.getTextContent();if(!valid())return;
+     const text=content.items.map(x=>x.str).join(' ').replace(/\s+/g,' ').trim();
+     s.guidePages.set(i,text);
+     if(i%5===0)await new Promise(r=>setTimeout(r,0))
+    }
+    if(!valid())return;
+    const text=s.guidePages.get(i);if(text)readable=true;
+    let best=0,excerpt='';
+    for(const sentence of text.split(/(?<=[.!?])\s+/)){
+     const words=new Set(guideWords(sentence)),matches=query.filter(w=>words.has(w));
+     if(!matches.length)continue;
+     const score=matches.length+(/\b(significa|define|consiste|refere)\b| é /i.test(sentence) ? .25 : 0);
+     if(score>best){
+      best=score;
+      const pos=sentence.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().indexOf(matches[0]);
+      const start=Math.max(0,pos-140);
+      excerpt=(start?'…':'')+sentence.slice(start,start+480)+(sentence.length>start+480?'…':'')
+     }
+    }
+    if(best)hits.push({i,best,excerpt});
+    if(i%20===0)await new Promise(r=>setTimeout(r,0))
+   }
+   if(!valid())return;
+   out.textContent=hits.length?'Trechos de '+s.title:readable?'Nenhum trecho encontrado. Tente outro termo.':'Este PDF não tem texto pesquisável.';
+   for(const hit of hits.sort((a,b)=>b.best-a.best).slice(0,4)){
+    const block=document.createElement('article'),button=document.createElement('button');
+    block.textContent=hit.excerpt;button.type='button';button.className='st-btn';button.textContent='Abrir página '+hit.i;
+    button.onclick=()=>{
+     if(!valid())return;
+     const other=pane.dataset.side==='left'?'right':'left';
+     s.page=hit.i;s.el.querySelector('.st-main').dataset.focus='both';
+     if(s.layout[other]!=='material')switchStudy(s,other,'material');else void draw(s);
+     const focus=s.el.querySelector('[data-st=focus] [data-st-label]');if(focus){focus.textContent='Só esquerda';focus.closest('button').setAttribute('aria-label','Mostrar somente painel esquerdo')}
+    };
+    block.append(button);out.append(block)
+   }
+  }catch(_){if(valid())out.textContent='Não foi possível ler o texto deste PDF. Tente outro arquivo.'}
+ };
+ // Envio explícito de um trecho pelo mesmo serviço autenticado do ditado.
+ const audioFile=el('[data-audio]'),send=el('[data-send]'),audioMsg=el('[data-audio-msg]');
+ send.onclick=async()=>{
+  const file=audioFile.files[0];
+  const type=file?.type.split(';')[0].replace('audio/x-m4a','audio/mp4');
+  const ext=({'audio/webm':'webm','audio/ogg':'ogg','audio/mp4':'mp4'})[type];
+  if(!file||!ext||!file.size||file.size>10*1024*1024){audioMsg.textContent='Selecione um áudio WebM, OGG ou M4A de até 10 MB.';return}
+  if(!el('[data-consent]').checked){audioMsg.textContent='Confirme a autorização de envio antes de continuar.';return}
+  const valid=()=>session===s&&s.user===user()&&!s.closing;
+  const audio=document.createElement('audio'),url=URL.createObjectURL(file);
+  const controller=s.voiceRequest=new AbortController();
+  send.disabled=true;audioFile.disabled=true;audioMsg.textContent='Verificando trecho…';
+  let timer=setTimeout(()=>controller.abort(),60000);
+  try{
+   await new Promise((resolve,reject)=>{
+    audio.onloadedmetadata=resolve;audio.onerror=reject;
+    controller.signal.addEventListener('abort',reject,{once:true});
+    audio.preload='metadata';audio.src=url
+   });
+   if(!Number.isFinite(audio.duration)||audio.duration<=0||audio.duration>90.1){
+    audioMsg.textContent='Use um arquivo com duração identificável de até 90 segundos. Para aulas longas, importe a transcrição.';return
+   }
+   const auth=await window.uentzoulAIAuth?.getSession?.();
+   if(!valid()||!auth?.access_token||!el('[data-consent]').checked)throw Error();
+   const cfg=JSON.parse(document.getElementById('uentzoul-auth-config').textContent);
+   const form=new FormData();form.append('audio',new File([file],'aula.'+ext,{type}));
+   audioMsg.textContent='Transcrevendo trecho…';
+   const response=await fetch(cfg.url+'/functions/v1/ditado-voz',{method:'POST',signal:controller.signal,headers:{Authorization:'Bearer '+auth.access_token,apikey:cfg.publishableKey},body:form});
+   if(!response.ok)throw Error();
+   const text=String((await response.json()).text||'').trim();
+   if(!text||!valid())throw Error();
+   if(input.value.length+text.length+1>input.maxLength){audioMsg.textContent='Sem espaço nas notas. Transcrição: '+text;return}
+   input.value=(input.value+'\n'+text).trim();audioMsg.textContent='Trecho adicionado. Revise a transcrição.';audioFile.value=''
+  }catch(_){if(valid())audioMsg.textContent='Não foi possível transcrever. Confira o arquivo e a conexão ou importe o texto.'}
+  finally{
+   clearTimeout(timer);URL.revokeObjectURL(url);s.voiceRequest=null;
+   send.disabled=false;audioFile.disabled=false;el('[data-consent]').checked=false
+  }
+ };
+ el('[data-transcript]').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;e.target.value='';
+  if(!/\.(txt|srt|vtt)$/i.test(file.name)||file.size>1000000){msg.textContent='Use TXT, SRT ou VTT de até 1 MB.';return}
+  try{
+   const raw=(await file.text()).replace(/\r/g,'').split('\n').filter(x=>!/^\s*(WEBVTT|\d+\s*$|.*-->)/.test(x)).join('\n').trim();
+   if(!raw||raw.length+input.value.length+1>input.maxLength){msg.textContent='Importe um trecho com texto, até 120 mil caracteres no total.';return}
+   input.value=(input.value+'\n'+raw).trim();msg.textContent='Transcrição adicionada.'
+  }catch(_){msg.textContent='Não foi possível abrir a transcrição.'}
+ };
+ el('[data-outline]').onclick=()=>{
+  if(!input.value.trim()){msg.textContent='Adicione a transcrição ou as anotações.';return}
+  const next=guideHighlights(input.value);
+  if(notes.value&&notes.value!==next&&!confirm('Substituir os trechos editados?'))return;
+  notes.hidden=false;notes.value=next;msg.textContent='Trechos selecionados por palavras recorrentes. Revise e edite antes de baixar.';notes.focus()
+ };
+ el('[data-download]').onclick=()=>{
+  const text=[notes.value,input.value].filter(Boolean).join('\n\n———\n\n');
+  if(!text.trim()){msg.textContent='Adicione anotações antes de baixar.';return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download='Notas-da-aula.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ }
+}
 function studyPane(s,tool){
  if(s.panes[tool])return s.panes[tool];
  const pane=document.createElement('section');pane.className='st-pane';pane.setAttribute('aria-label',studyNames[tool]);pane.hidden=true;
+ if(tool==='guide'){mountGuide(s,pane);s.el.querySelector('.st-main').append(pane);s.panes.guide=pane;return pane}
  const frame=document.createElement('iframe');frame.className='st-tool-frame';frame.title=studyNames[tool];frame.referrerPolicy='same-origin';frame.allow='fullscreen';
- const urls={doc:'meu-espaco.html?v=20261207-study&studyTool=doc',deck:'meu-espaco.html?v=20261207-study&studyTool=deck',library:'biblioteca-modo-aula.html?v=20261207-books-v1',focus:'concentracao.html?v=20261204-hd-scenes-v1',extras:'extras.html?v=20261207-study&study=1'};
+ const urls={doc:'meu-espaco.html?v=20261215-fluid-v1&studyTool=doc',deck:'meu-espaco.html?v=20261215-fluid-v1&studyTool=deck',library:'biblioteca-modo-aula.html?v=20261207-books-v1',focus:'concentracao.html?v=20261215-fluid-v1',extras:'extras.html?v=20261207-study&study=1'};
  pane.append(frame);s.el.querySelector('.st-main').append(pane);frame.src=urls[tool];s.panes[tool]=pane;return pane;
 }
 function applyStudy(s){
@@ -312,7 +481,7 @@ function open(_mode='class',subject=null){
  el.addEventListener('cancel',e=>{e.preventDefault();close()});
  const divider=el.querySelector('.st-divider'),main=el.querySelector('.st-main');divider.addEventListener('pointerdown',e=>{divider.setPointerCapture(e.pointerId);e.preventDefault()});divider.addEventListener('pointermove',e=>{if(divider.hasPointerCapture(e.pointerId)){const r=main.getBoundingClientRect(),padding=parseFloat(getComputedStyle(main).paddingLeft)||0,available=Math.max(1,r.width-2*padding-divider.offsetWidth);setSplit(s,(e.clientX-r.left-padding-divider.offsetWidth/2)/available*100)}});divider.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();setSplit(s,s.split+(e.key==='ArrowRight'?3:-3));saveStudy(s)}});
  divider.addEventListener('lostpointercapture',()=>saveStudy(s));let timer=0;s.resize=new ResizeObserver(()=>{clearTimeout(timer);timer=setTimeout(()=>{if(session===s&&s.doc&&!s.panes.material.hidden)void draw(s)},130)});s.resize.observe(el.querySelector('.st-view'));
- s.guard=setInterval(()=>{if(user()!==s.user){close();return}if(s.restricted&&!access()){s.loadSeq++;s.renderSeq++;s.task?.cancel?.();s.loading?.destroy?.();s.doc?.destroy?.();s.doc=null;s.restricted=false;list();controls(s);blank(s,'Acesso acadêmico encerrado','Vincule novamente seu e-mail para abrir materiais da disciplina.')}},1200);
+ s.guard=setInterval(()=>{if(user()!==s.user){close();return}if(s.restricted&&!access()){guideReset(s);s.loadSeq++;s.renderSeq++;s.task?.cancel?.();s.loading?.destroy?.();s.doc?.destroy?.();s.doc=null;s.restricted=false;list();controls(s);blank(s,'Acesso acadêmico encerrado','Vincule novamente seu e-mail para abrir materiais da disciplina.')}},1200);
 }
 window.PSICO_STUDY={configure(c){config=c},open,close,lab:renderLab,cases,syncShortcuts,handleMaterialKey,chooseShortcuts,createMaterialChord,resetMaterialKeys,normalizeStudy,localPDFError};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-st-case-action]');if(b){caseAction(b);return}},true);

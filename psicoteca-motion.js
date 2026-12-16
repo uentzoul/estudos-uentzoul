@@ -11,14 +11,32 @@ function chooseQuality(pref,cores,memory){
  if(['full','balanced','performance'].includes(pref))return pref;
  const knownC=Number.isFinite(cores)&&cores>0,knownM=Number.isFinite(memory)&&memory>0;
  if((knownC&&cores<=2)||(knownM&&memory<=2)||(knownC&&cores<=4&&knownM&&memory<=4))return 'performance';
- if(knownM&&memory<=4)return 'balanced';
+ if((knownC&&cores<=4&&!knownM)||(knownM&&memory<=4))return 'balanced';
  return 'full';
 }
 const qualityKey='psicoteca-quality-v1',qualityLevels=['auto','full','balanced','performance'];
 function readQuality(){try{const v=localStorage.getItem(qualityKey);return qualityLevels.includes(v)?v:'auto'}catch(_){return 'auto'}}
-let quality=readQuality();
-function applyQuality(){const mode=chooseQuality(quality,navigator.hardwareConcurrency,navigator.deviceMemory);root.dataset.psQuality=mode;document.querySelectorAll('[data-pm-quality]').forEach(n=>n.value=quality);document.querySelectorAll('[data-pm-quality-note]').forEach(n=>n.textContent=(quality==='auto'?'Automático: ':'')+({full:'Qualidade máxima',balanced:'Equilibrado',performance:'Alto desempenho'}[mode])+' · imagens e animações preservadas.')}
-function setQuality(v){if(!qualityLevels.includes(v))return false;quality=v;try{localStorage.setItem(qualityKey,v)}catch(_){}applyQuality();return true}
+let quality=readQuality(),slowDevice=false;
+// Sample only during actual transitions. Never persist a temporary slowdown.
+let sampling=false;
+function sampleFrames(){
+ if(sampling||quality!=='auto'||slowDevice||document.hidden||root.dataset.psQuality==='performance')return;
+ sampling=true;
+ let prev=0,slow=0,count=0;
+ function sample(now){
+  if(document.hidden||quality!=='auto'){sampling=false;return}
+  if(prev&&now-prev>43)slow++;
+  prev=now;
+  if(++count<15){requestAnimationFrame(sample);return}
+  sampling=false;
+  if(slow>=7){slowDevice=true;applyQuality()}
+ }
+ requestAnimationFrame(sample)
+}
+window.addEventListener('uentzoul:route',sampleFrames);
+window.addEventListener('load',sampleFrames,{once:true});
+function applyQuality(){const mode=quality==='auto'&&slowDevice?'performance':chooseQuality(quality,navigator.hardwareConcurrency,navigator.deviceMemory);root.dataset.psQuality=mode;document.querySelectorAll('[data-pm-quality]').forEach(n=>n.value=quality);document.querySelectorAll('[data-pm-quality-note]').forEach(n=>n.textContent=(quality==='auto'?'Automático: ':'')+({full:'Qualidade máxima',balanced:'Equilibrado',performance:'Alto desempenho'}[mode])+(mode==='performance'?' · efeitos simplificados.':' · imagens e animações preservadas.'))}
+function setQuality(v){if(!qualityLevels.includes(v))return false;quality=v;slowDevice=false;try{localStorage.setItem(qualityKey,v)}catch(_){}applyQuality();return true}
 window.PsicoQuality=Object.freeze({getPreference:()=>quality,effective:()=>root.dataset.psQuality,setPreference:setQuality});
 applyQuality();
 function effective(){return media.matches?'off':preference}
@@ -27,7 +45,9 @@ function duration(name){return enabled()?(name==='special'&&preference==='full'?
 function cancel(){for(const a of active)a.cancel();active.clear()}
 function apply(){root.dataset.psMotion=effective();Object.keys(timing).forEach(n=>root.style.setProperty('--pm-'+n,duration(n)+'ms'));if(!enabled())cancel();document.querySelectorAll('[data-pm-pref]').forEach(n=>n.value=preference);document.querySelectorAll('[data-pm-note]').forEach(n=>n.textContent=media.matches?'Movimento reduzido do dispositivo ativo.':persistent?'Preferência salva neste navegador.':'Preferência desta sessão.')}
 function setPreference(v){if(!levels.includes(v))return false;preference=v;try{localStorage.setItem(key,v);persistent=true}catch(e){persistent=false}apply();return true}
-function animate(el,frames,options={}){if(!enabled()||document.hidden||typeof el?.animate!=='function')return null;const a=el.animate(frames,{duration:duration('tab'),easing:'cubic-bezier(.2,.8,.2,1)',...options});active.add(a);const clean=()=>active.delete(a);a.addEventListener('finish',clean,{once:true});a.addEventListener('cancel',clean,{once:true});return a}
+function animate(el,frames,options={}){if(!enabled()||document.hidden||typeof el?.animate!=='function')return null;const opts={duration:duration('tab'),easing:'cubic-bezier(.22,.72,.22,1)',...options};
+ if(root.dataset.psQuality==='performance'){opts.duration=Math.min(165,opts.duration);opts.delay=0}
+ const a=el.animate(frames,opts);active.add(a);const clean=()=>active.delete(a);a.addEventListener('finish',clean,{once:true});a.addEventListener('cancel',clean,{once:true});return a}
 function mount(){queued=false;const row=document.querySelector('.sh-theme')?.closest('.sh-row');if(!row||row.parentElement.querySelector('[data-pm-pref]'))return;const node=document.createElement('div');node.className='sh-row';node.innerHTML='<div class="sh-row-copy"><strong>Intensidade das animações</strong><p data-pm-note></p></div><select class="sh-action" data-pm-pref aria-label="Intensidade das animações"><option value="minimal">Mínimo</option><option value="balanced">Equilibrado</option><option value="full">Completo</option></select>';row.after(node);node.querySelector('select').addEventListener('change',e=>setPreference(e.target.value));const qualityRow=document.createElement('div');qualityRow.className='sh-row';qualityRow.innerHTML='<div class="sh-row-copy"><strong>Desempenho e qualidade visual</strong><p data-pm-quality-note></p></div><select class="sh-action" data-pm-quality aria-label="Desempenho e qualidade visual"><option value="auto">Automático</option><option value="full">Qualidade máxima</option><option value="balanced">Equilibrado</option><option value="performance">Alto desempenho</option></select>';node.after(qualityRow);qualityRow.querySelector('select').addEventListener('change',e=>setQuality(e.target.value));applyQuality();apply()}
 function init(){mount();observer=new MutationObserver(records=>{if(queued)return;for(const r of records){if([...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.('.sh-theme,.sh-page')||n.querySelector?.('.sh-theme')))){queued=true;requestAnimationFrame(mount);break}}});observer.observe(document.body,{childList:true,subtree:true})}
 window.PsicoMotion=Object.freeze({getPreference:()=>preference,setPreference,effective,enabled,duration,animate,cancel});
@@ -42,26 +62,70 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
 'use strict';
 const root=document.documentElement,motion=window.PsicoMotion;
-if(!motion?.enabled()||document.hidden||!window.requestAnimationFrame)return;
+if(root.dataset.psQuality==='performance'||!motion?.enabled()||document.hidden||!window.requestAnimationFrame)return;
 const ns='http://www.w3.org/2000/svg';
 const phases={shell:[70,490],nav:[210,720],subjects:[340,850],daily:[490,1050],heading:[600,1070],cards:[720,1320],footer:[1040,1460],other:[320,950]};
 const total=1510;
 function introProgress(t,start,end){const x=Math.max(0,Math.min(1,(t-start)/(end-start)));return x*x*(3-2*x)}
+// Só animar os nós medidos na abertura. Os cartões recriados depois já entram visíveis.
+const entrances=[
+ [
+  "#siteSidebar",
+  "shell"
+ ],
+ [
+  "#siteSidebar :is(#nav,.semester-selector,.sidebar-appearance,.mobile-subject-slot)",
+  "nav"
+ ],
+ [
+  "#siteSidebar :is(#subjectNav,.navlbl,.sidebarfoot)",
+  "subjects"
+ ],
+ [
+  "#main .home-day-panel",
+  "daily"
+ ],
+ [
+  "#main :is(.course-intro,.course-empty)",
+  "heading"
+ ],
+ [
+  "#main .course-card",
+  "cards"
+ ],
+ [
+  "#main .home-privacy",
+  "footer"
+ ],
+ [
+  "#main:not(:has(>.home-brand-hero))",
+  "other"
+ ],
+ [
+  "#main .ps-home-account-slot",
+  "nav"
+ ]
+];
+const fades=[];
+function fadeIn(){
+ if(typeof Element.prototype.animate!=='function')return;
+ try{
+  for(const [selector,phase] of entrances){
+   const [start,end]=phases[phase];
+   for(const node of document.querySelectorAll(selector)){
+    fades.push(node.animate([{opacity:0},{opacity:1}],{duration:end-start,delay:start,fill:'both',easing:'cubic-bezier(.33,0,.67,1)'}))
+   }
+  }
+  if(fades.length)root.dataset.psFading='true'
+ }catch(_){for(const a of fades.splice(0))a.cancel()}
+}
 const style=document.createElement('style');
 style.id='psico-first-drawing-css';
 style.textContent=`
 /* Only the initial document entrance owns these opacities. Layout stays intact. */
 html[data-ps-intro] #main:has(>.home-brand-hero) :is(.home-daily,.course-intro,.course-grid,.home-privacy){animation:none!important}
 @media(prefers-reduced-motion:no-preference){
-html.app-ready[data-ps-intro="active"] #siteSidebar{opacity:var(--pi-shell,0)!important}
-html.app-ready[data-ps-intro="active"] #siteSidebar :is(#nav,.semester-selector,.sidebar-appearance,.mobile-subject-slot){opacity:var(--pi-nav,0)!important}
-html.app-ready[data-ps-intro="active"] #siteSidebar :is(#subjectNav,.navlbl,.sidebarfoot){opacity:var(--pi-subjects,0)!important}
-html.app-ready[data-ps-intro="active"] #main .home-day-panel{opacity:var(--pi-daily,0)!important}
-html.app-ready[data-ps-intro="active"] #main :is(.course-intro,.course-empty){opacity:var(--pi-heading,0)!important}
-html.app-ready[data-ps-intro="active"] #main .course-card{opacity:var(--pi-cards,0)!important}
-html.app-ready[data-ps-intro="active"] #main .home-privacy{opacity:var(--pi-footer,0)!important}
-html.app-ready[data-ps-intro="active"] #main:not(:has(>.home-brand-hero)){opacity:var(--pi-other,0)!important}
-html.app-ready[data-ps-intro="active"] #main .ps-home-account-slot{opacity:var(--pi-nav,0)!important}
+${entrances.map(([selector,phase])=>'html.app-ready[data-ps-intro="active"]:not([data-ps-fading]) '+selector+'{opacity:var(--pi-'+phase+',0)!important}').join('\n')}
 }
 #psicoFirstDrawing{position:fixed;inset:0;width:100%;height:100%;z-index:110;pointer-events:none;overflow:hidden;color:var(--ink);contain:strict}
 #psicoFirstDrawing rect,#psicoFirstDrawing path{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -90,7 +154,8 @@ function finish(){
  cancelAnimationFrame(frame);clearTimeout(watchdog);
  rootObserver.disconnect();
  layer?.remove();shapes=[];
- root.dataset.psIntro='done';
+ root.dataset.psIntro='done';delete root.dataset.psFading;
+ for(const a of fades.splice(0))a.cancel();
  for(const name of Object.keys(phases))root.style.removeProperty('--pi-'+name);
  document.removeEventListener('pointerdown',finish,true);
  document.removeEventListener('keydown',finish,true);
@@ -109,7 +174,7 @@ function start(){
   if(!side||!main){finish();return}
   layer=document.createElementNS(ns,'svg');layer.id='psicoFirstDrawing';layer.setAttribute('aria-hidden','true');layer.setAttribute('focusable','false');document.body.append(layer);
   // Capture final reserved boxes once. Late content never moves a running stroke.
-  collect();
+  collect();fadeIn();
   zero=performance.now();watchdog=setTimeout(finish,total+350);
   frame=requestAnimationFrame(tick);
  }catch(_){finish()}
@@ -169,13 +234,14 @@ function tick(now){
   if(!motion.enabled()||document.hidden){finish();return}
   const t=Math.max(0,now-zero);
   if(t>=total){finish();return}
-  const economy=root.dataset.psQuality==='performance';if(economy&&now-lastTick<30){frame=requestAnimationFrame(tick);return}lastTick=now;
-  for(const [name,[start,end]] of Object.entries(phases)){const value=String(introProgress(t,start,end));if(phaseValues.get(name)!==value){phaseValues.set(name,value);root.style.setProperty('--pi-'+name,value)}}
+  if(root.dataset.psQuality==='performance'){finish();return}
+  const economy=root.dataset.psQuality==='balanced';if(now-lastTick<(economy?30:14)){frame=requestAnimationFrame(tick);return}lastTick=now;
+  if(!fades.length)for(const [name,[start,end]] of Object.entries(phases)){const value=String(+introProgress(t,start,end).toFixed(3));if(phaseValues.get(name)!==value){phaseValues.set(name,value);root.style.setProperty('--pi-'+name,value)}}
   for(const shape of shapes){const {path,phase,delay}=shape;
    const [start,end]=phases[phase];
    const draw=introProgress(t,start-150+delay,Math.min(end-110,start+300+delay));
    const fade=1-introProgress(t,end-210,end+70);
-   const offset=String(1-draw),opacity=String(.65*fade);if(shape.offset!==offset){shape.offset=offset;path.setAttribute('stroke-dashoffset',offset)}if(shape.opacity!==opacity){shape.opacity=opacity;path.setAttribute('opacity',opacity)}
+   const offset=String(+(1-draw).toFixed(3)),opacity=String(+(.65*fade).toFixed(3));if(shape.offset!==offset){shape.offset=offset;path.setAttribute('stroke-dashoffset',offset)}if(shape.opacity!==opacity){shape.opacity=opacity;path.setAttribute('opacity',opacity)}
   }
   frame=requestAnimationFrame(tick);
  }catch(_){finish()}

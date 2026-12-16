@@ -70,3 +70,48 @@ html:not([data-theme="dark"]) .pst-studio .pst-cue small{color:var(--pst-muted)}
 html:not([data-theme="dark"])[data-ps-surface="workspace"] :is(.v-save,.v-statusbar,.v-outlineempty,.v-outlineitem,.library-card-meta,.library-empty,.cv-hint,.cv-art-count,.cv-art-grid button>small,.pt-note,.pt-card small,.deck-inspector label){color:var(--ps-ui-muted)}
 html:not([data-theme="dark"])[data-ps-surface="notebook"]{--nb-muted:var(--ps-ui-muted)}
 html:not([data-theme="dark"])[data-ps-surface="workspace"] :is(.v-ribbon,.cv-panel,.library-top,.library-content) :is(input,textarea)::placeholder{color:#626b7f;opacity:1}
+
+/* Efeitos de baixo custo. O conteúdo continua visível durante a entrada. */
+html[data-ps-quality="performance"] #siteSidebar{transition:none!important}
+html[data-ps-quality="performance"] #main .home-brand-pending :is(.home-brand-trace,.home-brand-solid,.home-brand-letter>span,.home-brand-page),
+html[data-ps-quality="performance"] #main .home-brand-pending~:is(.home-daily,.home-privacy),
+html[data-ps-quality="performance"] #main .home-brand-pending~#homeCourses :is(.course-intro,.course-grid){animation:none!important}
+@media(prefers-reduced-motion:no-preference){
+ html.app-ready[data-ps-quality="performance"]:is([data-ps-motion="balanced"],[data-ps-motion="full"]) #main>.home-brand-hero{animation:psLightEntry .18s ease-out}
+}
+@keyframes psLightEntry{from{opacity:.76;transform:translateY(2px)}to{opacity:1;transform:none}}
+@media(max-width:1120px){
+ #main .home-schedule .home-time-plot{height:auto;margin:1px;display:grid;gap:6px}
+ #main .home-schedule .home-time-tick{display:none}
+ #main .home-schedule .home-class-block{position:relative;inset:auto;min-height:54px;height:auto;gap:3px;padding:8px 10px}
+ #main .home-schedule .pm-home-now,#main .home-schedule .pm-home-now span{position:static;transform:none;width:auto;height:auto;background:none;order:1}
+ #main .home-schedule .pm-home-now::before{display:none}
+ #main .home-schedule .home-class-block.pm-home-current{border-left-width:5px}
+}
+@media(max-width:760px){
+ #main:has(>.home-brand-hero) .home-schedule.home-day-panel{height:auto;min-height:0;grid-template-rows:auto auto}
+ #main:has(>.home-brand-hero) .home-schedule .home-day-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;height:auto;gap:5px}
+ #main .home-schedule .home-day-head>div:first-child{display:contents}
+ #main:has(>.home-brand-hero) .home-schedule .home-day-head p{grid-column:1/-1;grid-row:2;display:block;white-space:normal;overflow-wrap:anywhere}
+ #main .home-schedule .home-day-head button{min-height:36px}
+ #main:has(>.home-brand-hero) .home-reading:has(.home-day-empty):not(:has(.home-reading-row)){height:auto;min-height:112px;grid-template-rows:auto auto}
+ #main :is(.sh-row,.home-day-head,.course-card) :is(button,a,select):focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+ #main .sh-row:has([data-pm-pref],[data-pm-quality]){flex-wrap:wrap;gap:8px}
+ #main .sh-row :is([data-pm-pref],[data-pm-quality]){max-width:100%;min-height:44px;font-size:16px}
+}
+html[data-ps-quality="performance"] .pm-tour-entry.is-first-visit .pm-tour-launch,
+html[data-ws-economy="true"] .ws-editorial-art path{animation:none!important;stroke-dashoffset:0;fill-opacity:1}
+.pm-month-events{display:none}
+@media(max-width:760px){
+ #main .agenda-calendar :is(.agenda-calendar-top,.agenda-calendar-weekdays,.agenda-calendar-grid){min-width:0}
+ #main .agenda-calendar .agenda-calendar-top{flex-wrap:wrap;gap:4px 12px}
+ #main .agenda-calendar .agenda-calendar-grid{grid-auto-rows:minmax(44px,auto)}
+ #main .agenda-calendar .agenda-cal-day{min-height:44px;align-items:center;justify-content:center;padding:4px;gap:2px}
+ #main .agenda-calendar .agenda-cal-events{display:none}
+ #main .agenda-calendar .agenda-cal-day:has(.agenda-cal-event)::after{content:"";width:6px;height:6px;background:var(--blue);border-radius:50%}
+ #main .pm-month-events{display:grid;gap:12px;padding:14px;border-top:1px solid var(--line)}
+ #main .pm-event-row{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;font-size:13px;align-items:baseline}
+ #main .pm-event-row>div{display:grid;gap:6px}
+ #main .pm-event-row .agenda-cal-event{min-height:44px;padding:9px 12px}
+ #main .pm-event-row .agenda-cal-event :is(strong,small){font-size:13px;overflow-wrap:anywhere}
+}

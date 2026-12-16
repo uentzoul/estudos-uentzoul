@@ -323,6 +323,29 @@ def deck_checks(page, f, mode, device, report):
     g2=geometry(f,"#cvDesignResults .cv-design-pagination")
     assert abs(g1["y"]-g2["y"]) <= 1, (g1,g2)
     screenshot(page, device+"-"+mode+"-galeria")
+    if mode=="canva" and device=="desktop":
+        # Conferir a ligação visual sem solicitar arquivos de contas reais.
+        shown(f, 'img[data-pt-static]')
+        click(f, '[data-cv-topic=""]')
+        seen=set()
+        catalog=json.loads(Path("assets/canva-catalog/catalog.json").read_text())["items"]
+        expected={x["id"]:x["preview"] for x in catalog if not x.get("duplicateOf") and x.get("preview")}
+        for _ in range(len(catalog)+1):
+            rows=f.evaluate("""()=>[...document.querySelectorAll('#cvDesignResults .pt-card')].map(n=>[
+              n.querySelector('img').dataset.ptThumb,n.querySelector('img').getAttribute('src'),
+              [...n.querySelectorAll('[data-pt-drive]')].map(b=>b.dataset.ptDrive)])""")
+            assert rows
+            for key,src,buttons in rows:
+                assert key not in seen and buttons==[key,key]
+                assert src.split('?')[0].endswith('/'+expected[key])
+                seen.add(key)
+            forward=f.locator('[data-pt-page="1"]')
+            if forward.is_disabled():
+                break
+            forward.evaluate('el=>el.click()')
+        assert seen==set(expected)
+        report.append(f"{len(seen)} prévias associadas aos respectivos controles de importação")
+
     close_dialog(f)
     report.append("galeria compartilhada e paginação fora da rolagem")
     screenshot(page, device+"-"+mode)
@@ -338,7 +361,7 @@ def study_checks(browser):
     window.uentzoulAIAuth={user:()=>({id:'qa-study',is_anonymous:false}),client:()=>null};
     window.PSICO_ACADEMIC_ACCESS={verified:()=>false};window.PSICO_NOTEBOOK_IS_PHONE=()=>false;
     // PDF.js API fixture: checks layout and interactions, not decoding of a real PDF.
-    window.pdfjsLib={GlobalWorkerOptions:{},getDocument:()=>({destroy(){},promise:Promise.resolve({numPages:3,destroy(){},getPage:async()=>({getViewport:({scale})=>({width:960*scale,height:540*scale}),render:({canvasContext})=>{canvasContext.fillStyle='#fafafa';canvasContext.fillRect(0,0,canvasContext.canvas.width,canvasContext.canvas.height);return {promise:Promise.resolve(),cancel(){}}}})})})};
+    window.pdfjsLib={GlobalWorkerOptions:{},getDocument:()=>({destroy(){},promise:Promise.resolve({numPages:3,destroy(){},getPage:async i=>({getTextContent:async()=>({items:[{str:i===2?"Memória de trabalho é um processo.":"Outra página."}]}),getViewport:({scale})=>({width:960*scale,height:540*scale}),render:({canvasContext})=>{canvasContext.fillStyle='#fafafa';canvasContext.fillRect(0,0,canvasContext.canvas.width,canvasContext.canvas.height);return {promise:Promise.resolve(),cancel(){}}}})})})};
     </script><script src="/psico-study.js"></script><script>
     PSICO_STUDY.configure({context:()=>({semester:'2026/2',subjects:{familia:'Psicologia da Família',tcc:'TCC'}}),materials:()=>[],resolve:async()=>{throw Error('no access')}});
     </script><button id="start" onclick="PSICO_STUDY.open('class')">Abrir aula</button><div id="lab"></div>
@@ -417,8 +440,10 @@ def study_checks(browser):
         assert editor.evaluate("el=>el===document.activeElement")
         assert editor.input_value()=="Anotação durante a aula"
         report.append("folhear durante a digitação sem alterar foco ou texto; terceira tecla e Alt direito ignorados")
+        before_zoom=nb.locator("#nbZoomText").inner_text()
         nb.locator('[data-nb-action="zoomOut"]').click()
         custom_zoom=nb.locator("#nbZoomText").inner_text()
+        assert custom_zoom!=before_zoom
         a=page.locator(".st-material").bounding_box()
         d=page.locator(".st-divider").bounding_box()
         n=page.locator(".st-notebook").bounding_box()
@@ -445,7 +470,17 @@ def study_checks(browser):
         assert page.locator(".st-material").is_visible() and page.locator(".st-notebook").is_visible()
         screenshot(page,"desktop-modo-aula-fixture")
         report.append("divisão redimensionável, zoom manual preservado, slides ajustados à área e controles de foco com leitor simulado")
-        page.locator("[data-st=close]").click()
+        click(page,'.st-tabs[data-side=right] [data-study-tool=guide]')
+        page.locator('#stQuestion').fill('O que é memória de trabalho?')
+        page.locator('#stQuestion').press('Enter')
+        click(page,'[data-guide-results] button')
+        assert '2 de 3' in page.locator('.st-page').inner_text()
+        page.locator('[data-guide-input]').fill('Anotações da aula. Memória e atenção.')
+        click(page,'[data-outline]')
+        assert 'Memória' in page.locator('[data-notes]').input_value()
+        report.append("consulta por conceito e destaques da transcrição")
+        assert page.locator('[data-st=close]').count()==2
+        page.locator(".st-back[data-st=close]").click()
         page.locator("#psStudyDialog").wait_for(state="detached")
         page.evaluate("document.getElementById('lab').innerHTML=PSICO_STUDY.lab('familia','2026/2')")
         page.locator("[data-st-case-action=next]").click()
