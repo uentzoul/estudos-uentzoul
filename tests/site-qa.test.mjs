@@ -2463,6 +2463,22 @@ test('Modo Aula unificado conecta caderno e materiais sem misturar permissões',
  assert.match(notebook,/railOpen=!studyMode/);assert.match(notebook,/studyManualZoom\|\|editing/);assert.match(notebook,/commit:\(\)=>\{if\(editing\)saveEditor\(false\)/);assert.match(source,/\.st-file-title/);assert.match(source,/base\.width>base\.height\?Math\.min/);
 });
 
+test('A textura utiliza as mesmas rotas do fundo escuro e não bloqueia a interface',()=>{
+ const base=html.split('<style id="psico-home-faceted-glass">')[1].split('</style>')[0];
+ const texture=html.split('<style id="psico-shared-dark-texture">')[1].split('</style>')[0];
+ const selector=base.match(/html\[data-theme="dark"\]:is\(.*?\) body(?=\{)/)[0];
+ assert.equal(texture.split(selector+'::after').length,3);
+ assert.match(texture,/@media screen and \(forced-colors:none\)/);
+ assert.match(texture,/pointer-events:none/);
+ assert.match(texture,/z-index:-1/);
+ assert.match(texture,/@media \(max-width:760px\)/);
+ assert.equal((texture.match(/radial-gradient\(/g)||[]).length,4);
+ const png=Buffer.from(texture.match(/url\(data:image\/png;base64,([A-Za-z0-9+/=]+)\)/)[1],'base64');
+ assert.equal(png.readUInt32BE(16),220);
+ assert.equal(png.readUInt32BE(20),220);
+ assert.doesNotMatch(texture,/https?:|animation:|transition:/);
+});
+
 test('Fundo geométrico padrão é compartilhado pelas rotas sem alterar superfícies especiais',()=>{
  const index=read('index.html'),workspace=read('meu-espaco.html'),extras=read('extras.html'),css=read('extras.css');
  const geometry=index.slice(index.indexOf('<style id="psico-home-faceted-glass">'),index.indexOf('<style id="psico-standard-geometry-embeds">'));
