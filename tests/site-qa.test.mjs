@@ -2702,3 +2702,50 @@ test('Consulta ao material preserva acentos nas notas e normaliza a busca',()=>{
  assert.match(s,/s\.restricted&&!access\(\)\)\{guideReset\(s\)/);
  assert.match(s,/async function load\(s,source\)\{guideReset\(s\)/)
 });
+
+test('Galeria Canva fixa os 12 modelos iniciais e renova os demais sem duplicações',()=>{
+ const source=read('meu-espaco.html'),catalog=JSON.parse(source.match(/const ptDriveCatalog=(\[[^\n]+\]);/)[1]);
+ const expected=["13kPyau6PhrO8_CLxTVpzaGrIgC2ng6vF","1S7gSYepx1a_G-qNUeCg21GAKNW-lO6wC","1yQkPCrk0FDehluQgvoYKAWVvfkkYPc2p","12o2P2V-0GDV1_9m7M0Xqbwn7q370NCIZ","11TBIVV1tDw3PiKaNoShoMvVJyHuv0ijr","1E3E43UMJaEH2THWWn6f_8y_AuTl-rkFi","1adMxmwrYMhN1TKAp-Ar2ZIhWLU0G2Rir","1RPkdcGhfismQZ_4T0j1qvYoErYYTh_gT","1Kecm8YVK1tNRHzUhwWsGpozeqe08vtnG","1xJ082iYUOA2WcvPcn08Kp5SObY3jbZ1H","1_sjoblbEUiLNTD7mLzJbtcSTzwYrjsGD","1x9h1n_9nD18MmIrK9YaRv-niOKFmH_LK"];
+ const metadata=JSON.parse(read('assets/canva-catalog/catalog.json')).items;
+ const ctx={ptNorm:s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),$:id=>id==='dialog'?{open:true,classList:{contains:()=>true}}:{},active:{kind:'deck'}};
+ vm.createContext(ctx);
+ vm.runInContext(source.slice(source.indexOf('function ptIsPsychology('),source.indexOf('function cvTopicButtons('))+source.slice(source.indexOf('let cvDesignOrders=new Map();'),source.indexOf('function cvOpenDesign(){'))+';this.order=cvDesignOrder;this.topic=ptTopic;this.reset=()=>{cvDesignOrders=new Map()}',ctx);
+ const ids=items=>Array.from(items,x=>x.id),psych=items=>items.filter(x=>ctx.topic(x)==='Psicologia'),live=metadata.filter(x=>!x.duplicateOf&&x.preview&&x.originalTitle&&x.category);
+ assert.deepEqual(ids(psych(ctx.order(catalog,'canva')).slice(0,12)),expected,'primeira abertura antes do catálogo remoto');
+ ctx.reset();
+ const first=ctx.order(live,'canva');
+ assert.deepEqual(ids(first.slice(0,12)),expected);
+ assert.deepEqual(ids(psych(first).slice(0,12)),expected);
+ assert.equal(new Set(ids(first)).size,live.length);
+ assert.deepEqual(ids(ctx.order(live,'canva')),ids(first),'paginar ou filtrar mantém a mesma ordem na sessão');
+ ctx.reset();
+ const second=ctx.order(live,'canva');
+ assert.deepEqual(ids(psych(second).slice(0,12)),expected);
+ assert.notEqual(second[12].id,first[12].id,'renovação começa após a página fixa');
+ const expanded=[...live,{id:'new',title:'Psicologia nova',originalTitle:'Psychology'}];
+ assert.deepEqual(ids(psych(ctx.order(expanded,'canva')).slice(0,12)),expected,'novos modelos não deslocam os fixos');
+ assert.equal(new Set(ids(ctx.order(expanded,'canva'))).size,expanded.length);
+ ctx.reset();
+ const other=ctx.order([{id:'office-a'},{id:'office-b'},{id:'office-c'}],'powerpoint');
+ assert.equal(new Set(ids(other)).size,3);
+});
+
+test('Favoritos do Canva guardam só IDs conhecidos e respeitam a conta atual',()=>{
+ const src=read('meu-espaco.html'),db=new Map(),ctx={owner:'a',account:()=>ctx.session,session:'a',ptDriveVisible:()=>[{id:'alpha'},{id:'beta'}],localStorage:{getItem:k=>db.get(k),setItem:(k,v)=>db.set(k,v)}};
+ vm.runInNewContext(src.slice(src.indexOf('let cvSavedOnly='),src.indexOf('function cvStar()'))+';this.get=()=>Array.from(cvSavedIds);this.load=cvReadSaved;this.toggle=cvToggleSaved',ctx);
+ ctx.load();assert.equal(ctx.toggle('alpha'),true);assert.equal(ctx.toggle('other'),false);
+ assert.equal([...db.values()][0],'["alpha"]');
+ ctx.session='b';assert.equal(ctx.toggle('beta'),false);
+ ctx.owner='b';ctx.load();assert.equal(ctx.get().length,0);
+ ctx.session=ctx.owner='a';ctx.load();assert.equal(ctx.get().join(),'alpha');
+ ctx.localStorage.setItem=()=>{throw Error()};assert.equal(ctx.toggle('beta'),false);assert.equal(ctx.get().join(),'alpha')
+});
+test('Roteiro identifica o bloco certo mesmo com título repetido e continuação',()=>{
+ const src=read('meu-espaco.html');
+ const api=vm.runInNewContext(src.slice(src.indexOf('function draftSections('),src.indexOf('function draftDialog('))+';({draftSections,draftBlocks})');
+ const input='  Aula\n'+('estudo '.repeat(140))+'\n \n  Aula\nFim';
+ const blocks=api.draftBlocks(input),parts=api.draftSections(input);
+ assert.equal(blocks.length,2);assert.equal(blocks[1].start,input.lastIndexOf('Aula'));
+ assert.ok(parts.length>2);assert.ok(parts.slice(0,-1).every(p=>p.block===0));assert.equal(parts.at(-1).block,1);
+ assert.throws(()=>api.draftSections('A\n\n'+'x'.repeat(86)),/bloco 2/);
+});
