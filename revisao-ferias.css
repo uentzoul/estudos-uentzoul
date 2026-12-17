@@ -279,3 +279,21 @@ html[data-theme="dark"] #vr-root .vr-material-feedback[data-state="success"]{col
 
 /* Revisão de Férias não pertence ao ambiente de Concursos. */
 html.pm-concurso-mode #navVacationReview,html.pm-concurso-user #navVacationReview{display:none!important}
+
+
+/* Seletor de revisões independente do semestre ativo. */
+#vr-root .vr-overview{padding:clamp(20px,4vw,52px) 0}
+#vr-root .vr-overview-heading{margin:0 auto 26px;max-width:900px}
+#vr-root .vr-overview-heading h1{margin:0 0 9px;color:var(--vr-ink);font-size:clamp(25px,3vw,40px);line-height:1.15;letter-spacing:-.035em;font-weight:800}
+#vr-root .vr-overview-heading p{margin:0;color:var(--vr-muted);font-size:14px;line-height:1.5}
+#vr-root .vr-semester-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.5vw,26px);max-width:900px;margin:0 auto}
+#vr-root .vr-semester-card{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;width:100%;min-width:0;padding:clamp(14px,3vw,36px);border:1px solid var(--vr-border);border-radius:22px;color:var(--vr-ink);background:var(--vr-paper);cursor:pointer;text-align:center;box-shadow:0 5px 18px rgba(22,20,44,.06);transition:background .18s,border-color .18s,box-shadow .18s}
+#vr-root .vr-semester-card:hover{border-color:var(--vr-accent);background:color-mix(in srgb,var(--vr-accent) 7%,var(--vr-paper));box-shadow:0 8px 22px rgba(22,20,44,.12)}
+#vr-root .vr-semester-card-label{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+#vr-root .vr-semester-card-label strong{font-size:clamp(17px,2.8vw,34px);line-height:1.15;font-weight:800;letter-spacing:-.035em;color:var(--vr-ink);overflow-wrap:normal}
+#vr-root .vr-semester-card-label>span{font-size:clamp(13px,1.9vw,20px);line-height:1.3;font-weight:600;color:var(--vr-muted)}
+#vr-root .vr-semester-arrow{position:absolute;right:clamp(13px,2.5vw,27px);bottom:clamp(13px,2.5vw,27px);color:var(--vr-muted);font-size:clamp(19px,2.5vw,27px);line-height:1}
+#vr-root .vr-semester-back{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;margin:0 0 18px;background:var(--vr-paper);color:var(--vr-ink);border:1px solid var(--vr-border);border-radius:12px;font-size:13px;font-weight:650;cursor:pointer}
+#vr-root .vr-semester-back:hover{border-color:var(--vr-accent)}
+@media(max-width:480px){#vr-root .vr-semester-grid{gap:10px}#vr-root .vr-semester-card{border-radius:15px;min-height:145px;padding:13px}#vr-root .vr-semester-card-label{gap:6px}#vr-root .vr-semester-card-label strong{font-size:clamp(15px,4.3vw,20px)}#vr-root .vr-semester-card-label>span{font-size:12px}#vr-root .vr-semester-arrow{bottom:8px;right:10px}}
+@media(prefers-reduced-motion:reduce){#vr-root .vr-semester-card{transition:none}}
