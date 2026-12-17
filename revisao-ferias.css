@@ -297,3 +297,69 @@ html.pm-concurso-mode #navVacationReview,html.pm-concurso-user #navVacationRevie
 #vr-root .vr-semester-back:hover{border-color:var(--vr-accent)}
 @media(max-width:480px){#vr-root .vr-semester-grid{gap:10px}#vr-root .vr-semester-card{border-radius:15px;min-height:145px;padding:13px}#vr-root .vr-semester-card-label{gap:6px}#vr-root .vr-semester-card-label strong{font-size:clamp(15px,4.3vw,20px)}#vr-root .vr-semester-card-label>span{font-size:12px}#vr-root .vr-semester-arrow{bottom:8px;right:10px}}
 @media(prefers-reduced-motion:reduce){#vr-root .vr-semester-card{transition:none}}
+
+
+/* Linha do tempo horizontal: o segmento escolhido se alonga fisicamente.
+   A entrada do título e do eixo é independente da expansão dos meses. */
+#vr-root .vr-axis-view{min-width:0;padding:0 0 32px}
+#vr-root .vr-axis-heading{text-align:center;margin:clamp(28px,6vh,66px) 0 clamp(28px,5vh,62px)}
+#vr-root .vr-axis-heading h1{font-size:clamp(30px,4.8vw,57px);letter-spacing:-.055em;line-height:1.09;margin:0;color:var(--vr-ink);font-weight:800;animation:vr-axis-title .65s cubic-bezier(.22,1,.36,1) both}
+#vr-root .vr-axis-heading p{font-size:clamp(14px,2vw,20px);font-weight:550;line-height:1.4;margin:13px 0 0;color:var(--vr-muted);animation:vr-axis-title .64s .17s cubic-bezier(.22,1,.36,1) both}
+#vr-root .vr-axis-heading p span{margin:0 5px}
+@keyframes vr-axis-title{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+#vr-root .vr-axis-shell{min-width:0}
+#vr-root .vr-axis-controls{min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(2px,1.2vw,14px);margin:0 0 6px}
+#vr-root .vr-axis-controls p{font-size:12px;line-height:1.45;color:var(--vr-muted);margin:0}
+#vr-root .vr-axis-reset{flex:0 0 auto;border:1px solid var(--vr-border);border-radius:10px;background:var(--vr-paper);color:var(--vr-ink);font-size:12px;font-weight:650;padding:9px 11px;cursor:pointer}
+#vr-root .vr-axis-reset[hidden]{display:none}
+#vr-root .vr-axis-reset:hover{border-color:var(--vr-accent)}
+#vr-root .vr-axis-scroll{overflow-x:auto;overflow-y:hidden;position:relative;scrollbar-width:thin;scrollbar-color:var(--vr-border) transparent;padding:0 5px 13px;overscroll-behavior-inline:contain}
+#vr-root .vr-axis{--vr-axis-y:106px;position:relative;display:flex;gap:0;align-items:stretch;width:max-content;min-width:100%;padding:0;margin:0;min-height:234px;isolation:isolate}
+#vr-root .vr-axis:before{content:"";position:absolute;left:12px;right:12px;top:var(--vr-axis-y);width:auto;height:2px;transform-origin:left center;background:var(--vr-track);opacity:.85;z-index:0;animation:vr-axis-draw .95s .25s cubic-bezier(.22,1,.36,1) both;pointer-events:none}
+#vr-root .vr-axis:after{display:none}
+@keyframes vr-axis-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#vr-root .vr-axis-segment{position:relative;flex:1 0 var(--vr-compact);width:var(--vr-compact);min-width:var(--vr-compact);height:234px;transition:flex-basis .48s cubic-bezier(.22,1,.36,1),width .48s cubic-bezier(.22,1,.36,1),min-width .48s cubic-bezier(.22,1,.36,1),flex-grow .48s cubic-bezier(.22,1,.36,1);isolation:isolate}
+#vr-root .vr-axis-segment.is-expanded{flex-grow:3.4;flex-basis:var(--vr-open);width:var(--vr-open);min-width:var(--vr-open)}
+#vr-root .vr-axis-month{position:absolute;top:19px;left:50%;translate:-50% 0;white-space:nowrap;border:0;background:transparent;padding:10px 7px;color:var(--vr-muted);font-weight:700;font-size:clamp(12px,1.55vw,16px);cursor:pointer;transition:color .25s;z-index:3;animation:vr-axis-title .5s .22s both}
+#vr-root .vr-axis-month:hover,#vr-root .vr-axis-segment.is-expanded .vr-axis-month{color:var(--vr-ink)}
+/* Uma marca discreta delimita cada mês, sem substituir os marcos coloridos. */
+#vr-root .vr-axis-boundary{position:absolute;top:calc(var(--vr-axis-y) - 8px);left:0;width:1px;height:16px;background:var(--vr-track);opacity:.76;z-index:1}
+#vr-root .vr-axis-segment:first-child .vr-axis-boundary{display:none}
+#vr-root .vr-axis-anchors,#vr-root .vr-axis-points{position:absolute;inset:0 14px 0;display:flex;align-items:stretch;justify-content:space-evenly;pointer-events:none}
+#vr-root .vr-axis-anchors{opacity:1;visibility:visible;transition:opacity .18s,visibility 0s;z-index:2}
+#vr-root .vr-axis-points{opacity:0;visibility:hidden;transition:opacity .16s,visibility 0s .16s;z-index:3}
+#vr-root .vr-axis-segment.is-expanded .vr-axis-anchors{opacity:0;visibility:hidden;transition:opacity .16s,visibility 0s .16s}
+#vr-root .vr-axis-segment.is-expanded .vr-axis-points{opacity:1;visibility:visible;transition:opacity .30s .22s,visibility 0s .22s}
+#vr-root .vr-axis-anchor,#vr-root .vr-axis-event{position:relative;flex:1 1 0;max-width:86px;min-width:0;border:0;background:none;padding:0;margin:0;cursor:pointer;color:var(--vr-color,var(--vr-track));pointer-events:auto;transition:opacity .2s}
+#vr-root .vr-axis-anchor{max-width:62px;min-width:40px;align-self:start;height:85px;top:calc(var(--vr-axis-y) - 42px);animation:vr-axis-anchor-intro .48s calc(.46s + var(--vr-i,0)*.045s) cubic-bezier(.22,1,.36,1) both}
+@keyframes vr-axis-anchor-intro{from{opacity:0;transform:scale(.58)}to{opacity:1;transform:scale(1)}}
+#vr-root .vr-axis-anchor>span,#vr-root .vr-axis-dot{position:absolute;left:50%;top:50%;translate:-50% -50%;display:block;width:21px;height:21px;background:var(--vr-paper);border:2px solid currentColor;border-radius:50%;box-shadow:0 0 0 3px color-mix(in srgb,var(--vr-color,var(--vr-track)) 16%,transparent);transition:scale .2s,background .2s,box-shadow .2s}
+#vr-root .vr-axis-anchor[data-major="true"]>span{width:28px;height:28px;border-width:3px;background:color-mix(in srgb,var(--vr-color) 13%,var(--vr-paper))}
+#vr-root .vr-axis-anchor.vr-axis-empty>span{border-color:var(--vr-track);box-shadow:none;width:17px;height:17px}
+#vr-root .vr-axis-anchor:hover>span,#vr-root .vr-axis-event:hover .vr-axis-dot{scale:1.16;background:color-mix(in srgb,var(--vr-color,var(--vr-track)) 25%,var(--vr-paper))}
+#vr-root .vr-axis-event{align-self:start;top:calc(var(--vr-axis-y) - 27px);height:117px;max-width:95px}
+#vr-root .vr-axis-event .vr-axis-dot{top:27px;width:12px;height:12px;border-width:2px;background:var(--vr-color);box-shadow:0 0 0 3px color-mix(in srgb,var(--vr-color) 17%,transparent)}
+#vr-root .vr-axis-event[data-major="true"] .vr-axis-dot{width:17px;height:17px}
+#vr-root .vr-axis-event.is-selected .vr-axis-dot{scale:1.35;box-shadow:0 0 0 5px color-mix(in srgb,var(--vr-color) 23%,transparent)}
+#vr-root .vr-axis-event-label{position:absolute;top:47px;left:0;right:0;display:flex;flex-direction:column;gap:3px;align-items:center;text-align:center;line-height:1.08;white-space:nowrap}
+#vr-root .vr-axis-event-label time{color:var(--vr-ink);font-size:11px;font-weight:750}
+#vr-root .vr-axis-event-label small{max-width:100%;overflow:hidden;text-overflow:ellipsis;color:var(--vr-muted);font-size:10px;font-weight:600}
+#vr-root .vr-axis-event.is-selected .vr-axis-event-label small{color:var(--vr-ink)}
+#vr-root .vr-axis-anchor:focus-visible,#vr-root .vr-axis-event:focus-visible{outline:2px solid currentColor;outline-offset:1px;border-radius:12px}
+#vr-root .vr-axis-detail{max-width:780px;margin:0 auto;min-width:0}
+#vr-root .vr-axis-detail:empty{display:none}
+#vr-root .vr-axis-detail .vr-card{min-height:0;box-shadow:none}
+#vr-root .vr-axis-loading{text-align:center;color:var(--vr-muted);font-size:13px;line-height:1.5;margin:34px 0}
+@media(max-width:620px){
+ #vr-root .vr-axis-heading{margin:24px 0 28px}
+ #vr-root .vr-axis-controls{min-height:48px}
+ #vr-root .vr-axis-controls p{font-size:11px}
+ #vr-root .vr-axis{--vr-axis-y:94px;min-height:216px}
+ #vr-root .vr-axis-segment{height:216px}
+ #vr-root .vr-axis-month{top:12px}
+ #vr-root .vr-axis-scroll{padding-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ #vr-root .vr-axis-heading h1,#vr-root .vr-axis-heading p,#vr-root .vr-axis:before,#vr-root .vr-axis-month,#vr-root .vr-axis-anchor{animation:none!important}
+ #vr-root .vr-axis-segment,#vr-root .vr-axis-anchors,#vr-root .vr-axis-points,#vr-root .vr-axis-dot,#vr-root .vr-axis-anchor>span{transition:none!important}
+}
