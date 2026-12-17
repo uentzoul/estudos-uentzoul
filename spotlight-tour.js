@@ -21,7 +21,7 @@ const steps=[
  {page:'messages',tab:'global',find:'[data-dmv-share-open]',fallback:'.dm-composer, .dm-channel-tabs',title:'Compartilhe conteúdos sem sair do chat',body:'Dentro de uma conversa, use o recurso de compartilhamento para encontrar materiais, simulados, podcasts e tópicos já listados no PsicoTeca. Também é possível enviar mensagens, imagens e figurinhas.',tip:'Simulados personalizados são enviados por conversa privada, com convite para o colega acessar.',login:'Depois de entrar na conta e abrir uma conversa, você poderá compartilhar materiais do catálogo diretamente pelo chat.'},
  {page:'ai',find:'.tz-shell .tz-composer',fallback:'.tz-shell .tz-form, .tz-shell .tz-chat',tourScene:'ai-chat',title:'Conheça a IA Tzoul',body:'A IA Tzoul é a assistente de estudos do PsicoTeca. Faça perguntas sobre as disciplinas, peça explicações, resumos, questões, roteiros ou ajuda para interpretar os conteúdos. Você também pode anexar PDFs, documentos e imagens à conversa.',tip:'É preciso estar conectado à conta para enviar mensagens. Confira as informações importantes nos materiais originais e com os professores.'},
  {page:'ai',find:'.tz-context summary',fallback:'.tz-shell .tz-form, .tz-shell .tz-chat',tourScene:'ai-filters',title:'Personalize sua resposta',body:'Antes de perguntar, abra “Filtrar matérias”. É possível selecionar uma disciplina ou material disponível, escolher entre Conversa e Documento e definir a profundidade Padrão ou Aprofundada. As conversas anteriores ficam no histórico.',tip:'A consulta integral a um documento depende de o arquivo estar acessível; caso contrário, a IA pode usar o conteúdo indexado no site.'},
- {page:'vacation',find:'#vr-root .vr-months',fallback:'#vr-root .vr-months-wrap, #navVacationReview',tourScene:'vacation-months',title:'Revisão de Férias: os dois semestres',body:'A Revisão de Férias já está disponível no primeiro e no segundo semestres, inclusive para visitantes. No primeiro, a linha do tempo vai de Março a Junho; no segundo, de Agosto a Novembro. O primeiro mês já começa aberto: toque em outro mês para ver os assuntos, um de cada vez. As cores identificam as disciplinas e os marcos maiores destacam conceitos essenciais.',tip:'Use o seletor de semestres para escolher o período e depois abra Revisão de Férias no menu para consultar a linha do tempo correspondente.'},
+ {page:'vacation',find:'#vr-root .vr-semester-grid',fallback:'#vr-root .vr-overview, #navVacationReview',tourScene:'vacation-months',title:'Revisão de Férias: escolha o semestre',body:'Todas as revisões disponíveis ficam reunidas aqui, inclusive para visitantes. Escolha o cartão do primeiro ou do segundo semestre para abrir a linha do tempo correspondente, sem trocar o semestre do site.',tip:'Novas revisões aparecerão nesta área conforme forem publicadas.'},
  {page:'vacation',find:'#vr-root .vr-material-button',fallback:'#vr-root .vr-materials, #vr-root .vr-month-detail',tourScene:'vacation-materials',title:'Explore os marcos e os materiais',body:'No primeiro e no segundo semestres, toque em um marco da linha do tempo para ver o que foi estudado, sua importância e conexões com outras matérias. Em Materiais relacionados, os botões levam aos arquivos originais disponíveis.',tip:'A linha do tempo é pública; os materiais acadêmicos restritos exigem o vínculo do e-mail da PUCRS.'},
  {page:'home',find:'#semesterCurrent',title:'Escolha o semestre',body:'Use este seletor para alternar entre os períodos de Psicologia. Cada semestre tem sua própria organização, e os conteúdos aparecem conforme são cadastrados. O modo claro ou escuro também pode ser alterado no menu.',tip:'O tutorial terminou. Você poderá iniciá-lo novamente pelo botão Tutorial.'}
 ];
@@ -44,7 +44,7 @@ const mobileCopy=[
  {title:'Compartilhar no chat',body:'Em uma conversa, use Compartilhar para enviar materiais do PsicoTeca.'},
  {title:'Converse com a IA Tzoul',body:'Peça explicações, resumos ou questões. Com a conta conectada, dá para anexar PDFs, documentos e fotos.'},
  {title:'Filtre as respostas da IA',body:'Toque em “Filtrar matérias” para escolher disciplina, material, tipo de resposta e profundidade.'},
- {title:'Revisão de Férias',body:'A revisão do 1º e do 2º semestres está liberada para todos. No 1º: Março a Junho; no 2º: Agosto a Novembro. O primeiro mês abre automaticamente; toque nos outros para explorar.'},
+ {title:'Revisão de Férias',body:'Escolha o cartão do 1º ou do 2º semestre. Você pode consultar qualquer revisão sem trocar o semestre do site.'},
  {title:'Conteúdos e materiais originais',body:'Toque num marco para ver a explicação e os arquivos relacionados. Para materiais restritos, vincule o e-mail acadêmico.'}
 ];
 const mobileSteps=[
@@ -249,12 +249,13 @@ function prep(step){
  document.querySelectorAll('.pm-tour-day-lesson').forEach(n=>n.classList.remove('pm-tour-day-lesson'));
  if(step.page==='vacation'){
   // Mostra a revisão do semestre em uso, sem mudar o seletor do usuário.
-  const alreadyOpen=!!q('#main.vr-active #vr-root .vr-months');
+  const overview=step.tourScene==='vacation-months';
+  const alreadyOpen=!!q(overview?'#main.vr-active #vr-root .vr-semester-grid':'#main.vr-active #vr-root .vr-months');
   const ready=alreadyOpen?Promise.resolve():new Promise((resolve,reject)=>{
    let attempts=0;
    const start=()=>{
     const api=window.PSICO_VACATION_REVIEW;
-    if(api?.show){Promise.resolve(api.show()).then(resolve,reject);return;}
+    if(api?.show){const period=window.uentzoulCurrentRoute?.()?.semester==='2026/1'?1:2;Promise.resolve(overview?api.show():api.show(period)).then(resolve,reject);return;}
     if(!active||runSteps[index]!==step||attempts++>=12){resolve();return;}
     setTimeout(start,90);
    };
@@ -500,7 +501,7 @@ function layout(scrollTarget=false){
  // Ao abrir a Revisão de Férias, a API pode mostrar um carregador por alguns
  // instantes. Nunca desenhar o recorte ao redor desse carregador transitório.
  // O destaque real aparece depois que os meses terminarem de carregar.
- if(runSteps[index]?.page==='vacation'&&!q('#main #vr-root .vr-months')){
+ if(runSteps[index]?.page==='vacation'&&!q(runSteps[index].tourScene==='vacation-months'?'#main #vr-root .vr-semester-grid':'#main #vr-root .vr-months')){
   spot.style.display='none';
   const w=innerWidth,h=innerHeight;
   shell.querySelector('.pm-spotlight-svg').setAttribute('viewBox','0 0 '+w+' '+h);
