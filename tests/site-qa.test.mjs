@@ -478,7 +478,7 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  assert.match(vacation,/tourCache\?\.semester===id/);
  assert.match(vacation,/Date\.now\(\)-tourCache\.savedAt<120000/);
  assert.match(vacation,/if\(snapshot\)\{events=snapshot\.events\.slice\(\)/);
- assert.match(vacation,/if\(loading\)\{root\.innerHTML=backHTML\(\)\+/);
+ assert.match(vacation,/const body=loading\?'<p class="vr-axis-loading"/);
 });
 
 
@@ -1662,7 +1662,7 @@ test('Revisão de Férias permite consultar ambos os períodos sem mudar o semes
  const requests=[],routes=[];
  const main={classList:{toggle(){}},appendChild(node){root=node;node.parentNode=this;}};
  const doc={readyState:'loading',documentElement:{classList:{contains:k=>contest&&k==='pm-concurso-mode'}},
-  getElementById:id=>id==='vr-root'?root:null,querySelector(sel){
+  getElementById:id=>id==='vr-root'?root:null,querySelectorAll:()=>[],querySelector(sel){
    if(sel==='.app > .main')return main;
    if(sel==='#vr-root .vr-overview')return root?.innerHTML.includes('vr-overview')?{}:null;
    if(sel==='#vr-root .vr-months')return root?.innerHTML.includes('vr-months')?{}:null;
@@ -1676,7 +1676,12 @@ test('Revisão de Férias permite consultar ambos os períodos sem mudar o semes
  const api=window.PSICO_VACATION_REVIEW;
  await api.show();assert.match(root.innerHTML,/2026\/1/);assert.match(root.innerHTML,/2026\/2/);
  const one=api.show(1),two=api.show(2);assert.deepEqual(requests.map(r=>r.period),[1,2]);
- requests[1].resolve({data:[]});await two;assert.match(root.innerHTML,/Agosto/);assert.doesNotMatch(root.innerHTML,/>Março</);
+ const items=[{id:'a',semester:2,subject:'meta',event_date:'2026-08-04',intensity:'major',title:'Marco'},{id:'b',semester:2,subject:'tcc',event_date:'2026-08-20',intensity:'normal',title:'Conteúdo'}];
+ requests[1].resolve({data:items});await two;assert.match(root.innerHTML,/Agosto/);assert.doesNotMatch(root.innerHTML,/>Março</);
+ assert.match(root.innerHTML,/data-vr-expand="8"/);
+ assert.match(root.innerHTML,/data-vr-event="a"/);assert.match(root.innerHTML,/data-vr-event="b"/);
+ assert.doesNotMatch(root.innerHTML,/vr-axis-segment is-expanded/);
+ assert.match(root.innerHTML,/vr-points-8" inert aria-hidden="true"/);
  requests[0].resolve({data:[]});await one;assert.match(root.innerHTML,/Agosto/);
  await api.show();assert.match(root.innerHTML,/vr-semester-grid/);
  const first=api.show(1);requests[2].resolve({data:[]});await first;
@@ -1686,6 +1691,23 @@ test('Revisão de Férias permite consultar ambos os períodos sem mudar o semes
  assert.match(read('revisao-ferias.css'),/html\.pm-concurso-mode #navVacationReview/);
 });
 
+
+test('Revisão de Férias desenha o eixo e expande meses sem reconstruir os cartões ou a linha',()=>{
+ const sheet=read('revisao-ferias.css');
+ assert.match(sheet,/vr-axis-draw/);
+ assert.match(sheet,/vr-axis-title/);
+ assert.match(sheet,/\.vr-axis-segment\.is-expanded\{flex-grow:3\.4;flex-basis:var\(--vr-open\)/);
+ assert.match(sheet,/prefers-reduced-motion:reduce/);
+ assert.match(review,/function anchorsFor\(items\)/);
+ assert.match(review,/data-vr-expand/);
+ assert.match(review,/data-vr-event/);
+ assert.match(review,/openedMonth=null;/);
+ assert.match(review,/function updateAxis\(\)/);
+ assert.match(review,/segment\.classList\.toggle\('is-expanded',on\)/);
+ assert.match(review,/points\.inert=!on/);
+ assert.match(review,/selectedEvent\?eventHTML/);
+ assert.match(read('spotlight-tour.js'),/\[data-vr-event\]/);
+});
 test('Concentração abre em rota própria e usa fotos e gravações com créditos',()=>{
  const ws=read('meu-espaco.html'),focus=read('concentracao.html');
  assert.match(ws,/data-do="focus"/);assert.match(ws,/recordRoute\('focus'\)/);assert.match(ws,/psico-focus-back/);assert.match(ws,/e\.source===frame\.contentWindow/);
