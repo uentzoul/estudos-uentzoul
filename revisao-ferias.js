@@ -114,7 +114,7 @@ function setActive(active){
  }
 }
 function deactivate(){
- visible=false;semester=null;loading=false;seq++;if(zoomTimer!==null){clearTimeout(zoomTimer);zoomTimer=null;}setActive(false);
+ visible=false;semester=null;loading=false;seq++;cancelAxisZoom();setActive(false);
  openedMonth=null;selectedEvent=null;indexMaterials([]);fileLoadError='';
  document.getElementById('vr-root')?.remove();
 }
@@ -129,17 +129,16 @@ function backHTML(){
 function scrollTop(){try{window.scrollTo({top:0,behavior:'instant'});}catch(_){window.scrollTo(0,0);} }
 function showOverview(){
  if(!visible||contestMode())return;
- seq++;if(zoomTimer!==null){clearTimeout(zoomTimer);zoomTimer=null;}semester=null;loading=false;events=[];openedMonth=null;selectedEvent=null;indexMaterials([]);fileLoadError='';
+ seq++;cancelAxisZoom();semester=null;loading=false;events=[];openedMonth=null;selectedEvent=null;indexMaterials([]);fileLoadError='';
  render();scrollTop();
 }
 async function selectReview(id){
  if(!visible||!canView(id))return;
  if(semester===id&&document.querySelector('#vr-root .vr-months'))return;
  const snapshot=document.documentElement.classList.contains('pm-tour-running')&&tourCache?.semester===id&&Date.now()-tourCache.savedAt<120000?tourCache:null;
- seq++;if(zoomTimer!==null){clearTimeout(zoomTimer);zoomTimer=null;}semester=id;events=[];indexMaterials([]);fileLoadError='';openedMonth=null;selectedEvent=null;loading=false;
- if(snapshot){events=snapshot.events.slice();indexMaterials(snapshot.materials);fileLoadError=snapshot.fileLoadError;openedMonth=null;render();}
- else await load();
- if(visible&&semester===id)scrollTop();
+ seq++;cancelAxisZoom();semester=id;events=[];indexMaterials([]);fileLoadError='';openedMonth=null;selectedEvent=null;loading=false;
+ if(snapshot){events=snapshot.events.slice();indexMaterials(snapshot.materials);fileLoadError=snapshot.fileLoadError;openedMonth=null;render();scrollTop();}
+ else{const pending=load();scrollTop();await pending;}
 }
 function hero(){
  const review=REVIEWS.find(item=>item.id===semester);
@@ -166,9 +165,9 @@ function monthsHTML(){
  const months=MONTHS[semester];
  return '<section class="vr-axis-shell"><div class="vr-axis-controls"><p id="vrAxisHelp">Selecione um mês ou um marco para ampliar a linha do tempo.</p><button type="button" class="vr-axis-reset" data-vr-reset hidden>← Visão geral</button></div>'+
  '<div class="vr-axis-scroll" aria-label="Linha do tempo horizontal"><div class="vr-months vr-axis" aria-label="Linha do tempo do semestre">'+
- months.map((month)=>{
+ months.map((month,monthIndex)=>{
   const items=eventsInMonth(month),anchors=anchorsFor(items),on=openedMonth===month;
-  return '<section class="vr-axis-segment'+(on?' is-expanded':'')+'" id="vr-panel-'+month+'" style="--vr-compact:'+Math.max(141,anchors.length*40+32)+'px;--vr-open:'+Math.max(300,items.length*76+38)+'px">'+
+  return '<section class="vr-axis-segment'+(on?' is-expanded':'')+'" id="vr-panel-'+month+'" style="--vr-month-i:'+monthIndex+';--vr-compact:'+Math.max(151,anchors.length*43+32)+'px;--vr-open:'+Math.max(325,items.length*82+42)+'px">'+
     '<button type="button" class="vr-axis-month" data-vr-month="'+month+'" aria-expanded="'+on+'" aria-controls="vr-points-'+month+'">'+MONTH_NAME[month]+'</button>'+
     '<div class="vr-axis-boundary" aria-hidden="true"></div>'+
     '<div class="vr-axis-anchors"'+(on?' inert aria-hidden="true"':' aria-hidden="false"')+'>'+ (anchors.length?anchors.map((e,i)=>anchorHTML(e,month,i)).join(''):'<button type="button" class="vr-axis-anchor vr-axis-empty" data-vr-expand="'+month+'" aria-label="Expandir '+MONTH_NAME[month]+'"><span aria-hidden="true"></span></button>')+'</div>'+
@@ -329,19 +328,28 @@ async function show(requested){
  if(semester!==null||!document.querySelector('#vr-root .vr-overview'))showOverview();
 }
 
+function cancelAxisZoom(){
+ if(zoomTimer!==null){window.cancelAnimationFrame?.(zoomTimer);zoomTimer=null;}
+}
 function centerExpandedMonth(month){
- if(zoomTimer!==null){clearTimeout(zoomTimer);zoomTimer=null;}
- if(month===null)return;
+ cancelAxisZoom();
  const request=seq;
- const move=()=>{
-  if(!visible||request!==seq||openedMonth!==month)return;
+ if(month===null||!window.requestAnimationFrame)return;
+ const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+ let started=null;
+ const move=(now)=>{
+  if(!visible||request!==seq||openedMonth!==month){zoomTimer=null;return;}
   const scroller=document.querySelector('#vr-root .vr-axis-scroll'),segment=document.getElementById('vr-panel-'+month);
-  if(!scroller||!segment||scroller.scrollWidth<=scroller.clientWidth)return;
-  const rect=segment.getBoundingClientRect(),view=scroller.getBoundingClientRect();
-  const target=scroller.scrollLeft+rect.left-view.left+(rect.width-view.width)/2;
-  scroller.scrollTo({left:Math.max(0,target),behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  if(!scroller||!segment){zoomTimer=null;return;}
+  if(started===null)started=now;
+  const rect=segment.getBoundingClientRect(),view=scroller.getBoundingClientRect(),elapsed=now-started;
+  const raw=scroller.scrollLeft+rect.left-view.left+(rect.width-view.width)/2;
+  const target=Math.min(Math.max(0,scroller.scrollWidth-scroller.clientWidth),Math.max(0,raw));
+  // A "câmera" acompanha o centro do mês DURANTE a expansão, em vez de saltar depois.
+  if(scroller.scrollWidth>scroller.clientWidth)scroller.scrollLeft=reduce||elapsed>=850?target:scroller.scrollLeft+(target-scroller.scrollLeft)*.18;
+  if(!reduce&&elapsed<850)zoomTimer=window.requestAnimationFrame(move);else zoomTimer=null;
  };
- zoomTimer=setTimeout(move,window.matchMedia('(prefers-reduced-motion:reduce)').matches?0:460);
+ zoomTimer=window.requestAnimationFrame(move);
 }
 function updateAxis(){
  const root=document.getElementById('vr-root');if(!root)return;
