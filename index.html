@@ -3854,7 +3854,8 @@ function pmNavRestore(state){
 
  if(current.page==='audiobooks')current.page='home'; // Não abrir, nem por rota salva.
  if(restrictedAcademicPage()&&!window.PSICO_ACADEMIC_ACCESS.verified()){renderNav();if(psAudioElement&&psAudioElement.isConnected&&$('main').contains(psAudioElement))document.body.appendChild(psAudioElement);$('main').innerHTML=academicGate();return;}
-  if(current.page==='extras'&&(isExtrasPhone()||!window.uentzoulAIAuth?.user?.()))current.page='home';
+  if(current.page==='extras'&&isExtrasPhone())current.page='home';
+ if(current.page==='extras'&&!window.uentzoulAIAuth?.user?.())current.page='home';
   if(current.page==='calendar'&&!agendaAvailable())current.page='home';
   if(state.agenda){
    calendarView=['provas','horarios','conteudos'].includes(state.agenda.view)?state.agenda.view:'provas';

@@ -53,7 +53,9 @@ test('Extras é acessível a contas conectadas, com TetrisZoul disponível a tod
  assert.ok(index.indexOf('id="navExtrasGames"')<index.indexOf('id="navSettings"'));
  const nav=index.slice(index.indexOf('<nav class="menu" id="nav">'),index.indexOf('</nav>',index.indexOf('<nav class="menu" id="nav">')));
  assert.doesNotMatch(nav,/data-page="admin"|navAdminConfig/);
- assert.match(index,/case 'extras':body='<div class="psico-extras-embed">/);
+ assert.match(index,/slot.id='psicoExtrasSlot'/);
+ assert.match(index,/window\.PSICO_EXTRAS_NATIVE\?\.mount\(slot\)/);
+ assert.doesNotMatch(index,/<iframe id="psicoExtrasFrame"/);
  assert.match(page,/id="extrasGate"/);
  assert.match(script,/isAdmin=!role\?\.error&&role\?\.data===true/);
  assert.match(script,/isAdmin=false;canPlayTetris=true;/);
@@ -87,8 +89,13 @@ test('Scripts extras são sintaticamente válidos',()=>{
  assert.doesNotThrow(()=>new vm.Script(script));
  assert.doesNotThrow(()=>new vm.Script(wordSource));
 });
+function instrument(source,injection){
+ const boundary=source.indexOf('\nreturn {start,activate(');
+ assert.ok(boundary>0,'fábrica do jogo encontrada');
+ return source.slice(0,boundary)+injection.replace(/\n\}\)\(\);\s*$/,'')+'\n}\ncreateExtras();\n})();';
+}
 function engine(){
- const expanded=script.replace(/\nstart\(\);\n\}\)\(\);\s*$/,
+ const expanded=instrument(script,
   '\nwindow.__extTest={init:initializeDay,getWord,wordColors,inputPsico,conexoSubmit,tileClick,conexoAction,contextSubmit,renderPsico,renderConexo,renderContexto,rank:()=>contextRankings,target:()=>contextTarget,groups:()=>connectionGroups,tiles:()=>connectionTiles,terms:()=>contextTerms,states:()=>states,setActive:v=>{active=v;},setBank:v=>{psicoBank=v;},setPsicoMode,getPsicoWords,psicoState,getAdminAnswersFor,getPsicoWordsFor,getPsicoDayWordsFor,psicoDeck:()=>PSICO_ANSWER_DECK,classicCore:()=>PSICO_CLASSIC_CORE,showAdminAnswers:()=>{adminAnswersOpen=true;updateAdminAnswers();},setAdmin:v=>{isAdmin=v;},node:document.getElementById,config:()=>PSICO_MODES[psicoMode],html:()=>document.getElementById("gameHost").innerHTML,mark:tileMark,rankTerm:contextRankTerm,targets:()=>TARGETS,near:()=>NEAR,wordValid:isContextWord,reinitContexto:initContexto,feedback:()=>feedback,validArchiveDay,dragStart:conexoDragStart,dragMove:conexoDragMove,dragEnd:conexoDragEnd,allow:()=>{approved=true;}};\n})();');
  assert.notEqual(expanded,script,'acesso de teste ao motor');
  const storage=new Map(),elements=new Map();
@@ -589,9 +596,9 @@ test('Arraste do VÍNCULO reordena peças em tempo real, com captura de ponteiro
  assert.equal(e.states().conexo.selected.length,0,'arrastar não seleciona a palavra');
 });
 
-test('Extras reutiliza autenticação do site e não cria outra sessão dentro do iframe',()=>{
+test('Extras reutiliza autenticação do site tanto nativamente quanto no modo independente',()=>{
  assert.match(script,/function hostLogin\(\)/);
- assert.match(script,/window\.parent\.uentzoulAIAuth/);
+ assert.match(script,/native\?window\.uentzoulAIAuth:window\.parent\.uentzoulAIAuth/);
  assert.match(script,/client=host\.client/);
  assert.match(script,/uid=linked\.id/);
  assert.match(script,/client=await loadStandaloneClient\(\)/,'acesso isolado continua disponível');
@@ -601,14 +608,14 @@ test('Extras reutiliza autenticação do site e não cria outra sessão dentro d
  assert.match(script,/document\.documentElement\.classList\.remove\("extras-booting"\)/);
 });
 test('Extras não interrompe a abertura aguardando consulta de permissões ou progresso',()=>{
- const s=script.slice(script.indexOf('async function start(){'),script.indexOf('document.addEventListener("click"',script.indexOf('async function start(){')));
+ const s=script.slice(script.indexOf('async function start(){'),script.indexOf('onDocument("click"',script.indexOf('async function start(){')));
  assert.ok(s.indexOf('approved=true')<s.indexOf('client.rpc("uentzoul_is_admin")'));
  assert.ok(s.indexOf('switchGame(initial)')<s.indexOf('loadCloud(enteredDay)'));
  assert.match(s,/if\(event==="SIGNED_OUT"\)/,'sem tratar INITIAL_SESSION como logout');
 });
 
 for(const [label,admin] of [['admin',true],['conta comum',false]])test('Iframe abre Extras com sessão do site e permissão separada: '+label,async()=>{
- const expanded=script.replace(/\nstart\(\);\n\}\)\(\);\s*$/,
+ const expanded=instrument(script,
   '\nwindow.__authHarness={start,approved:()=>approved,client:()=>client,isAdmin:()=>isAdmin,canPlayTetris:()=>canPlayTetris,uid:()=>uid};\n})();');
  assert.notEqual(expanded,script);
  let madeClient=0,requestedUser=0,resolveRole,authListener;
