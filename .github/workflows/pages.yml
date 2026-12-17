@@ -58,6 +58,12 @@ jobs:
           if loader_refs != 1 or notebook_refs < 1:
               raise RuntimeError('Referências de versão do Caderno inesperadas')
           loader.write_text(loader_source, encoding='utf-8')
+          # Publica a linha do tempo e o tutorial juntos, sem scripts de builds diferentes.
+          review_assets = re.compile(r'(revisao-ferias\.(?:js|css)|spotlight-tour\.js)\?v=[A-Za-z0-9_-]+')
+          def version_review(source):
+              return review_assets.sub(lambda match: match.group(1) + '?v=' + build, source)
+          html = version_review(html)
+          loader.write_text(version_review(loader.read_text(encoding='utf-8')), encoding='utf-8')
           # Versionar a estante e o leitor juntos.
           html = re.sub(r'((?:biblioteca-livros\.js|biblioteca-livros\.css))\?v=[^"\x27]+', lambda m: m.group(1) + '?v=' + build, html)
           # Atualizar a URL do painel administrativo a cada publicação.
@@ -141,6 +147,9 @@ jobs:
                       raise RuntimeError('Versão publicada ainda não corresponde ao commit')
                   if 'site-version.js?v=' + build not in html or 'caderno.html?v=' + build not in loader:
                       raise RuntimeError('Cache do carregador e do Caderno não corresponde ao commit')
+                  for asset in ('revisao-ferias.js', 'revisao-ferias.css', 'spotlight-tour.js'):
+                      if asset + '?v=' + build not in html or asset + '?v=' + build not in loader:
+                          raise RuntimeError('Cache da revisão e tutorial não corresponde ao commit: ' + asset)
                   summary = '### Publicação verificada\n- Commit: `' + build + '`\n- URL: ' + final_url.split('?')[0] + '\n- HTML, arquivo de versão e carregador conferidos.\n'
                   with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
                       f.write(summary)
