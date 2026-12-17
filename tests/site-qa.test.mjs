@@ -435,7 +435,7 @@ test('LOG identifica tipo de dispositivo, navegador e sistema sem inventar model
  assert.match(admin,/deviceSummary\(row\)/);
  assert.match(admin,/deviceDetails\(row\)/);
  assert.match(admin,/Dispositivo não registrado/);
- assert.match(read('site-version.js'),/visit-path\.js\?v=20261115-dispositivos-v4/);
+ assert.match(read('site-version.js'),/visit-path\.js\?v=20261217-native-extras-v1/);
 });
 
 test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{

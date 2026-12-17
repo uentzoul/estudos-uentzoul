@@ -1205,6 +1205,7 @@ async function start(){
  }finally{authBusy=false;}
 }
 onDocument("click",e=>{
+ if(native&&e.target.closest("[data-extras-home]")){e.preventDefault();document.querySelector('#nav [data-page="home"]')?.click();return;}
  const answersToggle=e.target.closest("#adminAnswersToggle");
  if(answersToggle&&isAdmin&&active!=="tetris"){adminAnswersOpen=!adminAnswersOpen;updateAdminAnswers();return;}
  const calendarToggle=e.target.closest("#calendarToggle"),calendarPrev=e.target.closest("#calendarMonthPrev"),calendarNext=e.target.closest("#calendarMonthNext"),calendarDay=e.target.closest("[data-calendar-day]"),todayButton=e.target.closest("#archiveToday");
