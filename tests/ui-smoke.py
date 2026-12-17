@@ -185,6 +185,20 @@ def run_case(browser,device,settings,semester):
                 first_topic.click(timeout=8000)
                 page.locator("#vrAxisDetail .vr-card").wait_for(state="visible",timeout=8000)
                 page.evaluate("() => window.PSICO_VACATION_REVIEW.close()")
+                if device=="desktop_chromium":
+                    for _ in range(3):
+                        review_nav.click(timeout=8000)
+                        card=page.locator("#vr-root [data-vr-semester]").first
+                        card.wait_for(state="visible",timeout=8000)
+                        if float(card.evaluate("(el) => getComputedStyle(el).opacity")) < .9:
+                            issues.append("Cartão da revisão pisca ao retornar")
+                        page.locator('#nav [data-page="home"]').click(timeout=8000)
+                    review_nav.click(timeout=8000)
+                    page.locator("#vr-root [data-vr-semester]").nth(0 if semester=="2026/1" else 1).click(timeout=8000)
+                    page.locator("#vr-root .vr-months").wait_for(state="visible",timeout=8000)
+                    if page.locator("#vr-root .vr-axis-loading").count():
+                        issues.append("Carregamento visível ao reabrir uma revisão em cache")
+                    page.evaluate("() => window.PSICO_VACATION_REVIEW.close()")
             except Exception as exc:
                 issues.append("Revisão pública anônima não abriu: "+str(exc)[:300])
         if semester=="2027/1":

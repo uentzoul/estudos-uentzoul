@@ -543,3 +543,13 @@ html[data-theme="dark"] .vr-axis-tooltip{--tt-paper:#25273e;--tt-ink:#f3f3fb;--t
  #vr-root .vr-axis-event-label strong{font-size:12.5px}
  #vr-root .vr-axis-event-summary{font-size:11px}
 }
+
+/* A entrada inicial é deliberada; visitas rápidas nunca começam transparentes. */
+@keyframes vr-overview-arrive{from{opacity:.92;transform:translateY(7px)}to{opacity:1;transform:none}}
+#vr-root .vr-overview-heading h1,#vr-root .vr-overview-heading p{animation:vr-overview-arrive .35s cubic-bezier(.2,.8,.2,1) both}
+#vr-root .vr-semester-card,#vr-root .vr-semester-card:nth-child(2){animation:vr-overview-arrive .42s cubic-bezier(.2,.8,.2,1) both}
+#vr-root.vr-overview-repeat .vr-overview-heading h1,#vr-root.vr-overview-repeat .vr-overview-heading p,#vr-root.vr-overview-repeat .vr-semester-card{animation:none}
+#vr-root .vr-semester-card[aria-busy="true"]{border-color:color-mix(in srgb,var(--vr-accent) 45%,var(--vr-border))}
+#vr-root .vr-overview-error{margin:14px auto 0;text-align:center;color:var(--vr-muted);font-size:13px}
+#vr-root .vr-axis-anchor-caption strong{hyphens:auto;overflow-wrap:break-word}
+@media(prefers-reduced-motion:reduce){#vr-root .vr-overview-heading h1,#vr-root .vr-overview-heading p,#vr-root .vr-semester-card{animation:none!important}}

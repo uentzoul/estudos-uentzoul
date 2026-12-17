@@ -448,9 +448,9 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  assert.ok(html.includes(currentCSS),'HTML deve usar a mesma versão dos estilos');
  assert.ok(loader.includes(currentScript),'Carregador não pode depender de uma versão antiga');
  assert.ok(loader.includes(currentCSS),'Estilos do carregador devem ser iguais aos do HTML');
- assert.ok(loader.includes('revisao-ferias.js?v=20261217-timeline-fullscreen-v4'));
-  assert.ok(html.includes('id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261217-timeline-fullscreen-v4" defer'));
-  assert.ok(html.includes('id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261217-timeline-fullscreen-v4"'));
+ assert.ok(loader.includes('revisao-ferias.js?v=20261217-timeline-stable-v5'));
+  assert.ok(html.includes('id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261217-timeline-stable-v5" defer'));
+  assert.ok(html.includes('id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261217-timeline-stable-v5"'));
  assert.match(tour,/dataset\.pmTourPreparing='true'/);
  assert.match(tour,/dataset\.pmTourPreparing='false'/);
  assert.match(tour,/delete document\.documentElement\.dataset\.pmTourPreparing/);
@@ -475,10 +475,10 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  assert.equal(ctx.lastScroll.behavior,'instant','sem animação que faz a tela oscilar');
  position({});
  assert.equal(ctx.scrollCalls,1,'nenhuma correção tardia ao atualizar o destaque');
- assert.match(vacation,/tourCache\?\.semester===id/);
- assert.match(vacation,/Date\.now\(\)-tourCache\.savedAt<120000/);
- assert.match(vacation,/if\(snapshot\)\{events=snapshot\.events\.slice\(\)/);
- assert.match(vacation,/const body=loading\?'<p class="vr-axis-loading"/);
+ assert.match(vacation,/eventPending\.has\(id\)/);
+ assert.match(vacation,/Date\.now\(\)-cached\.savedAt<EVENT_TTL/);
+ assert.match(vacation,/vr-overview-repeat/);
+ assert.doesNotMatch(vacation,/Carregando linha do tempo/);
 });
 
 
@@ -1676,6 +1676,7 @@ test('Revisão de Férias permite consultar ambos os períodos sem mudar o semes
  const api=window.PSICO_VACATION_REVIEW;
  await api.show();assert.match(root.innerHTML,/2026\/1/);assert.match(root.innerHTML,/2026\/2/);
  const one=api.show(1),two=api.show(2);assert.deepEqual(requests.map(r=>r.period),[1,2]);
+ assert.match(root.innerHTML,/vr-semester-grid/,'mantém seletor até receber os eventos');assert.doesNotMatch(root.innerHTML,/Carregando linha do tempo/);
  const items=[{id:'a',semester:2,subject:'meta',event_date:'2026-08-04',intensity:'major',title:'Marco'},{id:'b',semester:2,subject:'tcc',event_date:'2026-08-20',intensity:'normal',title:'Conteúdo'}];
  requests[1].resolve({data:items});await two;assert.match(root.innerHTML,/Agosto/);assert.doesNotMatch(root.innerHTML,/>Março</);
  assert.match(root.innerHTML,/data-vr-expand="8"/);
@@ -1684,8 +1685,10 @@ test('Revisão de Férias permite consultar ambos os períodos sem mudar o semes
  assert.match(root.innerHTML,/vr-points-8" inert aria-hidden="true"/);
  requests[0].resolve({data:[]});await one;assert.match(root.innerHTML,/Agosto/);
  await api.show();assert.match(root.innerHTML,/vr-semester-grid/);
- const first=api.show(1);requests[2].resolve({data:[]});await first;
+ await api.show(1);assert.equal(requests.length,2,'reutiliza revisão pública já consultada');
  assert.match(root.innerHTML,/Março/);assert.doesNotMatch(root.innerHTML,/>Agosto</);
+ api.close();await api.show();assert.match(root.innerHTML,/vr-semester-grid/);
+ await api.show(2);assert.equal(requests.length,2,'reentrada não consulta novamente');assert.match(root.innerHTML,/Agosto/);
  assert.equal(active,'2027/1');assert.equal(routes[0].semester,'2027/1');
  contest=true;await api.show();assert.equal(root,null);
  assert.match(read('revisao-ferias.css'),/html\.pm-concurso-mode #navVacationReview/);

@@ -29,8 +29,10 @@ const MONTH_SHORT={3:'MAR',4:'ABR',5:'MAI',6:'JUN',8:'AGO',9:'SET',10:'OUT',11:'
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const REVIEWS=[{id:1,title:'Primeiro semestre',period:'2026/1'},{id:2,title:'Segundo semestre',period:'2026/2'}];
 let visible=false,semester=null,events=[],openedMonth=null,selectedEvent=null,loading=false,seq=0;
-// Apenas durante o tutorial, reutiliza a revisão consultada recentemente.
-let tourCache=null;
+// Cache curto, somente em memória: os eventos são públicos; os arquivos são vinculados à sessão.
+const EVENT_TTL=180000,MATERIAL_TTL=60000,eventCache=new Map(),eventPending=new Map();
+let materialCache=null,materialPending=null,materialEpoch=0,overviewSeen=false,prefetchTimer=null,requestedPeriod=null;
+const sessionKey=()=>String(window.uentzoulAIAuth?.user?.()?.id||'anonymous');
 let uploadedFiles=[],fileIndex=new Map(),fileLoadError='';
 let navObserver=null,mainObserver=null,monthSequence=0,zoomTimer=null,previewTarget=null,previewTimer=null,previewNode=null;
 const nav=()=>document.getElementById('nav');
@@ -114,7 +116,7 @@ function setActive(active){
  }
 }
 function deactivate(){
- hidePreview();visible=false;semester=null;loading=false;seq++;cancelAxisZoom();setActive(false);
+ hidePreview();cancelPrefetch();visible=false;semester=null;requestedPeriod=null;loading=false;seq++;cancelAxisZoom();setActive(false);
  openedMonth=null;selectedEvent=null;indexMaterials([]);fileLoadError='';
  document.getElementById('vr-root')?.remove();
 }
@@ -127,18 +129,55 @@ function backHTML(){
  return '<button type="button" class="vr-semester-back" data-vr-overview><span aria-hidden="true">←</span> Todos os semestres</button>';
 }
 function scrollTop(){try{window.scrollTo({top:0,behavior:'instant'});}catch(_){window.scrollTo(0,0);} }
+function cancelPrefetch(){
+ if(prefetchTimer!==null){window.clearTimeout?.(prefetchTimer);prefetchTimer=null;}
+}
+function fetchEvents(id,force=false){
+ const cached=eventCache.get(id);
+ if(!force&&cached&&Date.now()-cached.savedAt<EVENT_TTL)return Promise.resolve(cached.events);
+ if(eventPending.has(id))return eventPending.get(id);
+ const c=client();if(!c)return Promise.reject(new Error('A conexão ainda está sendo estabelecida. Tente novamente.'));
+ const pending=Promise.resolve(c.from(TABLE).select('id,semester,subject,event_date,intensity,title,summary,importance,connection,material_names')
+   .eq('semester',id).order('event_date',{ascending:true})).then(res=>{
+    if(res.error)throw res.error;
+    const rows=res.data||[];eventCache.set(id,{events:rows,savedAt:Date.now()});return rows;
+   }).finally(()=>eventPending.delete(id));
+ eventPending.set(id,pending);return pending;
+}
+function fetchMaterials(force=false){
+ const key=sessionKey(),epoch=materialEpoch;
+ if(!force&&materialCache?.key===key&&Date.now()-materialCache.savedAt<MATERIAL_TTL)return Promise.resolve(materialCache);
+ if(materialPending?.key===key&&materialPending.epoch===epoch)return materialPending.promise;
+ const c=client();if(!c)return Promise.resolve({rows:[],error:'Não foi possível consultar os arquivos do acervo agora.'});
+ const promise=Promise.resolve(c.from(UPLOAD_TABLE).select('resource_key,filename,display_title,file_subject,storage_path,publish_at').order('resource_key'))
+ .then(result=>{
+   const data={key,rows:result.error?[]:result.data||[],error:result.error?'Não foi possível consultar os arquivos do acervo agora.':'',savedAt:Date.now()};
+   if(epoch===materialEpoch&&sessionKey()===key&&!data.error)materialCache=data;
+   return epoch===materialEpoch&&sessionKey()===key?data:{rows:[],error:''};
+ }).catch(()=>({rows:[],error:'Não foi possível consultar os arquivos do acervo agora.'}))
+ .finally(()=>{if(materialPending?.promise===promise)materialPending=null;});
+ materialPending={key,epoch,promise};return promise;
+}
+function schedulePrefetch(){
+ cancelPrefetch();
+ if(!window.setTimeout||document.documentElement.classList.contains('pm-tour-running'))return;
+ prefetchTimer=window.setTimeout(()=>{
+  prefetchTimer=null;
+  if(!visible||semester!==null||contestMode()||!client())return;
+  for(const review of REVIEWS)void fetchEvents(review.id).catch(()=>{});
+ },150);
+}
 function showOverview(){
  if(!visible||contestMode())return;
- hidePreview();seq++;cancelAxisZoom();semester=null;loading=false;events=[];openedMonth=null;selectedEvent=null;indexMaterials([]);fileLoadError='';
- render();scrollTop();
+ hidePreview();seq++;cancelAxisZoom();semester=null;requestedPeriod=null;loading=false;events=[];openedMonth=null;selectedEvent=null;indexMaterials([]);fileLoadError='';
+ render();scrollTop();schedulePrefetch();
 }
 async function selectReview(id){
  if(!visible||!canView(id))return;
- if(semester===id&&document.querySelector('#vr-root .vr-months'))return;
- const snapshot=document.documentElement.classList.contains('pm-tour-running')&&tourCache?.semester===id&&Date.now()-tourCache.savedAt<120000?tourCache:null;
- hidePreview();seq++;cancelAxisZoom();semester=id;events=[];indexMaterials([]);fileLoadError='';openedMonth=null;selectedEvent=null;loading=false;
- if(snapshot){events=snapshot.events.slice();indexMaterials(snapshot.materials);fileLoadError=snapshot.fileLoadError;openedMonth=null;render();scrollTop();}
- else{const pending=load();scrollTop();await pending;}
+ if((semester===id&&document.querySelector('#vr-root .vr-months'))||requestedPeriod===id)return;
+ hidePreview();cancelPrefetch();cancelAxisZoom();requestedPeriod=id;
+ // Deixa a tela atual estável enquanto a requisição acontece; a troca é atômica.
+ const pending=load(id);await pending;
 }
 function hero(){
  const review=REVIEWS.find(item=>item.id===semester);
@@ -337,42 +376,46 @@ function render(){
  if(contestMode()){deactivate();return;}
  const root=rootElement();if(!root)return;
  setActive(true);
- if(!canView()){root.innerHTML=overviewHTML();return;}
+ if(!canView()){
+  if(!root.querySelector?.('.vr-overview')){root.innerHTML=overviewHTML();root.classList?.toggle('vr-overview-repeat',overviewSeen);overviewSeen=true;}
+  else if(requestedPeriod===null){root.querySelectorAll?.('[aria-busy="true"]').forEach(tile=>tile.removeAttribute('aria-busy'));root.querySelector('.vr-overview-error')?.remove();}
+  return;
+ }
  const screen=root.querySelector?.('.vr-axis-view');
  const stage=screen?.querySelector('.vr-axis-stage');
- const body=loading?'<p class="vr-axis-loading" role="status">Carregando linha do tempo…</p>':monthsHTML();
+ const body=monthsHTML();
  if(screen&&stage&&Number(screen.dataset.period)===semester)stage.innerHTML=body;
  else root.innerHTML=backHTML()+'<div class="vr-axis-view" data-period="'+semester+'">'+hero()+'<div class="vr-axis-stage">'+body+'</div></div>';
 }
-async function load(){
- if(!visible||!canView())return;
- const request=++seq,reviewSemester=semester;loading=true;events=[];openedMonth=null;selectedEvent=null;render();
+async function load(id=semester,{force=false}={}){
+ if(!visible||!canView(id))return;
+ const request=++seq;loading=true;requestedPeriod=id;
+ const key=sessionKey();
+ const root=rootElement();
+ root?.querySelectorAll?.('[data-vr-semester]').forEach(tile=>{if(Number(tile.dataset.vrSemester)===id)tile.setAttribute('aria-busy','true');else tile.removeAttribute('aria-busy');});
  try{
-  const c=client();if(!c)throw new Error('A conta ainda não está conectada.');
-  const [res,materials]=await Promise.all([
-   c.from(TABLE).select('id,semester,subject,event_date,intensity,title,summary,importance,connection,material_names')
-    .eq('semester',reviewSemester).order('event_date',{ascending:true}),
-   c.from(UPLOAD_TABLE).select('resource_key,filename,display_title,file_subject,storage_path,publish_at')
-    .order('resource_key')
-  ]);
-  if(!visible||request!==seq||!canView()||semester!==reviewSemester)return;
-  if(res.error)throw res.error;
-  if(materials.error){indexMaterials([]);fileLoadError='Não foi possível consultar os arquivos do acervo agora.';}
-  else{indexMaterials(materials.data||[]);fileLoadError='';}
-  events=res.data||[];
-  // A entrada apresenta o semestre inteiro; os meses se expandem sob demanda.
-  openedMonth=null;
-  selectedEvent=null;
-  loading=false;
-  if(document.documentElement.classList.contains('pm-tour-running')){
-   tourCache={semester,events:events.slice(),materials:materials.data||[],fileLoadError,savedAt:Date.now()};
-  }
-  render();
+  const [rows,materials]=await Promise.all([fetchEvents(id,force),fetchMaterials(force)]);
+  if(!visible||request!==seq||!canView(id))return;
+  const same=semester===id&&!!document.querySelector('#vr-root .vr-months');
+  const unchanged=same&&events===rows;
+  semester=id;events=rows;
+  indexMaterials(sessionKey()===key?materials.rows:[]);fileLoadError=materials.error||'';
+  if(!same){openedMonth=null;selectedEvent=null;}
+  loading=false;requestedPeriod=null;
+  // Uma atualização de materiais nunca redesenha o eixo ou reinicia suas animações.
+  if(unchanged)updateAxis();else if(same){render();updateAxis();}else{render();scrollTop();}
  }catch(error){
   if(request!==seq||!visible)return;
-  loading=false;
-  const root=rootElement();
-  if(root){const stage=root.querySelector?.('.vr-axis-stage');const message='<div class="vr-private"><h2>Não foi possível carregar a revisão</h2><p>'+esc(error.message||'Falha de conexão')+'</p></div>';if(stage)stage.innerHTML=message;else root.innerHTML=backHTML()+hero()+message;}
+  loading=false;requestedPeriod=null;
+  const tile=root?.querySelector?.('[data-vr-semester="'+id+'"]');
+  tile?.removeAttribute('aria-busy');
+  if(tile){
+   const feedback=root.querySelector('.vr-overview-error');
+   if(feedback)feedback.textContent='Não foi possível carregar a revisão. Tente novamente.';
+   else{const message=document.createElement('p');message.className='vr-overview-error';message.setAttribute('role','alert');message.textContent='Não foi possível carregar a revisão. Tente novamente.';root.appendChild(message);}
+  }else if(!document.querySelector('#vr-root .vr-months')){
+   semester=id;root.innerHTML=backHTML()+hero()+'<div class="vr-private"><h2>Não foi possível carregar a revisão</h2><p>'+esc(error.message||'Falha de conexão')+'</p></div>';
+  }
  }
 }
 async function show(requested){
@@ -380,12 +423,12 @@ async function show(requested){
  const id=Number(requested);
  const direct=canView(id);
  if(!visible){
-  visible=true;semester=null;rootElement();setActive(true);
+  visible=true;semester=null;rootElement();setActive(true);window.PsicoNavigationMotion?.cancel?.();
   window.dispatchEvent(new CustomEvent('uentzoul:route',{detail:{page:'vacation',semester:window.uentzoulCurrentRoute?.()?.semester||null}}));
  }else setActive(true);
  window.pmMobileDrawer?.close?.();updateNavStatus();
- if(direct){await selectReview(id);return;}
- if(semester!==null||!document.querySelector('#vr-root .vr-overview'))showOverview();
+ if(direct){if(semester===null&&!document.querySelector('#vr-root .vr-overview'))render();await selectReview(id);return;}
+ if(semester!==null||requestedPeriod!==null||!document.querySelector('#vr-root .vr-overview'))showOverview();
 }
 
 function cancelAxisZoom(){
@@ -491,7 +534,7 @@ function setup(){
  if(m&&!mainObserver){mainObserver=new MutationObserver(()=>{if(visible&&!document.getElementById('vr-root')){rootElement();render();}});mainObserver.observe(m,{childList:true});}
  document.addEventListener('click',event=>{
   if(!visible)return;
-  const el=event.target.closest('#nav [data-page],#subjectNav .sidebtn,#semesterDropdown [data-semester],#semesterDropdown [data-concurso-select],#semesterCurrent');
+  const el=event.target.closest('#nav [data-page],#subjectNav .sidebtn,#semesterDropdown [data-semester],#semesterDropdown [data-concurso-select]');
   if(el&&!event.target.closest('#navVacationReview'))deactivate();
  },true);
  // Concursos é um contexto independente; nunca sobrepor a interface com revisão acadêmica.
@@ -504,10 +547,11 @@ function setup(){
  });
  window.addEventListener('uentzoul:auth',()=>{
   updateNavStatus();
-  if(visible){if(contestMode()){deactivate();return;}if(canView()&&!events.length&&!loading)load();}
+  materialEpoch++;materialCache=null;materialPending=null;
+  if(visible){if(contestMode()){deactivate();return;}indexMaterials([]);if(canView()){updateAxis();const request=seq;void fetchMaterials().then(data=>{if(visible&&request===seq&&canView()){indexMaterials(data.rows);fileLoadError=data.error||'';if(selectedEvent)updateAxis();}});}}
  });
 }
-window.PSICO_VACATION_REVIEW={show,close:deactivate,refresh:()=>{if(visible&&canView())load();},currentSemester:()=>semester};
+window.PSICO_VACATION_REVIEW={show,close:deactivate,refresh:()=>{if(visible&&canView())load(semester,{force:true});},currentSemester:()=>semester};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});
 else setup();
 })();
