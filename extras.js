@@ -210,6 +210,8 @@ const PSICO_ANSWER_DECK=applyPsicoEditorialDays(buildPsicoAnswerDeck());
 
 // Agenda editorial a partir de 06/12/2026. As datas anteriores não mudam.
 const EDITORIAL_START="2026-12-06",SEMESTER_START="2027-03-01";
+// Preserva todo dia já liberado; não reserva conteúdo bom para uma estação.
+const QUALITY_START="2026-12-18";
 const CONTEXT_EDITORIAL_GROUPS=[{"name":"Avaliação psicológica","holiday":["anamnese","entrevista","devolutiva","laudo","parecer","testagem","observação","demanda","diagnóstico","sigilo","perícia","validade","confiabilidade","instrumento","mensuração"],"semester":["psicometria","normatização","padronização","fidedignidade","triangulação","prognóstico","rastreio","heterorrelato","autorrelato","ancoragem"]},{"name":"Comportamento e aprendizagem","holiday":["reforço","punição","extinção","condicionamento","estímulo","resposta","modelagem","generalização","contingência","discriminação","habituação","aprendizagem","esquiva","reforçamento","consequência"],"semester":["contracondicionamento","dessensibilização","discriminação","encadeamento","operante","respondente","saciação","habituação","reforçador","esquiva"]},{"name":"Cognição e terapia cognitiva","holiday":["esquema","crença","cognição","interpretação","distorção","enfrentamento","ruminação","autoeficácia","automatismo","reestruturação","desesperança","autocrítica","antecipação","flexibilidade","pensamento"],"semester":["metacognição","catastrofização","hipervigilância","descentramento","reatribuição","absolutismo","desqualificação","automonitoramento","conceptualização","privação"]},{"name":"Psicanálise e metapsicologia","holiday":["recalque","pulsão","libido","inconsciente","neurose","angústia","narcisismo","superego","desejo","fantasia","defesa","resistência","transferência","identificação","ambivalência"],"semester":["sublimação","contratransferência","regressão","projeção","deslocamento","condensação","elaboração","clivagem","preconsciente","metapsicologia","introjeção","formação"]},{"name":"Família e desenvolvimento","holiday":["parentalidade","filiação","recasamento","divórcio","apego","separação","conjugalidade","monoparentalidade","vínculo","ciclo","violência","segredo","autonomia","adolescência","individuação"],"semester":["triangulação","transgeracionalidade","coparentalidade","lealdade","intergeracionalidade","diferenciação","emaranhamento","homeostase","fronteiras","genograma"]},{"name":"Grupos, humanismo e Psicologia Social","holiday":["coesão","liderança","pertencimento","mediação","conformidade","ideologia","preconceito","polarização","alienação","empatia","congruência","autenticidade","facilitação","cooperação","socialização"],"semester":["desideologização","fatalismo","ideologização","depositante","depositário","depositado","operatividade","subjetivação","naturalização","opressão","conscientização","reciprocidade"]},{"name":"Cognição, neurociência e psicopatologia","holiday":["atenção","percepção","memória","linguagem","motivação","impulsividade","resiliência","temperamento","autocontrole","personalidade","concentração","desenvolvimento","processamento","habituação"],"semester":["neuroplasticidade","propriocepção","neurotransmissão","mielinização","lateralização","neurogênese","interocepção","neuropsicologia","dissociação","despersonalização","comorbidade","anedonia"]}];
 const CONTEXT_LABELS=new Map(["avaliação","psicológica","perícia","diagnóstico","observação","estímulo","reforço","punição","extinção","hábito","análise","generalização","consequência","cognição","crença","interpretação","emoção","distorção","estratégia","privação","preconsciente","pulsão","família","divórcio","filiação","vínculo","violência","geração","separação","liderança","coesão","papéis","cooperação","mediação","comunicação","dinâmica","interação","libertação","polarização","mídia","opiniões","viés","influência","congruência","aceitação","experiência","consideração","infância","adolescência","memória","atenção","percepção","motivação","ética","resolução","documentação","psicólogo","ciúme","angústia","solidão","insegurança","esperança","frustração","gratidão","volição","persistência","esforço","autorregulação","decisão","equilíbrio","superação","autoeficácia","confiança","diálogo","rejeição","insônia","cansaço","vigília","concentração","distração","esquecimento","lembrança","imaginação","caráter","autoconfiança","traços","gênero","saúde","psiquiatra","prevenção","adaptação","estresse","depressão","autenticidade","prática","práxis","sensação","ação","ações","noção","juízo","razão","condição","identificação"].map(word=>[cleanTerm(word),word]));
 for(const g of CONTEXT_EDITORIAL_GROUPS)for(const word of [...g.holiday,...g.semester])CONTEXT_LABELS.set(cleanTerm(word),word);
@@ -217,7 +219,862 @@ const uniqueEditorial=(items)=>[...new Map(items.map(x=>[cleanTerm(x),x])).value
 const CONTEXT_HOLIDAY=shuffle(uniqueEditorial(CONTEXT_EDITORIAL_GROUPS.flatMap(g=>g.holiday)),20261206);
 const holidayKeys=new Set(CONTEXT_HOLIDAY.map(cleanTerm));
 const CONTEXT_SEMESTER=shuffle(uniqueEditorial(CONTEXT_EDITORIAL_GROUPS.flatMap(g=>g.semester)).filter(x=>!holidayKeys.has(cleanTerm(x))),20270301);
+// Curadoria v3: alvo de uma palavra e vizinhos semanticamente úteis (não simples ocorrências em PDFs).
+// Acrescentar novos temas ao fim para manter respostas já agendadas.
+const CONTEXT_QUALITY_NEAR={
+ "empatia": [
+  "escuta",
+  "compreensão",
+  "acolhimento",
+  "respeito",
+  "sentimentos"
+ ],
+ "memória": [
+  "lembrança",
+  "esquecimento",
+  "atenção",
+  "aprendizagem",
+  "recordação"
+ ],
+ "ansiedade": [
+  "preocupação",
+  "medo",
+  "tensão",
+  "inquietação",
+  "antecipação"
+ ],
+ "vínculo": [
+  "apego",
+  "relação",
+  "confiança",
+  "afeto",
+  "cuidado"
+ ],
+ "crença": [
+  "pensamento",
+  "convicção",
+  "interpretação",
+  "esquema",
+  "valor"
+ ],
+ "saudade": [
+  "ausência",
+  "lembrança",
+  "nostalgia",
+  "afeto",
+  "separação"
+ ],
+ "aprendizagem": [
+  "memória",
+  "prática",
+  "reforço",
+  "aquisição",
+  "conhecimento"
+ ],
+ "autoestima": [
+  "autoconfiança",
+  "autoimagem",
+  "reconhecimento",
+  "valor",
+  "insegurança"
+ ],
+ "luto": [
+  "perda",
+  "saudade",
+  "tristeza",
+  "despedida",
+  "morte"
+ ],
+ "família": [
+  "vínculo",
+  "casal",
+  "cuidado",
+  "filhos",
+  "parentalidade"
+ ],
+ "atenção": [
+  "foco",
+  "concentração",
+  "distração",
+  "percepção",
+  "vigilância"
+ ],
+ "culpa": [
+  "remorso",
+  "responsabilidade",
+  "arrependimento",
+  "vergonha",
+  "consciência"
+ ],
+ "liderança": [
+  "grupo",
+  "influência",
+  "coordenação",
+  "decisão",
+  "cooperação"
+ ],
+ "hábito": [
+  "rotina",
+  "repetição",
+  "comportamento",
+  "aprendizagem",
+  "automatismo"
+ ],
+ "inconsciente": [
+  "recalque",
+  "sonho",
+  "desejo",
+  "freud",
+  "pulsão"
+ ],
+ "respeito": [
+  "dignidade",
+  "consideração",
+  "limites",
+  "reciprocidade",
+  "ética"
+ ],
+ "medo": [
+  "ameaça",
+  "ansiedade",
+  "receio",
+  "pânico",
+  "perigo"
+ ],
+ "terapia": [
+  "psicoterapia",
+  "psicólogo",
+  "escuta",
+  "cuidado",
+  "tratamento"
+ ],
+ "esperança": [
+  "expectativa",
+  "futuro",
+  "confiança",
+  "otimismo",
+  "motivação"
+ ],
+ "reforço": [
+  "consequência",
+  "comportamento",
+  "recompensa",
+  "resposta",
+  "aprendizagem"
+ ],
+ "identidade": [
+  "pertencimento",
+  "cultura",
+  "autoimagem",
+  "personalidade",
+  "reconhecimento"
+ ],
+ "alegria": [
+  "felicidade",
+  "prazer",
+  "entusiasmo",
+  "satisfação",
+  "sorriso"
+ ],
+ "percepção": [
+  "sensação",
+  "estímulo",
+  "interpretação",
+  "visão",
+  "atenção"
+ ],
+ "confiança": [
+  "segurança",
+  "credibilidade",
+  "vínculo",
+  "respeito",
+  "sinceridade"
+ ],
+ "esquema": [
+  "crença",
+  "pensamento",
+  "interpretação",
+  "enfrentamento",
+  "cognição"
+ ],
+ "conflito": [
+  "divergência",
+  "disputa",
+  "tensão",
+  "negociação",
+  "desacordo"
+ ],
+ "aceitação": [
+  "acolhimento",
+  "respeito",
+  "compreensão",
+  "tolerância",
+  "flexibilidade"
+ ],
+ "pensamento": [
+  "cognição",
+  "ideia",
+  "raciocínio",
+  "crença",
+  "interpretação"
+ ],
+ "vergonha": [
+  "constrangimento",
+  "exposição",
+  "julgamento",
+  "culpa",
+  "insegurança"
+ ],
+ "personalidade": [
+  "temperamento",
+  "caráter",
+  "identidade",
+  "traços",
+  "comportamento"
+ ],
+ "motivação": [
+  "vontade",
+  "objetivo",
+  "interesse",
+  "desejo",
+  "esforço"
+ ],
+ "cuidado": [
+  "atenção",
+  "apoio",
+  "proteção",
+  "acolhimento",
+  "afeto"
+ ],
+ "comportamento": [
+  "ação",
+  "resposta",
+  "estímulo",
+  "hábito",
+  "ambiente"
+ ],
+ "autonomia": [
+  "independência",
+  "escolha",
+  "liberdade",
+  "decisão",
+  "responsabilidade"
+ ],
+ "comunicação": [
+  "linguagem",
+  "diálogo",
+  "expressão",
+  "mensagem",
+  "escuta"
+ ],
+ "desejo": [
+  "vontade",
+  "pulsão",
+  "necessidade",
+  "satisfação",
+  "fantasia"
+ ],
+ "avaliação": [
+  "entrevista",
+  "laudo",
+  "testes",
+  "observação",
+  "anamnese"
+ ],
+ "tristeza": [
+  "desânimo",
+  "choro",
+  "perda",
+  "luto",
+  "melancolia"
+ ],
+ "escuta": [
+  "ouvir",
+  "atenção",
+  "empatia",
+  "compreensão",
+  "diálogo"
+ ],
+ "imaginação": [
+  "fantasia",
+  "criatividade",
+  "representação",
+  "sonho",
+  "pensamento"
+ ],
+ "estresse": [
+  "tensão",
+  "sobrecarga",
+  "cansaço",
+  "pressão",
+  "exaustão"
+ ],
+ "apego": [
+  "vínculo",
+  "segurança",
+  "separação",
+  "infância",
+  "afeto"
+ ],
+ "preconceito": [
+  "estereótipo",
+  "discriminação",
+  "exclusão",
+  "julgamento"
+ ],
+ "sono": [
+  "descanso",
+  "sonhos",
+  "insônia",
+  "cansaço",
+  "sonolência"
+ ],
+ "raiva": [
+  "irritação",
+  "fúria",
+  "indignação",
+  "frustração",
+  "agressividade"
+ ],
+ "cooperação": [
+  "colaboração",
+  "grupo",
+  "ajuda",
+  "tarefa",
+  "solidariedade"
+ ],
+ "depressão": [
+  "desânimo",
+  "tristeza",
+  "apatia",
+  "sofrimento",
+  "desinteresse"
+ ],
+ "concentração": [
+  "foco",
+  "atenção",
+  "distração",
+  "tarefa",
+  "produtividade"
+ ],
+ "divórcio": [
+  "separação",
+  "casamento",
+  "casal",
+  "reorganização",
+  "família"
+ ],
+ "segurança": [
+  "proteção",
+  "confiança",
+  "estabilidade",
+  "conforto",
+  "amparo"
+ ],
+ "frustração": [
+  "decepção",
+  "contrariedade",
+  "expectativa",
+  "raiva",
+  "impotência"
+ ],
+ "linguagem": [
+  "comunicação",
+  "fala",
+  "palavra",
+  "significado",
+  "expressão"
+ ],
+ "afeto": [
+  "carinho",
+  "amor",
+  "emoção",
+  "vínculo",
+  "cuidado"
+ ],
+ "trauma": [
+  "sofrimento",
+  "segurança",
+  "experiência",
+  "memória",
+  "impacto"
+ ],
+ "adaptação": [
+  "mudança",
+  "flexibilidade",
+  "ajuste",
+  "contexto",
+  "desenvolvimento"
+ ],
+ "pulsão": [
+  "desejo",
+  "libido",
+  "satisfação",
+  "inconsciente",
+  "freud"
+ ],
+ "isolamento": [
+  "solidão",
+  "afastamento",
+  "exclusão",
+  "retraimento",
+  "convivência"
+ ],
+ "liberdade": [
+  "autonomia",
+  "escolha",
+  "direito",
+  "independência",
+  "responsabilidade"
+ ],
+ "amizade": [
+  "amigo",
+  "companhia",
+  "confiança",
+  "afeto",
+  "apoio"
+ ],
+ "decisão": [
+  "escolha",
+  "alternativa",
+  "julgamento",
+  "consequência",
+  "planejamento"
+ ],
+ "infância": [
+  "desenvolvimento",
+  "criança",
+  "brincar",
+  "aprendizagem",
+  "vínculo"
+ ],
+ "ética": [
+  "responsabilidade",
+  "dignidade",
+  "respeito",
+  "princípios",
+  "conduta"
+ ],
+ "angústia": [
+  "ansiedade",
+  "sofrimento",
+  "inquietação",
+  "medo",
+  "tensão"
+ ],
+ "resiliência": [
+  "adaptação",
+  "enfrentamento",
+  "superação",
+  "adversidade",
+  "apoio"
+ ],
+ "emoção": [
+  "sentimento",
+  "afeto",
+  "reação",
+  "expressão",
+  "humor"
+ ],
+ "discriminação": [
+  "preconceito",
+  "exclusão",
+  "desigualdade",
+  "estigma",
+  "injustiça"
+ ],
+ "autocuidado": [
+  "descanso",
+  "limites",
+  "cuidado",
+  "saúde",
+  "rotina"
+ ],
+ "entrevista": [
+  "perguntas",
+  "escuta",
+  "diálogo",
+  "avaliação",
+  "anamnese"
+ ],
+ "independência": [
+  "autonomia",
+  "liberdade",
+  "escolha",
+  "responsabilidade",
+  "maturidade"
+ ],
+ "intimidade": [
+  "proximidade",
+  "confiança",
+  "afeto",
+  "vínculo",
+  "privacidade"
+ ],
+ "sigilo": [
+  "confidencialidade",
+  "privacidade",
+  "ética",
+  "informação",
+  "confiança"
+ ],
+ "desenvolvimento": [
+  "aprendizagem",
+  "infância",
+  "crescimento",
+  "maturação",
+  "mudança"
+ ],
+ "observação": [
+  "atenção",
+  "registro",
+  "comportamento",
+  "percepção",
+  "investigação"
+ ],
+ "esquecimento": [
+  "memória",
+  "lembrança",
+  "recordação",
+  "distração",
+  "interferência"
+ ],
+ "persistência": [
+  "esforço",
+  "motivação",
+  "determinação",
+  "objetivo",
+  "continuidade"
+ ],
+ "acolhimento": [
+  "escuta",
+  "empatia",
+  "aceitação",
+  "apoio",
+  "cuidado"
+ ],
+ "solidariedade": [
+  "apoio",
+  "cooperação",
+  "ajuda",
+  "empatia",
+  "comunidade"
+ ],
+ "convivência": [
+  "grupo",
+  "relação",
+  "diálogo",
+  "respeito",
+  "cooperação"
+ ],
+ "interpretação": [
+  "significado",
+  "pensamento",
+  "percepção",
+  "compreensão",
+  "contexto"
+ ],
+ "regulação": [
+  "emoção",
+  "autocontrole",
+  "equilíbrio",
+  "resposta",
+  "flexibilidade"
+ ],
+ "autoconhecimento": [
+  "identidade",
+  "autoestima",
+  "reflexão",
+  "consciência",
+  "personalidade"
+ ],
+ "rejeição": [
+  "exclusão",
+  "abandono",
+  "afastamento",
+  "desaprovação",
+  "isolamento"
+ ],
+ "racismo": [
+  "preconceito",
+  "discriminação",
+  "desigualdade",
+  "raça",
+  "estigma"
+ ],
+ "grupo": [
+  "coletivo",
+  "interação",
+  "liderança",
+  "pertencimento",
+  "normas"
+ ],
+ "julgamento": [
+  "avaliação",
+  "interpretação",
+  "decisão",
+  "opinião",
+  "preconceito"
+ ],
+ "felicidade": [
+  "alegria",
+  "satisfação",
+  "serenidade",
+  "prazer",
+  "contentamento"
+ ],
+ "cansaço": [
+  "fadiga",
+  "sono",
+  "exaustão",
+  "descanso",
+  "esforço"
+ ],
+ "carinho": [
+  "afeto",
+  "cuidado",
+  "abraço",
+  "amor",
+  "ternura"
+ ],
+ "curiosidade": [
+  "interesse",
+  "investigação",
+  "descoberta",
+  "exploração",
+  "aprendizagem"
+ ],
+ "equilíbrio": [
+  "estabilidade",
+  "regulação",
+  "serenidade",
+  "adaptação",
+  "harmonia"
+ ],
+ "apoio": [
+  "ajuda",
+  "acolhimento",
+  "cuidado",
+  "suporte",
+  "proteção"
+ ],
+ "coragem": [
+  "medo",
+  "enfrentamento",
+  "confiança",
+  "decisão",
+  "determinação"
+ ],
+ "nostalgia": [
+  "lembrança",
+  "passado",
+  "saudade",
+  "recordação",
+  "emoção"
+ ],
+ "satisfação": [
+  "contentamento",
+  "alegria",
+  "prazer",
+  "realização",
+  "recompensa"
+ ],
+ "calma": [
+  "serenidade",
+  "tranquilidade",
+  "relaxamento",
+  "equilíbrio",
+  "paz"
+ ],
+ "surpresa": [
+  "espanto",
+  "inesperado",
+  "novidade",
+  "emoção",
+  "susto"
+ ],
+ "gratidão": [
+  "reconhecimento",
+  "apreço",
+  "satisfação",
+  "gentileza",
+  "reciprocidade"
+ ],
+ "ciúme": [
+  "insegurança",
+  "relacionamento",
+  "possessividade",
+  "medo",
+  "confiança"
+ ],
+ "tédio": [
+  "desinteresse",
+  "monotonia",
+  "apatia",
+  "estimulação",
+  "rotina"
+ ],
+ "entusiasmo": [
+  "alegria",
+  "interesse",
+  "motivação",
+  "energia",
+  "empolgação"
+ ],
+ "irritação": [
+  "raiva",
+  "impaciência",
+  "frustração",
+  "tensão",
+  "contrariedade"
+ ],
+ "consciência": [
+  "percepção",
+  "atenção",
+  "reflexão",
+  "experiência",
+  "pensamento"
+ ],
+ "condicionamento": [
+  "aprendizagem",
+  "estímulo",
+  "resposta",
+  "associação",
+  "reforço"
+ ],
+ "criatividade": [
+  "imaginação",
+  "novidade",
+  "expressão",
+  "ideia",
+  "descoberta"
+ ],
+ "lembrança": [
+  "memória",
+  "passado",
+  "recordação",
+  "saudade",
+  "reconhecimento"
+ ],
+ "tolerância": [
+  "respeito",
+  "aceitação",
+  "diversidade",
+  "compreensão",
+  "paciência"
+ ],
+ "responsabilidade": [
+  "compromisso",
+  "dever",
+  "ética",
+  "decisão",
+  "consequências"
+ ],
+ "espontaneidade": [
+  "autenticidade",
+  "criatividade",
+  "liberdade",
+  "expressão",
+  "naturalidade"
+ ],
+ "anamnese": [
+  "histórico",
+  "entrevista",
+  "avaliação",
+  "relato",
+  "desenvolvimento"
+ ],
+ "recalque": [
+  "inconsciente",
+  "defesa",
+  "representação",
+  "conflito",
+  "desejo"
+ ],
+ "devolutiva": [
+  "avaliação",
+  "feedback",
+  "comunicação",
+  "resultado",
+  "entrevista"
+ ],
+ "congruência": [
+  "autenticidade",
+  "empatia",
+  "rogers",
+  "relação",
+  "sinceridade"
+ ],
+ "parentalidade": [
+  "cuidado",
+  "filhos",
+  "família",
+  "parental",
+  "vínculo"
+ ],
+ "fatalismo": [
+  "ideologia",
+  "impotência",
+  "resignação",
+  "opressão",
+  "libertação"
+ ],
+ "perda": [
+  "luto",
+  "despedida",
+  "ausência",
+  "tristeza",
+  "saudade"
+ ],
+ "esquiva": [
+  "evitação",
+  "medo",
+  "ansiedade",
+  "comportamento",
+  "alívio"
+ ],
+ "distração": [
+  "atenção",
+  "concentração",
+  "foco",
+  "interrupção",
+  "esquecimento"
+ ],
+ "autocontrole": [
+  "inibição",
+  "impulso",
+  "regulação",
+  "disciplina",
+  "comportamento"
+ ],
+ "insegurança": [
+  "medo",
+  "confiança",
+  "autoestima",
+  "dúvida",
+  "apreensão"
+ ],
+ "psicologia": [
+  "mente",
+  "comportamento",
+  "ciência",
+  "emoção",
+  "relações"
+ ],
+ "desânimo": [
+  "apatia",
+  "tristeza",
+  "energia",
+  "motivação",
+  "cansaço"
+ ]
+};
+const CONTEXT_QUALITY_TARGETS=Object.keys(CONTEXT_QUALITY_NEAR);
+// Substituições pontuais para datas futuras, alinhadas a materiais que entrarem no site.
+const CONTEXT_QUALITY_DATED={};
+const CONTEXT_QUALITY_LOOKUP=new Map(Object.entries(CONTEXT_QUALITY_NEAR).map(([word,related])=>[cleanTerm(word),related.map(cleanTerm)]));
 function editorialContextWord(targetDay){
+ if(targetDay>=QUALITY_START)return CONTEXT_QUALITY_DATED[targetDay]||CONTEXT_QUALITY_TARGETS[(dayNumber(targetDay)-dayNumber(QUALITY_START))%CONTEXT_QUALITY_TARGETS.length];
  if(targetDay<EDITORIAL_START)return null;
  const start=targetDay<SEMESTER_START?EDITORIAL_START:SEMESTER_START,deck=targetDay<SEMESTER_START?CONTEXT_HOLIDAY:CONTEXT_SEMESTER;
  return deck[(dayNumber(targetDay)-dayNumber(start))%deck.length];
@@ -225,6 +1082,12 @@ function editorialContextWord(targetDay){
 const PSICO_SUPPLEMENT=[{"word":"CISÃO","area":"Psicanálise","hint":"Separação de representações ou aspectos incompatíveis da experiência psíquica."},{"word":"GLIAS","area":"Bases Biológicas","hint":"Células gliais que contribuem para o funcionamento do sistema nervoso."},{"word":"LOBOS","area":"Bases Biológicas","hint":"Divisões anatômicas do córtex cerebral."},{"word":"AXIAL","area":"Bases Biológicas","hint":"Relativo ao eixo do corpo."},{"word":"FIBRA","area":"Bases Biológicas","hint":"Estrutura alongada, como uma fibra nervosa."},{"word":"GENES","area":"Bases Biológicas","hint":"Unidades de informação hereditária."},{"word":"FETAL","area":"Desenvolvimento","hint":"Relativo ao período do desenvolvimento anterior ao nascimento."},{"word":"TÔNUS","area":"Bases Biológicas","hint":"Estado de tensão de base de músculos."},{"word":"ÓRGÃO","area":"Bases Biológicas","hint":"Estrutura corporal composta por tecidos com funções específicas."},{"word":"ABALO","area":"Emoções","hint":"Perturbação emocional diante de um acontecimento."},{"word":"CRIVO","area":"Avaliação Psicológica","hint":"Critério empregado para examinar ou selecionar informações."},{"word":"MOTIM","area":"Psicologia de Grupos","hint":"Revolta coletiva."},{"word":"ÁTONO","area":"Bases Biológicas","hint":"Que apresenta ausência ou redução de tônus."},{"word":"ÓBITO","area":"Psicologia da Saúde","hint":"Morte de uma pessoa."},{"word":"LÁBIL","area":"Psicopatologia","hint":"Que apresenta instabilidade, como na labilidade afetiva."},{"word":"ATIVO","area":"Aprendizagem","hint":"Que participa ativamente de um processo."},{"word":"ALUNO","area":"Psicologia Escolar","hint":"Pessoa que participa de um processo educativo."},{"word":"AULAS","area":"Psicologia Escolar","hint":"Situações organizadas de ensino."},{"word":"ÉPOCA","area":"História da Psicologia","hint":"Período histórico em que se desenvolvem ideias e práticas."},{"word":"MARCO","area":"História da Psicologia","hint":"Acontecimento que assinala uma mudança histórica."},{"word":"OBRAS","area":"História da Psicologia","hint":"Produções intelectuais que registram o desenvolvimento de teorias."},{"word":"AUTOR","area":"Epistemologia","hint":"Pessoa responsável pela formulação de uma obra ou ideia."},{"word":"DOGMA","area":"Epistemologia","hint":"Doutrina sustentada como verdade incontestável."},{"word":"COÍBE","area":"Comportamento","hint":"Forma do verbo coibir, conter uma ação."},{"word":"ALVOS","area":"TCC","hint":"Objetivos definidos para uma intervenção."},{"word":"ÁPICE","area":"Desenvolvimento","hint":"Ponto culminante de um processo."},{"word":"RURAL","area":"Psicologia Social","hint":"Relativo a comunidades e contextos do campo."},{"word":"GREVE","area":"Psicologia Social","hint":"Suspensão coletiva do trabalho como forma de reivindicação."},{"word":"CIVIS","area":"Psicologia Social","hint":"Pessoas ou direitos ligados à vida civil."},{"word":"CENSO","area":"Pesquisa","hint":"Levantamento sistemático de uma população."},{"word":"CORES","area":"Percepção","hint":"Qualidades percebidas de estímulos luminosos."},{"word":"DROGA","area":"Psicopatologia","hint":"Substância que pode alterar processos fisiológicos ou mentais."},{"word":"DOSES","area":"Psicofarmacologia","hint":"Quantidades administradas de uma substância."},{"word":"LESÃO","area":"Neurociência","hint":"Alteração ou dano em um tecido."},{"word":"ÓSSEO","area":"Bases Biológicas","hint":"Relativo ao tecido dos ossos."},{"word":"NATAL","area":"Desenvolvimento","hint":"Relativo ao nascimento."},{"word":"FERIR","area":"Psicologia da Família","hint":"Causar dano físico ou emocional."},{"word":"ÚTERO","area":"Desenvolvimento","hint":"Órgão em que ocorre a gestação."},{"word":"ÓVULO","area":"Bases Biológicas","hint":"Célula reprodutiva feminina."},{"word":"ÁREAS","area":"Psicologia como Profissão","hint":"Campos de atuação e investigação."},{"word":"APELO","area":"Psicologia Social","hint":"Solicitação que busca mobilizar outra pessoa."},{"word":"DANOS","area":"Ética","hint":"Prejuízos que uma prática deve evitar."},{"word":"EXATO","area":"Pesquisa","hint":"Que apresenta precisão."},{"word":"DÚBIA","area":"Epistemologia","hint":"Que admite dúvida ou interpretação incerta."},{"word":"AFINS","area":"Psicologia de Grupos","hint":"Pessoas ou ideias que apresentam afinidade."},{"word":"PRAXE","area":"Epistemologia","hint":"Prática ou procedimento habitual."},{"word":"TABUS","area":"Psicologia Social","hint":"Proibições ou interdições sustentadas culturalmente."},{"word":"SÓCIO","area":"Psicologia de Grupos","hint":"Pessoa associada a outra em uma atividade coletiva."},{"word":"ÁLIBI","area":"Psicologia Forense","hint":"Argumento de que alguém estava em outro lugar."},{"word":"AUTOS","area":"Psicologia Forense","hint":"Documentos que compõem um processo judicial."},{"word":"TUTOR","area":"Psicologia Escolar","hint":"Pessoa que orienta a aprendizagem de outra."},{"word":"GUIAR","area":"Psicologia Escolar","hint":"Orientar alguém durante uma atividade."},{"word":"GUETO","area":"Psicologia Social","hint":"Espaço de segregação de grupos sociais."}];
 for(const item of PSICO_SUPPLEMENT)PSICO_GUESS_WORDS.add(clean(item.word));
 const PSICO_EDITORIAL_ENTRY=new Map([...DATA.wordBank,...PSICO_SUPPLEMENT].map(item=>[clean(item.word),item]));
+// Lista explícita de respostas com relação direta à Psicologia, emoções, cognição e vínculos.
+const PSICO_QUALITY_ADDITIONS=[{"word":"AJUDA","area":"Relações interpessoais","hint":"Apoio prestado a quem necessita"},{"word":"CALMO","area":"Emoções e sentimentos","hint":"Estado de serenidade e menor agitação"},{"word":"AMADO","area":"Vínculos afetivos","hint":"Pessoa que se sente ou é querida"},{"word":"IRADO","area":"Emoções e sentimentos","hint":"Pessoa tomada pela raiva"},{"word":"BIRRA","area":"Desenvolvimento infantil","hint":"Manifestação de frustração frequente na infância"},{"word":"ZELAR","area":"Relações interpessoais","hint":"Cuidar com atenção e responsabilidade"},{"word":"ÓRFÃO","area":"Família e desenvolvimento","hint":"Pessoa que perdeu um ou ambos os pais"},{"word":"PAZES","area":"Relações interpessoais","hint":"Reconciliação após um conflito"}];
+for(const entry of PSICO_QUALITY_ADDITIONS){PSICO_EDITORIAL_ENTRY.set(clean(entry.word),entry);PSICO_GUESS_WORDS.add(clean(entry.word));}
+// Respostas específicas de datas futuras: os sete termos precisam existir no acervo editorial.
+const PSICO_QUALITY_DATED={};
+const PSICO_QUALITY_WORDS=["MENTE","LAUDO","CULPA","APEGO","GRUPO","RAIVA","ETICA","SONHO","AFETO","FOBIA","LIDER","LAPSO","TEDIO","TRACO","CIUME","EDIPO","PERDA","CALMA","TESTE","CISAO","ANIMO","CASAL","CRISE","HUMOR","VICIO","MAGOA","NORMA","PAPEL","MEDOS","LACOS","CICLO","ANSIA","PAVOR","TEMOR","FURIA","SURTO","MANIA","ABUSO","AFAGO","CHORO","BRIGA","TENSO","FELIZ","AMIGO","AMIGA","APOIO","SAUDE","MORAL","PODER","VALOR","IDEAL","IDEIA","RAZAO","JUIZO","NOCAO","GESTO","SINAL","RISCO","METAS","OLHAR","OUVIR","FALAR","FOCAR","NEGAR","FUGIR","RETER","INIBE","IMITA","REAGE","VISAO","TATIL","SABOR","AROMA","CORPO","NERVO","LUTOS","MORTE","FALTA","SIGNO","IDADE","JOVEM","IDOSO","FILHO","PARTO","BEBES","COESO","CLIMA","PACTO","REGRA","HONRA","DIGNO","JUSTO","IGUAL","ETNIA","HABIL","EXITO","EXAME","MEDIR","AJUDA","CALMO","AMADO","IRADO","BIRRA","ZELAR","ABALO","ORFAO","PAZES","CEDER","DEVER","DROGA","LEAIS","SUSTO"];
 const PSICO_HOLIDAY_WORDS=["GRUPO","MENTE","SONHO","LAUDO","TESTE","ÉTICA","MORAL","CULPA","CRISE","CICLO","CASAL","APEGO","AFETO","NORMA","PODER","IDEAL","CORPO","HUMOR","RAIVA","TRAÇO","PAPEL","TÉDIO","OLHAR","OUVIR","PERDA","EXAME","RISCO","FOBIA","VÍCIO","CAUSA","REGRA","REDES","MÍDIA","GESTO","SINAL","APOIO","MEDOS","DADOS","METAS","SAÚDE","RAZÃO","NOÇÃO","CALMA","CHORO","BRIGA","LAÇOS","TOQUE","FUGIR","GANHO","TENSO","JUÍZO","NEGAR","MEDIR","ÂNIMO","ÂNSIA","MÁGOA","CIÚME","SUSTO","PAVOR","TEMOR","FÚRIA","ABUSO","SURTO","MANIA","LUTOS","AFAGO","PULSO","NERVO","MORTE","DRAMA","VISÃO","TÁTIL","AROMA","SABOR","RETER","NOTAR","ERROS","RUÍDO","NEXOS","AÇÕES","EVITA","INIBE","REAGE","IMITA","HÁBIL","ÊXITO","LÍDER","COESO","CLIMA","PACTO","ORDEM","BOATO","RUMOR","UNIDO","IGUAL","DIGNO","JUSTO","FALSO","HONRA","RENDA","POBRE","ETNIA","DEVER","CREDO","MITOS","MASSA","BEBÊS","IDOSO","IDOSA","PARTO","FETOS","FALTA","SIGNO","LAPSO","MÉDIA","TAXAS","FATOR","ITENS","PROVA","RIGOR","CENAS","LEITO","VALIA","ABALO","CRIVO","FETAL","ÓBITO","GENES","FIBRA","LOBOS","ÓRGÃO"];
 const PSICO_SEMESTER_WORDS=["ÉDIPO","TOTEM","GOZOS","CISÃO","LÁBIL","ÁTONO","TÔNUS","GLIAS","AXIAL"];
 // A resposta clássica tem uma agenda própria; as seis respostas extras
@@ -260,7 +1123,17 @@ function psicoEditorialRound(classic,multi,cycle,seed){
  if(psicoEditorialCache.size>100)psicoEditorialCache.clear();
  psicoEditorialCache.set(cacheKey,entries);return entries;
 }
+function qualityPsicoDay(targetDay){
+ const dated=PSICO_QUALITY_DATED[targetDay];
+ if(dated){const entries=editorialEntries(dated);if(entries.length===7)return entries;}
+ const classic=editorialEntries(PSICO_QUALITY_WORDS),offset=dayNumber(targetDay)-dayNumber(QUALITY_START);
+ const days=Math.floor(classic.length/6),cycle=Math.floor(offset/days),index=offset%days;
+ const extra=shuffle(classic,20261218+cycle*131);
+ const round=psicoEditorialRound(classic,extra,cycle,20261218);
+ return [classic[offset%classic.length],...round.slice(index*6,index*6+6)];
+}
 function editorialPsicoDay(targetDay){
+ if(targetDay>=QUALITY_START)return qualityPsicoDay(targetDay);
  if(targetDay<EDITORIAL_START)return null;
  const holiday=targetDay<SEMESTER_START,start=holiday?EDITORIAL_START:SEMESTER_START;
  const classic=holiday?PSICO_CLASSIC_HOLIDAY_DECK:PSICO_CLASSIC_SEMESTER_DECK;
@@ -762,10 +1635,813 @@ function buildConnectionCalendar(){
  return calendar;
 }
 const CONNECTION_CALENDAR=buildConnectionCalendar();
+// 4 grupos por dia, 16 termos únicos. A dificuldade está em descobrir relações reconhecíveis,
+// não em adivinhar conceitos de disciplinas futuras ou escolher só jargão. Acrescentar dias ao FINAL.
+const QUALITY_CONEXO_DAYS=[
+ [
+  {
+   "title": "Experiências ligadas à saudade e à perda",
+   "terms": [
+    "Ausência",
+    "Nostalgia",
+    "Lembrança",
+    "Despedida"
+   ]
+  },
+  {
+   "title": "Comportamentos de escuta acolhedora",
+   "terms": [
+    "Não interromper",
+    "Validar sentimentos",
+    "Fazer perguntas",
+    "Parafrasear"
+   ]
+  },
+  {
+   "title": "Operações e habilidades cognitivas em Piaget",
+   "terms": [
+    "Classificação",
+    "Seriação",
+    "Conservação",
+    "Reversibilidade"
+   ]
+  },
+  {
+   "title": "Elementos do pensamento científico",
+   "terms": [
+    "Evidência",
+    "Observação sistemática",
+    "Hipótese testável",
+    "Refutação"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Experiências que podem acompanhar a depressão",
+   "terms": [
+    "Desânimo",
+    "Perda de interesse",
+    "Fadiga",
+    "Dificuldade de concentração"
+   ]
+  },
+  {
+   "title": "Relações centradas no respeito",
+   "terms": [
+    "Gentileza",
+    "Consideração",
+    "Honestidade",
+    "Reciprocidade"
+   ]
+  },
+  {
+   "title": "Eventos da transição para a parentalidade",
+   "terms": [
+    "Gestação",
+    "Parto",
+    "Puerpério",
+    "Chegada do bebê"
+   ]
+  },
+  {
+   "title": "Conceitos do modelo cognitivo de Beck",
+   "terms": [
+    "Crença central",
+    "Crença intermediária",
+    "Pensamento automático",
+    "Interpretação"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Emoções agradáveis do cotidiano",
+   "terms": [
+    "Satisfação",
+    "Gratidão",
+    "Alívio",
+    "Entusiasmo"
+   ]
+  },
+  {
+   "title": "Processos psicológicos ligados ao raciocínio",
+   "terms": [
+    "Comparar",
+    "Inferir",
+    "Julgar",
+    "Decidir"
+   ]
+  },
+  {
+   "title": "Atitudes que contribuem para o preconceito",
+   "terms": [
+    "Rotular",
+    "Generalizar",
+    "Estigmatizar",
+    "Desvalorizar"
+   ]
+  },
+  {
+   "title": "Formas de vínculo afetivo na vida cotidiana",
+   "terms": [
+    "Amizade",
+    "Amor romântico",
+    "Apego familiar",
+    "Companheirismo"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Exemplos de cuidados com a saúde mental",
+   "terms": [
+    "Descansar",
+    "Pedir ajuda",
+    "Estabelecer limites",
+    "Praticar lazer"
+   ]
+  },
+  {
+   "title": "Psicologia da Família",
+   "terms": [
+    "desafios da adolescência: Busca de autonomia",
+    "Mudança corporal",
+    "Relação com pares",
+    "Negociação de regras"
+   ]
+  },
+  {
+   "title": "Aspectos observados na comunicação",
+   "terms": [
+    "Tom de voz",
+    "Expressão facial",
+    "Gestos",
+    "Contato visual"
+   ]
+  },
+  {
+   "title": "Ideias associadas à abordagem de Martín-Baró",
+   "terms": [
+    "Realidade histórica",
+    "Opressão",
+    "Desideologização",
+    "Transformação social"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Experiências de ansiedade diante de uma situação",
+   "terms": [
+    "Antecipação",
+    "Preocupação",
+    "Tensão",
+    "Inquietude"
+   ]
+  },
+  {
+   "title": "Conceitos de desenvolvimento humano",
+   "terms": [
+    "Crescer",
+    "Aprender",
+    "Amadurecer",
+    "Adaptar-se"
+   ]
+  },
+  {
+   "title": "Passos da resolução de problemas",
+   "terms": [
+    "Identificar o problema",
+    "Gerar alternativas",
+    "Escolher uma solução",
+    "Avaliar o resultado"
+   ]
+  },
+  {
+   "title": "Atitudes que dificultam uma conversa",
+   "terms": [
+    "Interromper",
+    "Ridicularizar",
+    "Desviar de assunto",
+    "Acusar"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Elementos a considerar para compreender a história de alguém",
+   "terms": [
+    "História de vida",
+    "Contexto social",
+    "Relações familiares",
+    "Experiências anteriores"
+   ]
+  },
+  {
+   "title": "Emoções ligadas a avaliação de si e do outro",
+   "terms": [
+    "Vergonha",
+    "Orgulho",
+    "Culpa",
+    "Admiração"
+   ]
+  },
+  {
+   "title": "Ações que podem fortalecer vínculos",
+   "terms": [
+    "Compartilhar",
+    "Cuidar",
+    "Confiar",
+    "Apoiar"
+   ]
+  },
+  {
+   "title": "Condições que podem prejudicar o sono",
+   "terms": [
+    "Preocupações noturnas",
+    "Ruído",
+    "Horários irregulares",
+    "Luz excessiva"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Formas de expressar afeto",
+   "terms": [
+    "Abraço",
+    "Carinho",
+    "Palavra de apoio",
+    "Tempo juntos"
+   ]
+  },
+  {
+   "title": "Aspectos de um trabalho em grupo",
+   "terms": [
+    "Tarefa",
+    "Participação",
+    "Coordenação",
+    "Responsabilidade compartilhada"
+   ]
+  },
+  {
+   "title": "Exemplos de fontes usadas em avaliação psicológica",
+   "terms": [
+    "Entrevista clínica",
+    "Teste psicológico",
+    "Observação comportamental",
+    "Relato de histórico"
+   ]
+  },
+  {
+   "title": "Elementos da desigualdade de acesso",
+   "terms": [
+    "Renda",
+    "Escolaridade",
+    "Moradia",
+    "Acesso a serviços"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Experiências associadas à frustração",
+   "terms": [
+    "Decepção",
+    "Impotência",
+    "Irritação",
+    "Contrariedade"
+   ]
+  },
+  {
+   "title": "Conceitos de Vygotsky no contexto da aprendizagem",
+   "terms": [
+    "Linguagem",
+    "Mediação social",
+    "Internalização",
+    "Zona de desenvolvimento iminente"
+   ]
+  },
+  {
+   "title": "Habilidades que ajudam na regulação cotidiana",
+   "terms": [
+    "Pausar",
+    "Nomear emoções",
+    "Respirar com calma",
+    "Reavaliar a situação"
+   ]
+  },
+  {
+   "title": "Aspectos de decisão sobre o futuro",
+   "terms": [
+    "Valores pessoais",
+    "Metas",
+    "Prioridades",
+    "Consequências"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Exemplos de estímulos percebidos pelos sentidos",
+   "terms": [
+    "Luz",
+    "Som",
+    "Cheiro",
+    "Temperatura"
+   ]
+  },
+  {
+   "title": "Processos de elaboração de uma lembrança",
+   "terms": [
+    "Recordar",
+    "Reconhecer",
+    "Associar",
+    "Esquecer"
+   ]
+  },
+  {
+   "title": "Experiências de pertencimento",
+   "terms": [
+    "Fazer parte",
+    "Ser ouvido",
+    "Ser incluído",
+    "Ser reconhecido"
+   ]
+  },
+  {
+   "title": "Elementos associados à comunicação de resultados psicológicos",
+   "terms": [
+    "Clareza",
+    "Objetividade",
+    "Finalidade",
+    "Confidencialidade"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Emoções que podem surgir diante de uma ameaça",
+   "terms": [
+    "Medo",
+    "Apreensão",
+    "Pânico",
+    "Alarme"
+   ]
+  },
+  {
+   "title": "Condições relacionadas à aprendizagem",
+   "terms": [
+    "Prática",
+    "Repetição",
+    "Feedback",
+    "Atenção sustentada"
+   ]
+  },
+  {
+   "title": "Formas de apoio disponíveis no cotidiano",
+   "terms": [
+    "Rede familiar",
+    "Amigos próximos",
+    "Colegas de turma",
+    "Serviços de apoio"
+   ]
+  },
+  {
+   "title": "Elementos de uma relação desigual de poder",
+   "terms": [
+    "Controle",
+    "Submissão",
+    "Dependência",
+    "Dominação"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Atitudes de autonomia nas relações",
+   "terms": [
+    "Fazer escolhas",
+    "Expressar necessidades",
+    "Discordar com respeito",
+    "Buscar independência"
+   ]
+  },
+  {
+   "title": "Aspectos da experiência de uma criança",
+   "terms": [
+    "Brincadeira",
+    "Curiosidade",
+    "Imitação",
+    "Descoberta"
+   ]
+  },
+  {
+   "title": "Elementos de um comportamento operante",
+   "terms": [
+    "Antecedente",
+    "Resposta emitida",
+    "Consequência",
+    "Contexto"
+   ]
+  },
+  {
+   "title": "Experiências ligadas à autopercepção",
+   "terms": [
+    "Autoestima",
+    "Autoimagem",
+    "Autoconfiança",
+    "Autocrítica"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Conceitos associados a conflitos de grupo",
+   "terms": [
+    "Divergência",
+    "Disputa",
+    "Resistência",
+    "Tensão grupal"
+   ]
+  },
+  {
+   "title": "Experiências ligadas ao bem-estar",
+   "terms": [
+    "Serenidade",
+    "Segurança",
+    "Conforto",
+    "Contentamento"
+   ]
+  },
+  {
+   "title": "Exemplos de papéis na vida familiar",
+   "terms": [
+    "Cuidador",
+    "Responsável financeiro",
+    "Irmão mais velho",
+    "Avó"
+   ]
+  },
+  {
+   "title": "Elementos de fundamentação de uma interpretação",
+   "terms": [
+    "Dados",
+    "Argumento",
+    "Justificativa",
+    "Coerência"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Hábitos que favorecem o estudo",
+   "terms": [
+    "Organização",
+    "Revisão",
+    "Intervalos",
+    "Planejamento"
+   ]
+  },
+  {
+   "title": "Aspectos de uma relação de confiança",
+   "terms": [
+    "Consistência",
+    "Transparência",
+    "Lealdade",
+    "Compromisso"
+   ]
+  },
+  {
+   "title": "Exemplos de exclusão social",
+   "terms": [
+    "Isolamento imposto",
+    "Discriminação racial",
+    "Barreira de acesso",
+    "Rejeição coletiva"
+   ]
+  },
+  {
+   "title": "Processos de atenção no cotidiano",
+   "terms": [
+    "Foco",
+    "Distração",
+    "Concentração",
+    "Atenção dividida"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Sentimentos que podem acompanhar o luto",
+   "terms": [
+    "Tristeza",
+    "Saudade",
+    "Vazio",
+    "Solidão"
+   ]
+  },
+  {
+   "title": "Tarefas na formação do casal",
+   "terms": [
+    "Definir expectativas",
+    "Negociar papéis",
+    "Construir intimidade",
+    "Conciliar rotinas"
+   ]
+  },
+  {
+   "title": "Exemplos de respostas de enfrentamento",
+   "terms": [
+    "Buscar apoio",
+    "Resolver problemas",
+    "Evitar situação",
+    "Pedir orientação"
+   ]
+  },
+  {
+   "title": "Elementos do estudo do comportamento",
+   "terms": [
+    "Ambiente",
+    "Estímulo discriminativo",
+    "História de aprendizagem",
+    "Repertório"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Conceitos ligados à ética na vida cotidiana",
+   "terms": [
+    "Respeito",
+    "Justiça",
+    "Integridade",
+    "Dignidade"
+   ]
+  },
+  {
+   "title": "Reações diante de acontecimentos inesperados",
+   "terms": [
+    "Surpresa",
+    "Espanto",
+    "Confusão",
+    "Susto"
+   ]
+  },
+  {
+   "title": "Processos que podem alterar o julgamento",
+   "terms": [
+    "Expectativa",
+    "Experiência prévia",
+    "Informação disponível",
+    "Crença pessoal"
+   ]
+  },
+  {
+   "title": "Áreas de aplicação da Psicologia",
+   "terms": [
+    "Saúde",
+    "Educação",
+    "Trabalho",
+    "Comunidade"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Exemplos de Comunicação não verbal além das palavras",
+   "terms": [
+    "Postura corporal",
+    "Olhar",
+    "Silêncio",
+    "Distância interpessoal"
+   ]
+  },
+  {
+   "title": "Experiências de motivação",
+   "terms": [
+    "Interesse",
+    "Vontade",
+    "Desejo",
+    "Propósito"
+   ]
+  },
+  {
+   "title": "Aspectos do desenvolvimento na velhice",
+   "terms": [
+    "Memórias autobiográficas",
+    "Aposentadoria",
+    "Mudanças de papéis",
+    "Adaptação a perdas"
+   ]
+  },
+  {
+   "title": "Formas de expressão de conflitos psíquicos na teoria freudiana",
+   "terms": [
+    "Sonhos",
+    "Atos falhos",
+    "Sintomas",
+    "Chistes"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Práticas de convivência em grupo",
+   "terms": [
+    "Ouvir opiniões",
+    "Dividir tarefas",
+    "Negociar acordos",
+    "Respeitar turnos"
+   ]
+  },
+  {
+   "title": "Experiências relacionadas a vínculos difíceis",
+   "terms": [
+    "Ciúme",
+    "Desconfiança",
+    "Ressentimento",
+    "Insegurança"
+   ]
+  },
+  {
+   "title": "Processos que ajudam a aprender com erros",
+   "terms": [
+    "Autorreflexão",
+    "Correção",
+    "Experimentação",
+    "Reformulação"
+   ]
+  },
+  {
+   "title": "Mobilização coletiva em torno de direitos",
+   "terms": [
+    "Assembleia",
+    "Protesto",
+    "Campanha",
+    "Participação comunitária"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Exemplos de necessidades emocionais na Terapia do Esquema",
+   "terms": [
+    "Vínculo seguro",
+    "Autonomia",
+    "Expressão emocional",
+    "Limites realistas"
+   ]
+  },
+  {
+   "title": "Experiências cognitivas comuns",
+   "terms": [
+    "Imaginar",
+    "Sonhar acordado",
+    "Lembrar",
+    "Raciocinar"
+   ]
+  },
+  {
+   "title": "Aspectos situacionais que afetam o comportamento",
+   "terms": [
+    "Lugar",
+    "Companhia",
+    "Regras locais",
+    "Consequências previstas"
+   ]
+  },
+  {
+   "title": "Ações que podem reduzir conflitos familiares",
+   "terms": [
+    "Escuta mútua",
+    "Acordos",
+    "Divisão de responsabilidades",
+    "Conversa franca"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Características de uma observação científica",
+   "terms": [
+    "Registro cuidadoso",
+    "Critérios definidos",
+    "Contextualização",
+    "Revisão de hipóteses"
+   ]
+  },
+  {
+   "title": "Emoções ou estados ligados a baixa estimulação",
+   "terms": [
+    "Tédio",
+    "Apatia",
+    "Desinteresse",
+    "Monotonia"
+   ]
+  },
+  {
+   "title": "Elementos de expressão de identidade",
+   "terms": [
+    "Nome",
+    "Estilo",
+    "Valores",
+    "História pessoal"
+   ]
+  },
+  {
+   "title": "Condições favoráveis à formação de vínculos",
+   "terms": [
+    "Segurança emocional",
+    "Disponibilidade",
+    "Atenção ao outro",
+    "Acolhimento"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Ações que expressam assertividade",
+   "terms": [
+    "Dizer não",
+    "Expressar opinião",
+    "Solicitar esclarecimento",
+    "Defender limites"
+   ]
+  },
+  {
+   "title": "Aspectos do conteúdo de uma entrevista de anamnese",
+   "terms": [
+    "Queixa",
+    "História de desenvolvimento",
+    "Rotina",
+    "Contexto familiar"
+   ]
+  },
+  {
+   "title": "Experiências de convivência social que favorecem aprendizagem",
+   "terms": [
+    "Troca de ideias",
+    "Imitação de modelos",
+    "Discussão",
+    "Colaboração"
+   ]
+  },
+  {
+   "title": "Experiências relacionadas a ansiedade social",
+   "terms": [
+    "Receio de julgamento",
+    "Vergonha antecipada",
+    "Medo de falar",
+    "Evitação de encontros"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Elementos do comportamento em redes digitais",
+   "terms": [
+    "Curtida",
+    "Compartilhamento",
+    "Comentário",
+    "Recomendação"
+   ]
+  },
+  {
+   "title": "Aspectos emocionais de transições de vida",
+   "terms": [
+    "Expectativa",
+    "Incerteza",
+    "Adaptação",
+    "Esperança"
+   ]
+  },
+  {
+   "title": "Formas de refletir sobre conhecimento",
+   "terms": [
+    "Questionar",
+    "Investigar",
+    "Verificar",
+    "Criticar"
+   ]
+  },
+  {
+   "title": "Mudanças de organização familiar ao longo da vida",
+   "terms": [
+    "Filhos saem de casa",
+    "Novo relacionamento",
+    "Mudança de residência",
+    "Separação"
+   ]
+  }
+ ]
+];
 function getConnectionGroupsFor(targetDay){
  const offset=dayNumber(targetDay)-dayNumber(ARCHIVE_START);
  // Sem módulo, sem sorteio com reposição: esgotamento nunca repete desafios.
- return (CONNECTION_CALENDAR[offset]||[]).map((g,i)=>({...g,level:i}));
+ const selected=targetDay>=QUALITY_START?QUALITY_CONEXO_DAYS[dayNumber(targetDay)-dayNumber(QUALITY_START)]:CONNECTION_CALENDAR[offset];
+ return (selected||[]).map((g,i)=>({...g,level:i}));
 }
 function initConnections(){
  const chosen=getConnectionGroupsFor(day);
@@ -958,6 +2634,14 @@ function initContexto(){
    }
   });
  }
+ if(day>=QUALITY_START){
+  for(const [word,related] of Object.entries(CONTEXT_QUALITY_NEAR)){
+   for(const label of [word,...related]){
+    const key=cleanTerm(label);
+    if(isContextWord(key)&&!contextTerms.has(key))contextTerms.set(key,{label,domains:new Set()});
+   }
+  }
+ }
  contextTarget=getContextAnswerFor(day);
  if(!contextTerms.has(contextTarget))throw Error("Resposta do Contexto não cadastrada: "+contextTarget);
  const target=contextTerms.get(contextTarget);
@@ -973,6 +2657,7 @@ function initContexto(){
   if(index>=0)score+=330-index*8;
   const reverse=NEAR[word.toLowerCase()]||[];
   if(reverse.includes(contextTarget.toLowerCase()))score+=270;
+  if(day>=QUALITY_START){const explicit=(CONTEXT_QUALITY_LOOKUP.get(contextTarget)||[]).indexOf(word);if(explicit>=0)score+=3500-explicit*120;}
   // Stable tie breaker only. Proximity comes from curated subject-domain links.
   score+=Math.max(0,12-Math.abs(word.length-contextTarget.length));
   score+=((word.charCodeAt(0)*43+word.length*17+ordinal%31)%97)/1000;
