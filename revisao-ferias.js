@@ -32,7 +32,7 @@ let visible=false,semester=null,events=[],openedMonth=null,selectedEvent=null,lo
 // Apenas durante o tutorial, reutiliza a revisão consultada recentemente.
 let tourCache=null;
 let uploadedFiles=[],fileIndex=new Map(),fileLoadError='';
-let navObserver=null,mainObserver=null,monthSequence=0,zoomTimer=null;
+let navObserver=null,mainObserver=null,monthSequence=0,zoomTimer=null,previewTarget=null,previewTimer=null,previewNode=null;
 const nav=()=>document.getElementById('nav');
 const main=()=>document.querySelector('.app > .main')||document.querySelector('main.main')||document.querySelector('.main');
 const contestMode=()=>document.documentElement.classList.contains('pm-concurso-mode')||document.documentElement.classList.contains('pm-concurso-user')||document.getElementById('semesterCurrentLabel')?.textContent?.trim()==='Concursos';
@@ -99,7 +99,7 @@ function rootElement(){
  const container=main();if(!container)return null;
  let root=document.getElementById('vr-root');
  if(!root){root=document.createElement('section');root.id='vr-root';root.setAttribute('aria-label','Revisão de Férias');
-  root.addEventListener('click',handleClick);}
+  root.addEventListener('click',handleClick);root.addEventListener('pointerover',previewEnter);root.addEventListener('pointerout',previewLeave);root.addEventListener('focusin',previewFocus);root.addEventListener('focusout',previewBlur);}
  if(root.parentNode!==container)container.appendChild(root);
  return root;
 }
@@ -114,7 +114,7 @@ function setActive(active){
  }
 }
 function deactivate(){
- visible=false;semester=null;loading=false;seq++;cancelAxisZoom();setActive(false);
+ hidePreview();visible=false;semester=null;loading=false;seq++;cancelAxisZoom();setActive(false);
  openedMonth=null;selectedEvent=null;indexMaterials([]);fileLoadError='';
  document.getElementById('vr-root')?.remove();
 }
@@ -129,14 +129,14 @@ function backHTML(){
 function scrollTop(){try{window.scrollTo({top:0,behavior:'instant'});}catch(_){window.scrollTo(0,0);} }
 function showOverview(){
  if(!visible||contestMode())return;
- seq++;cancelAxisZoom();semester=null;loading=false;events=[];openedMonth=null;selectedEvent=null;indexMaterials([]);fileLoadError='';
+ hidePreview();seq++;cancelAxisZoom();semester=null;loading=false;events=[];openedMonth=null;selectedEvent=null;indexMaterials([]);fileLoadError='';
  render();scrollTop();
 }
 async function selectReview(id){
  if(!visible||!canView(id))return;
  if(semester===id&&document.querySelector('#vr-root .vr-months'))return;
  const snapshot=document.documentElement.classList.contains('pm-tour-running')&&tourCache?.semester===id&&Date.now()-tourCache.savedAt<120000?tourCache:null;
- seq++;cancelAxisZoom();semester=id;events=[];indexMaterials([]);fileLoadError='';openedMonth=null;selectedEvent=null;loading=false;
+ hidePreview();seq++;cancelAxisZoom();semester=id;events=[];indexMaterials([]);fileLoadError='';openedMonth=null;selectedEvent=null;loading=false;
  if(snapshot){events=snapshot.events.slice();indexMaterials(snapshot.materials);fileLoadError=snapshot.fileLoadError;openedMonth=null;render();scrollTop();}
  else{const pending=load();scrollTop();await pending;}
 }
@@ -153,29 +153,88 @@ function anchorsFor(items){
  const important=items.filter(e=>e.intensity==='major');
  return important.length?important:items.length>1?[items[0],items[items.length-1]]:items;
 }
+function axisHelpText(){
+ const desktop=window.matchMedia?.('(hover: hover) and (pointer: fine)').matches??false;
+ return openedMonth===null?(desktop?'Passe o mouse sobre os meses ou marcos para conhecer os conteúdos. Clique para ampliar.':'Toque em um mês ou marco para ampliar. Deslize para percorrer a linha do tempo.'):(desktop?'Passe o mouse sobre um tema para ver a prévia. Clique para abrir a revisão completa.':'Toque em um tema para abrir a revisão completa. Deslize para ver os demais.');
+}
 function anchorHTML(e,month,i){
  const label=dateLabel(e)+' · '+e.title;
- return '<button type="button" class="vr-axis-anchor" data-vr-expand="'+month+'" data-major="'+(e.intensity==='major')+'" style="--vr-color:'+esc(colorFor(e.subject))+';--vr-i:'+i+'" aria-label="'+esc('Expandir '+MONTH_NAME[month]+': '+label)+'" title="'+esc(label)+'"><span aria-hidden="true"></span></button>';
+ return '<button type="button" class="vr-axis-anchor" data-vr-expand="'+month+'" data-vr-preview-event="'+esc(e.id)+'" data-major="'+(e.intensity==='major')+'" style="--vr-color:'+esc(colorFor(e.subject))+';--vr-i:'+i+'" aria-label="'+esc('Expandir '+MONTH_NAME[month]+': '+label)+'"><span class="vr-axis-anchor-dot" aria-hidden="true"></span><time class="vr-axis-anchor-date" datetime="'+esc(String(e.event_date).slice(0,10))+'">'+dateLabel(e)+'</time></button>';
 }
 function pointHTML(e,i){
- const label=dateLabel(e)+' · '+(SUBJECTS[e.subject]?.[2]||e.subject)+' · '+e.title;
- return '<button type="button" class="vr-axis-event" data-vr-event="'+esc(e.id)+'" data-major="'+(e.intensity==='major')+'" style="--vr-color:'+esc(colorFor(e.subject))+';--vr-i:'+i+'" aria-label="'+esc(label)+'" title="'+esc(label)+'" aria-expanded="false"><span class="vr-axis-dot" aria-hidden="true"></span><span class="vr-axis-event-label"><time datetime="'+esc(String(e.event_date).slice(0,10))+'">'+dateLabel(e)+'</time><small>'+esc(SUBJECTS[e.subject]?.[2]||e.subject)+'</small></span></button>';
+ const label=dateLabel(e)+' · '+(SUBJECTS[e.subject]?.[0]||e.subject)+' · '+e.title;
+ return '<button type="button" class="vr-axis-event" data-vr-event="'+esc(e.id)+'" data-vr-preview-event="'+esc(e.id)+'" data-major="'+(e.intensity==='major')+'" style="--vr-color:'+esc(colorFor(e.subject))+';--vr-i:'+i+'" aria-label="'+esc(label)+'" aria-expanded="false"><span class="vr-axis-dot" aria-hidden="true"></span><span class="vr-axis-event-label"><time datetime="'+esc(String(e.event_date).slice(0,10))+'">'+dateLabel(e)+'</time><small>'+esc(SUBJECTS[e.subject]?.[2]||e.subject)+'</small><strong>'+esc(e.title)+'</strong><span class="vr-axis-event-summary">'+esc(e.summary||'')+'</span></span></button>';
 }
 function monthsHTML(){
  const months=MONTHS[semester];
- return '<section class="vr-axis-shell"><div class="vr-axis-controls"><p id="vrAxisHelp">Selecione um mês ou um marco para ampliar a linha do tempo.</p><button type="button" class="vr-axis-reset" data-vr-reset hidden>← Visão geral</button></div>'+
+ return '<section class="vr-axis-shell"><div class="vr-axis-controls"><p id="vrAxisHelp">'+axisHelpText()+'</p><button type="button" class="vr-axis-reset" data-vr-reset hidden>← Visão geral</button></div>'+
  '<div class="vr-axis-scroll" aria-label="Linha do tempo horizontal"><div class="vr-months vr-axis" aria-label="Linha do tempo do semestre">'+
  months.map((month,monthIndex)=>{
   const items=eventsInMonth(month),anchors=anchorsFor(items),on=openedMonth===month;
-  return '<section class="vr-axis-segment'+(on?' is-expanded':'')+'" id="vr-panel-'+month+'" style="--vr-month-i:'+monthIndex+';--vr-compact:'+Math.max(151,anchors.length*43+32)+'px;--vr-open:'+Math.max(325,items.length*82+42)+'px">'+
-    '<button type="button" class="vr-axis-month" data-vr-month="'+month+'" aria-expanded="'+on+'" aria-controls="vr-points-'+month+'">'+MONTH_NAME[month]+'</button>'+
+  return '<section class="vr-axis-segment'+(on?' is-expanded':'')+'" id="vr-panel-'+month+'" style="--vr-month-i:'+monthIndex+';--vr-compact:'+Math.max(190,anchors.length*54+40)+'px;--vr-open:'+Math.max(385,items.length*145+44)+'px">'+
+    '<button type="button" class="vr-axis-month" data-vr-month="'+month+'" aria-expanded="'+on+'" aria-controls="vr-points-'+month+'"><strong>'+MONTH_NAME[month]+'</strong><small>'+items.length+' '+plural(items.length,'conteúdo','conteúdos')+'</small></button>'+
     '<div class="vr-axis-boundary" aria-hidden="true"></div>'+
-    '<div class="vr-axis-anchors"'+(on?' inert aria-hidden="true"':' aria-hidden="false"')+'>'+ (anchors.length?anchors.map((e,i)=>anchorHTML(e,month,i)).join(''):'<button type="button" class="vr-axis-anchor vr-axis-empty" data-vr-expand="'+month+'" aria-label="Expandir '+MONTH_NAME[month]+'"><span aria-hidden="true"></span></button>')+'</div>'+
+    '<div class="vr-axis-anchors"'+(on?' inert aria-hidden="true"':' aria-hidden="false"')+'>'+ (anchors.length?anchors.map((e,i)=>anchorHTML(e,month,i)).join(''):'<button type="button" class="vr-axis-anchor vr-axis-empty" data-vr-expand="'+month+'" aria-label="Expandir '+MONTH_NAME[month]+'"><span class="vr-axis-anchor-dot" aria-hidden="true"></span></button>')+'</div>'+
     '<div class="vr-axis-points" id="vr-points-'+month+'"'+(!on?' inert aria-hidden="true"':' aria-hidden="false"')+'>'+items.map(pointHTML).join('')+'</div>'+
     '</section>';
  }).join('')+
- '</div></div><div class="vr-axis-detail" id="vrAxisDetail" aria-live="polite">'+(selectedEvent?eventHTML(events.find(e=>e.id===selectedEvent)):'')+'</div></section>';
+ '</div></div><div class="vr-axis-detail" id="vrAxisDetail" aria-live="polite">'+(selectedEvent?eventHTML(events.find(e=>String(e.id)===selectedEvent)):'')+'</div></section>';
 }
+function previewContent(target){
+ const id=target.dataset.vrPreviewEvent;
+ const event=id?events.find(e=>String(e.id)===String(id)):null;
+ if(event){
+  const meta=SUBJECTS[event.subject]||[event.subject,'#8791aa',event.subject];
+  return '<div class="vr-tt-kicker"><span class="vr-tt-dot" style="--tt-color:'+esc(colorFor(event.subject))+'"></span>'+esc(meta[0])+'<time>'+dateLabel(event)+'</time></div>'+
+   '<h3>'+esc(event.title)+'</h3><ul class="vr-tt-event-list">'+(event.summary?'<li>'+esc(event.summary)+'</li>':'')+(event.importance?'<li>'+esc(event.importance)+'</li>':'')+'</ul>'+
+   '<p class="vr-tt-action">'+(target.hasAttribute('data-vr-expand')?'Clique para ampliar '+MONTH_NAME[monthOf(event)]:'Clique para abrir o conteúdo completo')+' <span aria-hidden="true">→</span></p>';
+ }
+ const month=Number(target.dataset.vrMonth??target.dataset.vrExpand);
+ if(!MONTHS[semester]?.includes(month))return '';
+ const items=eventsInMonth(month),groups=new Map();
+ for(const e of items){if(!groups.has(e.subject))groups.set(e.subject,[]);groups.get(e.subject).push(e);}
+ return '<div class="vr-tt-kicker">'+REVIEWS.find(r=>r.id===semester)?.period+' <time>'+items.length+' '+plural(items.length,'conteúdo','conteúdos')+'</time></div><h3>'+MONTH_NAME[month]+'</h3>'+
+  (items.length?'<ul class="vr-tt-month-list">'+[...groups.entries()].map(([subject,topics])=>'<li><span class="vr-tt-dot" style="--tt-color:'+esc(colorFor(subject))+'"></span><div><strong>'+esc(SUBJECTS[subject]?.[0]||subject)+'</strong><span>'+topics.map(t=>esc(t.title)).join(' · ')+'</span></div></li>').join('')+'</ul>':'<p>Nenhum conteúdo cadastrado ainda.</p>')+
+  '<p class="vr-tt-action">'+(openedMonth===month?'Clique para recolher o mês':'Clique para explorar os conteúdos')+' <span aria-hidden="true">→</span></p>';
+}
+function hidePreview(){
+ if(previewTimer!==null){clearTimeout(previewTimer);previewTimer=null;}
+ if(previewTarget?.getAttribute?.('aria-describedby')==='vrAxisTooltip')previewTarget.removeAttribute('aria-describedby');
+ previewTarget=null;
+ if(previewNode){previewNode.remove();previewNode=null;}
+}
+function showPreview(target,delay=0){
+ if(!visible||!canView()||!target||target.closest('[inert]'))return;
+ if(previewTarget===target)return;
+ hidePreview();previewTarget=target;
+ const open=()=>{
+  previewTimer=null;
+  if(previewTarget!==target||!target.isConnected||!visible||!canView())return;
+  const html=previewContent(target);if(!html)return;
+  const tip=document.createElement('aside');tip.id='vrAxisTooltip';tip.className='vr-axis-tooltip';tip.setAttribute('role','tooltip');tip.innerHTML=html;
+  document.body.appendChild(tip);previewNode=tip;target.setAttribute('aria-describedby',tip.id);
+  const r=target.getBoundingClientRect(),box=tip.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=window.innerHeight,pad=12,gap=11;
+  const cx=r.left+r.width/2,above=r.top-box.height-gap;
+  const down=above<pad && r.bottom+box.height+gap<=vh-pad;
+  const left=Math.min(Math.max(pad,cx-box.width/2),Math.max(pad,vw-box.width-pad));
+  const top=Math.min(Math.max(pad,down?r.bottom+gap:above),Math.max(pad,vh-box.height-pad));
+  tip.style.left=left+'px';tip.style.top=top+'px';tip.style.setProperty('--tip-arrow',Math.min(box.width-20,Math.max(20,cx-left))+'px');
+  tip.classList.toggle('is-below',down);tip.classList.add('is-visible');
+ };
+ if(delay)previewTimer=setTimeout(open,delay);else open();
+}
+const previewSelector='[data-vr-preview-event],[data-vr-month],[data-vr-expand]';
+function previewEnter(ev){
+ if(ev.pointerType==='touch')return;
+ const target=ev.target.closest?.(previewSelector);
+ if(target&&!target.contains(ev.relatedTarget))showPreview(target,130);
+}
+function previewLeave(ev){
+ const target=ev.target.closest?.(previewSelector);
+ if(target&&target===previewTarget&&!target.contains(ev.relatedTarget)&&!target.matches(':focus-visible'))hidePreview();
+}
+function previewFocus(ev){const target=ev.target.closest?.(previewSelector);if(target?.matches(':focus-visible'))showPreview(target);}
+function previewBlur(ev){if(ev.target.closest?.(previewSelector)===previewTarget)hidePreview();}
 function emptyPreview(){return '';}
 
 /* Vincula cada material da linha do tempo ao arquivo original armazenado.
@@ -274,6 +333,7 @@ function eventHTML(e){
 }
 function render(){
  if(!visible)return;
+ hidePreview();
  if(contestMode()){deactivate();return;}
  const root=rootElement();if(!root)return;
  setActive(true);
@@ -357,7 +417,7 @@ function updateAxis(){
  root.querySelector('.vr-axis')?.classList.toggle('has-expanded',openedMonth!==null);
  if(reset)reset.hidden=openedMonth===null;
  const help=root.querySelector('#vrAxisHelp');
- if(help)help.textContent=openedMonth===null?'Selecione um mês ou um marco para ampliar a linha do tempo.':'Selecione um ponto colorido para ver o conteúdo de '+MONTH_NAME[openedMonth]+'.';
+ if(help)help.textContent=axisHelpText();
  root.querySelectorAll('.vr-axis-segment').forEach(segment=>{
   const month=Number(segment.id.replace('vr-panel-','')),on=month===openedMonth;
   segment.classList.toggle('is-expanded',on);
@@ -373,17 +433,24 @@ function updateAxis(){
  if(detail)detail.innerHTML=selectedEvent?eventHTML(events.find(e=>String(e.id)===selectedEvent)):(openedMonth!==null&&!eventsInMonth(openedMonth).length?'<p class="vr-axis-loading">Ainda não há conteúdos cadastrados neste mês.</p>':'');
 }
 function setMonth(month,{toggle=true,focus=false}={}){
+ hidePreview();
  if(!canView()||!MONTHS[semester].includes(month))return;
  openedMonth=toggle&&openedMonth===month?null:month;selectedEvent=null;
  updateAxis();centerExpandedMonth(openedMonth);
  if(focus)document.querySelector('#vr-root [data-vr-month="'+month+'"]')?.focus({preventScroll:true});
 }
 function chooseEvent(id){
+ hidePreview();
  const e=events.find(x=>String(x.id)===String(id));if(!e||monthOf(e)!==openedMonth||!canView())return;
  selectedEvent=selectedEvent===String(id)?null:String(id);
  updateAxis();
+ if(selectedEvent&&!document.documentElement.classList.contains('pm-tour-running')){
+  const detail=document.getElementById('vrAxisDetail');
+  if(detail?.getBoundingClientRect&&detail.getBoundingClientRect().top>window.innerHeight-100)detail.scrollIntoView({block:'start',behavior:window.matchMedia?.('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ }
 }
 function handleClick(ev){
+ hidePreview();
  const tile=ev.target.closest('[data-vr-semester]');
  if(tile){void selectReview(Number(tile.dataset.vrSemester));return;}
  if(ev.target.closest('[data-vr-overview]')){showOverview();return;}
@@ -408,6 +475,9 @@ function handleClick(ev){
 }
 function setup(){
  navButton();
+ window.addEventListener('scroll',hidePreview,{capture:true,passive:true});
+ window.addEventListener('resize',hidePreview,{passive:true});
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape')hidePreview();});
  // Captura o clique real, por mouse ou teclado, em botões reconstruídos.
  document.addEventListener('click',event=>{
   const button=event.target?.closest?.('#navVacationReview');

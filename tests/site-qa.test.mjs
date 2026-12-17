@@ -1707,6 +1707,12 @@ test('Revisão de Férias desenha o eixo e expande meses sem reconstruir os cart
  assert.match(review,/points\.inert=!on/);
  assert.match(review,/selectedEvent\?eventHTML/);
  assert.match(read('spotlight-tour.js'),/\[data-vr-event\]/);
+ assert.match(review,/function previewContent\(target\)/);
+ assert.match(review,/data-vr-preview-event/);
+ assert.match(review,/vr-axis-event-summary/);
+ assert.match(review,/root\.addEventListener\('pointerover',previewEnter\)/);
+ assert.match(sheet,/\.vr-axis-tooltip\.is-visible/);
+ assert.match(sheet,/\.vr-axis\{--vr-axis-y:148px;min-height:clamp\(344px,46vh,480px\)/);
 });
 test('Concentração abre em rota própria e usa fotos e gravações com créditos',()=>{
  const ws=read('meu-espaco.html'),focus=read('concentracao.html');

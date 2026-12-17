@@ -404,3 +404,76 @@ html.pm-tour-running #vr-root .vr-axis:after{display:none}
  #vr-root .vr-semester-card,#vr-root .vr-semester-card:before,#vr-root .vr-semester-arrow{transition:none!important;scale:1}
 }
 html.pm-tour-running #vr-root .vr-overview-heading h1,html.pm-tour-running #vr-root .vr-overview-heading p,html.pm-tour-running #vr-root .vr-semester-card{animation:none!important}
+
+
+/* Eixo em escala de exploração: mais espaço, títulos legíveis antes do clique,
+   e prévias flutuantes fora do contêiner de rolagem da linha do tempo. */
+#vr-root .vr-axis-heading{margin:clamp(24px,5vh,52px) 0 clamp(13px,2.2vh,23px)}
+#vr-root .vr-axis-controls{order:0;min-height:44px;margin:0 0 8px;animation-delay:.75s}
+#vr-root .vr-axis-controls p{font-size:13px;max-width:660px}
+#vr-root .vr-axis-scroll{padding:0 6px 13px}
+#vr-root .vr-axis{--vr-axis-y:148px;min-height:clamp(344px,46vh,480px)}
+#vr-root .vr-axis:before{height:3px;box-shadow:0 0 9px color-mix(in srgb,var(--vr-track) 12%,transparent)}
+#vr-root .vr-axis:after{height:5px;top:calc(var(--vr-axis-y) - 1px)}
+#vr-root .vr-axis-segment{height:clamp(344px,46vh,480px)}
+#vr-root .vr-axis-segment:before{inset:8px 4px 16px}
+#vr-root .vr-axis-segment:after{height:3px}
+#vr-root .vr-axis-boundary{top:calc(var(--vr-axis-y) - 12px);height:27px}
+#vr-root .vr-axis-month{top:19px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 12px;font-size:clamp(16px,1.9vw,21px);line-height:1.18}
+#vr-root .vr-axis-month strong{font:inherit;color:var(--vr-ink)}
+#vr-root .vr-axis-month small{font-size:12px;font-weight:550;color:var(--vr-muted)}
+#vr-root .vr-axis-month:hover small,#vr-root .vr-axis-month:focus-visible small{color:var(--vr-accent)}
+#vr-root .vr-axis-segment.is-expanded .vr-axis-month{scale:1.12;top:14px}
+#vr-root .vr-axis-anchor{top:calc(var(--vr-axis-y) - 44px);height:112px;min-width:48px;max-width:93px}
+#vr-root .vr-axis-anchor>.vr-axis-anchor-dot{top:44px;width:32px;height:32px;border-width:2.5px;box-shadow:0 0 0 5px color-mix(in srgb,var(--vr-color,var(--vr-track)) 11%,transparent),0 0 20px color-mix(in srgb,var(--vr-color,var(--vr-track)) 19%,transparent)}
+#vr-root .vr-axis-anchor[data-major="true"]>.vr-axis-anchor-dot{width:40px;height:40px;border-width:3px}
+#vr-root .vr-axis-anchor.vr-axis-empty>.vr-axis-anchor-dot{width:22px;height:22px}
+#vr-root .vr-axis-anchor-date{position:absolute;top:72px;left:0;right:0;font-size:11px;font-weight:690;line-height:1.25;text-align:center;color:var(--vr-muted);white-space:nowrap;transition:color .25s}
+#vr-root .vr-axis-anchor:hover .vr-axis-anchor-date,#vr-root .vr-axis-anchor:focus-visible .vr-axis-anchor-date{color:var(--vr-ink)}
+#vr-root .vr-axis-event{top:calc(var(--vr-axis-y) - 29px);height:211px;max-width:185px;padding:0 4px}
+#vr-root .vr-axis-event .vr-axis-dot{top:29px;width:18px;height:18px;box-shadow:0 0 0 5px color-mix(in srgb,var(--vr-color) 14%,transparent),0 0 17px color-mix(in srgb,var(--vr-color) 26%,transparent)}
+#vr-root .vr-axis-event[data-major="true"] .vr-axis-dot{width:25px;height:25px}
+#vr-root .vr-axis-event-label{top:57px;left:5px;right:5px;gap:5px;white-space:normal;line-height:1.25}
+#vr-root .vr-axis-event-label time{font-size:11px;font-weight:650;color:var(--vr-muted)}
+#vr-root .vr-axis-event-label small{background:color-mix(in srgb,var(--vr-color) 12%,var(--vr-paper));color:var(--vr-ink);border:1px solid color-mix(in srgb,var(--vr-color) 23%,transparent);border-radius:5px;padding:3px 6px;max-width:100%;font-size:10px;line-height:1.2;font-weight:700;white-space:nowrap}
+#vr-root .vr-axis-event-label strong{font-size:13px;font-weight:730;line-height:1.27;color:var(--vr-ink);max-width:100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;transition:color .18s}
+#vr-root .vr-axis-event-summary{font-size:11px;font-weight:450;line-height:1.35;color:var(--vr-muted);max-width:100%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+#vr-root .vr-axis-event:hover .vr-axis-event-label strong,#vr-root .vr-axis-event.is-selected .vr-axis-event-label strong{color:color-mix(in srgb,var(--vr-color) 55%,var(--vr-ink))}
+#vr-root .vr-axis-detail{scroll-margin-top:25px}
+#vr-root .vr-axis.has-expanded .vr-axis-segment:not(.is-expanded) .vr-axis-anchors{opacity:.58}
+.vr-axis-tooltip{--tt-paper:var(--paper,#fff);--tt-ink:var(--ink,#252640);--tt-muted:var(--muted,#656b80);position:fixed;z-index:2147483000;width:min(382px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:18px 19px 15px;box-sizing:border-box;overflow:visible;pointer-events:none;opacity:0;transform:translateY(6px) scale(.975);transform-origin:var(--tip-arrow,50%) bottom;color:var(--tt-ink);background:var(--tt-paper);border:1px solid color-mix(in srgb,var(--tt-ink) 15%,transparent);border-radius:15px;box-shadow:0 16px 55px rgba(8,7,23,.23),0 3px 14px rgba(8,7,23,.10);transition:opacity .22s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1)}
+html[data-theme="dark"] .vr-axis-tooltip{--tt-paper:#25273e;--tt-ink:#f3f3fb;--tt-muted:#b0b4c9;border-color:#484b64;box-shadow:0 22px 65px rgba(5,4,15,.46),0 4px 16px rgba(5,4,15,.24)}
+.vr-axis-tooltip.is-below{transform-origin:var(--tip-arrow,50%) top;transform:translateY(-6px) scale(.975)}
+.vr-axis-tooltip.is-visible{opacity:1;transform:translateY(0) scale(1)}
+.vr-axis-tooltip:after{content:"";position:absolute;left:var(--tip-arrow,50%);bottom:-5px;translate:-50% 0;rotate:45deg;width:9px;height:9px;background:var(--tt-paper);border-right:1px solid color-mix(in srgb,var(--tt-ink) 15%,transparent);border-bottom:1px solid color-mix(in srgb,var(--tt-ink) 15%,transparent)}
+.vr-axis-tooltip.is-below:after{bottom:auto;top:-5px;rotate:225deg}
+.vr-axis-tooltip .vr-tt-kicker{display:flex;align-items:center;gap:7px;font-size:10.5px;line-height:1.3;font-weight:720;color:var(--tt-muted)}
+.vr-axis-tooltip .vr-tt-kicker time{margin-left:auto;flex:0 0 auto;color:var(--tt-muted);font-weight:560;white-space:nowrap}
+.vr-axis-tooltip .vr-tt-dot{display:inline-block;flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--tt-color,#8290a6);box-shadow:0 0 0 3px color-mix(in srgb,var(--tt-color,#8290a6) 17%,transparent)}
+.vr-axis-tooltip h3{font-size:18px;font-weight:760;color:var(--tt-ink);line-height:1.24;letter-spacing:-.025em;margin:9px 0 12px;overflow-wrap:anywhere}
+.vr-axis-tooltip ul{padding:0;margin:0;list-style:none}
+.vr-axis-tooltip .vr-tt-event-list{display:flex;flex-direction:column;gap:8px}
+.vr-axis-tooltip .vr-tt-event-list li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.48;color:var(--tt-ink)}
+.vr-axis-tooltip .vr-tt-event-list li:before{content:"";position:absolute;left:1px;top:7px;width:4px;height:4px;background:var(--tt-muted);border-radius:50%}
+.vr-axis-tooltip .vr-tt-month-list{display:grid;gap:9px;max-height:min(315px,46vh);overflow:hidden}
+.vr-axis-tooltip .vr-tt-month-list li{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.vr-axis-tooltip .vr-tt-month-list .vr-tt-dot{margin-top:4px}
+.vr-axis-tooltip .vr-tt-month-list li>div{min-width:0;display:flex;flex-direction:column;gap:3px}
+.vr-axis-tooltip .vr-tt-month-list strong{font-size:11px;font-weight:760;color:var(--tt-ink);line-height:1.3}
+.vr-axis-tooltip .vr-tt-month-list li>div>span{font-size:11.5px;line-height:1.35;color:var(--tt-muted);overflow-wrap:anywhere}
+.vr-axis-tooltip .vr-tt-action{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid color-mix(in srgb,var(--tt-ink) 12%,transparent);padding-top:10px;margin:14px 0 0;font-size:11px;font-weight:680;color:var(--tt-muted);line-height:1.35}
+.vr-axis-tooltip .vr-tt-action span{font-size:17px;line-height:1}
+@media(max-width:620px){
+ #vr-root .vr-axis-heading{margin:22px 0 14px}
+ #vr-root .vr-axis-controls{min-height:45px;margin-bottom:4px;padding:0 5px}
+ #vr-root .vr-axis-controls p{font-size:11.5px}
+ #vr-root .vr-axis{--vr-axis-y:120px;min-height:326px}
+ #vr-root .vr-axis-segment{height:326px}
+ #vr-root .vr-axis-month{top:11px;font-size:17px}
+ #vr-root .vr-axis-month small{font-size:11px}
+ #vr-root .vr-axis-segment.is-expanded .vr-axis-month{top:9px}
+ #vr-root .vr-axis-anchor>.vr-axis-anchor-dot{width:29px;height:29px}
+ #vr-root .vr-axis-anchor[data-major="true"]>.vr-axis-anchor-dot{width:35px;height:35px}
+ #vr-root .vr-axis-event-label strong{font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){.vr-axis-tooltip{transition:none!important}}

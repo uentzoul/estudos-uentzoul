@@ -59,7 +59,7 @@ def run(browser, name, settings):
                     scrollWidth:document.documentElement.scrollWidth,
                     smoothCalls:window.__pmTourScrollCalls||[],
                     vacationLoading:document.documentElement.dataset.pmTourScene?.startsWith('vacation') &&
-                        !document.querySelector('#main #vr-root .vr-months'),
+                        !document.querySelector(document.documentElement.dataset.pmTourScene==='vacation-months'?'#main #vr-root .vr-semester-grid':'#main #vr-root .vr-months'),
                     ringVisible:getComputedStyle(document.querySelector('.pm-spotlight-ring')).display!=='none'
                 };
             }""")

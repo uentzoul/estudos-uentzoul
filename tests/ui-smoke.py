@@ -143,22 +143,41 @@ def run_case(browser,device,settings,semester):
                 review_nav.click(timeout=8000)
                 if mobile_toggle.is_visible() and mobile_toggle.get_attribute("aria-expanded")!="false":
                     issues.append("Menu móvel não fechou após abrir Revisão de Férias")
-                page.locator("#vr-root .vr-month").first.wait_for(state="visible",timeout=20000)
+                cards=page.locator("#vr-root [data-vr-semester]")
+                cards.first.wait_for(state="visible",timeout=10000)
+                if cards.count()!=2:
+                    issues.append("Seletor de revisões não mostra os dois semestres")
+                cards.nth(0 if semester=="2026/1" else 1).click(timeout=8000)
+                months=page.locator("#vr-root [data-vr-month]")
+                months.first.wait_for(state="visible",timeout=20000)
                 expected_events=21 if semester=="2026/1" else 24
-                real_events=page.locator("#vr-root .vr-event").count()
+                real_events=page.locator("#vr-root [data-vr-event]").count()
                 if real_events!=expected_events:
                     issues.append("Revisão pública incompleta: "+str(real_events)+"/"+str(expected_events))
-                if page.locator("#vr-root").get_by_text("Não foi possível carregar a revisão").count():
-                    issues.append("Revisão pública falhou ao buscar dados")
-                if page.locator("#vr-root .vr-month").count()!=4:
+                if months.count()!=4:
                     issues.append("Linha do tempo não mostra quatro meses")
-                months=page.locator("#vr-root .vr-month")
-                if months.first.get_attribute("aria-expanded")!="true":
-                    issues.append("Primeiro mês não abriu automaticamente")
+                if page.locator("#vr-root .vr-axis-segment.is-expanded").count():
+                    issues.append("A visão geral abriu com mês expandido")
+                if device=="desktop_chromium":
+                    months.first.hover(timeout=8000)
+                    page.locator("#vrAxisTooltip .vr-tt-month-list li").first.wait_for(state="visible",timeout=5000)
+                    page.screenshot(path=str(OUT/(prefix+"_revisao_previa_mes.png")),full_page=False,timeout=20000)
                 months.nth(1).click(timeout=8000)
                 if months.nth(1).get_attribute("aria-expanded")!="true":
                     issues.append("Clique no segundo mês não expandiu o capítulo")
-                page.screenshot(path=str(OUT/(prefix+"_revisao.png")),full_page=True,timeout=20000)
+                first_topic=page.locator("#vr-root .vr-axis-segment.is-expanded [data-vr-event]").first
+                first_topic.wait_for(state="visible",timeout=8000)
+                if not first_topic.locator(".vr-axis-event-label strong").inner_text().strip():
+                    issues.append("Ponto expandido não mostra o título do conteúdo")
+                if not first_topic.locator(".vr-axis-event-summary").inner_text().strip():
+                    issues.append("Ponto expandido não mostra o resumo do conteúdo")
+                page.screenshot(path=str(OUT/(prefix+"_revisao.png")),full_page=False,timeout=20000)
+                if device=="desktop_chromium":
+                    first_topic.hover(timeout=8000)
+                    page.locator("#vrAxisTooltip .vr-tt-event-list li").first.wait_for(state="visible",timeout=5000)
+                    page.screenshot(path=str(OUT/(prefix+"_revisao_previa_tema.png")),full_page=False,timeout=20000)
+                first_topic.click(timeout=8000)
+                page.locator("#vrAxisDetail .vr-card").wait_for(state="visible",timeout=8000)
                 page.evaluate("() => window.PSICO_VACATION_REVIEW.close()")
             except Exception as exc:
                 issues.append("Revisão pública anônima não abriu: "+str(exc)[:300])
@@ -166,10 +185,13 @@ def run_case(browser,device,settings,semester):
             page.wait_for_function("Boolean(window.PSICO_VACATION_REVIEW?.show)",timeout=20000)
             page.locator("#navVacationReview").evaluate("(el) => el.click()")
             page.locator("#vr-root").wait_for(state="visible",timeout=10000)
-            if page.locator("#vr-root .vr-month,#vr-root .vr-event,#vr-root .vr-hero").count():
-                issues.append("Terceiro semestre exibiu revisão de outro semestre")
-            if not page.locator("#vr-root").get_by_text("Ainda não há conteúdos de revisão para este semestre.").is_visible():
-                issues.append("Estado vazio da revisão ausente")
+            cards=page.locator("#vr-root [data-vr-semester]")
+            if cards.count()!=2:
+                issues.append("Terceiro semestre não permite consultar as revisões anteriores")
+            cards.first.click(timeout=8000)
+            page.locator("#vr-root [data-vr-month]").first.wait_for(state="visible",timeout=20000)
+            if page.evaluate("window.uentzoulCurrentRoute().semester")!="2027/1":
+                issues.append("Abrir revisão anterior alterou o semestre acadêmico")
             page.evaluate("() => window.PSICO_VACATION_REVIEW.close()")
             # Simula somente o contexto de navegação, sem acessar conta real de Concursos.
             page.evaluate("() => document.documentElement.classList.add('pm-concurso-mode')")
