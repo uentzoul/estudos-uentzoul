@@ -1,6 +1,6 @@
 /* PsicoMoodle — Revisão de Férias. Meses expansíveis, um por vez.
    As linhas do tempo do 1º e do 2º semestre são públicas no Supabase (RLS).
-   Não cria novas abas de semestre: usa a escolha existente no site. */
+   Seleção independente do semestre acadêmico ativo. */
 (()=>{
 'use strict';
 if(window.PSICO_VACATION_REVIEW)return;
@@ -27,7 +27,8 @@ const MONTHS={1:[3,4,5,6],2:[8,9,10,11]};
 const MONTH_NAME={3:'Março',4:'Abril',5:'Maio',6:'Junho',8:'Agosto',9:'Setembro',10:'Outubro',11:'Novembro'};
 const MONTH_SHORT={3:'MAR',4:'ABR',5:'MAI',6:'JUN',8:'AGO',9:'SET',10:'OUT',11:'NOV'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let visible=false,semester=1,events=[],openedMonth=null,selectedEvent=null,loading=false,seq=0;
+const REVIEWS=[{id:1,title:'Primeiro semestre',period:'2026/1'},{id:2,title:'Segundo semestre',period:'2026/2'}];
+let visible=false,semester=null,events=[],openedMonth=null,selectedEvent=null,loading=false,seq=0;
 // Apenas durante o tutorial, reutiliza a revisão consultada recentemente.
 let tourCache=null;
 let uploadedFiles=[],fileIndex=new Map(),fileLoadError='';
@@ -35,23 +36,8 @@ let navObserver=null,mainObserver=null,monthSequence=0;
 const nav=()=>document.getElementById('nav');
 const main=()=>document.querySelector('.app > .main')||document.querySelector('main.main')||document.querySelector('.main');
 const contestMode=()=>document.documentElement.classList.contains('pm-concurso-mode')||document.documentElement.classList.contains('pm-concurso-user')||document.getElementById('semesterCurrentLabel')?.textContent?.trim()==='Concursos';
-const canView=(sem=semester)=>!contestMode()&&(sem===1||sem===2);
+const canView=(sem=semester)=>!contestMode()&&REVIEWS.some(review=>review.id===sem);
 const client=()=>window.uentzoulAIAuth?.client?.();
-const currSemester=()=>{
- if(contestMode())return 0;
- const routeSemester=window.uentzoulCurrentRoute?.()?.semester;
- if(routeSemester==='2027/1')return 3;
- if(routeSemester==='2026/1')return 1;
- if(routeSemester==='2026/2')return 2;
- const el=document.getElementById('semesterCurrent');
- const active=document.querySelector('#semesterDropdown [aria-selected="true"],#semesterDropdown [data-semester].active');
- const value=(active?.getAttribute('data-semester')||active?.textContent||el?.getAttribute('data-semester')||el?.textContent||'').toLowerCase();
- if(/2026\s*\/\s*2|segundo|2\s*[º°o]\s*semestre|semestre\s*2/.test(value))return 2;
- if(/2026\s*\/\s*1|primeiro|1\s*[º°o]\s*semestre|semestre\s*1/.test(value))return 1;
- if(/2027\s*\/\s*1|terceiro|3\s*[º°o]\s*semestre|semestre\s*3/.test(value))return 3;
- // Semestre desconhecido nunca recebe o acervo do primeiro semestre.
- return 0;
-};
 function colorFor(subject){
  const meta=SUBJECTS[subject];if(!meta)return '#8791aa';
  const items=Array.from(document.querySelectorAll('#subjectNav [data-subject],#subjectNav [data-id],#subjectNav .sidebtn,[data-subject-color]'));
@@ -128,18 +114,38 @@ function setActive(active){
  }
 }
 function deactivate(){
- visible=false;seq++;setActive(false);
+ visible=false;semester=null;loading=false;seq++;setActive(false);
  openedMonth=null;selectedEvent=null;indexMaterials([]);fileLoadError='';
  document.getElementById('vr-root')?.remove();
 }
-function privateHTML(){
- return '<section class="vr-private"><h2>Revisão de Férias</h2><p>Ainda não há conteúdos de revisão para este semestre.</p></section>';
+function overviewHTML(){
+ return '<section class="vr-overview"><header class="vr-overview-heading"><h1>Revisão de Férias</h1><p>Escolha o semestre que deseja revisar.</p></header>'+
+ '<div class="vr-semester-grid">'+REVIEWS.map(review=>'<button type="button" class="vr-semester-card" data-vr-semester="'+review.id+'" aria-label="Revisão de Férias: '+esc(review.title)+' · '+esc(review.period)+'">'+
+ '<span class="vr-semester-card-label"><strong>'+esc(review.title)+'</strong><span>'+esc(review.period)+'</span></span><span class="vr-semester-arrow" aria-hidden="true">→</span></button>').join('')+'</div></section>';
+}
+function backHTML(){
+ return '<button type="button" class="vr-semester-back" data-vr-overview><span aria-hidden="true">←</span> Todos os semestres</button>';
+}
+function scrollTop(){try{window.scrollTo({top:0,behavior:'instant'});}catch(_){window.scrollTo(0,0);} }
+function showOverview(){
+ if(!visible||contestMode())return;
+ seq++;semester=null;loading=false;events=[];openedMonth=null;selectedEvent=null;indexMaterials([]);fileLoadError='';
+ render();scrollTop();
+}
+async function selectReview(id){
+ if(!visible||!canView(id))return;
+ if(semester===id&&document.querySelector('#vr-root .vr-months'))return;
+ const snapshot=document.documentElement.classList.contains('pm-tour-running')&&tourCache?.semester===id&&Date.now()-tourCache.savedAt<120000?tourCache:null;
+ seq++;semester=id;events=[];indexMaterials([]);fileLoadError='';openedMonth=null;selectedEvent=null;loading=false;
+ if(snapshot){events=snapshot.events.slice();indexMaterials(snapshot.materials);fileLoadError=snapshot.fileLoadError;openedMonth=MONTHS[id][0];render();}
+ else await load();
+ if(visible&&semester===id)scrollTop();
 }
 function hero(){
  const which=semester===1?'Primeiro semestre':'Segundo semestre',count=events.length;
  const intro=semester===1?
-  'Aproveite as férias para revisar os conteúdos mais importantes estudados no primeiro semestre. Relembre os principais assuntos pela linha do tempo e consulte os materiais relacionados. Para explorar as revisões de outros semestres, use o seletor de semestres e confira os que já estiverem disponíveis.':
-  'Aproveite as férias para revisar os conteúdos mais importantes estudados no segundo semestre. Relembre os principais assuntos pela linha do tempo e consulte os materiais relacionados. Para explorar as revisões de outros semestres, use o seletor de semestres e confira os que já estiverem disponíveis.';
+  'Aproveite as férias para revisar os conteúdos mais importantes estudados no primeiro semestre. Relembre os principais assuntos pela linha do tempo e consulte os materiais relacionados. Para consultar outro período, volte à lista de revisões.':
+  'Aproveite as férias para revisar os conteúdos mais importantes estudados no segundo semestre. Relembre os principais assuntos pela linha do tempo e consulte os materiais relacionados. Para consultar outro período, volte à lista de revisões.';
  return '<header class="vr-hero">'+
   '<div class="vr-hero-grid"><div class="vr-hero-main">'+
   '<div class="vr-overline"><span class="vr-dot-kicker" aria-hidden="true"></span> PSICOTECA / ARQUIVO DE APRENDIZAGENS</div>'+
@@ -243,7 +249,7 @@ function fileFeedback(message,kind){
 }
 async function openMaterial(index){
  if(!visible||!canView()||!Number.isInteger(index)||index<0)return;
- const event=events.find(x=>x.id===selectedEvent);
+ const request=seq,event=events.find(x=>x.id===selectedEvent);
  if(!event||monthOf(event)!==openedMonth)return;
  const label=event.material_names?.[index],file=label?materialFor(event,label):null;
  if(!file){fileFeedback('Este documento ainda não está disponível no acervo original.','error');return;}
@@ -263,12 +269,13 @@ async function openMaterial(index){
  try{
   const {data,error}=await c.storage.from(LIBRARY_BUCKET).createSignedUrl(file.storage_path,3600);
   if(error||!data?.signedUrl)throw error||Error('Link temporário indisponível.');
-  if(!visible||!canView()){if(tab&&!tab.closed)tab.close();return;}
+  if(!visible||!canView()||request!==seq){if(tab&&!tab.closed)tab.close();return;}
   if(tab&&!tab.closed)tab.location.replace(data.signedUrl);
   else window.location.assign(data.signedUrl);
   fileFeedback('Documento aberto em uma nova guia.','success');
  }catch(err){
   if(tab&&!tab.closed)tab.close();
+  if(request!==seq)return;
   fileFeedback('Não foi possível abrir o documento. '+(err?.message||'Verifique o acesso e tente novamente.'),'error');
  }
 }
@@ -290,28 +297,28 @@ function eventHTML(e){
 }
 function render(){
  if(!visible)return;
- if(contestMode()||currSemester()!==semester){deactivate();return;}
+ if(contestMode()){deactivate();return;}
  const root=rootElement();if(!root)return;
  setActive(true);
- if(!canView()){root.innerHTML=privateHTML();return;}
- if(loading){root.innerHTML=document.documentElement.classList.contains('pm-tour-running')?'':'<div class="vr-private"><h2>Preparando a linha do tempo…</h2><p>Conferindo os marcos selecionados.</p></div>';return;}
- root.innerHTML=hero()+monthsHTML();
+ if(!canView()){root.innerHTML=overviewHTML();return;}
+ if(loading){root.innerHTML=backHTML()+'<div class="vr-private"><h2>Preparando a linha do tempo…</h2><p>Conferindo os marcos selecionados.</p></div>';return;}
+ root.innerHTML=backHTML()+hero()+monthsHTML();
 }
 async function load(){
- if(!visible||!canView()||currSemester()!==semester)return;
- const request=++seq;loading=true;events=[];openedMonth=null;selectedEvent=null;render();
+ if(!visible||!canView())return;
+ const request=++seq,reviewSemester=semester;loading=true;events=[];openedMonth=null;selectedEvent=null;render();
  try{
   const c=client();if(!c)throw new Error('A conta ainda não está conectada.');
   const [res,materials]=await Promise.all([
    c.from(TABLE).select('id,semester,subject,event_date,intensity,title,summary,importance,connection,material_names')
-    .eq('semester',semester).order('event_date',{ascending:true}),
+    .eq('semester',reviewSemester).order('event_date',{ascending:true}),
    c.from(UPLOAD_TABLE).select('resource_key,filename,display_title,file_subject,storage_path,publish_at')
     .order('resource_key')
   ]);
+  if(!visible||request!==seq||!canView()||semester!==reviewSemester)return;
   if(res.error)throw res.error;
   if(materials.error){indexMaterials([]);fileLoadError='Não foi possível consultar os arquivos do acervo agora.';}
   else{indexMaterials(materials.data||[]);fileLoadError='';}
-  if(!visible||request!==seq||!canView()||currSemester()!==semester)return;
   events=res.data||[];
   // Inicia com março ou agosto aberto em qualquer tamanho de tela.
   openedMonth=MONTHS[semester][0];
@@ -325,35 +332,20 @@ async function load(){
   if(request!==seq||!visible)return;
   loading=false;
   const root=rootElement();
-  if(root)root.innerHTML=hero()+'<div class="vr-private"><h2>Não foi possível carregar a revisão</h2><p>'+esc(error.message||'Falha de conexão')+'</p></div>';
+  if(root)root.innerHTML=backHTML()+hero()+'<div class="vr-private"><h2>Não foi possível carregar a revisão</h2><p>'+esc(error.message||'Falha de conexão')+'</p></div>';
  }
 }
-async function show(){
+async function show(requested){
  if(contestMode()){deactivate();return;}
- const selectedSemester=currSemester();
- // Clique repetido não reinicia a revisão nem causa novo carregamento visual.
- if(visible&&semester===selectedSemester&&document.getElementById('vr-root')){
-  setActive(true);updateNavStatus();window.pmMobileDrawer?.close?.();return;
- }
- const snapshot=document.documentElement.classList.contains('pm-tour-running')&&
-  tourCache?.semester===selectedSemester&&Date.now()-tourCache.savedAt<120000?tourCache:null;
- visible=true;semester=selectedSemester;events=[];indexMaterials([]);fileLoadError='';
- openedMonth=snapshot?MONTHS[semester]?.[0]??null:null;selectedEvent=null;loading=!snapshot&&canView();
- if(snapshot){
-  events=snapshot.events.slice();indexMaterials(snapshot.materials);
-  fileLoadError=snapshot.fileLoadError;
- }
- rootElement();setActive(true);
- // Sem render duplicado da tela de carregamento; load() já faz isso.
- if(snapshot)render();
- window.dispatchEvent(new CustomEvent('uentzoul:route',{detail:{page:'vacation',semester:semester===3?'2027/1':canView()?'2026/'+semester:null}}));
- window.pmMobileDrawer?.close?.();
- if(snapshot){updateNavStatus();return;}
- // Não há revisão publicada em outros semestres, nem para administradores.
- if(!visible)return;
- updateNavStatus();
- if(!canView()){loading=false;events=[];render();return;}
- await load();
+ const id=Number(requested);
+ const direct=canView(id);
+ if(!visible){
+  visible=true;semester=null;rootElement();setActive(true);
+  window.dispatchEvent(new CustomEvent('uentzoul:route',{detail:{page:'vacation',semester:window.uentzoulCurrentRoute?.()?.semester||null}}));
+ }else setActive(true);
+ window.pmMobileDrawer?.close?.();updateNavStatus();
+ if(direct){await selectReview(id);return;}
+ if(semester!==null||!document.querySelector('#vr-root .vr-overview'))showOverview();
 }
 function setMonth(month){
  const shell=document.getElementById('vr-panel-'+month),months=MONTHS[semester];
@@ -390,6 +382,9 @@ function chooseEvent(id){
  }
 }
 function handleClick(ev){
+ const tile=ev.target.closest('[data-vr-semester]');
+ if(tile){void selectReview(Number(tile.dataset.vrSemester));return;}
+ if(ev.target.closest('[data-vr-overview]')){showOverview();return;}
  if(!canView())return;
  const month=ev.target.closest('[data-vr-month]');
  if(month){setMonth(Number(month.dataset.vrMonth));return;}
@@ -428,11 +423,11 @@ function setup(){
   // A seleção de semestre acontece no núcleo do site; atualiza o menu imediatamente,
   // inclusive se a revisão não estiver aberta.
   updateNavStatus();
-  if(visible&&semester!==currSemester())deactivate();
+  if(visible&&contestMode())deactivate();
  });
  window.addEventListener('uentzoul:auth',()=>{
   updateNavStatus();
-  if(visible){if(contestMode()||currSemester()!==semester){deactivate();return;}if(!canView()){events=[];loading=false;openedMonth=null;selectedEvent=null;render();}else if(!events.length&&!loading)load();}
+  if(visible){if(contestMode()){deactivate();return;}if(canView()&&!events.length&&!loading)load();}
  });
 }
 window.PSICO_VACATION_REVIEW={show,close:deactivate,refresh:()=>{if(visible&&canView())load();},currentSemester:()=>semester};
