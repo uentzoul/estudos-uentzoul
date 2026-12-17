@@ -2051,6 +2051,9 @@ html[data-theme="dark"] .tz-pending-icon{background:#40375e;color:#d6c4ff}
 }
 .agenda-reading-unavailable{display:block;font-size:11px;color:var(--muted);margin-top:8px}
 </style>
+<link rel="stylesheet" href="extras-native.css?v=20261217-native-extras-v1">
+<script src="extras-data.js?v=20261123-psico-lexicon-v1" defer></script>
+<script src="extras.js?v=20261217-native-extras-v1" defer></script>
 <link id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261217-timeline-stable-v5">
 <script id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261217-timeline-stable-v5" defer></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cstyle%3Esvg%7Bcolor%3A%23262626%7D%40media(prefers-color-scheme%3Adark)%7Bsvg%7Bcolor%3A%23eeeeee%7D%7D%3C%2Fstyle%3E%3Cpath%20fill%3D%22currentColor%22%20fill-rule%3D%22evenodd%22%20d%3D%22M9%205H32C47%205%2056%2014%2056%2028C56%2042%2046%2049%2032%2049H20V59H9Z%20M21%2039C21%2031%2021%2024%2025%2020C30%2015%2038%2016%2044%2012V34C35%2033%2026%2035%2021%2039Z%20M21%2043C27%2037%2035%2035%2044%2037V40C35%2039%2027%2040%2021%2043Z%22%2F%3E%3C%2Fsvg%3E">
@@ -3284,8 +3287,7 @@ html:not([data-theme="dark"]):is([data-pm-route="home"],[data-pm-route="calendar
 <style id="psico-standard-geometry-embeds">
 /* A arte fica no documento principal, contínua atrás da barra lateral e dos iframes. */
 html[data-pm-route="workspace"] #psicoWorkspaceFrame,
-html[data-pm-route="extras"] .psico-extras-embed,
-html[data-pm-route="extras"] #psicoExtrasFrame{background:transparent!important;background-image:none!important}
+html[data-pm-route="extras"] #psicoExtrasSlot{background:transparent!important;background-image:none!important}
 html:has(#main.vr-active) #main{background:transparent!important}
 </style>
 </head>
@@ -6128,11 +6130,11 @@ window.addEventListener('focus',()=>{if(academicOwner())void refreshAcademicAcce
 function render(){
  if(current.page==='ai'||current.page==='exams')current.page='home';
  if(current.page==='messages'&&window.PSICO_COMMUNICATION.denied()){current.page='home';current.peerId=null;}
- if(current.page==='extras'&&isExtrasPhone())current.page='home';
+ if(current.page==='extras'&&(isExtrasPhone()||!window.uentzoulAIAuth?.user?.()))current.page='home';
   // Não desmontar o iframe do Caderno quando outras seções atualizarem em segundo plano.
  if(window.PSICO_NOTEBOOK_ACTIVE?.()&&document.getElementById('uentzoulCadernoFrame'))return;
- // Evitar desmontar uma partida em andamento por atualizações do painel principal.
- if(current.page==='extras'&&document.getElementById('psicoExtrasFrame')){renderNav();return;}
+ // Extras é uma seção nativa: preserva o estado do jogo durante atualizações do painel.
+ if(current.page==='extras'&&document.getElementById('psicoExtrasSlot')){renderNav();window.PSICO_EXTRAS_NATIVE?.mount(document.getElementById('psicoExtrasSlot'));return;}
  if(current.page==='calendar'&&!agendaAvailable())current.page='home';
 
  if(current.page==='audiobooks')current.page='home'; // Não abrir, nem por rota salva.
@@ -6140,6 +6142,12 @@ function render(){
  // Evita desmontar as páginas do livro durante atualizações de outras áreas.
  if(current.page==='books'&&window.PSICO_BOOK_LIBRARY?.isOpen?.()&&document.getElementById('psbReader')){renderNav();return;}
  renderNav();
+ if(current.page==='extras'){
+  if(!window.uentzoulAIAuth?.user?.()){current.page='home';render();return;}
+  if(psAudioElement&&psAudioElement.isConnected&&$('main').contains(psAudioElement))document.body.appendChild(psAudioElement);
+  const slot=document.createElement('section');slot.id='psicoExtrasSlot';slot.setAttribute('aria-label','Extras · jogos de Psicologia');$('main').replaceChildren(slot);
+  window.PSICO_EXTRAS_NATIVE?.mount(slot);return;
+ }
  if(current.page==='settings'||current.page==='help'){
   if(psAudioElement&&psAudioElement.isConnected&&$('main').contains(psAudioElement))document.body.appendChild(psAudioElement);
   const ui=window.PSICO_SETTINGS_HELP;
@@ -6170,7 +6178,7 @@ function render(){
   return;
  }
  let body='';switch(current.page){case 'home':body=renderHome();break;case 'subject':body=renderSubject(current.subject);break;case 'exams':body=renderExams();break;case 'test':body=renderTest(current.exam);break;case 'library':body=renderHome();break;case 'audio':body=renderAudio();break;case 'calendar':body=renderCalendar();break;case 'ai':body=renderHome();break;case 'messages':body=window.uentzoulMessenger?.render()||'<section class="panel">Carregando mensagens…</section>';break;case 'books':body=window.PSICO_BOOK_LIBRARY?.render()||'<section class="panel">Carregando Biblioteca…</section>';break;
-case 'audiobooks':body='<div class="psb-library" id="psbLibrary">'+(window.PSICO_AUDIO_LIBRARY?.render?.()||'<p>Carregando audiobooks…</p>')+'</div>';break;case 'extras':body='<div class="psico-extras-embed"><iframe id="psicoExtrasFrame" src="./extras.html?v=20261207-shared-geometry-v1" title="Extras · jogos de Psicologia" loading="eager" allow="fullscreen"></iframe></div>';break;
+case 'audiobooks':body='<div class="psb-library" id="psbLibrary">'+(window.PSICO_AUDIO_LIBRARY?.render?.()||'<p>Carregando audiobooks…</p>')+'</div>';break;case 'extras':body='';break;
  case 'admin':body=window.uentzoulAdminConfig?.isAdmin?.()?'<button type="button" class="sh-back" data-page="settings">← Configurações</button>'+window.uentzoulAdminConfig.render():'<section class="panel"><h1>Acesso restrito</h1><button type="button" data-page="settings">Voltar às configurações</button></section>';break;default:body=renderHome()};if(psAudioElement&&psAudioElement.isConnected&&$('main').contains(psAudioElement))document.body.appendChild(psAudioElement);
  if(current.page==='home'||current.page==='library')renderHomeContent(body);else $('main').innerHTML=body;if(current.page==='ai')queueMicrotask(tzHydrateThumbnails);if(isPodcastView())setupAudio();if(current.page==='messages')window.uentzoulMessenger?.afterRender(current.peerId||null);if(current.page==='admin')window.uentzoulAdminConfig?.afterRender();if(current.page==='books')queueMicrotask(()=>window.PSICO_BOOK_LIBRARY?.afterRender?.());if(current.page==='audiobooks')queueMicrotask(()=>window.PSICO_AUDIO_LIBRARY?.afterRender?.());}
 window.uentzoulSettingsRefresh=()=>{if(current.page==='settings')render()};
@@ -9948,22 +9956,50 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-togg
 </script>
 <script src="library-content-analyzer.js?v=20261116-meta-p2"></script>
 <script src="library-manager.js?v=20261202-academic-gate"></script>
-<style>
-.psico-extras-embed{max-width:1260px;margin:0 auto;overflow:hidden;border-radius:14px;min-height:850px;background:var(--bg,var(--paper));}
-#psicoExtrasFrame{display:block;width:100%;height:1120px;min-height:650px;border:0;background:transparent;}
-@media(max-width:760px){.psico-extras-embed{margin:0 -8px;border-radius:0}#psicoExtrasFrame{width:100%;}}
-</style>
-<script>
-window.addEventListener('message',function(event){
- if(event.origin!==location.origin||event.data?.kind!=='psicomoodle-extras-height')return;
- const iframe=document.getElementById('psicoExtrasFrame');
- if(!iframe||event.source!==iframe.contentWindow)return;
- const height=Number(event.data.height);
- if(Number.isFinite(height))iframe.style.height=Math.min(4500,Math.max(650,height))+'px';
-});
-</script>
+<template id="psicoExtrasTemplate"><section id="psicoExtrasNative" aria-label="Jogos de Psicologia"><div class="extras-wrap">
+ <section id="extrasGate" class="extras-gate" role="status">
+  <div class="gate-symbol">✦</div>
+  <h1>Extras</h1>
+  <p id="extrasGateStatus">Abre tua conta no PsicoTeca para acessar os jogos.</p>
+  <a href="./index.html#home">Voltar ao PsicoTeca</a>
+ </section>
+ <section id="extrasApp" hidden>
+  <header class="extras-hero">
+   <div class="eyebrow"><span class="live-dot"></span> Jogos</div>
+   <div class="hero-row">
+    <div><h1>Extras</h1></div>
+    <span id="dayLabel" hidden>—</span><div class="extras-tools">
+  <div id="extrasCalendar" class="extras-calendar">
+   <button type="button" id="calendarToggle" class="calendar-toggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="calendarPopup">
+    <span class="calendar-toggle-icon" aria-hidden="true">▦</span><span>Calendário</span><small id="calendarSelectedLabel">—</small><span class="calendar-chevron" aria-hidden="true">⌄</span>
+   </button>
+   <div id="calendarPopup" class="calendar-popup" role="dialog" aria-label="Escolher o dia do desafio" hidden>
+    <div class="calendar-popup-header">
+     <button type="button" id="calendarMonthPrev" class="calendar-month-arrow" aria-label="Mês anterior">‹</button>
+     <strong id="calendarMonthLabel">—</strong>
+     <button type="button" id="calendarMonthNext" class="calendar-month-arrow" aria-label="Mês seguinte">›</button>
+    </div>
+    <div class="calendar-weekdays" aria-hidden="true"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div>
+    <div id="calendarDays" class="calendar-days" role="grid" aria-label="Datas disponíveis"></div>
+    <div class="calendar-popup-footer"><button type="button" id="archiveToday" class="calendar-today">Hoje</button></div>
+   </div>
+  </div>
+  <button type="button" class="admin-answers-toggle" id="adminAnswersToggle" aria-expanded="false" aria-controls="adminAnswersPanel" hidden>Revelar respostas</button>
+  </div>
+   </div>
+  </header>
+  <nav class="extras-tabs" aria-label="Jogos extras" role="tablist">
+   <button role="tab" type="button" data-game="psico" aria-selected="true"><span class="tab-glyph" aria-hidden="true">▣</span><span><strong>PSICO</strong><small>Cinco letras</small></span></button>
+   <button role="tab" type="button" data-game="contexto" aria-selected="false"><span class="tab-glyph" aria-hidden="true">◎</span><span><strong>CONTEXTO</strong><small>Proximidade semântica</small></span></button>
+   <button role="tab" type="button" data-game="conexo" aria-selected="false"><span class="tab-glyph" aria-hidden="true">◈</span><span><strong>VÍNCULO</strong><small>Quatro conexões</small></span></button>
+   <button role="tab" type="button" data-game="tetris" aria-selected="false" hidden><span class="tab-glyph" aria-hidden="true">▦</span><span><strong>Tetris</strong><small>TetrisZoul · 40 linhas</small></span></button>
+  </nav>
+  <section id="adminAnswersPanel" class="admin-answers-panel" aria-label="Respostas reservadas à administração" hidden></section>
+  <section id="gameHost" role="tabpanel" aria-live="polite" aria-label="Jogo selecionado"></section>
+ </section>
+</div></section></template>
 <script src="admin-config.js?v=20261207-ready-fade-v1"></script>
-<script src="visit-path.js?v=20261123-notebook-log-v1" defer></script>
+<script src="visit-path.js?v=20261217-native-extras-v1" defer></script>
 <script src="biblioteca-review.js?v=20261120-review-v1" defer></script>
 <script src="biblioteca-upload.js?v=20261120-member-release-v1" defer></script>
 <script src="biblioteca-livros.js?v=20261207-stable-zoom-v3" defer></script>

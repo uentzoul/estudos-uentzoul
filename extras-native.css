@@ -1,0 +1,380 @@
+
+#psicoExtrasNative{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color-scheme:light;--bg:#f5f3fa;--paper:#fff;--ink:#2c2541;--muted:#7f7891;--line:#e3dfec;--soft:#faf8fe;--accent:#7461b3;--accent-light:#eee8fa;--shadow:0 15px 45px #392d5810;--success:#488a70;--partial:#bf9651}
+#psicoExtrasNative, #psicoExtrasNative *{box-sizing:border-box}#psicoExtrasNative{background:var(--bg)}#psicoExtrasNative{margin:0;background:var(--bg);color:var(--ink)}#psicoExtrasNative [hidden]{display:none!important}#psicoExtrasNative button,#psicoExtrasNative input{font:inherit}#psicoExtrasNative button{cursor:pointer}#psicoExtrasNative button:focus-visible,#psicoExtrasNative a:focus-visible,#psicoExtrasNative input:focus-visible{outline:3px solid #ac99ed;outline-offset:2px}
+#psicoExtrasNative .extras-wrap{max-width:1160px;margin:auto;padding:20px 24px 55px}
+#psicoExtrasNative .extras-gate{max-width:500px;margin:12vh auto;padding:32px 28px;border:1px solid var(--line);background:var(--paper);border-radius:18px;text-align:center;box-shadow:var(--shadow)}
+#psicoExtrasNative .extras-gate .gate-symbol{font-size:32px;color:var(--accent)}#psicoExtrasNative .extras-gate h1{font-size:29px}#psicoExtrasNative .extras-gate p{font-size:13px;color:var(--muted);line-height:1.6}#psicoExtrasNative .extras-gate a{color:var(--accent);font-size:12px}
+#psicoExtrasNative .extras-hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#302656,#5f4e9e);color:#fff;padding:27px 31px;border-radius:20px;margin:0 0 17px;box-shadow:0 15px 40px #35275823}
+#psicoExtrasNative .extras-hero:after{content:"";position:absolute;right:-95px;top:-120px;width:330px;height:330px;border:1px solid #ffffff23;border-radius:50%;box-shadow:0 0 0 45px #ffffff08,0 0 0 96px #ffffff06;pointer-events:none}
+#psicoExtrasNative .eyebrow{font-size:10px;letter-spacing:.15em;font-weight:850;text-transform:uppercase;display:flex;align-items:center;gap:9px;color:#e0d8fa}
+#psicoExtrasNative .live-dot{width:8px;height:8px;border-radius:50%;background:#92dfbc;box-shadow:0 0 0 4px #ffffff1b}
+#psicoExtrasNative .hero-row{display:flex;justify-content:space-between;gap:18px;align-items:flex-end;margin-top:7px}
+#psicoExtrasNative .extras-hero h1{font-size:clamp(30px,4vw,41px);letter-spacing:-.05em;margin:6px 0}
+#psicoExtrasNative .extras-hero p{font-size:12px;line-height:1.55;margin:5px 0 1px;color:#ebe4fa}
+#psicoExtrasNative .today-pill{flex:none;display:flex;flex-direction:column;gap:6px;text-align:right;background:#ffffff17;border:1px solid #ffffff25;padding:12px 15px;border-radius:12px;z-index:1}
+#psicoExtrasNative .today-pill span{font-size:9px;font-weight:800;letter-spacing:.1em;color:#e8e1f7}#psicoExtrasNative .today-pill strong{font-size:15px;font-variant-numeric:tabular-nums}
+#psicoExtrasNative .extras-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:19px}
+#psicoExtrasNative .extras-tabs button{min-width:0;text-align:left;padding:14px;display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;color:var(--ink);box-shadow:var(--shadow);transition:background .15s,border-color .15s}
+#psicoExtrasNative .extras-tabs button:hover{border-color:#b1a3d2;background:var(--soft)}
+#psicoExtrasNative .extras-tabs button[aria-selected="true"]{background:var(--accent-light);border:2px solid #9983d0;padding:13px}
+#psicoExtrasNative .extras-tabs .tab-glyph{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:10px;background:#f0ebf9;color:var(--accent);font-size:22px;line-height:1}
+#psicoExtrasNative .extras-tabs button[aria-selected="true"] .tab-glyph{background:#7863b4;color:white}
+#psicoExtrasNative .extras-tabs strong{font-size:14px;display:block}#psicoExtrasNative .extras-tabs small{display:block;margin-top:4px;font-size:10px;color:var(--muted)}
+#psicoExtrasNative .extras-footer{font-size:10px;color:var(--muted);line-height:1.6;margin-top:18px;text-align:center}
+#psicoExtrasNative .game-panel{border:1px solid var(--line);border-radius:18px;padding:21px;background:var(--paper);box-shadow:var(--shadow);min-height:420px}
+#psicoExtrasNative .game-head{display:flex;align-items:flex-start;justify-content:space-between;gap:17px;margin-bottom:20px;flex-wrap:wrap}
+#psicoExtrasNative .game-head h2{font-size:25px;letter-spacing:-.045em;margin:2px 0 7px}
+#psicoExtrasNative .game-head p{font-size:12px;line-height:1.6;color:var(--muted);margin:0;max-width:680px}
+#psicoExtrasNative .game-tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.09em;color:var(--accent);font-weight:850;text-transform:uppercase}
+#psicoExtrasNative .game-stat{padding:9px 13px;border-radius:11px;background:var(--soft);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+#psicoExtrasNative .section-note{font-size:11px;color:var(--muted);line-height:1.65;margin:12px 0}
+#psicoExtrasNative .primary-action,#psicoExtrasNative .secondary-action{display:inline-flex;gap:7px;align-items:center;justify-content:center;min-height:39px;border-radius:9px;border:1px solid var(--line);padding:9px 13px;font-size:12px;font-weight:750;color:var(--ink);background:var(--soft)}
+#psicoExtrasNative .primary-action{border:0;background:var(--accent);color:white}#psicoExtrasNative .secondary-action:disabled,#psicoExtrasNative .primary-action:disabled{opacity:.5;cursor:default}
+#psicoExtrasNative .game-actions{display:flex;gap:9px;align-items:center;justify-content:center;margin-top:18px;flex-wrap:wrap}
+#psicoExtrasNative .feedback{font-size:12px;font-weight:650;line-height:1.5;text-align:center;min-height:19px;margin:13px 0;color:var(--accent)}
+#psicoExtrasNative .feedback.error{color:#be5266}#psicoExtrasNative .feedback.ok{color:var(--success)}
+#psicoExtrasNative .tetris-frame{display:block;width:100%;max-width:740px;height:850px;margin:0 auto;border:0;border-radius:8px;background:#000}
+#psicoExtrasNative .tetris-game-panel .game-head{margin-bottom:8px}
+#psicoExtrasNative .tetris-game-panel .tetris-tools{justify-content:flex-end;margin:0 auto 10px;max-width:740px}
+#psicoExtrasNative .tetris-game-panel{padding-bottom:20px}
+#psicoExtrasNative .tetris-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 13px}
+#psicoExtrasNative .tetris-tools a{color:var(--accent);font-size:12px;text-decoration:none;font-weight:700}
+#psicoExtrasNative .psico-board{display:grid;gap:6px;margin:18px auto;max-width:355px}
+#psicoExtrasNative .psico-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#psicoExtrasNative .psico-cell{aspect-ratio:1;display:grid;place-items:center;text-transform:uppercase;border:2px solid #d9d4e5;background:#fff;color:var(--ink);border-radius:7px;font-size:clamp(21px,3.4vw,29px);font-weight:850}
+#psicoExtrasNative .psico-cell.filled{border-color:#a49abc}#psicoExtrasNative .psico-cell.correct{background:#548d76;color:#fff;border-color:#548d76}#psicoExtrasNative .psico-cell.present{background:#c7a25f;color:#fff;border-color:#c7a25f}#psicoExtrasNative .psico-cell.absent{background:#858095;color:white;border-color:#858095}
+#psicoExtrasNative .psico-cell.current{border-color:#7b66af}
+#psicoExtrasNative .psico-keyboard{max-width:510px;margin:15px auto 8px;display:grid;gap:7px}
+#psicoExtrasNative .psico-keyrow{display:flex;justify-content:center;gap:5px}
+#psicoExtrasNative .psico-key{min-width:0;flex:1;height:47px;border:0;border-radius:6px;background:#eeeaf4;color:var(--ink);font-size:14px;font-weight:800;padding:3px;touch-action:manipulation}
+#psicoExtrasNative .psico-key.special{flex:1.35;font-size:12px;background:#ded6ed}
+#psicoExtrasNative .psico-key.correct{background:#548d76;color:white}#psicoExtrasNative .psico-key.present{background:#c7a25f;color:white}#psicoExtrasNative .psico-key.absent{background:#858095;color:white}
+#psicoExtrasNative .explanation{background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:17px auto 0;max-width:540px;font-size:11px;line-height:1.7;color:var(--muted)}
+#psicoExtrasNative .conexo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:15px auto;max-width:690px}
+#psicoExtrasNative .conexo-tile{min-height:88px;min-width:0;border:1px solid #e1ddea;background:#f5f1f9;border-radius:10px;text-transform:uppercase;color:var(--ink);font-size:clamp(10px,1.7vw,13px);font-weight:830;line-height:1.35;overflow-wrap:anywhere;padding:9px}
+#psicoExtrasNative .conexo-tile.selected{background:#42336d;color:white;border-color:#42336d;box-shadow:0 4px 12px #47336b25}
+#psicoExtrasNative .conexo-solved{max-width:690px;margin:9px auto;display:grid;gap:7px}
+#psicoExtrasNative .conexo-group{border-radius:10px;padding:16px 13px;text-align:center;color:#241c2c;min-height:80px;display:grid;place-items:center;gap:5px}
+#psicoExtrasNative .conexo-group strong{font-size:14px}#psicoExtrasNative .conexo-group small{font-size:11px;line-height:1.4}
+#psicoExtrasNative .conexo-group.l0{background:#eee3a8}#psicoExtrasNative .conexo-group.l1{background:#b3d1ab}#psicoExtrasNative .conexo-group.l2{background:#a7c7df}#psicoExtrasNative .conexo-group.l3{background:#c8b2dc}
+#psicoExtrasNative .lives{display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;font-weight:750;margin:12px auto}
+#psicoExtrasNative .life{height:11px;width:11px;border-radius:50%;background:#876bb8}#psicoExtrasNative .life.lost{background:#dcd8e2}
+#psicoExtrasNative .context-layout{max-width:660px;margin:0 auto}
+#psicoExtrasNative .context-form{display:flex;gap:8px;margin:0 0 11px}
+#psicoExtrasNative .context-form input{min-width:0;flex:1;border-radius:10px;border:1px solid #cdc5db;background:var(--paper);padding:12px 14px;color:var(--ink)}
+#psicoExtrasNative .context-status{font-size:11px;color:var(--muted);margin:12px 0}
+#psicoExtrasNative .context-results{display:grid;gap:7px}
+#psicoExtrasNative .context-guess{position:relative;display:flex;justify-content:space-between;gap:13px;align-items:center;min-height:44px;border-radius:9px;border:1px solid var(--line);padding:10px 12px;overflow:hidden;background:#fbfafc}
+#psicoExtrasNative .context-guess .context-fill{
+ position:absolute;inset:0 auto 0 0;pointer-events:none;
+ /* 0° vermelho, 60° amarelo, 120° verde — tom contínuo pelo ranking semântico. */
+ background:hsl(var(--context-hue,0) 82% 43% / .64);
+ transition:width .25s ease,background-color .25s ease;
+}
+html[data-theme=dark] #psicoExtrasNative .context-guess .context-fill{
+ background:hsl(var(--context-hue,0) 86% 52% / .47);
+}
+@media(prefers-reduced-motion:reduce){
+ #psicoExtrasNative .context-guess .context-fill{transition:none}
+}
+#psicoExtrasNative .context-guess b,#psicoExtrasNative .context-guess small{position:relative;z-index:1}#psicoExtrasNative .context-guess b{font-size:13px;text-transform:capitalize}#psicoExtrasNative .context-guess small{font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}
+#psicoExtrasNative .context-help{display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap}
+#psicoExtrasNative .context-help .explanation{margin:0;max-width:none;flex:1}
+#psicoExtrasNative .context-hint{padding:11px 13px;background:#eee9f7;border-radius:9px;color:#5c4b87;font-size:11px;margin:8px 0 12px}
+#psicoExtrasNative .finish-box{padding:16px;text-align:center;border:1px solid #9acfb5;background:#eff9f3;border-radius:12px;max-width:600px;margin:16px auto;color:#2e6f52}
+#psicoExtrasNative .finish-box strong{display:block;font-size:18px;margin-bottom:6px}#psicoExtrasNative .finish-box p{font-size:12px;line-height:1.6;margin:0}
+@media(max-width:800px){#psicoExtrasNative .extras-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#psicoExtrasNative .extras-wrap{padding:14px}#psicoExtrasNative .extras-hero{padding:23px}#psicoExtrasNative .conexo-tile{min-height:70px}}
+@media(max-width:500px){#psicoExtrasNative .extras-wrap{padding:10px 9px 30px}#psicoExtrasNative .extras-hero{padding:20px;border-radius:14px}#psicoExtrasNative .hero-row{align-items:flex-start;flex-direction:column}#psicoExtrasNative .today-pill{align-self:flex-end;flex-direction:row;gap:9px}#psicoExtrasNative .extras-tabs{gap:7px}#psicoExtrasNative .extras-tabs button{padding:10px;gap:8px;border-radius:10px}#psicoExtrasNative .extras-tabs button[aria-selected=true]{padding:9px}#psicoExtrasNative .extras-tabs .tab-glyph{height:31px;width:31px;font-size:17px}#psicoExtrasNative .extras-tabs strong{font-size:12px}#psicoExtrasNative .extras-tabs small{font-size:9px}#psicoExtrasNative .game-panel{padding:13px;border-radius:13px}#psicoExtrasNative .game-head h2{font-size:22px}#psicoExtrasNative .psico-board{max-width:325px}#psicoExtrasNative .psico-cell{font-size:22px;border-radius:5px}#psicoExtrasNative .psico-key{height:43px;font-size:12px}#psicoExtrasNative .conexo-grid{gap:5px}#psicoExtrasNative .conexo-tile{min-height:67px;font-size:10px;padding:4px;border-radius:6px}#psicoExtrasNative .tetris-frame{height:850px}#psicoExtrasNative .context-form{flex-wrap:wrap}#psicoExtrasNative .context-form button{width:100%}}
+html[data-theme=dark] #psicoExtrasNative{color-scheme:dark;--bg:#111a2a;--paper:#18263b;--ink:#ecf1fc;--muted:#b3c1d3;--line:#35465d;--soft:#223248;--accent:#b2a2fa;--accent-light:#302a4b;--shadow:0 14px 35px #0409132e}
+html[data-theme=dark] #psicoExtrasNative .extras-hero{background:linear-gradient(110deg,#34275a,#54477e)}
+html[data-theme=dark] #psicoExtrasNative .extras-tabs .tab-glyph{background:#2f2b4c}
+html[data-theme=dark] #psicoExtrasNative .extras-tabs button[aria-selected=true] .tab-glyph{background:#715bac}
+html[data-theme=dark] #psicoExtrasNative :is(.psico-cell,.context-form input){background:#18263b;border-color:#42546c}
+html[data-theme=dark] #psicoExtrasNative .psico-cell.correct{background:#548d76}html[data-theme=dark] #psicoExtrasNative .psico-cell.present{background:#c7a25f}html[data-theme=dark] #psicoExtrasNative .psico-cell.absent{background:#858095}
+html[data-theme=dark] #psicoExtrasNative .psico-key{background:#34455e;color:#ecf1fc}
+html[data-theme=dark] #psicoExtrasNative .psico-key.correct{background:#548d76}html[data-theme=dark] #psicoExtrasNative .psico-key.present{background:#c7a25f}html[data-theme=dark] #psicoExtrasNative .psico-key.absent{background:#858095}
+html[data-theme=dark] #psicoExtrasNative .conexo-tile{background:#2c3650;border-color:#43516a}html[data-theme=dark] #psicoExtrasNative .conexo-tile.selected{background:#67529f;border-color:#8975bf}
+html[data-theme=dark] #psicoExtrasNative .context-guess{background:#1e2e40}html[data-theme=dark] #psicoExtrasNative .finish-box{background:#173a33;color:#b3ebcd}html[data-theme=dark] #psicoExtrasNative .context-hint{background:#302a4b;color:#dbcfff}
+
+
+/* Extras 2026/11 — arquivo de desafios, tabulação e PSICO com teclado do dispositivo. */
+#psicoExtrasNative .extras-calendar{
+ display:flex;align-items:center;justify-content:space-between;gap:15px;
+ padding:13px 17px;margin:-5px 0 16px;
+ border:1px solid var(--line);border-radius:14px;background:var(--paper);
+ box-shadow:var(--shadow);
+}
+#psicoExtrasNative .extras-calendar[hidden]{display:none!important}
+#psicoExtrasNative .calendar-title{display:flex;align-items:center;gap:11px;min-width:0}
+#psicoExtrasNative .calendar-orbit{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;
+ background:var(--accent-light);color:var(--accent);font-size:23px;flex:none}
+#psicoExtrasNative .calendar-title strong{display:block;font-size:12px;color:var(--ink);font-weight:800}
+#psicoExtrasNative .calendar-title small{display:block;font-size:10px;color:var(--muted);margin-top:4px;line-height:1.35}
+#psicoExtrasNative .calendar-controls{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px;flex:none}
+#psicoExtrasNative .calendar-arrow,#psicoExtrasNative .calendar-today{border:1px solid var(--line);background:var(--soft);color:var(--ink);
+ min-height:37px;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:750}
+#psicoExtrasNative .calendar-arrow{width:37px;padding:3px;font-size:26px;line-height:1}
+#psicoExtrasNative .calendar-controls button:disabled{cursor:default;opacity:.4}
+#psicoExtrasNative .calendar-today:not(:disabled):hover,#psicoExtrasNative .calendar-arrow:not(:disabled):hover{border-color:var(--accent);color:var(--accent)}
+#psicoExtrasNative .calendar-date-label{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);
+ border-radius:8px;background:var(--soft);color:var(--muted);font-size:11px;font-weight:800}
+#psicoExtrasNative .calendar-date-label input{border:0;background:transparent;color:var(--ink);font:700 12px/1.3 Inter,system-ui,sans-serif;
+ width:135px;min-height:22px;color-scheme:light;cursor:pointer}
+#psicoExtrasNative .extras-tabs strong{letter-spacing:.035em}
+#psicoExtrasNative .psico-board{margin:18px auto 10px;user-select:none;-webkit-user-select:none}
+#psicoExtrasNative .psico-cell{transition:border-color .12s,background-color .12s;transform-origin:center center}
+#psicoExtrasNative button.psico-cell{width:100%;font:850 clamp(21px,3.4vw,29px)/1 Inter,system-ui,sans-serif;
+ padding:0;appearance:none;-webkit-appearance:none;cursor:text;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#psicoExtrasNative button.psico-cell.editable:hover{border-color:var(--accent);background:var(--accent-light)}
+#psicoExtrasNative button.psico-cell.cursor-active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent),0 0 0 2px color-mix(in srgb,var(--accent) 17%,transparent);
+ background:color-mix(in srgb,var(--accent) 7%,var(--paper));}
+#psicoExtrasNative button.psico-cell:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#psicoExtrasNative .psico-native-form{position:relative;display:flex;justify-content:center;align-items:center;gap:8px;
+ max-width:355px;margin:14px auto 0;min-height:40px}
+#psicoExtrasNative .psico-native-form .primary-action{width:100%;max-width:225px;min-height:40px}
+#psicoExtrasNative .psico-native-form #psicoTypeBox{position:absolute;left:50%;top:0;width:1px;height:1px;opacity:.01;
+ pointer-events:none;padding:0;margin:0;border:0;font-size:16px;outline:none;z-index:-1}
+#psicoExtrasNative .psico-input-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+ clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#psicoExtrasNative .psico-draft-help{text-align:center;font-size:11px;color:var(--muted);margin:7px 0 15px;line-height:1.55}
+#psicoExtrasNative .psico-cell.psico-pop{animation:psico-tile-pop .16s ease both}
+#psicoExtrasNative .psico-row.psico-revealing .psico-cell{backface-visibility:hidden;animation:psico-turn .53s ease both}
+#psicoExtrasNative .psico-row.psico-revealing .psico-cell:nth-child(2){animation-delay:.13s}
+#psicoExtrasNative .psico-row.psico-revealing .psico-cell:nth-child(3){animation-delay:.26s}
+#psicoExtrasNative .psico-row.psico-revealing .psico-cell:nth-child(4){animation-delay:.39s}
+#psicoExtrasNative .psico-row.psico-revealing .psico-cell:nth-child(5){animation-delay:.52s}
+#psicoExtrasNative .psico-row.psico-shake{animation:psico-wiggle .32s ease}
+@keyframes psico-tile-pop{0%{transform:scale(.87)}65%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes psico-turn{0%{transform:rotateX(0)}45%{transform:rotateX(88deg)}55%{transform:rotateX(88deg)}100%{transform:rotateX(0)}}
+@keyframes psico-wiggle{0%,100%{transform:translateX(0)}18%,56%{transform:translateX(-5px)}37%,75%{transform:translateX(5px)}}
+html[data-theme=dark] #psicoExtrasNative .calendar-date-label input{color-scheme:dark}
+html[data-theme=dark] #psicoExtrasNative button.psico-cell.cursor-active{background:#30294b}
+html[data-theme=dark] #psicoExtrasNative button.psico-cell.editable:hover{background:#3c3458}
+@media(max-width:800px){#psicoExtrasNative .extras-calendar{align-items:flex-start;flex-direction:column}#psicoExtrasNative .calendar-controls{width:100%;justify-content:space-between}}
+@media(max-width:500px){
+ #psicoExtrasNative .extras-calendar{padding:11px;gap:9px}
+ #psicoExtrasNative .calendar-title{gap:8px}
+ #psicoExtrasNative .calendar-title small{font-size:9px}
+ #psicoExtrasNative .calendar-orbit{width:31px;height:31px;font-size:19px}
+ #psicoExtrasNative .calendar-date-label{flex:1;justify-content:center}
+ #psicoExtrasNative .calendar-date-label input{width:125px;min-width:0;font-size:12px}
+ #psicoExtrasNative .calendar-arrow{width:33px;min-height:34px}
+ #psicoExtrasNative .calendar-today{min-height:34px;padding:6px 9px}
+ #psicoExtrasNative .psico-board{margin-top:11px}
+ #psicoExtrasNative .psico-native-form{margin-top:13px}
+ #psicoExtrasNative .psico-draft-help{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ #psicoExtrasNative .psico-cell.psico-pop,#psicoExtrasNative .psico-row.psico-revealing .psico-cell,#psicoExtrasNative .psico-row.psico-shake{animation:none!important}
+}
+
+
+/* Extras: calendário de escolha de datas e interações de organização do VÍNCULO. */
+#psicoExtrasNative .extras-calendar{display:block;position:relative;width:max-content;max-width:100%;padding:0;margin:0 0 16px;border:0;border-radius:0;background:transparent;box-shadow:none}
+#psicoExtrasNative .calendar-toggle{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow);font-size:13px;font-weight:800;min-height:45px;transition:border-color .2s,box-shadow .2s}
+#psicoExtrasNative .calendar-toggle:hover,#psicoExtrasNative .calendar-toggle[aria-expanded="true"]{border-color:var(--accent);box-shadow:0 5px 20px #6856a222}
+#psicoExtrasNative .calendar-toggle-icon{display:grid;place-items:center;width:25px;height:25px;background:var(--accent-light);color:var(--accent);border-radius:7px;font-size:21px;line-height:1}
+#psicoExtrasNative .calendar-toggle small{margin-left:9px;padding-left:12px;border-left:1px solid var(--line);font-size:11px;color:var(--muted);font-weight:650}
+#psicoExtrasNative .calendar-chevron{font-size:18px;color:var(--accent);line-height:1}
+#psicoExtrasNative .calendar-popup{position:absolute;left:0;top:calc(100% + 9px);width:352px;max-width:min(352px,calc(100vw - 24px));z-index:40;background:var(--paper);padding:17px;border:1px solid var(--line);border-radius:17px;box-shadow:0 16px 50px #27203828}
+#psicoExtrasNative .calendar-popup[hidden]{display:none!important}
+#psicoExtrasNative .calendar-popup-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:9px}
+#psicoExtrasNative .calendar-popup-header strong{font-size:14px;font-weight:800;text-transform:capitalize}
+#psicoExtrasNative .calendar-month-arrow{height:31px;width:34px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:23px;line-height:1}
+#psicoExtrasNative .calendar-month-arrow:disabled{opacity:.3;cursor:default}
+#psicoExtrasNative .calendar-weekdays,#psicoExtrasNative .calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+#psicoExtrasNative .calendar-weekdays{margin:0 0 5px}
+#psicoExtrasNative .calendar-weekdays span{padding:7px 0;font-size:10px;font-weight:750;color:var(--muted)}
+#psicoExtrasNative .calendar-day{aspect-ratio:1;min-height:37px;border:1px solid transparent;background:transparent;border-radius:9px;color:var(--ink);font-size:12px;font-weight:700;display:grid;place-items:center;position:relative}
+#psicoExtrasNative .calendar-day[disabled]{color:var(--muted);opacity:.3;cursor:default}
+#psicoExtrasNative .calendar-day:not([disabled]):hover{background:var(--accent-light);border-color:var(--accent)}
+#psicoExtrasNative .calendar-day.is-today:not(.is-selected){box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+#psicoExtrasNative .calendar-day.is-selected{background:var(--accent);color:white;box-shadow:0 4px 12px #6b51a333}
+#psicoExtrasNative .calendar-day-empty{min-height:37px}
+#psicoExtrasNative .calendar-popup-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:13px;margin-top:14px;gap:10px}
+#psicoExtrasNative .calendar-popup-footer small{color:var(--muted);font-size:10px;line-height:1.5}
+#psicoExtrasNative .calendar-popup-footer .calendar-today{min-height:33px;padding:6px 13px;flex:none}
+#psicoExtrasNative .conexo-tile{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transition:background .16s,border-color .16s,box-shadow .16s}
+#psicoExtrasNative .conexo-tile:active{cursor:grabbing}
+#psicoExtrasNative .conexo-tile.marked{border:2px solid #d29d36;padding:8px;background:#fff3d5}
+#psicoExtrasNative .conexo-tile.marked::after{content:"";position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:#be8429;box-shadow:0 0 0 2px #fff6e2}
+#psicoExtrasNative .conexo-tile.marked.selected{background:#42336d;border-color:#d7ac61}
+#psicoExtrasNative .conexo-tile.drag-origin{opacity:.16;box-shadow:inset 0 0 0 2px var(--accent);border-style:dashed}
+#psicoExtrasNative .conexo-drag-ghost{position:fixed;z-index:10000;pointer-events:none;will-change:transform;opacity:.96;box-shadow:0 16px 26px #21183155;transform:scale(1.045);cursor:grabbing;transition:none!important}
+#psicoExtrasNative .conexo-grid.is-dragging .conexo-tile:not(.drag-origin){cursor:grabbing}
+#psicoExtrasNative .conexo-mark-mode{border-color:#cba05a!important;background:#fff5d8!important;color:#77541f!important}
+#psicoExtrasNative .conexo-help{max-width:690px;text-align:center;margin:11px auto 0;color:var(--muted);font-size:11px;line-height:1.6}
+html[data-theme=dark] #psicoExtrasNative .conexo-tile.marked{background:#574a39;color:#fff1d2;border-color:#b98b47}
+html[data-theme=dark] #psicoExtrasNative .conexo-tile.marked.selected{background:#67529f;color:white}
+html[data-theme=dark] #psicoExtrasNative .conexo-mark-mode{background:#5b492c!important;color:#ffe9aa!important}
+@media(max-width:500px){
+ #psicoExtrasNative .extras-calendar{width:max-content;margin-bottom:12px}
+ #psicoExtrasNative .calendar-toggle{min-height:41px;padding:8px 10px;gap:6px}
+ #psicoExtrasNative .calendar-toggle small{margin-left:3px;padding-left:7px;font-size:10px}
+ #psicoExtrasNative .calendar-popup{padding:12px;left:0}
+ #psicoExtrasNative .calendar-days,#psicoExtrasNative .calendar-weekdays{gap:2px}
+ #psicoExtrasNative .calendar-day{min-height:36px}
+ #psicoExtrasNative .conexo-tile.marked{padding:3px}
+ #psicoExtrasNative .conexo-tile.marked::after{height:5px;width:5px;right:3px;top:3px}
+}
+@media(prefers-reduced-motion:reduce){#psicoExtrasNative .conexo-tile,#psicoExtrasNative .calendar-toggle{transition:none!important}}
+
+#psicoExtrasNative .extras-tabs.three-games{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:680px){#psicoExtrasNative .extras-tabs.three-games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-width:680px){#psicoExtrasNative .extras-tabs.three-games button:nth-child(3){grid-column:1/-1}}
+
+/* Arraste real: impede seleção e rolagem no gesto, mantendo o tabuleiro íntegro. */
+#psicoExtrasNative .conexo-grid{touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:contain}
+#psicoExtrasNative .conexo-grid .conexo-tile{-webkit-user-drag:none;touch-action:none;-webkit-touch-callout:none}
+#psicoExtrasNative .conexo-grid.is-dragging{cursor:grabbing}
+#psicoExtrasNative .conexo-grid.is-dragging .conexo-tile{transition:none}
+#psicoExtrasNative .conexo-drag-ghost{-webkit-user-select:none;user-select:none;-webkit-user-drag:none;touch-action:none;z-index:99999!important}
+#psicoExtrasNative .calendar-popup-footer{justify-content:flex-end}
+
+/* Abertura integrada: não exibir o falso painel de login enquanto o Extras inicializa. */
+
+
+
+
+
+/* PSICO: três modos no mesmo painel, tabuleiros paralelos e foco compartilhado. */
+#psicoExtrasNative .psico-mode-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:440px;margin:0 auto 14px;padding:5px;border:1px solid var(--line);border-radius:11px;background:var(--soft)}
+#psicoExtrasNative .psico-mode-switch button{min-width:0;min-height:38px;padding:8px 5px;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--muted);font-size:12px;font-weight:800;transition:background .14s,border-color .14s,color .14s}
+#psicoExtrasNative .psico-mode-switch button.is-current{background:var(--paper);color:var(--accent);border-color:var(--line);box-shadow:0 2px 7px #0000000d}
+#psicoExtrasNative .psico-mode-switch button:not(.is-current):hover{color:var(--ink);background:var(--accent-light)}
+#psicoExtrasNative .psico-multi-status{text-align:center;color:var(--muted);font-size:11px;font-weight:650;line-height:1.5;margin:0 0 9px}
+#psicoExtrasNative .psico-multi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:770px;gap:20px 28px;margin:12px auto 8px;align-items:start}
+#psicoExtrasNative .psico-board-column{min-width:0}
+#psicoExtrasNative .psico-board-caption{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 auto 6px;max-width:355px;font-size:12px;color:var(--ink)}
+#psicoExtrasNative .psico-board-caption strong{font-size:12px}
+#psicoExtrasNative .psico-board-caption span{font-size:10px;color:var(--muted);white-space:nowrap}
+#psicoExtrasNative .psico-board-caption span.is-solved{color:var(--success);font-weight:800}
+#psicoExtrasNative .psico-board.psico-board-multi{width:100%;max-width:355px;margin:6px auto 0;gap:5px}
+#psicoExtrasNative .psico-board-multi .psico-row{gap:5px}
+#psicoExtrasNative .psico-board-multi .psico-cell{border-radius:6px;font-size:clamp(15px,2.2vw,25px)}
+@media(max-width:580px){
+ #psicoExtrasNative .psico-mode-switch{gap:3px;padding:3px;margin-bottom:11px}
+ #psicoExtrasNative .psico-mode-switch button{min-height:34px;padding:6px 3px;font-size:11px}
+ #psicoExtrasNative .psico-multi-grid{gap:19px 9px;margin:11px auto 5px}
+ #psicoExtrasNative .psico-board-caption{gap:3px;margin-bottom:4px;align-items:flex-start;flex-direction:column}
+ #psicoExtrasNative .psico-board-caption strong{font-size:10px}
+ #psicoExtrasNative .psico-board-caption span{font-size:9px}
+ #psicoExtrasNative .psico-board.psico-board-multi{gap:3px}
+ #psicoExtrasNative .psico-board-multi .psico-row{gap:3px}
+ #psicoExtrasNative .psico-board-multi .psico-cell{border-width:1.5px;border-radius:4px;font-size:clamp(12px,3.5vw,18px)}
+}
+@media(prefers-reduced-motion:reduce){#psicoExtrasNative .psico-mode-switch button{transition:none}}
+
+
+/* Layout amplo da aba Extras, sem alterar as outras páginas. */
+#psicoExtrasNative .extras-wrap{max-width:1600px;width:100%}
+#psicoExtrasNative .psico-multi-grid.psico-multi-duplo{max-width:870px}
+#psicoExtrasNative .psico-multi-grid.psico-multi-quadruplo{max-width:1530px}
+@media(min-width:840px){
+ #psicoExtrasNative .psico-multi-grid.psico-multi-quadruplo{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.1vw,22px);align-items:start}
+ #psicoExtrasNative .psico-multi-quadruplo .psico-board-column{min-width:0}
+ #psicoExtrasNative .psico-multi-quadruplo .psico-board{width:100%;max-width:none;gap:5px;margin:5px 0 0}
+ #psicoExtrasNative .psico-multi-quadruplo .psico-row{gap:4px}
+ #psicoExtrasNative .psico-multi-quadruplo .psico-cell,#psicoExtrasNative .psico-multi-quadruplo button.psico-cell{border-radius:5px;font-size:clamp(14px,1.55vw,25px)}
+}
+#psicoExtrasNative .extras-tools{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+#psicoExtrasNative .extras-tools .extras-calendar{margin:0}
+#psicoExtrasNative .admin-answers-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:45px;border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:var(--shadow);padding:10px 14px;color:var(--ink);font-size:12px;font-weight:800;white-space:nowrap}
+#psicoExtrasNative .admin-answers-toggle:hover,#psicoExtrasNative .admin-answers-toggle[aria-expanded="true"]{border-color:var(--accent);background:var(--accent-light)}
+#psicoExtrasNative .admin-answers-panel{border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:var(--shadow);padding:16px;margin:-3px 0 16px}
+#psicoExtrasNative .admin-answers-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#psicoExtrasNative .admin-answers-heading strong{font-size:14px}
+#psicoExtrasNative .admin-answers-heading small{font-size:10px;color:var(--muted)}
+#psicoExtrasNative .admin-answers-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#psicoExtrasNative .admin-answers-day{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);min-width:0}
+#psicoExtrasNative .admin-answers-date{display:block;font-size:11px;margin-bottom:7px}
+#psicoExtrasNative .admin-answers-words{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#psicoExtrasNative .admin-answers-words span{background:var(--paper);padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:12px;letter-spacing:.02em}
+#psicoExtrasNative .admin-answers-groups{display:grid;gap:7px}
+#psicoExtrasNative .admin-answers-groups div{min-width:0}
+#psicoExtrasNative .admin-answers-groups strong{display:block;font-size:11px}
+#psicoExtrasNative .admin-answers-groups small{display:block;font-size:10px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:680px){#psicoExtrasNative .admin-answers-list{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:500px){#psicoExtrasNative .extras-tools{gap:8px}#psicoExtrasNative .admin-answers-toggle{min-height:41px;padding:8px 10px;font-size:11px}#psicoExtrasNative .admin-answers-panel{padding:11px}}
+
+/* Wordmark do PSICO: centralização independente do contador de tentativas. */
+#psicoExtrasNative .psico-game-heading{display:flex;align-items:center;justify-content:center;text-align:center;margin:8px auto 16px}
+#psicoExtrasNative .psico-game-heading .psico-wordmark{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:clamp(38px,4.3vw,58px);line-height:1.08;letter-spacing:.14em;text-indent:.14em;font-weight:900;color:var(--ink);margin:0;text-transform:uppercase}
+#psicoExtrasNative .psico-mode-switch{max-width:480px;margin-bottom:10px}
+#psicoExtrasNative .psico-mode-status{text-align:center;margin:0 auto 12px}
+#psicoExtrasNative .psico-mode-status .game-stat{display:inline-flex;align-items:center;justify-content:center;min-width:78px}
+#psicoExtrasNative .admin-answers-list{grid-template-columns:minmax(0,1fr)}
+@media(max-width:500px){#psicoExtrasNative .psico-game-heading{margin:6px auto 14px}#psicoExtrasNative .psico-game-heading .psico-wordmark{font-size:clamp(34px,8.8vw,44px);letter-spacing:.12em;text-indent:.12em}}
+
+/* Teclado PSICO: estados cumulativos e segmentos na ordem dos tabuleiros. */
+#psicoExtrasNative .psico-keyboard{width:100%;max-width:510px;margin:18px auto 8px}
+#psicoExtrasNative .psico-keyrow{gap:clamp(3px,1vw,5px)}
+#psicoExtrasNative .psico-keyrow:nth-child(2){padding-inline:4.7%}
+#psicoExtrasNative .psico-keyrow:nth-child(3){padding-inline:7%}
+#psicoExtrasNative .psico-key{position:relative;overflow:hidden;display:grid;place-items:center;user-select:none;-webkit-user-select:none}
+#psicoExtrasNative .psico-key:disabled{cursor:default}
+#psicoExtrasNative .psico-key:not(:disabled):hover{filter:brightness(.94)}
+#psicoExtrasNative .psico-key-letter{position:relative;z-index:1;line-height:1}
+#psicoExtrasNative .psico-key-segments{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--paper)}
+#psicoExtrasNative .psico-key-segments.segments-4{grid-template-rows:repeat(2,minmax(0,1fr))}
+#psicoExtrasNative .psico-key-segment,#psicoExtrasNative .psico-key-legend i{background:#eeeaf4}
+#psicoExtrasNative .psico-key-segment.correct,#psicoExtrasNative .psico-key-legend i.correct{background:#548d76}
+#psicoExtrasNative .psico-key-segment.present,#psicoExtrasNative .psico-key-legend i.present{background:#c7a25f}
+#psicoExtrasNative .psico-key-segment.absent,#psicoExtrasNative .psico-key-legend i.absent{background:#858095}
+html[data-theme=dark] #psicoExtrasNative .psico-key-segment.unused,html[data-theme=dark] #psicoExtrasNative .psico-key-legend i.unused{background:#34455e}
+#psicoExtrasNative .psico-key.segmented .psico-key-letter{padding:3px 4px;border-radius:4px;background:#202435dc;color:#fff}
+#psicoExtrasNative .psico-key-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;color:var(--muted);font-size:10px;line-height:1.4;margin:4px 0 0}
+#psicoExtrasNative .psico-key-legend span{display:inline-flex;align-items:center;gap:4px}
+#psicoExtrasNative .psico-key-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid var(--line)}
+#psicoExtrasNative .psico-key-note{text-align:center;color:var(--muted);font-size:10px;margin:0;line-height:1.4}
+@media(max-width:500px){#psicoExtrasNative .psico-keyboard{gap:5px;margin-top:14px}#psicoExtrasNative .psico-key{height:40px}#psicoExtrasNative .psico-key-legend{gap:5px 9px}}
+
+/* O fundo padrão vem da página principal; os jogos e o Modo Aula mantêm suas próprias superfícies. */
+
+
+/* Extras nativo: a geometria, tipografia e navegação pertencem à página principal. */
+html[data-pm-route="extras"] #main:not(.vr-active){padding:clamp(24px,4vw,48px) clamp(16px,3vw,44px) 40px!important;max-width:none!important;min-width:0}
+#psicoExtrasSlot{width:100%;min-width:0}
+#psicoExtrasNative{width:100%;min-width:0;background:transparent!important;background-image:none!important;font-family:inherit;--paper:var(--extras-panel,#fff);--ink:#29283d;--muted:#747389;--line:#dedbe8;--soft:#f7f5fb;--accent:#7461b3;--accent-light:#eee8fa;--shadow:none}
+html[data-theme=dark] #psicoExtrasNative{--paper:#25283e;--ink:#f1f1f9;--muted:#bac0d3;--line:#44485e;--soft:#2c3048;--accent:#b9a9f5;--accent-light:#37304e;--shadow:none}
+#psicoExtrasNative .extras-wrap{max-width:none;padding:0;margin:0;min-width:0;background:transparent}
+#psicoExtrasNative .extras-hero{background:transparent!important;box-shadow:none;border:0;border-radius:0;padding:0 0 18px;margin:0;color:var(--ink);overflow:visible}
+#psicoExtrasNative .extras-hero:after{display:none}
+#psicoExtrasNative .extras-hero .eyebrow{display:none}
+#psicoExtrasNative .hero-row{align-items:center;margin:0;gap:16px}
+#psicoExtrasNative .extras-hero h1{font-size:clamp(33px,3.8vw,52px);font-weight:810;letter-spacing:-.045em;margin:0;color:var(--ink)}
+#psicoExtrasNative .today-pill{background:color-mix(in srgb,var(--paper) 74%,transparent);border:1px solid var(--line);padding:10px 15px;color:var(--ink);text-align:right}
+#psicoExtrasNative .today-pill span{color:var(--muted)}
+#psicoExtrasNative .today-pill strong{color:var(--ink)}
+#psicoExtrasNative .extras-tabs{display:flex;align-items:stretch;gap:8px;border-bottom:1px solid var(--line);padding:0 0 8px;margin:0 0 18px;overflow-x:auto;scrollbar-width:thin}
+#psicoExtrasNative .extras-tabs button{position:relative;flex:1 0 150px;min-width:0;max-width:290px;padding:12px 15px;border:1px solid transparent;border-radius:12px;background:transparent;box-shadow:none;gap:11px;transition:background .16s,border-color .16s}
+#psicoExtrasNative .extras-tabs button[aria-selected="true"]{padding:12px 15px;background:color-mix(in srgb,var(--accent) 13%,transparent);border:1px solid color-mix(in srgb,var(--accent) 37%,transparent)}
+#psicoExtrasNative .extras-tabs button[aria-selected="true"]:after{content:"";position:absolute;left:12px;right:12px;height:3px;bottom:-9px;background:var(--accent);border-radius:3px}
+#psicoExtrasNative .extras-tabs button:hover{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+#psicoExtrasNative .extras-tabs .tab-glyph{width:34px;height:34px;border-radius:9px}
+#psicoExtrasNative .extras-tabs strong{font-size:14px}
+#psicoExtrasNative .extras-tabs small{font-size:11px}
+#psicoExtrasNative .extras-tools{margin:0 0 10px}
+#psicoExtrasNative .game-panel{border:0;background:transparent;box-shadow:none;border-radius:0;padding:12px 0 22px;min-height:0}
+#psicoExtrasNative .game-head{margin-bottom:16px}
+#psicoExtrasNative .game-stat,#psicoExtrasNative .calendar-toggle,#psicoExtrasNative .calendar-popup,#psicoExtrasNative .admin-answers-panel{box-shadow:none}
+#psicoExtrasNative .psico-cell{background:var(--paper)}
+html[data-theme=dark] #psicoExtrasNative :is(.psico-cell,.context-form input){background:var(--paper);border-color:var(--line)}
+#psicoExtrasNative .psico-cell.correct{background:#548d76;color:#fff}
+#psicoExtrasNative .psico-cell.present{background:#c7a25f;color:#fff}
+#psicoExtrasNative .psico-cell.absent{background:#858095;color:#fff}
+html[data-theme=dark] #psicoExtrasNative .psico-cell.correct{background:#548d76}
+html[data-theme=dark] #psicoExtrasNative .psico-cell.present{background:#c7a25f}
+html[data-theme=dark] #psicoExtrasNative .psico-cell.absent{background:#858095}
+#psicoExtrasNative .extras-gate{margin:25px auto;box-shadow:none}
+#psicoExtrasNative .extras-gate .gate-symbol{display:none}
+@media(max-width:1000px){#psicoExtrasNative .extras-tabs button{flex:1 0 135px;padding:9px 10px;gap:6px}#psicoExtrasNative .extras-tabs button[aria-selected="true"]{padding:9px 10px}#psicoExtrasNative .extras-tabs .tab-glyph{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){#psicoExtrasNative .extras-tabs button{transition:none}}
+
+/* Um único indicador de data: o próprio calendário, alinhado ao cabeçalho. */
+#psicoExtrasNative .hero-row .extras-tools{margin:0;justify-content:flex-end;align-items:center}
+#psicoExtrasNative .hero-row .extras-calendar{margin:0}
+#psicoExtrasNative .hero-row{flex-wrap:wrap}
+#psicoExtrasNative .game-panel{padding-top:8px}
+#psicoExtrasNative .extras-hero .calendar-popup{z-index:25}

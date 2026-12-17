@@ -258,6 +258,58 @@ def run_case(browser,device,settings,semester):
         ERRORS.extend({"device":device,"semester":semester,"problem":x} for x in issues)
         ctx.close()
 
+def run_native_extras(browser):
+    """Simula uma sessão somente no servidor local de testes; nenhuma conta real."""
+    ctx=browser.new_context(locale="pt-BR",timezone_id="America/Sao_Paulo",viewport={"width":1920,"height":1080})
+    issues=[]
+    ctx.add_init_script("window.PSICO_VISIT_PATH={status:()=>({qa:true,ready:false})};")
+    page=ctx.new_page()
+    try:
+        page.goto(BASE,wait_until="domcontentloaded",timeout=30000)
+        page.wait_for_function("Boolean(window.PSICO_EXTRAS_NATIVE?.mount && window.uentzoulAIAuth)",timeout=25000)
+        page.evaluate("""() => {
+            const user={id:'qa-local-extras',email:'qa@example.invalid'};
+            const result={data:[],error:null};
+            const query=()=>{const q={};for(const k of ['select','eq','order','limit','upsert'])q[k]=()=>q;q.then=(resolve,reject)=>Promise.resolve(result).then(resolve,reject);return q;};
+            const client={auth:{},from:query,rpc:async()=>({data:false,error:null})};
+            window.uentzoulAIAuth={...window.uentzoulAIAuth,user:()=>user,client:()=>client};
+        }""")
+        extras=page.locator('#nav [data-page="extras"],#navExtrasGames').first
+        extras.click(timeout=8000)
+        root=page.locator("#psicoExtrasNative")
+        root.locator("#extrasApp").wait_for(state="visible",timeout=10000)
+        if page.locator("#psicoExtrasFrame").count() or root.locator("iframe").count():
+            issues.append("Extras ainda abre um documento separado")
+        root.locator('[data-psico-key="A"]').click(timeout=8000)
+        if "A" not in root.locator(".psico-cell.editable").all_text_contents():
+            issues.append("Teclado nativo não atualizou a primeira letra")
+        root.locator('[data-game="conexo"]').click()
+        if root.locator(".conexo-tile").count()!=16:
+            issues.append("Vínculo não mostra as 16 peças")
+        root.locator('[data-game="contexto"]').click()
+        root.locator("#contextGuess").wait_for(state="visible",timeout=5000)
+        root.locator("#calendarToggle").click()
+        root.locator("#calendarPopup").wait_for(state="visible",timeout=5000)
+        root.locator("#calendarToggle").click()
+        root.locator('[data-game="psico"]').click()
+        root.evaluate("(el)=>el.dataset.qaNative='retained'")
+        page.locator('#nav [data-page="home"]').click()
+        extras.click()
+        root.locator("#extrasApp").wait_for(state="visible",timeout=5000)
+        if root.get_attribute("data-qa-native")!="retained":
+            issues.append("Instância do Extras foi reconstruída ao retornar")
+        if "A" not in root.locator(".psico-cell.editable").all_text_contents():
+            issues.append("Rascunho de jogo não foi preservado")
+        if root.locator("#adminAnswersToggle").is_visible():
+            issues.append("Conta de teste comum recebeu acesso administrativo")
+        page.screenshot(path=str(OUT/"extras_native_desktop.png"),full_page=False,timeout=20000)
+    except Exception as exc:
+        issues.append("Extras nativo: "+str(exc)[:400])
+    finally:
+        record("desktop_extras_native","2026/2",issues=issues)
+        ERRORS.extend({"device":"desktop_extras_native","semester":"2026/2","problem":x} for x in issues)
+        ctx.close()
+
 with sync_playwright() as p:
     profiles=[
       ("desktop_chromium",p.chromium,dict(viewport={"width":1920,"height":1080},device_scale_factor=1)),
@@ -267,6 +319,7 @@ with sync_playwright() as p:
     for device,engine,settings in profiles:
         browser=engine.launch(headless=True)
         try:
+            if device=="desktop_chromium":run_native_extras(browser)
             for semester in SEMESTERS:
                 run_case(browser,device,settings,semester)
         finally:

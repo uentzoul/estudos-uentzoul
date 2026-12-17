@@ -1,10 +1,18 @@
 /* Extras PsicoMoodle — jogos originais de estudo, com acesso administrativo e progresso diário. */
 (function(){
 "use strict";
+function createExtras(scope=null){
+const native=!!scope,controller=native?new AbortController():null;
+let disposed=false,authSubscription=null;
+const region=scope||document;
+const visible=()=>!native||(!disposed&&scope.isConnected&&document.documentElement.dataset.pmRoute==="extras"&&!document.getElementById("main")?.classList.contains("vr-active"));
+const listen=(target,type,fn,options={})=>target.addEventListener(type,fn,controller?{...options,signal:controller.signal}:options);
+const onDocument=(type,fn,options={})=>listen(document,type,event=>{if(native&&!visible())return;if(native&&!scope.contains(event.target)&&event.target!==document.body&&event.target!==document.documentElement){if(type==="click"&&calendarOpen)setCalendarOpen(false);if(!conexoDrag||!["pointermove","pointerup","pointercancel"].includes(type))return;}fn(event);},options);
+const onWindow=(type,fn,options={})=>listen(window,type,fn,options);
 const SB_URL="https://swseibmqoetnuctxyusj.supabase.co";
 const SB_KEY="sb_publishable_Fa12C_gaam8nv3g4fsWy2w_8nWQZWzq";
 const DATA=window.PSICO_EXTRAS_DATA||{wordBank:[],connectionGroups:[],semanticDomains:[]};
-const $=id=>document.getElementById(id);
+const $=id=>native?scope.querySelector('#'+id):document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clean=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().trim();
 const cleanTerm=s=>clean(s).replace(/\s+/g," ");
@@ -381,7 +389,7 @@ async function loadCloud(targetDay=day){
   const res=await client.from("uentzoul_extras_progress")
    .select("game,state,updated_at").eq("user_id",uid).eq("challenge_day",targetDay).limit(3);
   if(res.error)throw res.error;
-  if(targetDay!==day)return;
+  if(disposed||targetDay!==day)return;
   for(const row of res.data||[]){
    if(!CONTENT_GAMES.includes(row.game)||!row.state||typeof row.state!=="object")continue;
    const local=states[row.game];
@@ -414,13 +422,14 @@ function flushCloud(game,targetDay=day){
  const key=targetDay+"|"+game;
  const previous=persistPromises[key]||Promise.resolve();
  persistPromises[key]=previous.catch(()=>{}).then(async()=>{
+  if(disposed)return;
   const {error}=await client.from("uentzoul_extras_progress").upsert({
    user_id:uid,game,challenge_day:targetDay,state:snapshot,updated_at:new Date().toISOString()
   },{onConflict:"user_id,game,challenge_day"});
   if(error){console.warn("Extras: sincronização adiada.",error.message);return;}
   const newest=localGet(game,targetDay);
   if(newest?._savedAt!==snapshot._savedAt)scheduleCloud(game,targetDay);
- });
+ }).catch(error=>{console.warn("Extras: progresso salvo no dispositivo; sincronização adiada.",error?.message||error);});
  return persistPromises[key];
 }
 function feedbackHtml(game){
@@ -429,20 +438,21 @@ function feedbackHtml(game){
 }
 function setFeedback(game,message,kind=""){
  feedback={game,message,kind};
- const el=document.querySelector(".feedback");
+ const el=region.querySelector(".feedback");
  if(el&&game===active){el.className="feedback "+kind;el.textContent=message;}
 }
 function renderTabs(){
- document.querySelectorAll("[data-game]").forEach(b=>{
+ region.querySelectorAll("[data-game]").forEach(b=>{
   if(b.dataset.game==="tetris")b.hidden=!canPlayTetris;
   b.setAttribute("aria-selected",String(b.dataset.game===active));
  });
- document.querySelector(".extras-tabs")?.classList.toggle("three-games",!canPlayTetris);
+ region.querySelector(".extras-tabs")?.classList.toggle("three-games",!canPlayTetris);
 }
 // Envia somente o identificador fixo do jogo, nunca palpites ou respostas.
 function reportGame(game,played=false){
  try{
-  if(window.parent!==window&&window.parent.location.origin===location.origin)
+  if(native){if(visible())window.PSICO_VISIT_PATH?.recordExtra?.(game,played,scope);}
+  else if(window.parent!==window&&window.parent.location.origin===location.origin)
    window.parent.PSICO_VISIT_PATH?.recordExtra?.(game,played,window);
  }catch(_){}
 }
@@ -451,11 +461,11 @@ function switchGame(game){
  active=game;
  reportGame(game);
  renderTabs();updateArchiveControls();renderGame();
- try{const url=new URL(location.href);url.searchParams.set("game",game);history.replaceState(null,"",url);}catch(_){}
+ if(!native)try{const url=new URL(location.href);url.searchParams.set("game",game);history.replaceState(history.state,"",url);}catch(_){}
 }
 
 function installExtrasWideHost(){
- if(window.parent===window||document.documentElement?.dataset?.study==='1')return;
+ if(native||window.parent===window||document.documentElement?.dataset?.study==='1')return;
  try{
   const parent=window.parent,doc=parent.document;
   if(parent.location.origin!==location.origin||!doc?.head||!doc?.body||!doc.createElement)return;
@@ -514,7 +524,7 @@ function renderGame(){
  requestHeight();
 }
 // Accept size updates only from the currently mounted, same-origin Tetris iframe.
-window.addEventListener("message",function(event){
+onWindow("message",function(event){
  if(event.origin!==location.origin||event.data?.kind!=="tetriszoul-embed-height")return;
  const frame=$("extrasTetrisFrame");
  if(!frame||event.source!==frame.contentWindow)return;
@@ -524,7 +534,7 @@ window.addEventListener("message",function(event){
  if(frame.style.height!==size){frame.style.height=size;requestHeight();}
 });
 function requestHeight(){
- if(window.parent===window)return;
+ if(native||window.parent===window)return;
  requestAnimationFrame(()=>{
   const h=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);
   window.parent.postMessage({kind:"psicomoodle-extras-height",height:Math.min(4500,Math.max(650,h))},location.origin);
@@ -596,7 +606,7 @@ function selectPsicoCell(index,shouldFocus=true){
 }
 function syncPsicoDraft(changedIndex=-1){
  const st=normalizePsico();
- document.querySelectorAll("[data-psico-cell]").forEach(node=>{
+ region.querySelectorAll("[data-psico-cell]").forEach(node=>{
   const index=Number(node.dataset.psicoCell),letter=st.cells[index]||"";
   node.textContent=letter;
   node.className="psico-cell editable"+(letter?" filled":"")+(index===st.cursor?" cursor-active":"");
@@ -696,14 +706,14 @@ function inputPsico(key){
  if(key==="ENTER"){
   if(st.cells.some(v=>!v)){
    setFeedback("psico","Preencha as cinco posições antes de enviar.","error");
-   const row=document.querySelector(".psico-row .cursor-active")?.parentElement;
+   const row=region.querySelector(".psico-row .cursor-active")?.parentElement;
    if(row){row.classList.remove("psico-shake");void row.offsetWidth;row.classList.add("psico-shake");}
    return;
   }
   const guess=st.cells.join("");
   if(!isPsicoGuess(guess)){
    setFeedback("psico","Palavra inválida. Digite uma palavra existente em português, sem nomes próprios.","error");
-   const row=document.querySelector(".psico-row .cursor-active")?.parentElement;
+   const row=region.querySelector(".psico-row .cursor-active")?.parentElement;
    if(row){row.classList.remove("psico-shake");void row.offsetWidth;row.classList.add("psico-shake");}
    return;
   }
@@ -728,7 +738,7 @@ function inputPsico(key){
  }
  st.draft=st.cells.join("");feedback={game:"",message:"",kind:""};
  store("psico",false);syncPsicoDraft(changed);
- const message=document.querySelector(".feedback");
+ const message=region.querySelector(".feedback");
  if(message){message.textContent="";message.className="feedback";}
 }
 
@@ -885,7 +895,7 @@ function conexoDragMove(e){
   drag.ghost.setAttribute("aria-hidden","true");
   drag.ghost.classList.add("conexo-drag-ghost");
   Object.assign(drag.ghost.style,{left:rect.left+"px",top:rect.top+"px",width:rect.width+"px",height:rect.height+"px"});
-  document.body.appendChild(drag.ghost);
+  (native?scope:document.body).appendChild(drag.ghost);
   drag.tile.classList.add("drag-origin");
   drag.grid.classList.add("is-dragging");
  }
@@ -1072,8 +1082,8 @@ function hostLogin(){
  // Mesma origem, mesmo cliente e mesma sessão usados pela página principal.
  // Não criar outro Supabase Client em um iframe que pertence ao próprio site.
  try{
-  if(window.parent===window||window.parent.location.origin!==location.origin)return null;
-  const auth=window.parent.uentzoulAIAuth;
+  if(!native&&(window.parent===window||window.parent.location.origin!==location.origin))return null;
+  const auth=native?window.uentzoulAIAuth:window.parent.uentzoulAIAuth;
   const shared=auth?.client?.();
   return shared?.auth&&shared?.from?{auth,client:shared}:null;
  }catch(_){return null;}
@@ -1091,7 +1101,8 @@ async function loadStandaloneClient(){
  return window.supabase.createClient(SB_URL,SB_KEY);
 }
 function showAuthError(message){
- document.documentElement.classList.remove("extras-booting");
+ if(disposed)return;
+ if(!native)document.documentElement.classList.remove("extras-booting");
  approved=false;
  $("extrasApp").hidden=true;
  $("extrasGate").hidden=false;
@@ -1099,6 +1110,7 @@ function showAuthError(message){
  requestHeight();
 }
 function followSiteTheme(){
+ if(native)return;
  try{
   const parentTheme=window.parent!==window?window.parent.document.documentElement.dataset.theme:"";
   const theme=parentTheme||localStorage.getItem("psicomoodle-theme");
@@ -1107,6 +1119,7 @@ function followSiteTheme(){
 }
 // Entrada direta em extras.html também respeita a limitação para PC e tablet.
 function isExtrasPhone(){
+ if(native&&typeof window.PSICO_NOTEBOOK_IS_PHONE==='function')return Boolean(window.PSICO_NOTEBOOK_IS_PHONE());
  try{
   if(window.parent!==window&&window.parent.location.origin===location.origin&&
      typeof window.parent.PSICO_NOTEBOOK_IS_PHONE==='function')
@@ -1128,7 +1141,7 @@ function isExtrasPhone(){
 }
 async function start(){
  if(isExtrasPhone()){showAuthError('Extras disponível somente em computador ou tablet.');return;}
- if(authBusy||approved)return;
+ if(disposed||authBusy||approved)return;
  authBusy=true;
  followSiteTheme();
  try{
@@ -1144,10 +1157,12 @@ async function start(){
     uid=session?.user?.id||null;
    }
   }else{
+   if(native)throw Error("A sessão do PsicoTeca ainda não está disponível.");
    client=await loadStandaloneClient();
    const result=await client.auth.getUser();
    uid=result.error?null:result.data?.user?.id||null;
   }
+  if(disposed)return;
   if(!uid)throw Error("Abre tua conta no PsicoTeca para acessar os jogos.");
   initializeDay();
   // Mostrar os jogos assim que a sessão principal estiver disponível.
@@ -1158,12 +1173,12 @@ async function start(){
   document.documentElement.classList.remove("extras-booting");
   $("extrasGate").hidden=true;
   $("extrasApp").hidden=false;
-  const requested=new URL(location.href).searchParams.get("game");
+  const requested=native?null:new URL(location.href).searchParams.get("game");
   const initial=GAMES.includes(requested)&&requested!=="tetris"?requested:"psico";
   switchGame(initial);
   // O cliente compartilhado publica eventos de login; jamais considerar
   // INITIAL_SESSION sem payload um logout da página principal.
-  client.auth.onAuthStateChange((event,session)=>{
+  if(!native)authSubscription=client.auth.onAuthStateChange((event,session)=>{
    if(event==="SIGNED_OUT"){
     if(host&&host.auth.user?.()?.id===uid)return;
     showAuthError("A sessão foi encerrada. Entra novamente pelo PsicoTeca.");
@@ -1179,18 +1194,17 @@ async function start(){
    loadWordBank(),
    loadCloud(enteredDay)
   ]);
-  if(!approved||enteredUid!==uid||enteredDay!==day)return;
+  if(disposed||!approved||enteredUid!==uid||enteredDay!==day)return;
   isAdmin=!role?.error&&role?.data===true;
   initConnections();initContexto();
   if(requested==="tetris"&&canPlayTetris)switchGame("tetris");
   else{renderTabs();updateArchiveControls();renderGame();}
   requestHeight();
  }catch(e){
-  console.error("Extras: abertura interrompida",e);
-  showAuthError(e?.message||"Não foi possível carregar os jogos.");
+  if(!disposed){console.error("Extras: abertura interrompida",e);showAuthError(e?.message||"Não foi possível carregar os jogos.");}
  }finally{authBusy=false;}
 }
-document.addEventListener("click",e=>{
+onDocument("click",e=>{
  const answersToggle=e.target.closest("#adminAnswersToggle");
  if(answersToggle&&isAdmin&&active!=="tetris"){adminAnswersOpen=!adminAnswersOpen;updateAdminAnswers();return;}
  const calendarToggle=e.target.closest("#calendarToggle"),calendarPrev=e.target.closest("#calendarMonthPrev"),calendarNext=e.target.closest("#calendarMonthNext"),calendarDay=e.target.closest("[data-calendar-day]"),todayButton=e.target.closest("#archiveToday");
@@ -1225,38 +1239,38 @@ document.addEventListener("click",e=>{
   }
  }
 });
-document.addEventListener("contextmenu",e=>{
+onDocument("contextmenu",e=>{
  if(!approved||active!=="conexo")return;
  const tile=e.target.closest(".conexo-tile[data-tile]");
  if(!tile)return;
  e.preventDefault();tileMark(tile.dataset.tile);
 });
-document.addEventListener("dragstart",e=>{
+onDocument("dragstart",e=>{
  if(e.target.closest?.(".conexo-tile"))e.preventDefault();
 });
-document.addEventListener("pointerdown",e=>conexoDragStart(e));
-document.addEventListener("pointermove",e=>conexoDragMove(e),{passive:false});
-document.addEventListener("pointerup",e=>conexoDragEnd(e));
-document.addEventListener("pointercancel",e=>conexoDragEnd(e));
-document.addEventListener("beforeinput",e=>{
+onDocument("pointerdown",e=>conexoDragStart(e));
+onDocument("pointermove",e=>conexoDragMove(e),{passive:false});
+onDocument("pointerup",e=>conexoDragEnd(e));
+onDocument("pointercancel",e=>conexoDragEnd(e));
+onDocument("beforeinput",e=>{
  if(e.target?.id!=="psicoTypeBox"||!approved||active!=="psico")return;
  if(e.inputType==="deleteContentBackward"||e.inputType==="deleteContentForward"){
   e.preventDefault();inputPsico("BACK");
  }
 });
-document.addEventListener("input",e=>{
+onDocument("input",e=>{
  if(e.target?.id!=="psicoTypeBox"||!approved||active!=="psico"||e.isComposing)return;
  const raw=e.target.value;
  e.target.value="";
  if(raw)inputPsico(raw.slice(0,12));
 });
-document.addEventListener("compositionend",e=>{
+onDocument("compositionend",e=>{
  if(e.target?.id!=="psicoTypeBox"||!approved||active!=="psico")return;
  const raw=e.target.value;
  e.target.value="";
  if(raw)inputPsico(raw.slice(0,12));
 });
-document.addEventListener("submit",e=>{
+onDocument("submit",e=>{
  if(e.target.id==="psicoForm"){
   e.preventDefault();inputPsico("ENTER");return;
  }
@@ -1266,7 +1280,7 @@ document.addEventListener("submit",e=>{
   contextSubmit(value);
  }
 });
-document.addEventListener("keydown",e=>{
+onDocument("keydown",e=>{
  if(e.key==="Escape"&&calendarOpen){setCalendarOpen(false);return;}
  if(!approved||active!=="psico"||e.ctrlKey||e.altKey||e.metaKey)return;
  const isNative=e.target?.id==="psicoTypeBox";
@@ -1283,7 +1297,7 @@ document.addEventListener("keydown",e=>{
  }
 });
 let lastObservedToday=dateBrazil();
-window.addEventListener("focus",()=>{
+onWindow("focus",()=>{
  if(!approved)return;
  const current=dateBrazil();
  if(current===lastObservedToday)return;
@@ -1293,11 +1307,36 @@ window.addEventListener("focus",()=>{
  if(day===formerlyToday)void selectArchiveDay(current);
  else updateArchiveControls();
 });
-window.addEventListener("online",()=>{
+onWindow("online",()=>{
  if(!approved)return;
  for(const game of CONTENT_GAMES)if(states[game]?._savedAt)void flushCloud(game);
 });
-window.addEventListener("resize",requestHeight);
-if("ResizeObserver" in window){new ResizeObserver(requestHeight).observe(document.body);}
-start();
+onWindow("resize",requestHeight);
+if(!native&&"ResizeObserver" in window){new ResizeObserver(requestHeight).observe(document.body);}
+return {start,activate(reattached){if(disposed)return;if(approved){if(day!==dateBrazil()&&day===lastObservedToday){lastObservedToday=dateBrazil();void selectArchiveDay(lastObservedToday);}else if(reattached)reportGame(active);}else void start();},dispose(){disposed=true;approved=false;controller?.abort();authSubscription?.data?.subscription?.unsubscribe?.();for(const key of Object.keys(persistTimers))clearTimeout(persistTimers[key]);conexoDrag?.ghost?.remove();scope?.remove();}};
+}
+// Native: a mesma instância acompanha o usuário nas reentradas, sem outro documento.
+let instance=null,instanceRoot=null,owner=null;
+function mount(host){
+ if(!host)return false;
+ const user=window.uentzoulAIAuth?.user?.();
+ if(!user?.id){instance?.dispose();instance=null;instanceRoot=null;owner=null;return false;}
+ if(owner!==user.id){instance?.dispose();instance=null;instanceRoot=null;owner=user.id;}
+ if(!instance){
+  const template=document.getElementById("psicoExtrasTemplate");if(!template)return false;
+  instanceRoot=template.content.firstElementChild.cloneNode(true);instance=createExtras(instanceRoot);
+ }
+ const reattached=instanceRoot.parentNode!==host;if(reattached)host.replaceChildren(instanceRoot);
+ instance.activate(reattached);return true;
+}
+window.PSICO_EXTRAS_NATIVE={mount};
+if(document.getElementById("extrasApp")&&!document.getElementById("psicoExtrasNative"))void createExtras().start();
+else{
+ const slot=document.getElementById("psicoExtrasSlot");if(slot)mount(slot);
+ window.addEventListener("uentzoul:auth",()=>{
+  const id=window.uentzoulAIAuth?.user?.()?.id||null;
+  if(owner&&owner!==id){instance?.dispose();instance=null;instanceRoot=null;owner=null;}
+  const host=document.getElementById("psicoExtrasSlot");if(host&&id)mount(host);
+ });
+}
 })();

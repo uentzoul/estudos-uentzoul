@@ -40,7 +40,7 @@ const current=()=>{
  notebookFrame=null;notebookSemester=null;notebookDetail=null;
  if(document.getElementById('vr-root'))return {page:'vacation',semester:route.semester};
  if(route.page==='extras'){
-  const frame=document.getElementById('psicoExtrasFrame');
+  const frame=document.getElementById('psicoExtrasNative')||document.getElementById('psicoExtrasFrame');
   if(frame!==extrasFrame){extrasFrame=frame;extrasDetail=null;}
   return {...route,detail:extrasDetail};
  }
@@ -183,8 +183,8 @@ function routeEvent(e){void navigate(e.detail?.page==='vacation'?e.detail:curren
 function recordExtra(game,played,source){
  if(!games.has(game)||ending)return;
  const route=window.uentzoulCurrentRoute?.();
- const frame=document.getElementById('psicoExtrasFrame');
- if(route?.page!=='extras'||!frame||source!==frame.contentWindow)return;
+ const native=document.getElementById('psicoExtrasNative'),frame=native||document.getElementById('psicoExtrasFrame');
+ if(route?.page!=='extras'||!frame||(native?source!==native:source!==frame.contentWindow))return;
  if(extrasFrame!==frame){extrasFrame=frame;extrasDetail=null;}
  const detail=game+(played===true?':played':'');
  if(extrasDetail===game+':played'&&played!==true)return;

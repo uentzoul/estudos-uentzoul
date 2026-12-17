@@ -2813,3 +2813,21 @@ test('Roteiro identifica o bloco certo mesmo com título repetido e continuaçã
  assert.ok(parts.length>2);assert.ok(parts.slice(0,-1).every(p=>p.block===0));assert.equal(parts.at(-1).block,1);
  assert.throws(()=>api.draftSections('A\n\n'+'x'.repeat(86)),/bloco 2/);
 });
+
+
+test('Extras integrado ao documento principal mantém sessão, jogos e isolamento de estilos',()=>{
+ const js=read('extras.js'),sheet=read('extras-native.css'),tracker=read('visit-path.js');
+ assert.doesNotMatch(html,/<iframe id="psicoExtrasFrame"/);
+ assert.match(html,/<template id="psicoExtrasTemplate"><section id="psicoExtrasNative"/);
+ assert.match(html,/window\.PSICO_EXTRAS_NATIVE\?\.mount\(slot\)/);
+ assert.match(html,/extras-native\.css\?v=20261217-native-extras-v1/);
+ assert.match(js,/const auth=native\?window\.uentzoulAIAuth:window\.parent\.uentzoulAIAuth/);
+ assert.match(js,/if\(native\|\|window\.parent===window\)return/);
+ assert.match(js,/if\(owner!==user\.id\)/);
+ assert.match(js,/if\(reattached\)host\.replaceChildren\(instanceRoot\)/);
+ assert.match(js,/controller\?\.abort\(\)/);
+ assert.match(sheet,/#psicoExtrasNative \.game-panel\{border:0;background:transparent/);
+ assert.match(tracker,/native\?source!==native:source!==frame\.contentWindow/);
+ assert.doesNotThrow(()=>new vm.Script(js));
+ assert.doesNotThrow(()=>new vm.Script(tracker));
+});
