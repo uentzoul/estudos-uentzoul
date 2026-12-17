@@ -299,67 +299,108 @@ html.pm-concurso-mode #navVacationReview,html.pm-concurso-user #navVacationRevie
 @media(prefers-reduced-motion:reduce){#vr-root .vr-semester-card{transition:none}}
 
 
-/* Linha do tempo horizontal: o segmento escolhido se alonga fisicamente.
-   A entrada do título e do eixo é independente da expansão dos meses. */
-#vr-root .vr-axis-view{min-width:0;padding:0 0 32px}
-#vr-root .vr-axis-heading{text-align:center;margin:clamp(28px,6vh,66px) 0 clamp(28px,5vh,62px)}
-#vr-root .vr-axis-heading h1{font-size:clamp(30px,4.8vw,57px);letter-spacing:-.055em;line-height:1.09;margin:0;color:var(--vr-ink);font-weight:800;animation:vr-axis-title .65s cubic-bezier(.22,1,.36,1) both}
-#vr-root .vr-axis-heading p{font-size:clamp(14px,2vw,20px);font-weight:550;line-height:1.4;margin:13px 0 0;color:var(--vr-muted);animation:vr-axis-title .64s .17s cubic-bezier(.22,1,.36,1) both}
-#vr-root .vr-axis-heading p span{margin:0 5px}
-@keyframes vr-axis-title{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
-#vr-root .vr-axis-shell{min-width:0}
-#vr-root .vr-axis-controls{min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(2px,1.2vw,14px);margin:0 0 6px}
-#vr-root .vr-axis-controls p{font-size:12px;line-height:1.45;color:var(--vr-muted);margin:0}
-#vr-root .vr-axis-reset{flex:0 0 auto;border:1px solid var(--vr-border);border-radius:10px;background:var(--vr-paper);color:var(--vr-ink);font-size:12px;font-weight:650;padding:9px 11px;cursor:pointer}
+/* Revisão de Férias · sequência cinematográfica do título ao eixo.
+   Nenhum fade global: o menu e os controles permanecem estáveis. */
+#vr-root .vr-axis-view{min-width:0;padding:0 0 38px;position:relative;isolation:isolate}
+#vr-root .vr-axis-heading{position:relative;text-align:center;isolation:isolate;margin:clamp(34px,7vh,76px) 0 clamp(35px,7vh,75px);padding:8px 5px 12px}
+#vr-root .vr-axis-heading:before{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;top:45%;width:min(680px,100%);height:200px;translate:-50% -50%;background:radial-gradient(ellipse, color-mix(in srgb,var(--vr-accent) 13%,transparent),transparent 69%);animation:vr-atmosphere 1.65s cubic-bezier(.16,1,.3,1) both}
+#vr-root .vr-axis-heading h1{font-size:clamp(34px,5.3vw,65px);font-weight:790;letter-spacing:-.055em;line-height:1.08;margin:0;color:var(--vr-ink);animation:vr-axis-title .9s cubic-bezier(.16,1,.3,1) both;text-wrap:balance}
+#vr-root .vr-axis-heading p{font-size:clamp(14px,1.9vw,20px);font-weight:560;line-height:1.4;margin:15px 0 0;color:var(--vr-muted);animation:vr-axis-subtitle .78s .26s cubic-bezier(.16,1,.3,1) both}
+#vr-root .vr-axis-heading p span{margin:0 6px;color:var(--vr-accent)}
+@keyframes vr-axis-title{0%{opacity:0;transform:translateY(23px) scale(.975);filter:blur(6px);clip-path:inset(0 0 100% 0)}55%{opacity:1;filter:blur(0);clip-path:inset(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:none;clip-path:inset(0)}}
+@keyframes vr-axis-subtitle{from{opacity:0;transform:translateY(10px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:none}}
+@keyframes vr-atmosphere{from{opacity:0;scale:.7}45%{opacity:1}to{opacity:.65;scale:1}}
+#vr-root .vr-axis-shell{min-width:0;display:flex;flex-direction:column;align-items:stretch}
+#vr-root .vr-axis-controls{order:2;min-height:44px;display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;margin:0 0 18px;padding:0 8px;animation:vr-axis-note .55s 1.38s both}
+#vr-root .vr-axis-controls p{font-size:12px;line-height:1.5;text-align:center;color:var(--vr-muted);margin:0}
+#vr-root .vr-axis-reset{flex:0 0 auto;border:1px solid color-mix(in srgb,var(--vr-accent) 34%,var(--vr-border));border-radius:10px;background:color-mix(in srgb,var(--vr-accent) 8%,var(--vr-paper));color:var(--vr-ink);font-size:12px;font-weight:650;padding:9px 13px;cursor:pointer;transition:background .2s,border-color .2s}
 #vr-root .vr-axis-reset[hidden]{display:none}
-#vr-root .vr-axis-reset:hover{border-color:var(--vr-accent)}
-#vr-root .vr-axis-scroll{overflow-x:auto;overflow-y:hidden;position:relative;scrollbar-width:thin;scrollbar-color:var(--vr-border) transparent;padding:0 5px 13px;overscroll-behavior-inline:contain}
-#vr-root .vr-axis{--vr-axis-y:106px;position:relative;display:flex;gap:0;align-items:stretch;width:max-content;min-width:100%;padding:0;margin:0;min-height:234px;isolation:isolate}
-#vr-root .vr-axis:before{content:"";position:absolute;left:12px;right:12px;top:var(--vr-axis-y);width:auto;height:2px;transform-origin:left center;background:var(--vr-track);opacity:.85;z-index:0;animation:vr-axis-draw .95s .25s cubic-bezier(.22,1,.36,1) both;pointer-events:none}
-#vr-root .vr-axis:after{display:none}
+#vr-root .vr-axis-reset:hover{border-color:var(--vr-accent);background:color-mix(in srgb,var(--vr-accent) 14%,var(--vr-paper))}
+@keyframes vr-axis-note{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+#vr-root .vr-axis-scroll{order:1;overflow-x:auto;overflow-y:hidden;position:relative;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--vr-accent) 35%,var(--vr-border)) transparent;padding:0 9px 11px;overscroll-behavior-inline:contain}
+#vr-root .vr-axis{--vr-axis-y:116px;position:relative;display:flex;gap:0;align-items:stretch;width:max-content;min-width:100%;padding:0;margin:0;min-height:233px;isolation:isolate}
+#vr-root .vr-axis:before{content:"";position:absolute;left:15px;right:15px;top:var(--vr-axis-y);width:auto;height:2px;border-radius:10px;transform-origin:left center;background:linear-gradient(90deg,color-mix(in srgb,var(--vr-track) 68%,transparent),var(--vr-track) 14%,var(--vr-track) 86%,color-mix(in srgb,var(--vr-track) 68%,transparent));opacity:.92;z-index:0;animation:vr-axis-draw 1.26s .38s cubic-bezier(.28,.02,.2,1) both;pointer-events:none}
+#vr-root .vr-axis:after{display:block;content:"";position:absolute;top:calc(var(--vr-axis-y) - 1px);left:15px;right:auto;width:54px;height:4px;border-radius:50%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--vr-accent) 70%,white),transparent);box-shadow:0 0 17px color-mix(in srgb,var(--vr-accent) 55%,transparent);pointer-events:none;z-index:1;animation:vr-axis-comet 1.26s .38s cubic-bezier(.28,.02,.2,1) both}
 @keyframes vr-axis-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-#vr-root .vr-axis-segment{position:relative;flex:1 0 var(--vr-compact);width:var(--vr-compact);min-width:var(--vr-compact);height:234px;transition:flex-basis .48s cubic-bezier(.22,1,.36,1),width .48s cubic-bezier(.22,1,.36,1),min-width .48s cubic-bezier(.22,1,.36,1),flex-grow .48s cubic-bezier(.22,1,.36,1);isolation:isolate}
+@keyframes vr-axis-comet{0%{left:15px;opacity:0}12%{opacity:.9}78%{opacity:.85}100%{left:calc(100% - 68px);opacity:0}}
+#vr-root .vr-axis-segment{position:relative;flex:1 0 var(--vr-compact);width:var(--vr-compact);min-width:var(--vr-compact);height:233px;isolation:isolate;transition:flex-basis .78s cubic-bezier(.19,1,.22,1),width .78s cubic-bezier(.19,1,.22,1),min-width .78s cubic-bezier(.19,1,.22,1),flex-grow .78s cubic-bezier(.19,1,.22,1)}
+#vr-root .vr-axis-segment:before{content:"";position:absolute;inset:11px 4px 19px;z-index:-1;border-radius:25px;opacity:0;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--vr-accent) 13%,transparent),transparent 70%);scale:.82;transition:opacity .56s,scale .78s cubic-bezier(.19,1,.22,1);pointer-events:none}
+#vr-root .vr-axis-segment:after{content:"";position:absolute;top:var(--vr-axis-y);height:2px;left:0;right:0;background:linear-gradient(90deg,transparent,var(--vr-accent),transparent);box-shadow:0 0 13px color-mix(in srgb,var(--vr-accent) 30%,transparent);opacity:0;transform:scaleX(.2);transition:opacity .35s,transform .78s cubic-bezier(.19,1,.22,1);pointer-events:none;z-index:0}
 #vr-root .vr-axis-segment.is-expanded{flex-grow:3.4;flex-basis:var(--vr-open);width:var(--vr-open);min-width:var(--vr-open)}
-#vr-root .vr-axis-month{position:absolute;top:19px;left:50%;translate:-50% 0;white-space:nowrap;border:0;background:transparent;padding:10px 7px;color:var(--vr-muted);font-weight:700;font-size:clamp(12px,1.55vw,16px);cursor:pointer;transition:color .25s;z-index:3;animation:vr-axis-title .5s .22s both}
-#vr-root .vr-axis-month:hover,#vr-root .vr-axis-segment.is-expanded .vr-axis-month{color:var(--vr-ink)}
-/* Uma marca discreta delimita cada mês, sem substituir os marcos coloridos. */
-#vr-root .vr-axis-boundary{position:absolute;top:calc(var(--vr-axis-y) - 8px);left:0;width:1px;height:16px;background:var(--vr-track);opacity:.76;z-index:1}
+#vr-root .vr-axis-segment.is-expanded:before{opacity:1;scale:1}
+#vr-root .vr-axis-segment.is-expanded:after{opacity:.85;transform:scaleX(1)}
+#vr-root .vr-axis-month{position:absolute;top:28px;left:50%;translate:-50% 0;white-space:nowrap;border:0;background:transparent;padding:11px 10px;color:var(--vr-muted);font-weight:680;font-size:clamp(13px,1.55vw,17px);cursor:pointer;transition:color .3s,scale .65s cubic-bezier(.19,1,.22,1),top .65s cubic-bezier(.19,1,.22,1);z-index:3;animation:vr-axis-month-in .54s calc(.49s + var(--vr-month-i,0)*.16s) cubic-bezier(.16,1,.3,1) both}
+@keyframes vr-axis-month-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+#vr-root .vr-axis-month:hover{color:var(--vr-ink)}
+#vr-root .vr-axis-segment.is-expanded .vr-axis-month{color:var(--vr-ink);scale:1.16;top:21px}
+#vr-root .vr-axis-boundary{position:absolute;top:calc(var(--vr-axis-y) - 9px);left:0;width:1px;height:18px;background:var(--vr-track);opacity:.7;z-index:1;animation:vr-axis-note .4s calc(.52s + var(--vr-month-i,0)*.17s) both}
 #vr-root .vr-axis-segment:first-child .vr-axis-boundary{display:none}
 #vr-root .vr-axis-anchors,#vr-root .vr-axis-points{position:absolute;inset:0 14px 0;display:flex;align-items:stretch;justify-content:space-evenly;pointer-events:none}
-#vr-root .vr-axis-anchors{opacity:1;visibility:visible;transition:opacity .18s,visibility 0s;z-index:2}
-#vr-root .vr-axis-points{opacity:0;visibility:hidden;transition:opacity .16s,visibility 0s .16s;z-index:3}
-#vr-root .vr-axis-segment.is-expanded .vr-axis-anchors{opacity:0;visibility:hidden;transition:opacity .16s,visibility 0s .16s}
-#vr-root .vr-axis-segment.is-expanded .vr-axis-points{opacity:1;visibility:visible;transition:opacity .30s .22s,visibility 0s .22s}
-#vr-root .vr-axis-anchor,#vr-root .vr-axis-event{position:relative;flex:1 1 0;max-width:86px;min-width:0;border:0;background:none;padding:0;margin:0;cursor:pointer;color:var(--vr-color,var(--vr-track));pointer-events:auto;transition:opacity .2s}
-#vr-root .vr-axis-anchor{max-width:62px;min-width:40px;align-self:start;height:85px;top:calc(var(--vr-axis-y) - 42px);animation:vr-axis-anchor-intro .48s calc(.46s + var(--vr-i,0)*.045s) cubic-bezier(.22,1,.36,1) both}
-@keyframes vr-axis-anchor-intro{from{opacity:0;transform:scale(.58)}to{opacity:1;transform:scale(1)}}
-#vr-root .vr-axis-anchor>span,#vr-root .vr-axis-dot{position:absolute;left:50%;top:50%;translate:-50% -50%;display:block;width:21px;height:21px;background:var(--vr-paper);border:2px solid currentColor;border-radius:50%;box-shadow:0 0 0 3px color-mix(in srgb,var(--vr-color,var(--vr-track)) 16%,transparent);transition:scale .2s,background .2s,box-shadow .2s}
-#vr-root .vr-axis-anchor[data-major="true"]>span{width:28px;height:28px;border-width:3px;background:color-mix(in srgb,var(--vr-color) 13%,var(--vr-paper))}
+#vr-root .vr-axis-anchors{opacity:1;visibility:visible;scale:1;transition:opacity .35s .12s,scale .55s cubic-bezier(.19,1,.22,1),visibility 0s;z-index:2}
+#vr-root .vr-axis-points{opacity:0;visibility:hidden;transition:opacity .17s,visibility 0s .17s;z-index:3}
+#vr-root .vr-axis-segment.is-expanded .vr-axis-anchors{opacity:0;visibility:hidden;scale:.83;transition:opacity .20s,scale .28s cubic-bezier(.19,1,.22,1),visibility 0s .2s}
+#vr-root .vr-axis-segment.is-expanded .vr-axis-points{opacity:1;visibility:visible;transition:opacity .35s .21s,visibility 0s .21s}
+#vr-root .vr-axis.has-expanded .vr-axis-segment:not(.is-expanded) .vr-axis-anchors{opacity:.46}
+#vr-root .vr-axis.has-expanded .vr-axis-segment:not(.is-expanded):hover .vr-axis-anchors,#vr-root .vr-axis.has-expanded .vr-axis-segment:not(.is-expanded):focus-within .vr-axis-anchors{opacity:1}
+#vr-root .vr-axis-anchor,#vr-root .vr-axis-event{position:relative;flex:1 1 0;max-width:89px;min-width:0;border:0;background:none;padding:0;margin:0;cursor:pointer;color:var(--vr-color,var(--vr-track));pointer-events:auto}
+#vr-root .vr-axis-anchor{max-width:67px;min-width:41px;align-self:start;height:84px;top:calc(var(--vr-axis-y) - 42px);animation:vr-axis-anchor-intro .75s calc(.57s + var(--vr-month-i,0)*.20s + var(--vr-i,0)*.065s) cubic-bezier(.24,.83,.24,1.06) both}
+@keyframes vr-axis-anchor-intro{0%{opacity:0;transform:scale(.2)}55%{opacity:1;transform:scale(1.11)}100%{opacity:1;transform:scale(1)}}
+#vr-root .vr-axis-anchor>span,#vr-root .vr-axis-dot{position:absolute;left:50%;top:50%;translate:-50% -50%;display:block;width:24px;height:24px;background:color-mix(in srgb,var(--vr-color,var(--vr-track)) 8%,var(--vr-paper));border:2px solid currentColor;border-radius:50%;box-shadow:0 0 0 4px color-mix(in srgb,var(--vr-color,var(--vr-track)) 9%,transparent),0 0 18px color-mix(in srgb,var(--vr-color,var(--vr-track)) 17%,transparent);transition:scale .32s cubic-bezier(.19,1,.22,1),background .25s,box-shadow .32s}
+#vr-root .vr-axis-anchor[data-major="true"]>span{width:31px;height:31px;border-width:2.5px;background:color-mix(in srgb,var(--vr-color) 17%,var(--vr-paper));box-shadow:0 0 0 5px color-mix(in srgb,var(--vr-color) 12%,transparent),0 0 22px color-mix(in srgb,var(--vr-color) 22%,transparent)}
 #vr-root .vr-axis-anchor.vr-axis-empty>span{border-color:var(--vr-track);box-shadow:none;width:17px;height:17px}
-#vr-root .vr-axis-anchor:hover>span,#vr-root .vr-axis-event:hover .vr-axis-dot{scale:1.16;background:color-mix(in srgb,var(--vr-color,var(--vr-track)) 25%,var(--vr-paper))}
-#vr-root .vr-axis-event{align-self:start;top:calc(var(--vr-axis-y) - 27px);height:117px;max-width:95px}
-#vr-root .vr-axis-event .vr-axis-dot{top:27px;width:12px;height:12px;border-width:2px;background:var(--vr-color);box-shadow:0 0 0 3px color-mix(in srgb,var(--vr-color) 17%,transparent)}
-#vr-root .vr-axis-event[data-major="true"] .vr-axis-dot{width:17px;height:17px}
-#vr-root .vr-axis-event.is-selected .vr-axis-dot{scale:1.35;box-shadow:0 0 0 5px color-mix(in srgb,var(--vr-color) 23%,transparent)}
-#vr-root .vr-axis-event-label{position:absolute;top:47px;left:0;right:0;display:flex;flex-direction:column;gap:3px;align-items:center;text-align:center;line-height:1.08;white-space:nowrap}
+#vr-root .vr-axis-anchor:hover>span,#vr-root .vr-axis-anchor:focus-visible>span{scale:1.25;background:color-mix(in srgb,var(--vr-color,var(--vr-track)) 27%,var(--vr-paper));box-shadow:0 0 0 7px color-mix(in srgb,var(--vr-color,var(--vr-track)) 16%,transparent),0 0 28px color-mix(in srgb,var(--vr-color,var(--vr-track)) 35%,transparent)}
+#vr-root .vr-axis-event{align-self:start;top:calc(var(--vr-axis-y) - 28px);height:114px;max-width:100px;opacity:0;transform:translateY(4px) scale(.57);transition:opacity .19s,transform .27s cubic-bezier(.19,1,.22,1)}
+#vr-root .vr-axis-segment.is-expanded .vr-axis-event{opacity:1;transform:translateY(0) scale(1);transition:opacity .48s calc(.22s + var(--vr-i,0)*.037s),transform .65s calc(.22s + var(--vr-i,0)*.037s) cubic-bezier(.19,1,.22,1)}
+#vr-root .vr-axis-event .vr-axis-dot{top:28px;width:13px;height:13px;border-width:2px;background:var(--vr-color);box-shadow:0 0 0 4px color-mix(in srgb,var(--vr-color) 15%,transparent),0 0 13px color-mix(in srgb,var(--vr-color) 27%,transparent)}
+#vr-root .vr-axis-event[data-major="true"] .vr-axis-dot{width:19px;height:19px;border-color:color-mix(in srgb,var(--vr-color) 70%,white)}
+#vr-root .vr-axis-event:hover .vr-axis-dot{scale:1.22}
+#vr-root .vr-axis-event.is-selected .vr-axis-dot{scale:1.28;box-shadow:0 0 0 7px color-mix(in srgb,var(--vr-color) 22%,transparent),0 0 25px color-mix(in srgb,var(--vr-color) 44%,transparent)}
+#vr-root .vr-axis-event-label{position:absolute;top:50px;left:0;right:0;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;line-height:1.13;white-space:nowrap;pointer-events:none}
 #vr-root .vr-axis-event-label time{color:var(--vr-ink);font-size:11px;font-weight:750}
 #vr-root .vr-axis-event-label small{max-width:100%;overflow:hidden;text-overflow:ellipsis;color:var(--vr-muted);font-size:10px;font-weight:600}
 #vr-root .vr-axis-event.is-selected .vr-axis-event-label small{color:var(--vr-ink)}
 #vr-root .vr-axis-anchor:focus-visible,#vr-root .vr-axis-event:focus-visible{outline:2px solid currentColor;outline-offset:1px;border-radius:12px}
-#vr-root .vr-axis-detail{max-width:780px;margin:0 auto;min-width:0}
+#vr-root .vr-axis-detail{order:3;width:100%;max-width:790px;margin:0 auto;min-width:0}
 #vr-root .vr-axis-detail:empty{display:none}
-#vr-root .vr-axis-detail .vr-card{min-height:0;box-shadow:none}
+#vr-root .vr-axis-detail .vr-card{min-height:0;box-shadow:0 13px 50px rgba(10,8,28,.09);animation:vr-axis-card-in .65s cubic-bezier(.16,1,.3,1) both}
+@keyframes vr-axis-card-in{from{opacity:0;transform:translateY(13px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 #vr-root .vr-axis-loading{text-align:center;color:var(--vr-muted);font-size:13px;line-height:1.5;margin:34px 0}
 @media(max-width:620px){
- #vr-root .vr-axis-heading{margin:24px 0 28px}
- #vr-root .vr-axis-controls{min-height:48px}
+ #vr-root .vr-axis-heading{margin:26px 0 33px;padding:7px 0 12px}
+ #vr-root .vr-axis-heading h1{font-size:clamp(31px,8.1vw,46px)}
+ #vr-root .vr-axis-heading p{margin-top:10px}
+ #vr-root .vr-axis-controls{min-height:48px;gap:8px}
  #vr-root .vr-axis-controls p{font-size:11px}
- #vr-root .vr-axis{--vr-axis-y:94px;min-height:216px}
- #vr-root .vr-axis-segment{height:216px}
- #vr-root .vr-axis-month{top:12px}
- #vr-root .vr-axis-scroll{padding-bottom:10px}
+ #vr-root .vr-axis{--vr-axis-y:101px;min-height:200px}
+ #vr-root .vr-axis-segment{height:200px}
+ #vr-root .vr-axis-month{top:17px}
+ #vr-root .vr-axis-segment.is-expanded .vr-axis-month{top:12px}
+ #vr-root .vr-axis-scroll{padding:0 6px 10px}
 }
 @media(prefers-reduced-motion:reduce){
- #vr-root .vr-axis-heading h1,#vr-root .vr-axis-heading p,#vr-root .vr-axis:before,#vr-root .vr-axis-month,#vr-root .vr-axis-anchor{animation:none!important}
- #vr-root .vr-axis-segment,#vr-root .vr-axis-anchors,#vr-root .vr-axis-points,#vr-root .vr-axis-dot,#vr-root .vr-axis-anchor>span{transition:none!important}
+ #vr-root .vr-axis-heading:before,#vr-root .vr-axis-heading h1,#vr-root .vr-axis-heading p,#vr-root .vr-axis:before,#vr-root .vr-axis-month,#vr-root .vr-axis-boundary,#vr-root .vr-axis-anchor,#vr-root .vr-axis-controls,#vr-root .vr-axis-detail .vr-card{animation:none!important}
+ #vr-root .vr-axis:after{display:none}
+ #vr-root .vr-axis-segment,#vr-root .vr-axis-segment:before,#vr-root .vr-axis-segment:after,#vr-root .vr-axis-month,#vr-root .vr-axis-anchors,#vr-root .vr-axis-points,#vr-root .vr-axis-event,#vr-root .vr-axis-dot,#vr-root .vr-axis-anchor>span{transition:none!important}
 }
+/* O tutorial precisa apontar para elementos já visíveis; não repete a entrada. */
+html.pm-tour-running #vr-root .vr-axis-heading:before,html.pm-tour-running #vr-root .vr-axis-heading h1,html.pm-tour-running #vr-root .vr-axis-heading p,html.pm-tour-running #vr-root .vr-axis:before,html.pm-tour-running #vr-root .vr-axis-month,html.pm-tour-running #vr-root .vr-axis-boundary,html.pm-tour-running #vr-root .vr-axis-anchor,html.pm-tour-running #vr-root .vr-axis-controls{animation:none!important}
+html.pm-tour-running #vr-root .vr-axis:after{display:none}
+
+
+/* A escolha de semestre participa da mesma linguagem de movimento. */
+#vr-root .vr-overview-heading{text-align:center;margin-bottom:34px}
+#vr-root .vr-overview-heading h1{animation:vr-axis-title .65s cubic-bezier(.16,1,.3,1) both}
+#vr-root .vr-overview-heading p{animation:vr-axis-subtitle .55s .13s cubic-bezier(.16,1,.3,1) both}
+#vr-root .vr-semester-card{isolation:isolate;overflow:hidden;background:linear-gradient(145deg,color-mix(in srgb,var(--vr-paper) 94%,var(--vr-accent)),var(--vr-paper) 55%);animation:vr-selector-card .73s .16s cubic-bezier(.16,1,.3,1) both;transition:border-color .3s,box-shadow .35s,scale .4s cubic-bezier(.16,1,.3,1)}
+#vr-root .vr-semester-card:nth-child(2){animation-delay:.25s}
+#vr-root .vr-semester-card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--vr-accent) 13%,transparent),transparent 65%);opacity:0;scale:.78;transition:opacity .4s,scale .55s cubic-bezier(.16,1,.3,1);pointer-events:none}
+#vr-root .vr-semester-card:hover,#vr-root .vr-semester-card:focus-visible{scale:1.018;border-color:color-mix(in srgb,var(--vr-accent) 58%,var(--vr-border));box-shadow:0 14px 34px rgba(15,13,36,.15)}
+#vr-root .vr-semester-card:hover:before,#vr-root .vr-semester-card:focus-visible:before{opacity:1;scale:1}
+#vr-root .vr-semester-arrow{transition:translate .35s cubic-bezier(.16,1,.3,1),color .25s}
+#vr-root .vr-semester-card:hover .vr-semester-arrow{translate:3px 0;color:var(--vr-accent)}
+@keyframes vr-selector-card{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ #vr-root .vr-overview-heading h1,#vr-root .vr-overview-heading p,#vr-root .vr-semester-card{animation:none!important}
+ #vr-root .vr-semester-card,#vr-root .vr-semester-card:before,#vr-root .vr-semester-arrow{transition:none!important;scale:1}
+}
+html.pm-tour-running #vr-root .vr-overview-heading h1,html.pm-tour-running #vr-root .vr-overview-heading p,html.pm-tour-running #vr-root .vr-semester-card{animation:none!important}
