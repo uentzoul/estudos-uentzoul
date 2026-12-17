@@ -174,7 +174,8 @@ function showOverview(){
 }
 async function selectReview(id){
  if(!visible||!canView(id))return;
- if((semester===id&&document.querySelector('#vr-root .vr-months'))||requestedPeriod===id)return;
+ if(semester===id&&document.querySelector('#vr-root .vr-months'))return;
+ if(requestedPeriod===id)return;
  hidePreview();cancelPrefetch();cancelAxisZoom();requestedPeriod=id;
  // Deixa a tela atual estável enquanto a requisição acontece; a troca é atômica.
  const pending=load(id);await pending;
