@@ -22,7 +22,7 @@ const steps=[
  {page:'ai',find:'.tz-shell .tz-composer',fallback:'.tz-shell .tz-form, .tz-shell .tz-chat',tourScene:'ai-chat',title:'Conheça a IA Tzoul',body:'A IA Tzoul é a assistente de estudos do PsicoTeca. Faça perguntas sobre as disciplinas, peça explicações, resumos, questões, roteiros ou ajuda para interpretar os conteúdos. Você também pode anexar PDFs, documentos e imagens à conversa.',tip:'É preciso estar conectado à conta para enviar mensagens. Confira as informações importantes nos materiais originais e com os professores.'},
  {page:'ai',find:'.tz-context summary',fallback:'.tz-shell .tz-form, .tz-shell .tz-chat',tourScene:'ai-filters',title:'Personalize sua resposta',body:'Antes de perguntar, abra “Filtrar matérias”. É possível selecionar uma disciplina ou material disponível, escolher entre Conversa e Documento e definir a profundidade Padrão ou Aprofundada. As conversas anteriores ficam no histórico.',tip:'A consulta integral a um documento depende de o arquivo estar acessível; caso contrário, a IA pode usar o conteúdo indexado no site.'},
  {page:'vacation',find:'#vr-root .vr-semester-grid',fallback:'#vr-root .vr-overview, #navVacationReview',tourScene:'vacation-months',title:'Revisão de Férias: escolha o semestre',body:'Todas as revisões disponíveis ficam reunidas aqui, inclusive para visitantes. Escolha o cartão do primeiro ou do segundo semestre para abrir a linha do tempo correspondente, sem trocar o semestre do site.',tip:'Novas revisões aparecerão nesta área conforme forem publicadas.'},
- {page:'vacation',find:'#vr-root .vr-material-button',fallback:'#vr-root .vr-materials, #vr-root .vr-month-detail',tourScene:'vacation-materials',title:'Explore os marcos e os materiais',body:'No primeiro e no segundo semestres, toque em um marco da linha do tempo para ver o que foi estudado, sua importância e conexões com outras matérias. Em Materiais relacionados, os botões levam aos arquivos originais disponíveis.',tip:'A linha do tempo é pública; os materiais acadêmicos restritos exigem o vínculo do e-mail da PUCRS.'},
+ {page:'vacation',find:'#vr-root .vr-material-button',fallback:'#vr-root .vr-materials, #vr-root .vr-month-detail',tourScene:'vacation-materials',title:'Explore os marcos e os materiais',body:'Toque em um mês ou ponto maior para ampliar a linha do tempo. Depois, toque nos pontos coloridos que aparecem para conhecer os conteúdos, sua importância, conexões e materiais.',tip:'A linha do tempo é pública; os materiais acadêmicos restritos exigem o vínculo do e-mail da PUCRS.'},
  {page:'home',find:'#semesterCurrent',title:'Escolha o semestre',body:'Use este seletor para alternar entre os períodos de Psicologia. Cada semestre tem sua própria organização, e os conteúdos aparecem conforme são cadastrados. O modo claro ou escuro também pode ser alterado no menu.',tip:'O tutorial terminou. Você poderá iniciá-lo novamente pelo botão Tutorial.'}
 ];
 
@@ -267,7 +267,7 @@ function prep(step){
     const firstMonth=window.PSICO_VACATION_REVIEW?.currentSemester?.()===1?3:8;
     const month=q('#vr-root [data-vr-month="'+firstMonth+'"]');
     if(month&&month.getAttribute('aria-expanded')!=='true')month.click();
-    const firstEvent=q('#vr-panel-'+firstMonth+' .vr-event');
+    const firstEvent=q('#vr-panel-'+firstMonth+' [data-vr-event]');
     if(firstEvent&&firstEvent.getAttribute('aria-expanded')!=='true')firstEvent.click();
    }
   });
