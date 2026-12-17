@@ -166,7 +166,7 @@ test('Linha do tempo colorida mantém todos os semestres e publicação programa
  const pairs={tcc:'#3963c7',familia:'#b46e3d',meta:'#8463b1',grupos:'#2a967d',social:'#ac597f',avaliacao:'#27869e'};
  for(const [subject,color] of Object.entries(pairs))
   assert.ok(review.includes(subject+':[')&&review.includes(color),subject);
- assert.match(review,/const canView=\(sem=semester\)=>!contestMode\(\)&&\(sem===1\|\|sem===2\)/);
+ assert.match(review,/const canView=\(sem=semester\)=>!contestMode\(\)&&REVIEWS\.some/);
  assert.doesNotMatch(review,/2026-11-27|SECOND_SEMESTER_RELEASE|Revisão de Férias — em breve/);
  assert.match(review,/data-major/);
  assert.match(review,/--vr-color/);
@@ -334,11 +334,11 @@ test('Tutorial de férias cobre os dois semestres e não muda à força para o p
  const tour=read('spotlight-tour.js');
  const loader=read('site-version.js');
  const vacation=read('revisao-ferias.js');
- assert.match(tour,/Revisão de Férias: os dois semestres/);
- assert.match(tour,/Março a Junho/);
- assert.match(tour,/Agosto a Novembro/);
- assert.match(tour,/O primeiro mês já começa aberto/);
- assert.match(tour,/A revisão do 1º e do 2º semestres está liberada/);
+ assert.match(tour,/Revisão de Férias: escolha o semestre/);
+ assert.match(tour,/vr-semester-grid/);
+ assert.match(tour,/sem trocar o semestre do site/);
+ assert.match(tour,/overview\?api\.show\(\):api\.show\(period\)/);
+ assert.match(tour,/Escolha o cartão do 1º ou do 2º semestre/);
  assert.doesNotMatch(tour,/27\/11|segundo ainda está em preparação|temporaryVacationSemester/);
  assert.match(tour,/currentSemester\?\.\(\)===1\?3:8/);
  assert.match(loader,/spotlight-tour\.js\?v=20261208-stable-heading/);
@@ -348,7 +348,7 @@ test('Tutorial de férias cobre os dois semestres e não muda à força para o p
 test('Tutorial móvel usa uma rolagem suave por etapa sem reposicionamento tardio',()=>{
  const tour=read('spotlight-tour.js');
  assert.match(tour,/mobilePositionAttempts>0/);
- assert.match(tour,/runSteps\[index\]\?\.page==='vacation'&&\!q\('#main #vr-root \.vr-months'\)/);
+ assert.match(tour,/runSteps\[index\]\.tourScene==='vacation-months'\?'#main #vr-root \.vr-semester-grid':'#main #vr-root \.vr-months'/);
  assert.match(tour,/mobilePositionAttempts=1/);
  assert.match(tour,/window\.scrollTo\(\{top:next,behavior:'instant'\}\)/);
  assert.match(tour,/dataset\.pmTourPreparing='true'/);
@@ -475,10 +475,10 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  assert.equal(ctx.lastScroll.behavior,'instant','sem animação que faz a tela oscilar');
  position({});
  assert.equal(ctx.scrollCalls,1,'nenhuma correção tardia ao atualizar o destaque');
- assert.match(vacation,/tourCache\?\.semester===selectedSemester/);
+ assert.match(vacation,/tourCache\?\.semester===id/);
  assert.match(vacation,/Date\.now\(\)-tourCache\.savedAt<120000/);
- assert.match(vacation,/if\(snapshot\)\{updateNavStatus\(\);return;\}/);
- assert.match(vacation,/classList\.contains\('pm-tour-running'\)\?'':'<div class="vr-private"/);
+ assert.match(vacation,/if\(snapshot\)\{events=snapshot\.events\.slice\(\)/);
+ assert.match(vacation,/if\(loading\)\{root\.innerHTML=backHTML\(\)\+/);
 });
 
 
@@ -671,7 +671,7 @@ test('Revisão de Férias: clique delegado, botão destravado e sem fade global'
  assert.match(review,/removeAttribute\('aria-disabled'\)/);
  assert.match(review,/removeAttribute\('inert'\)/);
  assert.match(review,/event\.target\?\.closest\?\.\('#navVacationReview'\)/);
- assert.match(review,/if\(visible&&semester===selectedSemester&&document\.getElementById\('vr-root'\)\)/);
+ assert.match(review,/if\(semester===id&&document\.querySelector\('#vr-root \.vr-months'\)\)return/);
  assert.doesNotMatch(read('revisao-ferias.css'),/animation:vr-page-enter\s*\.\d/);
 });
 
@@ -1657,18 +1657,32 @@ test('Configurações e Ajuda são acessíveis em todos os semestres; painel adm
  assert.match(html,/window\.PSICO_SETTINGS_HELP\?\.syncAdmin/);
 });
 
-test('Revisão de Férias não reaproveita conteúdos no terceiro semestre ou em Concursos',()=>{
- const section=review.slice(review.indexOf('const contestMode='),review.indexOf('function colorFor('));
- let activeSem='2026/1',contest=false;
- const ctx={window:{uentzoulCurrentRoute:()=>({semester:activeSem})},document:{documentElement:{classList:{contains:()=>contest}},getElementById:()=>null,querySelector:()=>null},semester:1};
- vm.runInNewContext(section+';this.api={currSemester,canView}',ctx);
- for(const [key,n] of [['2026/1',1],['2026/2',2],['2027/1',3],['unknown',0]]){
-  activeSem=key;assert.equal(ctx.api.currSemester(),n);assert.equal(ctx.api.canView(n),n===1||n===2);
- }
- contest=true;activeSem='2026/1';assert.equal(ctx.api.currSemester(),0);assert.equal(ctx.api.canView(1),false);
- assert.match(review,/if\(!visible\|\|!canView\(\)\|\|currSemester\(\)!==semester\)return/);
- assert.match(review,/if\(contestMode\(\)\)\{deactivate\(\);return;\}/);
- assert.match(review,/Ainda não há conteúdos de revisão para este semestre/);
+test('Revisão de Férias permite consultar ambos os períodos sem mudar o semestre acadêmico',async()=>{
+ let root=null,active='2027/1',contest=false;
+ const requests=[],routes=[];
+ const main={classList:{toggle(){}},appendChild(node){root=node;node.parentNode=this;}};
+ const doc={readyState:'loading',documentElement:{classList:{contains:k=>contest&&k==='pm-concurso-mode'}},
+  getElementById:id=>id==='vr-root'?root:null,querySelector(sel){
+   if(sel==='.app > .main')return main;
+   if(sel==='#vr-root .vr-overview')return root?.innerHTML.includes('vr-overview')?{}:null;
+   if(sel==='#vr-root .vr-months')return root?.innerHTML.includes('vr-months')?{}:null;
+   return null;
+  },createElement(){return {innerHTML:'',setAttribute(){},addEventListener(){},remove(){root=null;}};},addEventListener(){}};
+ const client={from(table){let period;const q={select(){return q;},eq(k,v){period=v;return q;},order(){
+  return table.includes('review_events')?new Promise(resolve=>requests.push({period,resolve})):Promise.resolve({data:[]});
+ }};return q;}};
+ const window={uentzoulAIAuth:{client:()=>client},uentzoulCurrentRoute:()=>({semester:active}),dispatchEvent:e=>routes.push(e.detail),scrollTo(){}};
+ vm.runInNewContext(review,{window,document:doc,CustomEvent:function(n,o){this.detail=o.detail;}});
+ const api=window.PSICO_VACATION_REVIEW;
+ await api.show();assert.match(root.innerHTML,/2026\/1/);assert.match(root.innerHTML,/2026\/2/);
+ const one=api.show(1),two=api.show(2);assert.deepEqual(requests.map(r=>r.period),[1,2]);
+ requests[1].resolve({data:[]});await two;assert.match(root.innerHTML,/Agosto/);assert.doesNotMatch(root.innerHTML,/>Março</);
+ requests[0].resolve({data:[]});await one;assert.match(root.innerHTML,/Agosto/);
+ await api.show();assert.match(root.innerHTML,/vr-semester-grid/);
+ const first=api.show(1);requests[2].resolve({data:[]});await first;
+ assert.match(root.innerHTML,/Março/);assert.doesNotMatch(root.innerHTML,/>Agosto</);
+ assert.equal(active,'2027/1');assert.equal(routes[0].semester,'2027/1');
+ contest=true;await api.show();assert.equal(root,null);
  assert.match(read('revisao-ferias.css'),/html\.pm-concurso-mode #navVacationReview/);
 });
 
