@@ -159,6 +159,12 @@ def run_case(browser,device,settings,semester):
                 if page.locator("#vr-root .vr-axis-segment.is-expanded").count():
                     issues.append("A visão geral abriu com mês expandido")
                 if device=="desktop_chromium":
+                    scale=page.evaluate("""() => {const r=document.querySelector("#vr-root"),m=r.closest(".main"),s=getComputedStyle(m);return {root:r.clientWidth,available:m.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight),axis:r.querySelector(".vr-axis-scroll").clientWidth}}""")
+                    if scale["root"] < scale["available"]-12 or scale["axis"] < scale["root"]-12:
+                        issues.append("Linha do tempo não ocupa a área útil do monitor: "+str(scale))
+                    if not page.locator("#vr-root .vr-axis-anchor-caption strong").first.inner_text().strip():
+                        issues.append("Marco inicial não mostra seu conteúdo")
+                    page.screenshot(path=str(OUT/(prefix+"_revisao_visao_geral.png")),full_page=False,timeout=20000)
                     months.first.hover(timeout=8000)
                     page.locator("#vrAxisTooltip .vr-tt-month-list li").first.wait_for(state="visible",timeout=5000)
                     page.screenshot(path=str(OUT/(prefix+"_revisao_previa_mes.png")),full_page=False,timeout=20000)
@@ -240,7 +246,7 @@ def run_case(browser,device,settings,semester):
 
 with sync_playwright() as p:
     profiles=[
-      ("desktop_chromium",p.chromium,dict(viewport={"width":1440,"height":900},device_scale_factor=1)),
+      ("desktop_chromium",p.chromium,dict(viewport={"width":1920,"height":1080},device_scale_factor=1)),
       ("android_chromium",p.chromium,dict(viewport={"width":393,"height":852},is_mobile=True,has_touch=True,device_scale_factor=2)),
       ("iphone_webkit",p.webkit,dict(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,device_scale_factor=2,user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"))
     ]

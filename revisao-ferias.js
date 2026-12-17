@@ -159,7 +159,7 @@ function axisHelpText(){
 }
 function anchorHTML(e,month,i){
  const label=dateLabel(e)+' · '+e.title;
- return '<button type="button" class="vr-axis-anchor" data-vr-expand="'+month+'" data-vr-preview-event="'+esc(e.id)+'" data-major="'+(e.intensity==='major')+'" style="--vr-color:'+esc(colorFor(e.subject))+';--vr-i:'+i+'" aria-label="'+esc('Expandir '+MONTH_NAME[month]+': '+label)+'"><span class="vr-axis-anchor-dot" aria-hidden="true"></span><time class="vr-axis-anchor-date" datetime="'+esc(String(e.event_date).slice(0,10))+'">'+dateLabel(e)+'</time></button>';
+ return '<button type="button" class="vr-axis-anchor" data-vr-expand="'+month+'" data-vr-preview-event="'+esc(e.id)+'" data-major="'+(e.intensity==='major')+'" style="--vr-color:'+esc(colorFor(e.subject))+';--vr-i:'+i+'" aria-label="'+esc('Expandir '+MONTH_NAME[month]+': '+label)+'"><span class="vr-axis-anchor-dot" aria-hidden="true"></span><time class="vr-axis-anchor-date" datetime="'+esc(String(e.event_date).slice(0,10))+'">'+dateLabel(e)+'</time><span class="vr-axis-anchor-caption"><small>'+esc(SUBJECTS[e.subject]?.[2]||e.subject)+'</small><strong>'+esc(e.title)+'</strong></span></button>';
 }
 function pointHTML(e,i){
  const label=dateLabel(e)+' · '+(SUBJECTS[e.subject]?.[0]||e.subject)+' · '+e.title;
@@ -171,7 +171,7 @@ function monthsHTML(){
  '<div class="vr-axis-scroll" aria-label="Linha do tempo horizontal"><div class="vr-months vr-axis" aria-label="Linha do tempo do semestre">'+
  months.map((month,monthIndex)=>{
   const items=eventsInMonth(month),anchors=anchorsFor(items),on=openedMonth===month;
-  return '<section class="vr-axis-segment'+(on?' is-expanded':'')+'" id="vr-panel-'+month+'" style="--vr-month-i:'+monthIndex+';--vr-compact:'+Math.max(190,anchors.length*54+40)+'px;--vr-open:'+Math.max(385,items.length*145+44)+'px">'+
+  return '<section class="vr-axis-segment'+(on?' is-expanded':'')+'" id="vr-panel-'+month+'" style="--vr-month-i:'+monthIndex+';--vr-compact:'+Math.max(190,anchors.length*54+40)+'px;--vr-count:'+Math.max(1,anchors.length)+';--vr-open:'+Math.max(385,items.length*145+44)+'px">'+
     '<button type="button" class="vr-axis-month" data-vr-month="'+month+'" aria-expanded="'+on+'" aria-controls="vr-points-'+month+'"><strong>'+MONTH_NAME[month]+'</strong><small>'+items.length+' '+plural(items.length,'conteúdo','conteúdos')+'</small></button>'+
     '<div class="vr-axis-boundary" aria-hidden="true"></div>'+
     '<div class="vr-axis-anchors"'+(on?' inert aria-hidden="true"':' aria-hidden="false"')+'>'+ (anchors.length?anchors.map((e,i)=>anchorHTML(e,month,i)).join(''):'<button type="button" class="vr-axis-anchor vr-axis-empty" data-vr-expand="'+month+'" aria-label="Expandir '+MONTH_NAME[month]+'"><span class="vr-axis-anchor-dot" aria-hidden="true"></span></button>')+'</div>'+

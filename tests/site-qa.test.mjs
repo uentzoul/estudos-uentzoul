@@ -448,9 +448,9 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  assert.ok(html.includes(currentCSS),'HTML deve usar a mesma versão dos estilos');
  assert.ok(loader.includes(currentScript),'Carregador não pode depender de uma versão antiga');
  assert.ok(loader.includes(currentCSS),'Estilos do carregador devem ser iguais aos do HTML');
- assert.ok(loader.includes('revisao-ferias.js?v=20261217-timeline-exploracao-v3'));
-  assert.ok(html.includes('id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261217-timeline-exploracao-v3" defer'));
-  assert.ok(html.includes('id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261217-timeline-exploracao-v3"'));
+ assert.ok(loader.includes('revisao-ferias.js?v=20261217-timeline-fullscreen-v4'));
+  assert.ok(html.includes('id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261217-timeline-fullscreen-v4" defer'));
+  assert.ok(html.includes('id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261217-timeline-fullscreen-v4"'));
  assert.match(tour,/dataset\.pmTourPreparing='true'/);
  assert.match(tour,/dataset\.pmTourPreparing='false'/);
  assert.match(tour,/delete document\.documentElement\.dataset\.pmTourPreparing/);
@@ -1710,6 +1710,9 @@ test('Revisão de Férias desenha o eixo e expande meses sem reconstruir os cart
  assert.match(review,/function previewContent\(target\)/);
  assert.match(review,/data-vr-preview-event/);
  assert.match(review,/vr-axis-event-summary/);
+ assert.match(review,/vr-axis-anchor-caption/);
+ assert.match(sheet,/#vr-root:has\(\.vr-axis-view\)\{max-width:none;container-type:inline-size\}/);
+ assert.match(sheet,/86cqw/);
  assert.match(review,/root\.addEventListener\('pointerover',previewEnter\)/);
  assert.match(sheet,/\.vr-axis-tooltip\.is-visible/);
  assert.match(sheet,/\.vr-axis\{--vr-axis-y:148px;min-height:clamp\(344px,46vh,480px\)/);
