@@ -553,3 +553,23 @@ html[data-theme="dark"] .vr-axis-tooltip{--tt-paper:#25273e;--tt-ink:#f3f3fb;--t
 #vr-root .vr-overview-error{margin:14px auto 0;text-align:center;color:var(--vr-muted);font-size:13px}
 #vr-root .vr-axis-anchor-caption strong{hyphens:auto;overflow-wrap:break-word}
 @media(prefers-reduced-motion:reduce){#vr-root .vr-overview-heading h1,#vr-root .vr-overview-heading p,#vr-root .vr-semester-card{animation:none!important}}
+
+/* Painel de leitura: conteúdo essencial antes dos materiais de aprofundamento. */
+#vr-root .vr-axis-detail .vr-card-block{padding-top:clamp(18px,2.4vw,26px)}
+#vr-root .vr-axis-detail .vr-card-block>strong,
+#vr-root .vr-axis-detail .vr-materials>strong{font-size:11px;letter-spacing:.09em}
+#vr-root .vr-axis-detail .vr-card-block>p,
+#vr-root .vr-axis-detail .vr-card-connection>p{font-size:15px;line-height:1.75}
+#vr-root .vr-axis-detail .vr-card-connection>strong{font-size:11px}
+#vr-root .vr-recap-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+#vr-root .vr-recap-list li{position:relative;padding:13px 0 13px 20px;font-size:15px;line-height:1.7;color:var(--vr-ink);border-bottom:1px solid var(--vr-border);overflow-wrap:anywhere}
+#vr-root .vr-recap-list li:first-child{padding-top:4px}
+#vr-root .vr-recap-list li:last-child{border-bottom:0;padding-bottom:1px}
+#vr-root .vr-recap-list li::before{content:"";position:absolute;left:2px;top:24px;width:6px;height:6px;border-radius:50%;background:var(--vr-selected)}
+#vr-root .vr-recap-list li:first-child::before{top:15px}
+#vr-root .vr-recap-list b{font-weight:760;color:var(--vr-ink)}
+#vr-root .vr-axis-detail .vr-materials{margin-top:28px}
+@media(max-width:760px){
+ #vr-root .vr-axis-detail .vr-card-block>p,#vr-root .vr-axis-detail .vr-card-connection>p,#vr-root .vr-recap-list li{font-size:14px;line-height:1.7}
+ #vr-root .vr-recap-list li{padding-left:17px}
+}

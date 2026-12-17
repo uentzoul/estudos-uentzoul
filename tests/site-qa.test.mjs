@@ -2831,3 +2831,23 @@ test('Extras integrado ao documento principal mantém sessão, jogos e isolament
  assert.doesNotThrow(()=>new vm.Script(js));
  assert.doesNotThrow(()=>new vm.Script(tracker));
 });
+
+test('Revisão de Férias tem conceitos essenciais nos 45 marcos e preserva os anexos',()=>{
+ const start=review.indexOf('const REVIEW_POINTS=');
+ const end=review.indexOf('function render(){',start);
+ assert.ok(start>=0&&end>start);
+ const context={esc:s=>String(s??'').replace(/</g,'&lt;'),SUBJECTS:{},colorFor:()=> '#888',dateLabel:e=>e.event_date,emptyPreview:()=>'',materialButtons:()=>'<button>Arquivo original</button>'};
+ const api=vm.runInNewContext(review.slice(start,end)+';({REVIEW_POINTS,eventHTML})',context);
+ for(const [id,points] of Object.entries(api.REVIEW_POINTS)){
+  assert.match(id,/^s[12]-/);
+  assert.equal(points.length,4,id);
+  assert.ok(points.every(point=>point.length>45),id);
+  const card=api.eventHTML({id,subject:'epistemologia',title:'Tema',summary:'Resumo curto',importance:'Importância',event_date:'2026-03-10'});
+  assert.match(card,/CONCEITOS ESSENCIAIS/);
+  assert.equal((card.match(/<li>/g)||[]).length,4);
+  assert.match(card,/MATERIAIS RELACIONADOS[\s\S]*Arquivo original/);
+ }
+ assert.equal(Object.keys(api.REVIEW_POINTS).length,45);
+ assert.doesNotMatch(api.eventHTML({id:'futuro',subject:'epistemologia',title:'Tema novo'}),/CONCEITOS ESSENCIAIS/);
+ assert.doesNotMatch(review.slice(review.indexOf('function previewContent'),review.indexOf('function hidePreview')),/recapHTML|REVIEW_POINTS/);
+});
