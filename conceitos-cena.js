@@ -552,7 +552,7 @@ if(id===15&&(n===5||n===8)){base=floor('#483552')+frameArt(180,130,.81)+lamp(743
 if(id===10&&n===2)base=floor(pine)+windowArt(433,152)
 if(id===10&&n===11)front=''
 
-if(id===14&&n===8)front+=G(513,310,bookpile,.78)
+if(id===14&&n===8)base+=desk(646,357,1.15)+G(578,334,bookpile,.78)
 if(id===1&&n>=9&&n!==10)key='lake'
 if(id===6&&n===9)key='empty'
 if(id===0&&n===20)key='memory'
