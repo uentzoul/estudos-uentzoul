@@ -24,11 +24,11 @@ const iconPaths={
  sociocognitivas:'M20 15A8 8 0 1 0 4 15A8 8 0 1 0 20 15M28 15A8 8 0 1 0 12 15A8 8 0 1 0 28 15M16 24V28M12 28H20'
 };
 Object.assign(iconPaths,{meta:iconPaths.psiquismo,grupos:iconPaths.grupos2,direitos:iconPaths.etica});
-function icon(id){return '<svg viewBox="0 0 32 32" aria-hidden="true" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+(iconPaths[id]||iconPaths.psiquismo)+'"/></svg>'}
+function icon(id){return '<svg viewBox="0 0 32 32" aria-hidden="true" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".09" d="'+(iconPaths[id]||iconPaths.psiquismo)+'"/></svg>'}
 const dateFmt=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'numeric',month:'long',weekday:'long'});
 const timeFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
-const header=()=>'<div class="pt-welcome"><span>Hoje <b>·</b> <time>'+timeFmt.format(new Date())+'</time></span><strong>'+dateFmt.format(new Date()).replace(' 1 de ',' 1º de ')+'</strong></div>';
+const header=()=>'<div class="pt-welcome"><strong>'+dateFmt.format(new Date()).replace(' 1 de ',' 1º de ')+'</strong><time>'+timeFmt.format(new Date())+'</time></div>';
 // Uma só geometria para todos os períodos. A luz e o céu mudam sem trocar a árvore SVG.
 const defs=`<defs>
 <linearGradient id="p11sky" x2="0" y2="1"><stop stop-color="var(--zen)"/><stop offset=".86" stop-color="var(--air)"/></linearGradient>
@@ -40,7 +40,7 @@ const defs=`<defs>
 <g id="p11palm"><path d="M-3 0Q1-37-2-66Q4-46 2 0" fill="var(--bark)"/>
 <g fill="var(--leaf)"><path d="M0-64Q-25-83-34-55Q-20-69 0-64M0-64Q15-87 32-64Q16-72 0-64M0-65Q-12-91-25-82Q-10-81 0-65M0-65Q-21-64-18-40Q-12-56 0-65M0-64Q21-70 24-47Q17-58 0-64M0-64Q-6-85 9-94Q2-80 0-64"/></g>
 <path fill="var(--green)" d="M0-64Q14-84 24-79Q14-77 0-64M0-64Q6-59 6-41Q17-61 0-64M0-64Q-24-76-29-66Q-18-70 0-64"/></g>
-<g id="p11tree"><path d="M-2 0L-1-35L-17-56L0-40L11-62L3-31L3 0Z" fill="var(--bark)"/><path fill="var(--leaf)" d="M-15-29Q-35-29-33-44Q-44-58-25-64Q-20-78-7-76Q7-94 21-73Q40-72 34-52Q44-38 20-35Q15-23-15-29"/><path fill="var(--green)" d="M-32-50Q-41-62-23-64Q-20-79-6-76Q9-94 20-73Q37-73 35-61Q23-69 19-61Q9-70 0-56Q-16-65-19-53Z"/></g>
+
 </defs>`;
 function draw(){
  const stars=repeat(36,i=>'<circle cx="'+(i*131%890)+'" cy="'+(4+i*53%81)+'" r="'+(.55+i%4*.2)+'"/>');
@@ -48,14 +48,14 @@ function draw(){
  const wing='<path d="M0-5H192V120H0Z" fill="var(--shade)"/><path d="M0-5H192V0H0Z" fill="var(--lit)"/>'+bays+'<rect y="94" width="192" height="28" fill="url(#p11door)"/>'+repeat(7,i=>'<path d="M'+32*i+' 92v31" stroke="var(--stone)" stroke-width="4"/>');
  const holes=repeat(16,i=>{let a=(i-7.5)*.175;let x=520+65*Math.sin(a),y=10+16*(1-Math.cos(a));return '<path d="M'+x+' '+y+'v112" stroke="var(--shade)" stroke-width=".48" opacity=".52"/>'+repeat(14,j=>'<rect x="'+(x+4.1*Math.cos(a))+'" y="'+(y+4+j*7.4)+'" width="'+(2.65*Math.cos(a))+'" height="1.9" fill="var(--deep)" opacity=".83"/>')});
  const canopy=repeat(5,i=>'<path d="M'+(425+i*6)+' '+(121+i*5)+' Q520 '+(84+7*i)+' '+(615-i*6)+' '+(121+i*5)+'"/>');
- const trees=repeat(21,i=>'<use href="#p11tree" transform="translate('+((i*47+7)%900)+' 172) scale('+(0.23+(i*7%11)/20)+')"/>');
+
  return `<div class="pt-pano" role="img" aria-label="Ilustração do Prédio 11 da PUCRS com a luz de Porto Alegre"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${defs}
  <path fill="url(#p11sky)" d="M-1400 -400H2200V210H-1400Z"/>
  <g fill="white" opacity="var(--stars)">${stars}</g>
  <g class="pt-orb"><circle r="109" fill="url(#p11halo)"/><circle r="23" fill="var(--sunlight)"/><path d="M8-21A23 23 0 1 1-20 11Q9 15 8-21" fill="var(--zen)" opacity="var(--stars)"/></g>
  <g class="pt-vapor" opacity=".33" fill="var(--haze)"><path d="M-5 43Q20 39 75 37Q86 20 110 30Q130 12 159 33Q181 33 187 38L248 43Z M615 25L690 19Q709 6 728 17Q745 10 761 20L832 25Z M249 75L300 72Q313 66 336 70L374 76Z"/></g>
  <path d="M-600 142L8 107Q88 78 211 117T442 109T703 118T917 85L1410 104V190H-600Z" fill="var(--glass)" opacity=".8"/>
- <g opacity=".84">${trees}</g>
+
  <g transform="matrix(1 -.17 -.11 1 269 65)">${wing}</g><g transform="matrix(-1 -.17 .11 1 771 65)">${wing}</g>
  <path fill="var(--deep)" d="M443 50L460 32H580L597 50V178H443Z"/>
  <path fill="url(#p11tower)" d="M455 31Q520-13 585 31V142H455Z"/>${holes}
@@ -67,9 +67,11 @@ function draw(){
  <path d="M425 121Q520 84 615 121L589 144Q520 119 451 144Z" fill="var(--awning)"/>
  <g stroke="var(--red)" stroke-width="2.5" fill="none">${canopy}<path d="M425 121L450 143M615 121L590 143M520 103V131M468 108L482 135M572 108L558 135M442 115L459 139M598 115L581 139"/><path d="M425 121Q520 84 615 121" stroke-width="4"/></g>
  <path d="M-900 172H1600V212H-900Z" fill="var(--leaf)"/><path d="M429 172H607L677 184H360Z" fill="var(--stone)"/>
- <use href="#p11palm" transform="translate(338 173) scale(1.26)"/><use href="#p11palm" transform="translate(650 173) scale(.94)"/><use href="#p11palm" transform="translate(687 173) scale(1.25)"/>
- <use href="#p11tree" transform="translate(251 182) scale(1.2)"/><use href="#p11tree" transform="translate(791 184) scale(1.43)"/>
- ${repeat(32,i=>'<ellipse cx="'+(i<16?i*28:615+(i-16)*25)+'" cy="175" rx="19" ry="'+(8+(i*7)%13)+'" fill="var(--'+(i%3?'leaf':'green')+')"/>')}
+ <use href="#p11palm" transform="translate(312 173) scale(1.17)"/>
+
+ <g fill="var(--shade)" stroke="var(--lit)" stroke-width="1"><path d="M304 164H409L417 173H302Z M631 164H731L736 173H622Z"/></g>
+ <path fill="var(--green)" d="M307 164q18-8 44-4t54 4zm331 0q14-6 45-5t44 5Z"/>
+ <path d="M437 172H604M424 175H618M413 178H632" stroke="var(--lit)" stroke-width="1.4"/>
  <path d="M168 50q7-1 12 5q3-7 11-7m-4-8q5-1 8 4q4-6 9-5M794 43q6-3 10 3q4-8 10-7" fill="none" stroke="var(--deep)" stroke-width="1.7" stroke-linecap="round"/>
  </svg></div>`;
 }
@@ -103,8 +105,8 @@ function light(){
 const pdf='https://portal.pucrs.br/wp-content/uploads/2026/12/2026_12_08-calendario_academico-presencial-graduacao_e_pos-2027.pdf';
 const portal='https://portal.pucrs.br/sou-aluno/',events='https://portal.pucrs.br/eventos/';
 const entries=[
+ ['2027-01-05','Até 5 jan','Graduação','Planeje sua grade para 2027/1','Ver orientações','https://portal.pucrs.br/noticias/ensino/planejamento-de-matricula/'],
  ['2027-01-08','6 a 8 jan','Graduação presencial','Matrículas para 2027/1','Consulte o calendário oficial',pdf],
- ['2027-01-08','2027/1','Planejamento','Confira os horários e monte sua grade','Acessar o portal de matrícula','https://matricula.pucrs.br/'],
  ['2027-02-22','22 fev','Calendário geral','Início das aulas da graduação presencial','Ver calendário da PUCRS',pdf],
  ['2027-03-12','22 fev a 12 mar','Matrícula','Complementação e recursos de matrícula','Consultar prazos da graduação',pdf],
  ['2027-05-21','4 a 21 mai','Graduação presencial','Avaliação da graduação','Ver calendário da PUCRS',pdf],
@@ -119,21 +121,27 @@ const entries=[
  ['9999','Campus','PUCRS','Notícias da Universidade','Explorar a Universidade','https://portal.pucrs.br/']
 ];
 const cards=()=>entries.filter(item=>item[0]>=today());
-const newsIcon='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4H17V19Q17 21 19 21H5Q3 21 3 19ZM17 8H21V19Q21 21 19 21M7 8H13M7 12H13M7 16H10"/></svg>';
-const art=`<svg class="pt-news-art" viewBox="0 0 480 210" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"><defs><linearGradient id="ptvio" x2="1" y2=".35"><stop stop-color="#212349"/><stop offset="1" stop-color="#9364ad"/></linearGradient><linearGradient id="ptpage" x2="1" y2=".2"><stop stop-color="#e6ccff"/><stop offset="1" stop-color="#fcdfc0"/></linearGradient></defs>
-<path d="M0 0H480V210H0Z" fill="url(#ptvio)"/><circle cx="404" cy="94" r="79" fill="#fcaf86"/><circle cx="404" cy="94" r="92" fill="none" stroke="#ffdfc6" opacity=".5"/>
-<g transform="rotate(-12 390 115)">
-<path d="M278 82L383 93L489 75V178L384 198L278 181Z" fill="#201d4f"/>
-<path d="M284 77L385 91L482 71V171L384 191L284 175Z" fill="#a09adc"/>
-<path d="M293 71Q345 66 385 96L385 186Q344 155 293 168Z" fill="#d3b8ec"/>
-<path d="M385 96Q422 65 475 69V165Q430 154 385 186Z" fill="url(#ptpage)"/>
-<path d="M385 96Q408 57 461 51L468 149Q419 151 385 186" fill="#fff2d7"/><path d="M385 96Q414 53 445 37L449 130Q405 147 385 186" fill="#fffbef"/>
-<path d="M385 96Q358 56 314 53V148Q348 145 385 186" fill="#ead5f6"/>
-<path d="M401 99Q416 76 435 66M401 109Q416 86 435 76M401 119Q416 96 435 86M401 129Q416 106 435 96M401 139Q416 116 427 111" fill="none" stroke="#b8a4bd" stroke-width="2"/>
-<path d="M432 157L443 153V190L437 185L432 193Z" fill="#e24b58"/></g>
-<path d="M336 15V39M324 27H348M466 12V24M460 18H472" stroke="#fbeed7" stroke-width="2"/></svg>`;
-const row=([end,date,category,title,link,url],featured)=>'<a class="'+(featured?'pt-feature':'pt-news-row')+'" href="'+url+'" target="_blank" rel="noopener noreferrer" title="Abrir fonte oficial da PUCRS em nova aba">'+(featured?art:'')+'<span><small>'+category+' · '+date+'</small><strong>'+title+'</strong>'+(featured?'<em>'+link+arrow+'</em>':'')+'</span>'+(featured?'':arrow)+'</a>';
-function news(short=false){const list=cards();return '<section class="pt-news'+(short?' pt-strip':'')+'" aria-label="Notícias da PUCRS"><div class="pt-news-header"><h2>'+newsIcon+'Notícias</h2><button type="button" data-pt-news>Ver todas '+arrow+'</button></div>'+list.slice(0,3).map((n,i)=>row(n,!i)).join('')+'</section>'}
+// Foto da publicação ou, para datas de calendário, uma foto institucional do campus.
+const photos=[
+ ['https://portal.pucrs.br/wp-content/uploads/2024/07/Planejamento-de-Matriculas-1.png','Giordano Toldo / PUCRS'],
+ ['https://portal.pucrs.br/wp-content/uploads/2026/03/Volta-as-aulas_2026_Giordano-Toldo_Bibiana-17.jpg','Giordano Toldo / PUCRS'],
+ ['https://portal.pucrs.br/wp-content/uploads/2025/11/Texturas-Planeta_Famecos_29-10-2025_Rafaela-Redin-16-scaled.jpg','Rafaela Redin / PUCRS'],
+ ['https://portal.pucrs.br/wp-content/uploads/2026/06/PESQUISA_Abertura_Sic_Giordano-Toldo-14.jpg','Giordano Toldo / PUCRS']
+];
+function photo(end){
+ const i=({'2027-01-05':0,'2027-01-08':0,'2027-10-21':2,'2027-06-11':3})[end]??1;
+ const [src,credit]=photos[i];
+ return '<img class="pt-news-art" alt="" referrerpolicy="no-referrer" src="'+src+'"><small class="pt-credit">Foto: '+credit+'</small>';
+}
+document.addEventListener('error',e=>{
+ const img=e.target;
+ if(!img.classList?.contains('pt-news-art'))return;
+ const credit=img.nextElementSibling;
+ if(img.src===photos[1][0]){img.hidden=true;credit.hidden=true;return}
+ img.src=photos[1][0];credit.textContent='Foto: '+photos[1][1];
+},true);
+const row=([end,date,category,title,link,url],featured)=>'<a class="'+(featured?'pt-feature':'pt-news-row')+'" href="'+url+'" target="_blank" rel="noopener noreferrer" title="Abrir fonte oficial da PUCRS em nova aba">'+(featured?photo(end):'')+'<span><small>'+category+' · '+date+'</small><strong>'+title+'</strong>'+(featured?'<em>'+link+arrow+'</em>':'')+'</span>'+(featured?'':arrow)+'</a>';
+function news(short=false){const list=cards();return '<section class="pt-news'+(short?' pt-strip':'')+'" aria-label="Notícias da PUCRS"><div class="pt-news-header"><h2>Notícias da PUCRS</h2><button type="button" data-pt-news>Ver todas '+arrow+'</button></div>'+list.slice(0,3).map((n,i)=>row(n,!i)).join('')+'</section>'}
 function allNews(){
  const d=document.createElement('dialog');d.id='pt-news-dialog';d.setAttribute('aria-labelledby','ptNewsTitle');
  d.innerHTML='<div class="pt-news-header"><h2 id="ptNewsTitle">Notícias da PUCRS</h2><button type="button" aria-label="Fechar notícias">×</button></div><p>Datas da graduação presencial e oportunidades no campus. Cada item abre a fonte oficial em outra aba.</p>'+cards().map(x=>row(x,false)).join('');
@@ -141,9 +149,34 @@ function allNews(){
 }
 document.addEventListener('click',e=>{
  const target=e.target.closest('[data-pt-news],[data-pt-list]');if(!target)return;
- if(target.hasAttribute('data-pt-news')){if(target.closest('#siteSidebar')&&window.innerWidth<=900)document.querySelector('#siteSidebar [aria-label*="Fechar menu"]')?.click();allNews();return}
+ if(target.hasAttribute('data-pt-news')){allNews();return}
  const list=document.documentElement.classList.toggle('pt-list');target.setAttribute('aria-pressed',String(list));
 });
+function setupSubjects(){
+ const fly=document.getElementById('ptSubjectFlyout'),btn=document.getElementById('ptSubjects');
+ if(!fly||!btn)return;
+ const native=typeof fly.hidePopover==='function';
+ const open=()=>native?fly.matches(':popover-open'):fly.classList.contains('pt-open');
+ const close=()=>{if(native){if(open())fly.hidePopover()}else{fly.classList.remove('pt-open');btn.setAttribute('aria-expanded','false')}};
+ const place=()=>{
+   const r=btn.getBoundingClientRect(),side=btn.closest('#siteSidebar').getBoundingClientRect();
+   const w=fly.offsetWidth,h=fly.offsetHeight;
+   fly.style.left=(side.right+12+w<=innerWidth-12?side.right+12:(innerWidth-w)/2)+'px';
+   fly.style.top=Math.max(12,Math.min(r.top-12,innerHeight-h-12))+'px';
+ };
+ fly.addEventListener('beforetoggle',e=>{if(e.newState==='open')requestAnimationFrame(place)});
+ fly.addEventListener('click',e=>{if(e.target.closest('[data-action]'))close()});
+ window.addEventListener('uentzoul:route',close);
+ window.addEventListener('resize',()=>{if(open())place()});
+ if(!native){
+   btn.setAttribute('aria-expanded','false');
+   btn.addEventListener('click',()=>{if(open())return close();fly.classList.add('pt-open');btn.setAttribute('aria-expanded','true');place()});
+   fly.querySelector('button').addEventListener('click',close);
+   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open()){close();btn.focus()}});
+   document.addEventListener('click',e=>{if(open()&&!btn.contains(e.target)&&!fly.contains(e.target))close()});
+ }
+}
+document.addEventListener('DOMContentLoaded',setupSubjects);
 function start(){light();setInterval(()=>{if(!document.hidden&&document.querySelector('#main .pt-welcome'))light()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)light()});window.addEventListener('uentzoul:route',()=>{if(document.querySelector('#main .pt-welcome'))light()})}
 const listButton='<button class="pt-toggle" type="button" data-pt-list aria-label="Alternar entre lista e grade" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><path d="M6 5H18M6 10H18M6 15H18M2 5H2.2M2 10H2.2M2 15H2.2"/></svg><span></span></button>';
