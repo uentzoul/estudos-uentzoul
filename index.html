@@ -3139,9 +3139,9 @@ html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #main :is(.dm-message
 #main :is(#docs,.s1-library-organized,.course-detail-resources) :is(.doc-compact,.library-resource){background:color-mix(in srgb,var(--mt-accent) 6%,var(--paper))!important}
 #main :is(#docs,.s1-library-organized,.course-detail-resources) :is(.doc-compact,.library-resource):hover{background:color-mix(in srgb,var(--mt-accent) 13%,var(--paper))!important}
 /* Glow restrained to the subject's simulation area and its entry card. */
-#main .subject-hub-menu [data-action="subjectArea:tests"],#main #tests .examcard{border-color:color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 62%,var(--line))!important;box-shadow:0 0 14px color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 27%,transparent)!important}
+#main #tests .examcard{border-color:color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 62%,var(--line))!important;box-shadow:0 0 14px color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 27%,transparent)!important}
 @keyframes pm-exam-neon{0%,100%{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 15%,transparent))}50%{filter:drop-shadow(0 0 9px color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 40%,transparent))}}
-@media(prefers-reduced-motion:no-preference){html:not([data-ps-motion="off"]):not([data-ps-motion="minimal"]) #main .subject-hub-menu [data-action="subjectArea:tests"],html:not([data-ps-motion="off"]):not([data-ps-motion="minimal"]) #main #tests .examcard{animation:pm-exam-neon 3.8s ease-in-out infinite!important}}
+@media(prefers-reduced-motion:no-preference){html:not([data-ps-motion="off"]):not([data-ps-motion="minimal"]) #main #tests .examcard{animation:pm-exam-neon 3.8s ease-in-out infinite!important}}
 </style>
 
 <style id="psico-home-faceted-glass">
@@ -3292,6 +3292,7 @@ html[data-pm-route="workspace"] #psicoWorkspaceFrame,
 html[data-pm-route="extras"] #psicoExtrasSlot{background:transparent!important;background-image:none!important}
 html:has(#main.vr-active) #main{background:transparent!important}
 </style>
+<link rel="stylesheet" href="disciplinas.css?v=20261219-1">
 </head>
 <body>
 <section id="staticFallback" class="static-fallback" aria-label="Central de Estudos — modo de leitura compatível com celular">
@@ -4468,63 +4469,22 @@ window.PSICO_STUDY?.configure({
 function renderSubject(k){
  const firstSemester=semester==='2026/1';
  const subj=getSubject(k),docs=DB.materials.filter(x=>x.subject===k&&x.available&&currentExamKeys.has(x._libraryKey)&&x._libraryUpload?.exam_scope!==false),topics=DB.topics[k]||[],tests=readyExamsFor(k);
- const area=['topics','docs','tests','podcasts','guided','flash','cases','lab'].includes(current.subjectArea)?current.subjectArea:null;
- const top='<div class="subject-hub'+(firstSemester?' s1-hub':'')+'" style="--subject-accent:'+color(k)+'">'+
- '<div class="subject-hub-crumb"><button type="button" data-action="page:home">Início</button><span aria-hidden="true">/</span><span>'+esc(subj.name)+'</span></div>'+
- '<header class="subject-hub-hero"><span class="subject-hub-emblem" aria-hidden="true">Ψ</span>'+
- '<div class="subject-hub-heading"><span class="subject-hub-kicker">'+esc(semesterLabel(semester))+
- (semester==='2026/1'?' · Revisão para relembrar':subj.exam?' · '+esc(subj.exam):'')+'</span>'+
- '<h1>'+esc(subj.name)+'</h1><p class="subject-hub-date">'+
- (semester==='2026/1'?'Revisão dos conteúdos do primeiro semestre':subj.date?'Avaliação · '+dformat(subj.date):'Simulados e materiais da disciplina')+
- '</p></div></header>';
- const metaTrail=k==='meta'&&semester==='2026/2'?
- '<a class="subject-hub-meta" href="metapsicologia-p2.html">'+
- '<span class="subject-hub-meta-icon" aria-hidden="true">▶</span>'+
- '<span class="subject-hub-meta-copy"><small>AULAS GRAVADAS · METAPSICOLOGIA</small>'+
- '<strong>Linha do Tempo das Aulas Gravadas</strong><span>Confira o que o professor falou em cada parte das aulas gravadas.</span></span>'+
- '<span class="subject-hub-meta-arrow" aria-hidden="true">→</span></a>':'';
+ const area=['topics','docs','tests','podcasts','guided','flash','cases','lab','scene'].includes(current.subjectArea)?current.subjectArea:null;
+ const top=subjectCover(k,subj,!!area);
  if(!area){
-  // Ordem editorial fixa, idêntica em todas as disciplinas e sem alterações
-  // conforme a disponibilidade de conteúdos. As telas vazias explicam o estado.
-  const choices=['meta','tcc','social','grupos','avaliacao','familia'].includes(k)&&semester==='2026/2'?[
-   ['docs','▤','Materiais e textos','Arquivos e leituras da disciplina'],
-   ['guided','▣','Estudos dirigidos','Perguntas respondidas, exemplos e explicações passo a passo'],
-   ['tests','✦','Simulados','Questões para praticar o que foi estudado'],
-   ['scene','▷','Conceitos em cena','Três histórias ilustradas para entender os conceitos da disciplina'],
-   ['flash','▧','Flashcards','Recordação ativa com revisão espaçada'],
-   ['cases','◇','Estudos de casos','Decisões, consequências e explicações por etapas'],
-   ['podcasts','♫','Podcasts','Episódios da disciplina para escutar'],
-   ['topics','☷','Conteúdos para revisar',firstSemester?'Conceitos, exemplos e explicações dos assuntos das aulas':'Conceitos, exemplos e explicações dos assuntos da prova'],
-   ['lab','◇','Laboratório de Psicologia','Casos científicos documentados e diálogos didáticos'],
-  ]:[
-   ['docs','▤','Materiais e textos','Arquivos e leituras da disciplina'],
-   ['guided','▣','Estudos dirigidos','Perguntas respondidas, exemplos e explicações passo a passo'],
-   ['tests','✦','Simulados','Questões para praticar o que foi estudado'],
-   ['flash','▧','Flashcards','Recordação ativa com revisão espaçada'],
-   ['cases','◇','Estudos de casos','Decisões, consequências e explicações por etapas'],
-   ['lab','◇','Laboratório de Psicologia','Casos científicos documentados e diálogos didáticos'],
-   ['podcasts','♫','Podcasts','Episódios da disciplina para escutar'],
-   ['topics','☷','Conteúdos para revisar',firstSemester?'Conceitos, exemplos e explicações dos assuntos das aulas':'Conceitos, exemplos e explicações dos assuntos da prova']
-  ];
   const p3PodcastNotice=k==='avaliacao'&&semester==='2026/2'&&audioEpisodes(k).length&&Date.now()<P3_PODCAST_NOTICE_END?
    '<button type="button" class="p3-podcast-update" data-action="subjectArea:podcasts">'+
    '<span class="p3-podcast-update-icon" aria-hidden="true">♫</span>'+
    '<span class="p3-podcast-update-copy"><small>NOVIDADE · PROVA 3</small><strong>Podcasts atualizados!</strong><span>Os podcasts foram atualizados para os conteúdos da Prova 3. Acesse os seis novos episódios e revise a matéria.</span></span>'+
    '<span class="p3-podcast-update-link">Ouvir podcasts <span aria-hidden="true">→</span></span></button>':'';
-  return top+p3PodcastNotice+'<p class="subject-hub-area-intro">Escolha uma área para consultar os materiais.</p>'+metaTrail+
-   '<nav class="subject-hub-menu" aria-label="Áreas de estudo de '+esc(subj.name)+'">'+
-   choices.map(item=>'<button type="button" class="subject-hub-card'+(item[0]==='docs'?' subject-docs-full':'')+'" '+(item[0]==='scene'?'data-ps-scene="'+k+'"':'data-action="subjectArea:'+item[0]+'"')+'>'+
-    '<span class="subject-hub-card-icon" aria-hidden="true">'+item[1]+'</span>'+
-    '<span class="subject-hub-card-copy"><strong class="subject-hub-card-title">'+item[2]+'</strong>'+
-    '<span class="subject-hub-card-desc">'+item[3]+'</span></span>'+
-    '<span class="subject-hub-card-arrow" aria-hidden="true">→</span></button>').join('')+
-   '</nav></div>'; 
+  return top+p3PodcastNotice+subjectIndex(k,subj);
  }
+ if(area==='scene')return top+subjectScenesEmpty();
  const back='<button type="button" class="subject-hub-back" data-action="subjectArea:home">← Voltar às opções</button>';
  if(area==='lab')return top+'<div class="subject-hub-area">'+back+(window.PSICO_STUDY?.lab(k,semester)||'<p>Laboratório indisponível.</p>')+'</div></div>';
  if(area==='guided')return top+'<div class="subject-hub-area">'+back+(window.renderStudyGuide?.(k)||'<p>Não foi possível abrir os estudos dirigidos.</p>')+'</div></div>';
  if(area==='flash')return top+'<div class="subject-hub-area">'+back+(window.PSICO_PRACTICE?.flashcards(k,topics,semester)||'<p>Flashcards indisponíveis.</p>')+'</div></div>';
- if(area==='cases')return top+'<div class="subject-hub-area">'+back+(window.PSICO_PRACTICE?.cases(k)||'<p>Casos indisponíveis.</p>')+'</div></div>';
+ if(area==='cases')return top+'<div class="subject-hub-area">'+back+subjectCasesLink()+(window.PSICO_PRACTICE?.cases(k)||'<p>Casos indisponíveis.</p>')+'</div></div>';
  if(area==='topics'){
   const marked=doneCount(topics.map((_,i)=>topicProgressKey(k,i)));
   return top+'<div class="subject-hub-area">'+back+
@@ -4584,6 +4544,143 @@ function renderSubject(k){
    '<div class="subject-hub-empty">Nenhum simulado cadastrado nesta disciplina.</div>')+
   '</section></div></div>';
 }
+// Um catálogo por finalidade. A navegação é a mesma nos três semestres.
+function subjectGlyph(name){
+ const strokes={
+  docs:'M6 5v14a2 2 0 0 0 2 2h10M10 3h7l4 4v9a2 2 0 0 1-2 2h-9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM16 3v5h5M12 11h6m-6 3h4',
+  guided:'M13 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M2 8h4m-4 4h4m-4 4h4m4-1 1-4 8-8a2.1 2.1 0 0 1 3 3l-8 8-4 1Zm7-10 3 3',
+  podcasts:'M3 15v-3a9 9 0 0 1 18 0v3M3 13a2 2 0 0 1 2-2h2v9H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-2v9h2a2 2 0 0 0 2-2z',
+  tests:'M8 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3M9 3h6l1 4H8zM8 12l1 1 2-2m2 1h3m-8 5 1 1 2-2m2 1h3',
+  cases:'M15 10V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1v4l4-4m2-4h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2Z',
+  scene:'M3 10h18v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm0 0L2 6l18-4 1 4-18 4Zm3-5 3 3m3-4 3 3m-5 6 5 2.5-5 2.5Z',
+  flash:'M6 19l-2 .4L1.6 6.6l12-2.3.5 2.3M8 9h13v12H8zm4 4h5m-5 4h3',
+  topics:'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4Q16 3 12 6Zm0 0v15M5 8l4 1M5 12l4 1m6-4 4-1m-4 5 4-1',
+  videos:'M3 5h18v14H3zM10 9l5 3-5 3Z',
+  lab:'M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',
+  arrow:'M4 12h16m-6-6 6 6-6 6',
+  back:'M20 12H4m6-6-6 6 6 6',
+  resume:'M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z'
+ };
+ return '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+strokes[name]+'"/></svg>';
+}
+function subjectCover(k,subj,inside){
+ const label=semesterLabel(semester),date=subj.date&&semester==='2026/2'&&daysUntil(subj.date)>=0?'Avaliação em '+dformat(subj.date):'';
+ const details=[label,subj.code,subj.hours?subj.hours+' h':'',date?subj.exam:'',date].filter(Boolean);
+ return '<div class="subject-hub pt-course'+(semester==='2026/1'?' s1-hub':'')+(inside?' pt-inside':'')+'" style="--subject-accent:'+color(k)+'">'+
+  '<div class="subject-hub-crumb"><button type="button" data-action="page:home">'+subjectGlyph('back')+'Todas as disciplinas</button></div>'+
+  '<header class="subject-hub-hero"><div class="subject-hub-heading">'+
+  '<div class="subject-hub-kicker">'+details.map(v=>'<span>'+esc(v)+'</span>').join('')+'</div>'+
+  '<h1>'+esc(subj.name)+'</h1></div></header>';
+}
+function subjectIndex(k,subj){
+ const groups=[
+  ['Aprender',[['docs','Materiais e textos'],['guided','Estudos dirigidos'],['podcasts','Podcasts']]],
+  ['Praticar',[['tests','Simulados'],['cases','Estudos de caso'],['scene','Conceitos em cena']]],
+  ['Revisar',[['flash','Flashcards'],['topics','Conteúdos para revisar']]]
+ ];
+ if(k==='meta'&&semester==='2026/2')groups[0][1].push(['videos','Aulas gravadas']);
+ function entry([id,name]){
+  const video=id==='videos',scene=id==='scene'&&semester==='2026/2';
+  const attr=video?'href="metapsicologia-p2.html"':scene?'type="button" data-ps-scene="'+esc(k)+'"':'type="button" data-action="subjectArea:'+id+'"';
+  return '<'+(video?'a':'button')+' class="subject-hub-card pt-resource" '+attr+'>'+
+   '<span class="pt-resource-icon">'+subjectGlyph(id)+'</span><span class="subject-hub-card-title">'+name+'</span>'+
+   '<span class="pt-resource-arrow">'+subjectGlyph('arrow')+'</span>'+(video?'</a>':'</button>');
+ }
+ return courseResumeHTML(k)+'<nav class="subject-hub-menu pt-directory" aria-label="Áreas de estudo de '+esc(subj.name)+'">'+
+  groups.map(([title,items],i)=>'<section class="pt-group" aria-labelledby="ptGroup'+i+'"><h2 id="ptGroup'+i+'">'+title+'</h2>'+
+   items.map(entry).join('')+'</section>').join('')+'</nav></div>';
+}
+function subjectScenesEmpty(){
+ return '<div class="subject-hub-area"><button type="button" class="subject-hub-back" data-action="subjectArea:home">← Voltar às opções</button>'+
+ '<section class="pt-no-scenes"><div>'+subjectGlyph('scene')+'</div><h2>Conceitos em cena</h2><p role="status">Ainda não há cenas disponíveis para esta disciplina.</p></section></div></div>';
+}
+function subjectCasesLink(){
+ return '<button class="pt-lab-link" type="button" data-action="subjectArea:lab">'+subjectGlyph('lab')+'Laboratório de Psicologia'+subjectGlyph('arrow')+'</button>';
+}
+// Marcador local por perfil, semestre e disciplina. As respostas permanecem no armazenamento original.
+function courseMarkKey(k){return 'psicoteca:retomar:1:'+activeStoreKey+':'+semester+':'+k}
+function courseRemember(k,value){
+ if(!k||!DB.subjects[k])return;
+ try{const key=courseMarkKey(k),next=JSON.stringify(value);if(localStorage.getItem(key)!==next)localStorage.setItem(key,next)}catch{}
+}
+function courseResume(k){
+ if(typeof store==='undefined'||!store||!k)return null;
+ let last=null;
+ try{last=JSON.parse(localStorage.getItem(courseMarkKey(k))||'null')}catch{}
+ if(last?.area==='guided'&&typeof last.id==='string'&&last.id.startsWith('sd-question-')&&Number.isInteger(last.index)&&last.index>=0){
+  return {area:'guided',id:last.id,title:'Estudo dirigido',desc:'Questão '+(last.index+1)};
+ }
+ const topics=DB.topics[k]||[];
+ function review(index){
+  const done=topics.filter((_,i)=>isDone(topicProgressKey(k,i))).length;
+  if(!topics[index]||done===topics.length)return null;
+  if(isDone(topicProgressKey(k,index)))index=topics.findIndex((_,i)=>!isDone(topicProgressKey(k,i)));
+  return {area:'topics',index,title:topics[index].title,desc:'Revisão · '+done+' de '+topics.length+' vistos',done,total:topics.length};
+ }
+ if(last?.area==='topics'&&Number.isInteger(last.index)&&topics[last.index]){
+  const r=review(last.index);if(r)return r;
+ }
+ const exams=readyExamsFor(k).filter(e=>e&&e.subject===k&&!store.results[e.id]&&e.questions?.length);
+ if(last?.area==='test')exams.sort((a,b)=>Number(b.id===last.id)-Number(a.id===last.id));
+ for(const ex of exams){
+  const answers=getAnswers(ex.id),filled=q=>String(answers[q.id]??'').trim()!=='',done=ex.questions.filter(filled).length;
+  if(!done)continue;
+  const pos=ex.questions.findIndex(q=>!filled(q)),total=ex.questions.length;
+  return {area:'test',id:ex.id,qid:pos>=0?ex.questions[pos].id:null,title:ex.title||'Simulado '+ex.model,desc:done+' de '+total+' '+(done===1?'respondida':'respondidas')+(pos<0?' · Falta entregar':''),done,total};
+ }
+ if(topics.some((_,i)=>isDone(topicProgressKey(k,i))))return review(0);
+ return null;
+}
+function courseResumeHTML(k){
+ const resume=courseResume(k);
+ if(!resume)return '';
+ const meter=resume.total&&resume.done?'<progress aria-hidden="true" value="'+resume.done+'" max="'+resume.total+'"></progress>':'';
+ return '<button type="button" data-action="courseResume" class="pt-resume">'+
+ '<span class="pt-bookmark">'+subjectGlyph('resume')+'</span><span class="pt-resume-copy"><small>Retomar de onde parei</small><strong>'+esc(resume.title)+'</strong><span>'+esc(resume.desc)+'</span></span>'+
+ meter+'<span class="pt-continue">Continuar '+subjectGlyph('arrow')+'</span></button>';
+}
+function continueCourse(){
+ if(current.page!=='subject')return;
+ const k=current.subject,item=courseResume(k);
+ if(!item){render();return}
+ if(item.area==='test')go('test',{subject:k,exam:item.id});
+ else go('subject',{subject:k,subjectArea:item.area});
+ const main=document.getElementById('main');
+ const match=()=>{
+  if(item.area==='test')return item.qid!=null?document.getElementById('q-'+item.qid):main.querySelector('[data-action^="submit:"]');
+  if(item.area==='topics')return main.querySelectorAll('#topics .review-details')[item.index];
+  const q=document.getElementById(item.id);
+  return q?.classList.contains('sd-question-block')?q:null;
+ };
+ let watcher,timer;
+ const clear=()=>{clearTimeout(timer);watcher?.disconnect();window.removeEventListener('uentzoul:route',clear)};
+ const focus=()=>{
+  const target=match();if(!target||!main.contains(target))return false;
+  clear();
+  if(item.area==='topics')target.open=true;
+  if(item.area==='guided'){
+   const guide=target.closest('details.sd-guide');if(guide)guide.open=true;
+   const answer=target.querySelector('details.sd-answer-toggle');if(answer)answer.open=true;
+  }
+  if(!target.matches('button'))target.tabIndex=-1;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:target.getBoundingClientRect().height>innerHeight-130?'start':'center',behavior:'instant'});
+  return true;
+ };
+ if(item.area==='guided'){
+  watcher=new MutationObserver(focus);
+  watcher.observe(main,{childList:true,subtree:true});
+  window.addEventListener('uentzoul:route',clear,{once:true});
+  const originalKey=courseMarkKey(k);
+  timer=setTimeout(()=>{
+   clear();
+   if(focus()||current.subject!==k||current.subjectArea!=='guided'||originalKey!==courseMarkKey(k))return;
+   try{if(JSON.parse(localStorage.getItem(originalKey)||'null')?.id===item.id)localStorage.removeItem(originalKey)}catch{}
+  },9000);
+ }
+ requestAnimationFrame(focus);
+}
+
 function renderExams(){return `${head('Simulados','Provas para praticar','Simulados das disciplinas com questões comentadas e conteúdos correspondentes à revisão atual de cada matéria.')}
 <p class="small muted" style="margin-top:19px">Responda aos simulados e consulte a correção depois da entrega.</p>${Object.keys(DB.subjects).sort((a,b)=>DB.subjects[a].date.localeCompare(DB.subjects[b].date)).map(k=>`<section class="section"><div class="sectiontop"><h2 style="border-left:4px solid ${color(k)};padding-left:10px">${esc(getSubject(k).name)}</h2><button class="plainlink" data-action="subject:${k}">Ver matéria</button></div><div class="examgrid exam-grid-5">${DB.exams.filter(e=>e.subject===k).map(examCard).join('')}</div></section>`).join('')}`}
 function getAnswers(id){return store.answers[id]||{};}
@@ -6033,11 +6130,8 @@ function renderThirdSemester(){
   if(firstSemester)return renderSubject(subjectId);
   const titles={lab:'Laboratório de Psicologia',guided:'Estudos dirigidos',tests:'Simulados',flash:'Flashcards',cases:'Estudos de casos',podcasts:'Podcasts',topics:'Conteúdos para revisar',docs:'Materiais e textos'};
   const area=current.subjectArea;
-  const top='<div class="subject-hub" style="--subject-accent:'+color(subjectId)+'">'+
-   '<div class="subject-hub-crumb"><button type="button" data-action="page:home">Início</button><span aria-hidden="true">/</span><span>'+esc(subj.name)+'</span></div>'+
-   '<header class="subject-hub-hero"><span class="subject-hub-emblem" aria-hidden="true">Ψ</span>'+
-   '<div class="subject-hub-heading"><span class="subject-hub-kicker">'+period+(subj.code?' · '+esc(subj.code):'')+(subj.hours?' · '+subj.hours+'h':'')+'</span>'+
-   '<h1>'+esc(subj.name)+'</h1><p class="subject-hub-date">Calendário da disciplina ainda não cadastrado.</p></div></header>';
+  const top=subjectCover(subjectId,subj,!!area);
+  if(area==='scene')return top+subjectScenesEmpty();
   if(area==='lab')return top+'<div class="subject-hub-area"><button type="button" class="subject-hub-back" data-action="subjectArea:home">← Voltar às opções</button>'+(window.PSICO_STUDY?.lab(subjectId,semester)||'<p>Laboratório indisponível.</p>')+'</div></div>';
   if(area==='docs'){
    const docs=visibleMaterialVersions(DB.materials.filter(m=>m.subject===subjectId&&m.available));
@@ -6050,24 +6144,10 @@ function renderThirdSemester(){
   }
   if(area&&titles[area])return top+'<div class="subject-hub-area">'+
     '<button type="button" class="subject-hub-back" data-action="subjectArea:home">← Voltar às opções</button>'+
+    (area==='cases'?subjectCasesLink():'')+
     '<section class="section"><div class="sectiontop"><h2>'+esc(titles[area])+'</h2></div>'+
     '<div class="subject-hub-empty">Ainda não há registros nesta área para '+period+'.</div></section></div></div>';
-  const sections=[
-   ['docs','▤','Materiais e textos','Arquivos e leituras'],
-   ['guided','▣','Estudos dirigidos','Perguntas, respostas e explicações'],
-   ['tests','✦','Simulados','Questões para praticar'],
-   ['flash','▧','Flashcards','Revisão com recordação ativa'],
-   ['cases','◇','Estudos de casos','Exemplos e aplicações'],
-   ['lab','◇','Laboratório de Psicologia','Casos científicos documentados e diálogos didáticos'],
-   ['podcasts','♫','Podcasts','Áudios da disciplina'],
-   ['topics','☷','Conteúdos para revisar','Conceitos e temas das aulas']
-  ];
-  return top+'<p class="subject-hub-area-intro">Selecione uma área para consultar os materiais quando estiverem cadastrados.</p>'+
-    '<nav class="subject-hub-menu" aria-label="Áreas de estudo de '+esc(subj.name)+'">'+
-    sections.map(([id,icon,title,desc])=>'<button type="button" class="subject-hub-card'+(id==='docs'?' subject-docs-full':'')+'" data-action="subjectArea:'+id+'">'+
-    '<span class="subject-hub-card-icon" aria-hidden="true">'+icon+'</span>'+
-    '<span class="subject-hub-card-copy"><strong class="subject-hub-card-title">'+title+'</strong>'+
-    '<span class="subject-hub-card-desc">'+desc+'</span></span><span class="subject-hub-card-arrow" aria-hidden="true">→</span></button>').join('')+'</nav></div>';
+  return top+subjectIndex(subjectId,subj);
  }
  if(current.page==='calendar'){
   const tabs='<div class="agenda-switch" role="tablist" aria-label="Tipo de agenda">'+
@@ -6438,7 +6518,36 @@ function openHomeReading(key,source=null){
   }});
  }else{navigate();openSelected();}
 }
+// Só registrar interações com conteúdo real. Abrir uma área vazia não substitui o marcador.
+document.addEventListener('toggle',event=>{
+ const el=event.target;
+ if(!el.open||current.page!=='subject'||!el.closest?.('#main .subject-hub-area'))return;
+ if(el.matches('.sd-answer-toggle')){
+  const block=el.closest('.sd-question-block'),index=[...document.querySelectorAll('#main .sd-question-block')].indexOf(block);
+  if(block?.id&&index>=0)courseRemember(current.subject,{area:'guided',id:block.id,index});
+ }else if(el.matches('.review-details')){
+  const index=[...document.querySelectorAll('#topics .review-details')].indexOf(el);
+  if(index>=0)courseRemember(current.subject,{area:'topics',index});
+ }
+},true);
+document.addEventListener('change',e=>{
+ if(current.page==='test'&&e.target.matches('#main [data-qid]')){
+  const ex=DB.exams.find(exam=>exam.id===current.exam);
+  if(ex)courseRemember(ex.subject,{area:'test',id:ex.id});
+ }
+ if(current.page==='subject'&&e.target.matches('#topics input[data-done]')){
+  const index=[...document.querySelectorAll('#topics .review-item')].indexOf(e.target.closest('.review-item'));
+  if(index>=0)courseRemember(current.subject,{area:'topics',index});
+ }
+},true);
+document.addEventListener('click',event=>{
+ const el=event.target.closest?.('#main .pt-directory [data-ps-scene]');
+ if(el)setTimeout(()=>{
+  if(el.isConnected&&current.page==='subject'&&!document.querySelector('ps-scene'))go('subject',{subject:current.subject,subjectArea:'scene'});
+ });
+});
 function onAction(act,source=null){
+ if(act==='courseResume')return continueCourse();
  if(act==='home-reading-manage'){if(window.uentzoulAdminConfig?.isAdmin?.()===true)void window.PSICO_DAILY_READINGS?.manage(homeLocalDate());return;}
  if(act.startsWith('home-reading:')){
   openHomeReading(act.slice('home-reading:'.length),source);
@@ -6471,7 +6580,7 @@ function onAction(act,source=null){
   const el=document.querySelectorAll('#topics details.topic')[index];
   if(el){el.open=true;requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth',block:'start'}))}
   return;
- }if(act.startsWith('download:')){const [k,i]=act.slice(9).split(':');downloadEpisodeAction(k,Number(i));return;}if(act==='libraryBack'){current.libraryCourse=null;render();requestAnimationFrame(()=>document.getElementById('homeCourses')?.scrollIntoView({block:'start',behavior:'auto'}));return}if(act.startsWith('libraryCourse:')){const id=act.slice(14);if(DB.subjects[id])return go('subject',{subject:id,subjectArea:null});return}if(act.startsWith('page:'))return go(act.slice(5));if(act.startsWith('subjectArea:')){const area=act.slice('subjectArea:'.length);if(area==='home'||['trail','topics','docs','tests','podcasts','guided','flash','cases','lab'].includes(area)){if(area==='podcasts')current.audioSubject=current.subject;go('subject',{subject:current.subject,subjectArea:area==='home'?null:area});}return}if(act.startsWith('subject:'))return go('subject',{subject:act.slice(8),subjectArea:null});if(act==='subjectCreateExam'){ge.subject=current.subject;ge.creatingSubject=current.subject;ge.tab='ai';ge.selected=null;ge.error='';if(ge.subject==='grupos'){ge.questionCount=5;ge.includeEssays=true;}render();return;}if(act.startsWith('subjectTests:'))return go('subject',{subject:act.slice('subjectTests:'.length),subjectArea:'tests'});if(act.startsWith('test:'))return go('test',{exam:act.slice(5)});if(act.startsWith('audioFor:')){const k=act.slice(9);if(!DB.audio[k])return;current.audioSubject=k;currentEpisode=0;currentChapter=0; if(manualAudioUrl){URL.revokeObjectURL(manualAudioUrl);manualAudioUrl=null;manualAudioName='';}return go('audio');}if(act.startsWith('filter:')){current.filter=act.slice(7);let v=$('matSearch')?.value||current.search;current.search=v;render();return}if(act.startsWith('scroll:'))return document.getElementById(act.slice(7))?.scrollIntoView({behavior:'smooth'});if(act==='save'){persist();return toast('Respostas salvas neste navegador.')}if(act==='export'){const b=new Blob([JSON.stringify(store,null,2)],{type:'application/json'});let u=URL.createObjectURL(b);let a=document.createElement('a');a.href=u;a.download='meu_progresso_psicologia.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);return toast('Progresso exportado. Guarde o arquivo para a próxima versão.')}if(act==='import'){document.getElementById('importProgress')?.click();return}if(act==='print')return window.print();if(act.startsWith('submit:'))return submit(act.slice(7));if(act.startsWith('redo:')){toast('Este simulado já foi entregue e não pode ser refeito.');return}
+ }if(act.startsWith('download:')){const [k,i]=act.slice(9).split(':');downloadEpisodeAction(k,Number(i));return;}if(act==='libraryBack'){current.libraryCourse=null;render();requestAnimationFrame(()=>document.getElementById('homeCourses')?.scrollIntoView({block:'start',behavior:'auto'}));return}if(act.startsWith('libraryCourse:')){const id=act.slice(14);if(DB.subjects[id])return go('subject',{subject:id,subjectArea:null});return}if(act.startsWith('page:'))return go(act.slice(5));if(act.startsWith('subjectArea:')){const area=act.slice('subjectArea:'.length);if(area==='home'||['trail','topics','docs','tests','podcasts','guided','flash','cases','lab','scene'].includes(area)){if(area==='podcasts')current.audioSubject=current.subject;go('subject',{subject:current.subject,subjectArea:area==='home'?null:area});}return}if(act.startsWith('subject:'))return go('subject',{subject:act.slice(8),subjectArea:null});if(act==='subjectCreateExam'){ge.subject=current.subject;ge.creatingSubject=current.subject;ge.tab='ai';ge.selected=null;ge.error='';if(ge.subject==='grupos'){ge.questionCount=5;ge.includeEssays=true;}render();return;}if(act.startsWith('subjectTests:'))return go('subject',{subject:act.slice('subjectTests:'.length),subjectArea:'tests'});if(act.startsWith('test:'))return go('test',{exam:act.slice(5)});if(act.startsWith('audioFor:')){const k=act.slice(9);if(!DB.audio[k])return;current.audioSubject=k;currentEpisode=0;currentChapter=0; if(manualAudioUrl){URL.revokeObjectURL(manualAudioUrl);manualAudioUrl=null;manualAudioName='';}return go('audio');}if(act.startsWith('filter:')){current.filter=act.slice(7);let v=$('matSearch')?.value||current.search;current.search=v;render();return}if(act.startsWith('scroll:'))return document.getElementById(act.slice(7))?.scrollIntoView({behavior:'smooth'});if(act==='save'){persist();return toast('Respostas salvas neste navegador.')}if(act==='export'){const b=new Blob([JSON.stringify(store,null,2)],{type:'application/json'});let u=URL.createObjectURL(b);let a=document.createElement('a');a.href=u;a.download='meu_progresso_psicologia.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);return toast('Progresso exportado. Guarde o arquivo para a próxima versão.')}if(act==='import'){document.getElementById('importProgress')?.click();return}if(act==='print')return window.print();if(act.startsWith('submit:'))return submit(act.slice(7));if(act.startsWith('redo:')){toast('Este simulado já foi entregue e não pode ser refeito.');return}
  if(act==='resetAudio'){const a=$('audioPlayer');if(a){a.pause();a.currentTime=podcastPlayerKey==='tcc:1'?1:0;}toast('Reprodutor reiniciado.');return;}
  if(act.startsWith('chapter:'))return openChapter(+act.slice(8));
  if(act.startsWith('episode:'))return openEpisode(+act.slice(8));
