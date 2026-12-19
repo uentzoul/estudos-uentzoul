@@ -99,14 +99,11 @@ def run_case(browser,device,settings,semester):
                 if abs(g["x"]-(m["x"]+layout["paddingLeft"]))>2 or abs(g["right"]-(m["right"]-layout["paddingRight"]))>2:
                     issues.append("Grade não ocupa toda a largura útil: "+str(layout))
                 if cards:
-                    columns=3 if semester=="2026/2" else 4
-                    for start in range(0,len(cards),columns):
-                        row=cards[start:start+columns]
+                    for start in range(0,len(cards),4):
+                        row=cards[start:start+4]
                         if max(c["y"] for c in row)-min(c["y"] for c in row)>2 or (start and row[0]["y"]<=cards[start-1]["y"]):
                             issues.append("Linha de disciplinas incorreta: "+str(cards))
-                        if len(row)<columns and any(abs(c["x"]-cards[i]["x"])>2 for i,c in enumerate(row)):
-                            issues.append("Linha incompleta desalinhada: "+str(cards))
-                        if len(row)==columns and abs((row[0]["x"]+row[-1]["right"])/2-(g["x"]+g["right"])/2)>2:
+                        if abs((row[0]["x"]+row[-1]["right"])/2-(g["x"]+g["right"])/2)>2:
                             issues.append("Linha de disciplinas não centralizada: "+str(cards))
                     if max(c["w"] for c in cards)-min(c["w"] for c in cards)>2:
                         issues.append("Cartões com larguras diferentes: "+str(cards))

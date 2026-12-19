@@ -4,7 +4,7 @@ html[data-theme=dark]{--pt-link:#c8b4fc;--pt-panel:rgba(29,31,55,.82)}
 html body .app>#main.main:has(>.home-brand-hero){padding-top:clamp(15px,2.4vh,29px)!important}
 #main .dashboard-hero.home-brand-hero.slogan-hero:has(.ps-home-account-slot){margin:0 0 clamp(14px,2.2vh,25px)!important;padding:0!important;min-height:0!important;height:auto!important;text-align:left!important}
 .pt-welcome strong::first-letter{text-transform:uppercase}
-#main .home-brand-hero>.ps-home-account-slot{top:12px!important;transform:none!important}
+#main .home-brand-hero>.ps-home-account-slot{position:absolute;top:0!important;right:46px;transform:none!important}
 #main:has(>.home-brand-hero)>.home-daily{display:grid!important;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr)!important;grid-template-areas:"a n" "b n";gap:clamp(12px,1vw,19px)!important;grid-template-rows:auto auto;margin-bottom:clamp(14px,2.2vh,25px)!important;align-items:stretch}
 #main>.home-daily>.home-schedule{grid-area:a}
 #main>.home-daily>.home-reading{grid-area:b}
@@ -59,43 +59,27 @@ html body .app>#main.main:has(>.home-brand-hero){padding-top:clamp(15px,2.4vh,29
 #pt-news-dialog .pt-news-header button{font-size:25px;line-height:1;width:32px;height:32px}
 #main .pt-news.pt-strip{grid-area:auto;display:grid!important;grid-template-columns:1.4fr 1fr 1fr;align-items:center;margin-bottom:20px}
 .pt-strip .pt-news-header{grid-column:1/-1}.pt-strip .pt-feature{min-height:106px;padding:14px}.pt-strip .pt-feature strong{font-size:21px}.pt-strip .pt-feature em{display:none}.pt-strip .pt-news-row+.pt-news-row{border:0;padding:0}
-#main #homeCourses .library-page .course-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(11px,1vw,18px)!important}
-#main #homeCourses .library-page .course-grid[data-course-semester="2026/2"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-#main #homeCourses .library-page .course-card{--cc:var(--course-accent);min-height:0!important;height:auto!important;isolation:isolate;position:relative}
-html[data-theme=dark] #main #homeCourses .library-page .course-card{--cc:color-mix(in srgb,var(--course-accent) 66%,white);}
-#main #homeCourses .course-card .course-card-button{position:relative;isolation:isolate;color:var(--ink);background:none!important;width:100%}
-#main #homeCourses .course-card-button .course-cover{padding:0!important;background:none!important;border:0!important;min-height:0!important;height:auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;overflow:visible!important;filter:none!important}
-#main #homeCourses .course-card .course-cover:before,#main #homeCourses .course-card .course-cover:after,#main #homeCourses .course-index,#main #homeCourses .course-card-desc,#main #homeCourses .course-card-footer{display:none!important}
-#main #homeCourses .course-card .course-symbol{position:relative!important;display:inline-flex!important;opacity:1!important;margin:0!important;transform:none!important;align-items:center;justify-content:center;color:var(--cc)!important;}
-.course-symbol svg{display:block;flex:none}.course-cover .pt-arrow{color:var(--ink);opacity:.76}
-#main #homeCourses .library-page .course-card-content{padding:0!important;display:grid!important;gap:3px;min-height:0!important;flex:none!important;align-content:end}
-#main #homeCourses .library-page .course-card-title{min-height:0!important;height:auto!important;color:var(--ink);text-wrap:balance;font-size:clamp(14px,1.02vw,18px)!important;letter-spacing:-.02em;line-height:1.24!important;display:block!important;overflow:visible!important;overflow-wrap:anywhere}
-#main #homeCourses .course-card-content>:not(.course-card-title){display:none!important}
 #main #homeCourses .library-page .course-intro{display:flex!important;align-items:center;margin:0 0 12px!important;gap:16px}
 #main #homeCourses .course-intro>div:first-child{flex:1;min-width:0}
 #main #homeCourses .course-intro .pt-toggle span:before{content:"Ver em lista"}html.pt-list #main #homeCourses .course-intro .pt-toggle span:before{content:"Ver em grade"}
-html.pt-list #main #homeCourses .library-page .course-grid[class]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-html.pt-list #main #homeCourses .course-card .pt-arrow,html.pt-list #main #homeCourses .course-card-button:after,html.pt-list #main #homeCourses .course-card-button:before{display:none!important}
 @media(max-width:1120px){#main:has(>.home-brand-hero)>.home-daily{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important}
 #main .home-daily .home-schedule .home-day-head{min-height:86px!important;padding-right:48%}
 .pt-pano{height:100px;mask-image:linear-gradient(90deg,transparent 40%,#000 65%)}.pt-pano>svg{left:77%;height:82%!important}.pt-pano{background:linear-gradient(var(--zen),var(--air))}
 #main .home-schedule .home-time-plot{margin-bottom:0}
 #main .home-schedule .home-time-plot .home-class-block{width:100%;min-height:52px}
 #main .home-schedule .home-time-plot .pm-home-now{display:flex;gap:6px;align-items:center;justify-content:start;color:var(--pt-link)}
-#main #homeCourses .library-page .course-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+}
 @media(max-width:900px){
 #main:has(>.home-brand-hero)>.home-daily{grid-template-columns:1fr!important;grid-template-areas:"a" "b" "n"}
 #main .pt-news.pt-strip,#main .pt-news{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .pt-news .pt-news-header,.pt-feature{grid-column:1/-1}.pt-news .pt-feature{min-height:132px}.pt-news .pt-news-row+.pt-news-row{border:0;border-left:1px solid var(--line);padding:0 0 0 12px}
 .pt-news-row .pt-arrow{display:none}
-#main #homeCourses .library-page .course-grid,#main #homeCourses .library-page .course-grid[data-course-semester]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 #main #homeCourses .pt-toggle span{display:none}
 #main #homeCourses .course-intro .pt-toggle{padding:5px!important}
 #main #homeCourses .library-page .course-intro{gap:6px;height:auto!important}
 #main #homeCourses .library-page .course-intro .h1{font-size:17px!important}
 }
 @media(max-width:760px){
-html.pt-list #main #homeCourses .library-page .course-grid[class][data-course-semester],html.pt-list #main #homeCourses .library-page .course-grid[class]{grid-template-columns:1fr!important}
 #main .home-daily .home-schedule .home-day-head .home-section-link{min-height:25px}
 #main .home-daily .home-schedule .home-day-head{padding-right:47%;gap:4px}
 #main .home-day-head .home-link-label{display:inline!important}
@@ -121,9 +105,6 @@ html.app-ready:not([data-ps-motion=off],[data-ps-motion=minimal]) #main .home-br
 html:not([data-ps-motion=off],[data-ps-motion=minimal]) .pt-news-art{transition:transform .45s ease}
 html:not([data-ps-motion=off],[data-ps-motion=minimal]) .pt-feature:hover .pt-news-art{transform:scale(1.035)}
 }
-#main #homeCourses .library-page .course-grid>.course-card{grid-column:auto!important;grid-row:auto!important}
-#main #homeCourses .library-page .course-card-content,#main #homeCourses .library-page .course-card-title{text-align:left!important;justify-items:start!important}
-#main #homeCourses .library-page .course-card-button{align-items:stretch!important;text-align:left}
 #main .home-schedule .home-time-plot .pm-home-now{z-index:2}
 #main .home-schedule .home-class-block strong,#main .home-schedule .home-class-block time{position:relative;z-index:3;text-shadow:0 0 2px var(--paper)}
 @media(max-width:760px){
@@ -136,7 +117,6 @@ html:not([data-ps-motion=off],[data-ps-motion=minimal]) .pt-feature:hover .pt-ne
 }
 @media(prefers-reduced-motion:reduce){#main .home-schedule .home-time-plot .pm-home-now{transition:none}}
 
-@media(min-width:901px){html:not(.pt-list) #main #homeCourses .course-grid:has(>.course-card:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 #main .home-schedule .home-class-block strong,#main .home-schedule .home-class-block time{text-shadow:none}
 #main .home-schedule .home-time-plot .pm-home-now span{bottom:-13px}
 #main .home-schedule .home-time-plot .pm-home-now{bottom:0}
@@ -226,18 +206,6 @@ html body #main:has(>.home-brand-hero)>.home-daily .home-day-head h2,#main .pt-n
 .pt-news .pt-feature em{font-weight:500}
 .pt-news .pt-news-row strong{font-weight:600!important}
 #main .pt-news.pt-strip{box-shadow:none!important;background:none!important;border:0!important;padding:0!important}
-#main #homeCourses .library-page .course-intro{margin:0 0 6px!important;padding:0 var(--pad)!important}
-#main #homeCourses .library-page .course-grid[data-course-semester]{gap:0!important}
-#main #homeCourses .library-page .course-grid .course-card{
- background:transparent!important;box-shadow:none!important;border:none!important;border-radius:12px!important;overflow:visible!important
-}
-#main #homeCourses .library-page .course-card .course-card-button{
- display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
-}
-#main #homeCourses .library-page .course-card .course-cover{width:auto!important;flex:0 0 auto!important;position:static!important}
-#main #homeCourses .library-page .course-card .course-card-content{flex:1!important;min-width:0!important}
-#main #homeCourses .course-cover .pt-arrow{position:absolute;right:6px;top:calc(50% - 10px);opacity:.78;color:var(--cc)}
-html.pt-list #main #homeCourses .library-page .course-grid .course-card{border-bottom:1px solid var(--line)!important;border-radius:0!important}
 
 /* A lista fica fora do fluxo e fecha ao escolher uma disciplina ou sair. */
 #siteSidebar #ptSubjects{display:flex!important;align-items:center;gap:10px;width:100%;margin-top:12px}
@@ -276,8 +244,6 @@ html body #siteSidebar #ptSubjectFlyout #subjectNav .sidebtn{display:flex!import
  #main .home-daily .pt-feature .pt-credit{font-size:8px}
  #main .pt-news .pt-feature>span{max-width:90%}
  #main .pt-news .pt-feature{min-height:160px}
- #main #homeCourses .library-page .course-grid[data-course-semester]{grid-template-columns:1fr!important}
- #main #homeCourses .library-page .course-grid .course-card+.course-card{border-top:1px solid var(--line)!important;border-radius:0!important}
  #main #homeCourses .library-page .course-intro .h1{font-size:18px!important}
 }
 
@@ -336,86 +302,36 @@ body:has(#main>.home-brand-hero) #psicoFirstDrawing{display:none!important}
  #main .home-daily[data-home-archive="true"] .home-schedule .home-day-head{min-height:91px!important}
 }
 
-/* Disciplinas: uma estante contínua, com a cor de cada matéria na capa. */
-#main #homeCourses .library-page .course-grid[data-course-semester]{
- --folio:clamp(41px,min(3vw,5.95vh),62px);
- --spacer:clamp(12px,1vw,20px);
- --rule:color-mix(in srgb,var(--ink) 13%,transparent);
- --aura:15%;
- position:relative;isolation:isolate;
- border-block:1px solid var(--rule);
- background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--pt-panel) 44%,transparent) 10% 90%,transparent);
+/* A grade e as capas originais vêm de biblioteca-moodle.css e dos estilos do Início.
+   A altura da capa acompanha a largura da página, inclusive em notebooks baixos. */
+#main #homeCourses .library-page .course-intro{padding:0!important;margin-bottom:14px!important}
+#main #homeCourses .library-page .course-grid:not(.is-list){gap:clamp(12px,1vw,18px)}
+#main #homeCourses .library-page .course-card-button .course-cover{
+ height:clamp(100px,7.4vw,124px);padding:10px 16px;
 }
-html[data-theme=dark] #main #homeCourses .library-page .course-grid[data-course-semester]{--aura:23%}
-#main #homeCourses .library-page .course-intro{margin-bottom:clamp(7px,1vh,12px)!important}
-#main #homeCourses .library-page .course-grid .course-card{
- --cover:color-mix(in srgb,var(--course-accent) 91%,#624f89);
- --shine:color-mix(in srgb,var(--cover) 75%,white);
- --deep:color-mix(in srgb,var(--cover) 64%,#100d2e);
- border-radius:0!important;
+#main #homeCourses .library-page .course-cover .course-symbol{font-size:clamp(48px,3.6vw,58px)}
+#main #homeCourses .library-page .course-card-content{padding:12px 14px!important;justify-content:flex-start}
+#main #homeCourses .library-page .course-card-footer{margin-top:auto;padding-top:7px}
+#main #homeCourses .library-page .course-card-button:focus-visible{outline-offset:-3px;border-radius:12px}
+@media(max-width:760px){
+ #main #homeCourses .library-page .course-card-button .course-cover{height:94px}
+ #main #homeCourses .library-page .course-card-title{font-size:15px}
 }
-#main #homeCourses .library-page .course-grid .course-card .course-card-button{
- padding:clamp(12px,1.25vh,17px) var(--spacer) clamp(12px,1.25vh,17px) var(--pad)!important;
- min-height:100%!important;gap:var(--spacer)!important;border-radius:0!important;
- background:none!important;color:var(--ink);overflow:visible!important;
+@media(max-width:520px){
+ #main #homeCourses .library-page .course-grid:not(.is-list){grid-template-columns:minmax(0,1fr);gap:16px}
+ #main #homeCourses .library-page .course-cover .course-index,#main #homeCourses .library-page .course-card-footer span:first-child{display:block}
+ #main #homeCourses .library-page .course-card-button .course-cover{height:clamp(96px,29vw,126px)}
 }
-#main #homeCourses .course-grid .course-card-button::before{
- content:"";display:block!important;position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:radial-gradient(ellipse 76% 60% at 18% 50%,color-mix(in srgb,var(--course-accent) var(--aura),transparent),transparent 95%);
- mask-image:linear-gradient(to right,transparent,#000 12% 87%,transparent);
- opacity:.85;transform:none!important;
+html.pt-list #main #homeCourses .library-page .course-grid[data-course-semester]{grid-template-columns:minmax(0,1fr);gap:10px}
+html.pt-list #main #homeCourses .library-page .course-grid[data-course-semester]>.course-card{grid-column:1/-1}
+html.pt-list #main #homeCourses .library-page .course-card-button{flex-direction:row;align-items:stretch}
+html.pt-list #main #homeCourses .library-page .course-card-button .course-cover{
+ flex:0 0 clamp(80px,12vw,158px);height:auto;align-items:center;justify-content:center
 }
-#main #homeCourses .library-page .course-grid .course-card .course-card-content{display:block!important;align-self:center!important}
-#main #homeCourses .library-page .course-grid .course-card .course-card-title{
- margin:0!important;line-height:1.28!important;letter-spacing:-.015em;
- font-size:clamp(14px,1.01vw,18px)!important;text-wrap:pretty;font-weight:600!important;
-}
-#main #homeCourses .library-page .course-grid .course-card .course-symbol{
- width:var(--folio)!important;height:auto!important;aspect-ratio: .815;
- box-sizing:border-box;padding:0 0 4px calc(var(--folio) * .105);
- border-radius:13% 7% 7% 12% / 10% 6% 6% 9%;
- background:
-  linear-gradient(90deg,#12122945,#ffffff42 4%,transparent 9%,#17102e47 13%,#ffffff40 15%,transparent 17%),
-  linear-gradient(127deg,var(--shine) 9%,var(--cover) 56%,var(--deep));
- color:#fff!important;
- box-shadow:inset 0 1px 1px #fff6,inset -1px 0 1px #10042130,0 2px var(--deep),0 5px 8px #0c0b262b;
-}
-#main #homeCourses .library-page .course-grid .course-card .course-symbol::before{
- content:"";position:absolute;inset:auto 2% 0 3%;height:6%;background:linear-gradient(#cfc8bc,#fff9ed 40%,#e1d7c6 65%,#fffcf2);
- border-radius:4px 0 0 4px;box-shadow:-1px -1px 1px var(--deep);
-}
-#main #homeCourses .library-page .course-grid .course-symbol::after{
- content:"";position:absolute;bottom:-7%;right:18%;height:13%;width:14%;
- background:linear-gradient(110deg,var(--deep),var(--cover));clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);
-}
-#main #homeCourses .library-page .course-grid .course-card .course-symbol svg{
- width:75%!important;height:auto!important;stroke-width:1.7;filter:drop-shadow(0 1px 1px #14103147)
-}
-#main #homeCourses .library-page .course-grid .course-card .pt-arrow{display:none}
-#main #homeCourses .library-page .course-grid .course-card-button:focus-visible{outline-offset:-3px;border-radius:10px!important}
-#main #homeCourses .library-page .course-grid .course-card-button:is(:hover,:focus-visible)::before{opacity:1;--aura:35%}
-#main #homeCourses .library-page .course-grid .course-card-button:is(:hover,:focus-visible) .course-card-title{color:color-mix(in srgb,var(--ink) 74%,var(--cc))!important}
-@media(prefers-reduced-motion:no-preference) and (hover:hover){
- html:not([data-ps-motion=off],[data-ps-motion=minimal]) #main #homeCourses .course-grid .course-symbol{transition:translate .24s ease,rotate .24s ease}
- html:not([data-ps-motion=off],[data-ps-motion=minimal]) #main #homeCourses .course-grid .course-card-button:is(:hover,:focus-visible) .course-symbol{translate:0 -3px;rotate:-4deg}
-}
-html.pt-list #main #homeCourses .library-page .course-grid[data-course-semester]{--folio:31px;--spacer:14px}
-@media(min-width:1121px) and (max-height:745px){
- #main:has(>.home-daily .home-reading-row) #homeCourses .library-page .course-grid[data-course-semester]{--folio:36px}
- #main:has(>.home-daily .home-reading-row) #homeCourses .library-page .course-grid .course-card .course-card-button{padding-block:6px!important}
- #main:has(>.home-daily .home-reading-row) #homeCourses .library-page .course-intro{margin-bottom:4px!important}
-}
-html.pt-list #main #homeCourses .library-page .course-grid .course-card .course-card-button{padding-block:10px!important}
-@media(max-width:1400px){
- #main #homeCourses .library-page .course-grid .course-card .course-card-button{padding-inline:14px 10px!important;gap:12px!important}
-}
-@media(max-width:1260px){
- #main #homeCourses .library-page .course-grid[data-course-semester]{--folio:37px}
- #main #homeCourses .library-page .course-grid .course-card .course-card-button{padding-inline:9px!important;gap:10px!important}
-}
-@media(max-width:600px){
- #main #homeCourses .library-page .course-grid[data-course-semester]{--folio:39px}
- #main #homeCourses .library-page .course-grid .course-card .course-card-button{padding:13px 28px 13px 9px!important;gap:15px!important}
- #main #homeCourses .library-page .course-grid .course-card .pt-arrow{display:block;opacity:.8}
- #main #homeCourses .library-page .course-grid .course-card .course-card-title{font-size:15px!important}
+html.pt-list #main #homeCourses .library-page .course-cover .course-symbol{font-size:36px}
+html.pt-list #main #homeCourses .library-page .course-cover .course-index{display:none}
+html.pt-list #main #homeCourses .library-page .course-card-content{min-width:0}
+
+@media(min-width:761px) and (max-width:1120px){
+ #main .dashboard-hero.home-brand-hero.slogan-hero:has(.ps-home-account-slot){padding-top:44px!important}
 }

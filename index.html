@@ -3130,7 +3130,7 @@ html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #main :is(.dm-message
 @media(prefers-reduced-motion:reduce){html.pm-theme-reveal::view-transition-new(root){animation:none!important}#main :is(.dm-message,.dm-unread,.dm-message-popup,.dm-emoji-panel,.agenda-switch-button,.sh-action,.admin-primary){animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="psicoteca-ui.css?v=20261203-coherence-v2">
-<link rel="stylesheet" href="inicio-campus.css?v=20261219-p15">
+<link rel="stylesheet" href="inicio-campus.css?v=20261219-p16">
 <script src="inicio-campus.js?v=20261219-p15"></script>
 <style id="pm-course-grid-refinement">
 /* File colors are tied to the subject, and the document type gets its own accent. */
@@ -4793,7 +4793,7 @@ function renderLibrary(embedded=false){
   const hint=semester==='2026/2'?(courseTopics[k]||'Conteúdos da disciplina'):(subj.full||'Materiais da avaliação final');
   return '<article class="course-card" style="--course-accent:'+color(k)+'" data-course-search="'+esc((subj.name+' '+hint).toLocaleLowerCase('pt-BR'))+'">'+
   '<button class="course-card-button" type="button" data-action="subject:'+k+'" aria-label="Abrir disciplina '+esc(subj.name)+'">'+
-  '<div class="course-cover"><span class="course-index">2026/2 · ACERVO</span><span class="course-symbol" aria-hidden="true">'+(globalThis.PTInicio?.icon(k)||'Ψ')+'</span>'+(globalThis.PTInicio?.arrow||'')+'</div>'+
+  '<div class="course-cover"><span class="course-index">2026/2 · ACERVO</span><span class="course-symbol" aria-hidden="true">Ψ</span></div>'+
   '<div class="course-card-content"><div class="course-card-title">'+esc(subj.name)+'</div>'+
   '<div class="course-card-desc">'+esc(hint)+'</div>'+libraryProgressMarkup(progress)+
   '<div class="course-card-footer"><span>'+p.total+' '+(p.total===1?'material':'materiais')+'</span><span>Abrir disciplina →</span></div></div></button></article>';
@@ -6140,7 +6140,7 @@ function renderThirdSemester(){
     const s=DB.subjects[k];
     return '<article class="course-card" style="--course-accent:'+color(k)+'" data-course-search="'+esc((s.name+' '+(s.code||'')).toLocaleLowerCase('pt-BR'))+'">'+
      '<button class="course-card-button" type="button" data-action="subject:'+k+'" aria-label="Abrir disciplina '+esc(s.name)+'">'+
-     '<div class="course-cover"><span class="course-index">'+period+' · '+ordinal+' SEMESTRE</span><span class="course-symbol" aria-hidden="true">'+(globalThis.PTInicio?.icon(k)||'Ψ')+'</span>'+(globalThis.PTInicio?.arrow||'')+'</div>'+
+     '<div class="course-cover"><span class="course-index">'+period+' · '+ordinal+' SEMESTRE</span><span class="course-symbol" aria-hidden="true">Ψ</span></div>'+
      '<div class="course-card-content"><div class="course-card-title">'+esc(s.name)+'</div>'+
      '<div class="course-card-desc">'+(s.code?esc(s.code)+(s.hours?' · '+s.hours+'h':''):'Disciplina do '+ordinal+' semestre')+'</div>'+
      '<div class="course-card-footer"><span>'+(firstSemester?'Revisão disponível':'Conteúdos ainda não cadastrados')+'</span><span>Abrir disciplina →</span></div></div></button></article>';
