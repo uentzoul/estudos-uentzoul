@@ -4475,11 +4475,11 @@ function renderSubject(k){
  if(!area){
   // Ordem editorial fixa, idêntica em todas as disciplinas e sem alterações
   // conforme a disponibilidade de conteúdos. As telas vazias explicam o estado.
-  const choices=k==='meta'&&semester==='2026/2'?[
+  const choices=['meta','tcc','social','grupos','avaliacao','familia'].includes(k)&&semester==='2026/2'?[
    ['docs','▤','Materiais e textos','Arquivos e leituras da disciplina'],
    ['guided','▣','Estudos dirigidos','Perguntas respondidas, exemplos e explicações passo a passo'],
    ['tests','✦','Simulados','Questões para praticar o que foi estudado'],
-   ['scene','▷','Conceitos em cena','Transferência · O que eu fiz de errado?'],
+   ['scene','▷','Conceitos em cena','Três histórias ilustradas para entender os conceitos da disciplina'],
    ['flash','▧','Flashcards','Recordação ativa com revisão espaçada'],
    ['cases','◇','Estudos de casos','Decisões, consequências e explicações por etapas'],
    ['podcasts','♫','Podcasts','Episódios da disciplina para escutar'],
@@ -4502,7 +4502,7 @@ function renderSubject(k){
    '<span class="p3-podcast-update-link">Ouvir podcasts <span aria-hidden="true">→</span></span></button>':'';
   return top+p3PodcastNotice+'<p class="subject-hub-area-intro">Escolha uma área para consultar os materiais.</p>'+metaTrail+
    '<nav class="subject-hub-menu" aria-label="Áreas de estudo de '+esc(subj.name)+'">'+
-   choices.map(item=>'<button type="button" class="subject-hub-card'+(item[0]==='docs'?' subject-docs-full':'')+'" '+(item[0]==='scene'?'data-ps-scene="meta"':'data-action="subjectArea:'+item[0]+'"')+'>'+
+   choices.map(item=>'<button type="button" class="subject-hub-card'+(item[0]==='docs'?' subject-docs-full':'')+'" '+(item[0]==='scene'?'data-ps-scene="'+k+'"':'data-action="subjectArea:'+item[0]+'"')+'>'+
     '<span class="subject-hub-card-icon" aria-hidden="true">'+item[1]+'</span>'+
     '<span class="subject-hub-card-copy"><strong class="subject-hub-card-title">'+item[2]+'</strong>'+
     '<span class="subject-hub-card-desc">'+item[3]+'</span></span>'+
@@ -10282,5 +10282,5 @@ window.addEventListener('pagehide',()=>{clearInterval(timer);stop()});window.add
 window.PsicoOtherMotion=Object.freeze({refresh:queue,cancel:stop});queue();
 })();
 </script>
-<script defer src="conceitos-cena.js?v=2"></script>
+<script defer src="conceitos-cena.js?v=3"></script>
 </body></html>
