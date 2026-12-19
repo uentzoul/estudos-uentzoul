@@ -2053,7 +2053,7 @@ html[data-theme="dark"] .tz-pending-icon{background:#40375e;color:#d6c4ff}
 </style>
 <link rel="stylesheet" href="extras-native.css?v=20261217-native-extras-v1">
 <script src="extras-data.js?v=20261123-psico-lexicon-v1" defer></script>
-<script src="extras.js?v=20261217-native-extras-v1" defer></script>
+<script src="extras.js?v=20261217-native-extras-v1&keys=1" defer></script>
 <link id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261217-timeline-stable-v5">
 <script id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261217-timeline-stable-v5" defer></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cstyle%3Esvg%7Bcolor%3A%23262626%7D%40media(prefers-color-scheme%3Adark)%7Bsvg%7Bcolor%3A%23eeeeee%7D%7D%3C%2Fstyle%3E%3Cpath%20fill%3D%22currentColor%22%20fill-rule%3D%22evenodd%22%20d%3D%22M9%205H32C47%205%2056%2014%2056%2028C56%2042%2046%2049%2032%2049H20V59H9Z%20M21%2039C21%2031%2021%2024%2025%2020C30%2015%2038%2016%2044%2012V34C35%2033%2026%2035%2021%2039Z%20M21%2043C27%2037%2035%2035%2044%2037V40C35%2039%2027%2040%2021%2043Z%22%2F%3E%3C%2Fsvg%3E">
@@ -2077,6 +2077,8 @@ html[data-theme="dark"] .tz-pending-icon{background:#40375e;color:#d6c4ff}
 <script src="estudos-dirigidos-meta.js?v=20261116-meta-p2"></script>
 <script src="metapsicologia-p2-pratica.js?v=20261119-28q-v1"></script>
 <script src="estudos-dirigidos.js?v=20261126-respostas-diretas-v1"></script>
+<link rel="stylesheet" href="casos-conversa.css?v=20261219-1">
+<script src="casos-conversa.js?v=20261219-1"></script>
 <script src="estudos-casos-data.js?v=20261124-grupos-filme-v2"></script>
 <script src="estudo-ativo.js?v=20261124-grupos-filme-v2"></script>
 <link rel="stylesheet" href="primeiro-semestre-relembrar.css?v=20261117-clareza-v2">
@@ -4509,7 +4511,7 @@ function renderSubject(k){
  if(area==='lab')return top+'<div class="subject-hub-area">'+back+(window.PSICO_STUDY?.lab(k,semester)||'<p>Laboratório indisponível.</p>')+'</div></div>';
  if(area==='guided')return top+'<div class="subject-hub-area">'+back+(window.renderStudyGuide?.(k)||'<p>Não foi possível abrir os estudos dirigidos.</p>')+'</div></div>';
  if(area==='flash')return top+'<div class="subject-hub-area">'+back+(window.PSICO_PRACTICE?.flashcards(k,topics,semester)||'<p>Flashcards indisponíveis.</p>')+'</div></div>';
- if(area==='cases')return top+'<div class="subject-hub-area">'+back+subjectCasesLink()+(window.PSICO_PRACTICE?.cases(k)||'<p>Casos indisponíveis.</p>')+'</div></div>';
+ if(area==='cases')return top+'<div class="subject-hub-area">'+back+subjectCasesLink(k)+'</div></div>';
  if(area==='topics'){
   const marked=doneCount(topics.map((_,i)=>topicProgressKey(k,i)));
   return top+'<div class="subject-hub-area">'+back+
@@ -4642,8 +4644,13 @@ function subjectScenesEmpty(){
  return '<div class="subject-hub-area"><button type="button" class="subject-hub-back" data-action="subjectArea:home">← Voltar às opções</button>'+
  '<section class="pt-no-scenes"><div>'+subjectGlyph('scene')+'</div><h2>Conceitos em cena</h2><p role="status">Ainda não há cenas disponíveis para esta disciplina.</p></section></div></div>';
 }
-function subjectCasesLink(){
- return '<button class="pt-lab-link" type="button" data-action="subjectArea:lab">'+subjectGlyph('lab')+'Laboratório de Psicologia'+subjectGlyph('arrow')+'</button>';
+function subjectCasesLink(k){
+ const playable=window.PSICO_CONVERSAS?.shelf(k)||'';
+ const old=window.PSICO_CASES?.[k]?.length||0;
+ const lab=window.PSICO_STUDY?.cases?.filter?.(c=>c.subject===k&&c.semester===semester)||[];
+ const history=old&&window.PSICO_PRACTICE?.cases?'<details class="ptc-archive"><summary>Casos em texto · '+old+'</summary>'+window.PSICO_PRACTICE.cases(k)+'</details>':'';
+ const original=lab.length?'<details class="ptc-archive"><summary>Diálogos do Laboratório · '+lab.length+'</summary>'+window.PSICO_STUDY.lab(k,semester)+'</details>':'';
+ return (playable||'<p role="status">Não foi possível carregar as conversas. Atualize a página para tentar novamente.</p>')+history+original;
 }
 // Marcador local por perfil, semestre e disciplina. As respostas permanecem no armazenamento original.
 function courseMarkKey(k){return 'psicoteca:retomar:1:'+activeStoreKey+':'+semester+':'+k}
@@ -6195,9 +6202,9 @@ function renderThirdSemester(){
     (organizer?.tabs||'')+(organizer?.weekly?organizer.body:(docs.length?'<div class="doclist">'+docs.map(docCard).join('')+'</div>':'<div class="subject-hub-empty">Nenhum material cadastrado nesta disciplina.</div>'))+
     '</section></div></div>';
   }
+  if(area==='cases')return top+'<div class="subject-hub-area"><button type="button" class="subject-hub-back" data-action="subjectArea:home">← Voltar às opções</button>'+subjectCasesLink(subjectId)+'</div></div>';
   if(area&&titles[area])return top+'<div class="subject-hub-area">'+
     '<button type="button" class="subject-hub-back" data-action="subjectArea:home">← Voltar às opções</button>'+
-    (area==='cases'?subjectCasesLink():'')+
     '<section class="section"><div class="sectiontop"><h2>'+esc(titles[area])+'</h2></div>'+
     '<div class="subject-hub-empty">Ainda não há registros nesta área para '+period+'.</div></section></div></div>';
   return top+subjectIndex(subjectId,subj);

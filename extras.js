@@ -1332,6 +1332,7 @@ function reportGame(game,played=false){
 function switchGame(game){
  if(!approved||!GAMES.includes(game)||(game==="tetris"&&!canPlayTetris))return;
  active=game;
+ psicoOutside=false;
  reportGame(game);
  renderTabs();updateArchiveControls();renderGame();
  if(!native)try{const url=new URL(location.href);url.searchParams.set("game",game);history.replaceState(history.state,"",url);}catch(_){}
@@ -2966,16 +2967,34 @@ onDocument("submit",e=>{
   contextSubmit(value);
  }
 });
-onDocument("keydown",e=>{
+// O clique que abre Extras mantém o foco no menu do site. O jogo pode ouvir
+// esse botão sem transferir foco nem abrir o teclado virtual do tablet.
+let psicoOutside=false;
+listen(document,"pointerdown",e=>{
+ if(!visible())return;
+ psicoOutside=!!(native&&!scope.contains(e.target)&&!e.target.closest?.('#navExtrasGames'));
+},true);
+listen(document,"keydown",e=>{
+ if(!approved||!visible()||e.defaultPrevented||e.isComposing||document.hidden)return;
+ const target=e.target,launcher=target?.closest?.('#navExtrasGames');
+ if(native&&!scope.contains(target)&&!launcher&&target!==document.body&&target!==document.documentElement)return;
+ if(Array.from(document.querySelectorAll('dialog[open],[aria-modal="true"]:not([hidden]):not([aria-hidden="true"])')).some(el=>el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'))return;
  if(e.key==="Escape"&&calendarOpen){setCalendarOpen(false);return;}
- if(!approved||active!=="psico"||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(!approved||active!=="psico"||calendarOpen||(psicoOutside&&!launcher&&e.target.id!=='psicoTypeBox')||e.ctrlKey||e.altKey||e.metaKey||!$("psicoTypeBox"))return;
  const isNative=e.target?.id==="psicoTypeBox";
  if(isNative){
   const actions={Enter:"ENTER",Backspace:"BACK",Delete:"DELETE",ArrowLeft:"LEFT",ArrowRight:"RIGHT",Home:"HOME",End:"END"};
   if(actions[e.key]){e.preventDefault();inputPsico(actions[e.key]);}
   return; // Outras teclas são inseridas pelo teclado nativo e tratadas em 'input'.
  }
- if(e.target&&(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable||e.target.closest?.("button,a,[role=tab]")))return;
+ if(target?.isContentEditable||target?.closest?.('input,textarea,select,[role="textbox"],[role="searchbox"]'))return;
+ const ownButton=target?.closest?.('[data-game="psico"],[data-psico-mode],[data-psico-key],[data-psico-cell]');
+ if(!launcher&&!ownButton&&target?.closest?.('a,button,[role=tab],[role=button]'))return;
+ if(launcher&&e.key==="Enter"&&launcher.matches(':focus-visible'))return;
+ if(ownButton&&["Enter","ArrowLeft","ArrowRight","Home","End"].includes(e.key)&&ownButton.matches(':focus-visible'))return;
+ if((launcher||ownButton)&&e.key.length===1&&/^[A-Za-zÀ-ÖØ-öø-ÿ]$/u.test(e.key)){
+  const host=$("gameHost");if(host){host.tabIndex=-1;host.focus({preventScroll:true})}
+ }
  const actions={Enter:"ENTER",Backspace:"BACK",Delete:"DELETE",ArrowLeft:"LEFT",ArrowRight:"RIGHT",Home:"HOME",End:"END"};
  if(actions[e.key]){e.preventDefault();inputPsico(actions[e.key]);return;}
  if(e.key.length===1&&/^[A-Za-zÀ-ÖØ-öø-ÿ]$/u.test(e.key)){
@@ -2999,7 +3018,7 @@ onWindow("online",()=>{
 });
 onWindow("resize",requestHeight);
 if(!native&&"ResizeObserver" in window){new ResizeObserver(requestHeight).observe(document.body);}
-return {start,activate(reattached){if(disposed)return;if(approved){if(day!==dateBrazil()&&day===lastObservedToday){lastObservedToday=dateBrazil();void selectArchiveDay(lastObservedToday);}else if(reattached)reportGame(active);}else void start();},dispose(){disposed=true;approved=false;controller?.abort();authSubscription?.data?.subscription?.unsubscribe?.();for(const key of Object.keys(persistTimers))clearTimeout(persistTimers[key]);conexoDrag?.ghost?.remove();scope?.remove();}};
+return {start,activate(reattached){if(disposed)return;if(reattached)psicoOutside=false;if(approved){if(day!==dateBrazil()&&day===lastObservedToday){lastObservedToday=dateBrazil();void selectArchiveDay(lastObservedToday);}else if(reattached)reportGame(active);}else void start();},dispose(){disposed=true;approved=false;controller?.abort();authSubscription?.data?.subscription?.unsubscribe?.();for(const key of Object.keys(persistTimers))clearTimeout(persistTimers[key]);conexoDrag?.ghost?.remove();scope?.remove();}};
 }
 // Native: a mesma instância acompanha o usuário nas reentradas, sem outro documento.
 let instance=null,instanceRoot=null,owner=null;
