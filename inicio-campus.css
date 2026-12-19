@@ -334,10 +334,10 @@ html[data-pm-left-collapsed="true"] #siteSidebar #ptSubjects .pt-chevron{display
 @media(max-width:900px){
  html body .app #main.main:has(>.home-brand-hero)>.home-daily>.home-day-panel.home-schedule{border-radius:22px 22px 0 0!important}
  html body .app #main.main:has(>.home-brand-hero)>.home-daily>.home-day-panel.home-reading{border-radius:0!important}
- html body.pm-mobile-menu-open #siteSidebar#siteSidebar{background:#f8f9ff!important}
- html[data-theme=dark] body.pm-mobile-menu-open #siteSidebar#siteSidebar{background:#1b1e34!important}
- #siteSidebar #ptSubjects{order:3;margin:2px 0;font-size:14px!important;min-height:44px}
- #siteSidebar .sidebar-report-button{order:5}
+ html body.pm-mobile-menu-open #siteSidebar:has(#ptSubjects):has(#nav){background:linear-gradient(150deg,#f3f4fd,#fff)!important;backdrop-filter:none!important}
+ html[data-theme=dark] body.pm-mobile-menu-open #siteSidebar:has(#ptSubjects):has(#nav){background:linear-gradient(150deg,#222640,#17192c)!important}
+ #siteSidebar #ptSubjects{margin:2px 0;font-size:14px!important;min-height:44px}
+ #siteSidebar>.mobile-secondary-actions,#siteSidebar>.sidebar-report{order:5}
 }
 @media(max-width:600px){
  #main #homeCourses .course-intro .pt-toggle{display:none!important}
