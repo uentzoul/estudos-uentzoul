@@ -33,6 +33,7 @@ function setup(){
   const items=[
    nav.querySelector('[data-page="home"]'),
    nav.querySelector('[data-page="calendar"]'),
+   nav.querySelector('#navPtNews'),
    nav.querySelector('[data-page="workspace"]'),
    nav.querySelector('[aria-label="Biblioteca — em breve"]'),
    nav.querySelector('#navBookLibraryAdmin'),

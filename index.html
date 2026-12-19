@@ -3130,6 +3130,8 @@ html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #main :is(.dm-message
 @media(prefers-reduced-motion:reduce){html.pm-theme-reveal::view-transition-new(root){animation:none!important}#main :is(.dm-message,.dm-unread,.dm-message-popup,.dm-emoji-panel,.agenda-switch-button,.sh-action,.admin-primary){animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="psicoteca-ui.css?v=20261203-coherence-v2">
+<link rel="stylesheet" href="inicio-campus.css?v=20261219-p11">
+<script src="inicio-campus.js?v=20261219-p11"></script>
 <style id="pm-course-grid-refinement">
 /* File colors are tied to the subject, and the document type gets its own accent. */
 #main :is(#docs,.s1-library-organized,.course-detail-resources){--mt-accent:var(--subject-accent,var(--course-accent,var(--blue)));--mt-icon-fg:var(--mt-accent);--mt-icon-bg:color-mix(in srgb,var(--mt-accent) 20%,var(--paper));--mt-hover:color-mix(in srgb,var(--mt-accent) 12%,var(--paper))}
@@ -3354,6 +3356,7 @@ html:has(#main.vr-active) #main{background:transparent!important}
 
 <button class="sidebtn" data-page="calendar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h5"/></svg><span class="nav-label nav-label-full">Agenda e Horários</span><span class="nav-label nav-label-short" aria-hidden="true">Agenda</span></button>
 
+<button type="button" class="sidebtn" data-pt-news aria-label="Notícias" id="navPtNews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4H17V19Q17 21 19 21H5Q3 21 3 19ZM17 8H21V19Q21 21 19 21M7 8H13M7 12H13M7 16H10"/></svg><span class="nav-label">Notícias</span></button>
 <button class="sidebtn" data-page="workspace" id="navWorkspace"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h7l2-3h9v16H3zM7 12h10M7 16h7"/></svg><span class="nav-label">Meu Espaço</span></button>
 <button type="button" class="sidebtn" id="navBookLibraryAdmin" data-page="books" aria-label="Biblioteca — livros"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2.5-1.7-5.7-2-9-1v14c3.3-1 6.5-.7 9 1V6Zm0 0c2.5-1.7 5.7-2 9-1v14c-3.3-1-6.5-.7-9 1V6Z"/></svg><span class="nav-label">Biblioteca</span></button>
 
@@ -4075,7 +4078,7 @@ function homeReadingChoice(date,day,lessons,exams){
 }
 function renderHomeToday(){
  // Rotina diária exclusiva do terceiro semestre; não renderizar nem reservar espaço nos anteriores.
- if(semester!=='2027/1'){homeRenderedDate='';return '';}
+ if(semester!=='2027/1'){homeRenderedDate='';return window.PTInicio?.news(true)||'';}
  const date=homeLocalDate();homeRenderedDate=date;
  const weekday=new Date(date+'T12:00:00-03:00').getUTCDay();
  const classDay=homeClassDate2027(date);
@@ -4107,12 +4110,12 @@ function renderHomeToday(){
   return '<button type="button" class="home-reading-row'+(mini?' home-reading-book-row':'')+'" '+(r.subject?'data-action="subject:'+esc(r.subject)+'"':r.key?'data-action="home-reading:'+esc(r.key)+'"':'data-action="agenda-tab:conteudos"'+(!agendaAvailable()?' disabled':''))+'>'+
   (mini?'<span class="home-reading-mini psb-book" aria-hidden="true">'+mini+'</span>':'')+
   '<span class="home-reading-copy"><strong>'+esc(r.title)+'</strong>'+(r.author?'<span class="home-reading-author">'+esc(r.author)+'</span>':'')+'<span class="home-reading-chapter">'+esc(r.readingLabel||r.chapter)+'</span>'+(r.description?'<span class="home-reading-description">'+esc(r.description)+'</span>':'')+'</span>'+
-  '<svg class="home-reading-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>';
+  '<svg class="home-reading-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button>';
  });
  const multi=readingRows.length>1;
  const readingContent=readingRows.length?'<div class="home-reading-primary'+(multi?' has-more':'')+'">'+readingRows[0]+'</div>'+(multi?'<button id="homeReadingMore" class="home-reading-more" type="button" aria-expanded="false" aria-controls="homeReadingPopover" data-home-reading-toggle><span>'+(readingRows.length===2?'Mais 1 leitura para hoje':'Mais '+(readingRows.length-1)+' leituras para hoje')+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div id="homeReadingPopover" popover="manual" role="region" aria-labelledby="homeReadingPopoverHeading" data-open="false"><div class="home-reading-pop-head"><strong id="homeReadingPopoverHeading">Leituras de hoje · '+readingRows.length+'</strong><button type="button" data-home-reading-close aria-label="Fechar leituras">×</button></div>'+readingRows.join('')+'</div>':''):'<p class="home-day-empty">Os livros continuam disponíveis na Biblioteca.</p>';
- return '<div class="home-daily" data-home-schedule-ready="'+scheduleReady+'" data-home-reading-ready="'+readingReady+'" data-home-preview="'+(preview?'true':'false')+'" data-home-admin="'+String(admin)+'" data-reading-date="'+esc(date)+'"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading"><div class="home-day-head"><div><h2 id="homeDayHeading">Aulas</h2><p>'+(classDay?esc(dateLabel)+' · Turma '+selectedClassGroup+(classDay.date>date?' · Próximas aulas':' · Horário da grade'):'Turma '+selectedClassGroup)+'</p></div>'+(agendaAvailable()?'<button class="home-section-link" type="button" data-action="agenda-tab:horarios"><span class="home-link-label">Horários da semana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>':'')+'</div><div class="home-day-body home-schedule-body">'+schedule+'</div></section>'+
- '<section class="home-day-panel home-reading" aria-labelledby="homeReadingHeading"><div class="home-day-head"><div><h2 id="homeReadingHeading">Leitura do dia</h2><p>'+ (scheduled.length?scheduled.length+(scheduled.length===1?' leitura programada':' leituras programadas')+(preview?' · inclui prévia administrativa':''):preview?'Simulação administrativa · leituras fictícias':readings.some(r=>r.official)?'Referência do cronograma':readings.length?'Sugestão de revisão · sem leitura indicada hoje':'Nenhuma leitura indicada para este dia')+'</p></div><div class="home-reading-actions">'+addReading+'<button class="home-section-link" type="button" data-action="page:books"><span class="home-link-label">Biblioteca</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></div></div>'+ '<div class="home-day-body home-reading-body">'+readingContent+(multi?'':'</div>')+'</section></div>';
+ return '<div class="home-daily" data-pt-date="'+esc(classDay?.date||'')+'" data-home-schedule-ready="'+scheduleReady+'" data-home-reading-ready="'+readingReady+'" data-home-preview="'+(preview?'true':'false')+'" data-home-admin="'+String(admin)+'" data-reading-date="'+esc(date)+'"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading">'+(window.PTInicio?.panorama||'')+'<div class="home-day-head"><div><h2 id="homeDayHeading">' + (classDay?.date===date?'Aulas de hoje':classDay?'Próximas aulas':'Aulas')+'</h2><p>'+(classDay?esc(dateLabel)+' · Turma '+selectedClassGroup:'Turma '+selectedClassGroup)+'</p></div>'+(agendaAvailable()?'<button class="home-section-link" type="button" data-action="agenda-tab:horarios"><span class="home-link-label">Ver semana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button>':'')+'</div><div class="home-day-body home-schedule-body">'+schedule+'</div></section>'+
+ '<section class="home-day-panel home-reading" aria-labelledby="homeReadingHeading"><div class="home-day-head"><div><h2 id="homeReadingHeading">Leitura do dia</h2><p>'+ (scheduled.length?scheduled.length+(scheduled.length===1?' leitura programada':' leituras programadas')+(preview?' · inclui prévia administrativa':''):preview?'Simulação administrativa · leituras fictícias':readings.some(r=>r.official)?'Referência do cronograma':readings.length?'Sugestão de revisão · sem leitura indicada hoje':'Nenhuma leitura indicada para este dia')+'</p></div><div class="home-reading-actions">'+addReading+'<button class="home-section-link" type="button" data-action="page:books"><span class="home-link-label">Biblioteca</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button></div></div>'+ '<div class="home-day-body home-reading-body">'+readingContent+(multi?'':'</div>')+'</section>'+(window.PTInicio?.news()||'')+'</div>';
 }
 function homeReadingPopoverPosition(){
  const trigger=document.getElementById('homeReadingMore'),panel=document.getElementById('homeReadingPopover');
@@ -4158,7 +4161,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshHom
 function renderHomeBrand(){
  const mark='M9 5H32C47 5 56 14 56 28C56 42 46 49 32 49H20V59H9Z M21 39C21 31 21 24 25 20C30 15 38 16 44 12V34C35 33 26 35 21 39Z M21 43C27 37 35 35 44 37V40C35 39 27 40 21 43Z';
  const letters=Array.from('PsicoTeca').map((letter,i)=>'<span class="home-brand-letter'+(i>=5?' slogan-title-accent':'')+'" aria-hidden="true"><span style="--home-letter:'+i+';--home-letter-delay:'+(480+i*75)+'ms">'+letter+'</span></span>').join('');
- return '<header class="dashboard-hero slogan-hero home-brand-hero home-brand-pending" aria-label="Página inicial da PsicoTeca"><div class="hero-copy"><div class="home-brand-page">Página inicial</div><div class="slogan-lockup" title=""><span class="slogan-logo" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path class="home-brand-trace" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.2" d="'+mark+'"/><path class="home-brand-solid" fill="currentColor" fill-rule="evenodd" d="'+mark+'"/></svg></span><div class="slogan-identity"><h1 class="slogan-title" aria-label="PsicoTeca">'+letters+'</h1></div></div></div><div class="ps-home-account-slot">'+(window.PSICO_SETTINGS_HELP?.homeAccount()||'')+'</div></header>';
+ return '<header class="dashboard-hero slogan-hero home-brand-hero home-brand-pending" aria-label="Página inicial da PsicoTeca">'+(window.PTInicio?.header()||'')+'<div class="hero-copy"><div class="home-brand-page">Página inicial</div><div class="slogan-lockup" title=""><span class="slogan-logo" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path class="home-brand-trace" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.2" d="'+mark+'"/><path class="home-brand-solid" fill="currentColor" fill-rule="evenodd" d="'+mark+'"/></svg></span><div class="slogan-identity"><h1 class="slogan-title" aria-label="PsicoTeca">'+letters+'</h1></div></div></div><div class="ps-home-account-slot">'+(window.PSICO_SETTINGS_HELP?.homeAccount()||'')+'</div></header>';
 }
 
 // Preservar a identidade dos elementos animados durante a hidratação da conta,
@@ -4191,6 +4194,8 @@ function renderHomeContent(markup){
  if(!next){main.innerHTML=markup;return}
  const account=old.querySelector('.ps-home-account-slot'),newAccount=next.querySelector('.ps-home-account-slot');
  if(account&&newAccount&&account.innerHTML!==newAccount.innerHTML){account.innerHTML=newAccount.innerHTML;delete account.dataset.accountMarkup}
+ const welcome=old.querySelector('.pt-welcome'),fresh=next.querySelector('.pt-welcome');
+ if(welcome&&fresh&&!welcome.isEqualNode(fresh))welcome.replaceWith(fresh);
  next.remove();
  syncHomeChildren(main,fragment.content,old.nextSibling);
  window.PsicoHomeMotion?.refresh();
@@ -4656,12 +4661,12 @@ function renderLibrary(embedded=false){
   const hint=semester==='2026/2'?(courseTopics[k]||'Conteúdos da disciplina'):(subj.full||'Materiais da avaliação final');
   return '<article class="course-card" style="--course-accent:'+color(k)+'" data-course-search="'+esc((subj.name+' '+hint).toLocaleLowerCase('pt-BR'))+'">'+
   '<button class="course-card-button" type="button" data-action="subject:'+k+'" aria-label="Abrir disciplina '+esc(subj.name)+'">'+
-  '<div class="course-cover"><span class="course-index">2026/2 · ACERVO</span><span class="course-symbol" aria-hidden="true">Ψ</span></div>'+
+  '<div class="course-cover"><span class="course-index">2026/2 · ACERVO</span><span class="course-symbol" aria-hidden="true">'+(window.PTInicio?.icon(k)||'Ψ')+'</span>'+(window.PTInicio?.arrow||'')+'</div>'+
   '<div class="course-card-content"><div class="course-card-title">'+esc(subj.name)+'</div>'+
   '<div class="course-card-desc">'+esc(hint)+'</div>'+libraryProgressMarkup(progress)+
   '<div class="course-card-footer"><span>'+p.total+' '+(p.total===1?'material':'materiais')+'</span><span>Abrir disciplina →</span></div></div></button></article>';
  }).join('');
- return '<div class="library-page"><div class="course-intro"><div>'+(embedded?head('Psicologia PUCRS · '+semester,'Disciplinas','Selecione uma matéria para acessar conteúdos, materiais, simulados e podcasts.'):head('Biblioteca · '+semester,'Resumo das disciplinas','Todos os materiais liberados por disciplina. Os arquivos que caem nas últimas provas estão identificados.'))+'</div>'+(embedded?renderHomeTourEntry():'')+'</div>'+
+ return '<div class="library-page"><div class="course-intro"><div>'+(embedded?head('Psicologia PUCRS · '+semester,'Disciplinas','Selecione uma matéria para acessar conteúdos, materiais, simulados e podcasts.'):head('Biblioteca · '+semester,'Resumo das disciplinas','Todos os materiais liberados por disciplina. Os arquivos que caem nas últimas provas estão identificados.'))+'</div>'+(embedded?(window.PTInicio?.listButton||'')+renderHomeTourEntry():'')+'</div>'+
 (ids.length?'<div class="course-grid '+(mode==='list'?'is-list':'')+'">'+courses+'</div>':'<div class="course-empty">Nenhuma disciplina corresponde ao filtro selecionado.</div>')+
 
  '<p class="course-library-note">O percentual representa as atividades marcadas como concluídas ou lembradas. Os materiais continuam disponíveis sem caixinhas de visto.</p></div>';
@@ -5999,11 +6004,11 @@ function renderThirdSemester(){
  const progress=overallProgress(),completed=progress.n,pct=progress.pct;
  const courseCards=()=>'<div class="library-page"><div class="course-intro"><div>'+
   head('Psicologia PUCRS · '+period,'Disciplinas do '+ordinal+' semestre',countLabel+' disciplinas cadastradas. '+(firstSemester?'Flashcards, estudos de caso e simulados para relembrar.':'Os conteúdos e materiais poderão ser adicionados posteriormente.'))+
-  '</div>'+renderHomeTourEntry()+'</div>'+ '<div class="course-grid" data-course-semester="'+period+'">'+ids.slice().sort((a,b)=>DB.subjects[a].name.localeCompare(DB.subjects[b].name,'pt-BR')).map(k=>{
+  '</div>'+(window.PTInicio?.listButton||'')+renderHomeTourEntry()+'</div>'+ '<div class="course-grid" data-course-semester="'+period+'">'+ids.slice().sort((a,b)=>DB.subjects[a].name.localeCompare(DB.subjects[b].name,'pt-BR')).map(k=>{
     const s=DB.subjects[k];
     return '<article class="course-card" style="--course-accent:'+color(k)+'" data-course-search="'+esc((s.name+' '+(s.code||'')).toLocaleLowerCase('pt-BR'))+'">'+
      '<button class="course-card-button" type="button" data-action="subject:'+k+'" aria-label="Abrir disciplina '+esc(s.name)+'">'+
-     '<div class="course-cover"><span class="course-index">'+period+' · '+ordinal+' SEMESTRE</span><span class="course-symbol" aria-hidden="true">Ψ</span></div>'+
+     '<div class="course-cover"><span class="course-index">'+period+' · '+ordinal+' SEMESTRE</span><span class="course-symbol" aria-hidden="true">'+(window.PTInicio?.icon(k)||'Ψ')+'</span>'+(window.PTInicio?.arrow||'')+'</div>'+
      '<div class="course-card-content"><div class="course-card-title">'+esc(s.name)+'</div>'+
      '<div class="course-card-desc">'+(s.code?esc(s.code)+(s.hours?' · '+s.hours+'h':''):'Disciplina do '+ordinal+' semestre')+'</div>'+
      '<div class="course-card-footer"><span>'+(firstSemester?'Revisão disponível':'Conteúdos ainda não cadastrados')+'</span><span>Abrir disciplina →</span></div></div></button></article>';
@@ -10023,7 +10028,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-togg
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <script id="pm-tutorial-script" src="spotlight-tour.js?v=20261208-stable-heading" defer></script>
 <script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261201-fullview2" defer></script><script src="podcast-studio.js?v=20261215-fluid-v1" defer></script>
-<script src="site-version.js?v=20261203-coherence-v2"></script>
+<script src="site-version.js?v=20261219-p11"></script>
 <script src="psico-notifications.js?v=20261203-v1" defer></script>
 <script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261202-picker-v3" defer></script>
 
@@ -10083,6 +10088,7 @@ function clock(s){const m=/^(\d{1,2}):(\d{2})$/.exec(s.trim());return m?Number(m
 function updateClock(){
  const plot=main.querySelector('.home-time-plot');
  if(!plot||route().page!=='home')return;
+ const daily=plot.closest('.home-daily');if(daily?.dataset.ptDate&&daily.dataset.ptDate!==daily.dataset.readingDate){plot.querySelector('.pm-home-now')?.remove();return}
  const ticks=[...plot.querySelectorAll('.home-time-tick time')].map(x=>clock(x.textContent));
  if(ticks.length<2||!ticks.every(Number.isFinite))return;
  const p=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
