@@ -253,41 +253,49 @@ const ink='#19243f',plum='#49253f',wine='#923f53',red='#d45440',och='#e59b48',go
 const R=(x,y,w,h,c,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`,C=(x,y,r,c,ry=r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${ry}" fill="${c}"/>`,P=(d,c)=>`<path d="${d}" fill="${c}"/>`,L=(d,c,w=4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,T=(x,y,t,c=iv,s=19)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="middle" font-family="system-ui" font-size="${s}" font-weight="700" letter-spacing="1">${t}</text>`,G=(x,y,art,k=1,a=0,flip=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k*flip} ${k})">${art}</g>`,rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),fx=(name,art)=>`<g class="${name}">${art}</g>`,dim=(o,a)=>`<g opacity="${o}">${a}</g>`
 const paper=(t='')=>R(-74,-94,148,188,iv,4)+T(0,-60,t,plum,14)+rep(6,i=>R(-54,-38+i*18,i%3===2?61:106,4,'#ca9780',2))
 const cell=(t='',c=pine)=>R(-51,-96,102,192,ink,14)+R(-44,-84,88,161,iv,7)+R(-44,-84,88,32,c,6)+T(0,-64,t,iv,10)+rep(3,i=>R(-38+i%2*14,-41+i*34,62,25,i%2?mint:gold,6)+R(-30+i%2*14,-30+i*34,40,3,c,2))+C(0,86,4,iv)
-const bag=(c=pine)=>L('M-19 -37Q0 -74 19 -37',ink,8)+R(-44,-42,88,103,c,22)+R(-34,4,68,45,'#ffffff35',10)+L('M-29 13H29m-12 0v10',gold,4)+C(0,-17,9,och)
+const bag=(c=pine)=>L('M-19 -37Q0 -80 19 -37',ink,8)+R(-44,-42,88,103,c,22)+R(-34,4,68,45,'#ffffff35',10)+L('M-29 13H29m-12 0v10',gold,4)+C(0,-17,9,och)
 const mic=L('M0 0V122M-30 122H30',ink,6)+R(-14,-42,28,52,ink,14)+L('M-22 -14v14q22 41 44 0v-14',ink,6)+rep(4,i=>R(-8,-31+i*8,16,2,mint))
-const chair=(x,y,c,k=1)=>G(x,y,L('M-35 -10l-8 101M36 -10l9 101',ink,10)+R(-57,-92,114,105,c,24)+R(-64,-12,128,23,c,9)+R(-47,-77,94,55,'#ffffff15',12),k)
+const chair=(x,y,c,k=1)=>G(x,y,L('M-43-4l-6 117M43-4l6 117',ink,9)+R(-63,-115,126,129,c,27)+R(-54,-103,108,86,'#ffffff15',20)+R(-69,-10,138,25,c,10)+L('M-55 8H55','#ffffff35',2),k)
 const bookpile=rep(4,i=>G(0,-i*17,R(-52,0,104,17,[ink,red,och,pine][i],3)+R(-43,4,94,9,iv),1,i%2?3:-2))
 const outfits=[[red,'#f27a57'],[pine,'#388387'],[wine,'#c45c69'],[blue,'#647db2'],['#b26730',och],['#574477','#8b6ca2'],['#297062','#50a18b'],['#b54d35','#d76c3b']]
 function actor(id,x,y,pose='rest',k=1,dir=1,prop='',opts=''){
-const seed=book.id*5+id, [coat,sleeve]=outfits[(seed+Math.floor(seed/8))%8],skin=['#dd8c68','#a85842','#edb086','#854135','#c06c48'][seed%5],hair=opts==='elder'?'#e8d3bb':[ink,'#271d35','#64313a','#251e32','#4e2338'][seed%5]
-const sit=pose==='sit',walk=pose==='walk',dance=pose==='dance',back=pose==='back',bend=pose==='bend'
-const trousers=seed%3?ink:'#392840'
-function leg(d,ex,ey){return L(d,trousers,32)+L(`M${ex-5} ${ey}l24 2`,plum,15)+L(`M${ex-9} ${ey+7}h34`,gold,3)}
-const legs=sit?leg('M0 -117L72 -104L93 -9',93,-9)+leg('M-22 -118L39 -99L48 -9',48,-9):
-walk?leg('M-12 -120L-20 -66L-65 -27',-65,-27)+leg('M12 -120L48 -70L66 -9',66,-9):
-dance?leg('M-13 -119L-96 -79L-152 -99',-152,-99)+leg('M13 -123L25 -63L27 -9',27,-9):
-leg('M-15 -118L-23 -8',-23,-8)+leg('M14 -118L27 -8',27,-8)
-const gestures={raise:[-57,-245,-30,-306],point:[26,-178,107,-213],talk:[-2,-145,72,-179],read:[-3,-145,54,-192],phone:[-5,-147,49,-199],think:[-14,-145,24,-223],hug:[-20,-148,28,-184],carry:[-6,-144,65,-148],walk:[-52,-158,-84,-117],dance:[-68,-243,-99,-303],bend:[-2,-139,33,-90],sit:[-12,-136,62,-124],rest:[-40,-154,-33,-105]}
+const seed=book.id*5+id,[coat,sleeve]=outfits[(seed+Math.floor(seed/8))%8],skin=['#dc895f','#a85842','#efb68f','#854135','#c06c48'][(seed+Math.floor(seed/7))%5],hair=opts==='elder'?'#eedac3':[ink,'#291a32','#69343d','#251e32','#502239'][(seed+Math.floor(seed/6))%5]
+const back=pose==='back',dance=pose==='dance',bend=pose==='bend',sit=pose==='sit',walk=pose==='walk',base=seed%3?ink:'#382840'
+function leg(d,ex,ey,angle,far){
+const color=far?'#171b32':base
+return L(d,color,29)+G(ex,ey,R(-10,-18,20,13,skin,4)+P('M-11-13 Q-1-8 10-14L21-8Q36-7 32 1H-14Z',dance?rose:plum)+L('M-13 1H31',dance?iv:och,2.7)+L('M10-9l-2 4m7-3l-2 4',gold,1.6),1,angle)
+}
+let legs=sit?leg('M0-122Q25-114 68-114L86-23',86,-2,0,true)+leg('M-20-121L31-109L35-23',35,-2,0):
+walk?leg('M-11-116L-18-69L-64-35',-75,-20,31,true)+leg('M12-120L49-76L66-23',66,-2,0):
+dance?leg('M-13-119L-80-92L-146-106',-165,-112,110,true)+leg('M13-123L20-64L23-23',23,-1,0):
+leg('M12-120L25-23',25,-2,0,true)+leg('M-13-120L-24-23',-24,-2,0)
+const gestures={raise:[-73,-237,-68,-309],point:[27,-169,103,-208],talk:[-4,-144,66,-174],read:[-18,-147,43,-183],phone:[-8,-146,47,-193],think:[-10,-145,18,-212],hug:[-32,-156,22,-186],carry:[-16,-138,36,-139],walk:[-52,-157,-78,-116],dance:[-75,-235,-100,-305],bend:[-8,-142,27,-95],sit:[-12,-146,51,-120],rest:[-40,-153,-34,-101]}
+let grip=''
 function arm(far){
-const [ex,ey,hx,hy]=far?(pose==='dance'?[81,-236,154,-251]:['carry','read','walk','hug'].includes(pose)?[58,-157,79,-142]:[44,-154,48,-109]):gestures[pose]||gestures.rest
-let a=Math.atan2(hy-ey,hx-ex)
-return L(`M${far?26:-26} -201L${ex} ${ey}L${hx-12*Math.cos(a)} ${hy-12*Math.sin(a)}`,far?coat:sleeve,26)+G(hx,hy,C(0,0,15,skin,8)+C(3,-6,7,skin,4)+R(-18,-12,5,24,far?sleeve:coat),1,a*180/Math.PI)
+const playing=book.id===5&&id===1&&pose==='carry'
+const [ex,ey,hx,hy]=far?(playing?[64,-146,86,-171]:dance?[81,-234,151,-232]:['read','carry','hug'].includes(pose)?[58,-159,78,-143]:walk?[54,-162,80,-138]:sit?[54,-158,74,-127]:[43,-157,47,-110]):playing?[-20,-139,15,-141]:gestures[pose]||gestures.rest
+const a=Math.atan2(hy-ey,hx-ex),c=far?coat:sleeve
+const hand=G(hx,hy,P(pose==='point'&&!far?'M-9-7L20-6Q25-3 20-1L10 0Q12 9 4 9L-10 7Z':'M-9-7Q-1-9 5-8L16-6Q23-3 15 2L7 7Q4 9-10 7Z',skin)+P('M-7-5Q4-17 8-11L2-5Z',skin),1,a*180/Math.PI)
+if(!far&&prop&&['phone','read','carry'].includes(pose))grip=playing?G(17,-138,C(0,0,13,skin,7)+C(3,-6,6,skin,4),1,20)+G(85,-171,C(0,0,10,skin,6)+L('M-5 -2V-8M0-2V-9M5-2V-7',skin,3),1,-28):pose==='carry'?G(36,-139,C(0,0,13,skin,7)+C(3,-6,6,skin,4)):G(hx-1,hy,C(0,0,8,skin,6)+C(1,-5,4,skin,5))
+return L(`M${far?25:-25} -201L${ex} ${ey}L${hx-10*Math.cos(a)} ${hy-10*Math.sin(a)}`,c,24)+G(hx,hy,R(-20,-12,9,24,far?sleeve:coat,2)+R(-12,-10,5,20,iv,1),1,a*180/Math.PI)+hand
 }
-const head=G(0,-254,C(-8,-4,39,hair,45)+(seed%4===1?C(-38,-32,23,hair):seed%4===0?P('M-35 -24Q-65 20-48 69L-9 71L6 8Z',hair):seed%4===2?rep(6,i=>C(-28+i*11,-34-Math.sin(i*.65)*12,15,hair)):'')+(back?'':C(3,0,32,skin,38)+P('M29 -9L41 9L30 12Z',skin)+P('M-35 3Q-48-46-6-48Q26-50 36-22Q23-18 6-31Q-5-7-35 3',hair)+C(-23,4,8,skin,10)+C(-24,14,4,gold)+(seed%6===3?L('M-21 -4H34M13 -4Q20 19 33 -3',ink,3):'')),1,pose==='think'||pose==='read'?13:dance?-14:0)
-const torso=arm(true)+P('M-43 -115L-42 -192Q-42 -224-8 -226L15 -226Q39 -220 42 -192L48 -108Q4 -98-43 -115Z',coat)+P('M-16-229L16-229L20-186Z',iv)+P('M-12-247H12L15-211L-14-223Z',skin)+head+arm(false)+prop
-return G(x,y,dim(.25,C(0,0,75,ink,10))+legs+G(0,-116,G(0,116,torso),1,bend?35:dance?13:0),k,0,dir)
+const style=seed%4
+const head=G(0,-254,C(-7,-6,39,hair,44)+(style===1?C(-42,-27,23,hair)+L('M-39-47Q-23-41-29-14',och,3):style===0?P('M-38-19C-53 21-42 53-62 71Q-28 86-6 61L4 6Z',hair)+dim(.13,L('M-38 15Q-37 43-47 62',iv,2)):style===2?rep(6,i=>C(-29+i*11,-34-Math.sin(i*.65)*10,14,hair)):'')+(back?'':P('M-25-25Q-10-45 20-30Q32-23 31-7L38 5Q40 9 32 10Q30 38 14 38Q-19 32-24 7Z',skin)+P('M-37 7Q-49-44-7-49Q23-51 34-21Q24-15 6-30Q-4-9-28 5L-24 20Z',hair)+C(-23,5,7,skin,9)+C(-23,14,3.5,gold)+(seed%6===3?L('M-19 -4L34 -4M11 -4L14 5Q24 16 32 4L34-4',ink,3)+L('M20-1l-3 5',iv,1.5):''))+dim(.13,L('M-36-23Q-29-43-8-42',iv,3)+L('M-33-31Q-26-43-18-46',iv,1.6)),1,pose==='think'||pose==='read'?9:dance?-10:0)
+const torso=arm(true)+P('M-44-108L-41-192Q-42-220-12-225L13-225Q36-220 40-193L47-108Q4-101-44-108Z',coat)+dim(.2,P('M-41-200L-9-148L-21-110H-43Z',ink))+L('M-38-113Q1-108 41-113',sleeve,3)+(back?'':P('M-19-224L16-223L19-178Z',iv)+P('M-13-248H12L15-211L-13-221Z',skin)+dim(.19,P('M-13-235L13-221V-213Z',plum))+P('M-13-225L-24-215L-9-211L-16-203L21-174Z',sleeve)+C(23,-158,2.6,gold))+head+arm(false)+prop+grip
+return `<g data-person="${id}">${G(x,y,dim(.24,C(0,1,walk?101:68,ink,9))+legs+G(0,-116,G(0,116,torso),1,bend?27:dance?12:0),k,0,dir)}</g>`
 }
-const tree=(x,y,k=1,c=pine)=>G(x,y,C(0,-145,65,c,105)+C(-43,-112,43,c,57)+L('M0 0V-190M0 -105L-34 -141M0 -87L31 -124',ink,7),k)
-const lamp=(x,y)=>G(x,y,L('M0 0V-225M-37 0H37',ink,8)+dim(.15,P('M-35 -180L-127 0H127L35 -180Z',gold))+C(0,-195,23,gold)+P('M-35 -248H35L58-193H-58Z',och))
-const floor=(c,y=418)=>R(-4000,y,9000,3500,c)+dim(.14,rep(8,i=>L(`M-2000 ${y+12+i*i*7}h4500`,ink,2)))
-const skyline=(y,c)=>rep(26,i=>G(i*78-470,y-(i*49%150),R(0,0,79,280,c)+rep(6,j=>R(12+j%2*33,17+Math.floor(j/2)*29,15,16,(j+i)%3?'#ffffff22':gold))))
-const shelf=(x,y,k=1)=>G(x,y,R(-87,0,174,326,plum)+rep(4,j=>G(0,j*78,rep(9,i=>R(-75+i*17,16+(i*11+j*7)%25,14,57-(i*11+j*7)%25,[rose,och,iv,blue,mint][(j+i)%5],1))+R(-90,73,180,9,wood))),k)
-const windowArt=(x,y,k=1)=>G(x,y,R(-122,-147,244,294,gold,120)+R(-112,-137,224,274,rose,112)+C(19,-46,48,gold)+P('M-108 22L-47-11L22 38L107 8L99 67H-95Z',wine)+L('M0-139V140M-112 0H112',iv,8),k)
-const crowd=(y,qty=8,step=94)=>rep(qty,i=>G(450+(i-(qty-1)/2)*step,y+i%2*13,C(0,-50,33,i%2?ink:plum,41)+R(-54,-22,108,120,i%2?ink:plum,36)))
+const tree=(x,y,k=1,c=pine)=>G(x,y,dim(.18,C(0,0,68,ink,9))+C(0,-145,65,c,105)+C(-43,-112,43,c,57)+dim(.34,C(18,-164,42,'#55a388',74))+L('M0 0V-190M0 -105L-34 -141M0-155L25-182M0 -87L31 -124',ink,6)+rep(8,i=>G(i%2?36:-28,-107-i*14,C(0,0,4,mint,10),.72,i%2?39:-32)),k)
+const lamp=(x,y)=>G(x,y,C(0,0,47,plum,7)+L('M0 0V-225',och,6)+dim(.13,P('M-35 -180L-127 0H127L35 -180Z',gold))+C(0,-195,23,iv)+P('M-35 -248H35L58-193H-58Z',och)+rep(7,i=>L(`M${-31+i*10} -246L${-49+i*16} -195`,gold,2))+L('M-56-193H56',iv,4))
+
+const floor=(c,y=418)=>R(-4000,y,9000,3500,c)+dim(.19,rep(9,i=>L(`M-2000 ${y+12+i*i*8}h4500`,ink,2))+rep(26,i=>L(`M${i*93-700} ${y}l${(i*93-1150)*3} 1030`,ink,1.6)))+dim(.21,L(`M-2400 ${y+3}h4800`,gold,3))
+const skyline=(y,c)=>rep(26,i=>G(i*78-470,y-(i*49%150),R(0,0,79,280,c)+R(14,-11,32,14,c)+R(0,0,13,215,'#25183129')+rep(8,j=>R(14+j%2*32,14+Math.floor(j/2)*30,15,17,(j+i)%3?'#ffffff25':gold))))
+const shelf=(x,y,k=1)=>G(x,y,R(-91,-7,182,345,wood,4)+R(-87,0,174,326,plum)+rep(4,j=>G(0,j*78,rep(9,i=>G(-75+i*17,16+(i*11+j*7)%22,R(0,0,14,57-(i*11+j*7)%22,[rose,och,iv,blue,mint][(j+i)%5],1)+R(2,5,10,2,'#ffffff85')+R(2,10,10,2,'#351a3240')+R(4,19,6,9,'#50243750')))+R(-90,73,180,9,wood)+R(-89,73,178,2,och))),k)
+const windowArt=(x,y,k=1)=>G(x,y,R(-133,-155,266,303,'#46203b66',127)+R(-124,-147,248,289,gold,121)+R(-114,-137,228,269,rose,112)+C(36,-57,44,gold)+dim(.35,L('M-59-67H14M-76-57H-28M22-29H87',iv,6))+P('M-112 18L-49-21L28 36L112 3L101 66H-103Z',wine)+P('M-104 57L-36 27L9 52L80 35L99 74L69 107H-66Z',pine)+R(-112,69,224,68,pine)+dim(.21,P('M-67-108L-105 5V57L-27-131Z',iv))+L('M0-139V140M-112 0H112',iv,7)+R(-142,126,284,14,gold,4)+R(-130,140,260,6,wood,2),k)
+const crowd=(y,qty=8,step=94)=>rep(qty,i=>G(450+(i-(qty-1)/2)*step,y+i%3*10,C(0,-50,31,i%2?ink:plum,39)+(i%3===0?C(-14,-85,15,plum):'')+R(-54,-25,108,127,i%2?ink:plum,33)))
 const sign=(x,y,t,c=ink)=>G(x,y,R(-100,-23,200,46,c,7)+T(0,7,t,iv,17))
 const envelope=R(-96,-60,192,120,gold,6)+P('M-96-56L0 19L96-56Z',iv)+C(0,11,17,wine)
 const frameArt=(x,y,k=1)=>G(x,y,R(-69,-86,138,172,ink,5)+R(-61,-78,122,156,iv)+C(-13,-28,32,och)+P('M-52 24L-4-12L52 30V65H-52Z',wine)+P('M-52 48L22 10L52 41V66H-52Z',pine),k)
-
+let sceneNumber=0;
 const speech=n=>book.id?['<','>'].includes(pages[n][3]):/^(Lia|Mãe|Helena)/.test(pages[n][1])
 const right=n=>book.id?pages[n][3]==='>':['Helena','Mãe'].includes(pages[n][1])
 function stage(n){
@@ -296,9 +304,9 @@ let sky=rose,base='',cast='',front='',cx=450,cy=296,span=798,high=400,mode='top'
 const A=(x,y,p,k=1,d=1,obj='',i=0,opt='')=>actor(i,x,y,p,k,d,obj,opt)
 const B=(x,y,p,k=1,d=-1,obj='',opt='')=>A(x,y,p,k,d,obj,1,opt)
 const note=G(61,-189,paper(),.31,15),phone=G(57,-201,cell(),.23,13),folder=G(59,-145,R(-46,-33,92,66,och,4)+R(-37,-25,74,8,iv),1,-9)
-const plant=(x,y,k=1)=>G(x,y,rep(5,i=>G(0,0,P('M0 0Q-28-60 0-98Q26-58 0 0',i%2?pine:'#41817a'),1,i*36-72))+P('M-35 0H35L26 53H-24Z',red),k)
+const plant=(x,y,k=1)=>G(x,y,rep(5,i=>G(0,0,P('M0 0Q-28-60 0-98Q26-58 0 0',i%2?pine:'#41817a')+L('M0-3V-74','#ffe4aa44',2),1,i*36-72))+P('M-35 0H35L26 53H-24Z',red)+R(-38,-3,76,10,och,2)+L('M-28 17h56',rose,4),k)
 const board=(t,c=pine)=>R(190,42,520,248,wood,6)+R(200,52,500,228,c,4)+T(450,113,t,iv,26)
-const desk=(x,y,k=1,c=wood)=>G(x,y,R(-149,0,20,210,plum)+R(130,0,20,210,plum)+R(-168,-8,336,24,c,5),k)
+const desk=(x,y,k=1,c=wood)=>G(x,y,R(-149,0,17,116/k,plum)+R(132,0,17,116/k,plum)+R(-148,0,296,28,'#663743')+R(-168,-8,336,22,c,5)+L('M-164-5H164','#ffaa7755',4),k)
 const beam=(x,c)=>dim(.17,P(`M${x-24} -110L${x-188} 433H${x+188}L${x+24} -110Z`,c))+dim(.25,C(x,436,176,c,26))
 const close=(l,r,y=257,w=380)=>{if(speech(n)){cx=right(n)?r:l;cy=y;span=w;high=335;mode=right(n)?'r':'l'}}
 const focus=(x,y,width=440,height=320)=>{cx=x;cy=y;span=width;high=height}
@@ -312,10 +320,10 @@ const keys=L('M-50 -13a34 34 0 1 1 3 0',gold,8)+G(-41,-8,L('M0 0v86h23m-23-22h15
 const ruler=R(-132,-14,264,28,och,3)+rep(31,i=>R(-120+i*8,-14,2,i%5?8:17,wood))
 const lectern=(x,y)=>G(x,y,P('M-60 0H60L46 140H-46Z',wood)+R(-73,-9,146,17,och,3)+L('M-37 0q0-49 30-49',ink,5)+C(-7,-49,7,ink))
 const clock=(x,y,h=1)=>G(x,y,C(0,0,49,plum)+C(0,0,43,iv)+rep(12,i=>G(0,0,R(-1,-40,3,6,wood),1,i*30))+L('M0-30V0L19 10',ink,5),h)
-const guitar=G(23,-140,C(-28,0,35,och)+C(10,0,27,och)+R(21,-8,104,16,wood,5)+C(0,0,15,plum)+L('M-39 -3H112M-39 3H112',iv,2),1,-28)
+const guitar=G(23,-140,C(-28,0,35,och)+C(10,0,27,och)+R(21,-8,104,16,wood,5)+C(0,0,17,iv)+C(0,0,14,plum)+R(-39,-14,6,28,wood)+R(116,-12,21,24,och,4)+rep(3,i=>C(119+i*7,-14,2,iv)+C(119+i*7,14,2,iv))+rep(8,i=>R(36+i*10,-8,1,16,gold))+L('M-36 -3H121M-36 3H121',iv,1.3),1,-28)
 const wave=(x,y,k=1)=>G(x,y,rep(38,i=>{let h=6+Math.abs(Math.sin(i*2.4)*55*Math.sin(i*.24));return R(-150+i*8,-h/2,5,h,i%4?mint:gold,3)}),k)
 const group=(count=4)=>rep(count,i=>A(163+i*(567/(count-1)),387,i%3===0?'raise':i%3===1?'read':'think',.61,i<count/2?1:-1,'',i+3))
-const kitchen=()=>floor(wood)+R(160,40,580,198,wine)+rep(4,i=>R(168+i*144,48,130,182,'#bd614e',5)+C(281+i*144,190,5,gold))+R(50,261,800,145,plum)+R(30,245,840,23,och)+G(490,222,bookpile,.6)
+const kitchen=()=>floor(wood)+R(160,40,580,157,wine)+rep(4,i=>R(168+i*144,48,130,141,'#bd614e',5))+R(50,261,800,145,plum)+R(30,245,840,23,och)+G(446,236,bookpile,.56)
 switch(id){
 
 case 0:{
@@ -330,9 +338,9 @@ cast=A(315,440,n===11?'think':'read',.68,1,n===11?'':note)+B(589,431,'carry',.98
 front=desk(590,342,.94)+C(560,325,45,iv,12)
 close(322,590,right(n)?258:324,366)
 }else{
-base=home()+chair(630,361,plum,1.12)
+base=home()+chair(630,340,plum,.98)
 cast=B(631,447,'sit',.95,-1)+A(n===17?211:292,442,n===17?'walk':n===3?'phone':n===1||n===18?'talk':'think',1,1,n===3?phone:'')
-front=G(232,395,bag(wood),.77)
+front=G(154,410,bag(wood),.71)
 close(303,609,right(n)?270:240,n%3?354:424)
 }break}
 case 1:{
@@ -347,13 +355,13 @@ close(361,638,284,n===4?330:455);break}
 case 2:{
 if(n===5){object(paper('PLANTA')+G(0,4,ruler,1,32),blue);break}
 if(n===7){sky=plum;base=R(216,-200,468,688,ink)+R(228,74,220,410,blue)+R(453,74,220,410,blue)+sign(450,45,'↓  06')+floor(ink,464);cast=A(453,451,'back',1.18);break}
-sky='#527b84';base=floor(plum)+R(137,38,590,239,pine)+rep(4,i=>G(221+i*139,141,paper(),.75,5-i*4)+R(181+i*139,93,73,73,mint)+L(`M${181+i*139} 165l45-57 28 45`,pine,4))
+sky='#527b84';base=floor(plum)+R(137,38,590,239,pine)+rep(4,i=>G(221+i*139,141,paper(),.75)+R(181+i*139,93,73,73,mint)+L(`M${181+i*139} 165l45-57 28 45`,pine,4))
 cast=A(293,440,n===4?'point':n===0?'bend':'carry',1,1,n===4?'':folder)+B(642,438,'talk',.93)
-front=desk(446,344,1.45)+G(433,324,ruler,.73,-4)+G(592,311,bookpile,.61)
+front=desk(446,344,1.45)+G(433,322,ruler,.73,0)+G(592,322,bookpile,.61)
 if(n===end)object(R(-164,-100,328,203,ink,12)+R(-155,-89,310,178,iv)+T(0,-49,'NOVO E-MAIL',wood,15)+T(0,12,'Esse desenho é meu.',ink,21)+R(-190,100,380,13,blue,5),pine,0)
 else close(302,621,237,n%2?392:329);break}
 case 3:{
-sky='#4a4067';base=floor(plum)+R(169,23,562,257,ink)+R(180,35,540,230,iv)+T(450,88,'SEMINÁRIO',pine,27)+rep(5,i=>R(313+i*58,220-[55,103,67,43,87][i],42,[55,103,67,43,87][i],[rose,red,och,mint,pine][i],3))+beam(466,iv)
+sky='#4a4067';base=floor(plum)+R(169,23,562,257,ink)+R(180,35,540,230,iv)+(speech(n)?'':T(450,88,'SEMINÁRIO',pine,27))+rep(5,i=>R(313+i*58,220-[55,103,67,43,87][i],42,[55,103,67,43,87][i],[rose,red,och,mint,pine][i],3))+beam(466,iv)
 if(n===4){object(rep(3,i=>G((i-1)*108,0,R(-50,-59,100,115,iv,7)+R(-50,-59,100,28,red,4)+T(0,26,['04','18','25'][i],ink,37),1,i*8-8)),blue);break}
 cast=A(n>=8?392:241,441,n===1?'think':n>=8?'talk':'read',.85,1,note)+B(n>=8?575:486,433,n===3?'point':'talk',.91)
 front=lectern(460,304)+crowd(528,11)
@@ -362,23 +370,23 @@ break}
 case 4:{
 sky='#b57456';base=floor('#764448')+shelf(174,62)+shelf(737,62)+windowArt(457,152,.94)
 if(n>=5&&n<=7){object(paper('O SAPATO')+G(0,0,R(-105,-20,210,40,gold,5)+T(0,5,n===7?'Estou pensando que…':'Vão achar infantil.',ink,14),1,4)+G(95,0,pen,.86,-70),pine,5);break}
-cast=chair(300,365,red,.86)+chair(600,377,blue,.88)+B(606,448,'sit',.88)+A(n>=10?445:301,444,n>=10?'read':n===0?'walk':'hug',n>=10?1:.88,1,n>=10?note:'')
-front=G(219,411,bag(),.7)+crowd(542,5,147)
+cast=chair(300,350,red,.86)+chair(600,348,blue,.88)+B(606,448,'sit',.88)+A(n>=10?445:301,444,n>=10?'read':n===0?'walk':'hug',n>=10?1:.88,1,n>=10?note:'')
+front=G(194,405,bag(),.7)+crowd(542,5,147)
 close(316,591,264,381);break}
 case 5:{
 sky='#412f50';base=floor(ink)+rep(9,i=>R(126+72*i,32,60,259,i%2?plum:'#643657',7))+wave(450,122,1.7)+beam(341,rose)
 if(n===4){object(cell('BANDA')+G(103,0,L('M-55 16v-58L5-59V0',gold,10)+C(-68,17,19,gold,14)+C(-7,1,19,gold,14)),wine);break}
 cast=(n===5?'':A(355,446,n===8?'read':n===1?'think':'talk',1,1,n===8?note:''))+B(622,431,'carry',.84,-1,guitar)
-front=G(418,230,mic,1.67)+G(219,370,piano,.76)+R(106,385,9,111,ink)+R(324,385,9,111,ink)
+front=G(454,237,mic,1.63)+G(190,360,piano,.7)+L('M104 377L268 453M268 377L104 453',ink,8)
 close(339,601,248,398)
 break}
 case 6:{
 sky='#e4a06c'
 if(n===4){object(G(-67,0,paper('DOMINGO'),.94)+G(68,0,paper('CONSULTAS'),.94)+L('M0-84V83',wood,5)+G(-70,5,R(-46,-29,92,63,wood,5)+rep(5,i=>R(-39,-24+i*10,78,7,i%2?red:gold))),pine,8);break}
 if(n<7){
-base=kitchen()+clock(445,124,.89)+R(331,288,204,119,ink,8)+R(345,312,176,74,wood,6)+rep(4,i=>C(373+i*41,300,6,iv))
-cast=A(284,434,n===0?'bend':n===5?'hug':'carry',.94,1,n===5?'':G(83,-148,R(-61,-14,122,36,red,7)+R(-54,-20,108,18,gold,6)+rep(6,i=>C(-41+i*16,-14,5,och))))+B(646,433,'walk',.96)
-front=chair(540,406,plum,.81)
+base=kitchen()+R(331,284,204,126,ink,8)+R(345,312,176,74,wood,6)+rep(4,i=>C(373+i*41,300,6,iv))
+cast=A(284,434,n===0?'bend':n===5?'hug':'carry',.94,1,n===5?'':G(73,-148,R(-61,-14,122,36,red,7)+R(-54,-20,108,18,gold,6)+rep(6,i=>C(-41+i*16,-14,5,och))+R(-67,-6,134,6,wood,3)+L('M-32-27q-8-6 0-18M0-25q7-7 0-20M32-27q-8-7 0-18','#ffefc5aa',3)))+B(646,433,'walk',.96)
+front=chair(540,374,plum,.81)
 close(302,631,268,413)
 }else{
 base=home()+frameArt(237,143,.7);cast=A(195,422,'walk',.82)+B(686,430,'talk',.88)+A(409,398,'carry',.75,1,G(61,-145,C(0,0,75,och,21)+rep(4,i=>L(`M${i*26-49} -9l-8 17`,iv,4))),4,'elder')
@@ -389,22 +397,22 @@ case 7:{
 sky='#4b426a';base=floor('#322946')+R(20,50,860,350,'#665782',28)+windowArt(217,185,.75)+R(373,-450,53,892,plum)+R(426,-450,570,878,'#aa665e')+lamp(743,401)
 if(n<8){
 cast=A(262,443,'phone',.92,1,phone)+B(622,438,n===2?'point':'phone',.95,-1,n===2?'':phone)
-front=G(445,165,fx('pop',cell('PAI')),.89,8)+rep(3,i=>R(346+i*23,240-i*10,12,12,iv,6))
+front=G(445,187,fx('pop',cell('PAI')),.89,8)+rep(3,i=>R(346+i*23,240-i*10,12,12,iv,6))
 if(n===3)object(G(-80,0,cell('PAI',wine),1,-8)+G(80,0,cell('MÃE'),1,12),plum,0)
 else close(264,613,263,354)
 }else{
-sky='#af746a';base=floor(plum)+R(315,65,270,253,iv,9)+R(315,65,270,52,red,9)+T(450,100,'SÁBADO',iv,24)+rep(28,i=>R(332+i%7*35,135+Math.floor(i/7)*42,27,31,[12,13].includes(i)?och:'#d7ad91',4))
+sky='#af746a';base=floor(plum)+R(315,65,270,253,iv,9)+R(315,65,270,52,red,9)+(speech(n)?'':T(450,100,'SÁBADO',iv,24))+rep(28,i=>R(332+i%7*35,135+Math.floor(i/7)*42,27,31,[12,13].includes(i)?och:'#d7ad91',4))
 cast=A(274,442,'raise',.86)+B(631,437,'point',1)
 close(280,612,270,410)
 }break}
 case 8:{
 sky='#b88063';base=floor('#74404b',393)+P('M-2500-2300H221V394L-2500 1400Z',wine)+P('M679-2300H3500V1400L679 394Z',wine)+R(346,26,208,375,plum)+R(356,38,187,360,pine)+R(373,55,151,171,'#ffffff13')+C(521,258,9,gold)+P('M390 402H513L811 990H35Z',och)
 const hooks=R(-125,-66,250,24,wood,7)+rep(3,i=>G(i*90-90,-43,L('M0-8v28q18 17 20-5',gold,7)))
-base+=G(286,184,hooks,.66)
+base+=G(269,169,hooks,.62)
 if(n===4){object(hooks+P('M-82-26l-48 32-7 56 20 3 6-25v70h72V28l25 33 9-11-21-68Z',blue)+P('M9-26l-48 32 2 67 18-9 2-22v74h74V26l17 24 17-8-23-61Z',wine),rose,0);break}
 cast=A(290,441,n===0?'walk':n===5?'point':'talk',.81)+B(651,434,n===0?'bend':'talk',.99)
-if(n<8)front=G(443,395,bag(),1.06,31)
-else {cast+=A(473,401,'raise',.72,-1,'',2);front=G(216,218,bag(och),.52)}
+if(n<8)front=G(443,389,bag(),.93,17)
+else {cast+=A(473,401,'raise',.72,-1,'',2);front=G(214,179,bag(och),.52)}
 close(307,622,277,403);break}
 case 9:{
 sky='#282542';base=hall()+beam(605,iv)+C(450,431,272,'#efab7055',38)
@@ -425,15 +433,15 @@ cast=A(440,447,'hug',.95)
 front=rep(3,i=>G(224+i*224,106+i%2*70,R(-98,-23,196,45,iv,21)+T(0,6,['Quer carona?','Tem uma vaga!','E um curso?'][i],plum,17)))
 close(442,696)
 }else{
-base=floor(blue)+R(153,18,211,393,plum)+R(168,34,183,379,och)+R(690,232,97,188,iv,10)+R(707,140,63,96,mint,16)+R(709,263,58,76,blue)+plant(539,342,1.4)
-cast=A(345,443,n===3?'walk':'carry',.98,1,G(60,-155,P('M-15-17H15L10 13H-10Z',iv)))+B(592,434,n===8?'bend':n===6?'talk':'think',.93)
-front=R(475,350,115,13,wood,4)+G(535,341,cell(),.28,88)
+base=floor(blue)+R(153,18,211,393,plum)+R(168,34,183,379,och)+R(731,232,97,188,iv,10)+R(748,140,63,96,mint,16)+R(750,263,58,76,blue)+plant(488,303,.8)
+cast=A(345,443,n===3?'walk':'carry',.98,1,G(45,-151,P('M-15-17H15L10 13H-10Z',iv)+R(-15,-18,30,5,mint,2)))+B(592,434,n===8?'bend':n===6?'talk':'think',.93)
+front=R(463,350,115,13,wood,4)+R(477,361,9,90,plum)+R(554,361,9,90,plum)+G(533,341,cell(),.19,90)
 close(361,578,246,n===7?335:391)
 }break}
 case 11:{
 sky='#a46d71';base=floor(plum)+R(186,34,536,238,wood)+R(200,48,508,210,'#ce9168')+rep(10,i=>G(253+i%5*98,103+Math.floor(i/5)*94,paper(),.42,8-i*2))
 if(n===4){object(envelope+G(76,-18,paper('DESCULPA'),.77,18),pine);break}
-if(n===8||n===end){base+=group();cast=A(456,452,'back',1.12);front=crowd(543,5,170)}
+if(n===8||n===end){cast=group(5);front=crowd(543,5,170)}
 else{cast=A(381,442,n===0?'hug':n>=5?'read':'think',1.04,1,n>=5?note:'')+B(682,432,n===2?'think':'talk',.86)+A(190,405,'back',.75,1,'',3);front=crowd(540);close(404,671,251,n===5?326:400)}
 break}
 case 12:{
@@ -459,12 +467,12 @@ close(242,464)
 case 14:{
 if(n===4){object(R(-170,-86,340,170,ink,15)+wave(0,0,.94)+T(0,-53,'03   DEPOIMENTOS',iv,15)+R(-135,47,270,4,mint)+C(-12,49,8,red),blue,0);break}
 if(n<7){
-sky='#633858';base=floor(plum)+R(193,50,527,235,ink,18)+wave(452,214,1.43)+sign(450,112,'NO AR',red)
+sky='#633858';base=floor(plum)+R(193,50,527,235,ink,18)+wave(452,214,1.43)+(speech(n)?'':sign(450,112,'NO AR',red))
 cast=A(306,426,n===1?'read':'talk',.99,1,n===1?note:'')+B(614,436,'point',1)
-front=G(389,268,mic,1.22)+G(535,268,mic,1.22)+R(92,377,729,155,ink,8)+rep(14,i=>R(239+i*31,390,7,46,blue)+R(234+i*31,391+i%3*13,17,10,i%3?iv:red))
+front=G(389,252,mic,1.03)+G(535,252,mic,1.03)+R(92,377,729,155,ink,8)+rep(14,i=>R(239+i*31,390,7,46,blue)+R(234+i*31,391+i%3*13,17,10,i%3?iv:red))
 close(322,589,260,366)
 }else{
-sky=ink;base=floor(plum)+rep(6,i=>shelf(42+i*166,38,.98))+beam(456,iv)+clock(468,87,.9)
+sky=ink;base=floor(plum)+rep(6,i=>shelf(42+i*166,38,.98))+beam(456,iv)+clock(468,135,.78)
 cast=rep(4,i=>A(227+i*137,420,'read',.72,1,note,i+2))
 front=desk(450,345,1.89)+G(520,311,bookpile,.7)+A(685,476,'back',1.16)
 if(n===8){front=A(326,447,'phone',1,1,phone);close(324,612)}
@@ -473,9 +481,9 @@ case 15:{
 sky='#598680'
 if(n===4||n===7||n===end){
 object(G(-83,0,R(-77,-96,154,192,blue,7)+rep(4,i=>R(-55,-69+i*40,103,25,iv,4)+T(-6,-51+i*40,['Ouvir','Anotar','Retomar','Conferir'][i],ink,12)))+G(94,6,cell('RETORNOS'),.96),plum,0);break}
-if(n>=5&&n<=8){base=floor(pine)+R(132,75,631,245,mint)+sign(440,130,'RECEPÇÃO');cast=A(455,435,'think',.96);front=desk(443,355,1.73)+G(568,311,cell(),.4,17)+G(302,325,bookpile,.76);if(n===6)close(447,615)}
+if(n>=5&&n<=8){base=floor(pine)+R(132,57,631,263,mint)+sign(445,99,'RECEPÇÃO');cast=A(455,435,'think',.96);front=desk(443,355,1.73)+G(568,307,cell(),.4,0)+G(302,329,bookpile,.76);if(n===6)close(447,615)}
 else{base=floor('#483552')+frameArt(175,137)+lamp(735,409)+R(406,63,247,266,iv,9)+rep(4,i=>R(435,93+i*54,175-i%2*69,25,[pine,och,rose,blue][i],7))
-cast=chair(276,353,plum)+A(283,440,'read',.95,1,note)+B(655,436,n===2?'think':'point',1)
+cast=chair(276,337,plum,.95)+A(283,440,'read',.95,1,note)+B(655,436,n===2?'think':'point',1)
 close(298,623,244)}
 break}
 case 16:{
@@ -491,7 +499,7 @@ sky='#be7866';base=floor(wine)+R(218,39,514,332,iv,8)+R(229,50,492,309,'#92c3b6'
 if(n===4){object(G(-19,0,paper('ENTREVISTA'),.97)+G(0,35,P('M-121-37H-17L0-19H125L111 77H-110Z',wine)+T(0,31,'PARTICULAR',iv,16)),wood);break}
 if(n===3||n>=8){
 sky='#5b726e';base=floor(wood)+board('LEITURA')+rep(4,i=>R(341,144+i*25,i%2?166:207,5,iv))+shelf(803,82,.88)
-cast=chair(448,382,blue,.74)+A(447,448,n===3?'walk':'read',.73,1,n===3?'':note,3)
+cast=chair(595,365,blue,.74)+A(425,448,n===3?'walk':'read',.73,1,n===3?'':note,3)
 front=G(273,404,bag(wine),.72)+crowd(547,6,149)
 if(n===3)focus(447,320,567,333)
 }else{cast=A(309,439,'carry',1,1,folder)+B(642,433,n===6?'talk':'think',.98);front=plant(780,358,1.4);close(325,626)}
@@ -499,44 +507,105 @@ break}
 }
 const solo=()=>{mode='top';span=735;high=400;cx=450;cy=285}
 const diagram=(words,colors=[pine,wine,blue])=>{
-solo();sky=plum;base=dim(.21,rep(20,i=>C(450,305,840-i*42,i%2?plum:ink)));cast=rep(words.length,i=>G(450+(i-(words.length-1)/2)*234,300,fx('reveal step'+i,R(-104,-81,208,162,colors[i],30)+C(0,-70,25,gold)+T(0,-62,i+1,plum,22)+words[i].map((t,j)=>T(0,2+j*31,t,iv,t.length>15?15:19)).join(''))));front='';span=760;high=267
+solo();sky=plum;base=dim(.21,rep(20,i=>C(450,305,840-i*42,i%2?plum:ink)));cast=rep(words.length,i=>G(450+(i-(words.length-1)/2)*234,300,fx('reveal step'+i,R(-104,-81,208,162,colors[i],30)+C(0,-70,25,gold)+T(0,-62,i+1,plum,22)+words[i].map((t,j)=>T(0,2+j*31,t,iv,t.length>15?15:19)).join(''))));cast='<g class="cardsH">'+cast+'</g><g class="cardsV" style="display:none">'+rep(words.length,i=>G(450,185+i*115,fx('reveal step'+i,R(-173,-49,346,98,colors[i],18)+C(-127,0,23,gold)+T(-127,7,i+1,plum,22)+words[i].map((t,j)=>T(26,7+(j-(words[i].length-1)/2)*25,t,iv,t.length>15?18:21)).join(''))))+'</g>';front='';span=760;high=267
 }
 if(id===0&&n===20){solo();sky=plum;base=R(-2000,-2000,2450,4500,wood)+R(450,-2000,2400,4500,blue);cast=A(339,439,'think',.77)+A(563,439,'think',1,-1)+sign(256,136,'NA COZINHA')+sign(648,136,'NA SESSÃO');front=G(207,297,C(-32,0,26,iv,16)+R(-14,-5,87,10,iv),1,-20)+G(693,283,pen,.84,-22)}
 if(id===1&&n===0){object(R(-166,-99,332,216,wood,9)+R(-153,-86,306,190,plum,9)+G(-56,3,keys)+G(76,-15,fx('buzz',cell('PASSEIO')), .74,17)+R(-169,74,338,47,och,7)+C(0,98,11,plum),wine,0)}
 if(id===1&&n===10)diagram([['O desejo','de ir'],['A culpa','por querer ir'],['O acordo','com a avó']])
 if(id===2&&n===0){sky=blue;base=floor(plum)+board('PROJETO',iv)+R(310,85,276,148,mint)+P('M324 207V150L418 95L552 144V207Z',pine)+rep(4,i=>R(346+i*52,155,26,52,gold));cast=A(619,402,'point',.92,-1,'',4)+A(314,493,'back',1.24);front=crowd(556,8)}
 if(id===2&&n===11)diagram([['Na reunião','Nina se cala'],['Na oficina','Cris pega a régua'],['Com Cris','a raiva sai']])
-if(id===3&&n===0){sky=plum;base=hall()+sign(466,128,'05:00',ink)+C(461,408,167,plum,21);cast=A(365,434,'read',1.02,1,note);front=G(573,261,mic,1.49)+crowd(542,11)}
+if(id===3&&n===0){sky=plum;base=hall()+sign(516,119,'05:00',ink)+C(461,408,167,plum,21);cast=A(365,434,'read',1.02,1,note);front=G(573,261,mic,1.49)+crowd(542,11)}
 if(id===3&&n===10)diagram([['Lu pede','a troca'],['A tensão','diminui'],['Lu pede','mais vezes']])
 if(id===4&&n===0){sky=blue;base=floor(plum)+R(209,19,216,396,ink)+R(217,32,200,376,gold)+P('M218 407H417L740 730H-106Z','#fca96566');cast=chair(587,347,red,1.19)+chair(780,347,plum,1.19)+A(317,432,'walk',.87,1,G(-60,-113,bag(),.75));front=G(594,332,paper('CONTO'),.43,12)}
 if(id===4&&n===7)object(R(-180,-72,360,144,iv,13)+T(0,-18,'Estou tendo o pensamento',pine,18)+T(0,12,'de que vão achar meu',pine,18)+T(0,42,'conto infantil.',pine,18),wine,0)
 if(id===4&&n===11){object(G(-93,0,paper('O SAPATO'),.8)+G(67,16,P('M-69 -8Q-31 1-16-45L12-42Q24-4 68 9Q99 17 75 41H-69Z',red)+R(-75,37,157,14,iv,6)+L('M8-18l18-14M18-6l18-13',gold,4)),pine)}
-if(id===5&&n===0){sky=ink;base=wave(450,238,2.45)+beam(486,rose);cast=A(434,464,'think',1.19);front=G(430,156,L('M-62 1V-16Q0-112 61-16V0',och,14)+R(-67,-13,32,64,red,10)+R(44,-11,28,48,red,10))+G(470,414,piano,1.78)}
+if(id===5&&n===0){sky=ink;base=wave(450,238,2.45)+beam(486,rose);cast=A(434,464,'think',1.19);front=G(430,156,L('M-62 1V-16Q0-112 61-16V0',och,14)+R(-67,-13,32,64,red,10)+R(44,-11,28,48,red,10))+G(470,410,piano,1.78)+R(211,454,16,114,ink)+R(692,454,16,114,ink)}
 if(id===5&&n===end)diagram([['Resignação','“Sou ruim”'],['Evitação','“Vou faltar”'],['Hipercompensação','“E os erros','de vocês?”']])
-if(id===6&&n===0){cast=A(311,440,'bend',1,1,G(74,-146,R(-60,-18,120,37,red,8)+R(-54,-19,108,16,gold,6)));front=chair(603,366,plum)+G(601,313,frameArt(0,0),.53)}
-if(id===6&&n===9){solo();sky=wine;base=floor(plum)+beam(442,iv);cast=chair(448,352,red,1.2)+G(445,313,frameArt(0,0),.64);front=G(594,385,bookpile,.88)}
+if(id===6&&n===0){cast=A(311,440,'carry',1,1,G(74,-146,R(-60,-18,120,37,red,8)+R(-54,-19,108,16,gold,6)+rep(6,i=>C(-41+i*16,-14,5,och))+R(-67,-6,134,6,wood,3)+L('M-32-27q-8-6 0-18M0-25q7-7 0-20M32-27q-8-7 0-18','#ffefc5aa',3)));front=chair(603,348,plum)+G(601,297,frameArt(0,0),.5)}
+if(id===6&&n===9){solo();sky=wine;base=floor(plum)+beam(442,iv);cast=chair(448,352,red,1.2)+G(445,292,frameArt(0,0),.64);front=G(590,445,bookpile,.8)}
 if(id===7&&n===11){solo();sky=plum;base=L('M198 357L442 194L693 357',gold,5);cast=G(197,340,cell('PAI'),.94,-10)+G(698,340,cell('MÃE'),.94,10)+A(442,429,'think',.93)}
-if(id===8&&n===0){cast=G(459,351,bag(),1.8,25);front='';focus(458,330,531,296)}
-if(id===8&&n===end)object(R(-172,-92,344,42,wood,5)+rep(3,i=>G(-113+i*114,-64,L('M0-12V28q14 19 19-4',gold,8)+G(0,74,bag([och,wine,pine][i]),.92))),blue,0)
+if(id===8&&n===0){cast=G(459,338,bag(),1.67,14);front='';focus(458,330,531,296)}
+if(id===8&&n===end)object(R(-172,-92,344,42,wood,5)+rep(3,i=>G(-113+i*114,-64,L('M0-12V28q14 19 19-4',gold,8)+G(0,83,bag([och,wine,pine][i]),.92))),blue,0)
 if(id===9&&(n===3||n===8)){cast=fx('swapL',A(287,438,'walk',.93))+fx('swapR',B(624,438,'walk',.93));front=L('M306 146Q451 49 588 146l-24 -39M588 146l-52 -1',gold,7)}
 if(id===10&&n===0){cast=A(441,456,'hug',.87);front=rep(3,i=>G(217+i*228,139+i%2*9,fx('reveal step'+i,R(-99,-23,198,45,iv,22)+T(0,6,['Quer carona?','Tem uma vaga!','E um curso?'][i],plum,18))))}
-if(id===11&&n===0){sky='#a95754';base=floor(plum)+beam(447,iv);cast=A(452,448,'hug',.98);front=rep(4,i=>G(207+i*161,142+i%2*27,fx('reveal step'+i,R(-78,-28,156,56,iv,22)+T(0,5,['Tudo bem!','Relaxa…','Já passou.','Acontece!'][i],wine,19))))}
+if(id===11&&n===0){sky='#a95754';base=floor(plum)+beam(447,iv);cast=A(452,448,'hug',.89);front=rep(4,i=>G(201+i*166,118+i%2*17,fx('reveal step'+i,R(-78,-28,156,56,iv,22)+T(0,5,['Tudo bem!','Relaxa…','Já passou.','Acontece!'][i],wine,19))))}
 if(id===11&&(n===8||n===end)){cast=group(5);front=G(454,427,envelope,.46,-12)+crowd(549,6,148)}
 if(id===12&&n===0){cast=A(358,435,'phone',1,1,phone);front+=fx('pass',G(0,238,R(-139,0,402,181,och,23)+R(-122,15,367,75,ink,13)+rep(4,i=>R(i*90-114,22,80,61,blue,5))+C(-53,178,37,ink)+C(187,178,37,ink)+R(-138,112,399,24,red)))}
 if(id===12&&n===end){cast=group(5)+A(473,468,'read',.99,1,note);front=G(660,293,sign(0,0,'REUNIÃO • 19h'),.84)}
 if(id===13&&n===0){cast=A(347,444,'walk',.81,1,'',3)+B(655,421,'phone',.93,-1,phone)}
 if(id===13&&n===3){object(R(-151,-100,302,202,iv,9)+T(0,-62,'COR DOS BANCOS',ink,18)+rep(3,i=>G(i*90-90,15,R(-35,-30,70,46,[pine,och,red][i],4)+R(-39,20,78,13,wood)+L('M-29 34v18M29 34v18',plum,6))),pine,0)}
-if(id===14&&n===0){cast=A(375,425,'read',1.08,1,note);front=G(508,247,mic,1.39)+G(449,429,piano,1.64)}
+if(id===14&&n===0){cast=A(375,425,'read',1.08,1,note);front=G(508,247,mic,1)+R(144,368,620,158,ink,12)+rep(13,i=>R(178+i*45,397,6,69,blue)+R(170+i*45,403+i%4*13,22,11,i%3?iv:red,2))}
 if(id===14&&n===10)diagram([['Uma','publicação'],['Três pessoas','repetem'],['Parece haver','consenso']])
-if(id===15&&n===0){cast=chair(321,361,wine,1.08)+A(320,446,'read',1.05,1,note);front=G(626,322,paper('RESULTADOS'),1.13,9)}
+if(id===15&&n===0){cast=chair(321,334,wine,1.02)+A(320,446,'read',1.05,1,note);front=G(626,322,paper('RESULTADOS'),1.13,9)}
 if(id===16&&n===0){cast=A(420,441,'carry',1.05,1,G(61,-164,bookpile,.82));front=R(132,368,641,124,ink)+rep(8,i=>C(177+i*79,408,25,blue))+G(279,335,bookpile,.86)+G(626,344,bookpile,.89)}
 if(id===17&&n===0){sky='#8ab2ac';base=floor('#875052')+R(173,119,549,265,iv)+P('M106 128L450 18L791 128Z',red)+sign(451,144,'ESCOLA')+rep(4,i=>R(201+i*132,194,92,142,blue))+tree(135,418)+tree(781,414);cast=A(363,441,'walk',.97,1,folder)+A(552,438,'walk',.68,1,G(-38,-160,bag(och),.77),3);front=''}
 if(id===17&&n===end)diagram([['Pergunta','da escola'],['Informação','necessária'],['Privacidade','preservada']])
-if(speech(n)&&mode==='top'&&!key&&id!==15)mode=right(n)?'r':'l'
+if(id===10&&n===1){cast=B(560,442,'phone',1,-1,phone);base=floor(pine)+windowArt(433,152);front='';close(422,549)}
+if(id===10&&n===2)front=''
+if(id===9&&n>=4&&n<=7&&speech(n))mode=right(n)?'l':'r'
+if(id===14&&n===8)cast=''
+
+if(id===0&&n===23) {sky='#694658';base=home()+chair(630,340,plum,.98);cast=B(631,447,'sit',.95,-1)+A(320,443,'talk',1.01);front=''}
+if(id===1&&n>=9&&n!==10){front='';cast=cast.replace('translate(485 366)','translate(460 366)')}
+if(id===8&&n===8)front=G(213,179,bag(och),.52)
+if(id===15&&(n===5||n===8)){base=floor('#483552')+frameArt(180,130,.81)+lamp(743,410)+plant(530,378,.94);cast=B(590,443,n===5?'talk':'think',1.02);front='';close(300,584,246)}
+if(id===10&&n===2)base=floor(pine)+windowArt(433,152)
+if(id===10&&n===11)front=''
+
+if(id===14&&n===8)front+=G(513,310,bookpile,.78)
+if(id===1&&n>=9&&n!==10)key='lake'
+if(id===6&&n===9)key='empty'
+if(id===0&&n===20)key='memory'
+if(id===7&&n===11)span=875
+if(id===0&&(n===0||n===23)){high=442;cy=264}
+if(id===4&&n===10)focus(440,291,704,386)
+if(id===14&&n===7)focus(456,277,791,422)
+if(id===16&&n===0)focus(448,290,706,398)
+
+
+if(mode!=='top'&&speech(n)){
+const who=right(n)?1:0
+cast='<g class="speaker'+who+'">'+cast+'</g>'
+if(id===7&&n<8)front=''
+}
+
 if(mode!=='top'&&speech(n)){span*=n%3===1?.84:1;high*=n%3===1?.84:1;cy-=n%3===1?26:0}
 if(mode==='top'&&span===760)span=894;
+if(id===13&&n<7&&mode!=='top')span*=.92;
 if(n!==0&&mode==='top'&&!key){span*=n%2?.89:.97;high*=n%2?.9:.97}
-return `<svg aria-hidden="true" data-box="${[cx,cy,span,high].join(' ')}" data-mode="${mode}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${R(-5000,-5000,11000,11000,sky)}${base}<g class="cast">${cast}</g>${front}</svg>`
+const bgId='sc'+(++sceneNumber)
+const gradient=(name,a,b,o)=>`<linearGradient id="${bgId+name}" x1="0%" x2="25%" y1="0%" y2="100%"><stop stop-color="${a}" stop-opacity="${o}"/><stop offset=".58" stop-color="${a}" stop-opacity="0"/><stop offset="1" stop-color="${b}" stop-opacity="${o}"/></linearGradient>`
+const defs=`<defs>${gradient('light',iv,ink,.26)}${gradient('paper',gold,plum,.1)}<pattern id="${bgId}dots" patternUnits="userSpaceOnUse" width="53" height="59">${rep(51,i=>C(i*31%53,(i*i*17+41*i)%59,.35+i%4*.14,i%2?iv:ink))}</pattern></defs>`
+const wall=dim(.14,rep(10,i=>G(i*154-275,-4,R(-64,-120,133,535,'#fff2cc26')+L('M-63 400V-130M69 400V-130',iv,2))))+R(-2200,386,5000,30,'#34243c38')+L('M-2200 386h5000','#ffe7c34a',3)
+const pendant=(x,y,k=1)=>G(x,y,L('M0-700V-36',ink,4)+C(0,4,19,gold)+P('M-53 0Q-46-45 0-43Q45-45 53 0Z',pine)+L('M-52 1H52',och,4)+dim(.09,P('M-40 4L-131 346H131L40 4Z',iv)),k)
+const kitchenSet=rep(4,i=>G(234+i*145,75,L('M-56 2H56V104H-56Z','#eb976d',2)+R(38,70,7,27,gold,3)))+rep(3,i=>G(553+i*47,245,R(-17,-36-i*9,36,36+i*9,iv,5)+R(-18,-40-i*9,38,7,wood,3)+R(-14,-23,30,17,[pine,och,red][i],2)))+G(126,245,plant(0,-51),.71)
+const skylineLight=dim(.3,rep(22,i=>G(79*i%1100-78,330+i*89%133,R(-30,0,56,2,gold,1)+R(-12,7,41,2,iv,1))))
+const studio=rep(2,i=>G(i?775:121,375,R(-69,-160,138,197,ink,10)+C(0,-112,28,plum)+C(0,-112,17,blue)+C(0,-31,53,blue)+C(0,-31,46,plum)+C(0,-31,21,ink)+C(-6,-39,6,rose)+R(-58,37,116,12,plum,4)+R(-46,48,92,6,ink),.92))
+const wings=rep(2,i=>G(i?900:0,0,rep(5,j=>P(`M${j*32+27} -160Q${j*30+25} 135 48 272Q${j*20} 135 ${j*32+12} -160Z`,j%2?'#ffbc7f26':'#210e243b'))+L('M40 294Q71 367 82 580M16 297L-13 530','#ffbc7f26',6),1,0,i?-1:1))
+const streetlamp=(x,y)=>G(x,y,L('M0 0V-235Q0-265 28-265H65',ink,7)+R(38,-269,62,11,ink,5)+R(44,-258,49,5,iv)+dim(.12,P('M50-252L-35 0H181L88-252Z',gold)))
+const curtain=()=>rep(2,i=>G(i?792:104,0,rep(6,j=>R(j*24-76,-230,28,634,j%2?'#512840':'#71314a',12))+R(-78,254,154,9,och,4)))
+const stageSet=(id===0&&n===0)||id===9||id===3&&!n
+let detail=''
+if((!key||key==='lake')&&span!==894&&span!==760){
+if(stageSet)detail=wings+rep(7,i=>G(225+i*75,404,C(0,0,9,och,4)+dim(.09,P('M-5-3L-25-95H25L6-3Z',iv))))
+else if(id===0&&(n>=8&&n<=12||n===21)||id===6&&n<7)detail=kitchenSet+(id===6?clock(449,109,.77):'')
+else if(id===1&&n>=8)detail=skylineLight+dim(.69,rep(3,i=>G(298+i*48,113+i%2*22,L('M-16 0Q-7 -5 0 6Q7 -5 16 0',ink,3))))+rep(key==='lake'?0:2,i=>G(89+i*173,399,R(-12,-36,24,112,wood,4)+R(-13,-28,26,9,gold)))
+else if(id===12)detail=streetlamp(44,397)+streetlamp(756,396)+skylineLight+R(213,185,95,111,iv,4)+rep(6,i=>R(223,198+i*15,i%2?52:75,4,pine))
+else if(id===13&&n<7)detail=rep(2,i=>G(i?806:70,407,R(-71,-54,142,13,wood,3)+R(-71,-36,142,13,wood,3)+R(-78,-16,156,12,och,3)+L('M-61-51V14M61-51V14',ink,6)))+dim(.6,rep(24,i=>G(i*89%1000,360+i*73%110,L('M-3-6L0 0L4-7',mint,2))))
+else if(id===5||id===14&&n<7)detail=studio+L('M186 392Q290 434 322 414T454 423T677 411',ink,5)
+else if(id===2&&n!==7||id===16)detail=pendant(149,69,.76)+pendant(753,69,.76)
+else if(id===3||id===13)detail=curtain()+L('M167 23H738',ink,8)
+else if(id===4||id===14)detail=pendant(459,48,.79)
+else if(id===7&&n<8)detail=frameArt(582,86,.45)+G(177,388,plant(0,0),.83)
+else if(id===8)detail=pendant(453,78,.77)+dim(.33,rep(9,i=>L(`M${385-i*7} ${416+i*16}h${130+i*14}`,iv,3)))
+else if(id===10||id===11)detail=plant(75,357,1.1)+frameArt(803,125,.61)
+else if(id===15||id===17&&n>0)detail=plant(107,361,1.05)+pendant(800,65,.85)
+else if(id===6||id===1||id===0)detail=frameArt(172,122,.69)+G(817,389,plant(0,0),.77)
+}
+const isStreet=stageSet||id===12||id===13&&n<7||id===1&&n>=8||id===17&&n===0
+const under=(!key&&!isStreet?wall:'')+base+detail+R(-3500,-340,8000,1020,`url(#${bgId}light)`)
+const gloss=R(-3200,-310,7100,957,`url(#${bgId}paper)`)+dim(.085,R(-4500,-3000,10000,7500,`url(#${bgId}dots)`))
+return `<svg aria-hidden="true" data-box="${[cx,cy,span,high].join(' ')}" data-mode="${mode}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${defs}${R(-5000,-5000,11000,11000,sky)}${under}<g class="cast">${cast}</g>${front}${gloss}</svg>`
 }
 document.addEventListener('click',event=>{
 const trigger=event.target.closest('[data-ps-scene]');
@@ -565,7 +634,7 @@ article[data-side=r]:before{left:58%}
 p{font-size:clamp(18px,4.9vw,27px)}button{padding:0 12px}aside{width:19%;left:43%}header{letter-spacing:1px}
 }
 @media(max-height:560px){article,article.top{padding:14px;border-radius:16px}article.top{top:55px;width:77%}p{font-size:16px;margin-top:4px}small{font-size:11px;margin-top:4px}article.intro b{font-size:22px}header{top:5px}footer{bottom:6px}button{height:42px}article div{max-height:calc(100dvh - 165px)}}
-[hidden]{display:none!important}section{position:absolute;inset:0;overflow:auto;background:radial-gradient(circle at 88% 12%,#a15854,transparent 44%),linear-gradient(140deg,#60314b,#211931);display:flex;padding:24px 5%}nav{width:min(900px,100%);margin:auto}nav>button{float:right}nav strong{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:#ffcf9c}h1{font:normal clamp(34px,6vw,70px) Georgia;margin:16px 0 28px}ol{display:grid;gap:14px;padding:0;list-style:none}li button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 20px;text-align:left;width:100%;height:auto;padding:22px;background:#fff1db;color:#392338;border-radius:18px;transition:transform .22s}li button:hover{transform:translateY(-2px)}li u{grid-row:1/3;font:italic 28px Georgia;text-decoration:none;color:#aa544d}li sup{font-size:14px;color:#853f45}li h2{grid-column:2;font:normal clamp(20px,3.2vw,32px) Georgia;margin:0}li mark{background:none;color:#863a41;grid-row:1/3;grid-column:3;font-size:25px}header label{max-width:84%}header button{flex:none}@media(max-width:540px){li button{padding:18px 12px;gap:5px 12px}li sup{font-size:12px}nav strong{display:block;max-width:75%}header label{letter-spacing:.5px}}@media(prefers-reduced-motion:no-preference){.float{animation:bob 4s ease-in-out infinite alternate}.rain{animation:drop 1s linear infinite}.bounce{animation:bounce .9s ease-in infinite alternate}.pop{animation:pop .55s ease-out}}@keyframes bob{to{transform:translateY(-7px)}}@keyframes drop{to{transform:translate(-22px,78px)}}@keyframes bounce{from{transform:translateY(-65px)}}@keyframes pop{from{transform:scale(.9)}}@media(prefers-reduced-motion:no-preference){.buzz{animation:buzz .25s 3}.reveal{animation:appear .45s both}.step1{animation-delay:.15s}.step2{animation-delay:.3s}.step3{animation-delay:.45s}.pass{animation:pass 1.85s ease-in-out both}.swapL{animation:cross 1.15s ease-in-out both}.swapR{animation:crossR 1.15s ease-in-out both}}@keyframes buzz{50%{transform:translateX(5px)}}@keyframes appear{from{opacity:0;transform:translateY(20px)}}@keyframes pass{from{transform:translateX(-1400px)}to{transform:translateX(1700px)}}@keyframes cross{50%{transform:translate(168px,-34px)}to{transform:translateX(337px)}}@keyframes crossR{50%{transform:translate(-168px,22px)}to{transform:translateX(-337px)}}li u{position:relative;width:clamp(78px,15vw,174px);aspect-ratio:1.65;overflow:hidden;border-radius:10px;background:#48243a}li u svg *{animation:none!important}li u .pass{display:none}li button{padding:12px 20px 12px 12px}li sup{align-self:end}li h2{align-self:start}@media(max-width:540px){li button{gap:6px 10px;padding:12px}li u{width:77px;aspect-ratio:1}li h2{font-size:19px}li mark{font-size:17px}li sup{font-size:11px}}@media(max-width:365px){li mark{display:none}li button{grid-template-columns:auto 1fr}}@media(prefers-reduced-motion:reduce){.pass{display:none}}</style><dialog aria-label="Conceitos em cena"><main><header><label></label><button aria-label="Fechar história">×</button></header><figure></figure><article aria-live="polite" aria-atomic="true"><div><b></b><p></p><small></small></div></article><footer><button aria-label="Cena anterior">←</button><aside><span></span><i><em></em></i></aside><button class="next"></button></footer></main><section><nav><button aria-label="Fechar">×</button><strong></strong><h1>Conceitos em cena</h1><ol></ol></nav></section></dialog>`;
+[hidden]{display:none!important}section{position:absolute;inset:0;overflow:auto;background:radial-gradient(circle at 88% 12%,#a15854,transparent 44%),linear-gradient(140deg,#60314b,#211931);display:flex;padding:24px 5%}nav{width:min(900px,100%);margin:auto}nav>button{float:right}nav strong{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:#ffcf9c}h1{font:normal clamp(34px,6vw,70px) Georgia;margin:16px 0 28px}ol{display:grid;gap:14px;padding:0;list-style:none}li button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 20px;text-align:left;width:100%;height:auto;padding:22px;background:#fff1db;color:#392338;border-radius:18px;transition:transform .22s}li button:hover{transform:translateY(-2px)}li u{grid-row:1/3;font:italic 28px Georgia;text-decoration:none;color:#aa544d}li sup{font-size:14px;color:#853f45}li h2{grid-column:2;font:normal clamp(20px,3.2vw,32px) Georgia;margin:0}li mark{background:none;color:#863a41;grid-row:1/3;grid-column:3;font-size:25px}header label{max-width:84%}header button{flex:none}@media(max-width:540px){li button{padding:18px 12px;gap:5px 12px}li sup{font-size:12px}nav strong{display:block;max-width:75%}header label{letter-spacing:.5px}}@media(prefers-reduced-motion:no-preference){.float{animation:bob 4s ease-in-out infinite alternate}.rain{animation:drop 1s linear infinite}.bounce{animation:bounce .9s ease-in infinite alternate}.pop{animation:pop .55s ease-out}}@keyframes bob{to{transform:translateY(-7px)}}@keyframes drop{to{transform:translate(-22px,78px)}}@keyframes bounce{from{transform:translateY(-65px)}}@keyframes pop{from{transform:scale(.9)}}@media(prefers-reduced-motion:no-preference){.buzz{animation:buzz .25s 3}.reveal{animation:appear .45s both}.step1{animation-delay:.15s}.step2{animation-delay:.3s}.step3{animation-delay:.45s}.pass{animation:pass 1.85s ease-in-out both}.swapL{animation:cross 1.15s ease-in-out both}.swapR{animation:crossR 1.15s ease-in-out both}}@keyframes buzz{50%{transform:translateX(5px)}}@keyframes appear{from{opacity:0;transform:translateY(20px)}}@keyframes pass{from{transform:translateX(-1400px)}to{transform:translateX(1700px)}}@keyframes cross{50%{transform:translate(168px,-34px)}to{transform:translateX(337px)}}@keyframes crossR{50%{transform:translate(-168px,22px)}to{transform:translateX(-337px)}}li u{position:relative;width:clamp(78px,15vw,174px);aspect-ratio:1.65;overflow:hidden;border-radius:10px;background:#48243a}li u svg *{animation:none!important}li u .pass{display:none}li button{padding:12px 20px 12px 12px}li sup{align-self:end}li h2{align-self:start}@media(max-width:540px){li button{gap:6px 10px;padding:12px}li u{width:77px;aspect-ratio:1}li h2{font-size:19px}li mark{font-size:17px}li sup{font-size:11px}}@media(max-width:365px){li mark{display:none}li button{grid-template-columns:auto 1fr}}@media(prefers-reduced-motion:reduce){.pass{display:none}}figure .speaker0 [data-person]:not([data-person="0"]),figure .speaker1 [data-person]:not([data-person="1"]){display:none}</style><dialog aria-label="Conceitos em cena"><main><header><label></label><button aria-label="Fechar história">×</button></header><figure></figure><article aria-live="polite" aria-atomic="true"><div><b></b><p></p><small></small></div></article><footer><button aria-label="Cena anterior">←</button><aside><span></span><i><em></em></i></aside><button class="next"></button></footer></main><section><nav><button aria-label="Fechar">×</button><strong></strong><h1>Conceitos em cena</h1><ol></ol></nav></section></dialog>`;
 document.body.append(host);
 const q=s=>root.querySelector(s),d=q('dialog'),fig=q('figure'),[close,prev,next]=root.querySelectorAll('button');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||['off','minimal'].includes(document.documentElement.dataset.psMotion);
@@ -602,9 +671,15 @@ function fit(){
 const a=q('article'),svg=fig.lastElementChild
 if(!svg||index<0)return
 const w=d.clientWidth,h=d.clientHeight,top=w/h<=1.12||svg.dataset.mode==='top'
-const [x,y,sw,sh]=svg.dataset.box.split(' ').map(Number)
+let [x,y,sw,sh]=svg.dataset.box.split(' ').map(Number)
+const vertical=w<h&&h-a.getBoundingClientRect().bottom>310
+if(svg.querySelector('.cardsV')){
+svg.querySelector('.cardsV').style.display=vertical?'inline':'none'
+svg.querySelector('.cardsH').style.display=vertical?'none':'inline'
+if(vertical){x=450;y=300;sw=465;sh=356}
+}
 const available=top?Math.max(100,h-a.getBoundingClientRect().bottom-56):h*.91
-const scale=Math.min(w*(top?(w<h?1.16:1.02):.495)/sw,available/sh)
+const scale=Math.min(w*(top?(w<h?(sw>=600?1.04:1.1):1.02):.495)/sw,available/sh)
 const midX=w*(top?.5:svg.dataset.mode==='r'?.74:.26)
 const midY=top?h-available*.5-48:h*.53
 svg.setAttribute('viewBox',[x-midX/scale,y-midY/scale,w/scale,h/scale].join(' '))
@@ -626,6 +701,7 @@ if(old){if(reduced)old.remove();else setTimeout(()=>old.remove(),600)}
 index=n;
 const a=q('article');a.removeAttribute('data-side');a.className=(svg.dataset.mode==='top'?'top ':svg.dataset.mode==='r'?'r ':'')+(n===0?'intro':'');
 if(svg.dataset.mode!=='top'&&book.id){if(pages[n][3]==='<')a.dataset.side='l';if(pages[n][3]==='>')a.dataset.side='r'}else if(s.startsWith('Lia'))a.dataset.side='l';if(!book.id&&['Helena','Mãe'].includes(s))a.dataset.side='r';
+if(a.hasAttribute('data-side'))a.dataset.side=svg.dataset.mode;
 q('b').textContent=s;q('p').textContent=t;q('small').textContent=n===0?'História fictícia':!book.id&&n===pages.length-1?'Para ler mais · Freud, A dinâmica da transferência (1912).':'';
 fit();if(!reduced&&(svg.dataset.mode==='top'||change))svg.animate([{scale:'1.055'},{scale:'1'}],{duration:950,easing:'cubic-bezier(.2,.65,.32,1)'});q('div').scrollTop=0;move(a,0,0,260);move(q('div'),0,6,245);
 prev.disabled=!n;next.textContent=n===pages.length-1?'Concluir ✓':n?'Avançar →':'Começar →';
