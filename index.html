@@ -5351,8 +5351,7 @@ function tzExport(index,format){
  const name='IA_Tzoul_Estudo_'+(index+1);
  if(format==='txt')return tzDownload(m.content,name+'.txt','text/plain;charset=utf-8');
  if(format==='md')return tzDownload('# IA Tzoul — Material de estudo\n\n'+m.content,name+'.md','text/markdown;charset=utf-8');
- const doc='<!doctype html><html><head><meta charset="utf-8"><title>IA Tzoul</title><style>body{font-family:Arial,sans-serif;color:#222;line-height:1.7;max-width:760px;margin:40px auto;padding:0 20px}main{white-space:pre-wrap;font-size:13px}</style></head><body><h1>IA Tzoul — Material de estudo</h1><main>'+esc(m.content)+'</main><script defer src="conceitos-cena.js?v=1"></script>
-</body></html>';
+ const doc='<!doctype html><html><head><meta charset="utf-8"><title>IA Tzoul</title><style>body{font-family:Arial,sans-serif;color:#222;line-height:1.7;max-width:760px;margin:40px auto;padding:0 20px}main{white-space:pre-wrap;font-size:13px}</style></head><body><h1>IA Tzoul — Material de estudo</h1><main>'+esc(m.content)+'</main></body></html>';
  if(format==='doc')return tzDownload(doc,name+'.doc','application/msword');
  if(format==='pdf'){const w=window.open('','_blank');if(!w)return toast('Permite pop-ups para salvar como PDF.');w.document.open();w.document.write(doc);w.document.close();w.focus();setTimeout(()=>w.print(),350);}
 }
@@ -10283,4 +10282,5 @@ window.addEventListener('pagehide',()=>{clearInterval(timer);stop()});window.add
 window.PsicoOtherMotion=Object.freeze({refresh:queue,cancel:stop});queue();
 })();
 </script>
+<script defer src="conceitos-cena.js?v=1"></script>
 </body></html>
