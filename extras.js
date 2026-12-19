@@ -2825,7 +2825,7 @@ function isExtrasPhone(){
  return !!(window.matchMedia?.('(pointer: coarse)')?.matches&&touches>0&&shortSide>0&&shortSide<600);
 }
 async function start(){
-
+ if(isExtrasPhone()){showAuthError('Extras disponível somente em computador ou tablet.');return;}
  if(disposed||authBusy||approved)return;
  authBusy=true;
  followSiteTheme();
@@ -2852,7 +2852,7 @@ async function start(){
   initializeDay();
   // Mostrar os jogos assim que a sessão principal estiver disponível.
   // Consulta de banco e permissão administrativa não podem bloquear a tela inteira.
-  isAdmin=false;canPlayTetris=!isExtrasPhone();
+  isAdmin=false;canPlayTetris=true;
   approved=true;
   installExtrasWideHost();
   document.documentElement.classList.remove("extras-booting");
