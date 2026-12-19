@@ -75,15 +75,72 @@ def google_menu(f, tab, action=None):
     else:
         f.locator("#psOfficeMenu button").first.press("Escape")
 
+def phone_fixture(ctx, mode):
+    # Use existing documents and presentations under the same local fake account.
+    ctx.add_init_script("""(() => {
+      if (location.pathname !== '/meu-espaco.html') return;
+      const mode = """ + json.dumps(mode) + """;
+      const kind = ['docs','word'].includes(mode) ? 'doc' : 'deck';
+      localStorage.setItem('psico-editor-ui-v1:'+kind+':qa-editors', mode);
+      const key='psicoteca_workspace_v1:qa-editors';
+      if (localStorage.getItem(key)) return;
+      const slides=['Aprendizagem','Memória'].map((text,i)=>({
+        id:'s'+i,bg:'#ffffff',objects:[{kind:'text',id:'obj'+i,html:text,x:10,y:20,w:80,h:40,color:'#282139',size:6}]
+      }));
+      localStorage.setItem(key,JSON.stringify([{id:'fixture',kind,title:'Revisão de Psicologia',
+        updated:Date.now(),slides:kind==='deck'?slides:[],html:kind==='doc'?'<p>Memória</p>':''}]));
+    })()""")
+
+def phone_checks(page, f, mode, device, report):
+    for tool in ('notebook','study'):
+        b=f.locator('[data-do="'+tool+'"]')
+        assert b.is_disabled() and 'tablet' in b.inner_text().lower()
+    report.append("Caderno e Modo Aula indicam a restrição de aparelho")
+    key="localStorage.getItem('psicoteca_workspace_v1:qa-editors')"
+    original=f.evaluate(key)
+    assert original
+    if mode in ('docs','word'):
+        click(f, '[data-do="library-doc"]')
+        click(f, '[data-open="fixture"]')
+        shown(f, '#verso[data-editor-ui="'+mode+'"]')
+        assert not f.locator('select[data-ps-editor-ui="doc"]').is_visible()
+        click(f, '[data-v="phone-edit"]')
+        shown(f, '#vRibbon')
+        f.locator('#page').fill('Memória e atenção')
+        select_text(f,'#page')
+        click(f,'#vRibbon [data-cmd="bold"]')
+        assert f.locator("#page b,#page strong,#page [style*='font-weight']").count()>0
+        screenshot(page,device+"-"+mode)
+        click(f,'[data-v="phone-done"]')
+        shown(f,'[data-v="phone-edit"]')
+        assert 'Memória e atenção' in f.locator('#page').inner_text()
+        report.append("edição simples e negrito sem trocar a interface")
+    else:
+        click(f, '[data-do="library-deck"]')
+        shown(f, '[data-open="fixture"]')
+        assert f.locator('[data-do="new-deck"], #draftFromText').count()==0
+        click(f, '[data-open="fixture"]')
+        shown(f,'.ws-reader-slides')
+        assert f.locator('.reader-frame').count()==2
+        assert f.locator('#deckStudio,.ws-reader [contenteditable=true]').count()==0
+        check_visible_in_viewport(f,'.reader-frame')
+        assert 'Memória' in f.locator('.ws-reader-slides').inner_text()
+        screenshot(page,device+"-"+mode)
+        click(f,'[data-rh="open"]')
+        shown(f,'#psRehearsal')
+        click(f,'[data-rh="close"]')
+        f.locator('#psRehearsal').wait_for(state='detached')
+        click(f,'.ws-reader-header [data-do="library-deck"]')
+        shown(f, '[data-open="fixture"]')
+        assert f.evaluate(key)==original
+        report.append("leitura e sala de ensaio sem gravação da apresentação")
+
 def doc_checks(page, f, mode, device, report):
     click(f, '[data-do="library-doc"]')
     click(f, '[data-do="new-doc"]')
     shown(f, "#page")
     switch(f, "doc", mode)
     check_visible_in_viewport(f, 'select[data-ps-editor-ui="doc"]')
-    if device != "desktop":
-        click(f, '[data-v="phone-edit"]')
-        shown(f, "#vRibbon")
     f.locator("#page").fill("Auditoria Psicoteca")
     select_text(f, "#page")
     click(f, '#vRibbon [data-cmd="bold"]')
@@ -95,9 +152,6 @@ def doc_checks(page, f, mode, device, report):
     switch(f, "doc", mode)
     assert f.locator("#page").inner_html() == initial
     report.append("troca sem perder texto e formatação")
-    if device != "desktop":
-        screenshot(page, device+"-"+mode)
-        return
     select_text(f, "#page")
     click(f, '#vRibbon [data-v="comment"]')
     shown(f, "#psCommentText")
@@ -512,8 +566,12 @@ with sync_playwright() as p:
             ctx.route("**/*", lambda route: route.continue_() if route.request.url.startswith(BASE) or route.request.url.startswith(("data:", "blob:")) else route.abort())
             report=[]; errors=[]; page=None
             try:
+                if device != "desktop":
+                    phone_fixture(ctx,mode)
                 page, frame, errors=local_page(ctx,theme)
-                if mode in ("docs","word"):
+                if device != "desktop":
+                    phone_checks(page,frame,mode,device,report)
+                elif mode in ("docs","word"):
                     doc_checks(page,frame,mode,device,report)
                 else:
                     deck_checks(page,frame,mode,device,report)
