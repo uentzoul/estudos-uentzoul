@@ -141,12 +141,15 @@ const photoFor={
 const credit=key=>'Foto: '+(key==='semana'?'Rafaela Redin':'Giordano Toldo')+' / PUCRS';
 function photo(end,date,featured){
  const key=photoFor[end]||photoFor[date]||'volta';
- return '<span class="pt-photo"><img class="pt-news-art" alt="" aria-hidden="true" decoding="async" referrerpolicy="no-referrer" src="'+campus+photos[key]+'" title="'+credit(key)+'">'+
+ const path='assets/noticias/'+key+'-';
+ const srcset=featured?'':' srcset="'+[108,144,324].map(w=>path+w+'.webp '+w+'w').join(', ')+'" sizes="(max-width: 1450px) 108px, 144px"';
+ return '<span class="pt-photo"><img class="pt-news-art" alt="" aria-hidden="true" decoding="async" referrerpolicy="no-referrer"'+srcset+' src="'+campus+photos[key]+'" title="'+credit(key)+'">'+
   (featured?'<span class="pt-credit" aria-hidden="true">'+credit(key)+'</span>':'')+'</span>';
 }
 document.addEventListener('error',e=>{
  const img=e.target;
  if(!img.classList?.contains('pt-news-art'))return;
+ if(img.hasAttribute('srcset')){img.removeAttribute('srcset');return}
  if(img.src===campus+photos.volta){img.parentElement.hidden=true;return}
  img.src=campus+photos.volta;
  img.title=credit('volta');

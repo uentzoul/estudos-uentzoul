@@ -25,9 +25,9 @@ const head=el('header','pn-head');head.append(el('strong','','Notificações'),b
 const body=el('div','pn-body');panel.append(body);document.body.append(bell,panel);
 function placeBell(){
  const mobile=matchMedia('(max-width:760px)').matches;
- const dock=mobile?document.querySelector('.mobile-brand-actions'):null;
+ const dock=document.querySelector(mobile?'.mobile-brand-actions':'#main > .home-brand-hero > .pt-home-actions');
  const dockVisible=!!dock?.getClientRects().length;
- if(dockVisible){if(bell.parentElement!==dock)dock.prepend(bell);bell.classList.remove('pn-floating')}
+ if(dockVisible){if(bell.parentElement!==dock){if(mobile)dock.prepend(bell);else dock.append(bell)}bell.classList.remove('pn-floating')}
  else{if(bell.parentElement!==document.body)document.body.append(bell);bell.classList.toggle('pn-floating',mobile)}
  let editor=false;try{const d=document.getElementById('psicoWorkspaceFrame')?.contentDocument;editor=!!d?.querySelector('#verso,#deckStudio,#presentation,.ws-reader,#psicoFocusFrame,#psicoMindmapFrame')}catch(_){}
  const narrowWorkspace=mobile&&editor&&!dockVisible;

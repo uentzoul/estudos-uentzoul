@@ -3130,8 +3130,8 @@ html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #main :is(.dm-message
 @media(prefers-reduced-motion:reduce){html.pm-theme-reveal::view-transition-new(root){animation:none!important}#main :is(.dm-message,.dm-unread,.dm-message-popup,.dm-emoji-panel,.agenda-switch-button,.sh-action,.admin-primary){animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="psicoteca-ui.css?v=20261203-coherence-v2">
-<link rel="stylesheet" href="inicio-campus.css?v=20261219-p17">
-<script src="inicio-campus.js?v=20261219-p17"></script>
+<link rel="stylesheet" href="inicio-campus.css?v=20261219-p18">
+<script src="inicio-campus.js?v=20261219-p18"></script>
 <style id="pm-course-grid-refinement">
 /* File colors are tied to the subject, and the document type gets its own accent. */
 #main :is(#docs,.s1-library-organized,.course-detail-resources){--mt-accent:var(--subject-accent,var(--course-accent,var(--blue)));--mt-icon-fg:var(--mt-accent);--mt-icon-bg:color-mix(in srgb,var(--mt-accent) 20%,var(--paper));--mt-hover:color-mix(in srgb,var(--mt-accent) 12%,var(--paper))}
@@ -4174,7 +4174,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshHom
 function renderHomeBrand(){
  const mark='M9 5H32C47 5 56 14 56 28C56 42 46 49 32 49H20V59H9Z M21 39C21 31 21 24 25 20C30 15 38 16 44 12V34C35 33 26 35 21 39Z M21 43C27 37 35 35 44 37V40C35 39 27 40 21 43Z';
  const letters=Array.from('PsicoTeca').map((letter,i)=>'<span class="home-brand-letter'+(i>=5?' slogan-title-accent':'')+'" aria-hidden="true"><span style="--home-letter:'+i+';--home-letter-delay:'+(480+i*75)+'ms">'+letter+'</span></span>').join('');
- return '<header class="dashboard-hero slogan-hero home-brand-hero home-brand-pending" aria-label="Página inicial da PsicoTeca">'+(globalThis.PTInicio?.header()||'')+'<div class="hero-copy"><div class="home-brand-page">Página inicial</div><div class="slogan-lockup" title=""><span class="slogan-logo" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path class="home-brand-trace" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.2" d="'+mark+'"/><path class="home-brand-solid" fill="currentColor" fill-rule="evenodd" d="'+mark+'"/></svg></span><div class="slogan-identity"><h1 class="slogan-title" aria-label="PsicoTeca">'+letters+'</h1></div></div></div><div class="ps-home-account-slot">'+(window.PSICO_SETTINGS_HELP?.homeAccount()||'')+'</div></header>';
+ return '<header class="dashboard-hero slogan-hero home-brand-hero home-brand-pending" aria-label="Página inicial da PsicoTeca">'+(globalThis.PTInicio?.header()||'')+'<div class="hero-copy"><div class="home-brand-page">Página inicial</div><div class="slogan-lockup" title=""><span class="slogan-logo" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path class="home-brand-trace" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.2" d="'+mark+'"/><path class="home-brand-solid" fill="currentColor" fill-rule="evenodd" d="'+mark+'"/></svg></span><div class="slogan-identity"><h1 class="slogan-title" aria-label="PsicoTeca">'+letters+'</h1></div></div></div><div class="pt-home-actions"><div class="ps-home-account-slot">'+(window.PSICO_SETTINGS_HELP?.homeAccount()||'')+'</div></div></header>';
 }
 
 // Preservar a identidade dos elementos animados durante a hidratação da conta,
@@ -10173,7 +10173,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-togg
 <script id="pm-tutorial-script" src="spotlight-tour.js?v=20261208-stable-heading" defer></script>
 <script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261201-fullview2" defer></script><script src="podcast-studio.js?v=20261215-fluid-v1" defer></script>
 <script src="site-version.js?v=20261219-p11"></script>
-<script src="psico-notifications.js?v=20261203-v1" defer></script>
+<script src="psico-notifications.js?v=20261219-v2" defer></script>
 <script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261202-picker-v3" defer></script>
 
 <script>
