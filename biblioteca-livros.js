@@ -572,6 +572,7 @@ async function openBook(id,targetChapter=null){
     if(myToken!==openToken||!allowed()){clearBookScene();await next.destroy().catch(()=>{});return;}
     documentPDF=next;documentBlob=multiple?null:blobs[0];documentBlobs=blobs;activeBook=b;leafMap=newMap;lastBookId=b.id;
    b.pages=bookPageCount();page=readingPage;chapterStartPage=requestedPage;zoom=1;
+   if(window.PSICO_NOTEBOOK_IS_PHONE?.()){focused=true;document.documentElement.classList.add('psb-mode-book')}
   const card=document.querySelector('#psbLibrary [data-psb-book-card="'+b.id+'"]');
   if(card)card.classList.add('is-opening');
   // No fixed animation delay: availability and PDF readiness determine navigation.

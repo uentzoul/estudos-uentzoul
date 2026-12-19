@@ -573,3 +573,23 @@ html[data-theme="dark"] .vr-axis-tooltip{--tt-paper:#25273e;--tt-ink:#f3f3fb;--t
  #vr-root .vr-axis-detail .vr-card-block>p,#vr-root .vr-axis-detail .vr-card-connection>p,#vr-root .vr-recap-list li{font-size:14px;line-height:1.7}
  #vr-root .vr-recap-list li{padding-left:17px}
 }
+
+/* Linha do tempo vertical apenas no telefone. */
+#vr-root[data-phone="true"] .vr-axis-shell{display:block;min-width:0;width:100%}
+#vr-root[data-phone="true"] :is(.vr-axis-scroll,.vr-axis,.vr-axis-segment,.vr-axis-points,.vr-axis-event,.vr-axis-month,.vr-axis-event-label){
+ position:relative!important;inset:auto!important;translate:none!important;transform:none!important;scale:none!important;transition:none!important;animation:none!important;
+ height:auto!important;min-height:0!important;max-height:none!important;width:100%!important;min-width:0!important;max-width:100%!important;opacity:1!important;visibility:visible!important;overflow:visible!important;box-sizing:border-box;scroll-margin-top:74px}
+#vr-root[data-phone="true"] :is(.vr-axis-scroll,.vr-axis,.vr-axis-segment){display:block!important;margin:0!important;padding:0!important;background:none!important}
+#vr-root[data-phone="true"] :is(.vr-axis-anchors,.vr-axis-boundary,.vr-axis-dot,.vr-axis-event-summary,.vr-axis-points[aria-hidden="true"]),
+#vr-root[data-phone="true"] :is(.vr-axis,.vr-axis-segment,.vr-axis-scroll,.vr-axis-points,.vr-axis-event,.vr-axis-month)::before,
+#vr-root[data-phone="true"] :is(.vr-axis,.vr-axis-segment,.vr-axis-scroll,.vr-axis-points,.vr-axis-event,.vr-axis-month)::after{display:none!important}
+#vr-root[data-phone="true"] .vr-axis-month{display:grid!important;grid-template-columns:1fr auto 14px;gap:12px;text-align:left;align-items:center;padding:18px 6px!important;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:18px}
+#vr-root[data-phone="true"] .vr-axis-month::after{display:block!important;content:"";position:static;width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);background:none}
+#vr-root[data-phone="true"] .vr-axis-month[aria-expanded="true"]::after{transform:rotate(225deg)}
+#vr-root[data-phone="true"] .is-expanded .vr-axis-points{display:block!important;pointer-events:auto;padding:0 0 12px!important}
+#vr-root[data-phone="true"] .vr-axis-event{display:block!important;pointer-events:auto!important;text-align:left;padding:8px 0!important;margin:0!important}
+#vr-root[data-phone="true"] .vr-axis-event-label{display:flex;align-items:flex-start;text-align:left;border-left:3px solid var(--vr-color);padding:4px 12px;gap:4px;white-space:normal;overflow-wrap:anywhere}
+#vr-root[data-phone="true"] .vr-axis-event-label :is(time,small,strong){text-align:left;max-width:none;width:auto;white-space:normal;line-height:1.4;display:block;font-size:13px}
+#vr-root[data-phone="true"] .vr-axis-event-label strong{font-size:16px}
+#vr-root[data-phone="true"] .vr-axis-detail{scroll-margin-top:68px;pointer-events:auto;margin-bottom:12px}
+#vr-root[data-phone="true"] .vr-axis-detail:empty{display:none}

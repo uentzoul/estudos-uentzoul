@@ -102,6 +102,7 @@ function rootElement(){
  let root=document.getElementById('vr-root');
  if(!root){root=document.createElement('section');root.id='vr-root';root.setAttribute('aria-label','Revisão de Férias');
   root.addEventListener('click',handleClick);root.addEventListener('pointerover',previewEnter);root.addEventListener('pointerout',previewLeave);root.addEventListener('focusin',previewFocus);root.addEventListener('focusout',previewBlur);}
+ root.setAttribute('data-phone',String(!!window.PSICO_NOTEBOOK_IS_PHONE?.()));
  if(root.parentNode!==container)container.appendChild(root);
  return root;
 }
@@ -194,6 +195,7 @@ function anchorsFor(items){
  return important.length?important:items.length>1?[items[0],items[items.length-1]]:items;
 }
 function axisHelpText(){
+ if(window.PSICO_NOTEBOOK_IS_PHONE?.())return openedMonth===null?'Toque em um mês para ver os conteúdos.':'Toque em um conteúdo para abrir a revisão.';
  const desktop=window.matchMedia?.('(hover: hover) and (pointer: fine)').matches??false;
  return openedMonth===null?(desktop?'Passe o mouse sobre os meses ou marcos para conhecer os conteúdos. Clique para ampliar.':'Toque em um mês ou marco para ampliar. Deslize para percorrer a linha do tempo.'):(desktop?'Passe o mouse sobre um tema para ver a prévia. Clique para abrir a revisão completa.':'Toque em um tema para abrir a revisão completa. Deslize para ver os demais.');
 }
@@ -208,7 +210,7 @@ function pointHTML(e,i){
 function monthsHTML(){
  const months=MONTHS[semester];
  return '<section class="vr-axis-shell"><div class="vr-axis-controls"><p id="vrAxisHelp">'+axisHelpText()+'</p><button type="button" class="vr-axis-reset" data-vr-reset hidden>← Visão geral</button></div>'+
- '<div class="vr-axis-scroll" aria-label="Linha do tempo horizontal"><div class="vr-months vr-axis" aria-label="Linha do tempo do semestre">'+
+ '<div class="vr-axis-scroll" aria-label="Linha do tempo por mês"><div class="vr-months vr-axis" aria-label="Linha do tempo do semestre">'+
  months.map((month,monthIndex)=>{
   const items=eventsInMonth(month),anchors=anchorsFor(items),on=openedMonth===month;
   return '<section class="vr-axis-segment'+(on?' is-expanded':'')+'" id="vr-panel-'+month+'" style="--vr-month-i:'+monthIndex+';--vr-compact:'+Math.max(190,anchors.length*54+40)+'px;--vr-count:'+Math.max(1,anchors.length)+';--vr-open:'+Math.max(385,items.length*145+44)+'px">'+
@@ -244,6 +246,7 @@ function hidePreview(){
  if(previewNode){previewNode.remove();previewNode=null;}
 }
 function showPreview(target,delay=0){
+ if(window.PSICO_NOTEBOOK_IS_PHONE?.())return;
  if(!visible||!canView()||!target||target.closest('[inert]'))return;
  if(previewTarget===target)return;
  hidePreview();previewTarget=target;
@@ -720,6 +723,10 @@ function cancelAxisZoom(){
 }
 function centerExpandedMonth(month){
  cancelAxisZoom();
+ if(window.PSICO_NOTEBOOK_IS_PHONE?.()){
+  const target=month===null?document.querySelector('#vr-root .vr-axis-controls'):document.getElementById('vr-panel-'+month);
+  target?.scrollIntoView({block:'start'});return;
+ }
  const request=seq;
  if(month===null||!window.requestAnimationFrame)return;
  const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -757,6 +764,12 @@ function updateAxis(){
   const on=node.dataset.vrEvent===selectedEvent;
   node.classList.toggle('is-selected',on);node.setAttribute('aria-expanded',String(on));
  });
+ if(detail&&root.dataset?.phone==='true'){
+  const chosen=root.querySelector('.vr-axis-event.is-selected'),month=root.querySelector('.vr-axis-segment.is-expanded');
+  if(chosen)chosen.after(detail);
+  else if(month)month.append(detail);
+  else root.querySelector('.vr-axis-shell')?.append(detail);
+ }
  if(detail)detail.innerHTML=selectedEvent?eventHTML(events.find(e=>String(e.id)===selectedEvent)):(openedMonth!==null&&!eventsInMonth(openedMonth).length?'<p class="vr-axis-loading">Ainda não há conteúdos cadastrados neste mês.</p>':'');
 }
 function setMonth(month,{toggle=true,focus=false}={}){
@@ -773,7 +786,7 @@ function chooseEvent(id){
  updateAxis();
  if(selectedEvent&&!document.documentElement.classList.contains('pm-tour-running')){
   const detail=document.getElementById('vrAxisDetail');
-  if(detail?.getBoundingClientRect&&detail.getBoundingClientRect().top>window.innerHeight-100)detail.scrollIntoView({block:'start',behavior:window.matchMedia?.('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  if(detail?.getBoundingClientRect&&(window.PSICO_NOTEBOOK_IS_PHONE?.()||detail.getBoundingClientRect().top>window.innerHeight-100))detail.scrollIntoView({block:'start',behavior:window.matchMedia?.('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
  }
 }
 function handleClick(ev){
