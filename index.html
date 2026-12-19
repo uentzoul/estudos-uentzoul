@@ -4475,7 +4475,17 @@ function renderSubject(k){
  if(!area){
   // Ordem editorial fixa, idêntica em todas as disciplinas e sem alterações
   // conforme a disponibilidade de conteúdos. As telas vazias explicam o estado.
-  const choices=[
+  const choices=k==='meta'&&semester==='2026/2'?[
+   ['docs','▤','Materiais e textos','Arquivos e leituras da disciplina'],
+   ['guided','▣','Estudos dirigidos','Perguntas respondidas, exemplos e explicações passo a passo'],
+   ['tests','✦','Simulados','Questões para praticar o que foi estudado'],
+   ['scene','▷','Conceitos em cena','Transferência · O que eu fiz de errado?'],
+   ['flash','▧','Flashcards','Recordação ativa com revisão espaçada'],
+   ['cases','◇','Estudos de casos','Decisões, consequências e explicações por etapas'],
+   ['podcasts','♫','Podcasts','Episódios da disciplina para escutar'],
+   ['topics','☷','Conteúdos para revisar',firstSemester?'Conceitos, exemplos e explicações dos assuntos das aulas':'Conceitos, exemplos e explicações dos assuntos da prova'],
+   ['lab','◇','Laboratório de Psicologia','Casos científicos documentados e diálogos didáticos'],
+  ]:[
    ['docs','▤','Materiais e textos','Arquivos e leituras da disciplina'],
    ['guided','▣','Estudos dirigidos','Perguntas respondidas, exemplos e explicações passo a passo'],
    ['tests','✦','Simulados','Questões para praticar o que foi estudado'],
@@ -4492,7 +4502,7 @@ function renderSubject(k){
    '<span class="p3-podcast-update-link">Ouvir podcasts <span aria-hidden="true">→</span></span></button>':'';
   return top+p3PodcastNotice+'<p class="subject-hub-area-intro">Escolha uma área para consultar os materiais.</p>'+metaTrail+
    '<nav class="subject-hub-menu" aria-label="Áreas de estudo de '+esc(subj.name)+'">'+
-   choices.map(item=>'<button type="button" class="subject-hub-card'+(item[0]==='docs'?' subject-docs-full':'')+'" data-action="subjectArea:'+item[0]+'">'+
+   choices.map(item=>'<button type="button" class="subject-hub-card'+(item[0]==='docs'?' subject-docs-full':'')+'" '+(item[0]==='scene'?'data-ps-scene="meta"':'data-action="subjectArea:'+item[0]+'"')+'>'+
     '<span class="subject-hub-card-icon" aria-hidden="true">'+item[1]+'</span>'+
     '<span class="subject-hub-card-copy"><strong class="subject-hub-card-title">'+item[2]+'</strong>'+
     '<span class="subject-hub-card-desc">'+item[3]+'</span></span>'+
@@ -5341,7 +5351,8 @@ function tzExport(index,format){
  const name='IA_Tzoul_Estudo_'+(index+1);
  if(format==='txt')return tzDownload(m.content,name+'.txt','text/plain;charset=utf-8');
  if(format==='md')return tzDownload('# IA Tzoul — Material de estudo\n\n'+m.content,name+'.md','text/markdown;charset=utf-8');
- const doc='<!doctype html><html><head><meta charset="utf-8"><title>IA Tzoul</title><style>body{font-family:Arial,sans-serif;color:#222;line-height:1.7;max-width:760px;margin:40px auto;padding:0 20px}main{white-space:pre-wrap;font-size:13px}</style></head><body><h1>IA Tzoul — Material de estudo</h1><main>'+esc(m.content)+'</main></body></html>';
+ const doc='<!doctype html><html><head><meta charset="utf-8"><title>IA Tzoul</title><style>body{font-family:Arial,sans-serif;color:#222;line-height:1.7;max-width:760px;margin:40px auto;padding:0 20px}main{white-space:pre-wrap;font-size:13px}</style></head><body><h1>IA Tzoul — Material de estudo</h1><main>'+esc(m.content)+'</main><script defer src="conceitos-cena.js?v=1"></script>
+</body></html>';
  if(format==='doc')return tzDownload(doc,name+'.doc','application/msword');
  if(format==='pdf'){const w=window.open('','_blank');if(!w)return toast('Permite pop-ups para salvar como PDF.');w.document.open();w.document.write(doc);w.document.close();w.focus();setTimeout(()=>w.print(),350);}
 }
