@@ -121,27 +121,70 @@ const entries=[
  ['9999','Campus','PUCRS','Notícias da Universidade','Explorar a Universidade','https://portal.pucrs.br/']
 ];
 const cards=()=>entries.filter(item=>item[0]>=today());
-// Foto da publicação ou, para datas de calendário, uma foto institucional do campus.
-const photos=[
- ['https://portal.pucrs.br/wp-content/uploads/2024/07/Planejamento-de-Matriculas-1.png','Giordano Toldo / PUCRS'],
- ['https://portal.pucrs.br/wp-content/uploads/2026/03/Volta-as-aulas_2026_Giordano-Toldo_Bibiana-17.jpg','Giordano Toldo / PUCRS'],
- ['https://portal.pucrs.br/wp-content/uploads/2025/11/Texturas-Planeta_Famecos_29-10-2025_Rafaela-Redin-16-scaled.jpg','Rafaela Redin / PUCRS'],
- ['https://portal.pucrs.br/wp-content/uploads/2026/06/PESQUISA_Abertura_Sic_Giordano-Toldo-14.jpg','Giordano Toldo / PUCRS']
-];
-function photo(end){
- const i=({'2027-01-05':0,'2027-01-08':0,'2027-10-21':2,'2027-06-11':3})[end]??1;
- const [src,credit]=photos[i];
- return '<img class="pt-news-art" alt="" referrerpolicy="no-referrer" src="'+src+'"><small class="pt-credit">Foto: '+credit+'</small>';
+// Fotos da matéria ou do acervo institucional para os avisos do calendário.
+const campus='https://portal.pucrs.br/wp-content/uploads/';
+const photos={
+ grade:'2024/07/Planejamento-de-Matriculas-1.png',
+ volta:'2026/03/Volta-as-aulas_2026_Giordano-Toldo_Bibiana-17.jpg',
+ semana:'2025/11/Texturas-Planeta_Famecos_29-10-2025_Rafaela-Redin-16-scaled.jpg',
+ pesquisa:'2026/06/PESQUISA_Abertura_Sic_Giordano-Toldo-14.jpg',
+ alunos:'2026/02/Volta-as-aulas_Giordano-Toldo_-19.jpg',
+ aula:'2026/08/Volta-as-aulas_Giordano-Toldo_-16.jpg',
+ patio:'2026/08/Volta-as-aulas_Giordano-Toldo_-21.jpg'
+};
+const photoFor={
+ '2027-01-05':'grade','2027-01-08':'alunos','2027-02-22':'volta','2027-03-12':'aula',
+ '2027-05-21':'patio','2027-06-11':'pesquisa','2027-06-23':'alunos','2027-07-03':'aula',
+ '2027-07-14':'grade','2027-08-02':'volta','2027-10-21':'semana',
+ Agenda:'pesquisa',Portal:'alunos',Campus:'patio'
+};
+const credit=key=>'Foto: '+(key==='semana'?'Rafaela Redin':'Giordano Toldo')+' / PUCRS';
+function photo(end,date,featured){
+ const key=photoFor[end]||photoFor[date]||'volta';
+ return '<span class="pt-photo"><img class="pt-news-art" alt="" aria-hidden="true" decoding="async" referrerpolicy="no-referrer" src="'+campus+photos[key]+'" title="'+credit(key)+'">'+
+  (featured?'<span class="pt-credit" aria-hidden="true">'+credit(key)+'</span>':'')+'</span>';
 }
 document.addEventListener('error',e=>{
  const img=e.target;
  if(!img.classList?.contains('pt-news-art'))return;
- const credit=img.nextElementSibling;
- if(img.src===photos[1][0]){img.hidden=true;credit.hidden=true;return}
- img.src=photos[1][0];credit.textContent='Foto: '+photos[1][1];
+ if(img.src===campus+photos.volta){img.parentElement.hidden=true;return}
+ img.src=campus+photos.volta;
+ img.title=credit('volta');
+ if(img.nextElementSibling)img.nextElementSibling.textContent=img.title;
 },true);
-const row=([end,date,category,title,link,url],featured)=>'<a class="'+(featured?'pt-feature':'pt-news-row')+'" href="'+url+'" target="_blank" rel="noopener noreferrer" title="Abrir fonte oficial da PUCRS em nova aba">'+(featured?photo(end):'')+'<span><small>'+category+' · '+date+'</small><strong>'+title+'</strong>'+(featured?'<em>'+link+arrow+'</em>':'')+'</span>'+(featured?'':arrow)+'</a>';
-function news(short=false){const list=cards();return '<section class="pt-news'+(short?' pt-strip':'')+'" aria-label="Notícias da PUCRS"><div class="pt-news-header"><h2>Notícias da PUCRS</h2><button type="button" data-pt-news>Ver todas '+arrow+'</button></div>'+list.slice(0,3).map((n,i)=>row(n,!i)).join('')+'</section>'}
+const external='<svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>';
+function row([end,date,category,title,link,url],featured,index){
+ const kind=/Calendário|Avaliações/.test(category)?'calendar':/Pesquisa|Eventos|Vida acadêmica/.test(category)?'campus':'study';
+ const state=index==null?'':featured?(index?' inert':''):(index?'':' hidden');
+ return '<a class="'+(featured?'pt-feature':'pt-news-row')+'" data-kind="'+kind+'" href="'+url+'" target="_blank" rel="noopener noreferrer" title="Abrir fonte oficial da PUCRS em nova aba"'+state+'>'+
+  photo(end,date,featured)+'<span class="pt-story"><span class="pt-byline"><span>'+category+'</span><span>'+date+'</span></span><strong>'+title+'</strong>'+
+  (featured?'<em>'+link+arrow+'</em>':'')+'</span>'+(featured?'':external)+'</a>';
+}
+function news(short=false){
+ const list=cards().slice(0,3);
+ const step=(dir,label)=>'<button type="button" data-news-step="'+dir+'" aria-label="'+label+'"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+(dir<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg></button>';
+ return '<section class="pt-news'+(short?' pt-strip':'')+'" aria-label="Notícias da PUCRS"><div class="pt-news-header"><h2>Notícias da PUCRS</h2><button type="button" data-pt-news>Ver todas '+arrow+'</button></div>'+
+  '<div class="pt-lead" role="group" aria-label="Destaques"><div class="pt-news-nav">'+step(-1,'Destaque anterior')+'<span>1 / '+list.length+'</span>'+step(1,'Próximo destaque')+'</div>'+
+  '<div class="pt-slides" aria-live="polite" aria-atomic="true">'+list.map((n,i)=>row(n,true,i)).join('')+'</div></div>'+
+  '<div class="pt-headlines">'+list.map((n,i)=>row(n,false,i)).join('')+'</div></section>';
+}
+function changeStory(panel,delta){
+ const slides=[...panel.querySelectorAll('.pt-feature')];
+ const next=(slides.findIndex(a=>!a.hasAttribute('inert'))+delta+slides.length)%slides.length;
+ slides.forEach((a,i)=>a.toggleAttribute('inert',i!==next));
+ panel.querySelectorAll('.pt-news-row').forEach((a,i)=>a.hidden=i===next);
+ panel.querySelector('.pt-news-nav span').textContent=(next+1)+' / '+slides.length;
+}
+document.addEventListener('click',e=>{
+ const step=e.target.closest('[data-news-step]');
+ if(step)changeStory(step.closest('.pt-news'),Number(step.dataset.newsStep));
+});
+document.addEventListener('keydown',e=>{
+ const nav=e.target.closest('.pt-news-nav');
+ if(!nav||e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();
+ changeStory(nav.closest('.pt-news'),e.key==='ArrowLeft'?-1:1);
+});
 function allNews(){
  const d=document.createElement('dialog');d.id='pt-news-dialog';d.setAttribute('aria-labelledby','ptNewsTitle');
  d.innerHTML='<div class="pt-news-header"><h2 id="ptNewsTitle">Notícias da PUCRS</h2><button type="button" aria-label="Fechar notícias">×</button></div><p>Datas da graduação presencial e oportunidades no campus. Cada item abre a fonte oficial em outra aba.</p>'+cards().map(x=>row(x,false)).join('');
