@@ -25,7 +25,6 @@ def run_case(browser,device,settings,semester):
     ctx=browser.new_context(locale="pt-BR",timezone_id="America/Sao_Paulo",**settings)
     # QA: não registrar visitas automatizadas como pessoas reais no Supabase.
     ctx.add_init_script("window.PSICO_VISIT_PATH={status:()=>({qa:true,ready:false})};")
-    ctx.add_init_script("localStorage.setItem('uentzoul_semester_v1',"+json.dumps(semester)+")")
     page=ctx.new_page()
     page.on("pageerror",lambda error: errors.append(str(error)[:350]))
     page.on("console",lambda message: errors.append("Console: "+message.text[:250]) if message.type=="error" else None)
@@ -38,6 +37,11 @@ def run_case(browser,device,settings,semester):
             page.locator(".course-card").first.wait_for(state="visible",timeout=25000)
         except PlaywrightTimeout:
             issues.append("Cartões de disciplinas não ficaram visíveis após carregar")
+        # O início abre no terceiro semestre. Usar o seletor para testar a troca também no celular.
+        if page.evaluate("window.uentzoulCurrentRoute().semester")!=semester:
+            page.locator('#semesterCurrent').evaluate("(button) => button.click()")
+            page.locator('#semesterDropdown [data-semester="'+semester+'"]').evaluate("(button) => button.click()")
+            page.wait_for_function("s => window.uentzoulCurrentRoute().semester === s",arg=semester,timeout=8000)
         # Marca: medir o cabeçalho real sem interferir no layout nem nas sessões.
         brand=page.evaluate("""() => {
             const visible=e=>e&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0&&getComputedStyle(e).visibility!=='hidden';
@@ -53,11 +57,14 @@ def run_case(browser,device,settings,semester):
             issues.append("Marca PsicoTeca não encontrada no cabeçalho visível")
         elif brand["name"]!="PsicoTeca" or abs(brand["svgWidth"]-brand["svgHeight"])>1 or brand["wordLeft"]<brand["markRight"]-1 or brand["wordRight"]>min(brand["containerRight"],brand["viewport"])+1:
             issues.append("Marca cortada, sobreposta ou deformada: "+str(brand))
-        # Início: rotina diária exclusiva do terceiro semestre, sem progresso no banner.
-        expected_daily=1 if semester=="2027/1" else 0
-        for selector in (".home-daily",".home-schedule",".home-reading"):
-            if page.locator(selector).count()!=expected_daily:
-                issues.append("Visibilidade incorreta da rotina diária em "+semester+": "+selector)
+        # Início: mesmos painéis, com a rotina preenchida apenas no período atual.
+        for selector in (".home-daily",".home-schedule",".home-reading",".home-daily .pt-news"):
+            panel=page.locator(selector)
+            if panel.count()!=1 or not panel.is_visible():
+                issues.append("Painel ausente ou duplicado em "+semester+": "+selector)
+        if semester!="2027/1":
+            if page.locator('.home-daily[data-home-archive="true"]').count()!=1 or page.locator(".home-daily :is(.home-class-block,.home-time-plot,.home-reading-row,.home-reading-add)").count():
+                issues.append("Semestre anterior com dados da rotina atual: "+semester)
         if page.locator('#nav [data-page="settings"]').count()!=1 or page.locator('#nav [data-page="help"]').count()!=1:
             issues.append("Configurações ou Ajuda ausente do menu")
         if page.locator('#nav [data-page="admin"]').count():
@@ -92,11 +99,14 @@ def run_case(browser,device,settings,semester):
                 if abs(g["x"]-(m["x"]+layout["paddingLeft"]))>2 or abs(g["right"]-(m["right"]-layout["paddingRight"]))>2:
                     issues.append("Grade não ocupa toda a largura útil: "+str(layout))
                 if cards:
-                    for start in range(0,len(cards),4):
-                        row=cards[start:start+4]
+                    columns=3 if semester=="2026/2" else 4
+                    for start in range(0,len(cards),columns):
+                        row=cards[start:start+columns]
                         if max(c["y"] for c in row)-min(c["y"] for c in row)>2 or (start and row[0]["y"]<=cards[start-1]["y"]):
                             issues.append("Linha de disciplinas incorreta: "+str(cards))
-                        if abs((row[0]["x"]+row[-1]["right"])/2-(g["x"]+g["right"])/2)>2:
+                        if len(row)<columns and any(abs(c["x"]-cards[i]["x"])>2 for i,c in enumerate(row)):
+                            issues.append("Linha incompleta desalinhada: "+str(cards))
+                        if len(row)==columns and abs((row[0]["x"]+row[-1]["right"])/2-(g["x"]+g["right"])/2)>2:
                             issues.append("Linha de disciplinas não centralizada: "+str(cards))
                     if max(c["w"] for c in cards)-min(c["w"] for c in cards)>2:
                         issues.append("Cartões com larguras diferentes: "+str(cards))

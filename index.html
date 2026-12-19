@@ -3130,7 +3130,7 @@ html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #main :is(.dm-message
 @media(prefers-reduced-motion:reduce){html.pm-theme-reveal::view-transition-new(root){animation:none!important}#main :is(.dm-message,.dm-unread,.dm-message-popup,.dm-emoji-panel,.agenda-switch-button,.sh-action,.admin-primary){animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="psicoteca-ui.css?v=20261203-coherence-v2">
-<link rel="stylesheet" href="inicio-campus.css?v=20261219-p13">
+<link rel="stylesheet" href="inicio-campus.css?v=20261219-p14">
 <script src="inicio-campus.js?v=20261219-p12"></script>
 <style id="pm-course-grid-refinement">
 /* File colors are tied to the subject, and the document type gets its own accent. */
@@ -4084,8 +4084,15 @@ function homeReadingChoice(date,day,lessons,exams){
  return key?[{...HOME_READING_CHAPTERS[key],key,official:false}]:[];
 }
 function renderHomeToday(){
- // Rotina diária exclusiva do terceiro semestre; não renderizar nem reservar espaço nos anteriores.
- if(semester!=='2027/1'){homeRenderedDate='';return globalThis.PTInicio?.news(true)||'';}
+ // O painel e as notícias mantêm a mesma posição. Só o período atual consulta a rotina diária.
+ const archived=semester!=='2027/1';
+ function panels({date='',classDay=null,dateLabel='',schedule='',scheduleReady=true,readingReady=true,
+  preview=false,admin=false,scheduled=[],readings=[],addReading='',multi=false,
+  readingContent='<p class="home-day-empty" aria-hidden="true"></p>'}={}){
+  return '<div class="home-daily" data-home-archive="'+archived+'" data-pt-date="'+esc(classDay?.date||'')+'" data-home-schedule-ready="'+scheduleReady+'" data-home-reading-ready="'+readingReady+'" data-home-preview="'+(preview?'true':'false')+'" data-home-admin="'+String(admin)+'" data-reading-date="'+esc(date)+'"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading">'+(globalThis.PTInicio?.panorama||'')+'<div class="home-day-head"><div><h2 id="homeDayHeading">' + (classDay?.date===date?'Aulas de hoje':classDay?'Próximas aulas':'Aulas')+'</h2>'+(archived?'':'<p>'+(classDay?esc(dateLabel)+' · Turma '+selectedClassGroup:'Turma '+selectedClassGroup)+'</p>')+'</div>'+(!archived&&agendaAvailable()?'<button class="home-section-link" type="button" data-action="agenda-tab:horarios"><span class="home-link-label">Ver semana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button>':'')+'</div><div class="home-day-body home-schedule-body">'+schedule+'</div></section>'+
+  '<section class="home-day-panel home-reading" aria-labelledby="homeReadingHeading"><div class="home-day-head"><div><h2 id="homeReadingHeading">Leitura do dia</h2>'+(archived?'':'<p>'+(scheduled.length?scheduled.length+(scheduled.length===1?' leitura programada':' leituras programadas')+(preview?' · inclui prévia administrativa':''):preview?'Simulação administrativa · leituras fictícias':readings.some(r=>r.official)?'Referência do cronograma':readings.length?'Sugestão de revisão · sem leitura indicada hoje':'Hoje não há leitura programada.')+'</p>')+'</div><div class="home-reading-actions">'+addReading+'<button class="home-section-link" type="button" data-action="page:books"><span class="home-link-label">Biblioteca</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button></div></div>'+ '<div class="home-day-body home-reading-body">'+readingContent+(multi?'':'</div>')+'</section>'+(globalThis.PTInicio?.news()||'')+'</div>';
+ }
+ if(archived){homeRenderedDate='';return panels()}
  const date=homeLocalDate();homeRenderedDate=date;
  const weekday=new Date(date+'T12:00:00-03:00').getUTCDay();
  const classDay=homeClassDate2027(date);
@@ -4121,8 +4128,7 @@ function renderHomeToday(){
  });
  const multi=readingRows.length>1;
  const readingContent=readingRows.length?'<div class="home-reading-primary'+(multi?' has-more':'')+'">'+readingRows[0]+'</div>'+(multi?'<button id="homeReadingMore" class="home-reading-more" type="button" aria-expanded="false" aria-controls="homeReadingPopover" data-home-reading-toggle><span>'+(readingRows.length===2?'Mais 1 leitura para hoje':'Mais '+(readingRows.length-1)+' leituras para hoje')+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div id="homeReadingPopover" popover="manual" role="region" aria-labelledby="homeReadingPopoverHeading" data-open="false"><div class="home-reading-pop-head"><strong id="homeReadingPopoverHeading">Leituras de hoje · '+readingRows.length+'</strong><button type="button" data-home-reading-close aria-label="Fechar leituras">×</button></div>'+readingRows.join('')+'</div>':''):'<p class="home-day-empty" aria-hidden="true"></p>';
- return '<div class="home-daily" data-pt-date="'+esc(classDay?.date||'')+'" data-home-schedule-ready="'+scheduleReady+'" data-home-reading-ready="'+readingReady+'" data-home-preview="'+(preview?'true':'false')+'" data-home-admin="'+String(admin)+'" data-reading-date="'+esc(date)+'"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading">'+(globalThis.PTInicio?.panorama||'')+'<div class="home-day-head"><div><h2 id="homeDayHeading">' + (classDay?.date===date?'Aulas de hoje':classDay?'Próximas aulas':'Aulas')+'</h2><p>'+(classDay?esc(dateLabel)+' · Turma '+selectedClassGroup:'Turma '+selectedClassGroup)+'</p></div>'+(agendaAvailable()?'<button class="home-section-link" type="button" data-action="agenda-tab:horarios"><span class="home-link-label">Ver semana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button>':'')+'</div><div class="home-day-body home-schedule-body">'+schedule+'</div></section>'+
- '<section class="home-day-panel home-reading" aria-labelledby="homeReadingHeading"><div class="home-day-head"><div><h2 id="homeReadingHeading">Leitura do dia</h2><p>'+ (scheduled.length?scheduled.length+(scheduled.length===1?' leitura programada':' leituras programadas')+(preview?' · inclui prévia administrativa':''):preview?'Simulação administrativa · leituras fictícias':readings.some(r=>r.official)?'Referência do cronograma':readings.length?'Sugestão de revisão · sem leitura indicada hoje':'Hoje não há leitura programada.')+'</p></div><div class="home-reading-actions">'+addReading+'<button class="home-section-link" type="button" data-action="page:books"><span class="home-link-label">Biblioteca</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button></div></div>'+ '<div class="home-day-body home-reading-body">'+readingContent+(multi?'':'</div>')+'</section>'+(globalThis.PTInicio?.news()||'')+'</div>';
+ return panels({date,classDay,dateLabel,schedule,scheduleReady,readingReady,preview,admin,scheduled,readings,addReading,multi,readingContent});
 }
 function homeReadingPopoverPosition(){
  const trigger=document.getElementById('homeReadingMore'),panel=document.getElementById('homeReadingPopover');
@@ -4792,8 +4798,8 @@ function renderLibrary(embedded=false){
   '<div class="course-card-desc">'+esc(hint)+'</div>'+libraryProgressMarkup(progress)+
   '<div class="course-card-footer"><span>'+p.total+' '+(p.total===1?'material':'materiais')+'</span><span>Abrir disciplina →</span></div></div></button></article>';
  }).join('');
- return '<div class="library-page"><div class="course-intro"><div>'+(embedded?head('Psicologia PUCRS · '+semester,'Disciplinas','Selecione uma matéria para acessar conteúdos, materiais, simulados e podcasts.'):head('Biblioteca · '+semester,'Resumo das disciplinas','Todos os materiais liberados por disciplina. Os arquivos que caem nas últimas provas estão identificados.'))+'</div>'+(embedded?renderHomeTourEntry():'')+'</div>'+
-(ids.length?'<div class="course-grid '+(mode==='list'?'is-list':'')+'">'+courses+'</div>':'<div class="course-empty">Nenhuma disciplina corresponde ao filtro selecionado.</div>')+
+ return '<div class="library-page"><div class="course-intro"><div>'+(embedded?head('Psicologia PUCRS · '+semester,'Disciplinas do '+semesterLabel(semester).toLowerCase(),'Selecione uma matéria para acessar conteúdos, materiais, simulados e podcasts.'):head('Biblioteca · '+semester,'Resumo das disciplinas','Todos os materiais liberados por disciplina. Os arquivos que caem nas últimas provas estão identificados.'))+'</div>'+(embedded?renderHomeTourEntry():'')+'</div>'+
+(ids.length?'<div class="course-grid '+(mode==='list'?'is-list':'')+'" data-course-semester="'+esc(semester)+'">'+courses+'</div>':'<div class="course-empty">Nenhuma disciplina corresponde ao filtro selecionado.</div>')+
 
  '<p class="course-library-note">O percentual representa as atividades marcadas como concluídas ou lembradas. Os materiais continuam disponíveis sem caixinhas de visto.</p></div>';
 }

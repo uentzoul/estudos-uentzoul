@@ -1411,7 +1411,13 @@ test('Início usa a grade real da turma, preserva os horários e abre capítulo 
  vm.runInContext("selectedClassGroup='357'",dailyCtx);
  for(const semester of ['2026/1','2026/2']){
   dailyCtx.semester=semester;dailyCtx.homeRenderedDate='old';
-  assert.equal(dailyCtx.daily(),'');assert.equal(dailyCtx.homeRenderedDate,'');
+  const archive=dailyCtx.daily();
+  assert.match(archive,/class="home-daily" data-home-archive="true"/);
+  assert.match(archive,/class="home-day-panel home-schedule".*id="homeDayHeading">Aulas<\/h2>/);
+  assert.match(archive,/class="home-day-panel home-reading".*id="homeReadingHeading">Leitura do dia<\/h2>/);
+  assert.match(archive,/data-reading-date=""/);
+  assert.doesNotMatch(archive,/home-time-plot|home-class-block|home-reading-row|Turma |Simulação administrativa|agenda-tab:horarios/);
+  assert.equal(dailyCtx.homeRenderedDate,'');
  }
  dailyCtx.semester='2027/1';
  const third=dailyCtx.daily();
@@ -1472,7 +1478,14 @@ test('Início usa a grade real da turma, preserva os horários e abre capítulo 
  assert.equal((dailyCtx.daily().match(/class="home-class-block"/g)||[]).length,2);
  dailyCtx.homeLocalDate=()=> '2027-01-02';
  assert.match(dailyCtx.daily(),/data-home-preview="false"/);
- for(const semester of ['2026/1','2026/2']){dailyCtx.semester=semester;assert.equal(dailyCtx.daily(),'');}
+ dailyCtx.window.PSICO_DAILY_READINGS={items:()=>assert.fail('O acervo não deve consultar leituras do dia')};
+ dailyCtx.PTInicio={panorama:'<div class="pt-pano"></div>',news:short=>short?'compacta':'<section class="pt-news"></section>'};
+ for(const semester of ['2026/1','2026/2']){
+  dailyCtx.semester=semester;
+  const archive=dailyCtx.daily();
+  assert.match(archive,/pt-pano.*homeReadingHeading.*pt-news/);
+  assert.doesNotMatch(archive,/home-reading-row|home-reading-manage|home-class-block|Turma |data-home-preview="true"/);
+ }
 
  assert.doesNotMatch(html,/<div class="hero-status"><span>Progresso do semestre/);
  const home=html.slice(html.indexOf('function renderHome(){'),html.indexOf('const DIFFICULTY_STEPS='));

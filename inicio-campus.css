@@ -356,3 +356,15 @@ body:has(#main>.home-brand-hero) #psicoFirstDrawing{display:none!important}
  #siteSidebar #ptSubjectFlyout{z-index:9999;display:none}
  #siteSidebar #ptSubjectFlyout.pt-open{display:block}
 }
+
+/* Semestres anteriores: reservar o painel sem desenhar horários ou leituras. */
+#main .home-daily[data-home-archive="true"] .home-schedule .home-day-head{flex:1}
+#main .home-daily[data-home-archive="true"] .home-schedule-body{display:none}
+#main .home-daily[data-home-archive="true"] .home-schedule .pt-pano{height:100%;mask-image:linear-gradient(90deg,transparent 25%,#000 68%);mask-composite:add}
+#main .home-daily[data-home-archive="true"] .home-schedule .pt-pano>svg{max-height:clamp(112px,10vw,180px)}
+@media(min-width:901px){
+ #main.main:has(>.home-brand-hero)>.home-daily[data-home-archive="true"]{grid-template-rows:minmax(170px,1.65fr) minmax(102px,1fr)!important}
+}
+@media(max-width:900px){
+ #main .home-daily[data-home-archive="true"] .home-schedule .home-day-head{min-height:91px!important}
+}
