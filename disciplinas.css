@@ -95,8 +95,16 @@ html[data-theme=dark] #main .pt-course .pt-plate{
  linear-gradient(to bottom,color-mix(in srgb,var(--pigment) 13%,transparent),color-mix(in srgb,var(--pigment) 3%,transparent))
 }
 .pt-wave{display:block;position:absolute;inset:0;z-index:-1;width:100%;height:100%;color:var(--pigment);opacity:.23;pointer-events:none}
-.pt-object{display:block;flex:none;width:auto;height:var(--art-height);max-width:95%;overflow:visible;pointer-events:none;filter:drop-shadow(0 8px 8px rgb(15 15 48/.16))}
-html[data-theme=dark] .pt-object{filter:drop-shadow(0 9px 10px rgb(4 6 28/.36))}
+.pt-object{
+ position:relative;display:block;flex:none;width:auto;height:var(--art-height);aspect-ratio:1.25;max-width:95%;
+ overflow:visible;pointer-events:none;filter:drop-shadow(0 8px 7px rgb(15 15 48/.17))
+}
+html[data-theme=dark] .pt-object{filter:drop-shadow(0 9px 9px rgb(4 6 28/.33))}
+.pt-object img{position:absolute;display:block;max-width:none;height:100%;width:auto;object-fit:contain;top:0;left:50%;transform:translateX(-50%);user-select:none}
+.pt-object .pt-art-livro{height:109%;top:-4%;filter:saturate(.82) hue-rotate(6deg) contrast(.82) brightness(1.18)}
+.pt-object .pt-art-alvo{height:111%;top:-10%;filter:hue-rotate(190deg) saturate(.88) contrast(.92) brightness(1.28)}
+.pt-object .pt-art-pasta{height:96%;top:2%;left:44%}
+.pt-object .pt-art-lupa{height:69%;top:32%;left:71%;transform:translateX(-50%) rotate(-6deg);filter:drop-shadow(-2px 3px 3px #33163042)}
 #main .pt-course .pt-plate h2{
  display:flex;align-items:center;gap:clamp(12px,1.2vw,23px);
  font:400 clamp(30px,2.28vw,44px)/1.07 var(--pt-serif);
