@@ -270,6 +270,40 @@ def run_case(browser,device,settings,semester):
         ERRORS.extend({"device":device,"semester":semester,"problem":x} for x in issues)
         ctx.close()
 
+def run_mindmap(browser):
+    issues=[]
+    ctx=browser.new_context(viewport={"width":1280,"height":760},reduced_motion="no-preference")
+    ctx.route("**/*",lambda route: route.continue_() if route.request.url.startswith(
+        "http://127.0.0.1:8765/") else route.abort())
+    ctx.add_init_script("window.uentzoulAIAuth={user:()=>({id:'qa-local-map'})};")
+    page=ctx.new_page()
+    page.set_default_timeout(6500)
+    page.on("pageerror",lambda error: issues.append(str(error)[:200]))
+    try:
+        page.goto(BASE.replace("index.html","mapa-mental.html"))
+        page.locator('[data-act="new"]').click()
+        close=page.locator('[aria-label="Fechar tutorial"]')
+        if close.is_visible():
+            close.click()
+        page.locator('[data-act="child"]').click()
+        editor=page.locator('#nodes textarea')
+        editor.fill("Conceito de teste")
+        editor.press("Enter")
+        page.locator('#nodes .node').filter(has_text="Conceito de teste").wait_for(state="visible")
+        assert page.locator('#edges path[data-edge="0"]').count()>=1, "Ramo sem ligação"
+        page.locator('[data-act="undo"]').click()
+        page.locator('[data-act="undo"]').click()
+        assert page.locator('#nodes .node').count()==1, "Desfazer não removeu o novo ramo"
+        page.locator('[data-act="redo"]').click()
+        page.locator('[data-act="redo"]').click()
+        page.locator('#nodes .node').filter(has_text="Conceito de teste").wait_for(state="visible")
+    except Exception as exc:
+        issues.append("Mapa mental: "+str(exc)[:320])
+    finally:
+        record("desktop_mindmap","local",issues=issues)
+        ERRORS.extend({"device":"desktop_mindmap","semester":"local","problem":x} for x in issues)
+        ctx.close()
+
 def run_native_extras(browser):
     """Simula uma sessão somente no servidor local de testes; nenhuma conta real."""
     ctx=browser.new_context(locale="pt-BR",timezone_id="America/Sao_Paulo",viewport={"width":1920,"height":1080})
@@ -331,7 +365,9 @@ with sync_playwright() as p:
     for device,engine,settings in profiles:
         browser=engine.launch(headless=True)
         try:
-            if device=="desktop_chromium":run_native_extras(browser)
+            if device=="desktop_chromium":
+                run_mindmap(browser)
+                run_native_extras(browser)
             for semester in SEMESTERS:
                 run_case(browser,device,settings,semester)
         finally:

@@ -311,16 +311,28 @@ try{
  await f.locator('#nbEditorText').fill('boa tarde rapaziada ');
  await f.locator('#nbEditorText').press('Space');
  await f.locator('#nbTextLayer .nb-note').filter({hasText:'Boa tarde, rapaziada.'}).last().waitFor();
- // PDF local contém uma página do caderno.
+ // A pessoa escolhe o formato no menu de exportação do caderno.
+ await f.locator('#nbExportToggle').click();
+ await f.locator('#nbExportMenu').waitFor({state:'visible'});
  const [download]=await Promise.all([
   page.waitForEvent('download',{timeout:30000}),
-  f.locator('[data-nb-action="export"]').click()
+  f.locator('#nbExportMenu [data-nb-export-format="pdf"]').click()
  ]);
  assert.match(download.suggestedFilename(),/\.pdf$/i);
- assert.match(download.suggestedFilename(),/PsicoMoodle/);
+ assert.match(download.suggestedFilename(),/PsicoTeca/);
  const savedPdf=await readFile(await download.path());
  assert.ok(savedPdf.subarray(0,8).toString('latin1').startsWith('%PDF-1.4'));
  assert.match(savedPdf.toString('latin1'),/\/Count 1/);
+ // O segundo formato do menu deve guardar as anotações editáveis da mesma folha.
+ await f.locator('#nbExportToggle').click();
+ const [backup]=await Promise.all([
+  page.waitForEvent('download',{timeout:15000}),
+  f.locator('#nbExportMenu [data-nb-export-format="json"]').click()
+ ]);
+ assert.match(backup.suggestedFilename(),/\.json$/i);
+ const editable=JSON.parse(await readFile(await backup.path(),'utf8'));
+ assert.ok(editable.book.pages.length>=1);
+ assert.ok(JSON.stringify(editable.book.pages[0]).includes('Boa tarde, rapaziada.'));
  // Na segunda folha, Delete deve excluir um traço sem esticar o outro.
  await f.locator('.nb-page-control [data-nb-action="next"]').click();
  await page.waitForTimeout(220);
@@ -420,7 +432,7 @@ try{
  });
  assert.equal(blockedSideBack,true,'Botão lateral 3 deve cancelar a navegação padrão');
  await f.locator('#nbShelf').waitFor({state:'visible'});
- assert.equal(await page.locator('#nbQaFrame').count(),1,'Botão lateral não sai do PsicoMoodle');
+ assert.equal(await page.locator('#nbQaFrame').count(),1,'Botão lateral não sai da PsicoTeca');
  await page.evaluate(()=>{document.documentElement.dataset.theme='dark'});
  await page.waitForFunction(()=>{
   const frame=document.querySelector('#nbQaFrame')?.contentDocument;
