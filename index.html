@@ -1084,13 +1084,31 @@ html[data-theme=dark] .dm-sticker-menu button:hover{background:#49385f}
 .academic-access-kicker{font-size:10px;letter-spacing:.14em;font-weight:750;color:var(--muted);margin:0 0 10px}
 .academic-access h1{font-size:clamp(24px,5vw,30px);line-height:1.2;letter-spacing:-.8px;margin:0 0 13px;color:var(--ink)}
 .academic-access-copy{font-size:14px;line-height:1.65;color:var(--muted);margin:0}
-.academic-access-domain{display:flex;align-items:center;justify-content:center;gap:8px;margin:20px 0;padding:11px 10px;background:var(--soft);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:13px;overflow-wrap:anywhere}
-.academic-access-domain svg{width:17px;height:17px;stroke:currentColor;fill:none;flex:none}
+.academic-access-card .academic-steps{margin:24px 0 18px;padding:0;list-style:none;text-align:left;counter-reset:access-step}
+.academic-steps li{position:relative;padding-left:44px;counter-increment:access-step;line-height:1.45;font-size:15px}
+.academic-steps li+li{margin-top:18px}
+.academic-steps li::before{content:counter(access-step);position:absolute;left:0;top:0;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:14px;font-weight:750}
+.academic-steps p,.academic-linked{font-size:14px;line-height:1.5;margin:4px 0 0;overflow-wrap:anywhere;color:var(--muted)}
+.academic-steps b{color:var(--ink);font-weight:650}
+.academic-linked{border-radius:12px;background:var(--soft);padding:13px 16px;text-align:left}
+.academic-linked strong{display:block;color:var(--ink)}
+.academic-account-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.academic-access .academic-signin{border:1px solid var(--line);background:var(--soft);color:var(--ink);min-height:46px;border-radius:11px;font-weight:650;font-size:14px;cursor:pointer}
+.academic-access .academic-signin:hover{filter:brightness(1.12)}
+html[data-pm-route="books"] .academic-access-card{--line:#765437;--soft:#402e21;--muted:#e7d0af;--ink:#fff2dd}
+html[data-pm-route="books"] .academic-steps li::before{background:#503620;color:#f2ca87}
+html:not([data-pm-route="books"])[data-theme="light"] .academic-access .academic-primary:not(.academic-microsoft){background:var(--ink);color:var(--paper)}
+@media(max-width:420px){
+ .academic-steps li{padding-left:35px;font-size:14px}
+ .academic-steps li::before{width:25px;height:25px;font-size:13px}
+ .academic-steps p,.academic-linked{font-size:13px}
+ .academic-linked{padding:12px}
+}
 .academic-access-actions{display:grid;gap:10px;margin:20px 0 0}
-.academic-access .academic-microsoft{width:100%;display:flex;justify-content:center;align-items:center;gap:11px;min-height:51px;padding:12px 16px;border-radius:11px;border:1px solid #d0d3d8;background:#fff;color:#24262b;font-weight:650;font-size:14px;cursor:pointer;box-shadow:0 2px 6px #0000000c}
+.academic-access .academic-primary{width:100%;display:flex;justify-content:center;align-items:center;gap:11px;min-height:51px;padding:12px 16px;border-radius:11px;border:1px solid #d0d3d8;background:#fff;color:#24262b;font-weight:650;font-size:14px;cursor:pointer;box-shadow:0 2px 6px #0000000c}
 .academic-microsoft svg{width:21px;height:21px;flex:none}
-.academic-access .academic-microsoft:hover:not(:disabled){background:#f1f4f8}
-.academic-access .academic-microsoft:disabled{opacity:.65;cursor:wait}
+.academic-access .academic-primary:hover:not(:disabled){background:#f1f4f8}
+.academic-access .academic-primary:disabled{opacity:.65;cursor:wait}
 .academic-access .academic-secondary{width:100%;padding:10px;border:0;background:transparent;color:var(--muted);font-size:13px;cursor:pointer;border-radius:8px}
 .academic-access .academic-secondary:hover{background:var(--soft);color:var(--ink)}
 .academic-access-foot{border-top:1px solid var(--line);padding-top:17px;margin:20px 0 0;color:var(--muted);font-size:12px;line-height:1.55}
@@ -6412,33 +6430,74 @@ window.uentzoulAudioRefresh=()=>{if(current.page==='audiobooks')render()};
 window.uentzoulAudioGoHome=()=>go('home');
 let academicAccess={owner:null,verified:false,loading:false};
 function academicOwner(){return window.uentzoulAIAuth?.user?.()?.id||null}
-window.PSICO_ACADEMIC_ACCESS=Object.freeze({verified:()=>!!academicOwner()&&academicAccess.owner===academicOwner()&&academicAccess.verified,loading:()=>!!academicOwner()&&(academicAccess.owner!==academicOwner()||academicAccess.loading)});
+window.PSICO_ACADEMIC_ACCESS=Object.freeze({card:academicAccessCard,verified:()=>!!academicOwner()&&academicAccess.owner===academicOwner()&&academicAccess.verified,loading:()=>!!academicOwner()&&(academicAccess.owner!==academicOwner()||academicAccess.loading)});
 function restrictedAcademicPage(){return current.page==='books'||(current.page==='subject'&&current.subjectArea==='docs')||(current.page==='library'&&!!current.libraryCourse)}
+function academicAccessCard(books=false){
+ const owner=academicOwner(),loading=window.PSICO_ACADEMIC_ACCESS.loading();
+ const resource=books?'os livros':'os materiais';
+ let title,body,actions='',note='';
+ if(loading){
+  title='Verificando seu acesso…';
+  body='<p class="academic-access-copy" role="status">Estamos conferindo se o e-mail da PUCRS já está vinculado à sua conta.</p>';
+ }else if(!owner){
+  title='Como acessar '+resource;
+  body='<ol class="academic-steps">'+
+   '<li><strong>Entre ou crie sua conta na PsicoTeca</strong><p>Você pode usar seu <b>e-mail pessoal</b>. O cadastro não exige o e-mail da PUCRS.</p></li>'+
+   '<li><strong>Vincule seu e-mail acadêmico</strong><p>Depois de entrar, vincule seu endereço <b>@edu.pucrs.br</b> uma única vez para liberar '+resource+'.</p></li></ol>'+
+   '<p class="academic-linked"><strong>Já vinculou seu e-mail da PUCRS?</strong> Basta entrar na mesma conta da PsicoTeca.</p>';
+  actions='<div class="academic-account-options">'+
+   '<button type="button" class="academic-primary" data-account-action="open-register">Criar conta</button>'+
+   '<button type="button" class="academic-signin" data-academic-connect data-account-action="open">Entrar</button></div>';
+ }else if(academicAccess.owner===owner&&academicAccess.failed){
+  title='Não foi possível verificar seu acesso';
+  body='<p class="academic-access-copy" role="alert">Se você já vinculou seu e-mail da PUCRS, não precisa vinculá-lo de novo. Tente verificar o acesso mais uma vez.</p>';
+  actions='<button type="button" class="academic-primary" data-academic-retry>Tentar novamente</button>';
+ }else{
+  title='Vincule seu e-mail acadêmico da PUCRS';
+  body='<p class="academic-access-copy">Você já entrou na PsicoTeca. Para liberar '+resource+', selecione seu e-mail <strong>@edu.pucrs.br</strong> na tela da Microsoft e autorize o vínculo.</p>';
+  const mark='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M13 1h10v10H13z"/><path fill="#00a4ef" d="M1 13h10v10H1z"/><path fill="#ffb900" d="M13 13h10v10H13z"/></svg>';
+  actions='<button type="button" class="academic-primary academic-microsoft" data-academic-connect data-account-action="link-azure">'+mark+'<span>Vincular e-mail acadêmico</span></button>';
+  note='<p class="academic-access-foot">O vínculo é feito uma única vez. Seu login na PsicoTeca continua o mesmo e não é necessário entrar com Outlook.</p>';
+ }
+ return '<section class="academic-access" aria-labelledby="academicAccessTitle"><div class="academic-access-card">'+
+  '<div class="academic-access-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6-9 6-9-6Zm4 3v5c3 2 7 2 10 0v-5M21 10v7"/></svg></div>'+
+  '<p class="academic-access-kicker">ACESSO ACADÊMICO · PUCRS</p><h1 id="academicAccessTitle">'+title+'</h1>'+body+
+  (actions?'<div class="academic-access-actions">'+actions+'<button type="button" class="academic-secondary" data-action="page:home">Voltar ao início</button></div>':'')+
+  '<p id="academicAccessStatus" class="academic-access-status" role="status" aria-live="polite"></p>'+note+'</div></section>';
+}
 function academicGate(){
- if(current.page==='books'&&!current.bookGate){
+ const books=current.page==='books';
+ if(books&&!current.bookGate){
   return window.PSICO_BOOK_LIBRARY?.publicEntrance?.()||'<section role="status" id="psbEntrancePending">Carregando Biblioteca…</section>';
  }
- const loading=window.PSICO_ACADEMIC_ACCESS.loading(),logged=!!academicOwner();
- const mark='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M13 1h10v10H13z"/><path fill="#00a4ef" d="M1 13h10v10H1z"/><path fill="#ffb900" d="M13 13h10v10H13z"/></svg>';
- return (current.page==='books'?'<button class="psb-return" data-page="books">‹ Voltar à Biblioteca</button>':'')+'<section class="academic-access" aria-labelledby="academicAccessTitle"><div class="academic-access-card"><div class="academic-access-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6-9 6-9-6Zm4 3v5c3 2 7 2 10 0v-5M21 10v7"/></svg></div><p class="academic-access-kicker">ACESSO ACADÊMICO · PUCRS</p><h1 id="academicAccessTitle">'+(loading?'Verificando seu acesso…':'Vincule seu e-mail acadêmico da PUCRS')+'</h1><p class="academic-access-copy">'+(loading?'Estamos confirmando a vinculação da sua conta institucional.':'Para acessar os livros e materiais acadêmicos da PUCRS, você precisa vincular seu e-mail acadêmico à sua conta da PsicoTeca. A vinculação é feita uma única vez: depois disso, o acesso fica liberado na sua conta enquanto ela permanecer vinculada. Você pode continuar entrando na PsicoTeca pelo método de login que já utiliza.')+'</p><div class="academic-access-domain"><svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><strong>seu e-mail @edu.pucrs.br</strong></div>'+(!loading?'<div class="academic-access-actions"><button type="button" class="academic-microsoft" data-academic-connect data-account-action="'+(logged?'link-azure':'open')+'">'+(logged?mark:'')+'<span>'+(logged?'Vincular e-mail acadêmico':'Entrar ou criar conta na PsicoTeca')+'</span></button>'+'<button type="button" class="academic-secondary" data-action="page:home">Voltar ao início</button></div>':'')+'<p id="academicAccessStatus" class="academic-access-status" role="status" aria-live="polite"></p><p class="academic-access-foot">As demais ferramentas da PsicoTeca continuam disponíveis sem o e-mail institucional. '+(logged?'Você não precisa trocar seu login pelo Outlook. Sua conta e seu progresso serão preservados.':'Entre ou crie sua conta na PsicoTeca pelo método de sua preferência. Depois, vincule seu e-mail acadêmico. Não é necessário fazer login com Outlook.')+'</p></div></section>';
+ return (books?'<button class="psb-return" data-page="books">‹ Voltar à Biblioteca</button>':'')+academicAccessCard(books);
 }
 function showAcademicGate(){if(psAudioElement&&psAudioElement.isConnected&&$('main').contains(psAudioElement))document.body.appendChild(psAudioElement);$('main').innerHTML=academicGate()}
 window.PSICO_SHOW_ACADEMIC_GATE=()=>{if(!restrictedAcademicPage()||current.page==='books'){go('books');return}showAcademicGate()};
 document.addEventListener('DOMContentLoaded',()=>{if($('psbEntrancePending')&&current.page==='books')render()},{once:true});
 
 let academicRequest=0;
-async function refreshAcademicAccess(){
+async function refreshAcademicAccess(retry=false){
  const owner=academicOwner(),token=++academicRequest,client=window.uentzoulAIAuth?.client?.();
- const previous=academicAccess,known=previous.owner===owner&&!previous.loading;
+ const previous=academicAccess,known=!retry&&previous.owner===owner&&!previous.loading;
  if(!known){academicAccess={owner,verified:false,loading:!!owner&&!!client};if(restrictedAcademicPage())render()}
- let verified=false;
- if(owner&&client){try{const result=await client.rpc('psico_has_pucrs_access');verified=!result.error&&result.data===true}catch(_){}}
+ let verified=false,failed=!!owner&&!client;
+ if(owner&&client){
+  try{
+   const result=await client.rpc('psico_has_pucrs_access');
+   verified=!result.error&&result.data===true;
+   failed=!!result.error||typeof result.data!=='boolean';
+  }catch(_){failed=true}
+ }
  if(token!==academicRequest||owner!==academicOwner())return;
- academicAccess={owner,verified,loading:false};
- const changed=!known||previous.verified!==verified;
+ academicAccess={owner,verified,failed,loading:false};
+ const changed=!known||previous.verified!==verified||!!previous.failed!==failed;
  if(changed&&(restrictedAcademicPage()||current.page==='settings'))render();
  if(changed)window.uentzoulLibraryManager?.refresh?.();
 }
+document.addEventListener('click',event=>{
+ if(event.target.closest('[data-academic-retry]')&&academicAccess.failed)void refreshAcademicAccess(true);
+});
 window.addEventListener('uentzoul:auth',()=>{void refreshAcademicAccess()});
 window.addEventListener('focus',()=>{if(academicOwner())void refreshAcademicAccess()});
 // O vocabulário e os jogos só são necessários em Extras. A instância nativa
@@ -7450,7 +7509,7 @@ document.addEventListener('click',async e=>{
  if(e.target===$('profileOverlay'))closeModal();
  const b=e.target.closest('[data-account-action]');if(!b)return;
  e.preventDefault();const action=b.dataset.accountAction;
- if(action==='open'){showModal(onlineUser?'edit':'login');return}
+ if(action==='open'||action==='open-register'){showModal(onlineUser?'edit':action==='open-register'?'register':'login');return}
  if(action==='connection-google'||action==='connection-azure'){
   const form=b.closest('#onlineProfileForm');
   if(!form||!onlineUser||recoveryActive||busy)return;
@@ -10407,7 +10466,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-togg
 <script id="pm-visit-path-js" src="visit-path.js?v=20261217-native-extras-v1" defer></script>
 <script src="biblioteca-review.js?v=20261120-review-v1" defer></script>
 <script src="biblioteca-upload.js?v=20261120-member-release-v1" defer></script>
-<script src="biblioteca-livros.js?v=20261220-biblioteca3" defer></script>
+<script src="biblioteca-livros.js?v=20261220-acesso1" defer></script>
 <script src="daily-readings.js?v=20261208-visible-v1" defer></script>
 <script src="biblioteca-audiobooks.js?v=20261120-members-v1" defer></script>
 <script id="pm-chat-mobile-js" src="chat-mobile-viewport.js?v=20261117-group-call-v5" defer></script>

@@ -9,6 +9,7 @@ const html=read('index.html');
 const main=read('biblioteca-livros.js');
 const css=read('biblioteca-livros.css');
 const loader=read('site-version.js');
+const accessCardSource=html.slice(html.indexOf('function academicAccessCard('),html.indexOf('function academicGate('));
 
 test('A Biblioteca aparece para todos sem restaurar Trabalhos',()=>{
  const nav=html.slice(html.indexOf('<nav class="menu" id="nav">'),html.indexOf('</nav>',html.indexOf('<nav class="menu" id="nav">')));
@@ -69,6 +70,10 @@ function harness(){
   addEventListener(){},
   setTimeout
  };
+ w.PSICO_ACADEMIC_ACCESS.loading=()=>false;
+ w.PSICO_ACADEMIC_ACCESS.card=vm.runInNewContext(accessCardSource+';academicAccessCard',{
+  window:w,academicOwner:()=>w.uentzoulAIAuth.user()?.id,academicAccess:{}
+ });
  vm.runInNewContext(main,{window:w,document:dom,localStorage:fakeStorage,crypto:{},setTimeout,clearTimeout,requestAnimationFrame:cb=>cb(),Blob,console});
  return {w,dom,listeners,enable:()=>{admin=true},verify:()=>{verified=true},stats:()=>storageTouched};
 }
@@ -286,11 +291,16 @@ test('Sumário clicável é criado automaticamente por livro e respeita páginas
  api.close();
 });
 
- test('Visitante sem conta recebe convite de vínculo acadêmico sem desbloquear livros, audiobooks ou envio',()=>{
+ test('Visitante recebe instruções de cadastro antes do vínculo sem desbloquear livros, audiobooks ou envio',()=>{
  const h=harness();h.w.uentzoulAIAuth.user=()=>null;
  const view=h.w.PSICO_BOOK_LIBRARY.render();
- assert.match(view,/Vincule seu e-mail acadêmico da PUCRS/);
- assert.match(view,/não é necessário entrar com Outlook/);
+ assert.match(view,/Como acessar os livros/);
+ assert.match(view,/e-mail pessoal/);
+ assert.match(view,/O cadastro não exige o e-mail da PUCRS/);
+ assert.match(view,/Depois de entrar.*@edu\.pucrs\.br.*uma única vez/);
+ assert.match(view,/Já vinculou.*Basta entrar na mesma conta da PsicoTeca/);
+ assert.match(view,/data-account-action="open-register">Criar conta/);
+ assert.doesNotMatch(view,/link-azure|academic-microsoft|oauth-azure/);
  assert.match(view,/data-account-action="open"/);
  assert.match(view,/data-academic-connect/);
  assert.doesNotMatch(view,/Biblioteca de livros|psb-category-audio/);
@@ -416,4 +426,40 @@ test('A entrada pública oferece artigos, sem expor a estante, o leitor ou os up
  assert.equal(h.stats(),0);
  assert.equal(lib.prepareBooksShelf(),false);
  assert.match(lib.render(),/data-academic-connect/);
+});
+
+test('O acesso distingue visitante, consulta em andamento, falha, conta sem vínculo e vínculo confirmado',async()=>{
+ let owner=null,response;
+ const window={uentzoulAIAuth:{user:()=>owner,client:()=>({rpc:async name=>{
+  assert.equal(name,'psico_has_pucrs_access');
+  return response;
+ }})}};
+ const current={page:'books',bookGate:true};
+ const source=html.slice(html.indexOf('let academicAccess='),html.indexOf('function showAcademicGate('))+
+  html.slice(html.indexOf('let academicRequest='),html.indexOf("document.addEventListener('click',event=>{",html.indexOf('let academicRequest=')));
+ const api=vm.runInNewContext(source+';({academicGate,refreshAcademicAccess})',{window,current,render(){}});
+ const access=window.PSICO_ACADEMIC_ACCESS;
+ assert.match(api.academicGate(),/Criar conta/);
+ assert.equal(access.verified(),false);
+ current.page='subject';current.subjectArea='docs';
+ assert.match(api.academicGate(),/Como acessar os materiais/);
+ owner={id:'estudante'};
+ assert.match(api.academicGate(),/Verificando seu acesso/);
+ assert.doesNotMatch(api.academicGate(),/link-azure|Criar conta/);
+ response={data:null,error:{message:'indisponível'}};
+ await api.refreshAcademicAccess();
+ assert.equal(access.verified(),false);
+ assert.match(api.academicGate(),/data-academic-retry/);
+ assert.doesNotMatch(api.academicGate(),/link-azure/);
+ response={data:false,error:null};
+ await api.refreshAcademicAccess(true);
+ assert.match(api.academicGate(),/data-account-action="link-azure"/);
+ assert.doesNotMatch(api.academicGate(),/Criar conta|open-register/);
+ assert.equal(access.verified(),false);
+ response={data:true,error:null};
+ await api.refreshAcademicAccess();
+ assert.equal(access.verified(),true);
+ owner=null;
+ assert.equal(access.verified(),false);
+ assert.match(api.academicGate(),/e-mail pessoal/);
 });
