@@ -1,4 +1,5 @@
 // Run after Pages has finished stamping versioned URLs. No network or dependencies.
+import { Script } from 'node:vm';
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, readFileSync, writeFileSync, lstatSync } from 'node:fs';
 import { resolve, relative, sep } from 'node:path';
@@ -87,6 +88,51 @@ ${css}
   return {index, reading};
 }
 
+// Só a publicação agrupa recursos locais. A capa continua autônoma e o HTML
+// de desenvolvimento continua funcionando diretamente a partir do repositório.
+export function packStartup(html, read, write) {
+  const start = html.indexOf('<script src="chat-e2ee.js?');
+  const end = html.indexOf('<section id="staticFallback"',start);
+  if (start < 0 || end <= start) throw Error('Bloco de inicialização não encontrado');
+  const css = [], js = [];
+  // A ordem dos estilos internos e externos determina a cascata. Incluir apenas
+  // scripts clássicos síncronos, mantendo os módulos defer nas posições originais.
+  const tags = /<style(?: id="[\w-]+")?>([\s\S]*?)<\/style>|<link(?: id="([\w-]+)")? rel="stylesheet" href="([^"]+)">|<script(?: id="([\w-]+)")? src="([^"]+)"><\/script>/g;
+  const rest = html.slice(start,end).replace(tags, (tag,inline,linkId,href,scriptId,src) => {
+    const url = src || href;
+    if (inline !== undefined) {
+      css.push(inline);
+      return '';
+    }
+    if (!/^(?:\.\/)?[\w-]+\.(?:js|css)(?:\?v=[\w.-]+)?$/.test(url)) throw Error('URL inesperada na inicialização');
+    const file = url.split('?')[0];
+    const code = read(file);
+    if (src && /\bdocument\.currentScript\b/.test(code)) throw Error('Script depende da própria URL: '+file);
+    (src ? js : css).push('/* '+file+' */\n'+code);
+    // O carregador de compatibilidade usa esses IDs para evitar inclusões duplicadas.
+    const id = scriptId || linkId;
+    return id ? '<template id="'+id+'" data-source="'+url+'"></template>' : '';
+  });
+  if (!js.length || !css.length) throw Error('Pacote de inicialização vazio');
+  const script = js.join('\n;\n');
+  new Script(script,{filename:'psicoteca-inicio.js'});
+  function bundle(ext, content) {
+    const file = 'psicoteca-inicio.'+ext;
+    write(file,content);
+    return file+'?v='+createHash('sha256').update(content).digest('hex').slice(0,16);
+  }
+  const styles = bundle('css',css.join('\n'));
+  const logic = bundle('js',script);
+  // O navegador já pode baixar o código enquanto recebe os dados no HTML.
+  const preloads = ['<link rel="preload" as="style" fetchpriority="high" href="'+styles+'">'];
+  const critical = /<script [^>]*src="((?:mobile-drawer|psicoteca-navigation|settings-help|library-content-analyzer|library-manager|admin-config|site-version)\.js\?v=[\w.-]+)"/g;
+  for (const url of [logic,...Array.from(html.matchAll(critical),m=>m[1])]) {
+    preloads.push('<link rel="preload" as="script" href="'+url+'">');
+  }
+  const head = html.slice(0,start).replace('</head>',preloads.join('\n')+'\n</head>');
+  return head+'<link rel="stylesheet" href="'+styles+'">\n<script src="'+logic+'"></script>\n'+rest+html.slice(end);
+}
+
 export function stage(src, dest) {
   if (existsSync(dest) || dest.startsWith(src + sep)) throw Error('Use um destino novo, fora do repositório');
   cpSync(src,dest,{recursive:true,filter(file) {
@@ -106,7 +152,9 @@ export function stage(src, dest) {
     if (name === 'index.html') {
       const {index, reading} = splitReadingMode(page);
       writeFileSync(resolve(dest,'modo-leitura.html'),protect(reading,'modo-leitura.html'));
-      page = index;
+      page = packStartup(index,
+        file => readFileSync(resolve(dest,file),'utf8'),
+        (file,content) => writeFileSync(resolve(dest,file),content));
     }
     writeFileSync(path,protect(page,name));
   }

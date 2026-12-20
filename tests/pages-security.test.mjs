@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { isPublic,checkBundle,protect,splitReadingMode } from '../scripts/pages-security.mjs';
+import { isPublic,checkBundle,protect,splitReadingMode,packStartup } from '../scripts/pages-security.mjs';
 test('não distribui arquivos operacionais ou de configuração privada',()=>{
  for(const path of ['.git/config','.env.local','tests/qa.js','scripts/build.mjs','supabase/functions/index.ts','db.sql.gz','a/.env','a/p.key','a/x.map','credentials.json','backup.sqlite']) assert.equal(isPublic(path),false,path);
  for(const path of ['index.html','CNAME','site-version.txt','assets/books.pdf','conteudo/abc.json','site-version.js','caderno.html']) assert.equal(isPublic(path),true,path);
@@ -41,4 +41,35 @@ test('publica toda a leitura alternativa separadamente, inclusive sem JavaScript
   assert.match(protect(html,name),/Content-Security-Policy/);
  }
  assert.throws(()=>splitReadingMode(source.replace('id="staticFallback"','')),/leitura/);
+});
+
+test('primeira visita agrupa recursos síncronos sem reordenar a cascata ou os scripts',()=>{
+ const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
+ const {index}=splitReadingMode(read('index.html'));
+ const bundles={};
+ const page=packStartup(index,read,(file,data)=>{bundles[file]=data});
+ const before=src=>src.slice(src.indexOf('<body>'),src.indexOf('<section id="staticFallback"'));
+ const tags=src=>before(src).match(/<script [^>]*src="[^"]+"><\/script>|<link [^>]*rel="stylesheet"[^>]*>/g);
+ assert.ok(tags(index).length>=60);
+ assert.equal(tags(page).length,2);
+ assert.ok(page.indexOf('id="psico-opening"')<page.indexOf('<script src='));
+ assert.ok(page.includes('id="pm-vacation-timeline-css" data-source="revisao-ferias.css?v='));
+ const deferred=src=>src.match(/<script [^>]* defer><\/script>/g);
+ assert.deepEqual(deferred(page),deferred(index));
+ for(const [file,content] of Object.entries(bundles)){
+  const url=file+'?v='+createHash('sha256').update(content).digest('hex').slice(0,16);
+  assert.ok(page.slice(0,page.indexOf('</head>')).includes(url));
+  assert.ok(before(page).includes(url));
+  let offset=0;
+  for(const tag of tags(index)){
+   const path=tag.match(/(?:src|href)="([^"?]+)/)[1];
+   if(!path.endsWith(file.slice(-3)))continue;
+   const code=read(path);
+   const start=content.indexOf(code,offset);
+   assert.ok(start>=offset,path);
+   offset=start+code.length;
+  }
+ }
+ assert.match(protect(page,'index.html'),/Content-Security-Policy/);
+ assert.throws(()=>packStartup(index.replace('href="revisao-ferias.css','href="../revisao-ferias.css'),read,()=>{}),/URL inesperada/);
 });

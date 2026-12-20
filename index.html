@@ -46,7 +46,8 @@ html[data-theme="light"] #psicoOpening .po-paper{background:radial-gradient(elli
 html[data-ps-opening="leaving"] #psicoOpening{pointer-events:none}
 html[data-ps-opening="leaving"] #psicoOpening .po-paper{animation:po-dissolve .24s ease-in-out both}
 html[data-ps-opening="leaving"] #main>.home-brand-hero :is(.hero-copy,.pt-welcome){animation:po-land .12s .24s ease both}
-@media(prefers-reduced-motion:reduce){#psicoOpening{display:none}}
+html[data-ps-opening="skip"] #psicoOpening :is(.po-mark,.po-title span){animation:none}
+#psicoOpening .po-retry{position:absolute;bottom:12%;padding:.7rem 1.2rem;border:1px solid currentColor;border-radius:2rem;background:transparent;color:inherit;font:500 1rem system-ui;cursor:pointer}
 </style>
 </head>
 <body>
@@ -85,30 +86,52 @@ html[data-ps-opening="leaving"] #main>.home-brand-hero :is(.hero-copy,.pt-welcom
  const root=document.documentElement,cover=document.getElementById('psicoOpening');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const events=new AbortController(),options={capture:true,passive:true,signal:events.signal};
- let guard,hold;
+ let guard,hold,retry;
+ const ready=()=>root.classList.contains('app-ready')&&root.dataset.pmNavReady==='true';
+ // Um clique cancela a animação, mas nunca expõe o painel ainda oculto.
+ const observer=new MutationObserver(()=>{
+  if(root.dataset.psOpening==='skip'&&ready())close();
+ });
+ observer.observe(root,{attributes:true,attributeFilter:['class','data-pm-nav-ready']});
+ function skip(){
+  if(!cover.isConnected)return;
+  clearTimeout(hold);
+  root.dataset.psOpening='skip';
+  if(ready())close();
+ }
  function close(){
   if(!cover.isConnected)return;
-  clearTimeout(guard);clearTimeout(hold);events.abort();
+  clearTimeout(guard);clearTimeout(hold);clearTimeout(retry);observer.disconnect();events.abort();
   cover.remove();root.dataset.psOpening='done';
  }
  let minimal=false;
  try{minimal=localStorage.getItem('psicoteca-motion-v1')==='minimal'}catch(_){}
- if(document.hidden||minimal||reduced.matches){close();return}
+ const instant=document.hidden||minimal||reduced.matches;
  // Não repetir em trocas de tela, de semestre ou restauração do histórico.
- for(const type of ['pointerdown','keydown','pagehide','popstate','uentzoul:route'])window.addEventListener(type,close,options);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)close()},options);
- reduced.addEventListener?.('change',close,options);
+ for(const type of ['pointerdown','keydown','pagehide','popstate','uentzoul:route'])window.addEventListener(type,skip,options);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)skip()},options);
+ reduced.addEventListener?.('change',skip,options);
  const title=cover.querySelector('.po-title');
  title.replaceChildren(...Array.from(title.textContent,(letter,i)=>{
   const span=document.createElement('span');span.style.setProperty('--letter',i);span.textContent=letter;return span;
  }));
  root.dataset.psOpening='cover';cover.hidden=false;
- // Resguardo para uma transferência interrompida. Não é a duração da animação.
- guard=setTimeout(close,12000);
- hold=setTimeout(()=>{root.dataset.psOpening='ready'},560);
- cover.close=close;
+ // Em conexão lenta, entregar a página assim que estiver pronta, sem outra animação.
+ guard=setTimeout(()=>{if(!ready())skip()},3800);
+ retry=setTimeout(()=>{
+  if(ready())return;
+  cover.removeAttribute('aria-hidden');
+  const button=document.createElement('button');
+  button.className='po-retry';button.textContent='Tentar novamente';
+  button.addEventListener('click',()=>location.reload(),{signal:events.signal});
+  cover.append(button);
+ },12000);
+ if(instant)skip();
+ else hold=setTimeout(()=>{root.dataset.psOpening='ready'},560);
+ cover.close=skip;
  cover.dismiss=()=>{
   if(!cover.isConnected||root.dataset.psOpening==='leaving')return;
+  if(!ready()||root.dataset.psOpening==='skip'){skip();return}
   clearTimeout(hold);clearTimeout(guard);
   guard=setTimeout(close,1000);
   if(root.dataset.psQuality==='performance'){
@@ -127,7 +150,8 @@ html[data-ps-opening="leaving"] #main>.home-brand-hero :is(.hero-copy,.pt-welcom
  };
  // Mesmo sem o módulo de movimento a interface permanece utilizável.
  document.addEventListener('DOMContentLoaded',()=>{
-  if(!root.classList.contains('app-ready')){close();return}
+  if(!root.classList.contains('app-ready')){root.classList.remove('js-enabled');close();return}
+  if(!ready()){skip();return}
   clearTimeout(guard);guard=setTimeout(close,2400);
   if(root.dataset.psIntro!=='active')cover.dismiss();
  },{once:true,signal:events.signal});
@@ -2995,7 +3019,7 @@ html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!importan
 .library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 85%,#000)}
 html[data-theme="dark"] .library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 65%,#fff)}
 </style>
-<script src="psicoteca-motion.js?v=20261220-abertura2"></script>
+<script src="psicoteca-motion.js?v=20261220-abertura3"></script>
 <link rel="stylesheet" href="psicoteca-navigation.css?v=20261207-sidebar-aware-3">
 <link rel="stylesheet" href="artigos.css?v=20261220-paginas1">
 <script src="artigos-busca.js?v=20261220-prioridade1" defer></script>

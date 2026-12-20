@@ -2600,7 +2600,7 @@ test('Fundo geométrico padrão é compartilhado pelas rotas sem alterar superf�
 test('Primeira pintura desenha os contornos reais e usa uma linha do tempo sem reiniciar os cartões',()=>{
  const source=read('psicoteca-motion.js');
  assert.doesNotThrow(()=>new vm.Script(source));
- assert.match(html,/psicoteca-motion\.js\?v=20261220-abertura2/);
+ assert.match(html,/psicoteca-motion\.js\?v=20261220-abertura3/);
  assert.match(source,/root\.dataset\.psIntro='active'/);
  assert.match(source,/if\(started\|\|finished\)return/);
  assert.match(source,/root\.classList\.contains\('app-ready'\)/);
@@ -2966,6 +2966,39 @@ test('A moldura destaca os dois semestres e o mês aberto, sem selecionar um ún
  });
  const node={...rect(100,730),closest:()=>true,querySelector:()=>rect(100,60),querySelectorAll:()=>[rect(160,125),rect(285,117),rect(402,100)]};
  assert.equal(fit(node,true).bottom,402,'o limite termina na última linha completa');
+});
+
+test('Pular a abertura nunca revela o fundo antes do painel e do menu',()=>{
+ const block=html.match(/<script id="psico-opening">([\s\S]*?)<\/script>/)[1];
+ for(const mode of ['pointerdown','keydown','reduced','slow','failed']){
+  const listeners={},timers=new Map(),classes=new Set(['js-enabled']);
+  let notify;
+  const root={dataset:{pmNavReady:'false'},classList:{contains:k=>classes.has(k),remove:k=>classes.delete(k)}};
+  const cover={hidden:true,isConnected:true,remove(){this.isConnected=false},
+   querySelector:()=>({textContent:'PsicoTeca',replaceChildren(){}})};
+  const document={documentElement:root,getElementById:()=>cover,createElement:()=>({style:{setProperty(){}}}),
+   addEventListener:(type,fn)=>{listeners[type]=fn}};
+  vm.runInNewContext(block,{document,window:{addEventListener:document.addEventListener},AbortController,
+   MutationObserver:class{constructor(fn){notify=fn}observe(){}disconnect(){}},
+   matchMedia:()=>({matches:mode==='reduced'}),
+   setTimeout(fn,ms){timers.set(ms,fn);return ms},clearTimeout:id=>timers.delete(id)});
+  if(mode==='failed'){
+   listeners.DOMContentLoaded();
+   assert.ok(!classes.has('js-enabled')&&!cover.isConnected,'modo de leitura disponível');
+   continue;
+  }
+  if(mode==='slow')timers.get(3800)();
+  else if(mode!=='reduced')listeners[mode]();
+  assert.equal(root.dataset.psOpening,'skip');
+  assert.ok(cover.isConnected&&!cover.hidden);
+  assert.ok(!timers.has(560));
+  classes.add('app-ready');notify();
+  assert.ok(cover.isConnected,'o menu ainda está oculto');
+  root.dataset.pmNavReady='true';notify();
+  assert.equal(cover.isConnected,false);
+  assert.equal(root.dataset.psOpening,'done');
+  assert.equal(timers.size,0);
+ }
 });
 
 test('Abertura aguarda a navegação e passa do nome ao desenho uma vez por documento',()=>{

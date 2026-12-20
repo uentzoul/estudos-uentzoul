@@ -62,7 +62,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
 'use strict';
 const root=document.documentElement,motion=window.PsicoMotion;
-if(root.dataset.psQuality==='performance'||!motion?.enabled()||document.hidden||!window.requestAnimationFrame||root.dataset.psOpening==='done')return;
+if(root.dataset.psQuality==='performance'||!motion?.enabled()||document.hidden||!window.requestAnimationFrame||root.dataset.psOpening==='done'||root.dataset.psOpening==='skip')return;
 const cover=document.getElementById('psicoOpening');
 const speed=cover?1.38:1;
 const ns='http://www.w3.org/2000/svg';
@@ -151,7 +151,7 @@ let layoutChanged=true,resize,mutations;
 const observed=new WeakSet();
 function invalidate(){layoutChanged=true}
 const rootObserver=new MutationObserver(records=>{
- if(!motion.enabled()||(!started&&!scheduled&&cover&&!cover.isConnected)){finish();return}
+ if(!motion.enabled()||root.dataset.psOpening==='skip'||(!started&&!scheduled&&cover&&!cover.isConnected)){finish();return}
  if(records.some(r=>r.attributeName!=='data-ps-opening'))invalidate();
  requestStart();
 });
