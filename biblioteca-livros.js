@@ -254,14 +254,18 @@ function bookCard(b,i){
  '<button type="button" data-psb-open="'+esc(b.id)+'" class="psb-book-button'+(b.pending?' psb-book-pending':'')+'" aria-label="'+(b.pending?'Arquivo pendente: ':'Abrir ')+esc(b.title)+' — '+esc(b.author)+'"'+(b.pending?' disabled aria-disabled="true"':'')+'>'+cover(b,i)+'</button>'+
  '<div class="psb-book-meta"><h3>'+esc(b.title)+'</h3><p>'+esc(b.author)+'</p><span>'+esc(badgeLabel(b))+'</span></div></article>';
 }
-function categoryCards(){
- return '<div class="psb-gallery-intro"><span>O ACERVO</span><h2>Escolha sua sala de leitura</h2></div><div class="psb-categories"><button class="psb-category psb-category-books" data-psb-tab="books">'+
+function publicEntrance(){
+ // Só a escolha entre as duas áreas é pública. Estante e leitor ainda exigem vínculo.
+ return '<div class="psb-library" id="psbLibrary">'+mainHeader()+categoryCards(true)+'</div>';
+}
+function categoryCards(guest=false){
+ return '<div class="psb-gallery-intro"><span>O ACERVO</span><h2>Leitura e pesquisa</h2></div><div class="psb-categories"><button class="psb-category psb-category-books" '+(guest?'data-page="books" data-books-gate':'data-psb-tab="books"')+'>'+
  '<span class="psb-category-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 13c-9-6-20-6-28-2v42c11-4 20-4 28 2 8-6 17-6 28-2V11c-8-4-19-4-28 2zm0 0v42"/></svg></span>'+
- '<span class="psb-category-text"><span class="psb-category-num">01 / ACERVO</span><strong>Biblioteca de livros</strong><small>Obras, dicionários e leituras de Psicologia em um leitor integrado.</small><span class="psb-category-action">Explorar '+allBooks().length+' livros <b>→</b></span></span></button>'+
- '<button type="button" class="psb-category psb-category-audio psb-category-coming" disabled aria-disabled="true" title="Audiobooks — em breve">'+
- '<span class="psb-category-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="10" y="20" width="44" height="32" rx="11"/><path d="M10 37H3V28c0-17 13-27 29-27s29 10 29 27v9h-7M20 29v15M44 29v15"/></svg></span>'+
- '<span class="psb-category-text"><span class="psb-category-num">02 / ESCUTA</span><strong>Biblioteca de audiobooks</strong><small>Um espaço próprio para os livros narrados e suas futuras coleções.</small><span class="psb-category-action psb-coming-badge">Em breve</span></span></button>'+
- (isAdmin()?'<button type="button" class="psb-category psb-category-upload" data-psb-tab="upload" aria-label="Adicionar livros">'+
+ '<span class="psb-category-text"><span class="psb-category-num">01 / ACERVO</span><strong>Biblioteca de livros</strong><small>Obras, dicionários e leituras de Psicologia em um leitor integrado.</small><span class="psb-category-action">'+(guest?'Acessar com vínculo PUCRS':'Explorar '+allBooks().length+' livros')+' <b>→</b></span></span></button>'+
+ '<button type="button" class="psb-category psb-category-articles" data-page="artigos">'+
+ '<span class="psb-category-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M29 56H10V6h31l11 11v10M40 6v13h12M18 17h12M18 26h20M18 35h9M18 44h7"/><circle cx="42" cy="41" r="12"/><path d="m51 50 9 9"/></svg></span>'+
+ '<span class="psb-category-text"><span class="psb-category-num">02 / PESQUISA</span><strong>Artigos científicos</strong><small>Pesquise na SciELO, no PubMed e no DOAJ e leia os resumos antes de abrir a publicação.</small><span class="psb-category-action">Pesquisar artigos <b>→</b></span></span></button>'+
+ (!guest&&isAdmin()?'<button type="button" class="psb-category psb-category-upload" data-psb-tab="upload" aria-label="Adicionar livros">'+
  '<span class="psb-category-icon" aria-hidden="true">↑</span><span class="psb-category-text"><span class="psb-category-num">03 / ADMIN</span>'+
  '<strong>Adicionar livros</strong><small>Álbum para enviar PDFs, cadastrar obras e completar a estante.</small><span class="psb-category-action">Abrir álbum de uploads <b>→</b></span></span></button>':'')+'</div>';
 }
@@ -979,5 +983,5 @@ function prepareBooksShelf(){
  if(lastUserId!==user()||activeBook||readerBusy){closeBook(true);lastUserId=user();}
  activeShelf='books';query='';lastError='';return true;
 }
-window.PSICO_BOOK_LIBRARY={render,afterRender,enterWithReveal,prepareBooksShelf,previewCover:id=>{const b=BOOKS.find(x=>x.id===id);return b&&!b.pending?cover(b,0):'';},openChapter:(id,title)=>{if(!allowed()||typeof title!=='string'||!title.trim())return;if(!prepareBooksShelf())return;requestRender();return openBook(id,title);},hasAccess:allowed,clampBookZoom,books:()=>allBooks().map(({id,title,author,subject,pages,part,cover,colors,pending})=>({id,title,author,subject,pages,part,cover,colors,pending:!!pending})),isOpen:()=>!!activeBook,getReaderContext:()=>allowed()&&documentPDF&&activeBook?{pdf:documentPDF,book:activeBook,leafMap,total:bookPageCount(),currentPage:()=>page,goPage}:null,reset:()=>{closeBook(true);activeShelf='home';query='';}};
+window.PSICO_BOOK_LIBRARY={render,publicEntrance,afterRender,enterWithReveal,prepareBooksShelf,previewCover:id=>{const b=BOOKS.find(x=>x.id===id);return b&&!b.pending?cover(b,0):'';},openChapter:(id,title)=>{if(!allowed()||typeof title!=='string'||!title.trim())return;if(!prepareBooksShelf())return;requestRender();return openBook(id,title);},hasAccess:allowed,clampBookZoom,books:()=>allBooks().map(({id,title,author,subject,pages,part,cover,colors,pending})=>({id,title,author,subject,pages,part,cover,colors,pending:!!pending})),isOpen:()=>!!activeBook,getReaderContext:()=>allowed()&&documentPDF&&activeBook?{pdf:documentPDF,book:activeBook,leafMap,total:bookPageCount(),currentPage:()=>page,goPage}:null,reset:()=>{closeBook(true);activeShelf='home';query='';}};
 })();

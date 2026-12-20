@@ -17,7 +17,7 @@ test('A Biblioteca aparece para todos sem restaurar Trabalhos',()=>{
  const workspace=nav.indexOf('id="navWorkspace"');
  const exams=nav.indexOf('data-page="exams"');
  assert.ok(agenda>=0&&workspace>agenda&&books>workspace&&exams===-1,'Biblioteca após Agenda; Simulados somente nas disciplinas');
- assert.match(nav,/id="navBookLibraryAdmin" data-page="books" aria-label="Biblioteca — livros"/);
+ assert.match(nav,/id="navBookLibraryAdmin" data-page="books" aria-label="Biblioteca — livros e artigos"/);
  assert.doesNotMatch(nav,/aria-label="Biblioteca — em breve"|<small class="psb-admin-mini">/);
  assert.doesNotMatch(html,/if\(page==='books'&&!window\.uentzoulAIAuth\?\.user\?\.\(\)\)/);
  assert.doesNotMatch(html,/if\(current\.page==='books'&&!window\.uentzoulAIAuth\?\.user\?\.\(\)\)current\.page='home'/);
@@ -84,9 +84,9 @@ test('Membros com vínculo acadêmico consultam livros; audiobooks ficam bloquea
  h.verify();
  s=h.w.PSICO_BOOK_LIBRARY.render();
  assert.match(s,/Biblioteca de livros/);
- assert.match(s,/Biblioteca de audiobooks/);
- assert.match(s,/psb-category-audio psb-category-coming/,'audiobooks bloqueados');
- assert.match(s,/Em breve/);
+ assert.match(s,/Artigos científicos/);
+ assert.match(s,/psb-category-articles" data-page="artigos"/);
+ assert.doesNotMatch(s,/Biblioteca de audiobooks|psb-category-audio|Em breve/);
  assert.doesNotMatch(s,/data-psb-tab="upload"/,'sem botão de envio para membro');
  h.enable();
  s=h.w.PSICO_BOOK_LIBRARY.render();
@@ -380,7 +380,7 @@ test('Leitura do Dia prepara a estante antes da primeira renderização, sem bai
  assert.doesNotMatch(first,/psb-category-audio/);
  assert.equal(h.stats(),0);
  library.reset();
- assert.match(library.render(),/Biblioteca de audiobooks/);
+ assert.match(library.render(),/Artigos científicos/);
 });
 
 
@@ -405,4 +405,15 @@ test('Zoom contínuo reutiliza a imagem visível e troca apenas rasterizações 
  assert.match(main,/canvas\.dataset\.fitWidth/);
  assert.match(css,/overflow-anchor:none;scrollbar-gutter:stable/);
  new vm.Script(main,{filename:'biblioteca-livros.js'});
+});
+
+test('A entrada pública oferece artigos, sem expor a estante, o leitor ou os uploads',()=>{
+ const h=harness(),lib=h.w.PSICO_BOOK_LIBRARY;
+ const lobby=lib.publicEntrance();
+ assert.match(lobby,/data-page="artigos"/);
+ assert.match(lobby,/data-books-gate/);
+ assert.doesNotMatch(lobby,/data-psb-tab|psb-shelf|psbReader|psb-category-upload|psb-category-audio/);
+ assert.equal(h.stats(),0);
+ assert.equal(lib.prepareBooksShelf(),false);
+ assert.match(lib.render(),/data-academic-connect/);
 });

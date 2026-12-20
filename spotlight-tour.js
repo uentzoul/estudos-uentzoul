@@ -44,7 +44,7 @@ function expandGuide(mobile,logged,phone){
  section='Agenda e biblioteca';
  add('calendar','agenda','.agenda-switch','Agenda e Horários','De volta ao 3º semestre. Alterne entre Provas e trabalhos, Horários de aula e Conteúdos das aulas. As datas e leituras aparecem conforme os cronogramas são publicados.',{tab:'horarios'});
  add('calendar','group','.schedule-toolbar','Confira sua turma',phone?'Escolha sua turma e toque no dia que quer consultar ou em Semana para ver a grade completa. A turma também define as aulas no Início.':'Selecione sua turma para consultar a sala e os horários da semana. A escolha também define as aulas que aparecem no Início.',{tab:'horarios',fallback:'.schedule-class-picker, .schedule-day'});
- add('books','library','.academic-access-card','Biblioteca','Procure livros no acervo. Para abrir materiais restritos, vincule o e-mail @edu.pucrs.br uma vez. Depois use seu login habitual.',{tip:'O vínculo libera o acesso acadêmico. No dia a dia, não é necessário entrar com Outlook.',fallback:'#psbLibrary h1, #psbLibrary .psb-book, #psbLibrary, .academic-access'});
+ add('books','library','.psb-categories','Biblioteca','Escolha Livros para consultar o acervo da PUCRS ou Artigos científicos para pesquisar em três bases sem precisar de vínculo acadêmico.',{tip:'O vínculo libera o acesso acadêmico. No dia a dia, não é necessário entrar com Outlook.',fallback:'#psbLibrary h1, #psbLibrary .psb-book, #psbLibrary, .academic-access'});
  section='Meu Espaço';
  const ordered=phone?[0,1,3,4,2,5]:[0,1,2,3,4,5];
  for(const i of ordered){

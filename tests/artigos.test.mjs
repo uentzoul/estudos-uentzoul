@@ -10,13 +10,23 @@ function init(response,inspect=()=>{}){
  vm.runInNewContext(browser,{window,URL,URLSearchParams,fetch:async(url,o)=>{inspect(new URL(url),o);return Response.json(response)}});
  return window.PsicoArticleSearch;
 }
-test('A rota Artigos integra o menu e o histórico em todos os semestres',()=>{
+test('Artigos integra a Biblioteca e o histórico de todos os semestres',()=>{
  const h=read('index.html');
- assert.match(h,/id="navArtigos" data-page="artigos"/);
+ assert.doesNotMatch(h.slice(h.indexOf('<nav class="menu" id="nav">'),h.indexOf('</nav>',h.indexOf('<nav class="menu" id="nav">'))),/data-page="artigos"/);
  assert.match(h,/books','artigos','workspace/);
- assert.match(h,/workspace','artigos'\].includes\(h\)/);
+ assert.match(h,/workspace','books','artigos'\].includes\(h\)/);
  assert.ok(h.indexOf('window.PsicoArticles.mount')<h.indexOf('const body=renderThirdSemester();'));
- assert.match(read('site-version.js'),/#navArtigos/);
+ assert.doesNotMatch(read('site-version.js'),/#navArtigos/);
+ assert.match(read('biblioteca-livros.js'),/psb-category-articles" data-page="artigos"/);
+ assert.match(h,/window.PsicoArticles\?\.restore/);
+});
+test('Busca inicial sem temas e sem controles de interpretação, com ano livre e retorno',()=>{
+ const ui=read('artigos.js');
+ assert.match(ui,/name="year" type="text" inputmode="numeric"/);
+ assert.doesNotMatch(ui,/data-ar="ai"|Ativar IA|Explore por tema|Termos da IA|select name="year"/);
+ assert.match(ui,/api.interpret\(q,s\)/);
+ assert.match(ui,/Voltar à busca/);
+ assert.match(ui,/class="ar-home" data-page="books"/);
 });
 test('Perguntas comuns geram descritores em dois idiomas sem depender de sessão',()=>{
  const a=init(),s=a.local('Como as redes sociais afetam a ansiedade dos adolescentes?');

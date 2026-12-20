@@ -57,7 +57,7 @@ test('Administrador continua vendo todas as obras e tem ferramentas exclusivas',
  assert.match(view,/Iniciação à história da filosofia/);
 });
 test('Visitantes podem abrir a Biblioteca sem acesso às ferramentas administrativas',()=>{
- assert.match(html,/id="navBookLibraryAdmin" data-page="books" aria-label="Biblioteca — livros"/);
+ assert.match(html,/id="navBookLibraryAdmin" data-page="books" aria-label="Biblioteca — livros e artigos"/);
  assert.doesNotMatch(html,/navAudiobooksMembers/);
  assert.doesNotMatch(html,/<span class="nav-label">Audiobooks<\/span>/);
  assert.match(html,/if\(page==='audiobooks'\)return/);
@@ -69,10 +69,10 @@ test('Visitantes podem abrir a Biblioteca sem acesso às ferramentas administrat
  assert.match(code,/const bs=isAdmin\(\)\?books\(\):\[\.\.\.new Set\(rows\.filter/);
 });
 
-test('Audiobooks continuam em breve e bloqueados para leitura, inclusive para administradores',()=>{
+test('Audiobooks permanecem fora da galeria e bloqueados para leitura, inclusive para administradores',()=>{
  const books=fs.readFileSync(new URL('../biblioteca-livros.js',import.meta.url),'utf8');
  const css=fs.readFileSync(new URL('../biblioteca-livros.css',import.meta.url),'utf8');
- assert.match(books,/psb-category-audio psb-category-coming" disabled aria-disabled="true"/);
+ assert.doesNotMatch(books,/psb-category-audio|data-psb-tab="audio"/);
  assert.match(books,/if\(tab\.dataset\.psbTab==='audio'\)return/);
  assert.match(books,/if\(activeShelf==='audio'\)activeShelf='home'/);
  assert.match(css,/\.psb-category-audio\.psb-category-coming/);

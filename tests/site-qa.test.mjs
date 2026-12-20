@@ -113,7 +113,7 @@ test('Biblioteca liberada após Agenda, sem reintroduzir Trabalhos',()=>{
  const settings=nav.indexOf('id="navSettings"'),help=nav.indexOf('id="navHelp"');
  assert.ok(agenda>=0&&workspace>agenda&&biblioteca>workspace&&simulados===-1&&caderno>biblioteca&&mensagens>caderno&&ferias>mensagens&&extras>ferias&&settings>extras&&help>settings,'ordem preservada');
  assert.doesNotMatch(nav,/data-page="admin"|navAdminConfig/);
- assert.match(nav,/id="navBookLibraryAdmin" data-page="books" aria-label="Biblioteca — livros"/);
+ assert.match(nav,/id="navBookLibraryAdmin" data-page="books" aria-label="Biblioteca — livros e artigos"/);
  assert.doesNotMatch(nav,/aria-label="Biblioteca — em breve"|class="sidebtn nav-upcoming"/);
  assert.doesNotMatch(nav,/Trabalhos|trabalhos|data-page="works"/,'nenhum botão da antiga funcionalidade');
  assert.doesNotMatch(html,/navTrabalhos|PSICO_WORKS|PSICO_WORK_REVIEW|case 'works'|data-page="works"|trabalhos-conferencia\.(css|js)|trabalhos\.(css|js)/,'sem código ou referências do módulo removido');

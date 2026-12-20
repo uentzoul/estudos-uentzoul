@@ -248,9 +248,9 @@ const groups=[
       ],
       [
         "Como encontrar livros e navegar pelo leitor?",
-        "A Biblioteca reúne os livros disponíveis para consulta na plataforma.",
+        "A Biblioteca reúne livros e artigos científicos. A pesquisa de artigos é pública.",
         [
-          "Abra Biblioteca pelo menu lateral. Procure a obra desejada no acervo.",
+          "Abra Biblioteca pelo menu lateral e escolha Biblioteca de livros. Procure a obra desejada no acervo.",
           "Abra o livro e use a navegação de páginas e, quando disponível, o sumário ou os capítulos.",
           "Se o acesso estiver restrito, vincule o e-mail acadêmico da PUCRS à sua conta e volte ao livro."
         ],
