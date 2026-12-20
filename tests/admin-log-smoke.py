@@ -9,6 +9,7 @@ with sync_playwright() as p:
     page=browser.new_page(viewport={"width":1200,"height":850},locale='pt-BR')
     # Teste com dados fictícios: não gerar sessão de visita real.
     page.add_init_script("window.PSICO_VISIT_PATH={status:()=>({qa:true,ready:false})};")
+    page.route("**/*",lambda route: route.continue_() if route.request.url.startswith("http://127.0.0.1:8765/") else route.abort())
     page.goto('http://127.0.0.1:8765/index.html',wait_until='domcontentloaded')
     page.wait_for_function("Boolean(window.uentzoulAdminConfig?.render && document.getElementById('main'))",timeout=25000)
     result=page.evaluate("""async () => {
@@ -50,17 +51,22 @@ with sync_playwright() as p:
        await window.uentzoulAdminConfig.refresh();
        document.getElementById('main').innerHTML=window.uentzoulAdminConfig.render();
        const details=document.getElementById('adminLogDisclosure');
-       details.open=true;
-       details.dispatchEvent(new Event('toggle',{bubbles:true}));
+       window.uentzoulAdminConfig.afterRender();
        return {adminVisible:!!details,logButtons:document.querySelectorAll('[data-admin-log-tab]').length};
     }""")
     assert result['adminVisible'],result
-    page.locator('[data-admin-log-tab="entries"]').click()
+    assert result['logButtons']==0, result
+    page.locator('#adminLogDisclosure > summary').click()
+    pulse=page.locator('#adminLogView .admin-online-pulse')
+    pulse.click(click_count=4,delay=65)
+    assert page.locator('[data-admin-log-tab]').count()==0
+    pulse.click()
+    page.locator('[data-admin-log-tab="entries"]').click(timeout=8000)
     page.locator('[data-admin-open-visit="1002"]').wait_for(timeout=10000)
     assert page.locator('[data-admin-open-visit]').count()==2
     page.locator('[data-admin-open-visit="1002"]').click()
     page.get_by_text('Registro anterior a este recurso',exact=False).wait_for(timeout=10000)
-    assert page.get_by_text('Saída não confirmada').count()==1
+    assert page.locator('.admin-visit-uncertain').get_by_text('Encerramento estimado por inatividade',exact=False).count()==1
     page.locator('[data-admin-close-visit]').click()
     page.locator('[data-admin-open-visit="1001"]').click()
     page.get_by_text('Acessou TCC',exact=False).wait_for(timeout=10000)

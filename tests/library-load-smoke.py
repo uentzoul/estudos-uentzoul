@@ -19,19 +19,26 @@ with sync_playwright() as p:
         browser=engine.launch(headless=True)
         context=browser.new_context(locale="pt-BR",timezone_id="America/Sao_Paulo",**options)
         context.add_init_script("window.PSICO_VISIT_PATH={status:()=>({qa:true,ready:false})};")
-        context.add_init_script("localStorage.setItem('uentzoul_semester_v1','2026/2')")
+        context.route("**/*",lambda route: route.continue_() if route.request.url.startswith("http://127.0.0.1:8765/") else route.abort())
         page=context.new_page()
         try:
             page.goto(BASE,wait_until="domcontentloaded",timeout=30000)
             page.wait_for_function("typeof window.uentzoulLibraryApp?.applyRows === 'function'",timeout=20000)
+            page.locator('#semesterCurrent').evaluate("el=>el.click()")
+            page.locator('#semesterDropdown [data-semester="2026/2"]').evaluate("el=>el.click()")
+            page.locator('#homeCourses [data-action="subject:tcc"]').click(timeout=8000)
+            page.locator('#main [data-action="subjectArea:docs"]').click(timeout=8000)
+            # Uma visita sem vínculo deve encontrar a barreira normal antes da simulação.
+            assert page.locator('#main #docs').count()==0
+            page.evaluate("""() => {
+                const user={id:'11111111-1111-4111-8111-111111111111'};
+                const client={rpc:async name=>({data:name==='psico_has_pucrs_access',error:null})};
+                window.uentzoulAIAuth={...window.uentzoulAIAuth,user:()=>user,client:()=>client};
+                window.dispatchEvent(new Event('focus'));
+            }""")
+            page.locator('#docs [data-pm-material-tab="general"]').click(timeout=8000)
+            page.wait_for_selector('#docs [data-pm-material-tab="general"][aria-selected="true"]',timeout=8000)
             state=page.evaluate("""() => {
-                const subject=document.querySelector('[data-action="subject:tcc"]');
-                if(!subject)throw Error('Disciplina TCC não encontrada');
-                subject.click();
-                const docs=document.querySelector('[data-action="subjectArea:docs"]');
-                if(!docs)throw Error('Botão Materiais e textos não encontrado');
-                docs.click();
-                if(!document.querySelector('#docs .pm-material-group'))throw Error('Acervo não abriu');
                 const first=[...document.querySelectorAll('#docs .docname')].map(e=>e.textContent.trim());
                 // Emula a resposta de uma busca que termina depois que a pessoa abriu a aba.
                 const fake=[
@@ -90,9 +97,11 @@ with sync_playwright() as p:
                 button.click();
             }""")
             page.wait_for_function("Boolean(document.querySelector('#docs .pm-weeks-intro'))",timeout=8000)
+            page.locator('#docs [data-pm-week-tile="pending"]').click(timeout=8000)
+            page.locator('#docs [data-pm-week-panel="pending"] .docname').first.wait_for(state='visible',timeout=8000)
             week=page.evaluate("""() => ({
                 isWeeks:!!document.querySelector('#docs .pm-weeks-intro'),
-                titles:[...document.querySelectorAll('#docs .pm-week-unassigned .docname')]
+                titles:[...document.querySelectorAll('#docs [data-pm-week-panel="pending"] .docname')]
                     .map(e=>e.textContent.trim())
             })""")
             assert week["isWeeks"],f"{name}: a aba Por semanas não abriu: {week}"

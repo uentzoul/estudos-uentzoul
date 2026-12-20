@@ -157,6 +157,11 @@ def run_case(browser,device,settings,semester):
                 cards.nth(0 if semester=="2026/1" else 1).click(timeout=8000)
                 months=page.locator("#vr-root [data-vr-month]")
                 months.first.wait_for(state="visible",timeout=20000)
+                # O painel anterior não pode ocupar espaço sob a linha do tempo.
+                leaked=page.locator("#main.vr-active > :not(#vr-root)").evaluate_all(
+                    "els => els.filter(el => el.getClientRects().length).map(el => el.className)")
+                if leaked:
+                    issues.append("Painel anterior visível durante a revisão: "+str(leaked))
                 expected_events=21 if semester=="2026/1" else 24
                 real_events=page.locator("#vr-root [data-vr-event]").count()
                 if real_events!=expected_events:

@@ -9,6 +9,8 @@
  width:100%;max-width:1220px;margin:0 auto 52px;color:var(--vr-ink);
  /* Entrada opaca: evita flicker no refresh, preservando as animações internas. */
 }
+/* A revisão ocupa o painel, inclusive quando o início tem regras próprias de exibição. */
+html body .app > #main.main.vr-active:has(> #vr-root) > :not(#vr-root){display:none!important}
 .main.vr-active > :not(#vr-root){display:none!important}
 #vr-root *,#vr-root *:before,#vr-root *:after{box-sizing:border-box}
 #vr-root button{font-family:inherit}
