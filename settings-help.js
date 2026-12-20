@@ -33,6 +33,7 @@ function settings(account,admin,theme){
  return '<div class="sh-page">'+heading('Configurações','Gerencie sua conta, sua privacidade e a aparência da PsicoTeca.')+
  section('account','Minha conta',identity+row(logged?'Perfil':'Entrar ou criar conta',logged?'Altere seu nome público, sua foto e sua bio.':'Use uma conta para sincronizar seus estudos e acessar os recursos pessoais.',button('data-account-action="open"',logged?'Editar perfil':'Acessar conta')))+
  section('lock','Segurança da conta',row(logged?'Senha':'Recuperação de senha','Receba um link no seu e-mail cadastrado para definir uma nova senha.',button('data-account-action="settings-recovery"','Redefinir senha'))+
+ (logged?'<div data-pt-security-slot'+(window.psicoSecurityMember?.()?'':' hidden')+'>'+row('Segurança administrativa','Autenticação em duas etapas e alertas dos últimos 30 dias.',button('data-pt-security','Abrir segurança'))+'</div>':'')+
  (logged?row('Sessão neste navegador','Encerre a sessão ao terminar de usar um computador compartilhado.',button('data-account-action="settings-logout"','Sair da conta','sh-danger'))+'<p id="settingsSessionStatus" class="sh-status" role="status"></p>':''))+
  connections(logged)+
  section('shield','Privacidade',row('Informações visíveis no perfil','Seu nome, foto e data de cadastro podem aparecer para outros participantes. A bio é opcional. O e-mail é usado para acesso à conta.',logged?button('data-account-action="open"','Editar informações públicas'):'')+

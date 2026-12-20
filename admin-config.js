@@ -773,3 +773,192 @@ let tries=0;
 const start=()=>{if(client()){refresh();heartbeat();guestPresenceHeartbeat()}else if(tries++<40)setTimeout(start,800)};
 start();
 })();
+
+
+// Segurança da conta administrativa. A autorização efetiva é verificada no servidor.
+(function(){
+'use strict';
+const auth=()=>window.uentzoulAIAuth;
+const who=()=>auth()?.user?.()?.id;
+const service=()=>auth()?.client?.();
+const labels={
+ limit_account:'Limite de gravações de uma conta atingido',
+ limit_visitor:'Limite de gravações de visitantes atingido',
+ limit_invite:'Limite de resgates de convites atingido',
+ limit_report:'Limite de relatos de erro atingido',
+ session_burst:'60 ou mais sessões abertas em cinco minutos',
+ mfa_pending:'Várias verificações administrativas ficaram pendentes',
+ admin_login:'Nova sessão de uma conta administradora',
+ factor_verified:'Autenticador administrativo cadastrado'
+};
+let owner=null, state=null, panel=null, notice=null, timer=0, request=0, generation=0, last=0, dismissed='';
+function dispose(){
+ generation++;
+ clearTimeout(timer);
+ if(panel){panel.close();panel.replaceChildren();panel.remove();panel=null;}
+}
+function reset(){
+ dispose();notice?.remove();notice=null;owner=null;state=null;request++;last=0;dismissed='';
+ document.querySelectorAll('[data-pt-security-slot]').forEach(el=>el.hidden=true);
+}
+function paint(){
+ const member=state?.member && owner===who();
+ document.querySelectorAll('[data-pt-security-slot]').forEach(el=>{el.hidden=!member;});
+ notice?.remove();notice=null;
+ if(!member || panel)return;
+ const urgent=state.events?.find(e=>e.unread && e.kind!=='admin_login' && e.kind!=='factor_verified');
+ const key=state.verified?(urgent?.kind+urgent?.at):'verify';
+ if((state.verified&&!urgent)||dismissed===key)return;
+ notice=document.createElement('aside');
+ notice.className='ptsg-notice';
+ notice.setAttribute('aria-label','Segurança administrativa');
+ notice.innerHTML='<button type="button" data-open></button><button type="button" aria-label="Dispensar aviso" data-close>×</button>';
+ notice.querySelector('[data-open]').textContent=state.verified?'Ver alerta de segurança':state.enrolled?'Verificar acesso administrativo':'Ativar autenticação em duas etapas';
+ notice.querySelector('[data-open]').onclick=open;
+ notice.querySelector('[data-close]').onclick=()=>{dismissed=key;notice?.remove();};
+ document.body.append(notice);
+}
+async function sync(force=false){
+ const uid=who(),c=service();
+ if(!uid||!c){reset();return;}
+ if(owner!==uid){reset();owner=uid;}
+ if(!force && Date.now()-last<60000 && last)return;
+ const seq=++request; last=Date.now();
+ try{
+  const {data,error}=await c.rpc('psico_security_status');
+  if(seq!==request||uid!==who())return;
+  if(error||!data)throw Error();
+  state=data;
+  paint();
+ }catch{
+  if(seq===request){last=0;if(state?.member){state={member:true};paint();}else if(uid===who()){setTimeout(()=>{if(seq===request&&uid===who())void sync();},60000);}}
+ }
+}
+function close(){dispose();paint();}
+function text(s){if(panel)panel.querySelector('[role="status"]').textContent=s;}
+function displayEvents(){
+ const body=panel.querySelector('[data-body]');
+ body.innerHTML='<p>Segundo fator confirmado nesta sessão. Os eventos recentes são atualizados a cada cinco minutos.</p><ul></ul>';
+ const ul=body.querySelector('ul');
+ for(const entry of state.events||[]){
+  const li=document.createElement('li'),time=document.createElement('time');
+  const when=new Date(entry.at);
+  time.textContent=when.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Sao_Paulo'})+' · Brasília';
+  li.append(labels[entry.kind]||'Evento de segurança',time);
+  if(entry.unread)li.className='unread';
+  ul.append(li);
+ }
+ if(!ul.children.length){text('Nenhum evento nos últimos 30 dias.');return;}
+ if(!state.events.some(e=>e.unread))return;
+ const ack=document.createElement('button'),id=owner,seq=generation;
+ ack.className='primary';ack.type='button';ack.textContent='Marcar como vistos';
+ ack.onclick=async()=>{
+  if(id!==who()||seq!==generation)return;
+  ack.disabled=true;
+  try{
+   const {error}=await service().rpc('psico_security_ack');
+   if(error)throw Error();
+   await sync(true);
+   if(seq===generation&&state?.verified)displayEvents();
+  }catch{if(seq===generation){ack.disabled=false;text('Não foi possível atualizar os alertas. Tenta novamente.');}}
+ };
+ body.append(ack);
+}
+async function open(){
+ if(!who()||owner!==who()||!state?.member||panel)return;
+ notice?.remove();notice=null;
+ const seq=++generation,id=owner;
+ const current=()=>seq===generation&&id===who()&&!!panel;
+ panel=document.createElement('dialog');panel.className='ptsg-panel';
+ panel.setAttribute('aria-labelledby','ptsg-title');
+ panel.innerHTML='<header><span>PSICOTECA · ADMINISTRAÇÃO</span><button type="button" aria-label="Fechar" data-close>×</button></header><h2 id="ptsg-title">Segurança da conta</h2><div data-body></div><p role="status" aria-live="polite"></p>';
+ document.body.append(panel);
+ panel.querySelector('[data-close]').onclick=close;
+ panel.oncancel=e=>{e.preventDefault();close();};
+ panel.showModal();
+ text('Conferindo a sessão…');
+ await sync(true);
+ if(!current())return;
+ if(!state?.member){close();return;}
+ if(typeof state.verified!=='boolean'){text('Não foi possível conferir a sessão. Fecha e tenta novamente.');return;}
+ text('');
+ if(state.verified){displayEvents();return;}
+ const body=panel.querySelector('[data-body]');
+ const mfa=service().auth.mfa;
+ const prepare=async()=>{
+  if(!current())return;
+  body.replaceChildren();text('Preparando o autenticador…');
+  try{
+   const factors=await mfa.listFactors();
+   if(!current())return;
+   if(factors.error)throw Error();
+   const verified=factors.data.totp?.filter(f=>f.status==='verified')||[];
+   let factorId=verified[0]?.id;
+   if(!factorId){
+    if(state.enrolled)throw Error();
+    const enrolled=await mfa.enroll({factorType:'totp',friendlyName:'PsicoTeca '+Date.now(),issuer:'PsicoTeca'});
+    if(!current())return;
+    if(enrolled.error)throw Error();
+    factorId=enrolled.data.id;
+    const qr=enrolled.data.totp.qr_code;
+    if(!qr.startsWith('data:image/svg+xml')&&!qr.startsWith('data:image/png'))throw Error();
+    const img=document.createElement('img');
+    img.alt='QR Code privado para o aplicativo autenticador';
+    img.src=qr;
+    const tip=document.createElement('p');
+    tip.textContent='No aplicativo autenticador, adiciona uma conta e lê este QR Code. Mantém o código e a imagem em segredo.';
+    body.append(tip,img);
+    timer=setTimeout(()=>{if(current())close();},180000);
+   }else{
+    const tip=document.createElement('p');tip.textContent='Usa o código atual da PsicoTeca no teu aplicativo autenticador.';body.append(tip);
+   }
+   if(!factorId)throw Error();
+   const form=document.createElement('form');
+   form.innerHTML='<label>Código de seis dígitos<input inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label><button class="primary" type="submit">Confirmar acesso</button>';
+   if(verified.length>1){
+    const select=document.createElement('select');select.setAttribute('aria-label','Autenticador');
+    verified.forEach((f,i)=>select.add(new Option(f.friendly_name||'Autenticador '+(i+1),f.id)));
+    select.onchange=()=>{factorId=select.value;};form.prepend(select);
+   }
+   body.append(form);text('');
+   const input=form.querySelector('input'),submit=form.querySelector('button');
+   input.focus();
+   form.onsubmit=async e=>{
+    e.preventDefault();
+    if(!current()||submit.disabled||!/^[0-9]{6}$/.test(input.value))return;
+    submit.disabled=true;
+    const code=input.value;input.value='';text('Verificando…');
+    try{
+     const {error}=await mfa.challengeAndVerify({factorId,code});
+     if(!current())return;
+     if(error)throw Error();
+     clearTimeout(timer);body.replaceChildren();text('Confirmando a autorização com o servidor…');
+     await sync(true);
+     if(!current())return;
+     if(state?.verified){dispose();location.reload();return;}
+     text('A sessão ainda não foi confirmada. Recarrega a página e tenta novamente.');
+    }catch{
+     if(current()){submit.disabled=false;text('Não foi possível confirmar. Confere o relógio do celular e usa um código novo.');input.focus();}
+    }
+   };
+  }catch{if(current())text('Não foi possível preparar o autenticador. Fecha o painel e tenta novamente.');}
+ };
+ if(state.enrolled){await prepare();return;}
+ body.innerHTML='<p>O painel administrativo exige uma segunda confirmação. Usa um aplicativo autenticador como Microsoft Authenticator ou Google Authenticator.</p><p>Guarda um backup seguro do autenticador. Se perderes o dispositivo, a recuperação pode exigir intervenção no Supabase.</p><button type="button" class="primary">Gerar QR Code</button>';
+ body.querySelector('button').onclick=prepare;
+}
+function start(){
+ const style=document.createElement('style');
+ style.textContent='.ptsg-panel,.ptsg-notice{color:#f7f6ff;background:#1c2038;border:1px solid #53577c;border-radius:18px;box-shadow:0 20px 68px #07081866;font:15px/1.5 system-ui,sans-serif}.ptsg-notice{position:fixed;z-index:10020;bottom:calc(18px + env(safe-area-inset-bottom));right:16px;display:flex;align-items:center;max-width:calc(100vw - 32px);padding:4px 8px}.ptsg-panel{padding:24px;width:min(440px,calc(100vw - 32px));max-height:88dvh;overflow:auto;box-sizing:border-box;margin:auto}.ptsg-panel::backdrop{background:#08091dcc}.ptsg-panel header{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.11em;color:#c8c4fb}.ptsg-panel h2{font:normal 29px/1.2 Georgia,serif;margin:6px 0 14px}.ptsg-panel p{margin:12px 0;color:#d3d6ef}.ptsg-panel img{display:block;box-sizing:border-box;width:min(218px,100%);aspect-ratio:1;background:white;padding:10px;margin:16px auto;border-radius:10px}.ptsg-panel button,.ptsg-notice button{border:0;background:transparent;color:inherit;padding:10px;font:600 14px system-ui;cursor:pointer;min-height:44px}.ptsg-panel [data-close],.ptsg-notice [data-close]{font-size:22px;min-width:44px}.ptsg-panel .primary{background:#cdc6ff;color:#16172a;border-radius:10px;width:100%}.ptsg-panel input,.ptsg-panel select{display:block;width:100%;box-sizing:border-box;font-size:18px;padding:12px;background:#11152c;color:white;border-radius:10px;border:1px solid #8189b5;margin:8px 0 14px}.ptsg-panel input{text-align:center;letter-spacing:.4em}.ptsg-panel ul{list-style:none;padding:0;max-height:42dvh;overflow:auto}.ptsg-panel li{padding:12px 0;border-top:1px solid #ffffff24}.ptsg-panel li.unread{color:#c9bdff;font-weight:650}.ptsg-panel time{display:block;color:#b6bbd7;font-size:12px;font-weight:400}.ptsg-panel [role=status]:empty,[data-pt-security-slot][hidden]{display:none!important}';
+ document.head.append(style);
+ document.addEventListener('click',e=>{if(e.target.closest?.('[data-pt-security]'))void open();});
+ window.addEventListener('uentzoul:auth',()=>void sync(true));
+ window.addEventListener('pagehide',reset);
+ window.addEventListener('pageshow',()=>void sync());
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state?.member&&!panel)void sync();});
+ setInterval(()=>{if(!document.hidden&&state?.member&&!panel)void sync(true);},300000);
+ void sync();
+}
+window.psicoSecurityMember=()=>!!state?.member&&owner===who();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();

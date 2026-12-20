@@ -119,7 +119,7 @@ jobs:
           PY
       - name: Proteger a publicação e conferir o pacote
         run: |
-          node --test tests/pages-security.test.mjs
+          node --test tests/pages-security.test.mjs tests/admin-security.test.mjs
           node scripts/pages-security.mjs "$RUNNER_TEMP/psicoteca-public"
       - uses: actions/upload-pages-artifact@v3
         with:
