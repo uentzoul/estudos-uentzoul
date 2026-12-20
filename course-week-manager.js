@@ -1258,7 +1258,31 @@ function selectWeekTile(grid,tile,forceClose=false){
  if(!panel)return;
  tile.setAttribute('aria-expanded','true');panel.hidden=false;grid.classList.add('has-open-section');
  layoutWeekPanel(grid);
- if(typeof ResizeObserver==='function'){gridObserver=new ResizeObserver(()=>{if(grid.isConnected)layoutWeekPanel(grid);else gridObserver?.disconnect()});gridObserver.observe(grid);}
+ watchWeekGrid(grid);
+}
+function watchWeekGrid(grid){
+ gridObserver?.disconnect();gridObserver=null;
+ if(!grid||typeof ResizeObserver!=='function')return;
+ const observer=new ResizeObserver(()=>{if(grid.isConnected)layoutWeekPanel(grid);else observer.disconnect()});
+ gridObserver=observer;observer.observe(grid);
+}
+// Reconcile incoming material data with the open week before comparing the DOM.
+// Never carry an open panel across courses or a switch to the general collection.
+function retainWeek(existing,next){
+ const tile=existing.querySelector('[data-pm-week-tile][aria-expanded="true"]');
+ if(!tile)return;
+ const grid=next.querySelector('.pm-week-grid');
+ const match=[...(grid?.querySelectorAll('[data-pm-week-tile]')||[])].find(t=>t.dataset.pmWeekTile===tile.dataset.pmWeekTile);
+ if(!match)return;
+ const panel=grid.querySelector('#'+match.getAttribute('aria-controls'));
+ if(!panel)return;
+ grid.classList.add('has-open-section');match.setAttribute('aria-expanded','true');panel.hidden=false;
+ panel.style.order=existing.querySelector('[data-pm-week-panel]:not([hidden])')?.style.order||'';
+}
+function bindWeek(root){
+ const grid=root.querySelector('.pm-week-grid.has-open-section');
+ if(grid)layoutWeekPanel(grid);
+ watchWeekGrid(grid);
 }
 function weeklyView(semester,subject,materials,card){
  const mode=tabs.get(tabKey(semester,subject))||'weeks';
@@ -1277,7 +1301,7 @@ function weeklyView(semester,subject,materials,card){
  // Mostrar somente seções que contêm materiais; sem grade artificial de 18 semanas vazias.
  const numbers=[...new Set([...(semester==='2026/2'?sections.map(s=>s.number):[]),...assigned.filter(r=>editing||map.has(r.resource_key)).map(r=>r.week_number)])].sort((a,b)=>a-b);
  const groups=numbers.map(n=>{
-  const records=assigned.filter(r=>r.week_number===n).sort((a,b)=>a.position-b.position);
+  const records=assigned.filter(r=>r.week_number===n&&(editing||map.has(r.resource_key))).sort((a,b)=>a.position-b.position);
   const label=sectionMap.get(n)?.label||(semester==='2026/1'?'Tema '+n:'Semana '+n+' - Materiais da semana');
   return {key:String(n),label,count:records.length,kind:sectionKind(label),content:records.map(r=>{
    const m=map.get(r.resource_key);
@@ -1395,7 +1419,7 @@ document.addEventListener('click',e=>{
  if(del){removeSubject(del.dataset.pmRemoveSubject);return}
  const week=e.target.closest('[data-pm-week-remove]');if(week)removeWeek(week);
 });
-window.PSICO_COURSE_MANAGER={adminPanel,weeklyView,reload,moodleSections,firstSections,sectionCatalog,suggestSection};
+window.PSICO_COURSE_MANAGER={adminPanel,weeklyView,reload,moodleSections,firstSections,sectionCatalog,suggestSection,retainWeek,bindWeek};
 window.addEventListener('uentzoul:route',()=>{gridObserver?.disconnect();gridObserver=null;});
 window.addEventListener('uentzoul:auth',reload);
 window.addEventListener('focus',()=>{if(document.visibilityState==='visible')reload()});

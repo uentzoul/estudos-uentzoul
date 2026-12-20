@@ -48,7 +48,7 @@ function ensureNotice(){
    '<path d="M12 45a27 27 0 0 0 15 14M12 45l-5 8m5-8 8 5"/>'+
    '</svg>'+
    '<strong>Use o celular na vertical</strong>'+
-   '<p>Para continuar no Estudos Uentzoul, gire o aparelho para a posição vertical.</p>'+
+   '<p>Gire o aparelho para continuar na PsicoTeca.</p>'+
    '</div>';
   document.body.appendChild(overlay);
  }
@@ -65,7 +65,12 @@ function tryNativeLock(){
 }
 function refresh(){
  const notice=ensureNotice();
- const landscape=query?query.matches:window.innerWidth>window.innerHeight;
+ // O teclado pode deixar a área visível mais larga do que alta sem girar o telefone.
+ const field=document.activeElement;
+ const typing=field?.matches?.('input,textarea')||field?.isContentEditable;
+ const upright=screen.orientation?.type?.startsWith('portrait')||
+  (!screen.orientation?.type&&typeof window.orientation==='number'&&window.orientation%180===0);
+ const landscape=!(typing&&upright)&&(query?query.matches:window.innerWidth>window.innerHeight);
  document.documentElement.dataset.pmPhoneLandscape=landscape?'true':'false';
  if(notice)notice.setAttribute('aria-hidden',landscape?'false':'true');
  tryNativeLock();
@@ -73,6 +78,9 @@ function refresh(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});
 else refresh();
 query?.addEventListener?.('change',refresh);
+screen.orientation?.addEventListener?.('change',refresh);
+document.addEventListener('focusin',refresh);
+document.addEventListener('focusout',()=>requestAnimationFrame(refresh));
 window.addEventListener('resize',refresh,{passive:true});
 window.addEventListener('orientationchange',refresh,{passive:true});
 document.addEventListener('fullscreenchange',tryNativeLock);

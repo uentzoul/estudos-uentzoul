@@ -226,5 +226,10 @@ document.addEventListener('DOMContentLoaded',setupSubjects);
 function start(){light();setInterval(()=>{if(!document.hidden&&document.querySelector('#main .pt-welcome'))light()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)light()});window.addEventListener('uentzoul:route',()=>{if(document.querySelector('#main .pt-welcome'))light()})}
 const listButton='<button class="pt-toggle" type="button" data-pt-list aria-label="Alternar entre lista e grade" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><path d="M6 5H18M6 10H18M6 15H18M2 5H2.2M2 10H2.2M2 15H2.2"/></svg><span></span></button>';
-window.PTInicio=Object.freeze({icon,header,news,panorama,arrow,listButton});start();
+window.PTInicio=Object.freeze({icon,header,news,panorama,arrow,
+ get listButton(){
+  return document.documentElement.classList.contains('pt-list')
+   ?listButton.replace('aria-pressed="false"','aria-pressed="true"'):listButton;
+ }
+});start();
 })();

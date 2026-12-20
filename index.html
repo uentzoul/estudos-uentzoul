@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="dark">
 <head>
-<style id="psico-first-paint-color">html:not(.app-ready){background:#151729}html[data-theme="light"]:not(.app-ready){background:#f7f7fa}</style>
+<style id="psico-first-paint-color">html:not(.app-ready){background:#111322}html[data-theme="light"]:not(.app-ready){background:#e5e9f4}</style>
 <script>document.addEventListener("error",function(e){
  const img=e.target;
  if(!(img instanceof HTMLImageElement))return;
@@ -2233,9 +2233,9 @@ html[data-theme="dark"] .tz-library-download{background:#26374c;border-color:#45
 <script src="trilha-curadoria.js?v=20261117-clareza-v2"></script>
 <script src="trilha-integrada.js?v=20261117-clareza-v2"></script>
 <link rel="stylesheet" href="materiais-editor.css?v=20261118-library-sync-v4">
-<link rel="stylesheet" href="course-week-manager.css?v=20261204-moodle-grid-v1">
+<link id="pm-course-manager-style" rel="stylesheet" href="course-week-manager.css?v=20261204-moodle-grid-v1">
 <script src="materiais-editor.js?v=20261118-no-blink-v6"></script>
-<script src="course-week-manager.js?v=20261204-moodle-grid-v1"></script>
+<script id="pm-course-manager-script" src="course-week-manager.js?v=20261220-retain-week"></script>
 <script src="psico-study.js?v=20261215-fluid-v1"></script>
 <link rel="stylesheet" href="members-drawer-tab.css?v=20261113-1">
 <link rel="stylesheet" href="sidebar-actions.css?v=20261113-1">
@@ -3139,7 +3139,7 @@ html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #main :is(.dm-message
 </style>
 <link rel="stylesheet" href="psicoteca-ui.css?v=20261203-coherence-v2">
 <link rel="stylesheet" href="inicio-campus.css?v=20261219-p19">
-<script src="inicio-campus.js?v=20261219-p18"></script>
+<script src="inicio-campus.js?v=20261220-list-state"></script>
 <style id="pm-course-grid-refinement">
 /* File colors are tied to the subject, and the document type gets its own accent. */
 #main :is(#docs,.s1-library-organized,.course-detail-resources){--mt-accent:var(--subject-accent,var(--course-accent,var(--blue)));--mt-icon-fg:var(--mt-accent);--mt-icon-bg:color-mix(in srgb,var(--mt-accent) 20%,var(--paper));--mt-hover:color-mix(in srgb,var(--mt-accent) 12%,var(--paper))}
@@ -3863,6 +3863,7 @@ function pmNavSave(previousScroll){
 }
 function pmNavRestore(state){
  if(!state?.[PM_HISTORY_KEY])return;
+ if(document.getElementById('vr-root'))window.PSICO_VACATION_REVIEW?.close?.();
  // Uma navegação real pelo histórico principal encerra a prévia intencionalmente.
  window.PSICO_NOTEBOOK_CLOSE?.();
  navRestoring=true;
@@ -3952,6 +3953,7 @@ const go=(page,extra={})=>{
   window.uentzoulAIAuth?.openLogin?.();
   return;
  }
+ if(document.getElementById('vr-root'))window.PSICO_VACATION_REVIEW?.close?.();
  const previousScroll=window.scrollY||0;
  if(current.page==='books'&&page!=='books')window.PSICO_BOOK_LIBRARY?.reset?.();
  if(page==='home')current.libraryCourse=null;
@@ -4208,6 +4210,10 @@ function syncHomeChildren(parent,incoming,start=parent.firstChild){
   if(!cursor){parent.appendChild(next);continue}
   const following=cursor.nextSibling;
   if(cursor.nodeType===1&&next.nodeType===1&&cursor.id==='pmTourEntry'&&next.id==='pmTourEntry'){cursor=following;continue}
+  if(cursor.classList?.contains('pt-news')&&next.classList?.contains('pt-news')&&cursor.className===next.className){
+   const stories=el=>JSON.stringify([...el.querySelectorAll('.pt-feature')].map(a=>[a.getAttribute('href'),a.querySelector('.pt-story')?.textContent]));
+   if(stories(cursor)===stories(next)){cursor=following;continue}
+  }
   if(!cursor.isEqualNode(next)){
    const stable=cursor.nodeType===1&&next.nodeType===1&&cursor.tagName===next.tagName&&HOME_STABLE_SURFACES.some(s=>cursor.matches(s)&&next.matches(s));
    if(stable){
@@ -4222,6 +4228,8 @@ function syncHomeChildren(parent,incoming,start=parent.firstChild){
 }
 function renderHomeContent(markup){
  const main=$('main'),old=main.querySelector(':scope > .home-brand-hero');
+ // Atualizações do início não podem desmontar uma revisão em andamento.
+ if(main.classList.contains('vr-active')&&main.querySelector(':scope > #vr-root'))return;
  if(!old||!markup.startsWith('<header class="dashboard-hero slogan-hero home-brand-hero')){main.innerHTML=markup;return}
  const fragment=document.createElement('template');
  fragment.innerHTML=markup;
@@ -6244,8 +6252,21 @@ function scheduleDocsRefresh(){
    const stage=document.createElement('div');
    stage.innerHTML=period==='2026/2'?renderSubject(subject):renderThirdSemester();
    const next=stage.querySelector('#docs');
-   if(!next||existing.isEqualNode(next))return;
+   if(!next)return;
+   const manager=window.PSICO_COURSE_MANAGER;
+   manager?.retainWeek?.(existing,next);
+   if(existing.isEqualNode(next))return;
+   const active=document.activeElement;
+   const key=existing.contains?.(active)&&active.closest?.('[data-pm-week-tile],[data-pm-week-close],[data-library-file],[data-pm-material-tab]');
+   let restore=null;
+   if(key){
+    const attr=['data-library-file','data-pm-week-close','data-pm-week-tile','data-pm-material-tab'].find(a=>key.hasAttribute(a));
+    restore=[...next.querySelectorAll('['+attr+']')].find(el=>!el.closest('[hidden]')&&el.getAttribute(attr)===key.getAttribute(attr));
+    if(attr==='data-pm-material-tab')restore=next.querySelector('[data-pm-material-tab][aria-selected="true"]');
+   }
    existing.replaceWith(next);
+   manager?.bindWeek?.(next);
+   restore?.focus({preventScroll:true});
    docsRefreshCount++;
   }catch(error){console.warn('Falha ao sincronizar materiais sem recarregar a página:',error);}
  },140);
@@ -6280,7 +6301,7 @@ async function refreshAcademicAccess(){
  if(token!==academicRequest||owner!==academicOwner())return;
  academicAccess={owner,verified,loading:false};
  const changed=!known||previous.verified!==verified;
- if((changed&&restrictedAcademicPage())||current.page==='settings')render();
+ if(changed&&(restrictedAcademicPage()||current.page==='settings'))render();
  if(changed)window.uentzoulLibraryManager?.refresh?.();
 }
 window.addEventListener('uentzoul:auth',()=>{void refreshAcademicAccess()});
@@ -6979,7 +7000,7 @@ function renderModal(){
  const recoveryViews=['forgot-password','recovery-sent','reset-password','recovery-done','recovery-error'];
  const editing=!!onlineUser&&!recoveryViews.includes(modalView)&&!['oauth-error','verify-email'].includes(modalView);$('profileOverlay').dataset.editing=String(editing);
  if(heading)heading.textContent=recoveryViews.includes(modalView)?'Recuperação de senha':editing?'Editar perfil':'Conta online';
- if(subtitle)subtitle.textContent=recoveryViews.includes(modalView)?'Recupere o acesso à sua conta do Estudos Uentzoul.':editing?'Personalize sua presença na PsicoTeca.':'Entre ou cadastre-se para sincronizar seus estudos e participar da turma.';
+ if(subtitle)subtitle.textContent=recoveryViews.includes(modalView)?'Recupere o acesso à sua conta da PsicoTeca.':editing?'Personalize sua presença na PsicoTeca.':'Entre ou cadastre-se para sincronizar seus estudos e participar da turma.';
  if(!backendReady){body.innerHTML='<p class="profile-form-note">Serviço de contas online não configurado.</p>';return}
  if(!client){
   body.innerHTML=cloudLoading
@@ -7669,9 +7690,9 @@ async function dmOpenProfile(id){
 }
 
 document.addEventListener('visibilitychange',()=>{
- if(document.visibilityState==='visible'&&onlineUser&&Date.now()-dm.lastFetch>1500)dmLoad();
+ if(document.visibilityState==='visible'&&onlineUser&&!dm.loading&&Date.now()-dm.lastFetch>1500)dmLoad();
 });
-window.addEventListener('focus',()=>{if(onlineUser&&Date.now()-dm.lastFetch>4000)dmLoad()});
+window.addEventListener('focus',()=>{if(onlineUser&&!dm.loading&&Date.now()-dm.lastFetch>4000)dmLoad()});
 window.addEventListener('online',()=>{if(onlineUser)dmLoad()});
 
 window.uentzoulMessenger={render:dmRender,afterRender:dmAfterRender,onLogin:dmOnLogin,onLogout:dmOnLogout,refresh:dmLoad};
@@ -7743,8 +7764,7 @@ document.addEventListener('submit',async e=>{
   finally{if(button)button.disabled=false}
  }
 });
-window.addEventListener('focus',()=>{if(onlineUser&&Date.now()-dm.lastFetch>10000)dmLoad()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&onlineUser&&Date.now()-dm.lastFetch>10000)dmLoad()});
+// A volta à aba já é tratada pelos listeners de presença registrados acima.
 
 
 

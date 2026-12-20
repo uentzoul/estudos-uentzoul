@@ -21,7 +21,7 @@ function setup(){
  }
  if(!document.getElementById('pm-phone-portrait-js')){
   const script=document.createElement('script');
-  script.id='pm-phone-portrait-js';script.src='phone-portrait-only.js?v=20261116-iphone-v2';
+  script.id='pm-phone-portrait-js';script.src='phone-portrait-only.js?v=20261220-orientacao';
   script.async=true;document.head.appendChild(script);
  }
  const nav=document.getElementById('nav');

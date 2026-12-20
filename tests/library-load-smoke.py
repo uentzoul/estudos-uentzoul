@@ -55,6 +55,7 @@ with sync_playwright() as p:
                 window.__qaStartingReplacements=window.PSICO_LIBRARY_RENDER_DIAGNOSTICS?.().replacements||0;
                 window.__qaMaterialHero=document.querySelector('.subject-hub-hero');
                 window.__qaMaterialMain=document.getElementById('main');
+                window.__qaMaterialRows=fake;
                 window.uentzoulLibraryApp.applyRows(fake);
                 // Simula outras notificações do banco no mesmo carregamento.
                 for(let i=0;i<8;i++)
@@ -107,6 +108,20 @@ with sync_playwright() as p:
             assert week["isWeeks"],f"{name}: a aba Por semanas não abriu: {week}"
             assert "Aula de validação de materiais" in week["titles"],(
                 f"{name}: material público fora da prova sumiu em Por semanas: {week}")
+            # Uma atualização real deve manter a seção aberta e o foco no mesmo controle.
+            page.locator('#docs [data-pm-week-tile="pending"]').focus()
+            page.evaluate("""() => {
+                const rows=window.__qaMaterialRows;
+                const extra={...rows[2],resource_key:'qa::extra',display_title:'Aula adicional',
+                             filename:'Aula adicional.pdf',storage_path:'materials/qa-extra.pdf'};
+                window.uentzoulLibraryApp.applyRows([...rows,extra]);
+                for(let i=0;i<8;i++)window.dispatchEvent(new Event('uentzoul:material-placements-updated'));
+            }""")
+            page.locator('#docs [data-pm-week-panel="pending"] .docname').filter(
+                has_text="Aula adicional").first.wait_for(state="visible",timeout=8000)
+            assert page.evaluate("""() => document.activeElement.matches(
+                '#docs [data-pm-week-tile="pending"][aria-expanded="true"]')"""), (
+                f"{name}: a atualização perdeu o foco ou fechou a semana")
             RESULTS.append({"device":name,"visible":state["after"],"width":state["width"],"week":week})
         finally:
             context.close()

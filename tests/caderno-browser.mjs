@@ -174,7 +174,11 @@ try{
  console.log('LINE BASELINE QA '+JSON.stringify(oneLineSizing));
  // Verificação visual por pixels: a cor da caneta não pode ficar "flutuando".
  // As linhas da pauta são azuis claras; pixels de tinta possuem R baixo e B>G.
- const visual=await f.locator('#nbSheet').boundingBox(),inkZoom=visual.width/780;
+ // boundingBox arredonda em pixels de layout. Use a escala CSS da folha
+ // para converter o último pixel de tinta sem alterar o limite de 0–7 px.
+ const visual=await f.locator('#nbSheet').boundingBox();
+ const inkZoom=await f.locator('#nbSheet').evaluate(el=>new DOMMatrixReadOnly(getComputedStyle(el).transform).a);
+ assert.ok(inkZoom>0 && Math.abs(visual.width-780*inkZoom)<0.1,'Escala da folha inconsistente');
  const area={x:visual.x+135*inkZoom,y:visual.y+(oneLineSizing.top-20)*inkZoom,
   width:470*inkZoom,height:80*inkZoom};
  await f.locator('#nbEditorText').evaluate(el=>{el.dataset.qaVisibility=el.style.visibility;el.style.visibility='hidden'});
@@ -199,7 +203,7 @@ try{
   }
   return{minY,maxY,count,suspects};
  },sample.toString('base64'));
- const visualGap=(((28+4*34)-(oneLineSizing.top-20))*inkZoom-ink.maxY)/inkZoom;
+ const visualGap=(28+4*34)-(oneLineSizing.top-20)-ink.maxY/inkZoom;
  console.log('INK GAP QA '+JSON.stringify({visualGap,ink,zoom:inkZoom}));
  assert.ok(ink.count>100&&visualGap>=0&&visualGap<=7,'A tinta da anotação deve ficar 0–7px acima da pauta horizontal, sem flutuar nem atravessá-la');
 
