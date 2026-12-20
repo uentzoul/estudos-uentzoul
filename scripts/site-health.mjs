@@ -1,7 +1,21 @@
 // Auditoria de layout na versão publicada. Somente leitura; nenhuma conta ou dado é alterado.
 import {chromium,webkit,devices} from 'playwright';
 import fs from 'node:fs/promises';
-const url=process.env.SITE_URL||'https://uentzoul.github.io/estudos-uentzoul/';
+const legacy='https://uentzoul.github.io/estudos-uentzoul/';
+const url=process.env.SITE_URL&&process.env.SITE_URL!==legacy?process.env.SITE_URL:'https://estudospsico.com.br/';
+// O log público identifica a etapa e o tipo de recurso, sem imprimir textos de conta ou parâmetros.
+function resource(source){
+ try{
+  const u=new URL(source);
+  if(u.origin===new URL(url).origin&&/^\/[a-z0-9_./-]+\.(?:html|css|js|woff2?|png|jpg|webp|svg|json|ico)$/i.test(u.pathname))return u.pathname;
+  if(u.hostname.endsWith('.supabase.co'))return 'supabase.co';
+  return u.protocol==='https:'||u.protocol==='http:'?u.hostname:u.protocol;
+ }catch{return 'página'}
+}
+function consoleKind(message){
+ const kind=message.match(/\b(?:CORS|Content Security Policy|CSP|ERR_[A-Z_]+|Failed to fetch|Failed to load resource|[45]\d\d|TypeError|ReferenceError|SyntaxError|WebSocket|favicon|font|blocked|timeout)\b/i);
+ return kind?.[0]||'mensagem de erro';
+}
 const results=[]; const errors=[];
 await fs.mkdir('site-health-artifacts',{recursive:true});
 const chromiumBrowser=await chromium.launch({headless:true});
@@ -24,8 +38,23 @@ for(const profile of profiles){
  });
  const row={device:name,url,status:'unknown',checks:[],warnings:[],errors:[]};
  page.on('pageerror',err=>row.errors.push('JavaScript: '+String(err.message).slice(0,250)));
- page.on('console',msg=>{if(msg.type()==='error')row.warnings.push('Console: '+msg.text().slice(0,220))});
- page.on('response',res=>{if(res.status()>=400 && new URL(res.url()).origin===new URL(url).origin)row.warnings.push('HTTP '+res.status()+': '+res.url().slice(0,180))});
+ let step='início';
+ const signals=new Set();
+ page.on('console',msg=>{
+  if(msg.type()!=='error')return;
+  row.warnings.push('Console: '+msg.text().slice(0,220));
+  signals.add(step+' • '+consoleKind(msg.text())+' • '+resource(msg.location().url));
+ });
+ page.on('requestfailed',req=>{
+  const reason=req.failure()?.errorText||'';
+  if(/ABORT|cancel/i.test(reason))return;
+  signals.add(step+' • '+req.resourceType()+' • '+consoleKind(reason)+' • '+resource(req.url()));
+ });
+ page.on('response',res=>{
+  if(res.status()<400)return;
+  signals.add(step+' • HTTP '+res.status()+' • '+res.request().resourceType()+' • '+resource(res.url()));
+  if(new URL(res.url()).origin===new URL(url).origin)row.warnings.push('HTTP '+res.status()+': '+resource(res.url()));
+ });
  try{
   const res=await page.goto(url,{waitUntil:'domcontentloaded',timeout:45000});
   await page.waitForTimeout(3500);
@@ -63,12 +92,13 @@ for(const profile of profiles){
   row.checks.push('notebook-hidden');
   // A auditoria deve testar a gaveta real no celular, não pular as abas ocultas.
   // Nenhum destes cliques envia formulário ou altera dados de usuários.
-  const sections=['home','library','calendar','exams','messages','ai'];
+  const sections=['home','library','calendar','workspace','messages','settings','help'];
   const mobileMenu=page.locator('#pmMobileMenuToggle');
   const mobile=await mobileMenu.count()>0&&await mobileMenu.isVisible();
   for(const section of sections){
     const el=page.locator('#nav [data-page="'+section+'"]');
-    if(!await el.count())continue;
+    step=section;
+    if(!await el.count()){row.warnings.push('Aba '+section+' ausente na navegação');continue}
     try{
       if(mobile){
         await mobileMenu.click({timeout:3500});
@@ -96,6 +126,9 @@ for(const profile of profiles){
   row.status=row.errors.length?'critical':row.warnings.length?'warning':'ok';
   await page.screenshot({path:'site-health-artifacts/'+name+'.png',fullPage:true,timeout:15000}).catch(()=>{});
  }catch(err){row.status='critical';row.errors.push(String(err.message).slice(0,400))}
+ const layoutWarnings=row.warnings.filter(s=>!s.startsWith('Console:')&&!s.startsWith('HTTP ')).map(s=>s.split(': ')[0]);
+ const offenders=(row.layout?.offenders||[]).map(o=>[o.tag,o.className.replace(/[^a-zA-Z0-9 _-]/g,''),o.left,o.right]);
+ console.log(JSON.stringify({device:name,status:row.status,checks:row.checks,layoutWarnings,offenders,signals:[...signals].slice(0,18)}));
  results.push(row); await ctx.close();
 }
 await chromiumBrowser.close();
