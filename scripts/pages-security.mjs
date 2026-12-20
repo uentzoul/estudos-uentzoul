@@ -64,6 +64,29 @@ export function protect(html, name) {
   console.log(name + ': ' + hashes.size + ' scripts internos, ' + Buffer.byteLength(meta) + ' bytes de política');
   return page;
 }
+// O HTML de origem continua autocontido para leitura local. No Pages, os
+// simulados em texto só precisam ser baixados quando o modo de leitura é usado.
+export function splitReadingMode(html) {
+  const start = html.indexOf('<section id="staticFallback"');
+  const end = html.indexOf('<div class="app">', start);
+  const css = html.match(/<style id="reading-mode-css">([\s\S]*?)<\/style>/)?.[1];
+  if (start < 0 || end <= start || !css) throw Error('Modo de leitura não encontrado');
+  const content = html.slice(start, end).trim();
+  if (!content.endsWith('</section>') || /<script\b/i.test(content)) throw Error('Limites do modo de leitura inválidos');
+  const reading = `<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>PsicoTeca · Modo de leitura</title>
+<style>body{margin:0;background:#f7f9fc}*{box-sizing:border-box}
+${css}
+.offline-mark svg{display:block;width:34px;height:34px;color:white}</style>
+</head><body>${content}</body></html>`;
+  const link = '<section id="staticFallback" class="static-fallback"><a href="modo-leitura.html">Abrir a PsicoTeca em modo de leitura</a></section>\n';
+  const index = html.slice(0, start).replace('</head>',
+    '<noscript><meta http-equiv="refresh" content="0;url=modo-leitura.html"></noscript>\n</head>') + link + html.slice(end);
+  return {index, reading};
+}
+
 export function stage(src, dest) {
   if (existsSync(dest) || dest.startsWith(src + sep)) throw Error('Use um destino novo, fora do repositório');
   cpSync(src,dest,{recursive:true,filter(file) {
@@ -79,7 +102,13 @@ export function stage(src, dest) {
   for (const name of routes) {
     const path = resolve(dest,name);
     if (!existsSync(path) && name !== 'index.html') continue;
-    writeFileSync(path,protect(readFileSync(path,'utf8'),name));
+    let page = readFileSync(path,'utf8');
+    if (name === 'index.html') {
+      const {index, reading} = splitReadingMode(page);
+      writeFileSync(resolve(dest,'modo-leitura.html'),protect(reading,'modo-leitura.html'));
+      page = index;
+    }
+    writeFileSync(path,protect(page,name));
   }
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {

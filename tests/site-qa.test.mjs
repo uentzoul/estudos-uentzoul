@@ -2600,7 +2600,7 @@ test('Fundo geométrico padrão é compartilhado pelas rotas sem alterar superf�
 test('Primeira pintura desenha os contornos reais e usa uma linha do tempo sem reiniciar os cartões',()=>{
  const source=read('psicoteca-motion.js');
  assert.doesNotThrow(()=>new vm.Script(source));
- assert.match(html,/psicoteca-motion\.js\?v=20261220-traco1/);
+ assert.match(html,/psicoteca-motion\.js\?v=20261220-abertura1/);
  assert.match(source,/root\.dataset\.psIntro='active'/);
  assert.match(source,/if\(started\|\|finished\)return/);
  assert.match(source,/root\.classList\.contains\('app-ready'\)/);
@@ -2966,4 +2966,59 @@ test('A moldura destaca os dois semestres e o mês aberto, sem selecionar um ún
  });
  const node={...rect(100,730),closest:()=>true,querySelector:()=>rect(100,60),querySelectorAll:()=>[rect(160,125),rect(285,117),rect(402,100)]};
  assert.equal(fit(node,true).bottom,402,'o limite termina na última linha completa');
+});
+
+test('Abertura aguarda a navegação e passa do nome ao desenho uma vez por documento',()=>{
+ const block=html.match(/<script id="psico-opening">([\s\S]*?)<\/script>/)[1];
+ assert.doesNotThrow(()=>new vm.Script(block));
+ assert.ok(html.indexOf('id="psicoOpening"')<html.indexOf('<script src='));
+ assert.equal(html.match(/id="psicoOpening"/g).length,1);
+ assert.match(block,/document\.hidden\|\|minimal\|\|reduced\.matches/);
+ assert.match(block,/guard=setTimeout\(close,/);
+ assert.match(block,/cover\.remove\(\)/);
+ assert.match(block,/\.slogan-lockup/);
+ const motion=read('psicoteca-motion.js');
+ assert.match(motion,/root\.dataset\.psOpening==='cover'/);
+ assert.match(motion,/cover\?\.dismiss\(\);\s*fadeIn\(\)/);
+ const source=html.slice(html.indexOf('function renderHomeBrand(){'),html.indexOf('function renderHomeContent('));
+ const root={dataset:{}};
+ const render=vm.runInNewContext(source+';renderHomeBrand',{window:{},document:{documentElement:root}});
+ for(const phase of ['cover','leaving','done']){
+  root.dataset.psOpening=phase;
+  assert.doesNotMatch(render(),/home-brand-pending|psicoOpening/);
+ }
+});
+
+test('O atalho de sugestões mostra o mesmo texto no menu e no formulário',()=>{
+ const label='Dê uma sugestão ou relate um erro';
+ const buttons=Array.from(html.matchAll(/<button [^>]*data-report-open[^>]*>.*?<\/button>/g),m=>m[0]);
+ assert.equal(buttons.length,2);
+ for(const button of buttons){
+  for(const part of ['<span>'+label+'</span>','aria-label="'+label+'"','title="'+label+'"'])assert.ok(button.includes(part));
+ }
+ assert.ok(html.includes('id="reportDialogTitle">'+label+'</h2>'));
+ assert.doesNotMatch(read('psicoteca-navigation.js'),/Relatar erro/);
+ assert.ok(read('settings-help.js').includes("button('data-report-open','"+label+"')"));
+ assert.match(html,/\.mobile-report-button\{grid-column:1\/-1/);
+});
+
+test('Extras só busca seus arquivos ao abrir, compartilha downloads e permite nova tentativa',async()=>{
+ assert.doesNotMatch(html,/<(?:link|script) [^>]*(?:href|src)="extras(?:-data|-native)?\.(?:css|js)/);
+ const source=html.slice(html.indexOf('const extraAssets=new Map()'),html.indexOf('function render(){',html.indexOf('const extraAssets=new Map()')));
+ const requests=[];
+ let failed=false;
+ const doc={createElement:()=>({remove(){},addEventListener(){}}),head:{append(node){
+  const url=node.src||node.href;
+  requests.push(url.split('?')[0]);
+  queueMicrotask(()=>{
+   if(url.startsWith('extras.js')&&!failed){failed=true;node.onerror()}else node.onload();
+  });
+ }}};
+ const open=vm.runInNewContext(source+';openExtras',{document:doc,window:{}});
+ const slot={isConnected:true,setAttribute(){},removeAttribute(){},replaceChildren(message){this.error=message}};
+ await Promise.all([open(slot),open(slot)]);
+ assert.match(slot.error,/Não foi possível/);
+ assert.deepEqual(requests,['extras-native.css','extras-data.js','extras.js']);
+ await open(slot);
+ assert.deepEqual(requests,['extras-native.css','extras-data.js','extras.js','extras.js']);
 });

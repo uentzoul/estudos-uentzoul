@@ -337,10 +337,10 @@ const groups=[
       ],
       [
         "Como relatar um erro ou sugerir uma melhoria?",
-        "Envie um relato quando encontrar um problema que a Central de Ajuda não resolveu.",
+        "Use o mesmo formulário para enviar uma ideia ou avisar sobre um problema.",
         [
-          "Abra Relatar erro.",
-          "Informe a página ou ferramenta, o que estava tentando fazer, o que aconteceu e como reproduzir o problema. Inclua navegador e dispositivo, se souber.",
+          "No fim do menu, selecione “Dê uma sugestão ou relate um erro”.",
+          "Diga qual página você quer melhorar e explique sua ideia. Se houve um erro, conte o que tentou fazer e o que aconteceu. Inclua navegador e dispositivo, se souber.",
           "Envie o relato. Não inclua senhas, códigos de autenticação, dados de pacientes ou informações pessoais de colegas."
         ],
         "Um relato específico permite identificar e corrigir o problema com mais precisão.",
@@ -399,7 +399,7 @@ function help(){
  '<p class="sh-search-count" id="helpSearchCount" role="status" aria-live="polite"></p>'+
  '<div id="helpQuestions">'+groups.map(([category,entries])=>'<section class="sh-faq-group"><h2>'+esc(category)+'</h2>'+entries.map(helpEntry).join('')+'</section>').join('')+'</div>'+
  '<p id="helpEmpty" class="sh-empty" hidden>Nenhum guia encontrado. Tente buscar por outro termo ou envie um relato.</p>'+
- '<section class="sh-contact"><div><h2>Não encontrou a solução?</h2><p>Envie um relato com os detalhes do problema para que ele possa ser analisado.</p></div>'+button('data-report-open','Relatar erro')+'</section></div>';
+ '<section class="sh-contact"><div><h2>Não encontrou a solução?</h2><p>Conte o que aconteceu ou como a PsicoTeca pode melhorar.</p></div>'+button('data-report-open','Dê uma sugestão ou relate um erro')+'</section></div>';
 }
 document.addEventListener('click',e=>{
  if(!e.target.closest('[data-help-tour]'))return;

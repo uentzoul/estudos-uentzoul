@@ -59,7 +59,7 @@ function expandGuide(mobile,logged,phone){
  add('vacation','vacation-materials','#vr-root .vr-axis-segment.is-expanded','Explore a linha do tempo',phone?'Em agosto do 2º semestre, os assuntos aparecem por data e disciplina. Toque em um deles para abrir a explicação e os materiais.':'Veja agosto do 2º semestre. Escolha um ponto colorido para abrir a explicação do tema e consultar os materiais disponíveis.',{baseIndex:17,fallback:'#vr-root .vr-axis-scroll, #vr-root .vr-months'});
  add('home','extras-games','#navExtrasGames','Extras',phone?'Os jogos de Extras ficam disponíveis no computador ou tablet. Entre na conta nesses aparelhos para jogar.':'Entre na conta e abra Extras para jogar. No PSICO, comece a digitar sem clicar no tabuleiro. Para mudar de jogo, use as abas.',{drawer:mobile,fallback:'#siteSidebar'});
  add('settings','settings','.sh-section','Configurações','Gerencie seu perfil, a aparência, a privacidade e as conexões disponíveis, como e-mail acadêmico e Google Drive.',{fallback:'.sh-header, #main h1'});
- add('help','help','.sh-header','Ajuda e suporte','Procure uma dúvida em Ajuda. Se algo falhar, use Relatar erro no menu e descreva o que estava fazendo.',{fallback:'#main h1, #navHelp'});
+ add('help','help','.sh-header','Ajuda e suporte','Consulte os guias em Ajuda. Para enviar uma ideia ou avisar sobre um problema, use “Dê uma sugestão ou relate um erro” no fim do menu.',{fallback:'#main h1, #navHelp'});
  add('home','finish','#pmTourLaunch','Tudo pronto','Ao concluir, você volta ao semestre que estava usando. Para rever uma ferramenta, abra Tutorial e escolha a etapa pelo menu no topo.',{fallback:'#homeCourses .course-intro'});
  return result.filter(step=>step.page!=='ai');
 }

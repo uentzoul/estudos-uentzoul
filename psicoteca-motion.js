@@ -62,7 +62,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
 'use strict';
 const root=document.documentElement,motion=window.PsicoMotion;
-if(root.dataset.psQuality==='performance'||!motion?.enabled()||document.hidden||!window.requestAnimationFrame)return;
+if(root.dataset.psQuality==='performance'||!motion?.enabled()||document.hidden||!window.requestAnimationFrame||root.dataset.psOpening==='done')return;
+const cover=document.getElementById('psicoOpening');
+const speed=cover?1.2:1;
 const ns='http://www.w3.org/2000/svg';
 const phases={shell:[70,490],nav:[210,720],subjects:[340,850],daily:[580,1120],heading:[640,1110],cards:[825,1440],footer:[1040,1510],other:[320,950]};
 const total=1620;
@@ -120,7 +122,7 @@ function fadeIn(){
   for(const [selector,phase] of entrances){
    const [start,end]=phases[phase];
    for(const node of document.querySelectorAll(selector)){
-    fades.push(node.animate([{opacity:0},{opacity:1}],{duration:end-start,delay:start,fill:'both',easing:'cubic-bezier(.33,0,.67,1)'}))
+    fades.push(node.animate([{opacity:0},{opacity:1}],{duration:(end-start)/speed,delay:start/speed,fill:'both',easing:'cubic-bezier(.33,0,.67,1)'}))
    }
   }
   if(fades.length)root.dataset.psFading='true'
@@ -148,10 +150,14 @@ let finished=false,started=false,scheduled=false,frame=0,watchdog=0,zero=0,layer
 let layoutChanged=true,resize,mutations;
 const observed=new WeakSet();
 function invalidate(){layoutChanged=true}
-const rootObserver=new MutationObserver(()=>{if(!motion.enabled())finish();else{invalidate();requestStart()}});
-rootObserver.observe(root,{attributes:true,attributeFilter:['class','data-ps-motion','data-pm-nav-ready','data-pm-left-collapsed']});
+const rootObserver=new MutationObserver(records=>{
+ if(!motion.enabled()||(!started&&cover&&!cover.isConnected)){finish();return}
+ if(records.some(r=>r.attributeName!=='data-ps-opening'))invalidate();
+ requestStart();
+});
+rootObserver.observe(root,{attributes:true,attributeFilter:['class','data-ps-motion','data-pm-nav-ready','data-pm-left-collapsed','data-ps-opening']});
 function requestStart(){
- if(started||finished||scheduled||!root.classList.contains('app-ready')||root.dataset.pmNavReady!=='true')return;
+ if(started||finished||scheduled||root.dataset.psOpening==='cover'||!root.classList.contains('app-ready')||root.dataset.pmNavReady!=='true')return;
  scheduled=true;
  // The deferred navigation script inserts the toggle and restores the rail.
  // Let its queued measurements and one paint finish before tracing the layout.
@@ -165,6 +171,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else navigationFallback();
 function finish(){
  if(finished)return;finished=true;
+ if(cover?.isConnected)cover.close();
  cancelAnimationFrame(frame);clearTimeout(watchdog);
  rootObserver.disconnect();resize?.disconnect();mutations?.disconnect();
  layer?.remove();shapes=[];
@@ -184,7 +191,7 @@ function finish(){
 function visibility(){if(document.hidden)finish()}
 function start(){
  if(started||finished)return;started=true;
- if(!motion.enabled()||document.hidden){finish();return}
+ if(!motion.enabled()||document.hidden||root.dataset.psQuality==='performance'){finish();return}
  try{
   const side=document.getElementById('siteSidebar'),main=document.getElementById('main');
   if(!side||!main){finish();return}
@@ -197,6 +204,7 @@ function start(){
     mutations.observe(node,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','data-course-semester','data-home-archive']});
    }
   }
+  cover?.dismiss();
   fadeIn();
   zero=performance.now();watchdog=setTimeout(finish,total+350);
   frame=requestAnimationFrame(tick);
@@ -230,7 +238,6 @@ function collect(){
  function measure(el){
   if(!el)return null;
   if(resize&&!observed.has(el)){resize.observe(el);observed.add(el)}
-  if(!el.getClientRects().length)return null;
   const box=el.getBoundingClientRect();
   if(box.width<4||box.height<4||box.right<=0||box.bottom<=0||box.left>=vw||box.top>=vh)return null;
   const css=getComputedStyle(el);
@@ -244,7 +251,10 @@ function collect(){
   path.setAttribute('stroke-dashoffset','1');
   path.setAttribute('data-trace',role);
   if(ink)path.style.stroke=ink;
-  parent.append(path);next.push({path,phase,delay,role});
+  const [start,end,fadeAt,gone]=strokes[phase];
+  const strength=(role==='panel'||role==='course') ? .92 : role==='control' ? .48 : .74;
+  path.setAttribute('opacity',strength);
+  parent.append(path);next.push({path,strength,start:start+delay,end:end+delay*.55,fadeAt:fadeAt+delay*.4,gone:gone+delay*.35});
  }
  function line(d,phase,delay,role,ink){
   trace(svg('path',{d}),phase,delay,role,ink);
@@ -333,20 +343,22 @@ function tick(now){
  if(finished)return;
  try{
   if(!motion.enabled()||document.hidden){finish();return}
-  const t=Math.max(0,now-zero);
+  const t=Math.max(0,now-zero)*speed;
   if(t>=total){finish();return}
   if(root.dataset.psQuality==='performance'){finish();return}
   const economy=root.dataset.psQuality==='balanced';if(!layoutChanged&&now-lastTick<(economy?30:14)){frame=requestAnimationFrame(tick);return}lastTick=now;
   if(layoutChanged){layoutChanged=false;collect();}
   if(!fades.length)for(const [name,[start,end]] of Object.entries(phases)){const value=String(+introProgress(t,start,end).toFixed(3));if(phaseValues.get(name)!==value){phaseValues.set(name,value);root.style.setProperty('--pi-'+name,value)}}
-  for(const shape of shapes){const {path,phase,delay,role}=shape;
-   const [start,end,fadeAt,gone]=strokes[phase];
-   const draw=introProgress(t,start+delay,end+delay*.55);
-   const fade=1-introProgress(t,fadeAt+delay*.4,gone+delay*.35);
-   const strength=(role==='panel'||role==='course') ? .92 : role==='control' ? .48 : .74;
-   const offset=String(+(1-draw).toFixed(3)),opacity=String(+(strength*fade).toFixed(3));
-   if(shape.offset!==offset){shape.offset=offset;path.setAttribute('stroke-dashoffset',offset)}
-   if(shape.opacity!==opacity){shape.opacity=opacity;path.setAttribute('opacity',opacity)}
+  for(const shape of shapes){
+   if(shape.done||t<shape.start)continue;
+   const {path,strength,start,end,fadeAt,gone}=shape;
+   if(t>=gone){path.setAttribute('opacity','0');shape.done=true;continue}
+   if(!shape.drawn){
+    const offset=Math.round((1-introProgress(t,start,end))*1000)/1000;
+    if(shape.offset!==offset){shape.offset=offset;path.setAttribute('stroke-dashoffset',offset)}
+    shape.drawn=t>=end;
+   }
+   if(t>=fadeAt)path.setAttribute('opacity',strength*(1-introProgress(t,fadeAt,gone)));
   }
   frame=requestAnimationFrame(tick);
  }catch(_){finish()}
