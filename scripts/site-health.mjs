@@ -57,7 +57,7 @@ for(const profile of profiles){
  });
  try{
   const res=await page.goto(url,{waitUntil:'domcontentloaded',timeout:45000});
-  await page.waitForTimeout(3500);
+  await page.locator('html.app-ready #homeCourses').waitFor({state:'visible',timeout:15000});
   row.http=res?.status()||null;
   if(!res?.ok())row.errors.push('Página principal retornou HTTP '+row.http);
   const layout=await page.evaluate(()=>{
@@ -92,23 +92,31 @@ for(const profile of profiles){
   row.checks.push('notebook-hidden');
   // A auditoria deve testar a gaveta real no celular, não pular as abas ocultas.
   // Nenhum destes cliques envia formulário ou altera dados de usuários.
-  const sections=['home','books','calendar','workspace','messages','settings','help'];
+  // Conferir a primeira abertura do menu e o retorno real ao Início depois da Ajuda.
+  const sections=['home','books','calendar','workspace','messages','settings','help','home'];
   const mobileMenu=page.locator('#pmMobileMenuToggle');
   const mobile=await mobileMenu.count()>0&&await mobileMenu.isVisible();
   for(const section of sections){
     const el=page.locator('#nav [data-page="'+section+'"]');
     step=section;
     if(!await el.count()){row.warnings.push('Aba '+section+' ausente na navegação');continue}
+    let action='abrir menu';
     try{
       if(mobile){
         await mobileMenu.click({timeout:3500});
+        action='exibir menu';
         await page.locator('body.pm-mobile-menu-open').waitFor({state:'attached',timeout:3500});
       }
       if(!await el.first().isVisible()){
         row.warnings.push('Aba '+section+' não ficou visível na navegação');
         continue;
       }
+      action='selecionar aba';
       await el.first().click({timeout:3500});
+      action='mostrar destino';
+      await page.locator('html[data-pm-route="'+section+'"] #main').waitFor({state:'visible',timeout:4500});
+      if(section==='home')await page.locator('#homeCourses .course-card').first().waitFor({state:'visible',timeout:4500});
+      if(section==='workspace')await page.locator('#psicoWorkspaceFrame').waitFor({state:'visible',timeout:4500});
       await page.waitForTimeout(300);
       const h=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth}));
       if(h.scroll>h.width+10)row.warnings.push('Rolagem horizontal em '+section+': '+h.scroll+'/'+h.width);
@@ -116,7 +124,7 @@ for(const profile of profiles){
         row.warnings.push('Menu não fechou ao selecionar '+section);
       row.checks.push(section);
     }catch(e){
-      row.warnings.push('Não foi possível abrir '+section+': '+String(e.message).slice(0,120));
+      row.warnings.push('Não foi possível abrir '+section+' ao tentar '+action+': '+String(e.message).slice(0,120));
     }finally{
       if(mobile&&await page.locator('body.pm-mobile-menu-open').count())
         await mobileMenu.click({timeout:1500}).catch(()=>{});
