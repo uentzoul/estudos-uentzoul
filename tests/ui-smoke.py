@@ -178,7 +178,17 @@ def run_case(browser,device,settings,semester):
                         issues.append("Marco inicial não mostra seu conteúdo")
                     page.screenshot(path=str(OUT/(prefix+"_revisao_visao_geral.png")),full_page=False,timeout=20000)
                     months.first.hover(timeout=8000)
+                    # Uma rolagem de fundo durante o atraso de abertura não cancela a prévia.
+                    page.evaluate("document.dispatchEvent(new Event('scroll'))")
                     page.locator("#vrAxisTooltip .vr-tt-month-list li").first.wait_for(state="visible",timeout=5000)
+                    stable=page.evaluate("""async()=>{
+                        const tip=document.querySelector('#vrAxisTooltip');
+                        document.querySelector('#nav').dispatchEvent(new Event('scroll'));
+                        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+                        return !!tip && tip.isConnected && tip===document.querySelector('#vrAxisTooltip');
+                    }""")
+                    if not stable:
+                        issues.append("Prévia do mês piscou ao rolar a navegação")
                     page.screenshot(path=str(OUT/(prefix+"_revisao_previa_mes.png")),full_page=False,timeout=20000)
                 months.nth(1).click(timeout=8000)
                 if months.nth(1).get_attribute("aria-expanded")!="true":

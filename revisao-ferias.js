@@ -101,7 +101,7 @@ function rootElement(){
  const container=main();if(!container)return null;
  let root=document.getElementById('vr-root');
  if(!root){root=document.createElement('section');root.id='vr-root';root.setAttribute('aria-label','Revisão de Férias');
-  root.addEventListener('click',handleClick);root.addEventListener('pointerover',previewEnter);root.addEventListener('pointerout',previewLeave);root.addEventListener('focusin',previewFocus);root.addEventListener('focusout',previewBlur);}
+  root.addEventListener('click',handleClick);root.addEventListener('pointerover',previewEnter);root.addEventListener('pointermove',previewMove);root.addEventListener('pointerout',previewLeave);root.addEventListener('focusin',previewFocus);root.addEventListener('focusout',previewBlur);}
  root.setAttribute('data-phone',String(!!window.PSICO_NOTEBOOK_IS_PHONE?.()));
  if(root.parentNode!==container)container.appendChild(root);
  return root;
@@ -245,6 +245,29 @@ function hidePreview(){
  previewTarget=null;
  if(previewNode){previewNode.remove();previewNode=null;}
 }
+function placePreview(target,tip){
+  const r=target.getBoundingClientRect(),box={width:tip.offsetWidth,height:tip.offsetHeight},vw=document.documentElement.clientWidth,vh=window.innerHeight,pad=12,gap=11;
+  const cx=r.left+r.width/2,above=r.top-box.height-gap;
+  const down=above<pad && r.bottom+box.height+gap<=vh-pad;
+  const left=Math.min(Math.max(pad,cx-box.width/2),Math.max(pad,vw-box.width-pad));
+  const top=Math.min(Math.max(pad,down?r.bottom+gap:above),Math.max(pad,vh-box.height-pad));
+  tip.style.left=left+'px';tip.style.top=top+'px';tip.style.setProperty('--tip-arrow',Math.min(box.width-20,Math.max(20,cx-left))+'px');
+  tip.classList.toggle('is-below',down);tip.classList.add('is-visible');
+}
+let previewFrame=0;
+function trackPreview(ev){
+ if(!previewTarget||previewFrame)return;
+ // Rolagem de outros painéis e ajustes do layout não devem apagar uma prévia.
+ if(ev.type==='scroll'&&ev.target!==document&&ev.target!==window&&!ev.target?.contains?.(previewTarget))return;
+ previewFrame=window.requestAnimationFrame(()=>{
+  previewFrame=0;
+  if(!previewTarget)return;
+  const r=previewTarget.getBoundingClientRect();
+  if(!previewTarget.isConnected||!previewTarget.matches(':hover,:focus-visible')||
+     r.bottom<=0||r.top>=innerHeight||r.right<=0||r.left>=innerWidth){hidePreview();return}
+  if(previewNode)placePreview(previewTarget,previewNode);
+ });
+}
 function showPreview(target,delay=0){
  if(window.PSICO_NOTEBOOK_IS_PHONE?.())return;
  if(!visible||!canView()||!target||target.closest('[inert]'))return;
@@ -252,21 +275,19 @@ function showPreview(target,delay=0){
  hidePreview();previewTarget=target;
  const open=()=>{
   previewTimer=null;
-  if(previewTarget!==target||!target.isConnected||!visible||!canView())return;
-  const html=previewContent(target);if(!html)return;
+  if(previewTarget!==target)return;
+  if(!target.isConnected||!visible||!canView()){hidePreview();return}
+  const html=previewContent(target);if(!html){hidePreview();return}
   const tip=document.createElement('aside');tip.id='vrAxisTooltip';tip.className='vr-axis-tooltip';tip.setAttribute('role','tooltip');tip.innerHTML=html;
   document.body.appendChild(tip);previewNode=tip;target.setAttribute('aria-describedby',tip.id);
-  const r=target.getBoundingClientRect(),box=tip.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=window.innerHeight,pad=12,gap=11;
-  const cx=r.left+r.width/2,above=r.top-box.height-gap;
-  const down=above<pad && r.bottom+box.height+gap<=vh-pad;
-  const left=Math.min(Math.max(pad,cx-box.width/2),Math.max(pad,vw-box.width-pad));
-  const top=Math.min(Math.max(pad,down?r.bottom+gap:above),Math.max(pad,vh-box.height-pad));
-  tip.style.left=left+'px';tip.style.top=top+'px';tip.style.setProperty('--tip-arrow',Math.min(box.width-20,Math.max(20,cx-left))+'px');
-  tip.classList.toggle('is-below',down);tip.classList.add('is-visible');
+  placePreview(target,tip);
  };
  if(delay)previewTimer=setTimeout(open,delay);else open();
 }
 const previewSelector='[data-vr-preview-event],[data-vr-month],[data-vr-expand]';
+function previewMove(ev){
+ if(!previewTarget&&ev.pointerType!=='touch'&&!ev.buttons)previewEnter(ev);
+}
 function previewEnter(ev){
  if(ev.pointerType==='touch')return;
  const target=ev.target.closest?.(previewSelector);
@@ -815,8 +836,8 @@ function handleClick(ev){
 }
 function setup(){
  navButton();
- window.addEventListener('scroll',hidePreview,{capture:true,passive:true});
- window.addEventListener('resize',hidePreview,{passive:true});
+ window.addEventListener('scroll',trackPreview,{capture:true,passive:true});
+ window.addEventListener('resize',trackPreview,{passive:true});
  document.addEventListener('keydown',ev=>{if(ev.key==='Escape')hidePreview();});
  // Captura o clique real, por mouse ou teclado, em botões reconstruídos.
  document.addEventListener('click',event=>{

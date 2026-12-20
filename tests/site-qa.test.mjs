@@ -448,8 +448,8 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  assert.ok(html.includes(currentCSS),'HTML deve usar a mesma versão dos estilos');
  assert.ok(loader.includes(currentScript),'Carregador não pode depender de uma versão antiga');
  assert.ok(loader.includes(currentCSS),'Estilos do carregador devem ser iguais aos do HTML');
- assert.ok(loader.includes('revisao-ferias.js?v=20261217-timeline-stable-v5'));
-  assert.ok(html.includes('id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261217-timeline-stable-v5" defer'));
+ assert.ok(loader.includes('revisao-ferias.js?v=20261220-preview-v6'));
+  assert.ok(html.includes('id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261220-preview-v6" defer'));
   assert.ok(html.includes('id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261217-timeline-stable-v5"'));
  assert.match(tour,/dataset\.pmTourPreparing='true'/);
  assert.match(tour,/dataset\.pmTourPreparing='false'/);

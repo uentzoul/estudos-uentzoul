@@ -5,7 +5,7 @@ if(window.__pmStickerPersonalLoaded)return;
 window.__pmStickerPersonalLoaded=true;
 const MAX_PACKS=20;
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-let installed=false,modal=null,busy=false;
+let installed=false,modal=null,busy=false,opener=null;
 // The messenger is scoped inside an IIFE; use its public auth bridge.
 const getClient=()=>window.uentzoulAIAuth?.client?.()||null;
 const currentUser=()=>{const user=window.uentzoulAIAuth?.user?.();return getClient()&&user?.id&&!user.is_anonymous?user.id:null};
@@ -32,9 +32,21 @@ async function messageFor(error){
 function close(){
  if(busy)return;
  modal?.remove();modal=null;
- document.removeEventListener('keydown',onKey);
+ document.removeEventListener('keydown',onKey,true);
+ if(opener?.isConnected)opener.focus({preventScroll:true});
+ opener=null;
 }
-function onKey(event){if(event.key==='Escape'&&!busy){event.preventDefault();close();}else if(event.key==='Enter'&&event.target?.id==='pmPackCode'){event.preventDefault();void importStickerly()}}
+function onKey(event){
+ if(!modal)return;
+ if(event.key==='Escape'){event.preventDefault();event.stopPropagation();close();return}
+ if(event.key==='Enter'&&event.target?.id==='pmPackCode'&&!event.isComposing){event.preventDefault();event.stopPropagation();void importStickerly();return}
+ if(event.key!=='Tab')return;
+ const controls=[...modal.querySelectorAll('button:not(:disabled),input:not(:disabled)')];
+ const first=controls[0],last=controls.at(-1);
+ if(!modal.contains(event.target)||event.target===(event.shiftKey?first:last)){
+  event.preventDefault();(event.shiftKey?last:first)?.focus();
+ }
+}
 function modalHTML(){
  return '<div id="pmStickerAddOverlay" class="pm-sticker-dialog-backdrop">'+
  '<section class="pm-sticker-dialog" role="dialog" aria-modal="true" aria-labelledby="pmStickerAddTitle">'+
@@ -42,7 +54,7 @@ function modalHTML(){
  '<button type="button" class="pm-pack-close" data-pm-pack-close aria-label="Fechar">×</button></header>'+
  '<div class="pm-pack-body">'+
  '<label for="pmPackCode">Código do Sticker.ly</label>'+
- '<input id="pmPackCode" type="text" placeholder="Ex.: A3ZA4F" maxlength="180" autocomplete="off" autocapitalize="characters" spellcheck="false">'+
+ '<input id="pmPackCode" type="text" placeholder="Código ou link do Sticker.ly" maxlength="180" autocomplete="off" autocapitalize="characters" spellcheck="false">'+
  '<p class="pm-pack-help">Copie o código do pacote no Sticker.ly. O site buscará as figurinhas e adicionará o pacote automaticamente à sua biblioteca.</p>'+
  '<label class="pm-pack-rights"><input type="checkbox" id="pmPackRights"> Tenho permissão para utilizar e compartilhar essas figurinhas.</label>'+
  '<button type="button" class="pm-pack-action" data-pm-pack-import>Adicionar pacote</button>'+
@@ -56,15 +68,17 @@ async function listOwn(){
  const target=modal.querySelector('[data-pm-pack-list]');
  const countElement=modal.querySelector('[data-pm-pack-count]');
  if(!target)return;
- const {data,error}=await getClient().from('uentzoul_sticker_packs')
+ let data,error;
+ try{({data,error}=await getClient().from('uentzoul_sticker_packs')
   .select('id,title,enabled,source_type,source_code,created_at').eq('owner_id',currentUser())
-  .eq('enabled',true).order('created_at',{ascending:false}).limit(MAX_PACKS);
+  .eq('enabled',true).order('created_at',{ascending:false}).limit(MAX_PACKS));}
+ catch{error=true}
  if(!modal||!target.isConnected)return;
  if(error){target.textContent='Não foi possível carregar seus pacotes.';return;}
  const items=data||[];
  const active=items.filter(p=>p.enabled&&UUID.test(p.id));
  if(countElement)countElement.textContent='('+active.length+'/'+MAX_PACKS+')';
- if(!active.length){target.innerHTML='<p>Tu ainda não adicionou nenhum pacote.</p>';return;}
+ if(!active.length){target.innerHTML='<p>Nenhum pacote adicionado ainda.</p>';return;}
  target.innerHTML=active.map(p=>
   '<div class="pm-pack-managed-item"><span>'+escaped(p.title)+'</span>'+
   '<button type="button" data-pm-pack-remove="'+escaped(p.id)+'" aria-label="Remover '+escaped(p.title)+' da minha biblioteca">Remover</button></div>').join('');
@@ -87,6 +101,7 @@ async function importStickerly(){
   status('Pacote '+result.title+' adicionado: '+result.count+' figurinhas.'+
     (result.partial?' Algumas imagens não estavam disponíveis.':''));
   modal.querySelector('#pmPackCode').value='';
+  modal.querySelector('#pmPackRights').checked=false;
   await listOwn();window.uentzoulStickerPacks?.refresh?.();
  }catch(error){status(await messageFor(error),true);}
  finally{lock(false);}
@@ -111,7 +126,7 @@ function open(){
  wrapper.innerHTML=modalHTML();modal=wrapper.firstElementChild;
  document.body.appendChild(modal);
  busy=false;
- document.addEventListener('keydown',onKey);
+ document.addEventListener('keydown',onKey,true);
  modal.querySelector('#pmPackCode')?.focus();
  void listOwn();
 }
@@ -119,7 +134,9 @@ function onClick(event){
  const target=event.target;
  if(!(target instanceof Element))return;
  if(target.closest('[data-pm-sticker-add]')){
-  event.preventDefault();event.stopImmediatePropagation();open();return;
+  event.preventDefault();event.stopImmediatePropagation();
+  if(!modal)opener=target.closest('[data-pm-sticker-add]');
+  open();return;
  }
  if(!modal||!modal.contains(target))return;
  if(target===modal||target.closest('[data-pm-pack-close]')){event.preventDefault();close();return;}

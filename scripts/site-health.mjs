@@ -92,7 +92,7 @@ for(const profile of profiles){
   row.checks.push('notebook-hidden');
   // A auditoria deve testar a gaveta real no celular, não pular as abas ocultas.
   // Nenhum destes cliques envia formulário ou altera dados de usuários.
-  const sections=['home','library','calendar','workspace','messages','settings','help'];
+  const sections=['home','books','calendar','workspace','messages','settings','help'];
   const mobileMenu=page.locator('#pmMobileMenuToggle');
   const mobile=await mobileMenu.count()>0&&await mobileMenu.isVisible();
   for(const section of sections){
