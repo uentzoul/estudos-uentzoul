@@ -341,7 +341,7 @@ test('Tutorial de férias cobre os dois semestres e não muda à força para o p
  assert.match(tour,/Escolha o cartão do 1º ou do 2º semestre/);
  assert.doesNotMatch(tour,/27\/11|segundo ainda está em preparação|temporaryVacationSemester/);
  assert.match(tour,/currentSemester\?\.\(\)===1\?3:8/);
- assert.match(loader,/spotlight-tour\.js\?v=20261219-campus-v1/);
+ assert.match(loader,/spotlight-tour\.js\?v=20261219-campus-v2/);
  assert.match(vacation,/const MONTHS=\{1:\[3,4,5,6\],2:\[8,9,10,11\]\}/);
 });
 
@@ -442,8 +442,8 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  const tour=read('spotlight-tour.js');
  const vacation=read('revisao-ferias.js');
  const loader=read('site-version.js');
- const currentScript='spotlight-tour.js?v=20261219-campus-v1';
- const currentCSS='spotlight-tour.css?v=20261219-campus-v1';
+ const currentScript='spotlight-tour.js?v=20261219-campus-v2';
+ const currentCSS='spotlight-tour.css?v=20261219-campus-v2';
  assert.ok(html.includes(currentScript),'HTML precisa carregar o tutorial corrigido');
  assert.ok(html.includes(currentCSS),'HTML deve usar a mesma versão dos estilos');
  assert.ok(loader.includes(currentScript),'Carregador não pode depender de uma versão antiga');
@@ -2893,4 +2893,17 @@ test('Tutorial mantém o 3º semestre como base e isola os exemplos de Metapsico
  assert.match(src,/selectSemester\(originSemester\)/);
  assert.match(src,/pm-spotlight-jump/);
  assert.match(html,/if\(!document.documentElement.classList.contains\('pm-tour-running'\)\)try\{localStorage.setItem\(SEMESTER_PREF,next\)/);
+});
+
+test('A moldura destaca os dois semestres e o mês aberto, sem selecionar um único evento',()=>{
+ const tour=read('spotlight-tour.js');
+ assert.match(tour,/'vacation-months','#vr-root \.vr-semester-grid'/);
+ assert.match(tour,/'vacation-materials','#vr-root \.vr-axis-segment\.is-expanded'/);
+ assert.doesNotMatch(tour,/firstEvent\.click|vr-semester-card:last-child|vr-axis-event\.is-selected/);
+ const rect=(top,height)=>({getBoundingClientRect:()=>({top,bottom:top+height,left:10,right:330,width:320,height})});
+ const fit=vm.runInNewContext(tour.slice(tour.indexOf('function groupRect('),tour.indexOf('function placeDesktopTarget('))+';targetVisualBounds',{
+   mobileShowcase:()=>({top:70,bottom:450}),tourScene:()=>'vacation-materials'
+ });
+ const node={...rect(100,730),closest:()=>true,querySelector:()=>rect(100,60),querySelectorAll:()=>[rect(160,125),rect(285,117),rect(402,100)]};
+ assert.equal(fit(node,true).bottom,402,'o limite termina na última linha completa');
 });

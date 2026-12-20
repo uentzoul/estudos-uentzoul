@@ -56,7 +56,7 @@ function expandGuide(mobile,logged,phone){
   add('messages',logged?'communication':'guest-message',logged?'.dm-list-head':'.dm-login-panel', 'Comunicação',logged?'Pesquise um colega para conversar em particular, crie um grupo ou abra o Chat Geral. Dentro da conversa, compartilhe materiais e atividades.':'Entre na conta para conversar com colegas, criar grupos de estudo, participar do Chat Geral e compartilhar materiais.',{fallback:'.dm-channel-tabs, .dm-list, .dm-login-panel, .dm-chat-head'});
  }
  add('vacation','vacation-months','#vr-root .vr-semester-grid','Revisão de Férias: escolha o semestre','Escolha o cartão do 1º ou do 2º semestre para rever o que estudou na linha do tempo, sem trocar o semestre do site.',{baseIndex:16,fallback:'#vr-root .vr-overview, #navVacationReview'});
- add('vacation','vacation-materials','#vr-root .vr-axis-event.is-selected','Explore a linha do tempo',mobile?'Veja agosto do 2º semestre. Deslize a linha do tempo para os lados e toque em um ponto para abrir o tema e seus materiais.':'Veja agosto do 2º semestre. Escolha um ponto colorido para abrir a explicação do tema e consultar os materiais disponíveis.',{baseIndex:17,fallback:'#vr-root .vr-axis-segment.is-expanded, #vr-root .vr-months, #vr-root .vr-month-detail'});
+ add('vacation','vacation-materials','#vr-root .vr-axis-segment.is-expanded','Explore a linha do tempo',phone?'Em agosto do 2º semestre, os assuntos aparecem por data e disciplina. Toque em um deles para abrir a explicação e os materiais.':'Veja agosto do 2º semestre. Escolha um ponto colorido para abrir a explicação do tema e consultar os materiais disponíveis.',{baseIndex:17,fallback:'#vr-root .vr-axis-scroll, #vr-root .vr-months'});
  add('home','extras-games','#navExtrasGames','Extras',phone?'Os jogos de Extras ficam disponíveis no computador ou tablet. Entre na conta nesses aparelhos para jogar.':'Entre na conta e abra Extras para jogar. No PSICO, comece a digitar sem clicar no tabuleiro. Para mudar de jogo, use as abas.',{drawer:mobile,fallback:'#siteSidebar'});
  add('settings','settings','.sh-section','Configurações','Gerencie seu perfil, a aparência, a privacidade e as conexões disponíveis, como e-mail acadêmico e Google Drive.',{fallback:'.sh-header, #main h1'});
  add('help','help','.sh-header','Ajuda e suporte','Procure uma dúvida em Ajuda. Se algo falhar, use Relatar erro no menu e descreva o que estava fazendo.',{fallback:'#main h1, #navHelp'});
@@ -182,7 +182,8 @@ function prep(step){
  selectSemester(step.semester);
  if(step.workspaceTarget)return prepareWorkspace(step);
  if(step.page==='vacation'){
-  // Mostra a revisão do semestre em uso, sem mudar o seletor do usuário.
+  // Comunicação e Meu Espaço têm painéis fixos próprios. Saia deles antes de abrir a revisão.
+  if(!q('#main.vr-active'))navigate('home');
   const overview=step.tourScene==='vacation-months';
   const alreadyOpen=!!q(overview?'#main.vr-active #vr-root .vr-semester-grid':'#main.vr-active #vr-root .vr-months');
   const ready=alreadyOpen?Promise.resolve():new Promise((resolve,reject)=>{
@@ -202,8 +203,6 @@ function prep(step){
     const firstMonth=window.PSICO_VACATION_REVIEW?.currentSemester?.()===1?3:8;
     const month=q('#vr-root [data-vr-month="'+firstMonth+'"]');
     if(month&&month.getAttribute('aria-expanded')!=='true')month.click();
-    const firstEvent=q('#vr-panel-'+firstMonth+' [data-vr-event]');
-    if(!tourMobile&&firstEvent&&firstEvent.getAttribute('aria-expanded')!=='true')firstEvent.click();
    }
   });
  }
@@ -219,15 +218,6 @@ function prep(step){
  }
 }
 function findNode(step){
- if(step.tourScene==='vacation-materials'){
-  const axis=targetNode('#vr-root .vr-axis-scroll');
-  const point=targetNode(step.find);
-  if(axis&&(tourMobile||!point||point.getBoundingClientRect().left<axis.getBoundingClientRect().left-2))return {node:axis,login:false};
- }
- if(step.tourScene==='vacation-months'&&!tourMobile&&innerWidth<1440){
-  const card=targetNode('#vr-root .vr-semester-grid .vr-semester-card:last-child');
-  if(card)return {node:card,login:false};
- }
  if(step.workspaceTarget){const node=workspaceCard(step);if(node)return {node,login:false};}
  let node=targetNode('#main '+step.find)||targetNode(step.find);
  if(tourMobile&&node){
@@ -293,7 +283,7 @@ function cutout(r,sideRect){
  if(sidebarSpot){sidebarSpot.hidden=!sideRect;if(sideRect)sidebarSpot.style.cssText='left:'+sideRect.left+'px;top:'+sideRect.top+'px;width:'+sideRect.width+'px;height:'+sideRect.height+'px;';}
 }
 function positionPopover(r){
- const w=innerWidth,h=innerHeight;
+ const w=document.documentElement.clientWidth,h=innerHeight;
  if(tourMobile){
   balloon.style.width='';balloon.style.left='';balloon.style.top='';balloon.style.bottom='';
   balloon.dataset.side='dock';return;
@@ -324,29 +314,80 @@ function mobileShowcase(){
  const bottom=Math.max(top+48,popup.top-14);
  return {top,bottom};
 }
-function clippedRect(node,zone){
+// Mede elementos completos, inclusive quando o espaço livre comporta só parte da lista.
+function groupRect(items){
+ const boxes=items.filter(Boolean).map(el=>el.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0);
+ if(!boxes.length)return null;
+ const left=Math.min(...boxes.map(r=>r.left)),right=Math.max(...boxes.map(r=>r.right));
+ const top=Math.min(...boxes.map(r=>r.top)),bottom=Math.max(...boxes.map(r=>r.bottom));
+ return {left,top,right,bottom,width:right-left,height:bottom-top};
+}
+function fitsBeside(r){
+ return Math.max(r.left,document.documentElement.clientWidth-r.right)>=balloon.offsetWidth+margin+28;
+}
+function freeHeight(mobile,r){
+ if(mobile){
+  const zone=mobileShowcase();
+  return zone.bottom-zone.top-20;
+ }
+ return innerHeight-2*(margin+12)-(r&&fitsBeside(r)?0:balloon.offsetHeight+20);
+}
+function fitReview(node,mobile){
+ if(!node.closest?.('#vr-root'))return;
+ const room=freeHeight(mobile,null);
+ if(tourScene()==='vacation-months'){
+  node.style.setProperty('--pm-room',Math.max(140,room)+'px');
+  return;
+ }
+ if(!node.matches('.vr-axis-segment.is-expanded')||node.closest('[data-phone="true"]'))return;
+ const points=node.querySelectorAll('[data-vr-event]');
+ const count=Math.max(2,Math.floor((node.clientWidth-14)/120));
+ points.forEach((el,i)=>el.toggleAttribute('data-pm-omit',i>=count));
+ node.removeAttribute('data-pm-compact');
+ if(node.offsetHeight>room||node.clientWidth<900)node.setAttribute('data-pm-compact','');
+}
+function targetVisualBounds(node,mobile){
  const r=node.getBoundingClientRect();
- const left=clamp(r.left-5,6,innerWidth-26);
- const right=clamp(r.right+5,left+16,innerWidth-6);
- const top=clamp(r.top-5,zone.top,zone.bottom-12);
- const bottom=clamp(r.bottom+5,top+12,zone.bottom);
- return {left,right,top,bottom,width:right-left,height:bottom-top};
+ const room=freeHeight(mobile,r);
+ if(r.height<=room)return r;
+ const scene=tourScene();
+ if(scene==='vacation-materials'&&node.closest?.('[data-phone="true"]')){
+  const items=[node.querySelector('.vr-axis-month')];
+  for(const row of node.querySelectorAll('[data-vr-event]')){
+   if(items.length>1&&groupRect([...items,row]).height>room)break;
+   items.push(row);
+  }
+  return groupRect(items)||r;
+ }
+ const groups={
+  library:['.academic-access-domain,.academic-access-actions','.academic-access-domain,.academic-microsoft','#academicAccessTitle'],
+  news:['.pt-news-header,.pt-lead','.pt-lead'],
+  today:['.home-day-head,.home-time-plot','.home-day-head'],
+  settings:['h2,button:first-of-type','h2'],
+  'guest-message':['h1,h2,p','button']
+ };
+ for(const selector of groups[scene]||[]){
+  const region=groupRect([...node.querySelectorAll(selector)]);
+  if(region&&region.height<=room)return region;
+ }
+ return r;
 }
-function calendarWeekRect(node){
- const grid=node.closest('.agenda-calendar-grid');
- if(!grid)return node.getBoundingClientRect();
- const cells=[...grid.children];
- const idx=cells.indexOf(node);
- if(idx<0)return node.getBoundingClientRect();
- const rowStart=Math.floor(idx/7)*7;
- const row=cells.slice(rowStart,rowStart+7);
- if(!row.length)return node.getBoundingClientRect();
- const first=row[0].getBoundingClientRect(),last=row[row.length-1].getBoundingClientRect();
- return {left:first.left,top:Math.min(...row.map(e=>e.getBoundingClientRect().top)),
-  right:last.right,bottom:Math.max(...row.map(e=>e.getBoundingClientRect().bottom)),
-  width:last.right-first.left,height:Math.max(...row.map(e=>e.getBoundingClientRect().bottom))-first.top};
+// Reserva espaço para a explicação acima ou abaixo de alvos largos.
+function placeDesktopTarget(node){
+ if(['semester','preferences','extras-games'].includes(tourScene()))return;
+ const r=targetVisualBounds(node,false),inset=margin+12;
+ const side=fitsBeside(r),panel=side?0:balloon.offsetHeight+20;
+ const minTop=inset,maxBottom=innerHeight-inset;
+ const hasRoom=side||r.top>=minTop+panel||r.bottom<=maxBottom-panel;
+ if(r.top>=minTop&&r.bottom<=maxBottom&&hasRoom)return;
+ const space=Math.max(0,maxBottom-minTop-panel-r.height);
+ const above=r.top>innerHeight/2&&window.scrollY+r.top>=minTop+panel;
+ const desired=minTop+(above?panel:0)+space/2;
+ const next=Math.max(0,window.scrollY+r.top-desired);
+ if(next>document.documentElement.scrollHeight-innerHeight+1)
+  document.documentElement.setAttribute('data-pm-reserve','');
+ window.scrollTo({top:next,behavior:'instant'});
 }
-function targetVisualBounds(node,mobile){return node.getBoundingClientRect()}
 function clipVisualBounds(r,zone){
  const left=clamp(r.left-5,6,innerWidth-26);
  const right=clamp(r.right+5,left+16,innerWidth-6);
@@ -368,10 +409,7 @@ function positionMobileTarget(node){
  if(mobilePositionAttempts>0)return;
  const zone=mobileShowcase(),r=targetVisualBounds(node,true),room=zone.bottom-zone.top;
  if(room<50)return;
- const old=originalIndex();
- const marginTop=old===1||old===6||old===7?6:12;
- let desired=zone.top+marginTop;
- if(old!==1&&old!==6&&old!==7&&r.height<room-24)desired=zone.top+(room-r.height)/2;
+ const desired=zone.top+Math.max(10,(room-r.height)/2);
  const delta=r.top-desired;
  if(Math.abs(delta)<4)return;
  const maxScroll=document.documentElement.scrollHeight-innerHeight;
@@ -404,17 +442,19 @@ function layout(scrollTarget=false){
  }
  if(originalIndex()===7&&node.matches('.agenda-classrow'))node.classList.add('pm-tour-day-lesson');
  const mobile=tourMobile;
+ if(scrollTarget&&runSteps[index].page==='vacation')fitReview(node,mobile);
  if(mobile){
   positionPopover(null);
-  if(scrollTarget&&!pendingScroll)positionMobileTarget(node);
- }else if(scrollTarget&&!pendingScroll){
-  const rect=node.getBoundingClientRect();
-  if(rect.top<12||rect.bottom>innerHeight-12){
-   pendingScroll=true;
-   try{node.scrollIntoView({block:'center',behavior:'auto'});}catch(_){}
-   requestAnimationFrame(()=>{pendingScroll=false;layout(false)});
+  if(scrollTarget&&tourScene()==='extras-games'){
+   const gap=node.getBoundingClientRect().bottom-balloon.getBoundingClientRect().top+30;
+   if(gap>0){
+    let list=node.parentElement;
+    while(list&&list!==document.body&&list.scrollHeight<=list.clientHeight)list=list.parentElement;
+    if(list&&list!==document.body)list.scrollTop+=gap;
+   }
   }
- }
+  if(scrollTarget&&!pendingScroll)positionMobileTarget(node);
+ }else if(scrollTarget)placeDesktopTarget(node);
  const zone=mobile?mobileShowcase():null;
  const visual=targetVisualBounds(node,mobile);
  const fixedMobile=['menu-button','menu-list','preferences','semester','extras-games'].includes(tourScene());
@@ -437,14 +477,16 @@ function layout(scrollTarget=false){
  }else if(mobile&&['menu-button','semester','preferences','extras-games'].includes(tourScene())){
   r=currentRect(node);
  }else if(mobile)r=clipVisualBounds(visual,zone);
- else r=originalIndex()===7?currentRect({getBoundingClientRect:()=>visual}):currentRect(node);
+ else r=currentRect({getBoundingClientRect:()=>visual});
  lastRect=r;
  const navNode=updateSidebarHighlight(runSteps[index]);
  if(originalIndex()===7&&node.matches('.agenda-classrow'))node.classList.add('pm-tour-day-lesson');
+ if(!mobile)positionPopover(r);
  const navRect=!mobile&&navNode?currentRect(navNode):null;
  const overlap=navRect&&navRect.left<r.right&&navRect.right>r.left&&navRect.top<r.bottom&&navRect.bottom>r.top;
- cutout(r,overlap?null:navRect);
- if(!mobile)positionPopover(r);
+ const popup=balloon.getBoundingClientRect();
+ const covered=navRect&&navRect.left<popup.right&&navRect.right>popup.left&&navRect.top<popup.bottom&&navRect.bottom>popup.top;
+ cutout(r,overlap||covered?null:navRect);
 }
 
 function renderCopy(step){
@@ -479,6 +521,7 @@ function show(n){
  // Interrompe uma animação anterior somente se a pessoa avançar antes do fim.
  if(tourMobile&&pendingScroll)window.scrollTo({top:window.scrollY,behavior:'instant'});
  cancelMobileScroll();
+ document.documentElement.removeAttribute('data-pm-reserve');
  index=clamp(n,0,runSteps.length-1);
  document.documentElement.dataset.pmTourStep=String(originalIndex()+1);
  document.documentElement.dataset.pmTourScene=tourScene();
@@ -553,6 +596,7 @@ function close(){
   navigate('home');
  }finally{
   window.dispatchEvent(new Event('psico:tour-end'));
+  document.documentElement.removeAttribute('data-pm-reserve');
   document.documentElement.classList.remove('pm-tour-running');
   delete document.documentElement.dataset.pmTourPreparing;
   for(const key of ['pmTourStep','pmTourScene','pmTourAuth'])delete document.documentElement.dataset[key];
@@ -618,14 +662,18 @@ function keys(event){
  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
  if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
 }
-function refresh(){
+let reframe=false;
+function refresh(event){
+ if(event?.type==='resize')reframe=true;
  if(frame)return;
  frame=requestAnimationFrame(()=>{
   frame=0;
   if(active&&((innerWidth<=760)!==tourMobile)){close();return}
   // A entrada precisa existir até mesmo quando o tour muda de página.
   insertEntry();
-  if(active)layout(false);
+  if(reframe)mobilePositionAttempts=0;
+  if(active)layout(reframe);
+  reframe=false;
  });
 }
 function init(){

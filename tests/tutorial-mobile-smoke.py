@@ -56,7 +56,22 @@ def run(browser, name, settings):
                 const a=p?.querySelector('.pm-spotlight-actions');
                 const b=p?.getBoundingClientRect();
                 const ab=a?.getBoundingClientRect();
+                const scene=document.documentElement.dataset.pmTourScene;
+                const ring=document.querySelector('.pm-spotlight-ring').getBoundingClientRect();
+                const framed=selector=>Array.from(document.querySelectorAll(selector),el=>el.getBoundingClientRect())
+                  .filter(r=>r.width>0 && r.height>0 && r.left>=ring.left-1 && r.right<=ring.right+1 && r.top>=ring.top-1 && r.bottom<=ring.bottom+1).length;
+                const reviewProblems=[];
+                if(scene==='vacation-months' && framed('#vr-root .vr-semester-card')!==2)
+                    reviewProblems.push('Os dois cartões precisam caber na moldura');
+                if(scene==='vacation-materials'){
+                    const s='#vr-root .vr-axis-segment.is-expanded ';
+                    if(!framed(s+'.vr-axis-month') || framed(s+'.vr-axis-event-label strong')<2)
+                        reviewProblems.push('A revisão deve mostrar o mês e ao menos dois assuntos inteiros');
+                }
+                if(scene?.startsWith('vacation') && b && b.top-ring.bottom<6)
+                    reviewProblems.push('Balão encostado na moldura da revisão');
                 return {
+                    reviewProblems,
                     title:document.querySelector('#pmSpotlightTitle')?.textContent,
                     scene:document.documentElement.dataset.pmTourScene,
                     semester:document.querySelector('.semester-option[aria-current="true"]')?.dataset.semester,
@@ -72,6 +87,7 @@ def run(browser, name, settings):
                     ringVisible:getComputedStyle(document.querySelector('.pm-spotlight-ring')).display!=='none'
                 };
             }""")
+            issues.extend(state["reviewProblems"])
             scene = state["scene"]
             if scene in seen or state["selected"] != step:
                 issues.append(f"Etapa {step+1}: menu fora de sincronia ou etapa repetida")
