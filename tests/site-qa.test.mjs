@@ -341,7 +341,7 @@ test('Tutorial de férias cobre os dois semestres e não muda à força para o p
  assert.match(tour,/Escolha o cartão do 1º ou do 2º semestre/);
  assert.doesNotMatch(tour,/27\/11|segundo ainda está em preparação|temporaryVacationSemester/);
  assert.match(tour,/currentSemester\?\.\(\)===1\?3:8/);
- assert.match(loader,/spotlight-tour\.js\?v=20261219-campus-v2/);
+ assert.match(loader,/spotlight-tour\.js\?v=20261219-campus-v3/);
  assert.match(vacation,/const MONTHS=\{1:\[3,4,5,6\],2:\[8,9,10,11\]\}/);
 });
 
@@ -442,8 +442,8 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  const tour=read('spotlight-tour.js');
  const vacation=read('revisao-ferias.js');
  const loader=read('site-version.js');
- const currentScript='spotlight-tour.js?v=20261219-campus-v2';
- const currentCSS='spotlight-tour.css?v=20261219-campus-v2';
+ const currentScript='spotlight-tour.js?v=20261219-campus-v3';
+ const currentCSS='spotlight-tour.css?v=20261219-campus-v3';
  assert.ok(html.includes(currentScript),'HTML precisa carregar o tutorial corrigido');
  assert.ok(html.includes(currentCSS),'HTML deve usar a mesma versão dos estilos');
  assert.ok(loader.includes(currentScript),'Carregador não pode depender de uma versão antiga');

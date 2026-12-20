@@ -310,7 +310,8 @@ function mobileShowcase(){
  const bar=available('#pmMobileTopbar');
  const headerBottom=bar?bar.getBoundingClientRect().bottom:0;
  const drawerOpen=document.body.classList.contains('pm-mobile-menu-open');
- const top=drawerOpen?12:clamp(headerBottom>0?headerBottom+8:12,12,Math.max(12,innerHeight*.38));
+ const header=bar?Math.max(bar.offsetHeight,headerBottom):0;
+ const top=drawerOpen?12:clamp(header>0?header+8:12,12,Math.max(12,innerHeight*.38));
  const bottom=Math.max(top+48,popup.top-14);
  return {top,bottom};
 }
@@ -339,7 +340,16 @@ function fitReview(node,mobile){
   node.style.setProperty('--pm-room',Math.max(140,room)+'px');
   return;
  }
- if(!node.matches('.vr-axis-segment.is-expanded')||node.closest('[data-phone="true"]'))return;
+ if(!node.matches('.vr-axis-segment.is-expanded'))return;
+ if(node.closest('[data-phone="true"]')){
+  if(mobile){
+   const stage=node.closest('.vr-axis-stage');
+   const zone=mobileShowcase();
+   const height=targetVisualBounds(node,true).height;
+   stage?.style.setProperty('--pm-stage-top',Math.floor(zone.top+Math.max(12,(zone.bottom-zone.top-height)/2))+'px');
+  }
+  return;
+ }
  const points=node.querySelectorAll('[data-vr-event]');
  const count=Math.max(2,Math.floor((node.clientWidth-14)/120));
  points.forEach((el,i)=>el.toggleAttribute('data-pm-omit',i>=count));
@@ -349,8 +359,8 @@ function fitReview(node,mobile){
 function targetVisualBounds(node,mobile){
  const r=node.getBoundingClientRect();
  const room=freeHeight(mobile,r);
- if(r.height<=room)return r;
  const scene=tourScene();
+ if(r.height<=room)return r;
  if(scene==='vacation-materials'&&node.closest?.('[data-phone="true"]')){
   const items=[node.querySelector('.vr-axis-month')];
   for(const row of node.querySelectorAll('[data-vr-event]')){
@@ -453,7 +463,8 @@ function layout(scrollTarget=false){
     if(list&&list!==document.body)list.scrollTop+=gap;
    }
   }
-  if(scrollTarget&&!pendingScroll)positionMobileTarget(node);
+  const fixedList=tourScene()==='vacation-materials'&&node.closest?.('#vr-root[data-phone="true"]');
+  if(scrollTarget&&!pendingScroll&&!fixedList)positionMobileTarget(node);
  }else if(scrollTarget)placeDesktopTarget(node);
  const zone=mobile?mobileShowcase():null;
  const visual=targetVisualBounds(node,mobile);

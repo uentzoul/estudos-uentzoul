@@ -66,7 +66,7 @@ def run(browser, name, settings):
                 if(scene==='vacation-materials'){
                     const s='#vr-root .vr-axis-segment.is-expanded ';
                     if(!framed(s+'.vr-axis-month') || framed(s+'.vr-axis-event-label strong')<2)
-                        reviewProblems.push('A revisão deve mostrar o mês e ao menos dois assuntos inteiros');
+                        reviewProblems.push('A revisão deve mostrar o mês e ao menos dois assuntos inteiros. Geometria '+JSON.stringify([ring, ...Array.from(document.querySelectorAll(s+'.vr-axis-month,'+s+'.vr-axis-event-label strong'),el=>el.getBoundingClientRect()).slice(0,3)]));
                 }
                 if(scene?.startsWith('vacation') && b && b.top-ring.bottom<6)
                     reviewProblems.push('Balão encostado na moldura da revisão');

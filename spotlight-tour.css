@@ -579,3 +579,15 @@ html.pm-tour-running[data-pm-tour-scene="vacation-materials"] #vr-root:not([data
 html.pm-tour-running #vr-root[data-phone="true"] .vr-axis-month{padding-block:12px!important}
 html.pm-tour-running #vr-root[data-phone="true"] .vr-axis-event{padding-block:5px!important}
 html.pm-tour-running #vr-root[data-phone="true"] .vr-axis-event-label strong{font-size:15px}
+
+/* A área do mês fica estável mesmo quando o navegador recolhe a barra superior. */
+@media(max-width:760px){
+ html.pm-tour-running[data-pm-tour-scene="vacation-materials"] #vr-root[data-phone="true"]{
+  & .vr-axis-heading, & .vr-axis-controls, & .vr-axis-segment:not(.is-expanded), & > :not(.vr-axis-view){display:none!important}
+  & .vr-axis-stage{position:fixed!important;inset:var(--pm-stage-top,82px) 14px auto;animation:none!important;transform:none!important;z-index:1}
+  & .vr-axis-event-label{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:5px 10px;padding:4px 10px}
+  & .vr-axis-event-label small{justify-self:start;white-space:normal}
+  & .vr-axis-event-label strong{grid-column:1/-1}
+  & .vr-axis-segment.is-expanded .vr-axis-month{display:grid!important;text-align:left;max-width:100%;padding-inline:4px!important}
+ }
+}

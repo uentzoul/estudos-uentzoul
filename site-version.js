@@ -72,7 +72,7 @@ function setup(){
   const style=document.createElement('link');
   style.id='pm-tutorial-styles';
   style.rel='stylesheet';
-  style.href='spotlight-tour.css?v=20261219-campus-v2';
+  style.href='spotlight-tour.css?v=20261219-campus-v3';
   document.head.appendChild(style);
  }
  if(!document.getElementById('pm-ai-sidebar-polish')){
@@ -108,7 +108,7 @@ function setup(){
  if(!document.getElementById('pm-tutorial-script')){
   const script=document.createElement('script');
   script.id='pm-tutorial-script';
-  script.src='spotlight-tour.js?v=20261219-campus-v2';
+  script.src='spotlight-tour.js?v=20261219-campus-v3';
   script.async=true;
   document.head.appendChild(script);
  }
@@ -295,7 +295,7 @@ setTimeout(check,15000);
   }
   return semesters.includes(value)?value:'2026/2';
  }
- const notebookUrl=()=>('./caderno.html?v=20261219-p13&semester='+
+ const notebookUrl=()=>('./caderno.html?v=20261219-p14&semester='+
    encodeURIComponent(selectedSemester()));
  function addStyles(){
   if(document.getElementById(STYLE_ID))return;
