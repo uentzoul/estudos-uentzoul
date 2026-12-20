@@ -22,7 +22,7 @@ function engraving(){
  return '<svg class="ar-engraving" viewBox="0 0 280 124" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M8 94h54m156 0h54M87 25a63 63 0 0 1 106 0" stroke-dasharray="1 4"/><path d="M140 5q1 16 12 17-11 1-12 17-1-16-12-17 11-1 12-17" fill="currentColor"/><g id="ar-leaves">'+pages+'<path d="M140 105Q90 83 20 101l18-55" stroke-width="2.6"/></g><use href="#ar-leaves" transform="translate(280 0) scale(-1 1)"/></svg>';
 }
 const key=a=>a.doi||Object.entries(a.ids)[0].join(':');
-let root,owner,ctrl,plan,query='',rows=[],next={},failed=[],saved=[],cache=null,showSaved=false,busy=false,previous=null;
+let root,owner,ctrl,plan,query='',rows=[],pager=null,page=null,saved=[],cache=null,showSaved=false,busy=false,previous=null;
 const $=s=>root.querySelector(s);
 const storageKey=()=>'psico-artigos-v1-'+owner;
 function bookmarks(){
@@ -38,7 +38,7 @@ function mount(main){
  const draft=root?.isConnected&&!owner&&id()?$('[name=q]').value:'';
  if(!api){main.innerHTML='<p>Busca indisponível. Recarregue a página.</p>';return}
  if(root&&owner===id()){if(!root.isConnected){main.replaceChildren(root);fit($('[name=q]'))}return}
- ctrl?.abort();busy=false;owner=id();saved=bookmarks();query='';plan=null;rows=[];showSaved=false;cache=null;previous=null;failed=[];next={};
+ ctrl?.abort();busy=false;owner=id();saved=bookmarks();query='';plan=null;rows=[];showSaved=false;cache=null;previous=null;page=null;pager=null;
  root=document.createElement('section');root.id='artigos';root.setAttribute('aria-labelledby','ar-title');
  root.innerHTML=`
   <header class="ar-bar"><button type="button" class="ar-home" data-page="books">${icon('back')} Biblioteca</button><button data-ar="sources">${icon('info')} Fontes</button><button data-ar="saved">${icon('save')} Salvos <b>${saved.length}</b></button></header>
@@ -102,11 +102,11 @@ function filtersChanged(event){
 function info(){
  modal('Como funciona a busca',`<p>Você pesquisa em três coleções. Os títulos e resumos vêm dos registros originais e podem estar em outro idioma.</p>
  <h3>SciELO</h3><p>Artigos com DOI 10.1590 registrados pela SciELO no Crossref e com endereço da coleção. A busca usa títulos em português e cobre parte da rede SciELO.</p>
- <h3>PubMed</h3><p>Registros com resumo e identificador do PubMed, consultados pelo Europe PMC. Alguns periódicos exigem assinatura.</p>
- <h3>DOAJ</h3><p>Artigos de revistas de acesso aberto do Directory of Open Access Journals. A consulta considera o título ou o resumo.</p>
+ <h3>PubMed</h3><p>Registros com identificador do PubMed, consultados pelo Europe PMC. Alguns periódicos exigem assinatura.</p>
+ <h3>DOAJ</h3><p>Artigos de revistas de acesso aberto do Directory of Open Access Journals. A consulta considera o título, o resumo e as palavras-chave.</p>
  <p>A busca combina termos em português e inglês. Em contas conectadas, cada nova interpretação usa uma consulta da cota diária. <a href="privacidade.html" target="_blank" rel="noopener noreferrer">Privacidade da busca</a></p>
  <p>Os descritores são enviados às bases selecionadas. Evite dados pessoais ou de pacientes. Confira o método, a data e as limitações de cada estudo antes de citá-lo.</p>
- <p>Cada lote prioriza artigos que mencionam mais termos da busca no título e no resumo. A ordenação por ano compara apenas os artigos carregados. A lista de salvos fica neste navegador.</p>`);
+ <p>Cada página prioriza artigos que mencionam mais termos da busca no título e no resumo. A ordenação por ano compara os artigos da página atual. A lista de salvos fica neste navegador.</p>`);
 }
 function modal(title,body){
  const d=$('dialog');
@@ -125,18 +125,42 @@ function saveButton(a){
  return '<button data-ar="bookmark" aria-pressed="'+active+'" aria-label="'+(active?'Remover dos salvos':'Salvar artigo')+'">'+icon('save')+'</button>';
 }
 const visible=()=>showSaved?saved:rows;
+function pagination(){
+ if(showSaved||!page||(!page.index&&!page.hasNext))return '';
+ const button=(direction,label,disabled)=>'<button data-ar="'+direction+'" '+(busy||disabled?'disabled':'')+'>'+label+'</button>';
+ return '<nav class="ar-pages" aria-label="Páginas de artigos">'+
+  button('prev',icon('back')+' Anterior',!page.index)+
+  '<span aria-current="page">Página '+(page.index+1)+'</span>'+
+  button('next','Próxima '+icon('arrow'),!page.hasNext)+'</nav>';
+}
+function counts(){
+ if(!page)return '';
+ const {totals}=page;
+ const values=['pubmed','doaj'].filter(k=>Number.isFinite(totals[k])).map(k=>
+  api.sources[k]+' <b>'+totals[k].toLocaleString('pt-BR')+'</b>');
+ if(totals.scielo!=null)values.push('SciELO · cobertura parcial');
+ if(!values.length)return '';
+ return '<details class="ar-counts"><summary>'+values.map(v=>'<span>'+v+'</span>').join(' ')+'</summary>'+
+  '<p>As bases contam os registros antes da remoção de duplicatas e dos filtros locais. Um artigo pode aparecer em mais de uma base.'+
+  (totals.doaj>api.doajLimit?' O DOAJ permite consultar os primeiros 1.000 registros por busca.':'')+
+  (totals.scielo!=null?' O Crossref também retorna itens de fora da SciELO, por isso omitimos esse total.':'')+'</p></details>';
+}
 function draw(){
 
  root.classList.toggle('ar-compact',!!plan||showSaved||busy);
  $('[data-ar=saved] b').textContent=saved.length;
  $('[data-ar=saved]').setAttribute('aria-pressed',String(showSaved));
  const state=$('.ar-state'),list=$('.ar-results');
- const more=names.some(k=>next[k]!=null),problems=failed.length?'<p>Sem resposta de '+failed.map(k=>api.sources[k]).join(', ')+'. <button data-ar="retry">Tentar novamente</button></p>':'';
+ const failed=page?.failed||[];
+ const problems=!busy&&failed.length?'<p>Sem resposta de '+failed.map(k=>api.sources[k]).join(', ')+'. <button data-ar="retry">Tentar novamente</button></p>':'';
  if(showSaved)state.innerHTML='<button data-ar="saved">'+icon('back')+' Voltar à busca</button><h2>Artigos salvos</h2><p>Disponíveis neste navegador.'+(!saved.length?' Use o marcador ao lado de um título para salvá-lo.':'')+'</p>';
  else if(plan||busy){
-  state.innerHTML='<div class="ar-heading"><h2>'+(busy&&!rows.length?'Pesquisando…':rows.length?rows.length+' '+(rows.length===1?'artigo encontrado':'artigos encontrados'):failed.length===plan?.selected.length?'Bases indisponíveis':'Nenhum resultado nesta seleção')+'</h2><button data-ar="clear">'+(busy?'Cancelar':icon('back')+' Voltar à busca')+'</button></div>'+
-  problems+
-  (busy?'<div class="ar-progress"></div><p>'+'Consultando as bases…'+'</p>':!rows.length&&failed.length!==plan?.selected.length?'<p>Tente menos termos ou amplie o período da busca.</p>':'');
+  const title=busy?'Pesquisando…':rows.length?rows.length+(rows.length===1?' artigo nesta página':' artigos nesta página'):
+   failed.length&&!page.hasNext?'Busca incompleta':page.hasNext?'Nenhum artigo novo neste lote':page.index?'Fim dos resultados':'Nenhum resultado nesta seleção';
+  state.innerHTML='<div class="ar-heading"><h2 tabindex="-1">'+title+'</h2><button data-ar="clear">'+(busy?'Cancelar':icon('back')+' Voltar à busca')+'</button></div>'+
+   counts()+problems+
+   (busy?'<div class="ar-progress"></div><p>Consultando as bases…</p>':!rows.length&&!failed.length&&!page.hasNext&&!page.index?'<p>Tente menos termos ou amplie o período da busca.</p>':'')+
+   pagination();
  }else state.innerHTML='';
  list.innerHTML=visible().map((a,i)=>{
   const url=Object.values(api.links(a))[0];
@@ -146,7 +170,7 @@ function draw(){
    <p>${esc(a.abstract?a.abstract.slice(0,450)+(a.abstract.length>450?'…':''):'Sem resumo neste registro. Consulte a publicação original.')}</p>
    <footer><button data-ar="preview">Ver detalhes ${icon('arrow')}</button><a target="_blank" rel="noopener noreferrer" href="${esc(url)}">Abrir na fonte ${icon('out')}</a></footer>
   </article>`;
- }).join('')+(!showSaved&&more?'<button class="ar-more" data-ar="more" '+(busy?'disabled':'')+'>'+(busy?'Carregando…':'Buscar mais artigos')+'</button>':'');
+ }).join('')+(rows.length?pagination():'');
 }
 function deadline(signal,ms,fn){
  const t=new AbortController(),stop=()=>t.abort(),timer=setTimeout(stop,ms);
@@ -163,8 +187,8 @@ async function run(mode='new'){
  const {signal}=ctrl;showSaved=false;busy=true;
  if(mode==='new'||mode==='filter'){
   const prior=mode==='filter'?plan:null;
-  query=q;rows=[];plan=null;failed=[];next={};
-  if(mode==='new')window.uentzoulNavigationSync?.();
+  query=q;rows=[];plan=null;page=null;pager=null;
+  if(mode==='new'){previous=null;window.uentzoulNavigationSync?.()}
   draw();
   let words=prior|| (cache?.query===q&&cache.ai===ai?cache.words:null);
   if(!words&&ai){
@@ -178,26 +202,28 @@ async function run(mode='new'){
   const f={year:Number(form.elements.year.value),open:form.elements.open.checked,newest:form.elements.newest.checked};
   const selected=form.elements.source.value?[form.elements.source.value]:names;
   plan={...words,f,selected};
+  pager=api.createPager(plan,async(k,p,f,cursor,parent)=>{
+   const result=await deadline(parent,20000,s=>api.search(k,p,f,cursor,s));
+   const status=$('.ar-progress + p');
+   if(!parent.aborted&&status&&!showSaved&&p.selected.length>1){
+    const ready=[...new Set([...(status.dataset.ready||'').split(', '),api.sources[k]].filter(Boolean))].join(', ');
+    status.dataset.ready=ready;status.textContent='Consultando as bases… '+ready+(ready.includes(',')?' já responderam.':' já respondeu.');
+   }
+   return result;
+  });
  }
- const chosen=mode==='retry'?failed.slice():mode==='more'?plan.selected.filter(k=>next[k]!=null):plan.selected;
- failed=failed.filter(k=>!chosen.includes(k));draw();
- let received=0;
- const results=await Promise.allSettled(chosen.map(async k=>{
-  const data=await deadline(signal,16000,s=>api.search(k,plan,plan.f,next[k],s));
-  received++;
-  const status=$('.ar-progress + p');
-  if(!signal.aborted&&!showSaved&&status&&chosen.length>1)status.textContent='Consultando as bases… '+received+' de '+chosen.length+' responderam.';
-  return data;
- }));
+ const moving=mode==='next'||mode==='prev';
+ const index=(page?.index||0)+(mode==='next'?1:mode==='prev'?-1:0);
+ draw();
+ if(moving)$('.ar-state').scrollIntoView({block:'start',behavior:'instant'});
+ const result=await pager.load(index,signal,mode==='retry');
  if(signal.aborted)return;
- const groups=[];
- results.forEach((r,i)=>{
-  const k=chosen[i];
-  if(r.status==='rejected'){failed.push(k);return}
-  groups.push(r.value.items);next[k]=r.value.next;
- });
- rows=api.merge(rows,[api.rankedBatch(groups,plan)]);if(plan.f.newest)rows.sort((a,b)=>b.year-a.year);
+ page=result;rows=page.articles;
  busy=false;draw();
+ if(moving&&!showSaved){
+  $('.ar-heading h2').focus({preventScroll:true});
+  $('.ar-state').scrollIntoView({block:'start',behavior:'instant'});
+ }
 }
 function onClick(e){
  const btn=e.target.closest('[data-ar]');if(!btn)return;
@@ -213,7 +239,7 @@ function onClick(e){
   if(history.state?.screen?.articleView==='results'&&history.state?.screen?.page==='artigos'&&history.length>1)history.back();
   else resetSearch();
  }
- if(action==='retry'||action==='more')run(action);
+ if(!busy&&['retry','prev','next'].includes(action))run(action);
  if(action==='preview')detail(a);
  if(action==='copy'){
   const url=$('dialog a').href;
@@ -240,8 +266,8 @@ function clearFilters(){
  filtersChanged();
 }
 function resetSearch(){
- if(plan&&!busy)previous={plan,query,rows,failed,next};
- ctrl?.abort();busy=false;plan=null;rows=[];next={};failed=[];query='';showSaved=false;
+ if(plan&&!busy)previous={plan,query,rows,page,pager};
+ ctrl?.abort();busy=false;plan=null;rows=[];page=null;pager=null;query='';showSaved=false;
  const input=$('[name=q]');input.value='';input.setCustomValidity('');
  clearFilters();expandFilters(false);draw();fit(input);
  if(root.isConnected)window.scrollTo({top:0,behavior:'instant'});
@@ -250,7 +276,7 @@ function restore(view){
  if(!root||owner!==id())return;
  if(view!=='results'){resetSearch();return}
  if(!plan&&previous){
-  ({plan,query,rows,failed,next}=previous);
+  ({plan,query,rows,page,pager}=previous);
   const f=$('form').elements;
   f.q.value=query;f.year.value=plan.f.year||'';f.source.value=plan.selected.length===1?plan.selected[0]:'';
   f.open.checked=plan.f.open;f.newest.checked=plan.f.newest;

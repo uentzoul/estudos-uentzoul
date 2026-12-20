@@ -76,8 +76,7 @@
 #artigos .ar-paper p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:12px 0 8px;font-size:15px;line-height:1.58;color:var(--ar-dim)}
 #artigos .ar-paper footer{justify-content:space-between;flex-wrap:wrap}
 #artigos .ar-paper footer svg{width:15px}
-#artigos .ar-more,#artigos .ar-links :is(a,button){background:var(--ar-soft);color:var(--ar-accent);padding:10px 15px}
-#artigos .ar-more{justify-self:center}
+#artigos .ar-links :is(a,button){background:var(--ar-soft);color:var(--ar-accent);padding:10px 15px}
 #artigos dialog{margin:auto;padding:0;position:fixed;inset:0;width:min(690px,94vw);max-height:86dvh;overflow:auto;color:var(--ar-text);background:var(--ar-bg);border-radius:20px;border:1px solid var(--ar-line);box-shadow:0 10px 55px #08113455;overscroll-behavior:contain}
 #artigos dialog[open]{animation:ar-in .24s ease-out}
 #artigos dialog::backdrop{background:#160e08bc;backdrop-filter:blur(4px)}
@@ -130,3 +129,21 @@
 #psbLibrary .psb-category-articles .psb-category-icon{transform:rotate(4deg)}
 html[data-pm-route="books"] .psb-return{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;color:#efc588;cursor:pointer;padding:6px 14px;font-size:15px}
 @media(max-width:370px){#artigos .ar-tools{flex-wrap:wrap}#artigos .ar-tools .ar-trust{font-size:10px}#artigos .ar-bar button{font-size:11px}}
+
+#artigos .ar-state{scroll-margin-top:96px}
+#artigos .ar-heading h2:focus{outline:none}
+#artigos .ar-counts{font-size:14px;color:var(--ar-dim);margin-top:5px}
+#artigos .ar-counts summary{cursor:pointer;line-height:1.9}
+#artigos .ar-counts span{display:inline-block;margin-right:18px}
+#artigos .ar-counts b{color:var(--ar-text);font-variant-numeric:tabular-nums}
+#artigos .ar-pages{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,40px);padding-top:14px;margin-top:12px;border-top:1px solid var(--ar-line);font-variant-numeric:tabular-nums}
+#artigos .ar-pages button{color:var(--ar-accent);background:var(--ar-soft);padding:9px 16px;min-height:44px}
+#artigos .ar-pages button:disabled{opacity:.45;cursor:default}
+#artigos .ar-pages button:not(:disabled):hover{box-shadow:inset 0 0 0 1px var(--ar-accent)}
+@media(max-width:540px){
+ #artigos .ar-counts{font-size:13px}
+ #artigos .ar-counts span{margin-right:10px}
+ #artigos .ar-pages{justify-content:space-between;font-size:13px;gap:4px}
+ #artigos .ar-pages button{font-size:13px;padding:8px;gap:3px}
+}
+@media(max-width:370px){#artigos .ar-pages svg{display:none}}

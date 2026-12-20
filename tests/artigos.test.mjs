@@ -87,3 +87,72 @@ test('A ordem de chegada não promove um texto tangencial acima dos conceitos ce
   assert.equal(items.length,3);
  }
 });
+test('Depressão pós-parto mantém a expressão, inclui sinônimos e não exige resumo',async()=>{
+ const a=init({hitCount:10360,nextCursorMark:'next',resultList:{result:[{source:'MED',title:'Postnatal depression',pmid:'43'}]}},u=>{
+  const query=u.searchParams.get('query');
+  assert.match(query,/TITLE_ABS:"postpartum depression" OR TITLE_ABS:"postnatal depression"/);
+  assert.match(query,/MESH:"Depression, Postpartum"/);
+  assert.doesNotMatch(query,/HAS_ABSTRACT|TITLE_ABS:"pos"/);
+ });
+ for(const q of ['depressão pós-parto','depressao pos parto','depressão após o parto','postnatal depression']){
+  const plan=a.local(q);
+  assert.deepEqual([...plan.en],['postpartum depression']);
+  const page=await a.search('pubmed',plan,{});
+  assert.equal(page.total,10360);assert.equal(page.items.length,1);assert.equal(page.next,'next');
+ }
+ await a.search('pubmed',{pt:['depressão','pós-parto'],en:['postpartum','depression']},{});
+});
+test('DOAJ usa o limite da base e SciELO envia o cursor de relevância sem alterar caracteres',async()=>{
+ const a=init({results:[],total:4500},u=>{
+  assert.match(decodeURIComponent(u.pathname),/postnatal depression/);
+  assert.match(decodeURIComponent(u.pathname),/bibjson.keywords/);
+ });
+ const plan=a.local('depressão pós-parto');
+ assert.equal((await a.search('doaj',plan,{},49)).next,50);
+ assert.equal((await a.search('doaj',plan,{},50)).next,null);
+ const b=init({message:{items:[],'next-cursor':'end'}},u=>{
+  assert.equal(u.searchParams.get('cursor'),'+A/B=');
+  assert.equal(u.searchParams.get('sort'),'relevance');assert.equal(u.searchParams.has('offset'),false);
+ });
+ assert.equal((await b.search('scielo',plan,{},'+A/B=')).next,null);
+});
+const article=n=>({title:'Artigo '+n,year:2025,doi:'10.1590/'+n,ids:{pubmed:String(n)}});
+test('Paginação independente por base, sem repetir DOI, com retorno mesmo após liberar resumos',async()=>{
+ const a=init(),signal=new AbortController().signal,calls=[];
+ const p=a.createPager({...a.local('sono'),selected:['pubmed','doaj'],f:{}},async(k,plan,f,cursor=1)=>{
+  calls.push([k,cursor]);
+  return k==='doaj'?{items:[{...article(1),title:'Outro idioma',ids:{doaj:'a'.repeat(32)}}],next:null,total:1}:
+   {items:[article(cursor),article(cursor+1)],next:cursor<7?cursor+1:null,total:8};
+ });
+ assert.equal(calls.length,0);
+ const first=await p.load(0,signal);
+ assert.equal(first.articles.length,2);assert.ok(first.articles[0].ids.doaj);
+ for(let i=1;i<=6;i++){
+  const page=await p.load(i,signal);
+  assert.deepEqual(Array.from(page.articles,r=>r.title),['Artigo '+(i+2)]);
+  assert.equal(page.hasNext,i<6);
+ }
+ assert.equal(calls.length,8);await p.load(5,signal);assert.equal(calls.length,8);
+ assert.equal((await p.load(0,signal)).articles.length,2);assert.equal(calls.length,10);
+});
+test('Uma falha parcial pode ser retomada sem refazer a consulta da base que já respondeu',async()=>{
+ const a=init(),signal=new AbortController().signal,calls=[];
+ const p=a.createPager({...a.local('memória'),selected:['scielo','pubmed'],f:{}},async k=>{
+  calls.push(k);
+  if(k==='scielo'&&calls.length===1)throw Error('unavailable');
+  return {items:[article(k==='scielo'?1:2)],next:null,total:1};
+ });
+ const page=await p.load(0,signal);assert.deepEqual([...page.failed],['scielo']);
+ const recovered=await p.load(0,signal,true);
+ assert.equal(recovered.articles.length,2);assert.equal(recovered.failed.length,0);
+ assert.deepEqual(calls,['scielo','pubmed','scielo']);
+});
+test('Lotes intermediários vazios ou duplicados não encerram a navegação',async()=>{
+ const a=init(),signal=new AbortController().signal;
+ const p=a.createPager({...a.local('ansiedade'),selected:['pubmed'],f:{}},async(k,plan,f,n=1)=>({
+  items:n===2?[]:[article(n===3?1:n)],next:n===4?null:n+1
+ }));
+ await p.load(0,signal);
+ const last=await p.load(1,signal);
+ assert.equal(last.articles[0].title,'Artigo 4');assert.equal(last.hasNext,false);
+});
