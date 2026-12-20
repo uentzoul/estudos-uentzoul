@@ -244,7 +244,7 @@ function cover(b,index){
    '<span class="psb-spine" aria-hidden="true"></span>'+
    '<span class="psb-cover-face"><span class="psb-cover-design"><span class="psb-cover-mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9 5H32C47 5 56 14 56 28C56 42 46 49 32 49H20V59H9Z M21 39C21 31 21 24 25 20C30 15 38 16 44 12V34C35 33 26 35 21 39Z M21 43C27 37 35 35 44 37V40C35 39 27 40 21 43Z"/></svg></span>'+
    '<span class="psb-cover-type">'+esc(title)+'</span><span class="psb-cover-author">'+esc(b.author)+'</span><span class="psb-cover-lines" aria-hidden="true"></span></span>'+
-   (image?'<img class="psb-original-cover" style="--psb-cover-zoom:'+Number(b.coverZoom||1)+'" src="'+esc(image)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">':'')+'</span>'+
+   (image?'<img class="psb-original-cover" style="--psb-cover-zoom:'+Number(b.coverZoom||1)+'" src="'+esc(image)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-psico-fallback="collapse">':'')+'</span>'+
    '<span class="psb-cover-loading" aria-hidden="true"><span class="psb-spinner"></span></span>'+
    '</span>';
 }

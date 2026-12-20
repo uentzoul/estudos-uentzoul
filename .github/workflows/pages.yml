@@ -25,6 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
           ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
       - uses: actions/setup-node@v4
         with:
@@ -116,9 +117,13 @@ jobs:
           Path('site-version.txt').write_text(build + '\n', encoding='utf-8')
           print('Publicando versão', build)
           PY
+      - name: Proteger a publicação e conferir o pacote
+        run: |
+          node --test tests/pages-security.test.mjs
+          node scripts/pages-security.mjs "$RUNNER_TEMP/psicoteca-public"
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: ${{ runner.temp }}/psicoteca-public
       - name: Aguardar indexação do pacote publicado
         run: sleep 12
       - id: deployment
@@ -145,6 +150,8 @@ jobs:
                   loader, _ = get('site-version.js')
                   if version.strip() != build or ('<meta name="app-build" content="' + build + '">') not in html:
                       raise RuntimeError('Versão publicada ainda não corresponde ao commit')
+                  if 'http-equiv="Content-Security-Policy"' not in html.split('<script', 1)[0] or "script-src-attr 'none'" not in html:
+                      raise RuntimeError('Proteção de scripts ainda não confirmada')
                   if 'site-version.js?v=' + build not in html or 'caderno.html?v=' + build not in loader:
                       raise RuntimeError('Cache do carregador e do Caderno não corresponde ao commit')
                   for asset in ('revisao-ferias.js', 'revisao-ferias.css', 'spotlight-tour.js'):

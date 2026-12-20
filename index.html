@@ -2,7 +2,16 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
 <style id="psico-first-paint-color">html:not(.app-ready){background:#151729}html[data-theme="light"]:not(.app-ready){background:#f7f7fa}</style>
-<script>document.documentElement.classList.add("js-enabled");window.PSICO_HOME_AUTH_PENDING=true;document.documentElement.dataset.pmNavReady="false";document.documentElement.dataset.pmRoute="home";window.addEventListener("DOMContentLoaded",()=>{if(document.documentElement.dataset.pmNavReady!=="true")document.documentElement.dataset.pmNavReady="true"},{once:true});try{document.documentElement.dataset.pmLeftCollapsed=String(localStorage.getItem("psicoteca-left-collapsed-v1")==="1")}catch(e){document.documentElement.dataset.pmLeftCollapsed="false"}window.addEventListener("load",()=>{if(!document.documentElement.classList.contains("app-ready"))document.documentElement.classList.remove("js-enabled")},{once:true});try{document.documentElement.dataset.theme=localStorage.getItem("uentzoul_theme_v1")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<script>document.addEventListener("error",function(e){
+ const img=e.target;
+ if(!(img instanceof HTMLImageElement))return;
+ switch(img.dataset.psicoFallback){
+  case "remove":img.remove();break;
+  case "hide":img.hidden=true;break;
+  case "collapse":img.style.display="none";break;
+ }
+},true);
+document.documentElement.classList.add("js-enabled");window.PSICO_HOME_AUTH_PENDING=true;document.documentElement.dataset.pmNavReady="false";document.documentElement.dataset.pmRoute="home";window.addEventListener("DOMContentLoaded",()=>{if(document.documentElement.dataset.pmNavReady!=="true")document.documentElement.dataset.pmNavReady="true"},{once:true});try{document.documentElement.dataset.pmLeftCollapsed=String(localStorage.getItem("psicoteca-left-collapsed-v1")==="1")}catch(e){document.documentElement.dataset.pmLeftCollapsed="false"}window.addEventListener("load",()=>{if(!document.documentElement.classList.contains("app-ready"))document.documentElement.classList.remove("js-enabled")},{once:true});try{document.documentElement.dataset.theme=localStorage.getItem("uentzoul_theme_v1")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script>try{const m=location.hash.match(/^#psico-share=([0-9a-f-]{36})$/i);if(m){sessionStorage.setItem('psico_pending_shared_link',m[1]);history.replaceState(null,'',location.pathname+location.search);}}catch(_){}</script>
 <script src="chat-e2ee.js?v=20261203-storage-4"></script>
 <meta charset="utf-8">
@@ -4133,7 +4142,7 @@ function renderHomeToday(){
  const readingRows=readings.map(r=>{
   const item=r.key?HOME_READING_CHAPTERS[r.key]:null;
   const book=r.book||item?.book,cover=book?window.PSICO_BOOK_LIBRARY?.previewCover?.(book):'';
-  const mini=cover|| (r.cover?'<span class="psb-cover-frame" style="--b0:#65146f;--b1:#aa238a;--b2:#dbb6d9"><span class="psb-spine"></span><span class="psb-cover-face"><span class="psb-cover-design"><span class="psb-cover-type">'+esc(r.title)+'</span></span><img class="psb-original-cover" src="'+esc(r.cover)+'" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true"></span></span>':'');
+  const mini=cover|| (r.cover?'<span class="psb-cover-frame" style="--b0:#65146f;--b1:#aa238a;--b2:#dbb6d9"><span class="psb-spine"></span><span class="psb-cover-face"><span class="psb-cover-design"><span class="psb-cover-type">'+esc(r.title)+'</span></span><img class="psb-original-cover" src="'+esc(r.cover)+'" alt="" decoding="async" referrerpolicy="no-referrer" data-psico-fallback="hide"></span></span>':'');
   return '<button type="button" class="home-reading-row'+(mini?' home-reading-book-row':'')+'" '+(r.subject?'data-action="subject:'+esc(r.subject)+'"':r.key?'data-action="home-reading:'+esc(r.key)+'"':'data-action="agenda-tab:conteudos"'+(!agendaAvailable()?' disabled':''))+'>'+
   (mini?'<span class="home-reading-mini psb-book" aria-hidden="true">'+mini+'</span>':'')+
   '<span class="home-reading-copy"><strong>'+esc(r.title)+'</strong>'+(r.author?'<span class="home-reading-author">'+esc(r.author)+'</span>':'')+'<span class="home-reading-chapter">'+esc(r.readingLabel||r.chapter)+'</span>'+(r.description?'<span class="home-reading-description">'+esc(r.description)+'</span>':'')+'</span>'+
