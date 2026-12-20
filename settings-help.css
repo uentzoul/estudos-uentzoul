@@ -94,3 +94,32 @@ html .dashboard-hero.slogan-hero:has(.ps-home-account-slot) .hero-copy{flex:1 1 
 
 .ps-integration-actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end}.ps-integration-actions a{font-size:11px;color:var(--muted);text-decoration:underline}.ps-integration-actions .sh-action{margin:0}
 @media(max-width:580px){.ps-integration-actions{align-items:flex-start}}
+
+/* Atalhos do editor de perfil para as conexões da mesma conta. */
+#onlineProfileForm .pe-connections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#onlineProfileForm .pe-connections button{
+ display:flex;align-items:center;gap:11px;min-width:0;padding:11px 13px;
+ border:1px solid var(--line);border-radius:13px;background:var(--soft);color:var(--ink);
+ font:inherit;text-align:left;cursor:pointer;transition:border-color .18s,background .18s;
+}
+#onlineProfileForm .pe-connections button:is(:hover,:focus-visible){border-color:var(--blue);background:var(--paper)}
+#onlineProfileForm .pe-connections button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pe-connections svg{flex:none;width:22px;height:22px}
+.pe-connections svg:last-child{margin-left:auto;width:15px;height:15px;color:var(--muted)}
+.pe-connections span{display:grid;gap:2px;line-height:1.35}
+.pe-connections strong{font-size:14px;font-weight:700}
+.pe-connections small{font-size:12px;color:var(--muted);font-weight:500}
+@media(min-width:761px){.sh-section:has([data-account-provider]){scroll-margin-top:32px}}
+.sh-row[data-account-provider]{padding-inline:10px}
+.sh-row[data-account-provider]:focus-within{
+ outline:2px solid var(--blue);outline-offset:4px;border-radius:10px;
+ background:var(--soft);box-shadow:0 0 0 4px var(--soft);
+}
+@media(max-width:480px){
+ #onlineProfileForm .pe-connections{gap:8px}
+ #onlineProfileForm .pe-connections button{padding:10px 8px;gap:7px}
+ .pe-connections svg{width:18px;height:18px}
+ .pe-connections svg:last-child{width:12px;height:12px}
+ .pe-connections small{font-size:11px}
+}
+@media(max-width:365px){.pe-connections svg:last-child{display:none}}

@@ -12,7 +12,7 @@ const icons={
 const icon=k=>'<svg class="sh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+icons[k]+'</svg>';
 const heading=(title,desc)=>'<header class="sh-header"><span class="sh-kicker">PSICOTECA</span><h1>'+title+'</h1><p>'+desc+'</p></header>';
 const section=(key,title,content)=>'<section class="sh-section"><h2>'+icon(key)+title+'</h2><div class="sh-section-body">'+content+'</div></section>';
-const row=(title,desc,control='')=>'<div class="sh-row"><div class="sh-row-copy"><strong>'+title+'</strong><p>'+desc+'</p></div>'+control+'</div>';
+const row=(title,desc,control='',provider='')=>'<div class="sh-row"'+(provider?' data-account-provider="'+provider+'" tabindex="-1" role="group" aria-label="'+esc(title)+'"':'')+'><div class="sh-row-copy"><strong>'+title+'</strong><p>'+desc+'</p></div>'+control+'</div>';
 const button=(attr,label,extra='')=>'<button type="button" class="sh-action '+extra+'" '+attr+'>'+label+arrow+'</button>';
 const adminMarkup=()=>section('admin','Administração',row('Admin Config','Gerenciar materiais, relatos e recursos administrativos da plataforma.',button('data-page="admin"','Abrir painel')));
 function syncAdmin(authorized){
@@ -512,16 +512,39 @@ function syncHomeAccount(){
 function oauthMarkup(){
  return '<div class="ps-social-auth"><div class="ps-social-divider"><span>Ou continue com</span></div>'+Object.entries(providers).map(([key,p])=>'<button type="button" class="ps-provider" data-account-action="oauth-'+key+'" '+(oauthFlags[key]?'':'disabled aria-describedby="ps-oauth-note"')+'>'+p.mark+'<span>Continuar com '+p.label+'</span></button>').join('')+(!oauthFlags.google||!oauthFlags.azure?'<p id="ps-oauth-note" class="ps-oauth-note">A disponibilidade depende da configuração dos provedores. O login atual continua disponível.</p>':'')+'</div>';
 }
+function providerLinked(key){
+ const user=window.uentzoulAIAuth?.user?.();
+ return !!user&&((connectionOwner===user.id&&identityProviders.includes(key))||user.identities?.some(i=>i.provider===key));
+}
+function connectionShortcuts(){
+ if(!window.uentzoulAIAuth?.user?.())return '';
+ const links=['google','azure'].map(key=>{
+  const label=key==='google'?'Google':'Outlook';
+  const linked=providerLinked(key)||(key==='azure'&&window.PSICO_ACADEMIC_ACCESS?.verified?.());
+  return '<button type="button" data-account-action="connection-'+key+'" aria-label="'+(linked?'Ver conexão com ':'Vincular conta com ')+label+'">'+
+   providers[key].mark+'<span><strong>'+label+'</strong><small>'+(linked?'Ver conexão':'Vincular conta')+'</small></span>'+arrow+'</button>';
+ }).join('');
+ return '<div class="pe-connections" role="group" aria-label="Conexões de conta">'+links+'</div>';
+}
+function focusConnection(key){
+ if(!['google','azure'].includes(key))return;
+ const target=document.querySelector('#main [data-account-provider="'+key+'"]');
+ if(!target)return;
+ target.focus({preventScroll:true});
+ const section=target.closest('.sh-section');
+ const block=section&&section.offsetHeight+100<=window.innerHeight?section:target;
+ block.scrollIntoView({block:block===section?'start':'center',behavior:'instant'});
+}
 function connections(logged){
  const status=text=>'<span class="ps-connection-status">'+esc(text)+'</span>';
  const revoke={drive:'https://myaccount.google.com/connections',spotify:'https://www.spotify.com/account/apps/'};
  const connectionRows=Object.entries(providers).map(([key,p])=>{
-  const linked=logged&&(identityProviders.includes(key)||window.uentzoulAIAuth?.user?.()?.identities?.some(i=>i.provider===key));
+  const linked=logged&&providerLinked(key);
   if(key==='azure'){
    const verified=logged&&window.PSICO_ACADEMIC_ACCESS?.verified?.();
-   return row('Conta acadêmica PUCRS (Microsoft / Outlook)','Vincule seu e-mail @edu.pucrs.br uma única vez à sua conta da PsicoTeca para liberar livros e materiais enquanto ela permanecer vinculada. Não é necessário trocar seu login pelo Outlook. As outras ferramentas não exigem esta conexão.',verified?status('Acesso acadêmico verificado'):linked?status('Conta vinculada · acesso acadêmico não confirmado'):logged&&oauthFlags[key]?button('data-account-action="link-'+key+'"','Vincular conta acadêmica'):status(logged?'Configuração necessária':'Entre para vincular'));
+   return row('Conta acadêmica PUCRS (Microsoft / Outlook)','Vincule seu e-mail @edu.pucrs.br uma única vez à sua conta da PsicoTeca para liberar livros e materiais enquanto ela permanecer vinculada. Não é necessário trocar seu login pelo Outlook. As outras ferramentas não exigem esta conexão.',verified?status('Acesso acadêmico verificado'):linked?status('Conta vinculada · acesso acadêmico não confirmado'):logged&&oauthFlags[key]?button('data-account-action="link-'+key+'"','Vincular conta acadêmica'):status(logged?'Configuração necessária':'Entre para vincular'),key);
   }
-  return row(p.label,'Método de acesso à mesma conta; não concede acesso a arquivos.',linked?status('Vinculado'):logged&&oauthFlags[key]?button('data-account-action="link-'+key+'"','Vincular conta'):status(logged?'Configuração necessária':'Entre para vincular'));
+  return row(p.label,'Método de acesso à mesma conta; não concede acesso a arquivos.',linked?status('Vinculado'):logged&&oauthFlags[key]?button('data-account-action="link-'+key+'"','Vincular conta'):status(logged?'Configuração necessária':'Entre para vincular'),key);
  }).join('');
  const integrations=Object.entries(externalLabels).map(([key,label])=>{
   const linked=logged&&externalConnections.find(c=>c.provider===key);
@@ -537,5 +560,5 @@ function oauthOptions(provider,redirectTo){
 }
 window.addEventListener?.('uentzoul:auth',syncHomeAccount);
 
-window.PSICO_SETTINGS_HELP={settings,help,syncAdmin,homeAccount,syncHomeAccount,oauthMarkup,oauthOptions,oauthFlags,loadAuthFlags,refreshConnections,finishIntegration,startIntegration:provider=>runIntegration('start',provider)};
+window.PSICO_SETTINGS_HELP={settings,help,syncAdmin,homeAccount,syncHomeAccount,connectionShortcuts,focusConnection,oauthMarkup,oauthOptions,oauthFlags,loadAuthFlags,refreshConnections,finishIntegration,startIntegration:provider=>runIntegration('start',provider)};
 })();

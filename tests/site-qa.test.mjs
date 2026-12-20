@@ -1670,6 +1670,41 @@ test('Configurações e Ajuda são acessíveis em todos os semestres; painel adm
  assert.match(html,/window\.PSICO_SETTINGS_HELP\?\.syncAdmin/);
 });
 
+test('Perfil direciona Google e Outlook à conexão escolhida, sem iniciar autorização',()=>{
+ const user={id:'estudante',identities:[]};
+ let selector='',focused=false,scrolled=false;
+ const section={offsetHeight:320,scrollIntoView(){scrolled=true}};
+ const target={focus(){focused=true},closest:()=>section};
+ const window={innerHeight:700,uentzoulAIAuth:{user:()=>user}};
+ const document={addEventListener(){},querySelector:s=>{selector=s;return target}};
+ vm.runInNewContext(read('settings-help.js'),{window,document,Intl,Date});
+ const ui=window.PSICO_SETTINGS_HELP;
+ assert.match(ui.homeAccount(),/data-account-action="open"/);
+ assert.match(html,/class="profile-action" data-account-action="open".{0,25}Meu perfil \/ Configurações/);
+ assert.match(html,/id="onlineProfileForm"[\s\S]*?PSICO_SETTINGS_HELP\?\.connectionShortcuts/);
+ assert.match(html,/closeModal\(\);\s*bridge\.openConnection/);
+ assert.match(html,/openConnection:key=>\{\s*go\('settings'\)/);
+ const links=ui.connectionShortcuts();
+ assert.match(links,/Vincular conta com Google/);assert.match(links,/Vincular conta com Outlook/);
+ assert.doesNotMatch(links,/data-account-action="(?:link|oauth)-|data-ps-integration|type="submit"/);
+ ui.oauthFlags.azure=true;
+ const settings=ui.settings({name:'Estudante'},false,'light');
+ for(const key of ['google','azure']){
+  assert.ok(links.includes('data-account-action="connection-'+key+'"'));
+  assert.ok(settings.includes('data-account-provider="'+key+'"'));
+  assert.ok(settings.includes('data-account-action="link-'+key+'"'));
+  focused=scrolled=false;
+  ui.focusConnection(key);
+  assert.equal(selector,'#main [data-account-provider="'+key+'"]');
+  assert.ok(focused&&scrolled);
+ }
+ user.identities.push({provider:'google'});
+ assert.match(ui.connectionShortcuts(),/Ver conexão com Google/);
+ assert.doesNotMatch(ui.settings({name:'Estudante'},false,'light'),/data-account-action="link-google"/);
+ window.uentzoulAIAuth.user=()=>null;
+ assert.equal(ui.connectionShortcuts(),'');
+});
+
 test('Revisão de Férias permite consultar ambos os períodos sem mudar o semestre acadêmico',async()=>{
  let root=null,active='2027/1',contest=false;
  const requests=[],routes=[];
