@@ -31,7 +31,7 @@ html[data-theme="dark"] .dm-shell .dm-global-avatar {
 
 @media(max-width:760px){
   /* Ocupa somente a altura útil, inclusive com o teclado do celular aberto. */
-  .app:has(> .main > .dm-shell) {
+  .app:has(> .main:not(.vr-active) > .dm-shell) {
     display:flex!important;
     flex-direction:column!important;
     width:100%;
@@ -40,13 +40,13 @@ html[data-theme="dark"] .dm-shell .dm-global-avatar {
     max-height:var(--pm-chat-viewport-height,100dvh)!important;
     overflow:hidden!important;
   }
-  .app:has(> .main > .dm-shell) > .pm-mobile-topbar{
+  .app:has(> .main:not(.vr-active) > .dm-shell) > .pm-mobile-topbar{
     position:relative!important;
     top:auto!important;
     flex:0 0 auto;
     width:100%;
   }
-  .app:has(> .main > .dm-shell) > .main{
+  .app:has(> .main:not(.vr-active) > .dm-shell) > .main{
     box-sizing:border-box;
     display:flex!important;
     flex-direction:column!important;

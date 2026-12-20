@@ -109,6 +109,7 @@ function rootElement(){
 function setActive(active){
  const container=main();if(!container)return;
  container.classList.toggle('vr-active',active);
+ window.pmSyncParticipantsRoute?.();
  document.querySelector('#navVacationReview')?.classList.toggle('active',active);
  if(active){
   nav()?.querySelectorAll('[data-page].active').forEach(b=>b.classList.remove('active'));

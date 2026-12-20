@@ -64,7 +64,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 const root=document.documentElement,motion=window.PsicoMotion;
 if(root.dataset.psQuality==='performance'||!motion?.enabled()||document.hidden||!window.requestAnimationFrame||root.dataset.psOpening==='done')return;
 const cover=document.getElementById('psicoOpening');
-const speed=cover?1.2:1;
+const speed=cover?1.38:1;
 const ns='http://www.w3.org/2000/svg';
 const phases={shell:[70,490],nav:[210,720],subjects:[340,850],daily:[580,1120],heading:[640,1110],cards:[825,1440],footer:[1040,1510],other:[320,950]};
 const total=1620;
@@ -151,7 +151,7 @@ let layoutChanged=true,resize,mutations;
 const observed=new WeakSet();
 function invalidate(){layoutChanged=true}
 const rootObserver=new MutationObserver(records=>{
- if(!motion.enabled()||(!started&&cover&&!cover.isConnected)){finish();return}
+ if(!motion.enabled()||(!started&&!scheduled&&cover&&!cover.isConnected)){finish();return}
  if(records.some(r=>r.attributeName!=='data-ps-opening'))invalidate();
  requestStart();
 });
@@ -159,8 +159,9 @@ rootObserver.observe(root,{attributes:true,attributeFilter:['class','data-ps-mot
 function requestStart(){
  if(started||finished||scheduled||root.dataset.psOpening==='cover'||!root.classList.contains('app-ready')||root.dataset.pmNavReady!=='true')return;
  scheduled=true;
- // The deferred navigation script inserts the toggle and restores the rail.
- // Let its queued measurements and one paint finish before tracing the layout.
+ // A marca já pode ir para o cabeçalho. Só os contornos precisam aguardar
+ // as medidas finais do menu e a primeira pintura do painel.
+ try{cover?.dismiss()}catch(_){finish();return}
  frame=requestAnimationFrame(()=>{frame=requestAnimationFrame(()=>{scheduled=false;start()})});
 }
 function navigationFallback(){
@@ -204,7 +205,6 @@ function start(){
     mutations.observe(node,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','data-course-semester','data-home-archive']});
    }
   }
-  cover?.dismiss();
   fadeIn();
   zero=performance.now();watchdog=setTimeout(finish,total+350);
   frame=requestAnimationFrame(tick);

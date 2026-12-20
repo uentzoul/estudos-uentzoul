@@ -448,8 +448,8 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  assert.ok(html.includes(currentCSS),'HTML deve usar a mesma versão dos estilos');
  assert.ok(loader.includes(currentScript),'Carregador não pode depender de uma versão antiga');
  assert.ok(loader.includes(currentCSS),'Estilos do carregador devem ser iguais aos do HTML');
- assert.ok(loader.includes('revisao-ferias.js?v=20261220-preview-v6'));
-  assert.ok(html.includes('id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261220-preview-v6" defer'));
+ assert.ok(loader.includes('revisao-ferias.js?v=20261220-painel-v7'));
+  assert.ok(html.includes('id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261220-painel-v7" defer'));
   assert.ok(html.includes('id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261217-timeline-stable-v5"'));
  assert.match(tour,/dataset\.pmTourPreparing='true'/);
  assert.match(tour,/dataset\.pmTourPreparing='false'/);
@@ -2600,7 +2600,7 @@ test('Fundo geométrico padrão é compartilhado pelas rotas sem alterar superf�
 test('Primeira pintura desenha os contornos reais e usa uma linha do tempo sem reiniciar os cartões',()=>{
  const source=read('psicoteca-motion.js');
  assert.doesNotThrow(()=>new vm.Script(source));
- assert.match(html,/psicoteca-motion\.js\?v=20261220-abertura1/);
+ assert.match(html,/psicoteca-motion\.js\?v=20261220-abertura2/);
  assert.match(source,/root\.dataset\.psIntro='active'/);
  assert.match(source,/if\(started\|\|finished\)return/);
  assert.match(source,/root\.classList\.contains\('app-ready'\)/);
@@ -2977,9 +2977,17 @@ test('Abertura aguarda a navegação e passa do nome ao desenho uma vez por docu
  assert.match(block,/guard=setTimeout\(close,/);
  assert.match(block,/cover\.remove\(\)/);
  assert.match(block,/\.slogan-lockup/);
+ const hold=Number(block.match(/psOpening='ready'\},(\d+)\)/)?.[1]);
+ const landing=Number(block.match(/name\.animate\(.*?duration:(\d+)/)?.[1]);
+ assert.ok(hold>0&&hold+landing<=1000,'a marca cede lugar ao painel em até um segundo quando o layout já está pronto');
+ const deferred=Array.from(html.matchAll(/<script [^>]*src="([^"?]+)[^"]*" defer>/g),m=>m[1]);
+ assert.deepEqual(deferred.slice(0,2),['mobile-drawer.js','psicoteca-navigation.js']);
  const motion=read('psicoteca-motion.js');
  assert.match(motion,/root\.dataset\.psOpening==='cover'/);
- assert.match(motion,/cover\?\.dismiss\(\);\s*fadeIn\(\)/);
+ const ready=motion.slice(motion.indexOf('function requestStart()'),motion.indexOf('function navigationFallback()'));
+ assert.match(ready,/scheduled=true;[\s\S]*cover\?\.dismiss\(\)[\s\S]*frame=requestAnimationFrame/);
+ assert.equal(motion.match(/cover\?\.dismiss\(\)/g).length,1);
+ assert.equal(motion.match(/\bfadeIn\(\);/g).length,1);
  const source=html.slice(html.indexOf('function renderHomeBrand(){'),html.indexOf('function renderHomeContent('));
  const root={dataset:{}};
  const render=vm.runInNewContext(source+';renderHomeBrand',{window:{},document:{documentElement:root}});
@@ -3021,4 +3029,27 @@ test('Extras só busca seus arquivos ao abrir, compartilha downloads e permite n
  assert.deepEqual(requests,['extras-native.css','extras-data.js','extras.js']);
  await open(slot);
  assert.deepEqual(requests,['extras-native.css','extras-data.js','extras.js','extras.js']);
+});
+
+test('Revisão de Férias oculta os participantes até a Comunicação voltar à frente',()=>{
+ const classes=new Set();
+ const main={classList:{contains:name=>classes.has(name),toggle(name,on){if(on)classes.add(name);else classes.delete(name)}}};
+ const aside={setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]}};
+ const root={dataset:{pmRoute:'messages'},classList:{remove(){}}};
+ const window={},document={documentElement:root,querySelector:()=>null,addEventListener(){},
+  getElementById:id=>({main,profileSidebar:aside})[id]};
+ const sync=html.slice(html.indexOf('/* Participantes: visibilidade'),html.indexOf('window.pmSyncParticipantsRoute=sync;')+'window.pmSyncParticipantsRoute=sync;'.length);
+ vm.runInNewContext(sync+'})();',{document,window});
+ const setActive=vm.runInNewContext(review.match(/function setActive\(active\)\{[\s\S]*?\n\}/)[0]+';setActive',{window,document,main:()=>main,nav:()=>null});
+ const check=hidden=>{
+  assert.equal(aside.inert,hidden);
+  assert.equal(aside['aria-hidden'],String(hidden));
+ };
+ window.pmSyncParticipantsRoute();check(false);
+ setActive(true);check(true);
+ window.pmSyncParticipantsRoute();check(true);
+ setActive(false);check(false);
+ setActive(true);root.dataset.pmRoute='home';setActive(false);check(true);
+ assert.match(html,/#profileSidebar\[aria-hidden="true"\]\{display:none!important\}/);
+ assert.doesNotMatch(read('chat-mobile-refinement.css'),/\.app:has\(> \.main > \.dm-shell\)/);
 });

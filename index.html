@@ -36,16 +36,16 @@ html[data-theme="light"] #psicoOpening{color:#242449;--page:#4574bb;--lilac:#775
 html[data-theme="light"] #psicoOpening .po-paper{background:radial-gradient(ellipse 83% 90% at 0 0,#bdd6fe,transparent 77%),radial-gradient(ellipse 78% 95% at 100% 9%,#dcc6fa,transparent 76%),radial-gradient(ellipse 66% 70% at 52% 105%,#dedafa,transparent 73%),#f8f7ff}
 #psicoOpening .po-pages{display:block;width:100%;height:100%;color:var(--page)}
 #psicoOpening .po-name{display:flex;align-items:center;gap:.25em;font:400 min(15.5vw,16vh,142px)/1.16 Georgia,'Times New Roman',serif;letter-spacing:-.052em;white-space:nowrap}
-#psicoOpening .po-mark{width:1.22em;height:1.22em;display:block;animation:po-mark .62s cubic-bezier(.2,.7,.2,1) both}
+#psicoOpening .po-mark{width:1.22em;height:1.22em;display:block;animation:po-mark .4s cubic-bezier(.2,.7,.2,1) both}
 #psicoOpening .po-title{display:flex;padding-right:.07em}
-#psicoOpening .po-title span{display:block;animation:po-type .47s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(110ms + var(--letter)*46ms)}
+#psicoOpening .po-title span{display:block;animation:po-type .31s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(45ms + var(--letter)*25ms)}
 @keyframes po-mark{from{opacity:0;transform:translateY(9%) scale(.85)}}
 @keyframes po-type{from{opacity:0;transform:translateY(.23em)}}
 @keyframes po-dissolve{to{opacity:0}}
 @keyframes po-land{from{opacity:0}to{opacity:1}}
 html[data-ps-opening="leaving"] #psicoOpening{pointer-events:none}
-html[data-ps-opening="leaving"] #psicoOpening .po-paper{animation:po-dissolve .36s ease-in-out both}
-html[data-ps-opening="leaving"] #main>.home-brand-hero :is(.hero-copy,.pt-welcome){animation:po-land .16s .4s ease both}
+html[data-ps-opening="leaving"] #psicoOpening .po-paper{animation:po-dissolve .24s ease-in-out both}
+html[data-ps-opening="leaving"] #main>.home-brand-hero :is(.hero-copy,.pt-welcome){animation:po-land .12s .24s ease both}
 @media(prefers-reduced-motion:reduce){#psicoOpening{display:none}}
 </style>
 </head>
@@ -105,7 +105,7 @@ html[data-ps-opening="leaving"] #main>.home-brand-hero :is(.hero-copy,.pt-welcom
  root.dataset.psOpening='cover';cover.hidden=false;
  // Resguardo para uma transferência interrompida. Não é a duração da animação.
  guard=setTimeout(close,12000);
- hold=setTimeout(()=>{root.dataset.psOpening='ready'},980);
+ hold=setTimeout(()=>{root.dataset.psOpening='ready'},560);
  cover.close=close;
  cover.dismiss=()=>{
   if(!cover.isConnected||root.dataset.psOpening==='leaving')return;
@@ -113,7 +113,7 @@ html[data-ps-opening="leaving"] #main>.home-brand-hero :is(.hero-copy,.pt-welcom
   guard=setTimeout(close,1000);
   if(root.dataset.psQuality==='performance'){
    if(!cover.animate){close();return}
-   cover.animate([{opacity:1},{opacity:0}],{duration:190,fill:'both'}).finished.then(close,close);
+   cover.animate([{opacity:1},{opacity:0}],{duration:130,fill:'both'}).finished.then(close,close);
    return;
   }
   const target=document.querySelector('#main>.home-brand-hero .slogan-lockup');
@@ -123,7 +123,7 @@ html[data-ps-opening="leaving"] #main>.home-brand-hero :is(.hero-copy,.pt-welcom
   root.dataset.psOpening='leaving';
   if(!name.animate){close();return}
   const landing=move?'translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+b.height/2-a.top-a.height/2)+'px) scale('+b.width/a.width+')':'none';
-  name.animate([{transform:'none',opacity:1},{transform:landing,opacity:1,offset:.8},{transform:landing,opacity:0}],{duration:550,easing:'cubic-bezier(.45,0,.25,1)',fill:'both'}).finished.then(close,close);
+  name.animate([{transform:'none',opacity:1},{transform:landing,opacity:1,offset:.8},{transform:landing,opacity:0}],{duration:360,easing:'cubic-bezier(.45,0,.25,1)',fill:'both'}).finished.then(close,close);
  };
  // Mesmo sem o módulo de movimento a interface permanece utilizável.
  document.addEventListener('DOMContentLoaded',()=>{
@@ -2171,7 +2171,10 @@ html[data-theme="dark"] .tz-pending-icon{background:#40375e;color:#d6c4ff}
 .agenda-reading-unavailable{display:block;font-size:11px;color:var(--muted);margin-top:8px}
 </style>
 <link id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261217-timeline-stable-v5">
-<script id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261220-preview-v6" defer></script>
+<!-- A barra móvel e o menu definem a geometria antes dos demais módulos adiados. -->
+<script id="pm-mobile-drawer-js" src="mobile-drawer.js?v=20261203-motion-nav-1" defer></script>
+<script src="psicoteca-navigation.js?v=20261220-sugestao1" defer></script>
+<script id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261220-painel-v7" defer></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cstyle%3Esvg%7Bcolor%3A%23262626%7D%40media(prefers-color-scheme%3Adark)%7Bsvg%7Bcolor%3A%23eeeeee%7D%7D%3C%2Fstyle%3E%3Cpath%20fill%3D%22currentColor%22%20fill-rule%3D%22evenodd%22%20d%3D%22M9%205H32C47%205%2056%2014%2056%2028C56%2042%2046%2049%2032%2049H20V59H9Z%20M21%2039C21%2031%2021%2024%2025%2020C30%2015%2038%2016%2044%2012V34C35%2033%2026%2035%2021%2039Z%20M21%2043C27%2037%2035%2035%2044%2037V40C35%2039%2027%2040%2021%2043Z%22%2F%3E%3C%2Fsvg%3E">
 <link rel="stylesheet" href="library-manager.css?v=20261114-batch-recovery-v1">
 <link rel="stylesheet" href="biblioteca-livros.css?v=20261207-stable-zoom-v3">
@@ -2351,7 +2354,7 @@ html[data-theme="dark"] .tz-library-download{background:#26374c;border-color:#45
 <link id="pm-mobile-drawer-css" rel="stylesheet" href="mobile-drawer.css?v=20261114-smooth-locked-v18">
 <link id="pm-tutorial-styles" rel="stylesheet" href="spotlight-tour.css?v=20261219-campus-v3">
 <link id="pm-podcast-mini-styles" rel="stylesheet" href="podcast-mini.css?v=20261114-podcast-mini-v2"><link rel="stylesheet" href="podcast-studio.css?v=20261202-smooth-wave">
-<link id="pm-chat-mobile-css" rel="stylesheet" href="chat-mobile-refinement.css?v=20261114-no-emoji-v24">
+<link id="pm-chat-mobile-css" rel="stylesheet" href="chat-mobile-refinement.css?v=20261220-painel1">
 <link id="pm-chat-stickers-css" rel="stylesheet" href="chat-stickers.css?v=20261202-picker-v3">
 <link id="pm-chat-sticker-personal-css" rel="stylesheet" href="chat-sticker-personal.css?v=20261202-picker-v3">
 <link rel="stylesheet" href="member-since.css?v=20261114-member-v1">
@@ -2901,7 +2904,8 @@ html:not([data-pm-route="messages"]) #profileSidebar,html:not([data-pm-route="me
 }
 
 
-/* Lista de usuários permanente apenas em Mensagens. */
+/* A revisão pode ficar à frente da conversa sem desmontar o chat. */
+html[data-pm-route="messages"] .app > #profileSidebar[aria-hidden="true"]{display:none!important}
 html #pmRightHandle,html #mobileParticipantsToggle,html #membersBackdrop,html .members-drawer-head,html .members-drawer-close,html .members-drawer-handle{display:none!important}
 @media(min-width:761px){
  html[data-pm-route="messages"] .app>#profileSidebar{display:block!important;position:sticky!important;top:0!important;height:100dvh!important;overflow-y:auto!important;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important}
@@ -2973,12 +2977,11 @@ html .static-fallback .offline-mark .psicoteca-brand-mark{color:#24372e!importan
 .library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 85%,#000)}
 html[data-theme="dark"] .library-page .course-grid[data-course-semester="2027/1"] .course-card-footer span:last-child{color:color-mix(in srgb,var(--course-accent) 65%,#fff)}
 </style>
-<script src="psicoteca-motion.js?v=20261220-abertura1"></script>
+<script src="psicoteca-motion.js?v=20261220-abertura2"></script>
 <link rel="stylesheet" href="psicoteca-navigation.css?v=20261207-sidebar-aware-3">
 <link rel="stylesheet" href="artigos.css?v=20261220-paginas1">
 <script src="artigos-busca.js?v=20261220-prioridade1" defer></script>
 <script src="artigos.js?v=20261220-prioridade1" defer></script>
-<script src="psicoteca-navigation.js?v=20261220-sugestao1" defer></script>
 <style id="pm-home-motion-css">
 /* Motion 03 — efeitos exclusivos da página inicial, sem alterar o layout. */
 html[data-pm-route="home"] #homeCourses .course-card{transition:box-shadow var(--pm-tab,240ms),border-color var(--pm-icon,180ms)}
@@ -10313,7 +10316,7 @@ renderAside();initCloud();
 (()=>{
  const root=document.documentElement,aside=document.getElementById('profileSidebar'),backdrop=document.getElementById('membersBackdrop');
  function sync(){
-  const allowed=root.dataset.pmRoute==='messages';
+  const allowed=root.dataset.pmRoute==='messages'&&!document.getElementById('main')?.classList.contains('vr-active');
   root.classList.remove('members-drawer-open','pm-right-closed');
   if(aside){aside.inert=!allowed;aside.setAttribute('aria-hidden',String(!allowed));aside.removeAttribute('role');aside.removeAttribute('aria-modal');}
   if(backdrop)backdrop.hidden=true;
@@ -10407,7 +10410,6 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-togg
 <script src="biblioteca-livros.js?v=20261220-biblioteca3" defer></script>
 <script src="daily-readings.js?v=20261208-visible-v1" defer></script>
 <script src="biblioteca-audiobooks.js?v=20261120-members-v1" defer></script>
-<script id="pm-mobile-drawer-js" src="mobile-drawer.js?v=20261203-motion-nav-1" defer></script>
 <script id="pm-chat-mobile-js" src="chat-mobile-viewport.js?v=20261117-group-call-v5" defer></script>
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->

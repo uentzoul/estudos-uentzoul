@@ -137,7 +137,7 @@ function setup(){
   const link=document.createElement('link');
   link.id='pm-chat-mobile-css';
   link.rel='stylesheet';
-  link.href='chat-mobile-refinement.css?v=20261114-chat-mobile-v21';
+  link.href='chat-mobile-refinement.css?v=20261220-painel1';
   document.head.appendChild(link);
  }
  if(!document.getElementById('pm-chat-mobile-js')){
@@ -244,7 +244,7 @@ setTimeout(check,15000);
   if(!document.getElementById('pm-vacation-timeline-js')){
    const js=document.createElement('script');
    js.id='pm-vacation-timeline-js';
-   js.src='revisao-ferias.js?v=20261220-preview-v6';
+   js.src='revisao-ferias.js?v=20261220-painel-v7';
    js.async=true;document.head.appendChild(js);
   }
  };
