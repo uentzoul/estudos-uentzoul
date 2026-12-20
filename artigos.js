@@ -108,7 +108,7 @@ function info(){
  <h3>DOAJ</h3><p>Artigos de revistas de acesso aberto do Directory of Open Access Journals. A consulta considera o título ou o resumo.</p>
  <h3>Busca com IA</h3><p>Ao ativá-la, sua pergunta é enviada à OpenAI para gerar termos em português e inglês. Cada nova interpretação usa uma solicitação da cota diária da IA Tzoul. Sem IA, os termos são extraídos neste dispositivo.</p>
  <p>Os descritores são enviados às bases selecionadas. Evite dados pessoais ou de pacientes. Confira o método, a data e as limitações de cada estudo antes de citá-lo.</p>
- <p>Os resultados de cada base são combinados por relevância. A ordenação por ano compara apenas os artigos carregados. A lista de salvos fica neste navegador.</p>`);
+ <p>Cada lote prioriza artigos que mencionam mais termos da busca no título e no resumo. A ordenação por ano compara apenas os artigos carregados. A lista de salvos fica neste navegador.</p>`);
 }
 function modal(title,body){
  const d=$('dialog');
@@ -181,13 +181,12 @@ async function run(mode='new'){
  }
  const chosen=mode==='retry'?failed.slice():mode==='more'?plan.selected.filter(k=>next[k]!=null):plan.selected;
  failed=failed.filter(k=>!chosen.includes(k));draw();
- const started=performance.now();
+ let received=0;
  const results=await Promise.allSettled(chosen.map(async k=>{
   const data=await deadline(signal,16000,s=>api.search(k,plan,plan.f,next[k],s));
-  if(!signal.aborted&&!showSaved&&!rows.length&&data.items.length&&mode==='new'&&chosen.length>1&&performance.now()-started>1800){
-   // Exibe as primeiras correspondências enquanto as outras bases ainda respondem.
-   rows=data.items.slice(0,3);draw();
-  }
+  received++;
+  const status=$('.ar-progress + p');
+  if(!signal.aborted&&!showSaved&&status&&chosen.length>1)status.textContent='Consultando as bases… '+received+' de '+chosen.length+' responderam.';
   return data;
  }));
  if(signal.aborted)return;
@@ -197,7 +196,7 @@ async function run(mode='new'){
   if(r.status==='rejected'){failed.push(k);return}
   groups.push(r.value.items);next[k]=r.value.next;
  });
- rows=api.merge(rows,groups);if(plan.f.newest)rows.sort((a,b)=>b.year-a.year);
+ rows=api.merge(rows,[api.rankedBatch(groups,plan)]);if(plan.f.newest)rows.sort((a,b)=>b.year-a.year);
  busy=false;draw();
 }
 function onClick(e){

@@ -67,3 +67,13 @@ test('A IA só interpreta com autenticação e cota. Resposta estruturada não p
  const result=await server(req('sono'));assert.deepEqual(await result.json(),{pt:['sono'],en:['sleep'],remaining:7});
  quota=false;assert.equal((await server(req('sono'))).status,429);assert.equal(calls,1);
 });
+test('A ordem de chegada não promove um texto tangencial acima dos conceitos centrais',()=>{
+ const a=init(),p=a.local('sono e memória');
+ const article=(title,abstract)=>({title,abstract,ids:{},year:2025});
+ const related=article('School settings','Sleep and memory'),exact=article('Sleep and memory','Consolidation'),other=article('Sono e memória no dia a dia','Experimento');
+ for(const groups of [[[related],[exact,other]],[[exact,other],[related]]]){
+  const items=a.rankedBatch(groups,p);
+  assert.equal(items.at(-1),related);
+  assert.equal(items.length,3);
+ }
+});

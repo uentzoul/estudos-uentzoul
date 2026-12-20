@@ -125,5 +125,22 @@ function merge(list,groups){
  }
  return rows;
 }
-window.PsicoArticleSearch=Object.freeze({sources,local,interpret,links,merge,search,terms});
+// Preserva a posição de páginas já lidas. Pontua a cobertura de conceitos
+// no título e no resumo em cada idioma, sem penalizar o idioma de origem.
+function rankedBatch(groups,plan){
+ const tokens=s=>norm(s).match(/[\p{L}\p{N}]+/gu)||[];
+ const descriptors=[plan.pt,plan.en].map(words=>words.map(term=>tokens(term).filter(w=>!noise.has(w))).filter(t=>t.length)).filter(t=>t.length);
+ const score=a=>{
+  const title=tokens(a.title),all=title.concat(tokens(a.abstract));
+  const includes=(words,term)=>term.every(w=>words.some(t=>w===t||(w.length>5&&t.startsWith(w.slice(0,-1)))));
+  const coverage=descriptors.map(terms=>{
+   const direct=terms.filter(t=>includes(title,t)).length;
+   const mentioned=terms.filter(t=>includes(all,t)).length;
+   return (5*direct+3*mentioned)/terms.length;
+  });
+  return Math.max(0,...coverage)+(a.abstract?0.6:0)+(a.open?0.08:0);
+ };
+ return merge([],groups).map(row=>({row,value:score(row)})).sort((a,b)=>b.value-a.value).map(x=>x.row);
+}
+window.PsicoArticleSearch=Object.freeze({sources,local,interpret,links,merge,rankedBatch,search,terms});
 })();
