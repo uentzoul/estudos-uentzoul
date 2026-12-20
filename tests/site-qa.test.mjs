@@ -341,7 +341,7 @@ test('Tutorial de férias cobre os dois semestres e não muda à força para o p
  assert.match(tour,/Escolha o cartão do 1º ou do 2º semestre/);
  assert.doesNotMatch(tour,/27\/11|segundo ainda está em preparação|temporaryVacationSemester/);
  assert.match(tour,/currentSemester\?\.\(\)===1\?3:8/);
- assert.match(loader,/spotlight-tour\.js\?v=20261208-stable-heading/);
+ assert.match(loader,/spotlight-tour\.js\?v=20261219-campus-v1/);
  assert.match(vacation,/const MONTHS=\{1:\[3,4,5,6\],2:\[8,9,10,11\]\}/);
 });
 
@@ -442,8 +442,8 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  const tour=read('spotlight-tour.js');
  const vacation=read('revisao-ferias.js');
  const loader=read('site-version.js');
- const currentScript='spotlight-tour.js?v=20261208-stable-heading';
- const currentCSS='spotlight-tour.css?v=20261207-guide-refinement';
+ const currentScript='spotlight-tour.js?v=20261219-campus-v1';
+ const currentCSS='spotlight-tour.css?v=20261219-campus-v1';
  assert.ok(html.includes(currentScript),'HTML precisa carregar o tutorial corrigido');
  assert.ok(html.includes(currentCSS),'HTML deve usar a mesma versão dos estilos');
  assert.ok(loader.includes(currentScript),'Carregador não pode depender de uma versão antiga');
@@ -2871,4 +2871,26 @@ test('Revisão de Férias tem conceitos essenciais nos 45 marcos e preserva os a
  assert.equal(Object.keys(api.REVIEW_POINTS).length,45);
  assert.doesNotMatch(api.eventHTML({id:'futuro',subject:'epistemologia',title:'Tema novo'}),/CONCEITOS ESSENCIAIS/);
  assert.doesNotMatch(review.slice(review.indexOf('function previewContent'),review.indexOf('function hidePreview')),/recapHTML|REVIEW_POINTS/);
+});
+
+test('Tutorial mantém o 3º semestre como base e isola os exemplos de Metapsicologia',()=>{
+ const src=read('spotlight-tour.js');
+ const guide=vm.runInNewContext(src.slice(src.indexOf('const THIRD='),src.indexOf('function workspaceCard('))+';expandGuide',{q:()=>null});
+ for(const mobile of [true,false])for(const logged of [true,false])for(const phone of [false,true]){
+  const steps=Array.from(guide(mobile,logged,phone));
+  assert.equal(steps[0].tourScene,'welcome');
+  assert.equal(steps.at(-1).tourScene,'finish');
+  assert.equal(new Set(steps.map(s=>s.tourScene)).size,steps.length);
+  assert.ok(steps.every(s=>s.find&&s.body&&s.section&&s.title));
+  assert.deepEqual(steps.filter(s=>s.semester!=='2027/1').map(s=>[s.tourScene,s.semester,s.subject]),['story','videos','exams'].map(key=>[key,'2026/2','meta']));
+  for(const key of ['today','news','reading','layout','learn','practice','review','interview','group','library','extras-games'])assert.ok(steps.some(s=>s.tourScene===key),key);
+  assert.equal(steps.filter(s=>s.workspaceTarget).length,6);
+  if(mobile)assert.equal(steps.find(s=>s.tourScene==='layout').title,'Disciplinas do semestre');
+  if(phone)assert.match(steps.find(s=>s.tourScene==='group').body,/toque no dia/);
+  assert.equal(steps.some(s=>s.tourScene==='menu-button'),mobile);
+  assert.equal(steps.some(s=>s.tourScene==='communication'),logged);
+ }
+ assert.match(src,/selectSemester\(originSemester\)/);
+ assert.match(src,/pm-spotlight-jump/);
+ assert.match(html,/if\(!document.documentElement.classList.contains\('pm-tour-running'\)\)try\{localStorage.setItem\(SEMESTER_PREF,next\)/);
 });

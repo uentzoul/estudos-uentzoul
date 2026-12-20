@@ -1,135 +1,67 @@
-/* PsicoTeca — guia atualizado de estudos, Meu Espaço e recursos da conta. */
+/* PsicoTeca · tutorial guiado sobre os controles reais da página. */
 (()=>{
 'use strict';
 if(window.__psicoSpotlightTour)return;
 window.__psicoSpotlightTour=true;
-
-const steps=[
- {page:'home',find:'#homeCourses .course-intro',fallback:'#homeCourses',title:'Bem-vindo à PsicoTeca',body:'A PsicoTeca começa no terceiro semestre. Este tutorial usa o segundo semestre para mostrar exemplos de conteúdos já disponíveis e retorna ao seu semestre ao terminar. Conheça as disciplinas e as ferramentas de estudo e criação.'},
- {page:'home',find:'#homeCourses [data-action="subject:avaliacao"]',title:'Escolha uma disciplina',body:'Cada cartão abre uma disciplina com seus materiais e atividades. Durante o tutorial, apenas observe o cartão destacado. Clique em Próximo para conhecer a disciplina de Avaliação Psicológica.',tip:'Depois de concluir o tutorial, você poderá abrir qualquer disciplina livremente.'},
- {page:'subject',find:'.subject-hub-menu',title:'Tudo de uma matéria em um só lugar',body:'A disciplina reúne trilha de estudos, materiais e textos, estudos dirigidos, simulados, flashcards, casos, podcasts e conteúdos para revisar. No primeiro semestre, a trilha é voltada a relembrar o que foi estudado; no segundo, ela também ajuda na preparação para as provas.',tip:'Uma boa sequência é começar pela trilha e praticar com questões depois.'},
- {page:'subject',tab:'docs',find:'#docs .doc-compact .donecontrol',fallback:'#docs .doclist .doc-compact, #docs .sectiontop',title:'Materiais e textos',body:'Encontre textos, artigos, slides, capítulos e roteiros da disciplina. Para liberar materiais restritos, vincule uma única vez seu e-mail acadêmico @edu.pucrs.br à conta da PsicoTeca. Continue usando seu login habitual: não é necessário entrar com Outlook. Use “Marcar como visto” para organizar as leituras.',tip:'A marcação é pessoal e manual: abrir um arquivo ou link externo não o marca automaticamente como visto.'},
- {page:'calendar',tab:'provas',find:'.agenda-switch',title:'Agenda e horários',body:'A agenda reúne três consultas: datas de provas e trabalhos, grade semanal de aulas e conteúdos previstos para cada encontro. Vamos conhecer cada uma.'},
- {page:'calendar',tab:'provas',find:'.agenda-calendar-layout',fallback:'[data-action="agenda-tab:provas"]',title:'Provas e trabalhos',body:'Veja as datas das provas no calendário, confira a disciplina correspondente e consulte informações sobre avaliações e substitutivas.',tip:'As datas podem mudar. Confirme eventuais alterações no Moodle oficial.'},
- {page:'calendar',tab:'horarios',find:'.schedule-day',fallback:'[data-action="agenda-tab:horarios"]',title:'Horários das aulas',body:'Esta visão mostra os dias da semana, as disciplinas e os respectivos horários. Consulte-a para organizar a rotina de aulas.',tip:'Use as abas acima para alternar entre as diferentes visões da agenda.'},
- {page:'calendar',tab:'conteudos',find:'.agenda-daygroup[data-agenda-date="2026-11-16"]',fallback:'.agenda-daygroup, [data-action="agenda-tab:conteudos"]',title:'Conteúdo de cada dia',body:'Confira os assuntos previstos nas aulas e as leituras indicadas nos cronogramas. Quando houver uma revisão correspondente no site, você poderá abri-la por aqui.',tip:'Use “Incluir aulas anteriores” para consultar os registros já passados.'},
- {page:'subject',tab:'tests',find:'.subject-sim-ready .examcard',fallback:'.subject-sim-ready, #tests',title:'Cinco simulados para cada prova',body:'Na aba Simulados prontos, cada disciplina reúne cinco modelos para treinar. Responda às questões, entregue sua tentativa e consulte a correção para descobrir o que precisa revisar.'},
- {page:'subject',tab:'tests',find:'.subject-sim-create',fallback:'.subject-sim-created, #tests',title:'Crie seu próprio simulado',body:'Dentro da disciplina, use Criar simulado e escolha a dificuldade normal ou difícil, a quantidade de questões e se deseja incluir dissertativas. Depois, acesse a correção e o histórico das suas provas.',tip:'A criação e o compartilhamento de simulados personalizados exigem uma conta conectada.'},
- {page:'messages',tab:'private',find:'#dmUserSearch',fallback:'.dm-channel-tabs [data-dm-tab="private"]',title:'Converse em particular',body:'Na lista de conversas, pesquise um colega pelo nome e inicie uma conversa direta para tirar dúvidas, combinar estudos e trocar materiais.',login:'Entre na sua conta para acessar as conversas privadas e as demais funções de Comunicação.'},
- {page:'messages',tab:'groups',find:'[data-dm-new-group]',fallback:'.dm-channel-tabs [data-dm-tab="groups"]',title:'Crie um grupo de estudos',body:'Em Comunicação, use o botão Criar grupo, escolha um nome e convide os colegas. É um espaço para organizar trabalhos, discutir questões e estudar em conjunto.',login:'Depois de entrar na conta, use Criar grupo para iniciar uma conversa com seus colegas.'},
- {page:'messages',tab:'global',find:'#dmContacts [data-dmw-global]',fallback:'#dmContacts .dm-global',title:'Participe do chat geral',body:'Na lista de conversas, selecione Chat Geral, logo abaixo de Pesquisar conversas. Esse espaço reúne os estudantes cadastrados para trocar informações, tirar dúvidas e conversar com a turma.',login:'O chat geral fica disponível para estudantes conectados à conta.'},
- {page:'messages',tab:'global',find:'[data-dmv-share-open]',fallback:'.dm-composer, .dm-channel-tabs',title:'Compartilhe conteúdos sem sair do chat',body:'Dentro de uma conversa, use o recurso de compartilhamento para encontrar materiais, simulados, podcasts e tópicos já listados no PsicoTeca. Também é possível enviar mensagens, imagens e figurinhas.',tip:'Simulados personalizados são enviados por conversa privada, com convite para o colega acessar.',login:'Depois de entrar na conta e abrir uma conversa, você poderá compartilhar materiais do catálogo diretamente pelo chat.'},
- {page:'ai',find:'.tz-shell .tz-composer',fallback:'.tz-shell .tz-form, .tz-shell .tz-chat',tourScene:'ai-chat',title:'Conheça a IA Tzoul',body:'A IA Tzoul é a assistente de estudos do PsicoTeca. Faça perguntas sobre as disciplinas, peça explicações, resumos, questões, roteiros ou ajuda para interpretar os conteúdos. Você também pode anexar PDFs, documentos e imagens à conversa.',tip:'É preciso estar conectado à conta para enviar mensagens. Confira as informações importantes nos materiais originais e com os professores.'},
- {page:'ai',find:'.tz-context summary',fallback:'.tz-shell .tz-form, .tz-shell .tz-chat',tourScene:'ai-filters',title:'Personalize sua resposta',body:'Antes de perguntar, abra “Filtrar matérias”. É possível selecionar uma disciplina ou material disponível, escolher entre Conversa e Documento e definir a profundidade Padrão ou Aprofundada. As conversas anteriores ficam no histórico.',tip:'A consulta integral a um documento depende de o arquivo estar acessível; caso contrário, a IA pode usar o conteúdo indexado no site.'},
- {page:'vacation',find:'#vr-root .vr-semester-grid',fallback:'#vr-root .vr-overview, #navVacationReview',tourScene:'vacation-months',title:'Revisão de Férias: escolha o semestre',body:'Todas as revisões disponíveis ficam reunidas aqui, inclusive para visitantes. Escolha o cartão do primeiro ou do segundo semestre para abrir a linha do tempo correspondente, sem trocar o semestre do site.',tip:'Novas revisões aparecerão nesta área conforme forem publicadas.'},
- {page:'vacation',find:'#vr-root .vr-material-button',fallback:'#vr-root .vr-materials, #vr-root .vr-month-detail',tourScene:'vacation-materials',title:'Explore os marcos e os materiais',body:'Toque em um mês ou ponto maior para ampliar a linha do tempo. Depois, toque nos pontos coloridos que aparecem para conhecer os conteúdos, sua importância, conexões e materiais.',tip:'A linha do tempo é pública; os materiais acadêmicos restritos exigem o vínculo do e-mail da PUCRS.'},
- {page:'home',find:'#semesterCurrent',title:'Escolha o semestre',body:'Use este seletor para alternar entre os períodos de Psicologia. Cada semestre tem sua própria organização, e os conteúdos aparecem conforme são cadastrados. O modo claro ou escuro também pode ser alterado no menu.',tip:'O tutorial terminou. Você poderá iniciá-lo novamente pelo botão Tutorial.'}
+const THIRD='2027/1',SECOND='2026/2';
+const course='observacao';
+const workTools=[
+ ['docs','[data-do="library-doc"]','PsicoDocs','Escreva um fichamento ou trabalho, formate o texto e compartilhe o documento com colegas.','Leia documentos e faça edições rápidas no celular.','A edição de texto segue convenções do Microsoft Word e do Google Docs.'],
+ ['deck','[data-do="library-deck"]','PsicoSlides','Crie uma apresentação e abra Design para escolher modelos. Depois, ajuste os slides e ensaie em tela cheia.','Abra os slides para ler ou ensaiar. Use um computador ou tablet para criar e editar.','O catálogo inclui modelos do Canva, inclusive alguns originalmente premium, além de temas do PowerPoint e Google Apresentações.'],
+ ['notebook','[data-do="notebook"]','Caderno','Escolha a capa de uma matéria e use Editar para escrever, desenhar ou inserir notas. O Caderno tem um tutorial próprio.','O Caderno fica disponível no computador ou tablet. Lá você pode escrever, desenhar e organizar as folhas por matéria.'],
+ ['focus','[data-do="focus"]','Concentração','Escolha quanto tempo quer estudar, defina as pausas e combine um ambiente com sons de fundo.','Ajuste o tempo de estudo e as pausas. Escolha um ambiente e os sons de fundo.'],
+ ['mindmap','[data-do="mindmap"]','Mapas mentais','Coloque uma ideia no centro e ligue os conceitos relacionados. Reorganize o mapa ao revisar o assunto.','Consulte e amplie seus mapas no celular. Crie ou edite no computador ou tablet.'],
+ ['class','[data-do="study"]','Modo Aula','Abra o material e o caderno lado a lado para fazer anotações enquanto acompanha a aula.','Use o computador ou tablet para acompanhar o material e escrever no caderno ao mesmo tempo.']
 ];
-
-/* Mobile: explicações breves; desktop permanece como estava. */
-const mobileCopy=[
- {title:'Bem-vindo à PsicoTeca',body:'O site começa no terceiro semestre. Vamos usar exemplos do segundo semestre e mostrar suas ferramentas de estudo.'},
- {title:'Escolha uma matéria',body:'Toque numa disciplina para abrir os materiais e atividades dela.'},
- {title:'Trilha de estudos',body:'Siga a trilha da matéria para relembrar os conteúdos ou se preparar para a prova, conforme o semestre.'},
- {title:'Materiais e textos',body:'Vincule o e-mail acadêmico da PUCRS uma vez para liberar os materiais. Não precisa entrar com Outlook. Marque os textos estudados manualmente.'},
- {title:'Agenda e horários',body:'Alterne entre provas, horários de aula e conteúdos de cada dia.'},
- {title:'Provas e trabalhos',body:'Confira as datas das provas. Se houver mudanças, consulte o Moodle oficial.'},
- {title:'Horários das aulas',body:'Veja os dias da semana, as matérias e os horários das aulas.'},
- {title:'Conteúdo de cada dia',body:'Consulte os temas e as leituras previstos para cada aula.'},
- {title:'Simulados prontos',body:'Cada prova tem cinco simulados. Responda e confira a correção.'},
- {title:'Criar simulado',body:'Escolha a matéria e a dificuldade para criar questões e treinar.'},
- {title:'Conversas privadas',body:'Pesquise o nome de um colega e abra uma conversa privada.'},
- {title:'Grupos de estudos',body:'Use o botão de criar grupo para reunir colegas e combinar trabalhos.'},
- {title:'Chat Geral',body:'Este é o Chat Geral, onde todos podem trocar mensagens e tirar dúvidas.'},
- {title:'Compartilhar no chat',body:'Em uma conversa, use Compartilhar para enviar materiais do PsicoTeca.'},
- {title:'Converse com a IA Tzoul',body:'Peça explicações, resumos ou questões. Com a conta conectada, dá para anexar PDFs, documentos e fotos.'},
- {title:'Filtre as respostas da IA',body:'Toque em “Filtrar matérias” para escolher disciplina, material, tipo de resposta e profundidade.'},
- {title:'Revisão de Férias',body:'Escolha o cartão do 1º ou do 2º semestre. Você pode consultar qualquer revisão sem trocar o semestre do site.'},
- {title:'Conteúdos e materiais originais',body:'Toque num marco para ver a explicação e os arquivos relacionados. Para materiais restritos, vincule o e-mail acadêmico.'}
-];
-const mobileSteps=[
- {page:'home',find:'#pmMobileMenuToggle',tourScene:'menu-button',
-  title:'Abra o menu',body:'Arraste para a direita em qualquer parte da tela. O menu acompanha seu dedo. Ou toque em ☰.'},
- {page:'home',find:'#siteSidebar',tourScene:'menu-list',
-  title:'Explore o PsicoTeca',body:'Aqui estão as páginas, matérias e outras opções. Para fechar, arraste para a esquerda em qualquer lugar da tela ou toque fora.'},
- ...steps.slice(0,-1).map((s,i)=>({...s,...mobileCopy[i],baseIndex:i,
-  ...(i===2?{tourScene:'trail',find:'.subject-hub-menu [data-action="subjectArea:trail"]'}:{}),
-  ...(i===12?{tourScene:'global-chat',find:'#main .dm-shell.has-conversation .dm-chat-head'}:{})
- })),
- {page:'home',find:'#pmMobileTopbar .mobile-brand-actions',tourScene:'preferences',
-  title:'Tema e perfil',body:'Aqui você muda entre claro e escuro e acessa seu perfil.'},
- {...steps[steps.length-1],baseIndex:steps.length-1,tourScene:'semester',
-  title:'Escolha o semestre',body:'Abra ☰ e escolha o semestre. Você pode repetir o tutorial quando quiser.'}
-];
-/* Quatro percursos: desktop/celular e usuário conectado/visitante.
-   No acesso sem conta, o chat é apresentado sem simular recursos indisponíveis. */
-const guestAIStep={
- page:'ai',find:'.tz-login [data-action="tz-login"]',fallback:'.tz-shell .tz-notice, .tz-shell .tz-form',
- baseIndex:14,tourScene:'guest-ai',
- title:'IA Tzoul: sua assistente de estudos',
- body:'A IA Tzoul ajuda a estudar as matérias, explicar conceitos, criar resumos e questões e trabalhar com anexos. Para conversar, anexar arquivos e consultar o histórico, é necessário entrar ou cadastrar uma conta. O botão Entrar / Cadastrar está nesta página.',
- login:'Depois de entrar, faça o tutorial novamente para conhecer o filtro por disciplina, os materiais e os tipos de resposta.'
-};
-const guestMessageStep={
- page:'messages',find:'.dm-login-panel [data-account-action="open"]',
- fallback:'.dm-login-panel',baseIndex:10,tourScene:'guest-message',
- title:'Comunicação: entre para conversar',
- body:'Para enviar mensagens, participar do chat geral, criar grupos e compartilhar materiais com colegas, entre na sua conta ou cadastre-se. O botão Entrar / Cadastrar aparece nesta tela.',
- login:'O chat exige uma conta. Depois de entrar, inicie o tutorial novamente para conhecer todas as funções de Comunicação.'
-};
-const desktopGuestSteps=[
- ...steps.slice(0,10).map((s,i)=>({...s,baseIndex:i})),
- guestMessageStep,
- guestAIStep,
- {...steps[16],baseIndex:16},
- {...steps[17],baseIndex:17,
-   body:'Selecione um marco para ler a explicação e ver os documentos associados. A linha do tempo é pública; materiais acadêmicos restritos exigem o vínculo do e-mail da PUCRS.'},
- {...steps[steps.length-1],baseIndex:steps.length-1,
-  body:'Escolha o semestre para consultar os conteúdos disponíveis. O modo claro ou escuro também pode ser alterado no menu. Entre na sua conta para participar dos chats e acompanhar suas atividades.'}
-];
-const mobileGuestSteps=[
- ...mobileSteps.slice(0,12),
- {...guestMessageStep,
-  title:'Comunicação exige uma conta',
-  body:'Para conversar com a turma, participar de grupos e compartilhar materiais, primeiro entre ou cadastre-se. Este é o botão de acesso.'},
- {...guestAIStep,find:'.tz-shell .tz-empty h2',fallback:'.tz-shell .tz-login, .tz-shell .tz-chat',
-   title:'IA Tzoul exige login',
-   body:'A IA pode ajudar com dúvidas, resumos e questões. Entre ou cadastre-se para conversar, anexar materiais e usar os filtros.'},
- {...steps[16],...mobileCopy[16],baseIndex:16},
- {...steps[17],...mobileCopy[17],baseIndex:17},
- {...mobileSteps[mobileSteps.length-2],
-  body:'Aqui você pode mudar o tema do site. Para acessar seu perfil, entre na conta ou cadastre-se.'},
- {...mobileSteps[mobileSteps.length-1],
-  body:'Abra ☰ para mudar de semestre. Você poderá repetir o tutorial depois de entrar na conta.'}
-];
-
-/* Cenas adicionais não alteram os índices das cenas antigas. */
-const workspaceGuide=[
- {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-overview',baseIndex:19,workspaceTarget:'.workspace-hub h1',title:'Meu Espaço: sua central de criação',body:'Abra Meu Espaço para acessar seis ferramentas: PsicoDocs, PsicoSlides, Caderno, Mapas Mentais, Concentração e Modo Aula. Organize trabalhos acadêmicos e estudos pessoais no mesmo lugar.',tip:'Entre na conta para criar e acessar os arquivos pessoais.',mobile:'Seis ferramentas: PsicoDocs, PsicoSlides, Caderno, Mapas Mentais, Concentração e Modo Aula.'},
- {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-docs',baseIndex:20,workspaceTarget:'[data-do="library-doc"]',title:'PsicoDocs: escreva seus trabalhos',body:'Nosso editor combina recursos inspirados no Microsoft Word e no Google Docs. Crie documentos em branco, formate textos, títulos e listas, organize páginas e insira elementos. Use para resumos, fichamentos e trabalhos. Compartilhe documentos com colegas pela opção Compartilhar. Arquivos vazios não são salvos desnecessariamente.',tip:'Entre na conta para criar, salvar e compartilhar documentos.',mobile:'Editor inspirado no Word e Google Docs: crie resumos, fichamentos e trabalhos, formate textos e compartilhe com colegas.'},
- {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-deck',baseIndex:21,workspaceTarget:'[data-do="library-deck"]',title:'PsicoSlides: seu estúdio de slides',body:'Nossa versão de um editor de apresentações reúne ideias do Canva, do PowerPoint e do Google Apresentações. Crie uma apresentação em branco e abra Design. Escolha modelos Canva, inclusive modelos originalmente premium, ou os temas do PowerPoint e do Google Apresentações com seus diferentes layouts. Personalize os textos e elementos e apresente em tela cheia.',tip:'Canva abre primeiro. O catálogo exibe as quantidades disponíveis de cada fonte. A PsicoTeca não é um serviço oficial dessas plataformas.',mobile:'Editor inspirado no Canva, PowerPoint e Google Apresentações. Em Design, escolha as três bibliotecas, incluindo modelos Canva originalmente premium. Edite e apresente em tela cheia.'},
- {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-notebook',baseIndex:22,workspaceTarget:'[data-do="notebook"]',title:'Cadernos digitais por disciplina',body:'Abra a estante de cadernos, escolha uma matéria e use Editar para escrever nas pautas, desenhar, inserir post-its e organizar as folhas. A Letra de forma 2 é a fonte inicial e pode ser trocada. Use Voltar ou Cadernos para retornar à estante. Há também um tutorial próprio do Caderno.',tip:'Disponível em computadores e tablets com conta conectada, não em celulares.',mobile:'Cadernos por disciplina, com escrita, desenho, post-its e folhas. Disponíveis no computador e tablet com conta conectada.'},
- {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-mindmap',baseIndex:23,workspaceTarget:'[data-do="mindmap"]',title:'Mapas Mentais: conecte conceitos',body:'Crie mapas e esquemas visuais para relacionar conceitos de Psicologia, organizar ideias de trabalhos e sintetizar conteúdos. Distribua elementos no quadro, conecte ideias e reorganize as relações conforme seu estudo evolui.',mobile:'Crie mapas e esquemas visuais em um quadro. Conecte conceitos, organize trabalhos e prepare revisões.'},
- {page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-focus',baseIndex:24,workspaceTarget:'[data-do="focus"]',title:'Concentração: estude no seu ritmo',body:'Configure o timer de foco e os intervalos, escolha um ambiente e combine com sons de chuva, ondas, lareira, jazz ou lo-fi. Ajuste o volume e use o modo imersivo ou tela cheia. O painel Spotify permite vincular sua conta e acessar playlists conforme a integração e os dispositivos disponíveis.',tip:'A reprodução do Spotify depende da conta e dos dispositivos compatíveis.',mobile:'Configure o timer, pausas, ambientes e sons naturais, jazz ou lo-fi. Ajuste o volume ou use o modo imersivo.'}
- ,{page:'workspace',find:'#psicoWorkspaceFrame',tourScene:'workspace-class',baseIndex:30,workspaceTarget:'[data-do="study"]',title:'Modo Aula: material e caderno lado a lado',body:'Abra Modo Aula em Meu Espaço para acompanhar o material da aula enquanto faz anotações no caderno, sem alternar entre janelas. Ajuste o zoom conforme sua necessidade.',mobile:'O Modo Aula reúne material e caderno lado a lado para acompanhar a aula no computador.'}
-];
-const moreGuide=[
- {page:'subject',find:'.subject-hub-menu [data-action="subjectArea:flashcards"]',fallback:'.subject-hub-menu',tourScene:'practice-cards',baseIndex:25,title:'Flashcards e prática',body:'Revise conceitos com cartões de perguntas e respostas. Explore também os estudos dirigidos e outras atividades disponíveis dentro de cada disciplina.',mobile:'Revise conceitos com flashcards e consulte as atividades da disciplina.'},
- {page:'subject',find:'.subject-hub-menu [data-action="subjectArea:podcasts"]',fallback:'.subject-hub-menu',tourScene:'practice-podcasts',baseIndex:26,title:'Podcasts para estudar ouvindo',body:'Ouça os episódios dentro das disciplinas e acompanhe as transcrições disponíveis. Use o player em tela cheia para se concentrar. Podcasts e simulados não exigem o vínculo acadêmico do Outlook.',mobile:'Ouça episódios das disciplinas e acompanhe as transcrições disponíveis. Podcasts não exigem vínculo com Outlook.'},
- {page:'books',find:'#psbLibrary',fallback:'#main .panel, #main > :first-child',tourScene:'library-access',baseIndex:27,title:'Biblioteca: livros de Psicologia',body:'Consulte o acervo de livros. Para acessar materiais restritos, vincule seu e-mail acadêmico @edu.pucrs.br à conta uma única vez. Continue entrando pelo Google ou pelo login habitual. O acesso permanece enquanto o vínculo for válido. Audiobooks estão em preparação.',mobile:'Biblioteca de livros: vincule o e-mail acadêmico uma vez. Continue usando seu login habitual, sem precisar entrar com Outlook.'},
- {page:'settings',find:'#main > :first-child',tourScene:'settings-account',baseIndex:28,title:'Configurações e conexões',body:'Gerencie perfil, conta, privacidade, ajuda e integrações. Vincule Google ou Outlook nas opções da conta e consulte as conexões com Drive e Spotify conforme os recursos habilitados.',mobile:'Gerencie conta, privacidade, ajuda e conexões nas configurações.'}
-];
-const extrasGuide={page:'extras',find:'#main > :first-child',tourScene:'extras-games',baseIndex:29,title:'Extras: pequenas pausas',body:'Explore os jogos e atividades extras disponíveis no computador e faça pequenas pausas entre os estudos.'};
-function expandGuide(base,mobile,logged){
- const copy=step=>({...step,...(mobile&&step.mobile?{body:step.mobile}:{} )});
- const original=base.map((step,i)=>({...step,baseIndex:Number.isInteger(step.baseIndex)?step.baseIndex:i})).filter(step=>step.page!=='ai');
+function expandGuide(mobile,logged,phone){
  const result=[];
- for(const step of original){
-  result.push(step);
-  if(step.baseIndex===9)result.push(...moreGuide.slice(0,2).map(copy),...workspaceGuide.map(copy),copy(moreGuide[2]));
-  if(step.baseIndex===17){result.push(copy(moreGuide[3]));if(!mobile&&logged)result.push(extrasGuide);}
+ let section='Início';
+ function add(page,tourScene,find,title,body,options={}){
+  result.push({page,tourScene,find,title,body,section,semester:THIRD,baseIndex:40+result.length,...options});
  }
- return result;
+ add('home','welcome','.pt-welcome','Seu dia na PsicoTeca','Vamos usar o 3º semestre como exemplo. Avance em Próximo ou escolha uma etapa no menu acima. Ao sair, você volta ao seu semestre.',{fallback:'.home-brand-hero',baseIndex:0});
+ if(mobile)add('home','menu-button','#pmMobileMenuToggle','O menu do site','Toque em ☰ para acessar as páginas e trocar de semestre. Você também pode abrir o menu deslizando para a direita.');
+ add('home','semester','#semesterCurrent','Escolha o semestre',mobile?'No menu, escolha o semestre para mudar as disciplinas. Use Disciplinas para ir direto a uma matéria.':'Troque de semestre aqui. O botão Disciplinas no menu lateral abre uma lista de atalhos para as matérias do período.',{fallback:'#semesterSelector, .course-intro'});
+ add('home','preferences',mobile?'#pmMobileTopbar .mobile-brand-actions':'.pt-home-actions','Conta, tema e avisos',logged?'Abra Minha conta para ver o perfil. O sino reúne avisos e convites. Use o botão de tema para alternar entre claro e escuro.':'Entre ou crie uma conta para acessar seu perfil e receber avisos pelo sino. Use o botão de tema para alternar entre claro e escuro.',{fallback:'.ps-home-account, #mobileProfileButton, .sidebar-theme-toggle, .pt-welcome'});
+ add('home','today','.home-schedule','Aulas de hoje e próximas aulas','Confira a data e a turma. Cada bloco mostra o horário e abre a matéria. Ver semana leva à grade completa.',{tip:'Durante as aulas, a linha de horário indica o momento atual. Nos semestres anteriores, este espaço fica reservado.'});
+ add('home','reading','.home-reading','Leitura do dia','Quando houver uma indicação, abra a leitura pelo título. Se houver mais de uma, expanda a lista. Biblioteca leva ao acervo.');
+ add('home','news','.pt-news','Notícias da PUCRS','Use as setas para trocar o destaque. Abra uma notícia para consultar a fonte oficial ou use Ver todas para conferir os outros avisos.');
+ if(mobile&&!q('#homeCourses [data-pt-list]')?.getClientRects().length)
+  add('home','layout','#homeCourses .course-intro','Disciplinas do semestre','Abaixo das notícias estão as matérias do semestre escolhido. Deslize para ver os cartões. É aqui que você pode reabrir o tutorial.');
+ else add('home','layout','#homeCourses [data-pt-list]','Cartões ou lista','Alterne entre a grade com capas e a lista compacta. As duas mostram as mesmas matérias do semestre.',{fallback:'#homeCourses .course-intro'});
+ section='Disciplinas';
+ add('home','course','#homeCourses [data-action="subject:observacao"]','Abra uma disciplina','Vamos usar Fundamentos e Técnicas em Observação e Entrevista, do 3º semestre. Abra a matéria para encontrar os materiais e as atividades.',{baseIndex:1,fallback:'#homeCourses .course-card-button'});
+ const subject=(scene,selector,title,body,options={})=>add('subject',scene,selector,title,body,{subject:course,fallback:'.pt-directory, .subject-hub-hero',...options});
+ subject('learn','.pt-group[aria-labelledby="ptGroup0"]','Aprender','Em Materiais e textos, procure slides e leituras. Estudos dirigidos traz perguntas comentadas. Em Podcasts, ouça os episódios da disciplina.',{tip:'Os materiais aparecem conforme são publicados. Quando houver uma atividade em andamento, procure Retomar de onde parei.'});
+ subject('practice','.pt-group[aria-labelledby="ptGroup1"]','Praticar','Use Simulados para testar conhecimentos, Estudos de caso para treinar uma conversa e Conceitos em cena para acompanhar uma história ilustrada.');
+ subject('review','.pt-group[aria-labelledby="ptGroup2"]','Revisar','Tente responder aos Flashcards antes de virar cada cartão. Em Conteúdos para revisar, consulte as explicações e os exemplos dos temas estudados.');
+ subject('interview','.ptc-cards [data-ptc-start="recado"]','Estudos de caso','No caso de Teresa, você escolhe uma de três respostas a cada fala. No fim, a devolutiva mostra as decisões importantes e as referências.',{tab:'cases',fallback:'.ptc-cards button, .ptc-list',tip:'Cada matéria apresenta apenas as conversas relacionadas ao seu conteúdo.'});
+ section='Exemplos do 2º semestre';
+ const example={semester:SECOND,subject:'meta'};
+ subject('story','[data-ps-scene="meta"]','Conceitos em cena','Em Metapsicologia, abra “O que eu fiz de errado?” e acompanhe a conversa de Lia com a analista. O final explica como a transferência aparece na história.',example);
+ subject('videos','.pt-directory a[href="metapsicologia-p2.html"]','Aulas gravadas','Em Metapsicologia, Aulas gravadas reúne os vídeos por capítulo. Abra o assunto que quer estudar e acompanhe a explicação.',example);
+ subject('exams','.subject-sim-ready .examcard','Simulados prontos e personalizados','Escolha uma prova pronta, responda e confira a correção. Com a conta conectada, você também pode criar um simulado e escolher a dificuldade e o número de questões.',{...example,tab:'tests',fallback:'.subject-sim-group .subject-sim-heading, #tests .sectiontop'});
+ section='Agenda e biblioteca';
+ add('calendar','agenda','.agenda-switch','Agenda e Horários','De volta ao 3º semestre. Alterne entre Provas e trabalhos, Horários de aula e Conteúdos das aulas. As datas e leituras aparecem conforme os cronogramas são publicados.',{tab:'horarios'});
+ add('calendar','group','.schedule-toolbar','Confira sua turma',phone?'Escolha sua turma e toque no dia que quer consultar ou em Semana para ver a grade completa. A turma também define as aulas no Início.':'Selecione sua turma para consultar a sala e os horários da semana. A escolha também define as aulas que aparecem no Início.',{tab:'horarios',fallback:'.schedule-class-picker, .schedule-day'});
+ add('books','library','.academic-access-card','Biblioteca','Procure livros no acervo. Para abrir materiais restritos, vincule o e-mail @edu.pucrs.br uma vez. Depois use seu login habitual.',{tip:'O vínculo libera o acesso acadêmico. No dia a dia, não é necessário entrar com Outlook.',fallback:'#psbLibrary h1, #psbLibrary .psb-book, #psbLibrary, .academic-access'});
+ section='Meu Espaço';
+ const ordered=phone?[0,1,3,4,2,5]:[0,1,2,3,4,5];
+ for(const i of ordered){
+  const [key,workspaceTarget,name,body,short,tip]=workTools[i];
+  add('workspace','workspace-'+key,'#psicoWorkspaceFrame',name,phone?short:body,{workspaceTarget,tip:logged?tip:i===0?'Entre na sua conta para guardar seus trabalhos em Meu Espaço.':undefined});
+ }
+ section='Comunidade e recursos';
+ if(!q('#nav [data-page="messages"]')?.hidden){
+  add('messages',logged?'communication':'guest-message',logged?'.dm-list-head':'.dm-login-panel', 'Comunicação',logged?'Pesquise um colega para conversar em particular, crie um grupo ou abra o Chat Geral. Dentro da conversa, compartilhe materiais e atividades.':'Entre na conta para conversar com colegas, criar grupos de estudo, participar do Chat Geral e compartilhar materiais.',{fallback:'.dm-channel-tabs, .dm-list, .dm-login-panel, .dm-chat-head'});
+ }
+ add('vacation','vacation-months','#vr-root .vr-semester-grid','Revisão de Férias: escolha o semestre','Escolha o cartão do 1º ou do 2º semestre para rever o que estudou na linha do tempo, sem trocar o semestre do site.',{baseIndex:16,fallback:'#vr-root .vr-overview, #navVacationReview'});
+ add('vacation','vacation-materials','#vr-root .vr-axis-event.is-selected','Explore a linha do tempo',mobile?'Veja agosto do 2º semestre. Deslize a linha do tempo para os lados e toque em um ponto para abrir o tema e seus materiais.':'Veja agosto do 2º semestre. Escolha um ponto colorido para abrir a explicação do tema e consultar os materiais disponíveis.',{baseIndex:17,fallback:'#vr-root .vr-axis-segment.is-expanded, #vr-root .vr-months, #vr-root .vr-month-detail'});
+ add('home','extras-games','#navExtrasGames','Extras',phone?'Os jogos de Extras ficam disponíveis no computador ou tablet. Entre na conta nesses aparelhos para jogar.':'Entre na conta e abra Extras para jogar. No PSICO, comece a digitar sem clicar no tabuleiro. Para mudar de jogo, use as abas.',{drawer:mobile,fallback:'#siteSidebar'});
+ add('settings','settings','.sh-section','Configurações','Gerencie seu perfil, a aparência, a privacidade e as conexões disponíveis, como e-mail acadêmico e Google Drive.',{fallback:'.sh-header, #main h1'});
+ add('help','help','.sh-header','Ajuda e suporte','Procure uma dúvida em Ajuda. Se algo falhar, use Relatar erro no menu e descreva o que estava fazendo.',{fallback:'#main h1, #navHelp'});
+ add('home','finish','#pmTourLaunch','Tudo pronto','Ao concluir, você volta ao semestre que estava usando. Para rever uma ferramenta, abra Tutorial e escolha a etapa pelo menu no topo.',{fallback:'#homeCourses .course-intro'});
+ return result.filter(step=>step.page!=='ai');
 }
 function workspaceCard(step){
  const frame=byId('psicoWorkspaceFrame');if(!frame||!step.workspaceTarget)return null;
@@ -148,7 +80,7 @@ function prepareWorkspace(step){
    const frame=byId('psicoWorkspaceFrame');
    try{
     const target=frame?.contentDocument?.querySelector(step.workspaceTarget);
-    if(target){target.scrollIntoView({block:'center',behavior:'instant'});resolve();return;}
+    if(target&&target.getBoundingClientRect().width){target.scrollIntoView({block:tourMobile?'start':'center',behavior:'instant'});resolve();return;}
    }catch(_){}
    if(++count>=24){resolve();return}
    setTimeout(check,80);
@@ -158,10 +90,10 @@ function prepareWorkspace(step){
 
 const byId=id=>document.getElementById(id);
 const q=s=>document.querySelector(s);
-let active=false,index=0,chosen='avaliacao',lastFocus=null,originSemester=null,changedSemester=false;
-let runSteps=steps,tourMobile=false,tourLoggedIn=false;
+let active=false,index=0,lastFocus=null,originSemester=null,originalScroll=0;
+let runSteps=[],tourMobile=false,tourLoggedIn=false;
 const isLoggedIn=()=>!!window.uentzoulAIAuth?.user?.();
-const originalIndex=()=>Number.isInteger(runSteps[index]?.baseIndex)?runSteps[index].baseIndex:(!tourMobile&&runSteps===steps?index:-1);
+const originalIndex=()=>Number.isInteger(runSteps[index]?.baseIndex)?runSteps[index].baseIndex:index;
 const tourScene=()=>runSteps[index]?.tourScene||'';
 let shell=null,spot=null,sidebarSpot=null,balloon=null,fadeTimer=0,frame=0,stepSerial=0;
 let lastRect=null,pendingScroll=false;
@@ -197,20 +129,21 @@ function build(){
  '<div class="pm-spotlight-interaction-shield" aria-hidden="true"></div>'+
  '<div class="pm-spotlight-ring" aria-hidden="true"></div>'+
  '<section class="pm-spotlight-popover" role="dialog" aria-modal="true" aria-labelledby="pmSpotlightTitle" tabindex="-1">'+
- '<div class="pm-spotlight-head"><span class="pm-spotlight-kicker">TOUR PELA PSICOTECA</span><button type="button" class="pm-spotlight-close" data-pmtour="close" aria-label="Fechar tutorial">×</button></div>'+
- '<h2 id="pmSpotlightTitle"></h2><div class="pm-spotlight-copy" tabindex="0" aria-label="Explicação da etapa"><p class="pm-spotlight-body"></p><p class="pm-spotlight-tip"></p></div>'+
+ '<div class="pm-spotlight-head"><span class="pm-spotlight-kicker" aria-label="TOUR PELA PSICOTECA"><span class="pm-jump-name" aria-hidden="true"></span><select class="pm-spotlight-jump" aria-label="Ir para uma etapa do tutorial"></select></span><span class="pm-spotlight-period"></span><button type="button" class="pm-spotlight-close" data-pmtour="close" aria-label="Fechar tutorial">×</button></div>'+
+ '<h2 id="pmSpotlightTitle" aria-live="polite" aria-atomic="true"></h2><div class="pm-spotlight-copy" tabindex="0" aria-label="Explicação da etapa"><p class="pm-spotlight-body"></p><p class="pm-spotlight-tip"></p></div>'+
  '<div class="pm-spotlight-track"><span></span></div>'+
  '<div class="pm-spotlight-actions"><button type="button" class="pm-spotlight-skip" data-pmtour="close">Pular</button><span class="pm-spotlight-counter"></span>'+
  '<button type="button" class="pm-spotlight-back" data-pmtour="back">Voltar</button>'+
  '<button type="button" class="pm-spotlight-next" data-pmtour="next">Próximo <span aria-hidden="true">→</span></button></div></section>';
+ shell.querySelector('.pm-spotlight-jump').addEventListener('change',event=>show(Number(event.target.value)));
  document.body.appendChild(shell);
  sidebarSpot=document.createElement('div');sidebarSpot.className='pm-spotlight-sidebar-ring';sidebarSpot.setAttribute('aria-hidden','true');shell.appendChild(sidebarSpot);
  spot=shell.querySelector('.pm-spotlight-ring');
  balloon=shell.querySelector('.pm-spotlight-popover');
 }
-function page(){return q('#nav [data-page].active')?.dataset.page||''}
+function page(){return window.uentzoulCurrentRoute?.()?.page||q('#nav [data-page].active')?.dataset.page||''}
 function navigate(p){
- if(page()===p)return;
+ if(page()===p&&!q('#main.vr-active'))return;
  const btn=q('#nav [data-page="'+p+'"]');
  if(btn)btn.click();
 }
@@ -229,24 +162,25 @@ function available(selector){
  // Não destacar elementos que ficam fora da largura visível do celular.
  return r.width>0&&r.height>0&&r.right>2&&r.left<innerWidth-2?n:null;
 }
-function chooseSubject(){
- if(page()==='subject'){
-  const back=q('#main [data-action="subjectArea:home"]');
-  if(back)back.click();
+function selectSemester(id){
+ const current=window.uentzoulCurrentRoute?.()?.semester||q('.semester-option[aria-current="true"]')?.dataset.semester;
+ if(id&&current!==id)q('.semester-option[data-semester="'+id+'"]')?.click();
+}
+function chooseSubject(subject){
+ const route=window.uentzoulCurrentRoute?.();
+ if(route?.page==='subject'&&route.subject===subject){
+  q('#main [data-action="subjectArea:home"]')?.click();
   return;
  }
  navigate('home');
- const button=q('#main [data-action="subject:'+chosen+'"]')||q('#nav [data-action="subject:'+chosen+'"]')||q('#main .course-card-button');
- if(button)button.click();
-}
-function selectTab(step){
- const selector=step.page==='calendar'?'[data-action="agenda-tab:'+step.tab+'"]':step.page==='exams'?'[data-ge-tab="'+step.tab+'"]':'[data-dm-tab="'+step.tab+'"]';
- const tab=q('#main '+selector);
- if(tab&&!tab.matches('[aria-selected="true"],[aria-pressed="true"],.selected,.active'))tab.click();
+ const selector='[data-action="subject:'+subject+'"]';
+ (q('#homeCourses '+selector)||q('#subjectNav '+selector))?.click();
 }
 function prep(step){
+ if(step.page!=='vacation'&&q('#main.vr-active'))window.PSICO_VACATION_REVIEW?.close?.();
+ if(tourMobile&&!step.drawer&&step.tourScene!=='semester')window.pmMobileDrawer?.close?.();
+ selectSemester(step.semester);
  if(step.workspaceTarget)return prepareWorkspace(step);
- document.querySelectorAll('.pm-tour-day-lesson').forEach(n=>n.classList.remove('pm-tour-day-lesson'));
  if(step.page==='vacation'){
   // Mostra a revisão do semestre em uso, sem mudar o seletor do usuário.
   const overview=step.tourScene==='vacation-months';
@@ -255,8 +189,9 @@ function prep(step){
    let attempts=0;
    const start=()=>{
     const api=window.PSICO_VACATION_REVIEW;
+    if(!active||runSteps[index]!==step){resolve();return;}
     if(api?.show){const period=window.uentzoulCurrentRoute?.()?.semester==='2026/1'?1:2;Promise.resolve(overview?api.show():api.show(period)).then(resolve,reject);return;}
-    if(!active||runSteps[index]!==step||attempts++>=12){resolve();return;}
+    if(attempts++>=12){resolve();return;}
     setTimeout(start,90);
    };
    start();
@@ -268,78 +203,36 @@ function prep(step){
     const month=q('#vr-root [data-vr-month="'+firstMonth+'"]');
     if(month&&month.getAttribute('aria-expanded')!=='true')month.click();
     const firstEvent=q('#vr-panel-'+firstMonth+' [data-vr-event]');
-    if(firstEvent&&firstEvent.getAttribute('aria-expanded')!=='true')firstEvent.click();
+    if(!tourMobile&&firstEvent&&firstEvent.getAttribute('aria-expanded')!=='true')firstEvent.click();
    }
   });
  }
  if(step.page==='subject'){
-  if(step.tab==='docs'){
-   // Acesse de verdade Materiais e textos; não marque nenhum material durante o tour.
-   if(page()!=='subject')chooseSubject();
-   const docs=q('#main .subject-hub-menu [data-action="subjectArea:docs"]');
-   if(docs)docs.click();
-  }else if(step.tab==='tests'){
-   if(!q('#main #tests .subject-sim-groups')){chooseSubject();q('#main [data-action="subjectArea:tests"]')?.click();}
-  }else chooseSubject();
- }else navigate(step.page);
- // "Chat Geral" é um contato fixo logo abaixo da busca, não uma aba no cabeçalho.
- if(step.page==='messages' && step.tab==='global'){
-  const search=q('#dmUserSearch');
-  if(search?.value){search.value='';search.dispatchEvent(new Event('input',{bubbles:true}));}
+  chooseSubject(step.subject);
+  if(step.tab)q('#main .pt-directory [data-action="subjectArea:'+step.tab+'"]')?.click();
+ }else{
+  navigate(step.page);
+  if(step.page==='calendar'&&step.tab){
+   const view=q('#main .agenda-switch [data-action="agenda-tab:'+step.tab+'"]');
+   if(view&&view.getAttribute('aria-selected')!=='true')view.click();
+  }
  }
- if(step.tab&&step.page!=='subject')selectTab(step);
- if(tourMobile&&tourLoggedIn&&step.tourScene==='global-chat'&&!q('#main .dm-shell.has-conversation .dm-chat-head .dm-global-avatar')){
-  // No celular, o chat aberto ocupa outra tela: mostre a conversa, não o item oculto da lista.
-  q('#main #dmContacts [data-dmw-global]')?.click();
- }
- if(step.page==='messages'&&step.tab==='global'&&originalIndex()===13&&tourLoggedIn){
-  // O compartilhamento só é mostrado dentro de uma conversa aberta.
-  const general=q('#main #dmContacts [data-dmw-global]');
-  if(general)general.click();
- }
- if(originalIndex()===7){
-  // Marcador visual temporário; não modifica nem salva o conteúdo real.
-  mondayClassRow()?.classList.add('pm-tour-day-lesson');
- }
-}
-function calendarEventDay(){
- const cells=[...document.querySelectorAll('#main .agenda-calendar .agenda-cal-day[data-calendar-date]')];
- const withExams=cells.filter(el=>el.querySelector('.agenda-cal-event'));
- if(!withExams.length)return null;
- const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'});
- return withExams.find(el=>el.dataset.calendarDate>=today)||withExams[withExams.length-1];
-}
-function mondayClassRow(){
- const group=q('#main .agenda-daygroup[data-agenda-date="2026-11-16"]');
- if(!group)return null;
- return [...group.querySelectorAll('.agenda-classrow')].find(el=>/metapsicologia/i.test(el.textContent||''))||
-  group.querySelector('.agenda-classrow')||group;
 }
 function findNode(step){
- if(step.workspaceTarget){const node=workspaceCard(step);return {node,login:false};}
- if(step.tourScene==='guest-message'){
-  const signIn=targetNode('#main .dm-login-panel [data-account-action="open"]')||
-   targetNode('#main .dm-login-panel');
-  if(signIn)return {node:signIn,login:true};
+ if(step.tourScene==='vacation-materials'){
+  const axis=targetNode('#vr-root .vr-axis-scroll');
+  const point=targetNode(step.find);
+  if(axis&&(tourMobile||!point||point.getBoundingClientRect().left<axis.getBoundingClientRect().left-2))return {node:axis,login:false};
  }
- if(tourMobile){
-  const focused={
-   1:()=>targetNode('#homeCourses [data-action="subject:avaliacao"]')?.closest('.course-card')||targetNode('#homeCourses .course-card'),
-   2:()=>targetNode('#main .subject-hub-menu [data-action="subjectArea:trail"]'),
-   5:()=>calendarEventDay(),
-   6:()=>targetNode('#main .schedule-day:has(.schedule-lesson)'),
-   7:()=>mondayClassRow(),
-   10:()=>tourLoggedIn?targetNode('#main .dm-list .dm-search-label')||targetNode('#main .dm-list-head'):null,
-   11:()=>tourLoggedIn?targetNode('#main [data-dm-new-group]'):null,
-   12:()=>tourLoggedIn?targetNode('#main .dm-shell.has-conversation .dm-chat-head:has(.dm-global-avatar)')||targetNode('#main #dmContacts [data-dmw-global]'):null,
-   13:()=>tourLoggedIn?targetNode('#main [data-dmv-share-open]')||targetNode('#main .dm-composer'):null
-  }[originalIndex()]?.();
-  if(focused)return {node:focused,login:false};
+ if(step.tourScene==='vacation-months'&&!tourMobile&&innerWidth<1440){
+  const card=targetNode('#vr-root .vr-semester-grid .vr-semester-card:last-child');
+  if(card)return {node:card,login:false};
  }
+ if(step.workspaceTarget){const node=workspaceCard(step);if(node)return {node,login:false};}
  let node=targetNode('#main '+step.find)||targetNode(step.find);
  if(tourMobile&&node){
   if(node.matches('.subject-hub-menu'))node=targetNode('#main .subject-hub-menu .subject-hub-card')||node;
-  if(node.matches('.agenda-switch'))node=targetNode('#main .agenda-switch button')||node;
+
   if(node.matches('.ge-generator'))node=targetNode('#main .ge-generator button, #main .ge-generator select')||node;
  }
  if(node)return {node,login:false};
@@ -360,14 +253,16 @@ function currentRect(node){
 function sidebarNode(step){
  if(!step)return null;
  if(step.page==='vacation')return available('#navVacationReview');
+ if(step.tourScene==='preferences')return available('.sidebar-theme-toggle');
+ if(step.tourScene==='semester')return available('#ptSubjects');
+ if(step.tourScene==='extras-games')return null;
  if(step.page==='subject'){
-  return available('#subjectNav [data-action="subject:'+chosen+'"]')||
-         available('#nav [data-page="home"]');
+  return available('#ptSubjects');
  }
  return available('#nav [data-page="'+step.page+'"]');
 }
 function updateSidebarHighlight(step){
- document.querySelectorAll('#nav .pm-tour-nav-current').forEach(el=>el.classList.remove('pm-tour-nav-current'));
+ document.querySelectorAll('#nav .pm-tour-nav-current,#ptSubjects.pm-tour-nav-current').forEach(el=>el.classList.remove('pm-tour-nav-current'));
  document.querySelectorAll('.pm-tour-day-lesson').forEach(el=>el.classList.remove('pm-tour-day-lesson'));
  const node=sidebarNode(step);
  if(node)node.classList.add('pm-tour-nav-current');
@@ -451,17 +346,7 @@ function calendarWeekRect(node){
   right:last.right,bottom:Math.max(...row.map(e=>e.getBoundingClientRect().bottom)),
   width:last.right-first.left,height:Math.max(...row.map(e=>e.getBoundingClientRect().bottom))-first.top};
 }
-function targetVisualBounds(node,mobile){
- if(originalIndex()===5 && node.matches('.agenda-cal-day'))return calendarWeekRect(node);
- if(mobile&&originalIndex()===6&&node.matches('.schedule-day')){
-  // Etapa 9/18: enquadra o cartão inteiro da segunda-feira, do título
-  // à última aula, mantendo todos os horários visíveis.
-  return node.getBoundingClientRect();
- }
- // A data aparece na faixa anexada à própria aula; destacar só a aula
- // de Metapsicologia, não todos os outros encontros de segunda-feira.
- return node.getBoundingClientRect();
-}
+function targetVisualBounds(node,mobile){return node.getBoundingClientRect()}
 function clipVisualBounds(r,zone){
  const left=clamp(r.left-5,6,innerWidth-26);
  const right=clamp(r.right+5,left+16,innerWidth-6);
@@ -479,7 +364,7 @@ function cancelMobileScroll(){
 function positionMobileTarget(node){
  // O Safari oscilava ao usar scroll suave mais correção tardia, sobretudo
  // nos passos 6/22 e 9/22. Reposiciona uma única vez antes de mostrar o recorte.
- if(['menu-button','menu-list','preferences','semester'].includes(tourScene()))return;
+ if(['menu-button','menu-list','preferences','semester','extras-games'].includes(tourScene()))return;
  if(mobilePositionAttempts>0)return;
  const zone=mobileShowcase(),r=targetVisualBounds(node,true),room=zone.bottom-zone.top;
  if(room<50)return;
@@ -514,7 +399,7 @@ function layout(scrollTarget=false){
   spot.style.display='none';if(sidebarSpot)sidebarSpot.hidden=true;
   shell.querySelector('.pm-spotlight-svg').setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);
   shell.querySelector('.pm-spotlight-path').setAttribute('d','M 0 0 H '+innerWidth+' V '+innerHeight+' H 0 Z');
-  if(!tourMobile)positionPopover({left:innerWidth/2,right:innerWidth/2,top:innerHeight/2,bottom:innerHeight/2,width:0,height:0});
+  if(tourMobile)positionPopover(null);else positionPopover({left:innerWidth/2,right:innerWidth/2,top:innerHeight/2,bottom:innerHeight/2,width:0,height:0});
   return;
  }
  if(originalIndex()===7&&node.matches('.agenda-classrow'))node.classList.add('pm-tour-day-lesson');
@@ -532,7 +417,7 @@ function layout(scrollTarget=false){
  }
  const zone=mobile?mobileShowcase():null;
  const visual=targetVisualBounds(node,mobile);
- const fixedMobile=['menu-button','menu-list','preferences','semester'].includes(tourScene());
+ const fixedMobile=['menu-button','menu-list','preferences','semester','extras-games'].includes(tourScene());
  if(mobile&&!fixedMobile&&(visual.bottom<zone.top+4||visual.top>zone.bottom-4)){
   // Alvo fora do espaço visível: não destaque um recorte falso.
   spot.style.display='none';
@@ -549,7 +434,7 @@ function layout(scrollTarget=false){
   const top=clamp(side.top+8,6,innerHeight-90);
   const bottom=clamp(Math.min(side.bottom-8,popup.top-12),top+40,innerHeight-6);
   r={left,right,top,bottom,width:right-left,height:bottom-top};
- }else if(mobile&&['menu-button','semester','preferences'].includes(tourScene())){
+ }else if(mobile&&['menu-button','semester','preferences','extras-games'].includes(tourScene())){
   r=currentRect(node);
  }else if(mobile)r=clipVisualBounds(visual,zone);
  else r=originalIndex()===7?currentRect({getBoundingClientRect:()=>visual}):currentRect(node);
@@ -563,10 +448,12 @@ function layout(scrollTarget=false){
 }
 
 function renderCopy(step){
- const found=findNode(step);
+ shell.querySelector('.pm-spotlight-jump').value=String(index);
+ shell.querySelector('.pm-jump-name').textContent=step.section;
+ shell.querySelector('.pm-spotlight-period').textContent=step.page==='vacation'?'Férias':step.semester===SECOND?'2º semestre':'3º semestre';
  shell.querySelector('#pmSpotlightTitle').textContent=step.title;
  const mobile=tourMobile;
- const extra=mobile?'':(found.login?(step.login||'Entre na sua conta para usar este recurso.'):(step.tip||''));
+ const extra=mobile?'':step.tip||'';
  shell.querySelector('.pm-spotlight-body').textContent=step.body;
  shell.querySelector('.pm-spotlight-copy').scrollTop=0;
  // No celular há um único texto curto; no desktop mantemos as dicas.
@@ -581,9 +468,10 @@ function renderCopy(step){
 function syncMobileMenu(step){
  if(!tourMobile)return;
  const drawer=window.pmMobileDrawer;
- if(step.tourScene==='menu-list'||step.tourScene==='semester'){
+ if(step.drawer||step.tourScene==='menu-list'||step.tourScene==='semester'){
   drawer?.open?.();
   drawer?.scrollToTop?.();
+  if(step.drawer)q(step.find)?.scrollIntoView({block:'center',behavior:'instant'});
  }else drawer?.close?.();
 }
 function show(n){
@@ -630,46 +518,55 @@ function move(dir){
 }
 function open(){
  if(active)return;
- build();lastFocus=document.activeElement;
- originSemester=q('.semester-option[aria-current="true"]')?.dataset.semester||null;
- changedSemester=!!(originSemester&&originSemester!=='2026/2');
- if(changedSemester)q('.semester-option[data-semester="2026/2"]')?.click();
+ build();lastFocus=document.activeElement;originalScroll=window.scrollY;
+ originSemester=window.uentzoulCurrentRoute?.()?.semester||q('.semester-option[aria-current="true"]')?.dataset.semester||THIRD;
  tourMobile=innerWidth<=760;
-  tourLoggedIn=isLoggedIn();
-  runSteps=expandGuide(tourMobile?(tourLoggedIn?mobileSteps:mobileGuestSteps):(tourLoggedIn?steps:desktopGuestSteps),tourMobile,tourLoggedIn);
-  document.documentElement.dataset.pmTourAuth=tourLoggedIn?'logged':'guest';
- // Qualquer gesto já iniciado deve terminar antes do bloqueio total da tela.
+ tourLoggedIn=isLoggedIn();
+ const phone=window.PSICO_NOTEBOOK_IS_PHONE?.()??byId('navExtrasGames')?.disabled??false;
+ runSteps=expandGuide(tourMobile,tourLoggedIn,phone);
+ const jump=shell.querySelector('.pm-spotlight-jump');
+ jump.replaceChildren();
+ let group;
+ runSteps.forEach((step,i)=>{
+  if(!group||group.label!==step.section){
+   group=document.createElement('optgroup');group.label=step.section;jump.append(group);
+  }
+  group.append(new Option((i+1)+' · '+step.title,String(i)));
+ });
+ document.documentElement.dataset.pmTourAuth=tourLoggedIn?'logged':'guest';
  window.pmMobileDrawer?.cancelGesture?.();
  window.pmMobileDrawer?.close?.();
- active=true;shell.hidden=false;document.documentElement.classList.add('pm-tour-running');
+ active=true;shell.hidden=false;
+ document.documentElement.classList.add('pm-tour-running');
+ window.dispatchEvent(new Event('psico:tour-start'));
  show(0);
 }
 function close(){
  if(!active)return;
- if(tourMobile&&pendingScroll)window.scrollTo({top:window.scrollY,behavior:'instant'});
  cancelMobileScroll();
  active=false;++stepSerial;
- delete document.documentElement.dataset.pmTourPreparing;
- if(spot)spot.style.visibility='';
  clearTimeout(fadeTimer);shell.hidden=true;
  window.pmMobileDrawer?.close?.();
- document.documentElement.classList.remove('pm-tour-running');
- delete document.documentElement.dataset.pmTourStep;
- delete document.documentElement.dataset.pmTourScene;
-  delete document.documentElement.dataset.pmTourAuth;
- document.querySelectorAll('#nav .pm-tour-nav-current').forEach(el=>el.classList.remove('pm-tour-nav-current'));
- document.querySelectorAll('.pm-tour-day-lesson').forEach(el=>el.classList.remove('pm-tour-day-lesson'));
- if(sidebarSpot)sidebarSpot.hidden=true;
- if(changedSemester&&originSemester)q('.semester-option[data-semester="'+originSemester+'"]')?.click();
- changedSemester=false;
- // Ao concluir ou fechar, a navegação pode ter recriado a página Início:
- // recoloca o botão sem exigir recarregamento ou gesto do usuário.
- insertEntry();
- requestAnimationFrame(()=>{
+ if(q('#main.vr-active'))window.PSICO_VACATION_REVIEW?.close?.();
+ try{
+  selectSemester(originSemester);
+  navigate('home');
+ }finally{
+  window.dispatchEvent(new Event('psico:tour-end'));
+  document.documentElement.classList.remove('pm-tour-running');
+  delete document.documentElement.dataset.pmTourPreparing;
+  for(const key of ['pmTourStep','pmTourScene','pmTourAuth'])delete document.documentElement.dataset[key];
+  document.querySelectorAll('#nav .pm-tour-nav-current,#ptSubjects.pm-tour-nav-current').forEach(el=>el.classList.remove('pm-tour-nav-current'));
+  if(sidebarSpot)sidebarSpot.hidden=true;
   insertEntry();
-  const original=lastFocus?.isConnected?lastFocus:byId('pmTourLaunch');
-  original?.focus?.({preventScroll:true});
- });
+  requestAnimationFrame(()=>{
+   if(active||page()!=='home')return;
+   insertEntry();
+   window.scrollTo({top:originalScroll,behavior:'instant'});
+   const original=lastFocus?.isConnected?lastFocus:byId('pmTourLaunch');
+   original?.focus?.({preventScroll:true});
+  });
+ }
 }
 function click(event){
  if(event.target.closest('#pmTourLaunch')){event.preventDefault();markTourOpened();open();return}
@@ -704,18 +601,19 @@ function blockManualScroll(event){
 }
 function blockScrollKeys(event){
  if(!active)return;
- if(event.target?.closest?.('.pm-spotlight-copy'))return;
+ if(event.target?.closest?.('.pm-spotlight-copy,select,button'))return;
  if([' ','Spacebar','PageUp','PageDown','Home','End','ArrowUp','ArrowDown'].includes(event.key)){
   event.preventDefault();
  }
 }
 function keys(event){
  if(!active)return;
+ if(event.target?.matches?.('.pm-spotlight-jump')&&!['Tab','Escape'].includes(event.key))return;
  if(event.key==='Escape'){event.preventDefault();close();return}
  if(event.key==='ArrowRight'&&document.activeElement?.tagName!=='INPUT'){event.preventDefault();move(1);return}
  if(event.key==='ArrowLeft'&&document.activeElement?.tagName!=='INPUT'){event.preventDefault();move(-1);return}
  if(event.key!=='Tab')return;
- const nodes=[...shell.querySelectorAll('button:not([disabled]), .pm-spotlight-copy[tabindex="0"]')];
+ const nodes=[...shell.querySelectorAll('select, button:not([disabled]), .pm-spotlight-copy[tabindex="0"]')];
  const first=nodes[0],last=nodes[nodes.length-1];
  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
  if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
@@ -753,6 +651,7 @@ function init(){
  document.addEventListener('wheel',blockManualScroll,{capture:true,passive:false});
  document.addEventListener('touchmove',blockManualScroll,{capture:true,passive:false});
  document.addEventListener('keydown',blockScrollKeys,true);
+ window.addEventListener('popstate',()=>{if(active)close()},{capture:true});
  window.pmStartSpotlightTour=open;
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
