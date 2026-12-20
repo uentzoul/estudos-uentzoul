@@ -2028,7 +2028,7 @@ test('Concentração oferece três faixas de jazz e três lo-fi com créditos, l
  assert.equal(sounds.filter(item=>!item.group).length,6);
  assert.ok(source.includes('for(const item of sounds)'));
  assert.ok(source.includes("soundGroups.get(item.group||'Sons ambientes')"));
- assert.match(workspace,/concentracao\.html\?v=20261215-fluid-v1/);
+ assert.match(workspace,/concentracao\.html\?v=20261220-transicao/);
 });
 
 test('Podcast mobile mantém player e transcrição, com opções secundárias recolhidas',()=>{

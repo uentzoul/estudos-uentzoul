@@ -395,7 +395,7 @@ function showShelf(animate=true){
 function openShelfBook(bookId,button,record=true){
  if(!data.books.some(b=>b.id===bookId))return;
  // No tutorial a capa e o destaque não devem competir nem criar histórico de leitura.
- const touring=document.documentElement.classList.contains('nb-tour-active');
+ const touring=!!button?.closest('.nb-tour-active');
  const from=!touring&&button?.querySelector('.nb-shelf-cover');
  const update=()=>{
   if(record&&!touring&&shelfOpen&&!studyMode){try{history.pushState({psicomoodleCaderno:'book',bookId},'','#caderno-livro')}catch(_){}}
