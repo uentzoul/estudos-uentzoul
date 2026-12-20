@@ -172,8 +172,8 @@ html body .app>#main.main:has(>.home-brand-hero){padding-top:10px!important}
 html #main>.home-brand-hero~.home-daily,html #main>.home-brand-hero~#homeCourses .course-grid,html #main>.home-brand-hero~#homeCourses .course-intro{animation:none!important}
 @media(prefers-reduced-motion:no-preference){
 html.app-ready:not([data-ps-motion=off],[data-ps-motion=minimal],[data-ps-quality=performance]) #main .pt-vapor{animation:pt-wind 36s ease-in-out infinite alternate}
-html.app-ready:not([data-ps-motion=off],[data-ps-motion=minimal]) #main .home-brand-pending~.home-daily,html.app-ready:not([data-ps-motion=off],[data-ps-motion=minimal]) #main .home-brand-pending~#homeCourses .course-grid{animation:pt-rise .38s ease-out both!important}
-html.app-ready:not([data-ps-motion=off],[data-ps-motion=minimal]) #main .home-brand-pending~#homeCourses .course-grid{animation-delay:.1s!important}
+html.app-ready:not([data-ps-intro],[data-ps-motion=off],[data-ps-motion=minimal]) #main .home-brand-pending~.home-daily,html.app-ready:not([data-ps-intro],[data-ps-motion=off],[data-ps-motion=minimal]) #main .home-brand-pending~#homeCourses .course-grid{animation:pt-rise .38s ease-out both!important}
+html.app-ready:not([data-ps-intro],[data-ps-motion=off],[data-ps-motion=minimal]) #main .home-brand-pending~#homeCourses .course-grid{animation-delay:.1s!important}
 html:not([data-ps-motion=off],[data-ps-motion=minimal]) .pt-news-art{transition:transform .45s ease,filter .2s ease}
 html:not([data-ps-motion=off],[data-ps-motion=minimal]) .pt-feature:hover .pt-news-art{transform:scale(1.035)}
 }
@@ -333,8 +333,6 @@ html[data-pm-left-collapsed="true"] #siteSidebar #ptSubjects .pt-chevron{display
  #main #homeCourses .course-intro .pt-toggle{display:none!important}
 }
 
-/* No início a marca faz o desenho de entrada. Evita contornar peças que já não são cartões. */
-body:has(#main>.home-brand-hero) #psicoFirstDrawing{display:none!important}
 #main #homeCourses .course-card-button:focus-visible,#siteSidebar #ptSubjects:focus-visible{outline:2px solid var(--pt-link);outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){
  html.app-ready:not([data-ps-motion=off],[data-ps-motion=minimal]) #main .home-brand-pending .pt-welcome{animation:pt-rise .5s ease .2s both}

@@ -64,13 +64,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 const root=document.documentElement,motion=window.PsicoMotion;
 if(root.dataset.psQuality==='performance'||!motion?.enabled()||document.hidden||!window.requestAnimationFrame)return;
 const ns='http://www.w3.org/2000/svg';
-const phases={shell:[70,490],nav:[210,720],subjects:[340,850],daily:[490,1050],heading:[600,1070],cards:[720,1320],footer:[1040,1460],other:[320,950]};
-const total=1510;
+const phases={shell:[70,490],nav:[210,720],subjects:[340,850],daily:[580,1120],heading:[640,1110],cards:[825,1440],footer:[1040,1510],other:[320,950]};
+const total=1620;
+// Início e fim do desenho, seguidos pela dissolução sobre o conteúdo.
+const strokes={
+ shell:[0,410,380,645],nav:[90,490,495,820],subjects:[200,590,615,885],
+ panel:[45,760,745,1170],divider:[245,695,755,1090],campus:[175,650,705,1020],
+ detail:[360,775,815,1090],heading:[495,885,880,1130],cards:[510,1060,1090,1440],
+ other:[170,650,700,1020]
+};
 function introProgress(t,start,end){const x=Math.max(0,Math.min(1,(t-start)/(end-start)));return x*x*(3-2*x)}
 // Só animar os nós medidos na abertura. Os cartões recriados depois já entram visíveis.
 const entrances=[
  [
-  "#siteSidebar",
+  ":is(#siteSidebar,#pmMobileTopbar)",
   "shell"
  ],
  [
@@ -82,7 +89,7 @@ const entrances=[
   "subjects"
  ],
  [
-  "#main .home-day-panel",
+  "#main > .home-daily",
   "daily"
  ],
  [
@@ -90,7 +97,7 @@ const entrances=[
   "heading"
  ],
  [
-  "#main .course-card",
+  "#main #homeCourses .course-grid",
   "cards"
  ],
  [
@@ -102,7 +109,7 @@ const entrances=[
   "other"
  ],
  [
-  "#main .ps-home-account-slot",
+  "#main .pt-home-actions",
   "nav"
  ]
 ];
@@ -127,20 +134,27 @@ html[data-ps-intro] #main:has(>.home-brand-hero) :is(.home-daily,.course-intro,.
 @media(prefers-reduced-motion:no-preference){
 ${entrances.map(([selector,phase])=>'html.app-ready[data-ps-intro="active"]:not([data-ps-fading]) '+selector+'{opacity:var(--pi-'+phase+',0)!important}').join('\n')}
 }
-#psicoFirstDrawing{position:fixed;inset:0;width:100%;height:100%;z-index:110;pointer-events:none;overflow:hidden;color:var(--ink);contain:strict}
-#psicoFirstDrawing rect,#psicoFirstDrawing path{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#psicoFirstDrawing{position:fixed;inset:0;width:100%;height:100%;z-index:110;pointer-events:none;overflow:hidden;color:var(--pt-link,var(--ink));contain:strict}
+#psicoFirstDrawing [data-trace]{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#psicoFirstDrawing [data-trace="panel"]{stroke-width:1.65}
+#psicoFirstDrawing [data-trace="campus"]{stroke-width:1.15}
+#psicoFirstDrawing [data-trace="control"],#psicoFirstDrawing [data-trace="photo"]{stroke-width:1}
+#psicoFirstDrawing [data-trace="course"]{stroke-width:1.6}
 @media(prefers-reduced-motion:reduce){#psicoFirstDrawing{display:none}}
 `;
 document.head.append(style);
 root.dataset.psIntro='active';
 let finished=false,started=false,scheduled=false,frame=0,watchdog=0,zero=0,layer=null,shapes=[];
-const rootObserver=new MutationObserver(()=>{if(!motion.enabled())finish();else requestStart()});
+let layoutChanged=true,resize,mutations;
+const observed=new WeakSet();
+function invalidate(){layoutChanged=true}
+const rootObserver=new MutationObserver(()=>{if(!motion.enabled())finish();else{invalidate();requestStart()}});
 rootObserver.observe(root,{attributes:true,attributeFilter:['class','data-ps-motion','data-pm-nav-ready','data-pm-left-collapsed']});
 function requestStart(){
  if(started||finished||scheduled||!root.classList.contains('app-ready')||root.dataset.pmNavReady!=='true')return;
  scheduled=true;
  // The deferred navigation script inserts the toggle and restores the rail.
- // Let its queued measurements and one paint finish before capturing any box.
+ // Let its queued measurements and one paint finish before tracing the layout.
  frame=requestAnimationFrame(()=>{frame=requestAnimationFrame(()=>{scheduled=false;start()})});
 }
 function navigationFallback(){
@@ -152,7 +166,7 @@ else navigationFallback();
 function finish(){
  if(finished)return;finished=true;
  cancelAnimationFrame(frame);clearTimeout(watchdog);
- rootObserver.disconnect();
+ rootObserver.disconnect();resize?.disconnect();mutations?.disconnect();
  layer?.remove();shapes=[];
  root.dataset.psIntro='done';delete root.dataset.psFading;
  for(const a of fades.splice(0))a.cancel();
@@ -164,6 +178,8 @@ function finish(){
  window.removeEventListener('resize',finish);
  window.removeEventListener('scroll',finish,true);
  window.removeEventListener('pagehide',finish);
+ window.removeEventListener('uentzoul:route',finish);
+ window.removeEventListener('popstate',finish);
 }
 function visibility(){if(document.hidden)finish()}
 function start(){
@@ -173,55 +189,140 @@ function start(){
   const side=document.getElementById('siteSidebar'),main=document.getElementById('main');
   if(!side||!main){finish();return}
   layer=document.createElementNS(ns,'svg');layer.id='psicoFirstDrawing';layer.setAttribute('aria-hidden','true');layer.setAttribute('focusable','false');document.body.append(layer);
-  // Capture final reserved boxes once. Late content never moves a running stroke.
-  collect();fadeIn();
+  // Só a geometria muda durante a hidratação. O relógio e os fades continuam.
+  if(main.querySelector(':scope > .home-brand-hero')){
+   if(window.ResizeObserver)resize=new ResizeObserver(invalidate);
+   mutations=new MutationObserver(invalidate);
+   for(const node of [main,side,document.getElementById('pmMobileTopbar')].filter(Boolean)){
+    mutations.observe(node,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','data-course-semester','data-home-archive']});
+   }
+  }
+  fadeIn();
   zero=performance.now();watchdog=setTimeout(finish,total+350);
   frame=requestAnimationFrame(tick);
  }catch(_){finish()}
 }
+// Duas linhas partem da borda superior do painel, seguindo os cantos reais.
+function panelEdges(box,radius){
+ const {left:x,right:r,top:y,bottom:b}=box,mid=(x+r)/2;
+ const d=Math.min(radius,(r-x)/2,(b-y)/2);
+ const arc=(sweep,dx,dy)=>'a'+d+' '+d+' 0 0 '+sweep+' '+dx+' '+dy;
+ return [
+  'M'+mid+' '+y+'H'+(x+d)+arc(0,-d,d)+'V'+(b-d)+arc(0,d,d)+'H'+mid,
+  'M'+mid+' '+y+'H'+(r-d)+arc(1,d,d)+'V'+(b-d)+arc(1,-d,d)+'H'+mid
+ ];
+}
+function divider(panel,section){
+ // A coluna de notícias vira uma linha na versão estreita.
+ if(section.left>panel.left+1)return 'M'+section.left+' '+section.top+'V'+section.bottom;
+ return 'M'+section.left+' '+section.top+'H'+section.right;
+}
 function collect(){
- const vw=document.documentElement.clientWidth,vh=window.innerHeight;
- layer.setAttribute('viewBox','0 0 '+vw+' '+vh);
+ const vw=root.clientWidth,vh=window.innerHeight;
  const next=[],frag=document.createDocumentFragment();
- function add(el,phase,delay=0,line=false,clip=null){
-  if(!el||next.length>=52||!el.getClientRects().length)return;
-  const box=el.getBoundingClientRect(),cs=getComputedStyle(el);
-  if(cs.visibility==='hidden'||box.width<5||box.height<5||box.right<=0||box.left>=vw||box.bottom<=0||box.top>=vh)return;
-  // Skip rows outside the sidebar scrollport, or almost entirely clipped.
+ const svg=(tag,attrs)=>{
+  const el=document.createElementNS(ns,tag);
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));
+  return el;
+ };
+ // Um pixel SVG corresponde a um pixel CSS. O recorte da tela não deve
+ // inventar uma borda onde um cartão real continua abaixo da dobra.
+ function measure(el){
+  if(!el)return null;
+  if(resize&&!observed.has(el)){resize.observe(el);observed.add(el)}
+  if(!el.getClientRects().length)return null;
+  const box=el.getBoundingClientRect();
+  if(box.width<4||box.height<4||box.right<=0||box.bottom<=0||box.left>=vw||box.top>=vh)return null;
+  const css=getComputedStyle(el);
+  if(css.visibility!=='visible')return null;
+  return {box,css,radius:Math.min(box.width/2,box.height/2,parseFloat(css.borderTopLeftRadius)||0)};
+ }
+ function trace(path,phase,delay=0,role='edge',ink='',parent=frag){
+  if(next.length>=80)return;
+  path.setAttribute('pathLength','1');
+  path.setAttribute('stroke-dasharray','1');
+  path.setAttribute('stroke-dashoffset','1');
+  path.setAttribute('data-trace',role);
+  if(ink)path.style.stroke=ink;
+  parent.append(path);next.push({path,phase,delay,role});
+ }
+ function line(d,phase,delay,role,ink){
+  trace(svg('path',{d}),phase,delay,role,ink);
+ }
+ function add(el,phase,delay=0,role='edge',clip=null){
+  const measured=measure(el);if(!measured)return;
+  const {box,css,radius}=measured;
   if(clip&&(box.bottom<=clip.top||box.top>=clip.bottom||box.right<=clip.left||box.left>=clip.right))return;
-  const x=Math.max(.7,box.left,clip?.left??0),y=Math.max(.7,box.top,clip?.top??0);
-  const w=Math.min(vw-.7,box.right,clip?.right??vw)-x,h=Math.min(vh-.7,box.bottom,clip?.bottom??vh)-y;
-  if(w<5||h<5)return;
-  const path=document.createElementNS(ns,line?'path':'rect');
-  if(line)path.setAttribute('d','M '+x+' '+(y+h-1)+' H '+(x+w));
-  else{
-   const radius=Math.min(16,w/2,h/2,parseFloat(cs.borderTopLeftRadius)||0);
-   for(const [k,v] of Object.entries({x,y,width:w,height:h,rx:radius}))path.setAttribute(k,String(v));
+  const accent=css.getPropertyValue('--course-accent').trim()||css.getPropertyValue('--class-color').trim();
+  const path=svg('rect',{x:box.left,y:box.top,width:box.width,height:box.height,rx:radius});
+  trace(path,phase,delay,role,accent?'color-mix(in srgb, '+accent+' 77%, var(--ink))':'');
+ }
+ function outline(part,phase,delay,role,parent){
+  const m=part.getScreenCTM();if(!m)return;
+  const path=svg('path',{d:part.getAttribute('d'),transform:'matrix('+[m.a,m.b,m.c,m.d,m.e,m.f].join(' ')+')'});
+  trace(path,phase,delay,role,'',parent);
+ }
+ function campus(pano){
+  const scene=measure(pano);if(!scene)return;
+  const {left:x,top:y,width,height}=scene.box;
+  const clip=svg('clipPath',{id:'pi-campus-clip'});
+  clip.append(svg('rect',{x,y,width,height}));frag.append(clip);
+  const group=svg('g',{'clip-path':'url(#pi-campus-clip)'});
+  // Reutiliza a própria ilustração, inclusive a escala e o espelhamento das alas.
+  for(const part of pano.querySelectorAll('path[data-pt-trace]')){
+   outline(part,'campus',Number(part.dataset.ptTrace),'campus',group);
   }
-  path.setAttribute('pathLength','1');path.setAttribute('stroke-dasharray','1');path.setAttribute('stroke-dashoffset','1');
-  const accent=cs.getPropertyValue('--course-accent').trim()||cs.getPropertyValue('--class-color').trim();
-  if(accent)path.style.stroke=accent;
-  frag.append(path);next.push({path,phase,delay});
+  frag.append(group);
  }
  const side=document.getElementById('siteSidebar'),main=document.getElementById('main');
- const sideBox=side?.getBoundingClientRect();
- add(side,'shell');
- // Use the actual compact rail geometry, including the newly inserted toggle.
- const collapsed=matchMedia('(min-width:761px)').matches&&root.dataset.pmLeftCollapsed==='true';
- if(collapsed){
-  add(side?.querySelector('#pmNavCollapse'),'nav',0,false,sideBox);
-  add(side?.querySelector('.sidebar-theme-toggle'),'nav',40,false,sideBox);
+ const home=main?.querySelector(':scope > .home-brand-hero');
+ const topbar=document.getElementById('pmMobileTopbar');
+ const bar=measure(topbar)?.box,rail=measure(side)?.box;
+ if(bar){
+  line('M'+bar.left+' '+(bar.bottom-1)+'H'+bar.right,'shell',0,'rail');
+  [...topbar.querySelectorAll('button')].forEach((el,i)=>add(el,'nav',i*35,'control',bar));
+ }else if(rail){
+  line('M'+(rail.right-1)+' '+rail.top+'V'+rail.bottom,'shell',0,'rail');
+  const collapsed=root.dataset.pmLeftCollapsed==='true';
+  if(collapsed){
+   add(side?.querySelector('#pmNavCollapse'),'nav',0,'control',rail);
+  }
+  const controls='.semester-current,.sidebar-theme-toggle,#nav .sidebtn.active,.sidebar-report-button';
+  [...side.querySelectorAll(controls)].forEach((el,i)=>add(el,'nav',i*35,'control',rail));
+  const icons=side.querySelectorAll('#nav .sidebtn>svg:first-child,#ptSubjects>svg:first-child');
+  [...icons].forEach((icon,i)=>{
+   const bounds=measure(icon)?.box;
+   if(!bounds||bounds.top<rail.top||bounds.bottom>rail.bottom)return;
+   for(const part of icon.querySelectorAll(':scope > path'))outline(part,'nav',i*24,'icon');
+  });
+  if(!home)for(const el of side.querySelectorAll('#subjectNav .sidebtn'))add(el,'subjects',0,'control',rail);
  }
- add(side?.querySelector('.semester-current'),'nav',0,false,sideBox);
- [...(side?.querySelectorAll('#nav .sidebtn,.mobile-brand-actions button,.mobile-subject-toggle')||[])].forEach((el,i)=>add(el,'nav',Math.min(i,8)*18,false,sideBox));
- [...(side?.querySelectorAll('#subjectNav .sidebtn,.navlbl')||[])].forEach((el,i)=>add(el,'subjects',Math.min(i,9)*16,el.classList.contains('navlbl'),sideBox));
- if(main?.querySelector('.home-brand-hero')){
-  [...main.querySelectorAll('.home-day-panel')].forEach((el,i)=>add(el,'daily',i*45));
-  // Draw reserved content areas, not the variable rows returned after authentication.
-  [...main.querySelectorAll('.home-day-body')].forEach((el,i)=>add(el,'daily',85+i*35,true));
-  add(main.querySelector('.course-intro'),'heading',0,true);
-  [...main.querySelectorAll('.course-card')].forEach((el,i)=>add(el,'cards',Math.min(i,10)*23));
-  add(main.querySelector('.ps-home-account-slot button'),'nav',70);
+ if(home){
+  const daily=main.querySelector(':scope > .home-daily'),panel=measure(daily);
+  if(panel){
+   for(const d of panelEdges(panel.box,panel.radius))line(d,'panel',0,'panel');
+   for(const el of daily.querySelectorAll(':scope > .home-day-panel.home-reading,:scope > .pt-news')){
+    const bounds=measure(el)?.box;
+    if(bounds)line(divider(panel.box,bounds),'divider',el.classList.contains('pt-news')?0:65,'divider');
+   }
+   campus(daily.querySelector('.pt-pano'));
+   add(daily.querySelector('.pt-lead'),'detail',0,'feature');
+   [...daily.querySelectorAll('.pt-news-row:not([hidden]) .pt-photo')].forEach((el,i)=>add(el,'detail',70+i*45,'photo'));
+   [...daily.querySelectorAll('.home-day-body .home-class-block')].forEach((el,i)=>add(el,'detail',i*55,'class'));
+   add(daily.querySelector('.home-reading-mini .psb-cover-frame'),'detail',70,'book');
+  }
+  for(const el of home.querySelectorAll('.pt-home-actions button'))add(el,'nav',75,'control');
+  add(main.querySelector('#pmTourLaunch'),'heading',50,'control');
+  [...main.querySelectorAll('#homeCourses .course-grid > .course-card')].forEach((el,i)=>{
+   const delay=Math.min(i,8)*35;
+   add(el,'cards',delay,'course');
+   const cover=measure(el.querySelector('.course-cover'))?.box;
+   if(cover){
+    const card=el.getBoundingClientRect();
+    const d=cover.right<card.right-3?'M'+cover.right+' '+cover.top+'V'+cover.bottom:'M'+cover.left+' '+cover.bottom+'H'+cover.right;
+    line(d,'cards',delay+100,'cover',getComputedStyle(el).getPropertyValue('--course-accent'));
+   }
+  });
  }else{
   [...(main?.children||[])].slice(0,12).forEach((el,i)=>add(el,'other',Math.min(i,7)*30));
  }
@@ -235,13 +336,17 @@ function tick(now){
   const t=Math.max(0,now-zero);
   if(t>=total){finish();return}
   if(root.dataset.psQuality==='performance'){finish();return}
-  const economy=root.dataset.psQuality==='balanced';if(now-lastTick<(economy?30:14)){frame=requestAnimationFrame(tick);return}lastTick=now;
+  const economy=root.dataset.psQuality==='balanced';if(!layoutChanged&&now-lastTick<(economy?30:14)){frame=requestAnimationFrame(tick);return}lastTick=now;
+  if(layoutChanged){layoutChanged=false;collect();}
   if(!fades.length)for(const [name,[start,end]] of Object.entries(phases)){const value=String(+introProgress(t,start,end).toFixed(3));if(phaseValues.get(name)!==value){phaseValues.set(name,value);root.style.setProperty('--pi-'+name,value)}}
-  for(const shape of shapes){const {path,phase,delay}=shape;
-   const [start,end]=phases[phase];
-   const draw=introProgress(t,start-150+delay,Math.min(end-110,start+300+delay));
-   const fade=1-introProgress(t,end-210,end+70);
-   const offset=String(+(1-draw).toFixed(3)),opacity=String(+(.65*fade).toFixed(3));if(shape.offset!==offset){shape.offset=offset;path.setAttribute('stroke-dashoffset',offset)}if(shape.opacity!==opacity){shape.opacity=opacity;path.setAttribute('opacity',opacity)}
+  for(const shape of shapes){const {path,phase,delay,role}=shape;
+   const [start,end,fadeAt,gone]=strokes[phase];
+   const draw=introProgress(t,start+delay,end+delay*.55);
+   const fade=1-introProgress(t,fadeAt+delay*.4,gone+delay*.35);
+   const strength=(role==='panel'||role==='course') ? .92 : role==='control' ? .48 : .74;
+   const offset=String(+(1-draw).toFixed(3)),opacity=String(+(strength*fade).toFixed(3));
+   if(shape.offset!==offset){shape.offset=offset;path.setAttribute('stroke-dashoffset',offset)}
+   if(shape.opacity!==opacity){shape.opacity=opacity;path.setAttribute('opacity',opacity)}
   }
   frame=requestAnimationFrame(tick);
  }catch(_){finish()}
@@ -254,5 +359,7 @@ document.addEventListener('visibilitychange',visibility);
 window.addEventListener('resize',finish,{passive:true});
 window.addEventListener('scroll',finish,{capture:true,passive:true});
 window.addEventListener('pagehide',finish,{once:true});
+window.addEventListener('uentzoul:route',finish);
+window.addEventListener('popstate',finish);
 requestStart();
 })();

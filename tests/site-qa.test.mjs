@@ -2600,7 +2600,7 @@ test('Fundo geométrico padrão é compartilhado pelas rotas sem alterar superf�
 test('Primeira pintura desenha os contornos reais e usa uma linha do tempo sem reiniciar os cartões',()=>{
  const source=read('psicoteca-motion.js');
  assert.doesNotThrow(()=>new vm.Script(source));
- assert.match(html,/psicoteca-motion\.js\?v=20261215-fluid-v1/);
+ assert.match(html,/psicoteca-motion\.js\?v=20261220-traco1/);
  assert.match(source,/root\.dataset\.psIntro='active'/);
  assert.match(source,/if\(started\|\|finished\)return/);
  assert.match(source,/root\.classList\.contains\('app-ready'\)/);
@@ -2618,13 +2618,38 @@ test('Primeira pintura desenha os contornos reais e usa uma linha do tempo sem r
  assert.match(source,/root\.dataset\.psIntro='done'/);
  assert.match(source,/document\.addEventListener\('pointerdown',finish/);
  assert.match(source,/prefers-reduced-motion:no-preference/);
- assert.equal((source.match(/\bcollect\(\);/g)||[]).length,1,'captura única, sem redesenhar quando chegam os dados');
- assert.doesNotMatch(source,/if\(dirty\)collect\(\)/);
+ assert.equal((source.match(/\bfadeIn\(\);/g)||[]).length,1,'uma entrada mesmo quando os dados alteram as medidas');
+ assert.match(source,/if\(layoutChanged\)\{layoutChanged=false;collect\(\);\}/);
+ assert.doesNotMatch(source.slice(source.indexOf('function collect(){'),source.indexOf('let lastTick=')),/fadeIn\(|zero\s*=|requestAnimationFrame/);
  const ramp=vm.runInNewContext(source.slice(source.indexOf('function introProgress('),source.indexOf("const style=document.createElement('style')",source.indexOf('function introProgress(')))+';introProgress');
  assert.equal(ramp(0,100,200),0);
  assert.equal(ramp(150,100,200),.5);
  assert.equal(ramp(300,100,200),1);
  for(const sel of ['#siteSidebar','#subjectNav','.home-day-panel','.course-card','.home-day-body'])assert.ok(source.includes(sel),sel);
+});
+
+test('O desenho acompanha o painel atual, as divisórias e a fachada em qualquer semestre',()=>{
+ const source=read('psicoteca-motion.js');
+ const helpers=source.slice(source.indexOf('function panelEdges('),source.indexOf('function collect(){'));
+ const {panelEdges,divider}=vm.runInNewContext(helpers+';({panelEdges,divider})');
+ const wide={left:253,top:174,right:1339,bottom:621};
+ const edges=panelEdges(wide,22);
+ assert.equal(edges.length,2);
+ assert.ok(edges.every(d=>d.startsWith('M796 174')&&d.endsWith('H796')));
+ assert.equal(divider(wide,{left:901,top:174,right:1339,bottom:621}),'M901 174V621');
+ assert.equal(divider(wide,{left:253,top:467,right:901,bottom:621}),'M253 467H901');
+ const phone={left:13,top:183,right:362,bottom:920};
+ assert.equal(divider(phone,{left:13,top:357,right:362,bottom:920}),'M13 357H362');
+ assert.match(panelEdges(phone,22)[0],/V898/,'o contorno real pode continuar fora da tela');
+ assert.doesNotMatch(read('inicio-campus.css'),/#psicoFirstDrawing\s*\{display:none/);
+ assert.match(read('inicio-campus.js'),/data-pt-trace=/);
+ assert.match(source,/part\.getScreenCTM\(\)/);
+ assert.match(source,/\.home-day-body \.home-class-block/);
+ assert.match(source,/\.course-grid > \.course-card/);
+ assert.match(source,/new ResizeObserver\(invalidate\)/);
+ assert.match(source,/resize\?\.disconnect\(\);mutations\?\.disconnect\(\)/);
+ assert.doesNotMatch(source,/2026\/[12]|2027\/1/);
+ assert.match(source,/window\.addEventListener\('uentzoul:route',finish\)/);
 });
 
 test('Cabeçalho das disciplinas reserva o tutorial desde o primeiro render e não muda a altura quando chega a conta',()=>{

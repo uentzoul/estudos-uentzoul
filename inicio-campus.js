@@ -45,7 +45,7 @@ const defs=`<defs>
 function draw(){
  const stars=repeat(36,i=>'<circle cx="'+(i*131%890)+'" cy="'+(4+i*53%81)+'" r="'+(.55+i%4*.2)+'"/>');
  const bays=repeat(7,y=>repeat(6,x=>'<g transform="translate('+x*32+' '+y*13+')"><use href="#p11bay"/>'+((x*5+y*3+x*y)%7<2?'<path fill="#ffda85" opacity="var(--windows)" d="M4 3H15V9H4ZM17 3H23V9H17Z"/>':'')+'</g>'));
- const wing='<path d="M0-5H192V120H0Z" fill="var(--shade)"/><path d="M0-5H192V0H0Z" fill="var(--lit)"/>'+bays+'<rect y="94" width="192" height="28" fill="url(#p11door)"/>'+repeat(7,i=>'<path d="M'+32*i+' 92v31" stroke="var(--stone)" stroke-width="4"/>');
+ const wing='<path data-pt-trace="0" d="M0-5H192V120H0Z" fill="var(--shade)"/><path d="M0-5H192V0H0Z" fill="var(--lit)"/>'+bays+'<rect y="94" width="192" height="28" fill="url(#p11door)"/>'+repeat(7,i=>'<path d="M'+32*i+' 92v31" stroke="var(--stone)" stroke-width="4"/>');
  const holes=repeat(16,i=>{let a=(i-7.5)*.175;let x=520+65*Math.sin(a),y=10+16*(1-Math.cos(a));return '<path d="M'+x+' '+y+'v112" stroke="var(--shade)" stroke-width=".48" opacity=".52"/>'+repeat(14,j=>'<rect x="'+(x+4.1*Math.cos(a))+'" y="'+(y+4+j*7.4)+'" width="'+(2.65*Math.cos(a))+'" height="1.9" fill="var(--deep)" opacity=".83"/>')});
  const canopy=repeat(5,i=>'<path d="M'+(425+i*6)+' '+(121+i*5)+' Q520 '+(84+7*i)+' '+(615-i*6)+' '+(121+i*5)+'"/>');
 
@@ -58,20 +58,20 @@ function draw(){
 
  <g transform="matrix(1 -.17 -.11 1 269 65)">${wing}</g><g transform="matrix(-1 -.17 .11 1 771 65)">${wing}</g>
  <path fill="var(--deep)" d="M443 50L460 32H580L597 50V178H443Z"/>
- <path fill="url(#p11tower)" d="M455 31Q520-13 585 31V142H455Z"/>${holes}
- <path d="M455 57Q520 18 585 57M455 85Q520 47 585 85M455 112Q520 74 585 112" fill="none" stroke="var(--shade)" stroke-width=".7" opacity=".65"/>
- <path d="M515 7H525V114H515Z" fill="url(#p11glass)"/>${repeat(7,i=>'<path stroke="var(--stone)" stroke-width="1.6" d="M515 '+(17+i*13)+'h10"/>')}
+ <path data-pt-trace="0" fill="url(#p11tower)" d="M455 31Q520-13 585 31V142H455Z"/>${holes}
+ <path data-pt-trace="55" d="M455 57Q520 18 585 57M455 85Q520 47 585 85M455 112Q520 74 585 112" fill="none" stroke="var(--shade)" stroke-width=".7" opacity=".65"/>
+ <path data-pt-trace="55" d="M515 7H525V114H515Z" fill="url(#p11glass)"/>${repeat(7,i=>'<path stroke="var(--stone)" stroke-width="1.6" d="M515 '+(17+i*13)+'h10"/>')}
  <path d="M443 131H597V174H443Z" fill="url(#p11door)"/><path d="M444 137V176M485 129V176M555 129V176M596 137V176" stroke="var(--stone)" stroke-width="6"/>
- <path d="M496 175V148H544V175" fill="var(--deep)" stroke="var(--stone)" stroke-width="2"/><path d="M520 148V175" stroke="var(--stone)" stroke-width="1.5"/>
+ <path data-pt-trace="135" d="M496 175V148H544V175" fill="var(--deep)" stroke="var(--stone)" stroke-width="2"/><path d="M520 148V175" stroke="var(--stone)" stroke-width="1.5"/>
  <path d="M456 86L425 121M584 86L615 121" stroke="var(--red)" stroke-width="1.5"/>
- <path d="M425 121Q520 84 615 121L589 144Q520 119 451 144Z" fill="var(--awning)"/>
+ <path data-pt-trace="90" d="M425 121Q520 84 615 121L589 144Q520 119 451 144Z" fill="var(--awning)"/>
  <g stroke="var(--red)" stroke-width="2.5" fill="none">${canopy}<path d="M425 121L450 143M615 121L590 143M520 103V131M468 108L482 135M572 108L558 135M442 115L459 139M598 115L581 139"/><path d="M425 121Q520 84 615 121" stroke-width="4"/></g>
  <path d="M-900 172H1600V212H-900Z" fill="var(--leaf)"/><path d="M429 172H607L677 184H360Z" fill="var(--stone)"/>
  <use href="#p11palm" transform="translate(312 173) scale(1.17)"/>
 
  <g fill="var(--shade)" stroke="var(--lit)" stroke-width="1"><path d="M304 164H409L417 173H302Z M631 164H731L736 173H622Z"/></g>
  <path fill="var(--green)" d="M307 164q18-8 44-4t54 4zm331 0q14-6 45-5t44 5Z"/>
- <path d="M437 172H604M424 175H618M413 178H632" stroke="var(--lit)" stroke-width="1.4"/>
+ <path data-pt-trace="145" d="M437 172H604M424 175H618M413 178H632" stroke="var(--lit)" stroke-width="1.4"/>
  <path d="M168 50q7-1 12 5q3-7 11-7m-4-8q5-1 8 4q4-6 9-5M794 43q6-3 10 3q4-8 10-7" fill="none" stroke="var(--deep)" stroke-width="1.7" stroke-linecap="round"/>
  </svg></div>`;
 }
