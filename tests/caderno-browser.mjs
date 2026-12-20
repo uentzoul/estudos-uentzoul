@@ -405,7 +405,7 @@ try{
   ctx.font=st.fontWeight+' '+st.fontSize+' '+st.fontFamily;
   return ctx.measureText('Metapsicologia').width<=el.clientWidth+3;
  }), 'Nome da matéria deve caber inteiro na capa');
- assert.equal(await f.locator('.nb-shelf-mark').first().textContent(),'PSICOMOODLE');
+ assert.equal(await f.locator('.nb-shelf-mark').first().textContent(),'PSICOTECA');
  // No modo leitura, mouse Voltar e histórico interno jamais devem abandonar o Caderno.
  await f.locator('[data-nb-shelf-book="materia-metapsicologia"]').click();
  await f.locator('#nbSheet').waitFor({state:'visible'});
