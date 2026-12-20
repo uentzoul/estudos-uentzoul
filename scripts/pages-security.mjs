@@ -39,16 +39,18 @@ export function checkBundle(source, name) {
 }
 // O mesmo HTML é entregue pelo Pages e pelo domínio principal. Só o domínio
 // antigo navega. O destino é fixo, inclusive para caminhos iniciados por //.
-export function withDomainRedirect(html) {
+export function withSiteHead(html) {
   const script = `<script id="psico-canonical-host">if(location.hostname==="estudospsico.com.br"||location.hostname==="www.estudospsico.com.br"){
   location.replace("https://psicoteca.com"+location.pathname+location.search+location.hash);
 }</script>`;
-  return html.replace(/<head(?:\s[^>]*)?>/i,head=>head+'\n'+script+'\n');
+  const icons = `<link rel="icon" href="/favicon.ico?v=20261220-marca1" type="image/x-icon" sizes="16x16 32x32 48x48 64x64">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261220-marca1">`;
+  return html.replace(/<head(?:\s[^>]*)?>/i,head=>head+'\n'+script+'\n'+icons+'\n');
 }
 
 export function protect(html, name) {
   // Use only for these first-party static templates, never for user HTML.
-  let page = withDomainRedirect(html.replace(/\r\n?/g,'\n'));
+  let page = withSiteHead(html.replace(/\r\n?/g,'\n'));
   if (!/<head>/i.test(page) || /<meta[^>]+Content-Security-Policy/i.test(page)) throw Error('Cabeçalho inesperado: ' + name);
   const hashes = new Set();
   const blocks = [...page.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
@@ -158,7 +160,7 @@ export function stage(src, dest) {
   }});
   for (const name of otherPages) {
     const path = resolve(dest,name);
-    writeFileSync(path,withDomainRedirect(readFileSync(path,'utf8')));
+    writeFileSync(path,withSiteHead(readFileSync(path,'utf8')));
   }
   for (const name of routes) {
     const path = resolve(dest,name);

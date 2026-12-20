@@ -1345,8 +1345,12 @@ test('Identidade PsicoTeca preserva a mesma marca em desktop, celular e favicon'
  const marks=[...html.matchAll(/<span class="[^"]*psicoteca-brand-mark"[^>]*>(<svg[\s\S]*?<\/svg>)<\/span>/g)];
  assert.equal(marks.length,3,'desktop, mobile e versão sem JavaScript');
  for(const mark of marks)assert.ok(mark[1].includes(canonical));
- const fav=html.match(/rel="icon" type="image\/svg\+xml" href="data:image\/svg\+xml,([^"]+)"/);
- assert.ok(fav&&decodeURIComponent(fav[1]).includes(canonical));
+ assert.ok(read('favicon.svg').includes(canonical));
+ for(const page of [html,read('caderno.html'),read('extras.html')]){
+  const head=page.match(/<head>[\s\S]*?<\/head>/i)[0];
+  assert.match(head,/<link rel="icon" href="favicon\.svg\?v=[^"]+" type="image\/svg\+xml" sizes="any">/);
+  assert.equal(page.match(/<link rel="icon"/g)?.length,1);
+ }
  assert.match(html,/psicoteca-brand-mark>svg\{[^}]*width:100%;height:100%/);
  assert.match(read('caderno.js'),/nb-cover-foot">PSICOTECA/);
  assert.match(read('extras.html'),/<title>Extras · PsicoTeca<\/title>/);

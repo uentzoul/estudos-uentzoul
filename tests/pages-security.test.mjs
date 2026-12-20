@@ -97,3 +97,22 @@ test('domínio antigo encaminha uma vez, sem perder caminho, consulta ou fragmen
   assert.deepEqual(navigate(other),[]);
  }
 });
+
+test('publica ícones para favoritos e atalhos mesmo nas páginas internas',()=>{
+ const ico=readFileSync(new URL('../favicon.ico',import.meta.url));
+ assert.equal(ico.readUInt32LE(0),65536);
+ const sizes=Array.from({length:ico.readUInt16LE(4)},(_,i)=>{
+  const pos=6+16*i;
+  assert.equal(ico[pos],ico[pos+1]);
+  assert.ok(ico.readUInt32LE(pos+12)+ico.readUInt32LE(pos+8)<=ico.length);
+  return ico[pos];
+ }).sort((a,b)=>a-b);
+ assert.deepEqual(sizes,[16,32,48,64]);
+ const png=readFileSync(new URL('../apple-touch-icon.png',import.meta.url));
+ assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[180,180]);
+ for(const path of ['favicon.ico','favicon.svg','apple-touch-icon.png'])assert.ok(isPublic(path));
+ const page=protect('<html><head></head><body></body></html>','interno/pagina.html');
+ const head=page.split('</head>')[0];
+ assert.match(head,/<link rel="icon" href="\/favicon\.ico\?v=[^"]+"/);
+ assert.match(head,/<link rel="apple-touch-icon" sizes="180x180" href="\/apple-touch-icon\.png\?v=[^"]+"/);
+});
