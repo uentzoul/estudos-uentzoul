@@ -2868,6 +2868,9 @@ html[data-theme="dark"] .library-page .course-grid[data-course-semester="2027/1"
 </style>
 <script src="psicoteca-motion.js?v=20261215-fluid-v1"></script>
 <link rel="stylesheet" href="psicoteca-navigation.css?v=20261207-sidebar-aware-3">
+<link rel="stylesheet" href="artigos.css?v=20261220-1">
+<script src="artigos-busca.js?v=20261220-1" defer></script>
+<script src="artigos.js?v=20261220-1" defer></script>
 <script src="psicoteca-navigation.js?v=20261217-vacation-stable" defer></script>
 <style id="pm-home-motion-css">
 /* Motion 03 — efeitos exclusivos da página inicial, sem alterar o layout. */
@@ -3386,6 +3389,7 @@ document.addEventListener('click',event=>{
 
 <button class="sidebtn" data-page="workspace" id="navWorkspace"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h7l2-3h9v16H3zM7 12h10M7 16h7"/></svg><span class="nav-label">Meu Espaço</span></button>
 <button type="button" class="sidebtn" id="navBookLibraryAdmin" data-page="books" aria-label="Biblioteca — livros"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2.5-1.7-5.7-2-9-1v14c3.3-1 6.5-.7 9 1V6Zm0 0c2.5-1.7 5.7-2 9-1v14c-3.3-1-6.5-.7-9 1V6Z"/></svg><span class="nav-label">Biblioteca</span></button>
+<button type="button" class="sidebtn" id="navArtigos" data-page="artigos"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21H4V3h11l4 4v3M14 3v5h5M8 8h2M8 12h3"/><circle cx="16.5" cy="16" r="4"/><path d="m19.4 19 2.6 2.6"/></svg><span class="nav-label">Artigos</span></button>
 
 
 
@@ -3880,7 +3884,7 @@ function pmNavRestore(state){
   const screen=state.screen||{};
   if(current.page==='books'&&screen.page!=='books')window.PSICO_BOOK_LIBRARY?.reset?.();
   current={...current,...screen};
-  if(!['home','subject','test','exams','calendar','audio','audiobooks','messages','admin','extras','books','workspace','notebook','settings','help'].includes(current.page))current.page='home';
+  if(!['home','subject','test','exams','calendar','audio','audiobooks','messages','admin','extras','books','artigos','workspace','notebook','settings','help'].includes(current.page))current.page='home';
   if(current.page==='subject'&&!DB.subjects[current.subject])current.page='home';
   if(current.page==='test'&&!DB.exams.some(x=>x.id===current.exam))current.page='exams';
   if(current.page==='admin'&&!window.uentzoulAdminConfig?.isAdmin?.())current.page='home';
@@ -6321,6 +6325,12 @@ function render(){
  // Evita desmontar as páginas do livro durante atualizações de outras áreas.
  if(current.page==='books'&&window.PSICO_BOOK_LIBRARY?.isOpen?.()&&document.getElementById('psbReader')){renderNav();return;}
  renderNav();
+ if(current.page==='artigos'){
+  if(psAudioElement&&psAudioElement.isConnected&&$('main').contains(psAudioElement))document.body.appendChild(psAudioElement);
+  if(window.PsicoArticles)window.PsicoArticles.mount($('main'));
+  else $('main').innerHTML='<section class="panel" id="artigosPendente" role="status">Carregando artigos…</section>';
+  return;
+ }
  if(current.page==='extras'){
   if(!window.uentzoulAIAuth?.user?.()){current.page='home';render();return;}
   if(psAudioElement&&psAudioElement.isConnected&&$('main').contains(psAudioElement))document.body.appendChild(psAudioElement);
@@ -6899,7 +6909,7 @@ else if(academicReturn){
  }
  current={...current,...(previous.screen||{})};
  if(previous.agenda){calendarView=previous.agenda.view||'provas';calendarShowPast=!!previous.agenda.showPast}
-}else if(location.hash.startsWith('#')){const h=decodeURIComponent(location.hash.slice(1));if(DB.subjects[h]){current.page='subject';current.subject=h}else if(DB.exams.some(e=>e.id===h)){current.page='test';current.exam=h}else if(['home','exams','library','audio','calendar','schedule','ai','admin','workspace'].includes(h)){if(h==='schedule'){current.page='calendar';calendarView='horarios'}else current.page=h==='library'?'home':h}}
+}else if(location.hash.startsWith('#')){const h=decodeURIComponent(location.hash.slice(1));if(DB.subjects[h]){current.page='subject';current.subject=h}else if(DB.exams.some(e=>e.id===h)){current.page='test';current.exam=h}else if(['home','exams','library','audio','calendar','schedule','ai','admin','workspace','artigos'].includes(h)){if(h==='schedule'){current.page='calendar';calendarView='horarios'}else current.page=h==='library'?'home':h}}
 try{
  render();
  if(!history.state?.[PM_HISTORY_KEY])history.replaceState(pmNavSnapshot(),'',location.href);

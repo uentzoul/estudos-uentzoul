@@ -38,6 +38,7 @@ function setup(){
    nav.querySelector('[aria-label="Biblioteca — em breve"]'),
    nav.querySelector('#navBookLibraryAdmin'),
    nav.querySelector('#navCadernoPreview'),
+   nav.querySelector('#navArtigos'),
    nav.querySelector('[data-page="messages"]'),
    nav.querySelector('#navVacationReview')
   ].filter(Boolean);
