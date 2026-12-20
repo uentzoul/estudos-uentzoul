@@ -88,13 +88,39 @@ async function interpret(q,signal){
  return {pt,en,ai:true};
 }
 const doiOf=s=>/^10\.\d{4,9}\/[^\s<>"?#]+$/i.test(s||'')?s.toLowerCase():'';
-function record(source,id,title,abstract,journal,authors,year,doi,open,pmc){
+// O periódico e o assunto indexado pesam mais que uma menção no resumo.
+// Termos ambíguos isolados, como "memória" ou "estresse", não indicam a área.
+const discipline=/\b(?:(?:neuro|socio|bio)?(?:psicol|psychol|psiquiatr|psychiatr|psicoterap|psychotherap|psicopatol|psychopathol|psicofarmacol|psychopharmacol|psicanal|psicoanal|psychoanal|psicometr|psychometr|psicossocial|psicosocial|psychosocial|psychotrauma|psychophysiol)\w*|mental health|saude mental|salud mental|sante mentale|mental disorders?|transtorno mental|transtornos mentais|trastornos? mentales?)\b/;
+const specialistJournal=/\b(?:cognitive (?:research|science|therapy|neuroscience)|cognition|behaviou?ral sciences|affective disorders|schizophrenia|bipolar disorders|anxiety disorders|eating disorders|behaviou?r therapy|analise do comportamento|behaviou?r analysis|psico|psyche)\b/;
+const psychTopics=[
+ /\b(?:working memory|episodic memory|memoria (?:de trabalho|operacional|episodica)|executive functions?|funcoes executivas|emotional regulation|emotion regulation|regulacao emocional|self esteem|autoestima)\b/,
+ /\b(?:mental illness|cognitive behaviou?ral|terapia cognitiv\w*|post ?traumatic stress|estresse pos traumatico|(?:postpartum|postnatal|major) depression|depressao (?:pos parto|puerperal|maior)|depressive (?:symptoms?|disorders?)|(?:sintomas?|transtornos?) depressiv\w*)\b/,
+ /\b(?:ansiedade|ansiedad|anxiety|bipolar disorder|transtorno bipolar|schizophren\w*|esquizofren\w*|autism\w*|adhd|tdah|obsessive compulsive|eating disorders?|transtornos? alimentares|suicid\w*|psychosis|psicose|psicosis|burnout)\b/
+];
+function specialty(article){
+ const journal=normalized(article.journal);
+ if(discipline.test(journal)||specialistJournal.test(journal))return 4;
+ const title=normalized(article.title),subjects=normalized(article.subjects);
+ if(discipline.test(subjects)||discipline.test(title))return 3;
+ if(psychTopics.some(re=>re.test(title)||re.test(subjects)))return 2;
+ const abstract=normalized(article.abstract);
+ return discipline.test(abstract)||psychTopics.some(re=>re.test(abstract))?1:0;
+}
+const list=value=>Array.isArray(value)?value:[];
+function pubmedSubjects(b){
+ const main=list(b.meshHeadingList?.meshHeading).flatMap(h=>[
+  h.majorTopic_YN==='Y'?h.descriptorName:'',
+  ...list(h.meshQualifierList?.meshQualifier).filter(q=>q.majorTopic_YN==='Y').map(q=>q.qualifierName)
+ ]);
+ return [...main,...list(b.keywordList?.keyword)].filter(Boolean).join(' ');
+}
+function record(source,id,title,abstract,journal,authors,year,doi,open,pmc,subjects){
  title=clean(title);doi=doiOf(doi);
  if(!title||/^(retract(ed|ion)|errat(um|a)|retrataç[aã]o|withdrawn|correction)\b/i.test(title))return null;
  if(source==='pubmed'&&!/^\d+$/.test(id))return null;
  if(source==='scielo'&&!doi.startsWith('10.1590/'))return null;
  if(source==='doaj'&&!/^[a-f\d]{32}$/i.test(id))return null;
- return {title,abstract:clean(abstract).slice(0,9000),journal:clean(journal),authors:clean(authors).slice(0,600),year:Number(year)||0,doi,open:!!open,
+ return {title,subjects:clean(subjects).slice(0,1200),abstract:clean(abstract).slice(0,9000),journal:clean(journal),authors:clean(authors).slice(0,600),year:Number(year)||0,doi,open:!!open,
   ids:{[source]:id},pmc:/^PMC\d+$/.test(pmc)?pmc:''};
 }
 function links(a){
@@ -147,7 +173,7 @@ function pubmed(plan,f,cursor){
   format:'json',resultType:'core',pageSize:size,cursorMark:cursor||'*'
  },data=>{
   const rows=data.resultList.result;
-  return [rows.map(b=>b.source==='MED'&&record('pubmed',b.pmid,b.title,b.abstractText,b.journalInfo?.journal?.title,b.authorString,b.pubYear,b.doi,b.isOpenAccess==='Y'||b.inPMC==='Y',b.pmcid)),
+  return [rows.map(b=>b.source==='MED'&&record('pubmed',b.pmid,b.title,b.abstractText,b.journalInfo?.journal?.title,b.authorString,b.pubYear,b.doi,b.isOpenAccess==='Y'||b.inPMC==='Y',b.pmcid,pubmedSubjects(b))),
    rows.length>0&&data.nextCursorMark!==(cursor||'*')&&(data.hitCount==null||(data.hitCount>rows.length&&(!cursor||rows.length===size)))?data.nextCursorMark||null:null,data.hitCount];
  }];
 }
@@ -159,7 +185,8 @@ function doaj(plan,f,page=1){
  }).join(' AND ');
  const search=phrase+(f.year?' AND bibjson.year:['+f.year+' TO '+new Date().getFullYear()+']':'');
  return ['https://doaj.org/api/search/articles/'+encodeURIComponent(search),{pageSize:size,page},data=>[
-  data.results.map(({id,bibjson:b})=>record('doaj',id,b.title,b.abstract,b.journal?.title,b.author?.map(a=>a.name).join(', '),b.year,b.identifier?.find(i=>i.type==='doi')?.id,true)),
+  data.results.map(({id,bibjson:b})=>record('doaj',id,b.title,b.abstract,b.journal?.title,b.author?.map(a=>a.name).join(', '),b.year,b.identifier?.find(i=>i.type==='doi')?.id,true,'',
+   [...list(b.subject).map(s=>s.term),...list(b.keywords)].join(' '))),
   page*size<Math.min(data.total,doajLimit)?page+1:null,data.total]];
 }
 function scielo(plan,f,cursor='*'){
@@ -202,6 +229,9 @@ function merge(list,groups){
   const a=g[i];if(!a)continue;
   const prev=keys(a).map(k=>index.get(k)).find(Boolean);
   if(prev){
+   // A mesma publicação pode ter descritores e até títulos distintos em cada base.
+   prev.area=Math.max(specialty(prev),specialty(a),prev.area||0,a.area||0);
+   prev.subjects=[prev.subjects,a.subjects].filter(Boolean).join(' ').slice(0,2400);
    Object.assign(prev.ids,a.ids);prev.open||=a.open;prev.pmc||=a.pmc;prev.doi||=a.doi;
    for(const k of ['abstract','journal','authors'])prev[k]||=a[k];
   }else rows.push(a);
@@ -211,20 +241,24 @@ function merge(list,groups){
 }
 // Preserva a posição de páginas já lidas. Pontua a cobertura de conceitos
 // no título e no resumo em cada idioma, sem penalizar o idioma de origem.
-function rankedBatch(groups,plan){
+function rankedBatch(batches,plan){
  const tokens=s=>norm(s).match(/[\p{L}\p{N}]+/gu)||[];
- const descriptors=[plan.pt,plan.en].map(words=>words.map(term=>tokens(term).filter(w=>!noise.has(w))).filter(t=>t.length)).filter(t=>t.length);
- const score=a=>{
-  const title=tokens(a.title),all=title.concat(tokens(a.abstract));
-  const includes=(words,term)=>term.every(w=>words.some(t=>w===t||(w.length>5&&t.startsWith(w.slice(0,-1)))));
-  const coverage=descriptors.map(terms=>{
-   const direct=terms.filter(t=>includes(title,t)).length;
-   const mentioned=terms.filter(t=>includes(all,t)).length;
-   return (5*direct+3*mentioned)/terms.length;
-  });
-  return Math.max(0,...coverage)+(a.abstract?0.6:0)+(a.open?0.08:0);
+ const descriptors=groups(plan).map(({words})=>words.map(term=>tokens(term).filter(w=>!noise.has(w))).filter(t=>t.length));
+ const includes=(words,term)=>term.every(w=>words.some(t=>w===t||(w.length>5&&t.startsWith(w.slice(0,-1)))));
+ const score=row=>{
+  const title=tokens(row.title),all=title.concat(tokens(row.abstract),tokens(row.subjects));
+  const matches=words=>descriptors.filter(variants=>variants.some(term=>includes(words,term))).length;
+  const direct=matches(title),mentioned=matches(all);
+  // A revista, por si só, não torna um texto alheio à pergunta relevante.
+  const area=mentioned>=Math.max(1,Math.ceil(descriptors.length/2))?Math.max(row.area||0,specialty(row)):0;
+  const relevance=5*direct+3*mentioned+(row.abstract?0.6:0)+(row.open?0.08:0);
+  return {row,area,relevance};
  };
- return merge([],groups).map(row=>({row,value:score(row)})).sort((a,b)=>b.value-a.value).map(x=>x.row);
+ // A preferência por data vale dentro de cada grupo, em todas as páginas.
+ const compare=(a,b)=>Number(b.area>=2)-Number(a.area>=2)||
+  (plan.f?.newest?b.row.year-a.row.year:0)||
+  b.area-a.area||b.relevance-a.relevance;
+ return merge([],batches).map(score).sort(compare).map(x=>x.row);
 }
 // Só os cursores e as chaves de deduplicação acompanham toda a pesquisa.
 // As páginas recentes podem ser revisitadas sem baixar os resumos de novo.
@@ -260,7 +294,6 @@ function createPager(plan,request=search){
    cursors=Object.fromEntries(Object.entries(resume).filter(([k])=>!failed.includes(k)));
    if(articles.length||!Object.keys(cursors).length)break;
   }
-  if(plan.f.newest)articles.sort((a,b)=>b.year-a.year);
   for(const a of articles)for(const k of identity(a))seen.set(k,index);
   const hasNext=Object.keys(cursors).length>0;
   if(partial){

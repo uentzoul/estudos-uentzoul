@@ -156,3 +156,47 @@ test('Lotes intermediários vazios ou duplicados não encerram a navegação',as
  const last=await p.load(1,signal);
  assert.equal(last.articles[0].title,'Artigo 4');assert.equal(last.hasNext,false);
 });
+test('Psicologia e psiquiatria vêm antes dos outros campos sem perder resultados',()=>{
+ const a=init(),plan=a.local('memória');
+ const row=(n,title,journal,abstract='')=>({...article(n),title,journal,abstract});
+ const tech=row(1,'Memory optimization','Computer Science','Memory storage');
+ const psy=row(2,'Memória infantil','Psicologia USP');
+ const psychiatry=row(3,'Childhood memory','Revista de Psiquiatría Clínica');
+ const clinical=row(4,'Working memory in children','Pediatrics');
+ const unrelated=row(5,'Urban traffic','Journal of Psychology','Public transport');
+ const brief=row(6,'Memory outside school','Education','An interview in a mental health service.');
+ for(const pages of [[[tech,unrelated,brief],[psy,psychiatry,clinical]],[[psy,psychiatry,clinical],[brief,tech,unrelated]]]){
+  const sorted=a.rankedBatch(pages,plan);
+  assert.equal(sorted.length,6);
+  assert.deepEqual(new Set(sorted.slice(0,2)),new Set([psy,psychiatry]));
+  assert.equal(sorted[2],clinical);
+  assert.ok(sorted.indexOf(brief)>sorted.indexOf(clinical));
+  assert.equal(sorted.at(-1),unrelated);
+ }
+});
+test('Assuntos do DOAJ e descritores principais do PubMed contam mesmo em revistas gerais',async()=>{
+ const a=init({resultList:{result:[{source:'MED',pmid:'777',title:'Sleep duration',meshHeadingList:{meshHeading:[
+  {majorTopic_YN:'Y',descriptorName:'Sleep',meshQualifierList:{meshQualifier:[{majorTopic_YN:'Y',qualifierName:'psychology'}]}}
+ ]}}]}});
+ const b=init({results:[{id:'f'.repeat(32),bibjson:{title:'Sleep hygiene',subject:[{term:'Psychiatry'}]}}]});
+ const plan=a.local('sono'),general={...article(1),title:'Sleep in adults',abstract:'Sleep research'};
+ const pub=(await a.search('pubmed',plan,{})).items,doaj=(await b.search('doaj',plan,{})).items;
+ const result=a.rankedBatch([[general],pub,doaj],plan);
+ assert.equal(result.length,3);assert.equal(result.at(-1),general);
+ const same={...article(2),title:'Sono e saúde',ids:{scielo:'exemplo'}};
+ const extra={...doaj[0],doi:same.doi};
+ const merged=a.rankedBatch([[general,same],[extra]],plan);
+ assert.equal(merged.length,2);assert.ok(merged[0].ids.scielo&&merged[0].ids.doaj);
+});
+test('Mais recentes ordena por ano dentro da prioridade por área em cada página',async()=>{
+ const a=init(),p={...a.local('memória'),selected:['pubmed'],f:{newest:true}};
+ const pager=a.createPager(p,async(k,plan,f,cursor=0)=>({
+  items:['Computing','Journal of Psychiatry','Neuropsychology','History'].map((journal,i)=>({
+   ...article(cursor*4+i+1),title:'Memory study '+cursor+' '+i,journal,year:[2025,1980,2008,2018][i]
+  })),next:cursor===0?1:null
+ }));
+ for(const i of [0,1,0]){
+  const page=await pager.load(i,new AbortController().signal);
+  assert.deepEqual(Array.from(page.articles,x=>x.year),[2008,1980,2025,2018]);
+ }
+});

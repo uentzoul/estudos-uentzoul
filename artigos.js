@@ -106,7 +106,7 @@ function info(){
  <h3>DOAJ</h3><p>Artigos de revistas de acesso aberto do Directory of Open Access Journals. A consulta considera o título, o resumo e as palavras-chave.</p>
  <p>A busca combina termos em português e inglês. Em contas conectadas, cada nova interpretação usa uma consulta da cota diária. <a href="privacidade.html" target="_blank" rel="noopener noreferrer">Privacidade da busca</a></p>
  <p>Os descritores são enviados às bases selecionadas. Evite dados pessoais ou de pacientes. Confira o método, a data e as limitações de cada estudo antes de citá-lo.</p>
- <p>Cada página prioriza artigos que mencionam mais termos da busca no título e no resumo. A ordenação por ano compara os artigos da página atual. A lista de salvos fica neste navegador.</p>`);
+ <p>Em cada página, artigos de psicologia e psiquiatria sobre o tema aparecem primeiro. A busca considera o periódico, os assuntos informados pela base, o título e o resumo. A opção “Mais recentes primeiro” ordena por ano dentro de cada grupo. A lista de salvos fica neste navegador.</p>`);
 }
 function modal(title,body){
  const d=$('dialog');
