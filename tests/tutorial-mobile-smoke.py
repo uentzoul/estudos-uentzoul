@@ -18,7 +18,9 @@ def run(browser, name, settings):
     page = ctx.new_page()
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)[:280]))
-    screenshots = {0, 2, 7, 12, 15, 17}
+    screenshots = {0, 2, 7, 12, 13, 15, 17, 27}
+    examples = {"story", "videos", "exams"}
+    seen = set()
     issues = []
     step_count = 0
     try:
@@ -38,11 +40,15 @@ def run(browser, name, settings):
                 return native(...args);
             };
         }""")
+        current = page.locator('.semester-option[aria-current="true"]')
+        origin = current.get_attribute("data-semester")
         page.locator("#pmTourLaunch").click()
         page.locator(".pm-spotlight-popover").wait_for(state="visible", timeout=15000)
         step_count = int(page.locator(".pm-spotlight-counter").inner_text().split("/")[-1].strip())
-        if step_count != 28:
-            issues.append(f"Visitante móvel deveria ter 28 etapas, encontrou {step_count}")
+        if page.locator(".pm-spotlight-jump option").count() != step_count:
+            issues.append("O menu de etapas não corresponde ao percurso")
+        if step_count != 32:
+            issues.append(f"Visitante móvel deveria ter 32 etapas, encontrou {step_count}")
         for step in range(step_count):
             page.wait_for_timeout(650)
             state = page.evaluate("""() => {
@@ -52,6 +58,9 @@ def run(browser, name, settings):
                 const ab=a?.getBoundingClientRect();
                 return {
                     title:document.querySelector('#pmSpotlightTitle')?.textContent,
+                    scene:document.documentElement.dataset.pmTourScene,
+                    semester:document.querySelector('.semester-option[aria-current="true"]')?.dataset.semester,
+                    selected:p?.querySelector('.pm-spotlight-jump')?.selectedIndex,
                     counter:document.querySelector('.pm-spotlight-counter')?.textContent,
                     panel:b?{top:b.top,bottom:b.bottom,height:b.height}:null,
                     actions:ab?{top:ab.top,bottom:ab.bottom,left:ab.left,right:ab.right}:null,
@@ -63,6 +72,13 @@ def run(browser, name, settings):
                     ringVisible:getComputedStyle(document.querySelector('.pm-spotlight-ring')).display!=='none'
                 };
             }""")
+            scene = state["scene"]
+            if scene in seen or state["selected"] != step:
+                issues.append(f"Etapa {step+1}: menu fora de sincronia ou etapa repetida")
+            seen.add(scene)
+            expected = "2026/2" if scene in examples else "2027/1"
+            if state["semester"] != expected:
+                issues.append(f"Etapa {step+1}: deveria mostrar {expected}")
             if not state["title"]:
                 issues.append(f"Etapa {step+1}: título ausente")
             panel = state["panel"]
@@ -86,6 +102,10 @@ def run(browser, name, settings):
                 page.locator(".pm-spotlight-next").click(timeout=15000)
         page.locator(".pm-spotlight-next").click(timeout=15000)
         page.wait_for_timeout(200)
+        if not examples.issubset(seen):
+            issues.append("Faltou um exemplo de Metapsicologia")
+        if current.get_attribute("data-semester") != origin:
+            issues.append("O tutorial não restaurou o semestre de origem")
         if page.locator("html.pm-tour-running").count():
             issues.append("O bloqueio de rolagem permaneceu após o tutorial")
     except Exception as e:
