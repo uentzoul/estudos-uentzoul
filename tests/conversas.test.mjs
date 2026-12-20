@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const source=fs.readFileSync(new URL('../casos-conversa.js',import.meta.url),'utf8');
 const host={document:{addEventListener(){}},window:{addEventListener(){}}};
-vm.runInNewContext(source.replace('window.PSICO_CONVERSAS=','window.engine={cases,refs,current,choose,prepare,recommendation,sourceIds,panels,render:s=>{session=s;return panels(s)}};window.PSICO_CONVERSAS='),host);
+vm.runInNewContext(source.replace('window.PSICO_CONVERSAS=','window.engine={cases,refs,current,choose,prepare,recommendation,sourceIds,panels,markup:(s,p,t)=>{session=s;phase=p;tab=t;order=[0,1,2];dialog={querySelector(){},innerHTML:""};draw();return dialog.innerHTML},render:s=>{session=s;phase="summary";tab="";return panels(s)}};window.PSICO_CONVERSAS='),host);
 const {cases,refs,current,choose,prepare,recommendation,sourceIds,render}=host.window.engine;
 for(const c of cases)test('Decisões, fontes e desfechos de '+c.name,()=>{
  let count=0,leaves=0,repaired=false,callback=false;
@@ -25,6 +25,7 @@ for(const c of cases)test('Decisões, fontes e desfechos de '+c.name,()=>{
   for(const opt of step.opts){
    const child={...s,log:s.log.slice()};
    const item=choose(child,opt);
+   assert.ok(step.face&&item.face&&item.face===item.mood);
    assert.ok(item.say&&item.reply&&item.why);
    assert.ok(item.refs.length&&item.refs.every(x=>ids.includes(x)));
    assert.equal(recommendation(child,item).grade,2);
@@ -34,4 +35,45 @@ for(const c of cases)test('Decisões, fontes e desfechos de '+c.name,()=>{
  }
  visit(prepare(c));assert.ok(leaves&&count>leaves&&callback&&repaired);
  console.log(c.name,count,'caminhos',leaves,'saídas antecipadas');
+});
+
+test('Casos de cada matéria, sem lista extra',()=>{
+ const shelf=host.window.PSICO_CONVERSAS.shelf;
+ for(const k of ['historia','sociocognitivas','grupos2','observacao','etica','meta','familia','tcc']){
+  const html=shelf(k);
+  for(const c of cases)assert.equal(html.includes('data-ptc-start="'+c.id+'"'),Boolean(c.focus[k]));
+  assert.doesNotMatch(html,/Outras conversas|interdisciplinares/);
+ }
+ assert.match(shelf('historia'),/Ainda não há/);
+ assert.equal((shelf('sociocognitivas').match(/data-ptc-start/g)||[]).length,1);
+});
+test('Teresa responde à pergunta sobre a rotina sem uma interpretação e muda de expressão ao relatar o choro',()=>{
+ const {markup}=host.window.engine,s=prepare(cases.find(c=>c.id==='recado'));
+ const factual=choose(s,current(s).opts[1]);
+ assert.match(markup(s,'reply',''),/data-expression="neutral"/);
+ assert.doesNotMatch(markup(s,'reply',''),/Reações e evidências|Por que essa reação|data-ptc="notes"/);
+ assert.doesNotMatch(markup(s,'reply','sources'),/Avaliação de especialistas · discussão<\/small><h4>[^<]+<\/h4><p>/);
+ choose(s,current(s).opts[0]);
+ assert.match(markup(s,'ask',''),/data-expression="sad"/);
+ assert.match(markup(s,'ask',''),/chorei/);
+ choose(s,current(s).opts[0]);
+ assert.match(markup(s,'reply',''),/data-expression="sad"/);
+ choose(s,current(s).opts[0]);
+ assert.doesNotMatch(markup(s,'reply',''),/data-ptc="notes"/);
+ assert.match(markup(s,'summary',''),/Reações e evidências/);
+ assert.ok(!markup(s,'summary','notes').includes(factual.reply));
+});
+test('Todas as falas e alternativas têm expressão própria, incluindo a reparação',()=>{
+ const {markup}=host.window.engine;
+ for(const c of cases){
+  for(const step of c.steps){
+   const s=prepare(c);s.step=c.steps.indexOf(step);
+   assert.ok(markup(s,'ask','').includes('data-expression="'+step.face+'"'));
+   for(const o of step.opts){
+    const z={...s,log:[]};choose(z,o);
+    assert.ok(markup(z,'reply','').includes('data-expression="'+o.face+'"'));
+    if(z.repair)assert.ok(markup(z,'ask','').includes('data-expression="'+c.repairMood[0]+'"'));
+   }
+  }
+ }
 });

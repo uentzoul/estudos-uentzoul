@@ -1,242 +1,387 @@
 (()=>{
-const pilot=[[0,"O que eu fiz de errado?","Durante uma semana, Lia ensaiou como dar a notícia. Agora, sentada diante de Helena, ela não tira os olhos da bolsa."],[0,"Lia","Passei na seleção da companhia de dança. Os ensaios começam em março. Eu… acho que vou trancar a faculdade."],[0,"No consultório","Helena apoia a caneta no caderno. Por alguns segundos, nenhuma das duas fala."],[0,"Lia","É… falta só um ano pra eu me formar. Quer saber? Vou avisar agora que não fico com a vaga."],[0,"Helena","Quando tu chegou, estava animada pra me contar que tinha passado. O que aconteceu aqui entre a gente que te fez querer desistir?"],[0,"Lia","Quando tu largou a caneta, eu pensei “pronto, decepcionei ela”. Se eu desistisse logo, talvez tu parasse de me olhar daquele jeito."],[0,"Helena","Como tu sentiu que eu tava te olhando?"],[0,"Lia","Como se eu tivesse feito uma coisa horrível e precisasse dar um jeito de consertar. Que estranho… acabei de lembrar do barulho de uma colher."],[1,"Doze anos antes","Na cozinha de casa, Lia mostra à mãe a ficha de inscrição para a primeira apresentação de dança. O ensaio é na véspera da prova de matemática."],[1,"Lia, aos 11 anos","Só precisa assinar aqui, mãe. A professora disse que eu posso abrir o espetáculo."],[1,"À mesa","A mãe pousa a colher. Olha para a ficha, depois para Lia. A menina já conhece aquele silêncio."],[1,"Lia, aos 11 anos","Deixa. Eu nem queria tanto assim. Vou estudar com a Júlia."],[1,"Mãe","Eu sabia que podia contar contigo, filha."],[0,"De volta à sessão","Lia olha para o celular. Já tinha escrito “Agradeço a oportunidade, mas…”. Apaga a última palavra."],[0,"Lia","Quando eu desistia, a mãe voltava a falar comigo. Foi isso que eu tentei fazer agora, né? Queria ter certeza de que tu ainda gostava de mim."],[0,"Helena","Eu fiquei quieta por um momento. O que tu sentiu por mim naquela hora?"],[0,"Lia","Fiquei com raiva de ti. E com medo de dizer isso também."],[2,"Na semana seguinte","Helena faz uma pausa. Lia aperta a alça da bolsa. Dessa vez, em vez de se explicar, ela espera."],[2,"Lia","Tá acontecendo de novo. Quando tu fica quieta, eu começo a procurar o que eu fiz de errado. Podemos falar disso?"],[2,"Em que momento apareceu a transferência?","Quando Lia começou a reviver aquela relação? Na hora em que se lembrou da mãe ou antes, quando já estava pronta para recusar a vaga?"],[2,"Transferência","Antes mesmo de lembrar da cozinha, Lia já sentia que precisava desistir da dança para preservar o carinho de Helena. Uma expectativa de outra relação reapareceu no vínculo com a analista."],[1,"O que se repetiu?","Na cozinha, abrir mão da dança trouxe de volta a proximidade da mãe. Anos depois, diante da analista, Lia tenta garantir essa proximidade do mesmo jeito. A lembrança ajuda a perceber a repetição."],[2,"O silêncio foi real","Helena de fato fez uma pausa. O sentido que isso ganhou para Lia é que merece investigação. Um silêncio isolado não prova transferência. A hipótese ganha força com as associações da própria Lia."],[2,"Uma mudança pequena","Ainda não sabemos se Lia aceitou a vaga. O que mudou foi que ela conseguiu falar do medo de perder o afeto de Helena enquanto o sentia, ali, com ela."]];
+const pilot=[
+ [
+  0,
+  "O que eu fiz de errado?",
+  "Lia, de 23 anos, conseguiu uma vaga como bailarina. Para aceitar, teria que trancar a faculdade por um ano. Hoje ela vai contar a novidade a Helena, sua analista.",
+  "!"
+ ],
+ [
+  0,
+  "Lia",
+  "Passei na seleção! Quero muito dançar nessa companhia. Tô pensando em trancar a faculdade em março, quando começam os ensaios.",
+  "<"
+ ],
+ [
+  0,
+  "No consultório",
+  "Helena para de escrever, põe a caneta sobre o caderno e fica em silêncio. Lia pega o celular.",
+  "@"
+ ],
+ [
+  0,
+  "Lia",
+  "Pensando bem, falta tão pouco pra eu me formar… Vou mandar uma mensagem dizendo que desisti da vaga.",
+  "<"
+ ],
+ [
+  0,
+  "Helena",
+  "Há pouco tu parecia tão feliz. O que te fez mudar de ideia agora?",
+  ">"
+ ],
+ [
+  0,
+  "Lia",
+  "Quando tu largou a caneta, achei que tinha te decepcionado. Pensei que, se eu desistisse, ia ficar tudo bem entre a gente.",
+  "<"
+ ],
+ [
+  0,
+  "Helena",
+  "O que te fez pensar que eu estava decepcionada?",
+  ">"
+ ],
+ [
+  0,
+  "Lia",
+  "Tu ficou quieta, só me olhando. Minha mãe fazia isso quando não gostava de alguma coisa. Lembrei de uma vez em que eu tinha onze anos.",
+  "<"
+ ],
+ [
+  1,
+  "Doze anos antes, na cozinha",
+  "Lia precisa da assinatura da mãe para dançar na festa da escola. O ensaio vai ser na véspera da prova de matemática.",
+  "!"
+ ],
+ [
+  1,
+  "Lia, aos 11 anos",
+  "Mãe, a professora me escolheu pra abrir a apresentação! Tu assina aqui?",
+  "<"
+ ],
+ [
+  1,
+  "A mãe fica em silêncio",
+  "A mãe larga a colher e olha para Lia. Antes que ela responda, a menina puxa a ficha de volta.",
+  "@"
+ ],
+ [
+  1,
+  "Lia, aos 11 anos",
+  "Deixa, mãe. Eu não vou dançar. Vou estudar pra prova com a Júlia.",
+  "<"
+ ],
+ [
+  1,
+  "Mãe",
+  "Que bom, filha. Sabia que podia contar contigo.",
+  ">"
+ ],
+ [
+  0,
+  "De volta ao consultório",
+  "Lia mostra a Helena a mensagem que começou a escrever para a companhia. Ainda não enviou.",
+  "!"
+ ],
+ [
+  0,
+  "Lia",
+  "Quando eu desistia de alguma coisa, minha mãe voltava a falar comigo. Hoje eu ia desistir da vaga pra não te deixar chateada.",
+  "<"
+ ],
+ [
+  0,
+  "Helena",
+  "E o que tu sentiu quando eu fiquei em silêncio?",
+  ">"
+ ],
+ [
+  0,
+  "Lia",
+  "Raiva. Eu queria comemorar contigo. Aí fiquei com medo de te contar que tava com raiva também.",
+  "<"
+ ],
+ [
+  2,
+  "Uma semana depois",
+  "Em outra sessão, Helena faz uma pausa. Lia sente de novo que precisa se desculpar. Dessa vez, decide perguntar.",
+  "!"
+ ],
+ [
+  2,
+  "Lia",
+  "Agora mesmo eu pensei que tinha feito alguma coisa errada. Tu ficou chateada comigo?",
+  "<"
+ ],
+ [
+  2,
+  "Quando a história se repetiu?",
+  "Lia já estava pronta para recusar a vaga antes de lembrar da cozinha. O que ela esperava que acontecesse se desistisse?",
+  "?"
+ ],
+ [
+  2,
+  "Transferência",
+  "Na infância, Lia desistia de algo para recuperar a aprovação da mãe. Anos depois, espera que a mesma coisa funcione com Helena. Essa repetição na relação com a analista é um exemplo de transferência.",
+  "="
+ ],
+ [
+  1,
+  "O que liga as duas cenas?",
+  "A mãe largou a colher. Helena largou a caneta. Nos dois momentos, Lia entendeu o silêncio como sinal de desaprovação e se apressou em ceder.",
+  "="
+ ],
+ [
+  2,
+  "Como chegamos a essa leitura?",
+  "Uma pausa pode ter muitos sentidos. A pista veio de Lia, quando ela própria ligou o medo de decepcionar Helena ao que sentia com a mãe.",
+  "="
+ ],
+ [
+  2,
+  "O que mudou para Lia?",
+  "Da segunda vez, Lia conseguiu perguntar o que Helena estava sentindo. Agora elas podem conversar sobre o medo de perder o carinho de alguém.",
+  "="
+ ]
+];
 const subjects={meta:'Metapsicologia',tcc:'TCC',grupos:'Psicologia de Grupos',social:'Psicologia Social',avaliacao:'Avaliação Psicológica',familia:'Psicologia da Família'};
 const books=[{key:'meta',title:pilot[0][1],topic:'Transferência',pages:pilot,id:0}];
-const scripts=`meta|A chave na gaveta|Id, ego e superego|Bia|Irene|casa|CHAVES
-Bia prometeu levar a avó ao mercado no sábado. Às oito da manhã, recebe um convite para o último passeio de barco do verão.
-<Se eu sair agora, ainda pego o barco das nove. Por uma vez, queria acordar e fazer o que me desse vontade.
->Tu já tá de tênis? Eu nem terminei a lista.
-@Na tela do celular|A amiga manda uma foto do cais. Bia digita “Tô indo”. Antes de enviar, olha para o molho de chaves na gaveta.
-<Que tipo de neta larga a avó por causa de um passeio? Só de pensar nisso eu já me sinto horrível.
->Aconteceu alguma coisa, Bia? Tu abriu e fechou essa gaveta umas cinco vezes.
-<Eu queria ir com as gurias. Aí fiquei com vergonha até de te perguntar se a gente podia ir mais tarde.
->Mais tarde eu tenho o meu baile. Mas, se tu me ajudar a trazer as coisas pesadas amanhã, hoje eu só preciso buscar o pão.
-!No cais|Bia chega a tempo. Mesmo com a mudança combinada, sente uma pontada de culpa quando o barco se afasta.
-?Por que a culpa ficou?|Se o problema de horário estava resolvido, o que ainda pesava para Bia?
-=O conflito por dentro|Na segunda tópica de Freud, a busca de satisfação ajuda a entender o id. A exigência de ser uma neta impecável e a culpa dão pistas da ação do superego.
-=O trabalho do ego|Bia pesa o horário, o desejo e a cobrança e negocia uma saída. Essa mediação ilustra uma função do ego. As três instâncias atuam juntas, inclusive fora da consciência.
+const scripts=`meta|O passeio de sábado|Id, ego e superego|Bia|Irene|casa|CHAVES
+Bia prometeu levar Irene, sua avó, ao mercado no sábado de manhã. Enquanto a avó termina a lista, as amigas convidam Bia para um passeio de barco. É a última saída do verão.
+<Ah, eu queria tanto ir! Se eu pegar o carro agora, chego a tempo.
+>Bia, tu tá procurando a chave? Ainda nem terminei a lista do mercado.
+@Uma mensagem das amigas|“A gente te espera até as nove.” Bia pega as chaves, mas para antes de responder.
+<Como é que eu posso pensar em sair com as gurias se prometi te levar? Que neta horrível eu sou.
+>Que passeio é esse, Bia? Me conta o que aconteceu.
+<É a última viagem de barco do verão. Eu queria te pedir pra gente ir ao mercado mais tarde. Fiquei com vergonha de perguntar.
+>De tarde eu tenho baile. Mas hoje só falta pão. Posso buscar aqui na esquina. Tu me leva pra fazer a compra grande amanhã?
+!Pouco depois, no barco|Bia e Irene combinaram de ir ao mercado no domingo. Mesmo com tudo resolvido, Bia ainda se sente culpada por ter ido passear.
+?Por que a culpa continuou?|A avó aceitou mudar o dia. Quem ainda estava cobrando de Bia que ela cumprisse a promessa original?
+=Id e superego|Na teoria de Freud, o impulso de buscar prazer no passeio ilustra o id. A cobrança de ser uma neta perfeita e a culpa por querer sair ajudam a entender o superego.
+=E o ego?|Bia considera o que deseja, a promessa que fez e o que a avó precisa. Negociar uma saída é um exemplo de como o ego lida com essas pressões ao mesmo tempo.
 #
-meta|A última gaveta|Deslocamento|Nina|Cris|oficina|PROJETO
-Às seis da tarde, Nina guarda os desenhos que passou o mês preparando. A diretora apresentou o projeto inteiro sem mencionar o nome dela.
->Como foi a reunião? Vi que tu ficou até o fim.
-<Foi normal. Tu pegou minha régua de novo?
->Peguei. Tá na última gaveta, onde a gente sempre deixa.
-<Será que dá pra pedir antes? Aqui todo mundo pega o que é meu e faz de conta que eu nem existo!
-@Na bancada|Cris devolve a régua. Nina percebe que está apertando o papel com tanta força que amassou a planta.
->Eu devia ter perguntado. Mas quem mais pegou alguma coisa tua?
-!Depois do expediente|A pergunta acompanha Nina até o elevador. Ela se lembra de ter ensaiado uma frase durante a reunião inteira.
-<“Esse desenho é meu.” Eu queria ter dito isso pra diretora. Aí tu me perguntou da reunião e eu explodi contigo.
->Eu topo conversar sobre a régua. Só queria que tu me ouvisse também.
-?De onde veio tanta raiva?|A régua incomodava Nina de verdade. Que parte da intensidade daquela reação pode ter vindo de outro lugar?
-=Deslocamento|Uma leitura possível é que parte da raiva ligada à diretora tenha se deslocado para Cris, com quem era menos arriscado brigar. A pista vem da ligação que a própria Nina faz entre as duas cenas.
-=Na manhã seguinte|Nina pede desculpas a Cris e abre o e-mail da diretora. Desta vez, escreve a frase que tinha engolido na reunião.
+meta|A briga pela régua|Deslocamento|Nina|Cris|oficina|PROJETO
+Nina passou um mês desenhando a planta de uma casa. Na reunião com o cliente, a diretora mostrou o projeto sem dizer quem fez o desenho. Nina ficou calada. De volta ao escritório, encontra a colega Cris.
+>Como foi a reunião, Nina? O cliente gostou da planta?
+<Foi tudo bem, Cris. Cadê a minha régua? Tu pegou de novo?
+>Peguei emprestada. Já ia guardar na tua gaveta.
+<Custa pedir antes? Todo mundo aqui pega o que é meu e faz de conta que eu não existo!
+@Na mesa de trabalho|Cris devolve a régua. Só então Nina percebe que amassou a planta de tanto apertar o papel.
+>Desculpa, devia ter pedido. Mas por que tu disse “todo mundo”? Aconteceu mais alguma coisa?
+!No fim do expediente|Enquanto espera o elevador, Nina lembra do que queria ter falado na reunião. Volta à mesa de Cris.
+<Eu queria ter dito pra diretora que aquele desenho era meu. Fiquei com medo de falar e acabei descontando em ti. Me desculpa.
+>Eu não sabia que ela tinha feito isso. E, da próxima vez, vou pedir a régua antes de pegar.
+?Por que Nina gritou com Cris?|A régua incomodou Nina. O que ajuda a entender por que ela ficou tão brava com a colega justamente naquele dia?
+=Deslocamento|Nina sentiu raiva da diretora, mas teve medo de enfrentá-la. Parte dessa raiva pode ter sido dirigida a Cris, com quem era mais fácil discutir. Essa mudança de alvo é o deslocamento.
+=No dia seguinte|Nina escreve para a diretora e pede que seu nome apareça na apresentação do projeto. Desta vez, ela fala com a pessoa que deixou seu trabalho sem crédito.
 #
-tcc|Só mais cinco minutos|Reforço negativo e punição|Lu|Dani|aula|SEMINÁRIO
-Faltam cinco minutos para o seminário. Lu sabe a primeira frase de cor. Mesmo assim, sente o estômago apertar quando a professora chama a dupla.
-<Dani, faz a abertura por mim? Eu passo os slides.
->Faço. Tu entra na parte dos resultados?
-@O primeiro slide|Dani começa a falar. Antes mesmo de o slide mudar, Lu sente os ombros relaxarem.
-!Duas semanas depois|Na apresentação seguinte, Lu entrega a abertura a Dani antes de entrar na sala. Na terceira, pede a troca já no ensaio.
->Tu reparou que, a cada trabalho, tu me pede pra começar um pouco mais cedo?
-<É que na hora em que tu diz “eu faço” já dá um alívio. Eu nem preciso esperar a aula começar.
->E se a gente dividir só a primeira frase hoje?
-<Quero tentar. Fica aqui do meu lado enquanto eu apresento a gente?
-?O que ficou mais frequente?|Pensa no pedido de troca. O que aconteceu logo depois dele? E o que Lu passou a fazer nas apresentações seguintes?
-=Reforço negativo|Pedir a troca reduziu a tensão e o pedido se tornou mais frequente. “Negativo” indica a retirada ou redução de algo aversivo. “Reforço” indica que a resposta aumentou.
-=E a punição?|Se uma consequência tornasse o pedido menos frequente no futuro, falaríamos em punição desse comportamento. O desconforto de Lu, sozinho, não decide a classificação.
+tcc|Tu pode começar por mim?|Reforço negativo e punição|Lu|Dani|aula|SEMINÁRIO
+Lu e Dani vão apresentar um seminário juntas. Elas combinaram que Lu faria a abertura. Faltam cinco minutos e, só de pensar em falar primeiro, Lu sente o estômago apertar.
+<Dani, tu pode começar por mim? Eu passo os slides enquanto tu fala.
+>Posso. Depois tu apresenta os resultados, tá?
+@Na frente da turma|Dani assume a abertura. Assim que a colega começa a falar, Lu sente o estômago relaxar.
+!Os próximos trabalhos|Até aquele dia, Lu sempre fazia a própria abertura. Duas semanas depois, pede outra troca na porta da sala. Na semana seguinte, faz o pedido ainda no ensaio.
+>Lu, agora tu sempre me pede pra começar. O que acontece quando eu digo que sim?
+<Na hora eu já fico mais calma. Hoje eu pedi aqui no ensaio pra não passar a manhã nervosa.
+>Quer tentar abrir o trabalho junto comigo? Eu começo e tu apresenta o tema.
+<Quero. Só fica aqui do meu lado quando eu começar.
+?O que se repetiu?|Antes, Lu fazia a abertura. Agora ela pede a troca em cada trabalho. O que ela sente logo depois que Dani aceita?
+=Reforço negativo|Lu pede a troca, a tensão diminui e ela passa a pedir mais vezes. A redução do desconforto explica o termo “negativo”. O aumento dos pedidos indica o reforço.
+=E a punição?|Imagina que, depois de pedir a troca, Lu recebesse uma bronca e por isso passasse a pedir menos. Nesse exemplo, a bronca funcionaria como punição. Na história, os pedidos aumentaram.
 #
-tcc|A cadeira da frente|Desfusão cognitiva na ACT|Joana|Eva|aula|OFICINA
-No primeiro dia da oficina de escrita, Joana escolhe a cadeira mais perto da porta. Na mochila, há um conto que nunca mostrou a ninguém.
->Quer ler comigo antes de começar a roda?
-<Já sei o que vai acontecer. Vão achar meu conto infantil.
->Foi por isso que tu guardou a folha quando abriram as inscrições?
-<Foi. E olha que eu vim até aqui justamente pra ouvir o que os outros acharam.
-@Na margem do conto|Joana lembra de um exercício que fez em terapia. Acima do título, escreve a frase que a fez guardar o papel.
-<“Vão achar meu conto infantil.” Quando eu leio assim, parece que a turma já votou.
-<Agora olha só. “Estou tendo o pensamento de que vão achar meu conto infantil.”
->Mudou alguma coisa?
-<Ainda dá vergonha. Mas acho que posso ler o primeiro parágrafo e ver o que acontece.
-!Na roda|A voz treme na primeira linha. Na terceira, Joana ergue os olhos da folha. Uma colega pergunta por que a menina do conto escondeu o sapato.
-=Desfusão cognitiva|Joana passou a perceber a previsão como um pensamento. A frase continuou ali, mas deixou de decidir sozinha se ela leria o conto.
-=O que orientou a escolha?|Joana queria partilhar a escrita e aprender com outros leitores. Ler mesmo com vergonha foi um passo nessa direção. A aprovação da turma continuava incerta.
+tcc|A primeira leitura|Desfusão cognitiva na ACT|Joana|Eva|aula|OFICINA
+Joana levou um conto para uma oficina de escrita. Quer ouvir a opinião dos colegas, mas, quando chega sua vez de se inscrever para ler em voz alta, guarda a folha. Sua amiga Eva percebe.
+>Joana, tu não ia ler teu conto hoje? Se quiser, eu leio contigo primeiro.
+<Já sei o que vão dizer. Vão achar meu conto infantil.
+>Alguém aqui já leu o que tu escreveu?
+<Ninguém. Eu vim pra saber o que eles acham, mas agora tô com vergonha de ler.
+@Um exercício no papel|Joana lembra de um exercício que aprendeu na terapia. Escreve no alto da folha o que está passando pela cabeça e mostra a Eva.
+<Olha o que eu escrevi. “Vão achar meu conto infantil.” Parece até que eu já ouvi a turma dizer isso.
+<Agora vou ler de outro jeito. “Estou tendo o pensamento de que vão achar meu conto infantil.”
+>E o que muda pra ti quando tu fala desse jeito?
+<Eu ainda tô com vergonha. Mas ninguém leu o conto ainda. Posso ler um pedaço e ver o que eles acham.
+!Na roda de leitura|Joana lê o primeiro parágrafo. A voz treme um pouco. Quando ela termina, um colega pergunta por que a menina da história escondeu o sapato.
+=Desfusão cognitiva|No começo, Joana tratou a previsão como se já soubesse a opinião dos colegas. Ao dizer “estou tendo o pensamento de que…”, percebeu que era uma ideia que passava pela cabeça dela.
+=Por que ela decidiu ler?|Joana queria aprender com a opinião dos leitores. Mesmo com vergonha e sem saber se iam gostar, ela conseguiu fazer algo que era importante para ela.
 #
-tcc|Três versões do mesmo áudio|Esquemas e estilos de enfrentamento|Malu|Rita|estudio|ENSAIO
-Malu ouve a gravação do ensaio. Na segunda estrofe, a voz falha. Rita pede que repitam só aquele trecho.
-<Eu sabia que vocês iam descobrir que eu sou uma fraude.
->Eu pedi pra repetir duas linhas. O que tu ouviu quando eu falei isso?
-<Que eu estraguei a música. Igual no coral da escola, quando eu errava e me mandavam só mexer a boca.
-@Primeira reação|Malu abre a conversa da banda e escreve “Vocês têm razão. É melhor eu ficar só no apoio”. Não envia.
-!No ensaio seguinte|Malu não aparece. Só de imaginar o momento de ouvir a própria voz, sente o rosto esquentar.
->Fiquei preocupada. A gente pode ouvir a gravação juntas amanhã?
-<Posso ir. Mas antes eu quero que a gente reveja cada erro de vocês também. Tenho uma lista.
-!No estúdio|Rita abre o arquivo. Malu olha para a lista e dobra o papel.
-<Eu passei a noite procurando defeito nos outros pra vocês não terem tempo de reparar em mim.
-?O que essas reações têm em comum?|Aceitar um lugar menor, faltar e atacar parecem respostas opostas. O que Malu tenta administrar nas três situações?
-=Defectividade e vergonha|O erro na música ganha o sentido de que há algo errado com Malu como pessoa. Essa leitura recorrente sugere um esquema de defectividade e vergonha.
-=Três maneiras de lidar|Ao se diminuir, Malu se resigna à crença. Ao faltar, evita o contato com a vergonha. Ao atacar primeiro, tenta inverter a posição de inferioridade. É a hipercompensação.
+tcc|Uma nota fora do tom|Esquemas e estilos de enfrentamento|Malu|Rita|estudio|ENSAIO
+Malu é vocalista de uma banda. Ao ouvir a gravação do ensaio, percebe que desafinou em duas linhas da música. Rita, a guitarrista, pede que gravem só esse trecho de novo.
+<Eu sabia que um dia vocês iam perceber que eu não sirvo pra cantar.
+>Malu, eu só pedi pra gente repetir duas linhas. Por que tu acha que eu não quero te ouvir cantar?
+<Na escola, quando eu errava no coral, a professora mandava eu só mexer a boca. Agora achei que vocês iam fazer a mesma coisa.
+@Naquela noite|Malu escreve no grupo da banda que vai deixar outra pessoa cantar no lugar dela. Antes de enviar, apaga a mensagem.
+!No ensaio seguinte|Com vergonha de ouvir a gravação outra vez, Malu falta ao ensaio. Quando termina de tocar, Rita liga para ela.
+<Acho melhor a gente conversar amanhã, Rita. Eu não fui hoje porque tava com vergonha de ouvir minha voz de novo.
+>Tá bem. Amanhã a gente ouve juntas. É só aquela parte que eu queria repetir.
+!No dia seguinte, no estúdio|Malu chega com uma lista de erros dos colegas. Antes que Rita ligue o som, Malu cobra uma explicação para cada erro de guitarra. Rita pergunta por que ela fez a lista.
+<Passei a noite procurando erro de vocês. Achei que, se eu apontasse os teus primeiro, tu ia esquecer que eu desafinei.
+?O que Malu tentou evitar?|Ela pensou em deixar o vocal, faltou ao ensaio e depois criticou Rita. O que Malu temia que os colegas descobrissem sobre ela?
+=Defectividade e vergonha|Para Malu, desafinar em duas linhas virou sinal de que ela não servia para cantar. Esse medo de que os outros descubram algo errado com ela é uma pista do esquema de defectividade e vergonha.
+=Três formas de lidar com a vergonha|Ao pensar em ceder o vocal, Malu aceita a ideia de que é incapaz. É a resignação. Faltar é uma forma de evitação. Atacar os colegas para se sentir por cima ilustra a hipercompensação.
 #
 familia|O domingo da lasanha|Luto e reorganização familiar|Célia|Ana|casa|DOMINGO
-Há quatro meses, desde a morte da mãe, Célia chega à casa da família às sete de domingo. Antes do meio-dia, prepara a lasanha, põe a mesa e liga para cada irmão.
->Por que tu não me esperou? Eu disse que vinha cedo.
-<Porque se eu não fizer, ninguém faz. Domingo passado nem o pai veio.
->O pai me disse que não aguenta ver a cadeira dela vazia. Achou que tu ia ficar magoada se ele contasse.
-@O caderno de receitas|Entre duas páginas há uma lista de aniversários, o telefone do encanador e três lembretes de consultas do pai.
-<Eu achei que sentia falta de cozinhar com ela. Agora percebi que também sinto falta de alguém me ligar pra saber se eu cheguei bem.
->Quando foi a última vez que alguém te chamou pra almoçar em vez de perguntar o que tu ia fazer?
-!No domingo seguinte|O encontro é na casa de Ana. O pai traz pão. Um irmão assume as ligações da semana. Célia chega de mãos vazias e estranha a sensação.
-<Eu trouxe o caderno na bolsa. A gente pode fazer a lasanha mês que vem?
-=Quem cuidava de quê?|A perda atingiu também as funções que a mãe exercia. Sem combinar, Célia tentou assumir sozinha o trabalho de manter todos em contato.
-=Reorganização familiar|A família preservou o encontro e renegociou os cuidados. Cada um encontrou um jeito de participar, mesmo vivendo a saudade em ritmos diferentes.
+Todo domingo, a mãe de Célia e Ana reunia a família para comer lasanha. Ela morreu há quatro meses. Desde então, Célia faz as compras, cozinha e liga para os irmãos sozinha.
+>Célia, já tá tudo pronto? Eu tinha dito que vinha te ajudar.
+<Se eu esperar por todo mundo, não tem almoço. Domingo passado nem o pai apareceu.
+>Ele me contou que fica muito triste quando vê a cadeira da mãe vazia. Não sabia como te dizer isso.
+@O caderno da mãe|Ana procura a receita da lasanha. Entre as páginas, encontra os aniversários da família e as datas das consultas do pai. Era a mãe quem lembrava todo mundo.
+<Agora sou eu que ligo pra ver se o pai foi ao médico. Sabe do que eu sinto falta, Ana? De a mãe me ligar pra saber como eu tô.
+<Desde que ela morreu eu tento fazer tudo que ela fazia. Tô cansada.
+!No domingo seguinte|Ana convida a família para almoçar na casa dela. O pai traz pão e um dos irmãos combina de acompanhar as consultas. Pela primeira vez em meses, Célia chega só para almoçar.
+<Que alívio chegar e encontrar a mesa pronta. Mês que vem a gente podia fazer a lasanha da mãe juntas. Que tal?
+=O que mudou com a perda?|Além da saudade, ficou uma questão prática. Quem ia reunir os irmãos e acompanhar o pai? Sem conversar com ninguém, Célia tinha assumido tudo isso.
+=Reorganização familiar|As irmãs mantiveram o almoço, mudaram o local e dividiram as tarefas. A família encontrou uma forma de continuar se reunindo enquanto cada um lidava com a saudade.
 #
-familia|Manda um recado pra tua mãe|Triangulação após o divórcio|Lara|Paula|casa|SÁBADO
-Na sexta-feira, Lara recebe duas mensagens. O pai quer trocar o sábado da visita. A mãe quer saber por que ele mudou os planos outra vez.
-<Mãe, o pai disse que tem plantão. Posso dormir lá no domingo?
->Diz pra ele que domingo tu tem trabalho da escola. E pergunta se ele esqueceu do último sábado.
-@Duas conversas abertas|Lara apaga “a mãe ficou brava” e escreve “acho que vou estudar”. Para a mãe, diz que o pai ainda não respondeu.
->Ele não viu a mensagem?
-<Viu. Eu só tô tentando achar um jeito de ninguém ficar bravo comigo.
->Contigo? Mas é com ele que eu preciso resolver isso.
-<Eu sei. Só que sou eu que fico olhando o celular pra ver quem vai ficar triste primeiro.
-!Uma semana depois|O plantão muda de novo. Desta vez, Paula combina diretamente com o pai e chama Lara para olhar o calendário.
->A gente consegue te levar no sábado à tarde ou no domingo de manhã. Tu ainda quer ir ao aniversário da Júlia?
-<Quero. E queria parar de ter que escolher qual de vocês vai ficar chateado.
-=Triangulação|A tensão entre os adultos passou a ser administrada por uma terceira pessoa. Lara filtrava as mensagens e tentava proteger a relação com os dois.
-=O que mudou?|Lara continua participando das escolhas que afetam sua vida. A responsabilidade pela negociação voltou para os adultos.
+familia|No meio dos recados|Triangulação após o divórcio|Lara|Paula|casa|SÁBADO
+Lara mora com Paula, sua mãe. Desde o divórcio, os pais evitam falar um com o outro. Hoje o pai mandou uma mensagem pedindo que Lara combine uma mudança na visita do fim de semana.
+<Mãe, o pai vai trabalhar no sábado. Ele pediu pra eu dormir lá no domingo. Pode?
+>Diz pra ele que tu tem trabalho de escola no domingo. E pergunta se ele esqueceu que já cancelou a visita passada.
+@No celular de Lara|Para evitar outra briga, Lara escreve ao pai que prefere estudar. Para a mãe, diz que ele ainda não viu a mensagem.
+>Teu pai ainda não respondeu?
+<Já respondeu. Eu só não sei o que dizer pra vocês dois sem deixar alguém bravo comigo.
+>Contigo? A mudança de horário é uma coisa que eu preciso resolver com ele.
+<Então tu pode ligar pra ele? Toda vez que vocês discordam, sobra pra mim dar a notícia.
+!Na semana seguinte|O plantão do pai muda outra vez. Paula telefona para ele. Depois de combinar dois horários possíveis, chama Lara para escolher.
+<Tu falou com o pai? Eu queria ir à festa da Júlia no sábado de tarde.
+>Falei, sim. Ele pode te buscar depois da festa ou no domingo de manhã. Qual tu prefere?
+=Triangulação|Os pais evitavam conversar e Lara passou a resolver a tensão entre eles. Chegou a mudar os recados para evitar uma briga. É esse envolvimento da filha no conflito dos pais que chamamos de triangulação.
+=O que mudou?|Agora os pais combinam os horários entre si. Lara pode dizer quando quer ir à festa sem ter que negociar o conflito dos dois.
 #
 familia|A mochila no corredor|Papéis na família recasada|Luísa|Marta|casa|COMBINADOS
-Marta mora com a filha e a nova companheira há três semanas. Toda tarde, a mochila de Luísa fica no meio do corredor.
->A Carol tropeçou na tua mochila de novo. Ela pediu pra tu guardar no quarto.
-<Ela já me falou. Disse que, se eu esquecer, fico sem sair no sábado. Desde quando ela decide isso?
->Eu disse que ela podia se sentir em casa. Acho que nunca conversamos sobre o que isso queria dizer.
-@Atrás da porta|Ainda está ali o gancho onde Luísa pendurava a mochila. Agora há dois casacos de Carol nele.
-<Quando eu falei do gancho, ela disse que na casa dela todo mundo guardava as coisas no quarto. E essa casa aqui virou o quê?
->Tu ficou com a impressão de que a gente mudou as regras sem te incluir?
-<Até o meu lugar de largar as coisas sumiu.
-!Depois de uma conversa a três|Elas instalam mais dois ganchos. Combinam que qualquer uma pode pedir passagem e que, por enquanto, Marta vai conduzir as conversas sobre limites com a filha.
-<A Carol me ajudou a escolher a cor do meu. Eu nem sabia que ela também gostava de amarelo.
-=Além da mochila|O conflito envolvia pertencimento e autoridade. A nova configuração familiar exigiu tornar explícitas regras que antes pareciam óbvias.
-=Construir um lugar|O vínculo entre Carol e Luísa ainda estava se formando. O acordo delas é uma solução possível para aquela etapa e pode ser revisto conforme a convivência muda.
+Há três semanas, Carol foi morar com Marta e a filha dela, Luísa. Desde a mudança, a mochila de Luísa fica no corredor. Hoje Carol tropeçou nela e resolveu dar um castigo à menina.
+>Luísa, a Carol quase caiu. Por que tu não guardou a mochila?
+<Mãe, ela disse que eu vou ficar sem sair no sábado se esquecer de novo. Agora é ela que decide meus castigos?
+>Eu e a Carol nem conversamos sobre quem decide isso. Onde tu costumava guardar a mochila?
+@Atrás da porta|Luísa mostra à mãe o gancho que usava todos os dias ao chegar da escola. Agora os casacos de Carol ocupam o espaço.
+<Eu falei do gancho. A Carol disse que na casa dela as mochilas ficavam no quarto. Mas aqui eu sempre pendurei a minha.
+>Então a gente mudou o teu lugar de guardar as coisas sem nem te perguntar?
+<É. E eu só fiquei sabendo que tinha uma regra nova quando levei o castigo.
+!Uma conversa a três|Marta, Luísa e Carol instalam mais ganchos. Combinam que todas podem pedir para tirar algo do caminho. Por enquanto, Marta vai decidir os limites com a filha.
+<A Carol me ajudou a escolher esse gancho amarelo. Agora cabe a mochila e ainda sobra lugar pros casacos dela.
+=Por que a mochila virou uma briga?|Para Luísa, duas coisas mudaram de uma vez. Ela perdeu um espaço que era seu e ficou sem saber quem podia estabelecer regras em casa.
+=Papéis na família recasada|Ao começar a morar juntas, elas precisaram decidir o que cabia a cada uma. Esse foi o acordo que funcionou para as três naquele momento. A família pode revê-lo com o tempo.
 #
-grupos|A outra cadeira|Inversão de papéis no psicodrama|Dora|Iara|roda|REUNIÃO
-Dora quer ensaiar uma conversa com a irmã, que costuma interrompê-la nas reuniões da família. Na oficina de psicodrama, Iara aceita representar a irmã.
-<Quando eu tento explicar as despesas da casa, tu fala por cima de mim.
->É que tu demora tanto pra chegar ao ponto…
-!A troca|A diretora da atividade propõe uma inversão de papéis. Dora ocupa o lugar da irmã. Iara repete a fala de Dora e imita seu gesto de fechar a pasta.
->Quando eu tento explicar as despesas da casa, tu fala por cima de mim.
-<Espera! Se tu fechar essa pasta agora, eu vou ter que concordar com uma conta que eu nem vi.
-@A pasta fechada|Dora interrompe a cena. Olha para as próprias mãos, estendidas na direção da pasta.
-<Eu sempre achei que fechava a pasta depois que ela me cortava. Agora me pergunto se às vezes eu fecho antes.
-!De volta ao próprio papel|Na segunda tentativa, Dora deixa a pasta aberta entre as duas.
-<Antes de eu somar tudo, quer conferir comigo o que entrou nessa coluna?
-=Inversão de papéis|Dora experimentou a posição da irmã em ação, com corpo, fala e espaço. O gesto da pasta ganhou um sentido que ela ainda não tinha considerado.
-=O limite da cena|Dora descobriu uma hipótese sobre a relação. Para entender como a irmã realmente vive essas conversas, ainda precisa ouvi-la.
+grupos|No lugar da minha irmã|Inversão de papéis no psicodrama|Dora|Iara|roda|REUNIÃO
+Dora e a irmã dividem as contas da casa. Quando Dora tenta explicar os gastos, a irmã a interrompe. Numa oficina de psicodrama, Dora convida Iara, outra participante, para representar a irmã.
+<Toda vez que eu vou mostrar as contas tu me interrompe. Me deixa terminar, por favor.
+>Mas tu já tá fechando a pasta e eu nem vi o que tu somou!
+!A coordenadora pede uma troca|Agora Dora vai fazer o papel da irmã. Iara faz o papel de Dora, repete a frase que acabou de ouvir e começa a fechar a pasta.
+>Toda vez que eu vou mostrar as contas tu me interrompe. Me deixa terminar, por favor.
+<Espera! Se tu fechar a pasta agora, como é que eu vou conferir o que tô pagando?
+@Dora pede uma pausa|Ainda no lugar da irmã, Dora olha para a pasta fechada. Percebe por que, nesse papel, sentiu vontade de interromper.
+<Eu achava que só fechava a pasta depois que a minha irmã me cortava. Será que às vezes eu fecho antes?
+!Dora volta ao próprio papel|As duas voltam aos lugares iniciais. Iara representa a irmã outra vez. Dora decide tentar uma abertura diferente.
+<Aqui estão as despesas da casa. Quer conferir comigo antes de eu somar tudo?
+=Inversão de papéis|Ao interpretar a irmã, Dora viu a pasta se fechar do outro lado da mesa. Sentiu vontade de interromper e descobriu uma possível razão para algo que a incomodava.
+=O que ainda falta descobrir?|Iara estava representando a irmã. Para saber se é isso que acontece em casa, Dora ainda precisa ouvir a própria irmã.
 #
 grupos|Todo mundo quis ajudar|Compreensão empática em Rogers|Alice|Vera|roda|ENCONTRO
-Alice conta ao grupo que deixou o estágio. Em dois minutos, recebe três contatos de emprego, uma oferta de carona e uma lista de cursos.
->Minha vizinha tá contratando. Quer que eu passe teu número?
-<Obrigada. Acho que eu vou pegar uma água.
-!Quando Alice volta|A roda já está discutindo currículos. Alice guarda o caderno. Vera percebe e se aproxima.
->Eu me apressei pra te arrumar outro estágio. Fiquei pensando se entendi o que tu queria contar.
-<Eu gostava daquele lugar. Foi a primeira vez que me deixaram fazer alguma coisa sozinha.
->Tu perdeu um lugar onde sentia que confiavam em ti. É isso?
-<Em parte. O que mais dói é que eu mesma pedi pra sair. Era importante pra mim e eu não tava dando conta.
-@Uma pausa na roda|Vera põe o celular de lado. Pela primeira vez naquela noite, Alice termina de contar como foi o último dia.
->Então tu sente saudade e, ao mesmo tempo, sabe o quanto te custava ficar.
-<Isso. Eu achei que ia ter que escolher uma dessas duas versões pra vocês entenderem.
-=Compreensão empática|Vera tentou acompanhar o sentido da experiência para Alice e conferiu se tinha entendido. A correção de Alice permitiu que a compreensão ficasse mais precisa.
-=O efeito no grupo|Quando houve espaço para a ambivalência, Alice retomou a fala. O mesmo contato de emprego poderia ser útil mais tarde, se ela quisesse.
+Num grupo de estudantes, Alice conta que pediu para sair do estágio. Ela ainda está tentando explicar a decisão quando os colegas começam a sugerir vagas e cursos. Vera, uma das colegas, pega o celular.
+>Minha vizinha tá contratando, Alice. Quer que eu passe teu número?
+<Obrigada, Vera. Acho que vou ali tomar uma água.
+!Ao lado do bebedouro|Vera vê Alice se afastar da roda. Vai até ela e guarda o celular para ouvir o que a colega estava tentando contar.
+>Eu já fui te oferecendo outra vaga e nem perguntei como foi sair de lá. Quer me contar?
+<Eu gostava muito do estágio. Foi o primeiro lugar onde confiaram em mim pra fazer as coisas sozinha.
+>Tu sente falta de ter um lugar onde confiavam em ti. É isso?
+<Também. Mas o que mais dói é que fui eu que pedi pra sair. Eu gostava de lá e já não dava conta de estudar e trabalhar.
+@Dessa vez, Vera espera|Alice termina de contar como foi difícil entregar o crachá no último dia. Vera tenta de novo dizer o que entendeu.
+>Tu sente saudade do estágio e, ao mesmo tempo, lembra de como tava cansada quando decidiu sair.
+<Isso. Eu queria que alguém entendesse que eu podia gostar de lá e ainda precisar sair.
+=Compreensão empática|Vera tentou entender a saída do estágio do ponto de vista de Alice. Quando perguntou “é isso?”, deu a Alice a chance de corrigir o que tinha ficado de fora.
+=O que ajudou Alice a falar?|Vera ouviu a correção e incluiu os dois sentimentos na conversa. A oferta de emprego podia esperar. Naquele momento, Alice queria explicar por que uma escolha necessária também doía.
 #
 grupos|Quem pode errar aqui?|Congruência e aceitação no grupo|Rosa|Nara|roda|OFICINA
-Na terceira reunião, Nara percebe que os relatos terminam sempre do mesmo jeito. Alguém conta um erro e o grupo responde em coro que não foi nada.
-<Ontem eu esqueci de avisar uma colega sobre a mudança de sala. Ela perdeu a apresentação.
->Eu tava quase dizendo “acontece”. Só que fiquei preocupada com a tua colega e com receio de falar isso aqui.
-<Ainda bem que tu falou. Da última vez, todo mundo tentou me consolar e eu saí me sentindo mais sozinha.
-@O bilhete|Rosa tira da bolsa um pedido de desculpas que escreveu no ônibus. Não teve coragem de entregar.
-<Eu queria ler pra vocês. Tenho medo de parecer que tô inventando desculpa.
->Eu quero ouvir. Se alguma parte me soar assim, tu quer que eu te diga?
-<Quero. Só me deixa chegar até o fim primeiro.
-!Na reunião seguinte|Outra participante começa a contar um erro. Em vez de tranquilizá-la de imediato, o grupo pergunta que tipo de ajuda ela gostaria de receber.
-=Congruência|Nara reconheceu o receio que sentia e o comunicou com cuidado. A fala ficou mais próxima da experiência real dela naquele encontro.
-=Aceitação da pessoa|Rosa pôde continuar pertencendo ao grupo e examinar o dano que causou. Esse espaço tornou possível conversar sobre responsabilidade e reparação.
+Rosa e Nara participam de um grupo de apoio na faculdade. Sempre que alguém conta um erro, os colegas dizem “relaxa, não foi nada”. Hoje Rosa quer ajuda para pedir desculpas.
+<Ontem mudaram a sala da apresentação. Fiquei de avisar uma colega e esqueci. Ela foi pra sala errada e perdeu a apresentação.
+>Eu quase disse “acontece”. Mas fiquei preocupada com a tua colega, Rosa. E fiquei com medo de te magoar se dissesse isso.
+<Ainda bem que tu falou, Nara. Quando me dizem que não foi nada, parece que só eu tô preocupada com o que aconteceu.
+@Um pedido de desculpas|Rosa tira da bolsa um bilhete que escreveu para a colega. Ainda não entregou porque está em dúvida sobre como explicar o erro.
+<Posso ler pra vocês? Tô com medo de parecer que eu tô tentando me justificar.
+>Claro. Se alguma parte me der essa impressão, tu quer que eu te diga?
+<Quero. Só me deixa ler até o fim primeiro.
+!Depois da leitura|Nara mostra onde o bilhete parece culpar a mudança de sala. Rosa decide começar a nova versão dizendo que tinha combinado de avisar e esqueceu.
+=Congruência|Nara sentiu preocupação e teve medo de magoar Rosa. Em vez de responder no automático, falou com cuidado sobre o que realmente sentia. Essa coerência ilustra a congruência.
+=Aceitação da pessoa|Rosa continuou sendo ouvida pelo grupo enquanto reconhecia o prejuízo que causou. Os colegas puderam acolher Rosa e ajudá-la a assumir a responsabilidade pelo erro.
 #
 social|O ônibus das seis|Fatalismo em Martín-Baró|Jana|Elisa|bairro|LINHA 62
-O ônibus das seis deixou de passar na vila. Jana agora gasta parte do salário com transporte por aplicativo. Quando Elisa sugere uma reunião, ela balança a cabeça.
-<Pra quê? Aqui sempre foi assim. A gente nasceu pra se virar.
->Mas tu não organizou um abaixo-assinado no ano passado?
-<Dois. No primeiro, perderam as folhas. No segundo, marcaram uma audiência às duas da tarde. Quem ia faltar ao serviço?
-@Uma pasta antiga|Elisa encontra as cópias dos pedidos. Os dois têm número de protocolo. Nenhum recebeu resposta.
->Eu ia dizer que o pessoal daqui não participa. Tem mais de duzentas assinaturas nessa pasta.
-<Eu participei tanto que levei advertência por chegar tarde. Hoje eu prefiro guardar meu emprego.
-!No ponto de ônibus|Uma semana depois, as vizinhas descobrem que o bairro ao lado conseguiu uma reunião à noite. Combinam pedir uma audiência conjunta e dividir as tarefas.
-<Se tu puder entregar os papéis, eu junto os horários de quem trabalha de manhã. Os meus eu já sei de cor.
-=Fatalismo|“A gente nasceu pra se virar” transforma uma situação histórica em destino. As tentativas frustradas e o risco de perder o emprego ajudam a entender por que essa leitura parece tão convincente.
-=O que abriu uma brecha?|Recuperar a história das tentativas e dividir os riscos tornou outra ação concebível. O ônibus ainda não voltou e a barreira material continua existindo.
+Jana e Elisa são vizinhas. A empresa de ônibus cortou a viagem das seis da manhã da linha 62. Agora Jana paga uma corrida de carro para chegar ao trabalho. Elisa sugere reunir os moradores para pedir o horário de volta.
+<Outra reunião, Elisa? Não adianta. Aqui na vila a gente nasceu pra se virar sozinho.
+>Mas eu lembro que tu organizou um abaixo-assinado. O que aconteceu com ele?
+<Foram dois. Disseram que perderam o primeiro. Depois marcaram uma reunião às duas da tarde, bem no meio do nosso turno.
+@Os pedidos dos moradores|Jana mostra a Elisa as cópias dos dois pedidos. Cada um tem um número de protocolo. Até hoje, ninguém disse se o ônibus vai voltar.
+>Eu achava que ninguém aqui queria participar. Olha só, tem mais de duzentas assinaturas!
+<Eu fui à reunião e levei uma advertência por voltar tarde pro serviço. Não posso arriscar meu emprego de novo.
+!Uma semana depois|No ponto de ônibus, elas encontram um morador do bairro vizinho. Ele conta que conseguiu uma reunião às sete da noite e convida as duas para levar os pedidos da vila.
+<Nesse horário eu consigo ir. Elisa, tu leva os pedidos? Eu junto os horários de quem precisa pegar o ônibus cedo.
+=Fatalismo em Martín-Baró|Quando Jana diz “a gente nasceu pra se virar”, uma decisão da empresa parece um destino impossível de mudar. As tentativas frustradas e o risco no trabalho ajudam a entender como ela chegou a essa conclusão.
+=O que mudou para Jana?|Uma reunião depois do trabalho e a divisão das tarefas tornaram possível tentar de novo. A linha continua sem o horário das seis. O problema do transporte ainda precisa ser resolvido.
 #
-social|A praça já foi decidida?|Democracia formal e efetiva|Lena|Bete|bairro|PRAÇA
-A associação do bairro anuncia uma votação sobre a praça. Bete, que usa o espaço todos os dias com a filha, pede a Lena que mostre as opções.
->Estranho. Aqui só aparece a cor dos bancos. Onde é que eu voto pra manter a quadra?
-<A retirada da quadra foi decidida na primeira reunião. Essa votação é sobre o acabamento.
->Mas o convite dizia que a gente ia decidir o futuro da praça.
-@A ata|A primeira reunião aconteceu às dez de uma terça-feira. A proposta de retirar a quadra entrou na pauta no próprio dia.
-<Eu assinei a ata. Na hora, achei que quem não veio tinha concordado.
->Naquele horário eu tava no caixa do mercado. A turma que joga ali tava na escola.
-!Na assembleia seguinte|Os moradores pedem que a decisão sobre a quadra seja reaberta. A associação divulga as propostas antes da reunião e aceita contribuições em horários diferentes.
-<Agora tem três projetos na mesa. Um deles mantém a quadra. Vamos ver quanto custa cada um?
-=Democracia formal|Havia uma votação e regras de participação. Mesmo assim, a decisão que mais afetava os usuários da praça já tinha sido tomada.
-=Democracia efetiva|A pergunta é quem consegue influir na pauta e nas decisões relevantes. Bete ganhou a possibilidade de disputar o destino da quadra, mesmo sem garantia de vencer.
+social|Quem decidiu tirar a quadra?|Democracia formal e efetiva|Lena|Bete|bairro|PRAÇA
+Lena faz parte da associação de moradores. Na praça, ela mostra a votação sobre a reforma a Bete, que joga bola com a filha ali todos os dias. Bete quer manter a quadra.
+>Lena, aqui só dá pra escolher a cor dos bancos. Onde é que eu voto pra manter a quadra?
+<A associação já decidiu tirar a quadra na primeira reunião. Agora só falta escolher a cor.
+>Mas o convite que eu recebi dizia que os moradores iam decidir o futuro da praça.
+@O registro da reunião|Lena abre a ata. A reunião foi numa terça, às dez da manhã. A proposta de retirar a quadra só foi anunciada quando a reunião começou.
+<Eu tava lá. Achei que quem não foi não tinha nada contra tirar a quadra.
+>Às dez eu tava trabalhando no mercado. Minha filha tava na escola. Como é que a gente ia saber que isso ia ser decidido?
+!Uma nova assembleia|A pedido dos moradores, a associação reabre a discussão. Publica três propostas com antecedência e recebe sugestões em vários horários.
+<Agora um dos projetos mantém a quadra. Bete, vamos comparar os três antes de votar?
+=Democracia formal|Os moradores tinham direito a voto. Mas, quando Bete foi votar, só podia escolher a cor dos bancos. A questão que mais importava para ela já estava decidida.
+=Democracia efetiva|Agora Bete pode defender a permanência da quadra antes da decisão. O que mudou foi a possibilidade de influir no resultado, mesmo que a proposta dela perca.
 #
-social|Todo mundo quer fechar?|Viés de confirmação e câmara de eco|Clara|Sol|estudio|BIBLIOTECA
-A biblioteca da faculdade estuda fechar mais cedo. Clara chega à rádio universitária com uma manchete pronta. Sol pede para ver a apuração.
-<“Alunos apoiam novo horário.” Olha os comentários. Quase todos dizem que a biblioteca fica vazia à noite.
->Esse aqui diz que tem fila perto das nove. Tu falou com ela?
-<Não. Deve ser semana de prova. Separei os relatos de quem vai lá todo dia de tarde.
-@O arquivo de áudio|Sol toca três depoimentos. Os três repetem a mesma frase sobre o custo da luz. Todos vieram do mesmo grupo de mensagens.
->Fui atrás da frase. Era de uma postagem só. No grupo, quem questionou o cálculo acabou saindo depois de uma discussão.
-<Eu achei que eram três confirmações independentes. E descartei a única pessoa que falou de um horário diferente.
-!Às nove da noite|As duas voltam à biblioteca. Há uma turma inteira estudando depois do estágio. Uma visita também não basta para saber como são as outras noites.
-<Vamos pedir os registros de entrada por horário antes de gravar. E ouvir quem vem depois do trabalho.
-=Viés de confirmação|Clara aceitou com facilidade os relatos compatíveis com sua hipótese e exigiu mais do relato contrário. A seleção aconteceu na maneira como ela avaliou as evidências.
-=Câmara de eco|No grupo, uma afirmação circulou repetidamente e a discordância perdeu espaço. Essa dinâmica coletiva ajudou a produzir a impressão de consenso.
+social|A biblioteca deve fechar mais cedo?|Viés de confirmação e câmara de eco|Clara|Sol|estudio|BIBLIOTECA
+Clara e Sol trabalham na rádio da faculdade. A direção quer fechar a biblioteca às oito da noite. Clara acha que quase ninguém estuda lá depois desse horário e já preparou uma notícia.
+<Vou abrir o programa com “Alunos apoiam o novo horário”. Vários comentários dizem que a biblioteca fica vazia de noite.
+>E essa aluna que escreveu que tem fila às nove? Tu chegou a conversar com ela?
+<Não. Deve ter sido em semana de prova. Preferi ouvir quem vai lá toda tarde.
+@De onde vieram os áudios?|Sol toca três gravações de alunos que defendem o fechamento. Os três repetem o mesmo cálculo sobre a conta de luz. Todos participam do mesmo grupo de mensagens.
+<Eu achei que cada um tinha pesquisado o custo. Eles pegaram esse número no mesmo lugar?
+>Sim, veio de uma única postagem. Quem questionou a conta acabou saindo do grupo depois de uma discussão.
+!Às nove da noite, na biblioteca|Clara e Sol encontram vários estudantes que chegaram depois do estágio. Agora precisam descobrir se a biblioteca costuma ficar movimentada naquele horário.
+<Uma noite só é pouco pra saber. Vamos pedir os registros de entrada por horário e entrevistar quem vem depois do trabalho.
+=Viés de confirmação|Clara aceitou os comentários que combinavam com o que ela já pensava. Quando uma aluna falou da fila, Clara descartou o relato sem conferir. Ela usou critérios diferentes para avaliar as duas versões.
+=Câmara de eco|No grupo, as mesmas pessoas repetiram uma informação e quem discordava saiu. Uma única publicação acabou parecendo três confirmações independentes.
 #
-avaliacao|Pode repetir essa parte?|Entrevista de devolução|Lívia|Denise|clinica|DEVOLUÇÃO
-Lívia procurou uma avaliação porque costuma se perder nas instruções do estágio. Ao ouvir a explicação dos resultados, começa a dobrar a ponta do papel.
-<Então eu não tenho condição de trabalhar lá?
->O que eu disse que te fez pensar nisso?
-<Tu falou em dificuldade com várias informações ao mesmo tempo. Lá é assim o dia inteiro.
-@Duas tarefas|Denise recupera dois exemplos da avaliação. Em um, Lívia recebeu uma sequência de instruções orais. No outro, pôde consultar uma lista.
->Na primeira atividade, algumas etapas ficaram de fora. Com a lista, tu conseguiu retomar o trabalho depois de uma interrupção. Isso acontece no estágio?
-<Sim. Na recepção eu me perco quando o telefone toca. No estoque, tem uma ficha e eu sei onde parei.
->Que diferença faria ter um registro das ligações que ainda precisam de retorno?
-<Eu poderia testar. Mas queria entender se isso explica também por que eu esqueço os horários.
-!Ainda na consulta|Denise volta aos dados sobre a rotina. Elas separam o que a avaliação esclareceu das perguntas que continuam em aberto.
-=Devolução|A primeira explicação foi entendida como uma sentença sobre a capacidade de trabalhar. Perguntar o que Lívia ouviu permitiu esclarecer o alcance dos resultados.
-=Por que o exemplo ajudou?|A comparação entre situações tornou a informação compreensível e abriu espaço para dúvidas, limites e próximos passos ligados à demanda inicial.
+avaliacao|Posso continuar no estágio?|Entrevista de devolução|Lívia|Denise|clinica|DEVOLUÇÃO
+Lívia se perde quando recebe várias instruções no estágio. Hoje Denise, a psicóloga que fez a avaliação, explica que Lívia pulou etapas numa tarefa com instruções faladas. Lívia fica preocupada.
+<Então eu não tenho condição de continuar no estágio?
+>O que tu entendeu quando eu falei daquela tarefa, Lívia?
+<Que eu não consigo lidar com várias instruções de uma vez. E na recepção é assim o dia inteiro.
+@Duas tarefas da avaliação|Denise mostra a Lívia o que aconteceu em duas situações parecidas. Na primeira, ela só ouviu as instruções. Na segunda, pôde consultar uma lista.
+>Com a lista, tu conseguiu voltar ao ponto certo depois de uma interrupção. Tem alguma situação parecida no estágio?
+<Tem. Na recepção, se o telefone toca, eu esqueço o que ia fazer. No estoque eu olho a ficha e sei onde parei.
+>E se tu anotasse quais ligações ainda precisa devolver? Isso ajudaria na recepção?
+<Acho que sim. Mas e quando eu esqueço o horário de entrar? É pela mesma razão?
+!Ainda na consulta|Denise explica que as tarefas mostram como Lívia seguiu instruções. Para entender os atrasos, elas ainda precisam conversar sobre os horários e a rotina dela.
+=Entrevista de devolução|Lívia ouviu o resultado de uma tarefa e concluiu que não podia trabalhar. Quando Denise perguntou o que ela entendeu, as duas puderam esclarecer o que aquele resultado dizia.
+=Por que comparar as tarefas?|Lívia percebeu em que situação a lista ajudou e pensou em como usá-la no estágio. Também pôde fazer uma pergunta que continuava sem resposta.
 #
 avaliacao|A vaga de supervisão|Escolha de fontes de informação|Tainá|Mira|oficina|SELEÇÃO
-Tainá acompanha sua primeira seleção como estagiária. A equipe precisa de alguém para supervisionar turnos. Na mesa há uma pilha de resultados de um teste de atenção.
-<A gente chama pra próxima etapa quem teve as cinco maiores pontuações?
->Antes, me conta o que uma supervisora precisa fazer quando duas pessoas faltam no mesmo turno.
-<Reorganizar as tarefas, conversar com a equipe e garantir que ninguém fique sozinho no fechamento.
-@A descrição da vaga|Tainá sublinha “negociar prioridades”. Procura nos resultados uma informação que ajude a responder a essa parte da demanda.
-<O teste pode trazer dados sobre atenção. Mas eu não sei, por ele, como a pessoa negocia uma mudança de turno.
->Como a gente poderia investigar isso de um jeito comparável entre as candidatas?
-<Podemos perguntar sobre uma situação que elas já enfrentaram e observar como lidam com a mesma simulação. Precisamos combinar o que observar.
-!Na reunião da equipe|Elas definem critérios para registrar como cada candidata ouve as restrições, explica decisões e revê propostas. Também reavaliam a pertinência do teste para aquela finalidade.
-=Da demanda ao método|A escolha das fontes começa pela pergunta que a avaliação precisa responder. Um resultado de atenção, por si só, não sustenta uma conclusão ampla sobre liderança.
-=Integração dos dados|Entrevistas, observações estruturadas e testes pertinentes podem oferecer evidências diferentes. A psicóloga precisa justificar a escolha e examinar também as divergências.
+Um depósito precisa contratar alguém para supervisionar os turnos. Tainá, estagiária de Psicologia, ajuda Mira, a psicóloga responsável pela seleção. Elas acabam de receber os resultados de um teste de atenção.
+<Mira, a gente chama pra próxima etapa as cinco pessoas que tiveram as maiores notas?
+<Eu pensei nisso porque a pessoa que supervisiona o turno tem que prestar atenção em muita coisa ao mesmo tempo.
+>Tem, sim. Agora imagina que duas pessoas faltem no mesmo turno. Como a supervisora vai decidir quem faz cada tarefa?
+@A descrição da vaga|Tainá relê a lista de responsabilidades. Uma das tarefas é negociar prioridades com a equipe quando faltam funcionários.
+<O teste dá uma informação sobre atenção. Mas como eu vou saber se a pessoa consegue negociar com a equipe?
+>Que situação a gente poderia apresentar a todas as candidatas pra observar como elas fazem isso?
+<Podemos simular as duas faltas e pedir que reorganizem o turno. E perguntar como resolveram um problema parecido em outro emprego.
+!Na reunião da equipe|Elas combinam o que observar na simulação. A candidata pergunta quem pode mudar de horário? Explica as escolhas? Revê a escala se alguém tiver uma restrição?
+=O que a vaga exige?|O resultado de um teste de atenção, sozinho, não responde como alguém negocia mudanças. A equipe começou pela tarefa do cargo para decidir o que precisava investigar.
+=Combinar fontes de informação|A entrevista mostra como a candidata descreve uma experiência. A simulação permite observar como ela age naquela situação. Se as informações divergirem, a psicóloga precisa investigar por quê.
 #
 avaliacao|O que a escola precisa saber?|Sigilo e comunicação de resultados|Sara|Olga|clinica|ESCOLA
-Ao fim da avaliação da filha, Sara entrega à psicóloga um pedido da escola. A coordenação quer entender como apoiar a aluna nas atividades de leitura.
-<Eu trouxe uma pasta com tudo. Achei que a escola ia precisar até das anotações das entrevistas.
->O que a professora está tentando resolver em sala?
-<Quando a turma lê em voz alta, minha filha pede pra sair. Se pode ler antes em silêncio, costuma participar.
-@Na pasta|Sara vê a folha em que anotou detalhes de uma briga familiar. Para e fecha a pasta.
-<Ela me perguntou ontem se a professora ia ficar sabendo daquela discussão.
->Vamos separar o que ajuda a escola a planejar a atividade do que pertence à intimidade dela. Que informação faria diferença na próxima aula?
-<A professora poderia saber que ajuda ter um tempo pra preparar a leitura. Isso dá pra explicar sem contar a briga.
-!Antes do envio|Olga esclarece a finalidade do documento e os limites do compartilhamento. Combina com Sara como conversar com a filha sobre o que será comunicado.
-=Sigilo|O pedido da escola tem uma finalidade delimitada. A psicóloga precisa avaliar o que é pertinente e necessário para atendê-la, preservando a intimidade da criança.
-=Destinatário e finalidade|Uma informação pode ter sido importante para compreender o caso sem precisar constar na comunicação à escola. O conteúdo depende da pergunta e de quem vai recebê-lo.`;
+A filha de Sara evita ler em voz alta na escola. Depois da avaliação psicológica, a professora pede orientações para a próxima aula. Sara leva o pedido a Olga, a psicóloga que avaliou a menina.
+<Olga, trouxe a pasta inteira. A escola precisa receber até as anotações das entrevistas?
+>Vamos olhar o pedido da professora. Em que momento da aula ela quer ajudar tua filha?
+<Quando tem que ler em voz alta, minha filha pede pra sair. Se pode ler o texto antes em silêncio, costuma participar.
+@Uma página da pasta|Sara encontra as anotações sobre uma briga em casa. Lembra de uma pergunta que a filha fez na noite anterior.
+<Ela me perguntou se a professora vai ficar sabendo da briga. Eu nem soube o que responder.
+>A professora quer planejar a leitura. O que ela poderia fazer na próxima aula que já ajudou tua filha antes?
+<Dar um tempo pra ela ler sozinha primeiro. Dá pra explicar isso sem contar o que aconteceu em casa.
+!Na aula seguinte|Depois de conversar com Sara e a filha, Olga orienta a escola sobre a preparação para a leitura. A professora entrega o texto com antecedência. Os detalhes da briga ficam em sigilo.
+=Sigilo|A professora precisava de uma orientação para a aula. Neste caso, saber da briga em casa não ajudaria a preparar a leitura e exporia a intimidade da menina.
+=O que comunicar e a quem?|Olga considerou quem receberia a informação, qual era a dúvida e o que ajudaria a respondê-la. Assim conseguiu orientar a escola e preservar a privacidade da criança.`;
 for(const raw of scripts.split('\n#\n')){
  const [head,intro,...lines]=raw.split('\n'),[key,title,topic,a,b,room,label]=head.split('|');
  const pages=[[0,title,intro,'!']];let place=0;
@@ -260,7 +405,7 @@ const bookpile=rep(4,i=>G(0,-i*17,R(-52,0,104,17,[ink,red,och,pine][i],3)+R(-43,
 const outfits=[[red,'#f27a57'],[pine,'#388387'],[wine,'#c45c69'],[blue,'#647db2'],['#b26730',och],['#574477','#8b6ca2'],['#297062','#50a18b'],['#b54d35','#d76c3b']]
 function actor(id,x,y,pose='rest',k=1,dir=1,prop='',opts=''){
 const seed=book.id*5+id,[coat,sleeve]=outfits[(seed+Math.floor(seed/8))%8],skin=['#dc895f','#a85842','#efb68f','#854135','#c06c48'][(seed+Math.floor(seed/7))%5],hair=opts==='elder'?'#eedac3':[ink,'#291a32','#69343d','#251e32','#502239'][(seed+Math.floor(seed/6))%5]
-const back=pose==='back',dance=pose==='dance',bend=pose==='bend',sit=pose==='sit',walk=pose==='walk',base=seed%3?ink:'#382840'
+const back=pose==='back',dance=pose==='dance',bend=pose==='bend',sit=pose==='sit'||opts==='seated',walk=pose==='walk',base=seed%3?ink:'#382840'
 function leg(d,ex,ey,angle,far){
 const color=far?'#171b32':base
 return L(d,color,29)+G(ex,ey,R(-10,-18,20,13,skin,4)+P('M-11-13 Q-1-8 10-14L21-8Q36-7 32 1H-14Z',dance?rose:plum)+L('M-13 1H31',dance?iv:och,2.7)+L('M10-9l-2 4m7-3l-2 4',gold,1.6),1,angle)
@@ -296,8 +441,14 @@ const sign=(x,y,t,c=ink)=>G(x,y,R(-100,-23,200,46,c,7)+T(0,7,t,iv,17))
 const envelope=R(-96,-60,192,120,gold,6)+P('M-96-56L0 19L96-56Z',iv)+C(0,11,17,wine)
 const frameArt=(x,y,k=1)=>G(x,y,R(-69,-86,138,172,ink,5)+R(-61,-78,122,156,iv)+C(-13,-28,32,och)+P('M-52 24L-4-12L52 30V65H-52Z',wine)+P('M-52 48L22 10L52 41V66H-52Z',pine),k)
 let sceneNumber=0;
-const speech=n=>book.id?['<','>'].includes(pages[n][3]):/^(Lia|Mãe|Helena)/.test(pages[n][1])
-const right=n=>book.id?pages[n][3]==='>':['Helena','Mãe'].includes(pages[n][1])
+const speech=n=>['<','>'].includes(pages[n][3])
+const right=n=>pages[n][3]==='>'
+const roles=[["Lia","Helena · analista"],["Bia · neta","Irene · avó"],["Nina · autora do projeto","Cris · colega de Nina"],["Lu · faz a abertura","Dani · colega de Lu"],["Joana · autora do conto","Eva · amiga de Joana"],["Malu · vocalista","Rita · guitarrista"],["Célia · irmã de Ana","Ana · irmã de Célia"],["Lara · filha","Paula · mãe"],["Luísa · filha","Marta · mãe"],["Dora · como ela mesma","Iara · no papel da irmã"],["Alice · saiu do estágio","Vera · colega do grupo"],["Rosa · quer se desculpar","Nara · colega do grupo"],["Jana · moradora","Elisa · vizinha de Jana"],["Lena · da associação","Bete · moradora"],["Clara · repórter","Sol · colega da rádio"],["Lívia · estagiária","Denise · psicóloga"],["Tainá · estagiária","Mira · psicóloga"],["Sara · mãe da aluna","Olga · psicóloga"]]
+function caption(n,title){
+ if(!speech(n)||!book.id)return title;
+ if(book.id===9&&n>=4&&n<=7)return right(n)?'Iara · no papel de Dora':'Dora · no papel da irmã';
+ return roles[book.id][right(n)?1:0];
+}
 function stage(n){
 const id=book.id,end=pages.length-1,late=n>=end-2
 let sky=rose,base='',cast='',front='',cx=450,cy=296,span=798,high=400,mode='top',key=''
@@ -310,7 +461,7 @@ const desk=(x,y,k=1,c=wood)=>G(x,y,R(-149,0,17,116/k,plum)+R(132,0,17,116/k,plum
 const beam=(x,c)=>dim(.17,P(`M${x-24} -110L${x-188} 433H${x+188}L${x+24} -110Z`,c))+dim(.25,C(x,436,176,c,26))
 const close=(l,r,y=257,w=380)=>{if(speech(n)){cx=right(n)?r:l;cy=y;span=w;high=335;mode=right(n)?'r':'l'}}
 const focus=(x,y,width=440,height=320)=>{cx=x;cy=y;span=width;high=height}
-const object=(art,c=wood,angle=-9)=>{sky=c;base=dim(.2,rep(15,i=>L(`M-2000 ${i*78-260}h5000`,ink,3)))+dim(.18,C(450,343,226,ink,91));cast=G(450,300,fx('pop',art),1.44,angle);front='';focus(450,300,590,338);key='object'}
+const object=(art,c=wood,angle=-9)=>{mode='top';sky=c;base=dim(.2,rep(15,i=>L(`M-2000 ${i*78-260}h5000`,ink,3)))+dim(.18,C(450,343,226,ink,91));cast=G(450,300,fx('pop',art),1.44,angle);front='';focus(450,300,590,338);key='object'}
 const street=(night=false)=>{sky=night?'#3d4770':'#ed926d';return C(610,128,74,night?iv:gold)+skyline(304,night?'#292c4c':wine)+floor(night?ink:plum,368)+R(-3000,392,6000,105,night?blue:'#736077')+rep(22,i=>R(i*132-780,474,78,6,gold))}
 const home=()=>floor('#753d47')+windowArt(462,177,.98)+plant(132,373,1.12)+lamp(778,425)
 const hall=()=>floor('#61304a')+beam(440,gold)+rep(2,i=>G(i?900:0,0,P('M-900-500H227Q196 190 80 280L152 511H-900Z',wine)+P('M-100-500H139Q176 150 33 294L78 530H-100Z',plum)+L('M19 286L98 269',och,14),1,0,i?-1:1))
@@ -319,7 +470,7 @@ const pen=R(-78,-6,149,12,ink,6)+P('M-78-6L-96 0L-78 6Z',gold)+R(36,-6,5,12,och)
 const keys=L('M-50 -13a34 34 0 1 1 3 0',gold,8)+G(-41,-8,L('M0 0v86h23m-23-22h15',gold,14)+C(0,0,17,och)+C(0,0,8,wood),1,-32)+G(-51,-9,L('M0 0v75h23m-23-22h15',iv,12)+C(0,0,14,iv)+C(0,0,7,wood),1,19)
 const ruler=R(-132,-14,264,28,och,3)+rep(31,i=>R(-120+i*8,-14,2,i%5?8:17,wood))
 const lectern=(x,y)=>G(x,y,P('M-60 0H60L46 140H-46Z',wood)+R(-73,-9,146,17,och,3)+L('M-37 0q0-49 30-49',ink,5)+C(-7,-49,7,ink))
-const clock=(x,y,h=1)=>G(x,y,C(0,0,49,plum)+C(0,0,43,iv)+rep(12,i=>G(0,0,R(-1,-40,3,6,wood),1,i*30))+L('M0-30V0L19 10',ink,5),h)
+const clock=(x,y,h=1,hour=4)=>G(x,y,C(0,0,49,plum)+C(0,0,43,iv)+rep(12,i=>G(0,0,R(-1,-40,3,6,wood),1,i*30))+L('M0-30V0',ink,4)+G(0,0,L('M0 0V-22',ink,5),1,hour*30)+C(0,0,4,ink),h)
 const guitar=G(23,-140,C(-28,0,35,och)+C(10,0,27,och)+R(21,-8,104,16,wood,5)+C(0,0,17,iv)+C(0,0,14,plum)+R(-39,-14,6,28,wood)+R(116,-12,21,24,och,4)+rep(3,i=>C(119+i*7,-14,2,iv)+C(119+i*7,14,2,iv))+rep(8,i=>R(36+i*10,-8,1,16,gold))+L('M-36 -3H121M-36 3H121',iv,1.3),1,-28)
 const wave=(x,y,k=1)=>G(x,y,rep(38,i=>{let h=6+Math.abs(Math.sin(i*2.4)*55*Math.sin(i*.24));return R(-150+i*8,-h/2,5,h,i%4?mint:gold,3)}),k)
 const group=(count=4)=>rep(count,i=>A(163+i*(567/(count-1)),387,i%3===0?'raise':i%3===1?'read':'think',.61,i<count/2?1:-1,'',i+3))
@@ -328,27 +479,27 @@ switch(id){
 
 case 0:{
 sky='#865065'
-if(n===0||n===23){sky=ink;base=hall();cast=fx('float',A(473,429,'dance',1.09));front=crowd(530);break}
+if(n===0){base=home()+chair(311,340,plum,.96)+chair(630,340,plum,.98);cast=A(311,440,'talk',.97,1,'',0,'seated')+B(631,447,'sit',.95,-1);front=G(181,419,bag(wood),.74)+G(552,316,paper(''),.33,15)+G(552,308,pen,.4,-24);break}
 if(n===2){object(paper('LIA')+G(30,13,pen,1,32),pine);break}
 if(n===10){object(C(0,0,105,iv)+C(0,0,82,gold)+C(0,0,74,iv)+G(37,10,C(-46,0,32,blue,19)+R(-23,-6,125,12,blue,6),1,-22));break}
-if(n===13){object(cell('RASCUNHO')+R(-39,-45,81,118,iv)+T(0,-12,'Agradeço a',ink,10)+T(0,7,'vaga, mas…',ink,10),wine,6);break}
+if(n===13){object(cell('RASCUNHO')+R(-39,-45,81,118,iv)+T(0,-12,'Vou recusar',ink,9)+T(0,7,'a vaga…',ink,10),wine,6);break}
 if(n>=8&&n<=12||n===21){
 sky='#e3a26b';base=kitchen()
 cast=A(315,440,n===11?'think':'read',.68,1,n===11?'':note)+B(589,431,'carry',.98,-1,'','elder')
 front=desk(590,342,.94)+C(560,325,45,iv,12)
 close(322,590,right(n)?258:324,366)
 }else{
-base=home()+chair(630,340,plum,.98)
-cast=B(631,447,'sit',.95,-1)+A(n===17?211:292,442,n===17?'walk':n===3?'phone':n===1||n===18?'talk':'think',1,1,n===3?phone:'')
+base=home()+(speech(n)&&right(n)?'':chair(292,340,plum,.96))+(speech(n)&&!right(n)?'':chair(630,340,plum,.98))
+cast=B(631,447,'sit',.95,-1)+A(292,442,n===3?'phone':n===1||n===18?'talk':'think',1,1,n===3?phone:'',0,'seated')
 front=G(154,410,bag(wood),.71)
 close(303,609,right(n)?270:240,n%3?354:424)
 }break}
 case 1:{
-if(n===3){object(cell('NO CAIS')+G(-100,15,keys,.92,10),pine);break}
+if(n===3){object(cell('ATÉ AS 9H')+G(-100,15,keys,.92,10),pine);break}
 if(n>=8){sky='#ee9975';base=C(584,152,85,gold)+P('M-2000 302L103 211L280 282L420 223L620 280L810 178L2200 304V490H-2000Z',blue)+floor('#37858c',307)+rep(28,i=>R(i*119%1100-120,329+i*47%218,28+i%3*26,4,mint,2))
 cast=fx('float',G(485,366,P('M-191 0H181L118 64H-127Z',plum)+L('M0-240V0',ink,7)+P('M-8-238V-18H-149Z',iv)+P('M8-209L128-25H8Z',och)+A(58,-1,'raise',.44,1)))
 front=R(-2000,419,2340,35,wood)+R(280,366,27,146,plum)+A(209,418,'walk',.69);break}
-sky='#a85c54';base=home()+clock(700,104,.78)
+sky='#a85c54';base=home()+clock(700,104,.78,8)
 cast=A(331,437,n===1?'phone':n===4?'think':'bend',.98,1,n===1?phone:'')+B(666,431,'read',.87,-1,note,'elder')
 front=R(390,324,185,146,wood)+R(347,326,213,61,och,6)+C(451,354,9,plum)+G(431,314,keys,.32,55)
 close(361,638,284,n===4?330:455);break}
@@ -358,7 +509,7 @@ if(n===7){sky=plum;base=R(216,-200,468,688,ink)+R(228,74,220,410,blue)+R(453,74,
 sky='#527b84';base=floor(plum)+R(137,38,590,239,pine)+rep(4,i=>G(221+i*139,141,paper(),.75)+R(181+i*139,93,73,73,mint)+L(`M${181+i*139} 165l45-57 28 45`,pine,4))
 cast=A(293,440,n===4?'point':n===0?'bend':'carry',1,1,n===4?'':folder)+B(642,438,'talk',.93)
 front=desk(446,344,1.45)+G(433,322,ruler,.73,0)+G(592,322,bookpile,.61)
-if(n===end)object(R(-164,-100,328,203,ink,12)+R(-155,-89,310,178,iv)+T(0,-49,'NOVO E-MAIL',wood,15)+T(0,12,'Esse desenho é meu.',ink,21)+R(-190,100,380,13,blue,5),pine,0)
+if(n===end)object(R(-164,-100,328,203,ink,12)+R(-155,-89,310,178,iv)+T(0,-49,'NOVO E-MAIL',wood,15)+T(0,-4,'Pode incluir meu nome',ink,15)+T(0,22,'na apresentação?',ink,15)+R(-190,100,380,13,blue,5),pine,0)
 else close(302,621,237,n%2?392:329);break}
 case 3:{
 sky='#4a4067';base=floor(plum)+R(169,23,562,257,ink)+R(180,35,540,230,iv)+(speech(n)?'':T(450,88,'SEMINÁRIO',pine,27))+rep(5,i=>R(313+i*58,220-[55,103,67,43,87][i],42,[55,103,67,43,87][i],[rose,red,och,mint,pine][i],3))+beam(466,iv)
@@ -401,7 +552,7 @@ front=G(445,187,fx('pop',cell('PAI')),.89,8)+rep(3,i=>R(346+i*23,240-i*10,12,12,
 if(n===3)object(G(-80,0,cell('PAI',wine),1,-8)+G(80,0,cell('MÃE'),1,12),plum,0)
 else close(264,613,263,354)
 }else{
-sky='#af746a';base=floor(plum)+R(315,65,270,253,iv,9)+R(315,65,270,52,red,9)+(speech(n)?'':T(450,100,'SÁBADO',iv,24))+rep(28,i=>R(332+i%7*35,135+Math.floor(i/7)*42,27,31,[12,13].includes(i)?och:'#d7ad91',4))
+sky='#af746a';base=floor(plum)+R(315,65,270,253,iv,9)+R(315,65,270,52,red,9)+(speech(n)?'':T(450,100,'FIM DE SEMANA',iv,24))+rep(28,i=>R(332+i%7*35,135+Math.floor(i/7)*42,27,31,[12,13].includes(i)?och:'#d7ad91',4))
 cast=A(274,442,'raise',.86)+B(631,437,'point',1)
 close(280,612,270,410)
 }break}
@@ -453,7 +604,7 @@ else front=dim(.3,fx('rain',rep(80,i=>L(`M${i*71%1200-140} ${i*87%750-174}l-8 28
 close(331,509,278,388)
 break}
 case 13:{
-if(n===4){object(paper('ATA')+G(61,13,clock(0,0),.89)+T(-19,65,'TER • 10h',wood,12),wine);break}
+if(n===4){object(paper('ATA')+G(61,13,clock(0,0,1,10),.89)+T(-19,65,'TER • 10h',wood,12),wine);break}
 if(n<7){
 sky='#86b8af';base=C(307,100,71,gold)+skyline(330,blue)+floor('#478070',340)+tree(150,383,1.29)+tree(726,387,1.16)+R(266,385,416,71,'#d07c54',11)+C(469,415,80,iv,15)+C(469,415,71,'#d07c54',12)+L('M463 385v68M481 379V124h91',ink,10)+R(472,94,130,79,iv,3)+R(511,122,52,43,red)+R(516,127,42,33,iv)+L('M504 167h66l-12 38h-41Z',wine,6)
 cast=A(286,446,'phone',.94,1,phone)+B(663,428,'point',.91)
@@ -467,12 +618,12 @@ close(242,464)
 case 14:{
 if(n===4){object(R(-170,-86,340,170,ink,15)+wave(0,0,.94)+T(0,-53,'03   DEPOIMENTOS',iv,15)+R(-135,47,270,4,mint)+C(-12,49,8,red),blue,0);break}
 if(n<7){
-sky='#633858';base=floor(plum)+R(193,50,527,235,ink,18)+wave(452,214,1.43)+(speech(n)?'':sign(450,112,'NO AR',red))
+sky='#633858';base=floor(plum)+R(193,50,527,235,ink,18)+wave(452,214,1.43)+(speech(n)?'':sign(450,112,'PAUTA',red))
 cast=A(306,426,n===1?'read':'talk',.99,1,n===1?note:'')+B(614,436,'point',1)
 front=G(389,252,mic,1.03)+G(535,252,mic,1.03)+R(92,377,729,155,ink,8)+rep(14,i=>R(239+i*31,390,7,46,blue)+R(234+i*31,391+i%3*13,17,10,i%3?iv:red))
 close(322,589,260,366)
 }else{
-sky=ink;base=floor(plum)+rep(6,i=>shelf(42+i*166,38,.98))+beam(456,iv)+clock(468,135,.78)
+sky=ink;base=floor(plum)+rep(6,i=>shelf(42+i*166,38,.98))+beam(456,iv)+clock(468,135,.78,9)
 cast=rep(4,i=>A(227+i*137,420,'read',.72,1,note,i+2))
 front=desk(450,345,1.89)+G(520,311,bookpile,.7)+A(685,476,'back',1.16)
 if(n===8){front=A(326,447,'phone',1,1,phone);close(324,612)}
@@ -513,8 +664,8 @@ if(id===0&&n===20){solo();sky=plum;base=R(-2000,-2000,2450,4500,wood)+R(450,-200
 if(id===1&&n===0){object(R(-166,-99,332,216,wood,9)+R(-153,-86,306,190,plum,9)+G(-56,3,keys)+G(76,-15,fx('buzz',cell('PASSEIO')), .74,17)+R(-169,74,338,47,och,7)+C(0,98,11,plum),wine,0)}
 if(id===1&&n===10)diagram([['O desejo','de ir'],['A culpa','por querer ir'],['O acordo','com a avó']])
 if(id===2&&n===0){sky=blue;base=floor(plum)+board('PROJETO',iv)+R(310,85,276,148,mint)+P('M324 207V150L418 95L552 144V207Z',pine)+rep(4,i=>R(346+i*52,155,26,52,gold));cast=A(619,402,'point',.92,-1,'',4)+A(314,493,'back',1.24);front=crowd(556,8)}
-if(id===2&&n===11)diagram([['Na reunião','Nina se cala'],['Na oficina','Cris pega a régua'],['Com Cris','a raiva sai']])
-if(id===3&&n===0){sky=plum;base=hall()+sign(516,119,'05:00',ink)+C(461,408,167,plum,21);cast=A(365,434,'read',1.02,1,note);front=G(573,261,mic,1.49)+crowd(542,11)}
+if(id===2&&n===11)diagram([['Na reunião','Nina se cala'],['No escritório','Cris usa a régua'],['Nina grita','com Cris']])
+if(id===3&&n===0){sky=plum;base=hall()+sign(516,119,'FALTAM 5 MIN',ink)+C(461,408,167,plum,21);cast=A(365,434,'read',1.02,1,note);front=G(573,261,mic,1.49)+crowd(542,11)}
 if(id===3&&n===10)diagram([['Lu pede','a troca'],['A tensão','diminui'],['Lu pede','mais vezes']])
 if(id===4&&n===0){sky=blue;base=floor(plum)+R(209,19,216,396,ink)+R(217,32,200,376,gold)+P('M218 407H417L740 730H-106Z','#fca96566');cast=chair(587,347,red,1.19)+chair(780,347,plum,1.19)+A(317,432,'walk',.87,1,G(-60,-113,bag(),.75));front=G(594,332,paper('CONTO'),.43,12)}
 if(id===4&&n===7)object(R(-180,-72,360,144,iv,13)+T(0,-18,'Estou tendo o pensamento',pine,18)+T(0,12,'de que vão achar meu',pine,18)+T(0,42,'conto infantil.',pine,18),wine,0)
@@ -526,11 +677,16 @@ if(id===6&&n===9){solo();sky=wine;base=floor(plum)+beam(442,iv);cast=chair(448,3
 if(id===7&&n===11){solo();sky=plum;base=L('M198 357L442 194L693 357',gold,5);cast=G(197,340,cell('PAI'),.94,-10)+G(698,340,cell('MÃE'),.94,10)+A(442,429,'think',.93)}
 if(id===8&&n===0){cast=G(459,338,bag(),1.67,14);front='';focus(458,330,531,296)}
 if(id===8&&n===end)object(R(-172,-92,344,42,wood,5)+rep(3,i=>G(-113+i*114,-64,L('M0-12V28q14 19 19-4',gold,8)+G(0,83,bag([och,wine,pine][i]),.92))),blue,0)
-if(id===9&&(n===3||n===8)){cast=fx('swapL',A(287,438,'walk',.93))+fx('swapR',B(624,438,'walk',.93));front=L('M306 146Q451 49 588 146l-24 -39M588 146l-52 -1',gold,7)}
+if(id===9&&(n===3||n===8)){
+ const left=n===3?A(287,438,'walk',.93):B(287,438,'walk',.93,1);
+ const rightActor=n===3?B(624,438,'walk',.93):A(624,438,'walk',.93,-1);
+ cast=fx('swapL',left)+fx('swapR',rightActor);
+ front=L('M306 133Q451 36 588 133l-24 -39M588 133l-52 -1',gold,7)
+}
 if(id===10&&n===0){cast=A(441,456,'hug',.87);front=rep(3,i=>G(217+i*228,139+i%2*9,fx('reveal step'+i,R(-99,-23,198,45,iv,22)+T(0,6,['Quer carona?','Tem uma vaga!','E um curso?'][i],plum,18))))}
 if(id===11&&n===0){sky='#a95754';base=floor(plum)+beam(447,iv);cast=A(452,448,'hug',.89);front=rep(4,i=>G(201+i*166,118+i%2*17,fx('reveal step'+i,R(-78,-28,156,56,iv,22)+T(0,5,['Tudo bem!','Relaxa…','Já passou.','Acontece!'][i],wine,19))))}
 if(id===11&&(n===8||n===end)){cast=group(5);front=G(454,427,envelope,.46,-12)+crowd(549,6,148)}
-if(id===12&&n===0){cast=A(358,435,'phone',1,1,phone);front+=fx('pass',G(0,238,R(-139,0,402,181,och,23)+R(-122,15,367,75,ink,13)+rep(4,i=>R(i*90-114,22,80,61,blue,5))+C(-53,178,37,ink)+C(187,178,37,ink)+R(-138,112,399,24,red)))}
+if(id===12&&n===0){cast=A(349,435,'phone',1,1,phone)+B(765,432,'carry',.78,-1,folder);front+=G(618,231,R(-67,-15,134,30,wine,6)+T(0,6,'CANCELADO',iv,14));focus(474,272,881,428)}
 if(id===12&&n===end){cast=group(5)+A(473,468,'read',.99,1,note);front=G(660,293,sign(0,0,'REUNIÃO • 19h'),.84)}
 if(id===13&&n===0){cast=A(347,444,'walk',.81,1,'',3)+B(655,421,'phone',.93,-1,phone)}
 if(id===13&&n===3){object(R(-151,-100,302,202,iv,9)+T(0,-62,'COR DOS BANCOS',ink,18)+rep(3,i=>G(i*90-90,15,R(-35,-30,70,46,[pine,och,red][i],4)+R(-39,20,78,13,wood)+L('M-29 34v18M29 34v18',plum,6))),pine,0)}
@@ -542,13 +698,13 @@ if(id===17&&n===0){sky='#8ab2ac';base=floor('#875052')+R(173,119,549,265,iv)+P('
 if(id===17&&n===end)diagram([['Pergunta','da escola'],['Informação','necessária'],['Privacidade','preservada']])
 if(id===10&&n===1){cast=B(560,442,'phone',1,-1,phone);base=floor(pine)+windowArt(433,152);front='';close(422,549)}
 if(id===10&&n===2)front=''
-if(id===9&&n>=4&&n<=7&&speech(n))mode=right(n)?'l':'r'
+if(id===9&&n>=4&&n<=7&&speech(n)){mode=right(n)?'l':'r';cast=n===4?B(281,439,'carry',.94,1,folder):A(632,439,n===5?'point':'think',.96,-1)}
 if(id===14&&n===8)cast=''
 
-if(id===0&&n===23) {sky='#694658';base=home()+chair(630,340,plum,.98);cast=B(631,447,'sit',.95,-1)+A(320,443,'talk',1.01);front=''}
+if(id===0&&n===23) {sky='#694658';base=home()+chair(320,340,plum,.96)+chair(630,340,plum,.98);cast=B(631,447,'sit',.95,-1)+A(320,443,'talk',1,1,'',0,'seated');front=''}
 if(id===1&&n>=9&&n!==10){front='';cast=cast.replace('translate(485 366)','translate(460 366)')}
 if(id===8&&n===8)front=G(213,179,bag(och),.52)
-if(id===15&&(n===5||n===8)){base=floor('#483552')+frameArt(180,130,.81)+lamp(743,410)+plant(530,378,.94);cast=B(590,443,n===5?'talk':'think',1.02);front='';close(300,584,246)}
+if(id===15&&n===5){base=floor('#483552')+frameArt(180,130,.81)+lamp(743,410)+plant(530,378,.94);cast=B(590,443,n===5?'talk':'think',1.02);front='';close(300,584,246)}
 if(id===10&&n===2)base=floor(pine)+windowArt(433,152)
 if(id===10&&n===11)front=''
 
@@ -562,6 +718,33 @@ if(id===4&&n===10)focus(440,291,704,386)
 if(id===14&&n===7)focus(456,277,791,422)
 if(id===16&&n===0)focus(448,290,706,398)
 
+
+
+// Objetos e enquadramentos que situam a conversa.
+
+if(id===1&&n===8){front=R(-2000,419,2340,35,wood)+R(280,366,27,146,plum)}
+if(id===2&&n===5){object(paper('PLANTA')+G(0,22,ruler,1,24)+P('M74-94L47-64H74Z',och),blue)}
+if(id===3&&n===3){cast=A(233,440,'rest',.87)+B(488,432,'point',.94);front=lectern(459,307)+crowd(530,10)}
+if(id===4&&n===5){object(G(0,0,paper('O SAPATO'),1.18)+G(0,-25,R(-130,-20,260,40,gold,5)+T(0,5,'Vão achar infantil.',ink,16))+G(115,0,pen,.87,-70),pine,4)}
+if(id===5&&(n===6||n===7)){
+ sky=n===6?'#865065':'#412f50';base=n===6?home():base;
+ cast=n===6?A(348,447,'phone',1,1,phone):B(593,441,'phone',1,-1,phone);
+ front='';close(348,593,248,378);
+}
+if(id===5&&n===8){object(paper('ENSAIO')+G(0,2,R(-122,-27,244,54,iv,5)+T(0,-3,'Erros de guitarra',wine,17)+T(0,17,'1ª e 2ª estrofes',ink,13))+G(102,24,pen,.71,-61),plum,2)}
+if(id===6&&n===6){cast=A(284,434,'think',.94);front=G(391,319,paper('RECEITA'),.39,9)}
+if(id===7&&n===3){object(G(-79,0,cell('PAI',wine),1,-6)+G(79,0,cell('MÃE'),1,6)+G(0,22,R(-126,-18,252,36,iv,8)+T(0,5,'Lara muda os recados',plum,15)),plum,0)}
+if(id===8&&n===8){base+=G(269,169,R(-54,-30,119,12,wood,3)+rep(2,i=>G(i*49-25,-25,L('M0 0v18q7 13 14 0',gold,5))),1);front=G(212,194,bag(och),.55)+G(291,193,bag(wine),.47)}
+if(id===10&&n===8){cast=A(345,443,'talk',.98)+B(592,434,'think',.93);front=''}
+if(id===10&&n===11){base=floor(blue)+windowArt(445,176);cast=A(320,443,'talk',.98)+B(578,434,'think',.93)}
+if(id===11&&n===8){cast=A(338,440,'read',.97,1,note)+B(567,438,'point',.93);front=crowd(551,6,150)}
+if(id===13&&n===7){front+=sign(660,331,'3 PROPOSTAS',pine)}
+if(id===14&&n===4){object(R(-173,-91,346,182,ink,15)+T(0,-50,'1 POSTAGEM',gold,17)+rep(3,i=>G((i-1)*101,36,wave(0,0,.24)+L('M0-30V-43L'+((1-i)*101)+' -67',mint,3))),blue,0)}
+if(id===15&&n===4){object(G(-85,0,paper('DE OUVIDO'),.96)+G(84,0,paper('COM LISTA'),.96)+rep(4,i=>G(34,i*24-27,L('M0 0l5 6 10-13',pine,4))),plum,0)}
+if(id===15&&n===8){base=home();front='';cast=A(292,437,'think',.99);close(292,590,244)}
+if(id===16&&n===0){front+=G(466,351,sign(0,0,'SELEÇÃO',pine),1)}
+if(id===16&&n===8){object(paper('TURNO')+R(-131,-11,262,42,gold,4)+T(0,16,'Duas faltas na equipe',ink,16)+G(98,33,pen,.7,-61),pine,0)}
+if(id===17&&n===8){cast=A(425,448,'read',.73,1,note,3);front=G(273,404,bag(wine),.72)+crowd(547,6,149)}
 
 if(mode!=='top'&&speech(n)){
 const who=right(n)?1:0
@@ -584,7 +767,7 @@ const studio=rep(2,i=>G(i?775:121,375,R(-69,-160,138,197,ink,10)+C(0,-112,28,plu
 const wings=rep(2,i=>G(i?900:0,0,rep(5,j=>P(`M${j*32+27} -160Q${j*30+25} 135 48 272Q${j*20} 135 ${j*32+12} -160Z`,j%2?'#ffbc7f26':'#210e243b'))+L('M40 294Q71 367 82 580M16 297L-13 530','#ffbc7f26',6),1,0,i?-1:1))
 const streetlamp=(x,y)=>G(x,y,L('M0 0V-235Q0-265 28-265H65',ink,7)+R(38,-269,62,11,ink,5)+R(44,-258,49,5,iv)+dim(.12,P('M50-252L-35 0H181L88-252Z',gold)))
 const curtain=()=>rep(2,i=>G(i?792:104,0,rep(6,j=>R(j*24-76,-230,28,634,j%2?'#512840':'#71314a',12))+R(-78,254,154,9,och,4)))
-const stageSet=(id===0&&n===0)||id===9||id===3&&!n
+const stageSet=id===9||id===3&&!n
 let detail=''
 if((!key||key==='lake')&&span!==894&&span!==760){
 if(stageSet)detail=wings+rep(7,i=>G(225+i*75,404,C(0,0,9,och,4)+dim(.09,P('M-5-3L-25-95H25L6-3Z',iv))))
@@ -634,7 +817,11 @@ article[data-side=r]:before{left:58%}
 p{font-size:clamp(18px,4.9vw,27px)}button{padding:0 12px}aside{width:19%;left:43%}header{letter-spacing:1px}
 }
 @media(max-height:560px){article,article.top{padding:14px;border-radius:16px}article.top{top:55px;width:77%}p{font-size:16px;margin-top:4px}small{font-size:11px;margin-top:4px}article.intro b{font-size:22px}header{top:5px}footer{bottom:6px}button{height:42px}article div{max-height:calc(100dvh - 165px)}}
-[hidden]{display:none!important}section{position:absolute;inset:0;overflow:auto;background:radial-gradient(circle at 88% 12%,#a15854,transparent 44%),linear-gradient(140deg,#60314b,#211931);display:flex;padding:24px 5%}nav{width:min(900px,100%);margin:auto}nav>button{float:right}nav strong{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:#ffcf9c}h1{font:normal clamp(34px,6vw,70px) Georgia;margin:16px 0 28px}ol{display:grid;gap:14px;padding:0;list-style:none}li button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 20px;text-align:left;width:100%;height:auto;padding:22px;background:#fff1db;color:#392338;border-radius:18px;transition:transform .22s}li button:hover{transform:translateY(-2px)}li u{grid-row:1/3;font:italic 28px Georgia;text-decoration:none;color:#aa544d}li sup{font-size:14px;color:#853f45}li h2{grid-column:2;font:normal clamp(20px,3.2vw,32px) Georgia;margin:0}li mark{background:none;color:#863a41;grid-row:1/3;grid-column:3;font-size:25px}header label{max-width:84%}header button{flex:none}@media(max-width:540px){li button{padding:18px 12px;gap:5px 12px}li sup{font-size:12px}nav strong{display:block;max-width:75%}header label{letter-spacing:.5px}}@media(prefers-reduced-motion:no-preference){.float{animation:bob 4s ease-in-out infinite alternate}.rain{animation:drop 1s linear infinite}.bounce{animation:bounce .9s ease-in infinite alternate}.pop{animation:pop .55s ease-out}}@keyframes bob{to{transform:translateY(-7px)}}@keyframes drop{to{transform:translate(-22px,78px)}}@keyframes bounce{from{transform:translateY(-65px)}}@keyframes pop{from{transform:scale(.9)}}@media(prefers-reduced-motion:no-preference){.buzz{animation:buzz .25s 3}.reveal{animation:appear .45s both}.step1{animation-delay:.15s}.step2{animation-delay:.3s}.step3{animation-delay:.45s}.pass{animation:pass 1.85s ease-in-out both}.swapL{animation:cross 1.15s ease-in-out both}.swapR{animation:crossR 1.15s ease-in-out both}}@keyframes buzz{50%{transform:translateX(5px)}}@keyframes appear{from{opacity:0;transform:translateY(20px)}}@keyframes pass{from{transform:translateX(-1400px)}to{transform:translateX(1700px)}}@keyframes cross{50%{transform:translate(168px,-34px)}to{transform:translateX(337px)}}@keyframes crossR{50%{transform:translate(-168px,22px)}to{transform:translateX(-337px)}}li u{position:relative;width:clamp(78px,15vw,174px);aspect-ratio:1.65;overflow:hidden;border-radius:10px;background:#48243a}li u svg *{animation:none!important}li u .pass{display:none}li button{padding:12px 20px 12px 12px}li sup{align-self:end}li h2{align-self:start}@media(max-width:540px){li button{gap:6px 10px;padding:12px}li u{width:77px;aspect-ratio:1}li h2{font-size:19px}li mark{font-size:17px}li sup{font-size:11px}}@media(max-width:365px){li mark{display:none}li button{grid-template-columns:auto 1fr}}@media(prefers-reduced-motion:reduce){.pass{display:none}}figure .speaker0 [data-person]:not([data-person="0"]),figure .speaker1 [data-person]:not([data-person="1"]){display:none}</style><dialog aria-label="Conceitos em cena"><main><header><label></label><button aria-label="Fechar história">×</button></header><figure></figure><article aria-live="polite" aria-atomic="true"><div><b></b><p></p><small></small></div></article><footer><button aria-label="Cena anterior">←</button><aside><span></span><i><em></em></i></aside><button class="next"></button></footer></main><section><nav><button aria-label="Fechar">×</button><strong></strong><h1>Conceitos em cena</h1><ol></ol></nav></section></dialog>`;
+[hidden]{display:none!important}section{position:absolute;inset:0;overflow:auto;background:radial-gradient(circle at 88% 12%,#a15854,transparent 44%),linear-gradient(140deg,#60314b,#211931);display:flex;padding:24px 5%}nav{width:min(900px,100%);margin:auto}nav>button{float:right}nav strong{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:#ffcf9c}h1{font:normal clamp(34px,6vw,70px) Georgia;margin:16px 0 28px}ol{display:grid;gap:14px;padding:0;list-style:none}li button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 20px;text-align:left;width:100%;height:auto;padding:22px;background:#fff1db;color:#392338;border-radius:18px;transition:transform .22s}li button:hover{transform:translateY(-2px)}li u{grid-row:1/3;font:italic 28px Georgia;text-decoration:none;color:#aa544d}li sup{font-size:14px;color:#853f45}li h2{grid-column:2;font:normal clamp(20px,3.2vw,32px) Georgia;margin:0}li mark{background:none;color:#863a41;grid-row:1/3;grid-column:3;font-size:25px}header label{max-width:84%}header button{flex:none}@media(max-width:540px){li button{padding:18px 12px;gap:5px 12px}li sup{font-size:12px}nav strong{display:block;max-width:75%}header label{letter-spacing:.5px}}@media(prefers-reduced-motion:no-preference){.float{animation:bob 4s ease-in-out infinite alternate}.rain{animation:drop 1s linear infinite}.bounce{animation:bounce .9s ease-in infinite alternate}.pop{animation:pop .55s ease-out}}@keyframes bob{to{transform:translateY(-7px)}}@keyframes drop{to{transform:translate(-22px,78px)}}@keyframes bounce{from{transform:translateY(-65px)}}@keyframes pop{from{transform:scale(.9)}}@media(prefers-reduced-motion:no-preference){.buzz{animation:buzz .25s 3}.reveal{animation:appear .45s both}.step1{animation-delay:.15s}.step2{animation-delay:.3s}.step3{animation-delay:.45s}.pass{animation:pass 1.85s ease-in-out both}.swapL{animation:cross 1.15s ease-in-out both}.swapR{animation:crossR 1.15s ease-in-out both}}@keyframes buzz{50%{transform:translateX(5px)}}@keyframes appear{from{opacity:0;transform:translateY(20px)}}@keyframes pass{from{transform:translateX(-1400px)}to{transform:translateX(1700px)}}@keyframes cross{50%{transform:translate(168px,-34px)}to{transform:translateX(337px)}}@keyframes crossR{50%{transform:translate(-168px,22px)}to{transform:translateX(-337px)}}li u{position:relative;width:clamp(78px,15vw,174px);aspect-ratio:1.65;overflow:hidden;border-radius:10px;background:#48243a}li u svg *{animation:none!important}li u .pass{display:none}li button{padding:12px 20px 12px 12px}li sup{align-self:end}li h2{align-self:start}@media(max-width:540px){li button{gap:6px 10px;padding:12px}li u{width:77px;aspect-ratio:1}li h2{font-size:19px}li mark{font-size:17px}li sup{font-size:11px}}@media(max-width:365px){li mark{display:none}li button{grid-template-columns:auto 1fr}}@media(prefers-reduced-motion:reduce){.pass{display:none}}figure .speaker0 [data-person]:not([data-person="0"]),figure .speaker1 [data-person]:not([data-person="1"]){display:none}article b{line-height:1.18}article p{text-wrap:pretty}article.intro b{line-height:1.08}article:not([data-side]) b{text-wrap:balance}
+@media(max-width:540px){article.top,article,article.r{top:max(70px,env(safe-area-inset-top));padding:16px}article.intro b{font-size:25px}article p{font-size:clamp(16px,4.58vw,20px);line-height:1.38}article small{font-size:12px}header label{line-height:1.3;max-width:calc(100% - 60px)}}
+@media(max-height:520px){article:not(.top){top:50%}article.top{top:61px;padding:10px 15px}article.intro b{font-size:20px}article p{font-size:15px;line-height:1.23}article small{margin-top:3px}}
+@media(prefers-reduced-motion:reduce){.swapL{transform:translateX(337px)}.swapR{transform:translateX(-337px)}}
+</style><dialog aria-label="Conceitos em cena"><main><header><label></label><button aria-label="Fechar história">×</button></header><figure></figure><article aria-live="polite" aria-atomic="true"><div><b></b><p></p><small></small></div></article><footer><button aria-label="Cena anterior">←</button><aside><span></span><i><em></em></i></aside><button class="next"></button></footer></main><section><nav><button aria-label="Fechar">×</button><strong></strong><h1>Conceitos em cena</h1><ol></ol></nav></section></dialog>`;
 document.body.append(host);
 const q=s=>root.querySelector(s),d=q('dialog'),fig=q('figure'),[close,prev,next]=root.querySelectorAll('button');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||['off','minimal'].includes(document.documentElement.dataset.psMotion);
@@ -702,7 +889,7 @@ index=n;
 const a=q('article');a.removeAttribute('data-side');a.className=(svg.dataset.mode==='top'?'top ':svg.dataset.mode==='r'?'r ':'')+(n===0?'intro':'');
 if(svg.dataset.mode!=='top'&&book.id){if(pages[n][3]==='<')a.dataset.side='l';if(pages[n][3]==='>')a.dataset.side='r'}else if(s.startsWith('Lia'))a.dataset.side='l';if(!book.id&&['Helena','Mãe'].includes(s))a.dataset.side='r';
 if(a.hasAttribute('data-side'))a.dataset.side=svg.dataset.mode;
-q('b').textContent=s;q('p').textContent=t;q('small').textContent=n===0?'História fictícia':!book.id&&n===pages.length-1?'Para ler mais · Freud, A dinâmica da transferência (1912).':'';
+q('b').textContent=caption(n,s);q('p').textContent=t;q('small').textContent=n===0?'História fictícia':!book.id&&n===pages.length-1?'Para ler mais · Freud, A dinâmica da transferência (1912).':'';
 fit();if(!reduced&&(svg.dataset.mode==='top'||change))svg.animate([{scale:'1.055'},{scale:'1'}],{duration:950,easing:'cubic-bezier(.2,.65,.32,1)'});q('div').scrollTop=0;move(a,0,0,260);move(q('div'),0,6,245);
 prev.disabled=!n;next.textContent=n===pages.length-1?'Concluir ✓':n?'Avançar →':'Começar →';
 q('span').textContent=(n+1)+' / '+pages.length;q('em').style.width=(n+1)/pages.length*100+'%';

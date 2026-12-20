@@ -2077,20 +2077,17 @@ html[data-theme="dark"] .tz-pending-icon{background:#40375e;color:#d6c4ff}
 <script src="estudos-dirigidos-meta.js?v=20261116-meta-p2"></script>
 <script src="metapsicologia-p2-pratica.js?v=20261119-28q-v1"></script>
 <script src="estudos-dirigidos.js?v=20261126-respostas-diretas-v1"></script>
-<link rel="stylesheet" href="casos-conversa.css?v=20261219-1">
-<script src="casos-conversa.js?v=20261219-1"></script>
-<script src="estudos-casos-data.js?v=20261124-grupos-filme-v2"></script>
+<link rel="stylesheet" href="casos-conversa.css?v=20261219-2">
+<script src="casos-conversa.js?v=20261219-2"></script>
 <script src="estudo-ativo.js?v=20261124-grupos-filme-v2"></script>
 <link rel="stylesheet" href="primeiro-semestre-relembrar.css?v=20261117-clareza-v2">
 <script src="primeiro-semestre-dados.js?v=20261117-clareza-v2"></script>
-<script src="primeiro-semestre-relembrar.js?v=20261119-simetria-v2"></script>
+<script src="primeiro-semestre-relembrar.js?v=20261119-simetria-v3"></script>
 <script src="psicomoodle-new-content.js?v=20261117-clareza-v2"></script>
 <script src="simulados-finais-2026.js?v=20261119-avaliacao-p3-21-v1"></script>
 <script src="simulados-grupos-filme-2026.js?v=20261119-grupos-p2-duas-discursivas-v3"></script>
 <script src="estudos-dirigidos-finais-2026.js?v=20261124-grupos-filme-v2"></script>
 <link rel="stylesheet" href="simulados-finais-2026.css?v=20261114-grupos-info-v2">
-<script src="casos-act-social.js?v=20261117-clareza-v2"></script>
-<script src="casos-finais-2026.js?v=20261117-distratores-teoricos-v2"></script>
 <link rel="stylesheet" href="chat-whatsapp.css?v=20261202-communication-fix1">
 <style id="tz-overlap-fix">
 /* Mantém o botão de nova conversa fora da faixa da barra superior e do histórico. */
@@ -3510,10 +3507,6 @@ if(SEMESTER_DB['2026/2'].audio.social?.episodes)SEMESTER_DB['2026/2'].audio.soci
 // Arquive episódios de Família sobre divórcio e segredos, fora do escopo da prova atual.
 const FAMILY_AUDIO_SCOPE=new Set([3,4,5,6,7]);
 if(SEMESTER_DB['2026/2'].audio.familia?.episodes)SEMESTER_DB['2026/2'].audio.familia.episodes=SEMESTER_DB['2026/2'].audio.familia.episodes.filter(e=>FAMILY_AUDIO_SCOPE.has(Number(e.n)));
-if(window.PSICO_CASES?.social){
- const approvedCases=new Set(['fatalismo-contexto','marcadores-vida','social-epistemicidio','social-interseccionalidade','social-infancia','social-fatalismo']);
- window.PSICO_CASES.social=window.PSICO_CASES.social.filter(item=>approvedCases.has(item.id));
-}
 if(window.PSICO_GUIDES?.social)window.PSICO_GUIDES.social=window.PSICO_GUIDES.social.filter(g=>g.id==='social-novos-textos-2026');
 
 SEMESTER_DB['2026/2'].topics.familia=SEMESTER_DB['2026/2'].topics.familia.filter(t=>t.title&&t.definition);
@@ -3703,7 +3696,6 @@ const subjectKeys=k=>[
  ...audioEpisodes(k).map(e=>audioProgressKey(k,e.n)),
  ...readyExamsFor(k).map(e=>`sim:${e.id}`),
  ...(window.PSICO_STUDY_GUIDES?.hasGuide?.(k)?[window.PSICO_STUDY_GUIDES.progressKey(k)]:[]),
- ...(window.PSICO_CASES?.[k]||[]).map((c,i)=>`case:${k}:${String(c.id||i)}`)
 ];
 const overallKeys=()=>Object.keys(DB.subjects).flatMap(k=>subjectKeys(k));
 const fmtPct=(n,total)=>total?Math.round(n/total*100):0;
@@ -4496,7 +4488,7 @@ window.PSICO_STUDY?.configure({
 function renderSubject(k){
  const firstSemester=semester==='2026/1';
  const subj=getSubject(k),docs=DB.materials.filter(x=>x.subject===k&&x.available&&currentExamKeys.has(x._libraryKey)&&x._libraryUpload?.exam_scope!==false),topics=DB.topics[k]||[],tests=readyExamsFor(k);
- const area=['topics','docs','tests','podcasts','guided','flash','cases','lab','scene'].includes(current.subjectArea)?current.subjectArea:null;
+ const area=['topics','docs','tests','podcasts','guided','flash','cases','scene'].includes(current.subjectArea)?current.subjectArea:null;
  const top=subjectCover(k,subj,!!area);
  if(!area){
   const p3PodcastNotice=k==='avaliacao'&&semester==='2026/2'&&audioEpisodes(k).length&&Date.now()<P3_PODCAST_NOTICE_END?
@@ -4508,7 +4500,7 @@ function renderSubject(k){
  }
  if(area==='scene')return top+subjectScenesEmpty();
  const back='<button type="button" class="subject-hub-back" data-action="subjectArea:home">← Voltar às opções</button>';
- if(area==='lab')return top+'<div class="subject-hub-area">'+back+(window.PSICO_STUDY?.lab(k,semester)||'<p>Laboratório indisponível.</p>')+'</div></div>';
+
  if(area==='guided')return top+'<div class="subject-hub-area">'+back+(window.renderStudyGuide?.(k)||'<p>Não foi possível abrir os estudos dirigidos.</p>')+'</div></div>';
  if(area==='flash')return top+'<div class="subject-hub-area">'+back+(window.PSICO_PRACTICE?.flashcards(k,topics,semester)||'<p>Flashcards indisponíveis.</p>')+'</div></div>';
  if(area==='cases')return top+'<div class="subject-hub-area">'+back+subjectCasesLink(k)+'</div></div>';
@@ -4645,12 +4637,7 @@ function subjectScenesEmpty(){
  '<section class="pt-no-scenes"><div>'+subjectGlyph('scene')+'</div><h2>Conceitos em cena</h2><p role="status">Ainda não há cenas disponíveis para esta disciplina.</p></section></div></div>';
 }
 function subjectCasesLink(k){
- const playable=window.PSICO_CONVERSAS?.shelf(k)||'';
- const old=window.PSICO_CASES?.[k]?.length||0;
- const lab=window.PSICO_STUDY?.cases?.filter?.(c=>c.subject===k&&c.semester===semester)||[];
- const history=old&&window.PSICO_PRACTICE?.cases?'<details class="ptc-archive"><summary>Casos em texto · '+old+'</summary>'+window.PSICO_PRACTICE.cases(k)+'</details>':'';
- const original=lab.length?'<details class="ptc-archive"><summary>Diálogos do Laboratório · '+lab.length+'</summary>'+window.PSICO_STUDY.lab(k,semester)+'</details>':'';
- return (playable||'<p role="status">Não foi possível carregar as conversas. Atualize a página para tentar novamente.</p>')+history+original;
+ return window.PSICO_CONVERSAS?.shelf(k)||'<p role="status">Não foi possível carregar as conversas. Atualize a página para tentar novamente.</p>';
 }
 // Marcador local por perfil, semestre e disciplina. As respostas permanecem no armazenamento original.
 function courseMarkKey(k){return 'psicoteca:retomar:1:'+activeStoreKey+':'+semester+':'+k}
@@ -6192,7 +6179,7 @@ function renderThirdSemester(){
   const area=current.subjectArea;
   const top=subjectCover(subjectId,subj,!!area);
   if(area==='scene')return top+subjectScenesEmpty();
-  if(area==='lab')return top+'<div class="subject-hub-area"><button type="button" class="subject-hub-back" data-action="subjectArea:home">← Voltar às opções</button>'+(window.PSICO_STUDY?.lab(subjectId,semester)||'<p>Laboratório indisponível.</p>')+'</div></div>';
+
   if(area==='docs'){
    const docs=visibleMaterialVersions(DB.materials.filter(m=>m.subject===subjectId&&m.available));
    const organizer=window.PSICO_COURSE_MANAGER?.weeklyView?.(period,subjectId,docs,docCard);
@@ -6640,7 +6627,7 @@ function onAction(act,source=null){
   const el=document.querySelectorAll('#topics details.topic')[index];
   if(el){el.open=true;requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth',block:'start'}))}
   return;
- }if(act.startsWith('download:')){const [k,i]=act.slice(9).split(':');downloadEpisodeAction(k,Number(i));return;}if(act==='libraryBack'){current.libraryCourse=null;render();requestAnimationFrame(()=>document.getElementById('homeCourses')?.scrollIntoView({block:'start',behavior:'auto'}));return}if(act.startsWith('libraryCourse:')){const id=act.slice(14);if(DB.subjects[id])return go('subject',{subject:id,subjectArea:null});return}if(act.startsWith('page:'))return go(act.slice(5));if(act.startsWith('subjectArea:')){const area=act.slice('subjectArea:'.length);if(area==='home'||['trail','topics','docs','tests','podcasts','guided','flash','cases','lab','scene'].includes(area)){if(area==='podcasts')current.audioSubject=current.subject;go('subject',{subject:current.subject,subjectArea:area==='home'?null:area});}return}if(act.startsWith('subject:'))return go('subject',{subject:act.slice(8),subjectArea:null});if(act==='subjectCreateExam'){ge.subject=current.subject;ge.creatingSubject=current.subject;ge.tab='ai';ge.selected=null;ge.error='';if(ge.subject==='grupos'){ge.questionCount=5;ge.includeEssays=true;}render();return;}if(act.startsWith('subjectTests:'))return go('subject',{subject:act.slice('subjectTests:'.length),subjectArea:'tests'});if(act.startsWith('test:'))return go('test',{exam:act.slice(5)});if(act.startsWith('audioFor:')){const k=act.slice(9);if(!DB.audio[k])return;current.audioSubject=k;currentEpisode=0;currentChapter=0; if(manualAudioUrl){URL.revokeObjectURL(manualAudioUrl);manualAudioUrl=null;manualAudioName='';}return go('audio');}if(act.startsWith('filter:')){current.filter=act.slice(7);let v=$('matSearch')?.value||current.search;current.search=v;render();return}if(act.startsWith('scroll:'))return document.getElementById(act.slice(7))?.scrollIntoView({behavior:'smooth'});if(act==='save'){persist();return toast('Respostas salvas neste navegador.')}if(act==='export'){const b=new Blob([JSON.stringify(store,null,2)],{type:'application/json'});let u=URL.createObjectURL(b);let a=document.createElement('a');a.href=u;a.download='meu_progresso_psicologia.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);return toast('Progresso exportado. Guarde o arquivo para a próxima versão.')}if(act==='import'){document.getElementById('importProgress')?.click();return}if(act==='print')return window.print();if(act.startsWith('submit:'))return submit(act.slice(7));if(act.startsWith('redo:')){toast('Este simulado já foi entregue e não pode ser refeito.');return}
+ }if(act.startsWith('download:')){const [k,i]=act.slice(9).split(':');downloadEpisodeAction(k,Number(i));return;}if(act==='libraryBack'){current.libraryCourse=null;render();requestAnimationFrame(()=>document.getElementById('homeCourses')?.scrollIntoView({block:'start',behavior:'auto'}));return}if(act.startsWith('libraryCourse:')){const id=act.slice(14);if(DB.subjects[id])return go('subject',{subject:id,subjectArea:null});return}if(act.startsWith('page:'))return go(act.slice(5));if(act.startsWith('subjectArea:')){const area=act.slice('subjectArea:'.length);if(area==='home'||['trail','topics','docs','tests','podcasts','guided','flash','cases','scene'].includes(area)){if(area==='podcasts')current.audioSubject=current.subject;go('subject',{subject:current.subject,subjectArea:area==='home'?null:area});}return}if(act.startsWith('subject:'))return go('subject',{subject:act.slice(8),subjectArea:null});if(act==='subjectCreateExam'){ge.subject=current.subject;ge.creatingSubject=current.subject;ge.tab='ai';ge.selected=null;ge.error='';if(ge.subject==='grupos'){ge.questionCount=5;ge.includeEssays=true;}render();return;}if(act.startsWith('subjectTests:'))return go('subject',{subject:act.slice('subjectTests:'.length),subjectArea:'tests'});if(act.startsWith('test:'))return go('test',{exam:act.slice(5)});if(act.startsWith('audioFor:')){const k=act.slice(9);if(!DB.audio[k])return;current.audioSubject=k;currentEpisode=0;currentChapter=0; if(manualAudioUrl){URL.revokeObjectURL(manualAudioUrl);manualAudioUrl=null;manualAudioName='';}return go('audio');}if(act.startsWith('filter:')){current.filter=act.slice(7);let v=$('matSearch')?.value||current.search;current.search=v;render();return}if(act.startsWith('scroll:'))return document.getElementById(act.slice(7))?.scrollIntoView({behavior:'smooth'});if(act==='save'){persist();return toast('Respostas salvas neste navegador.')}if(act==='export'){const b=new Blob([JSON.stringify(store,null,2)],{type:'application/json'});let u=URL.createObjectURL(b);let a=document.createElement('a');a.href=u;a.download='meu_progresso_psicologia.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);return toast('Progresso exportado. Guarde o arquivo para a próxima versão.')}if(act==='import'){document.getElementById('importProgress')?.click();return}if(act==='print')return window.print();if(act.startsWith('submit:'))return submit(act.slice(7));if(act.startsWith('redo:')){toast('Este simulado já foi entregue e não pode ser refeito.');return}
  if(act==='resetAudio'){const a=$('audioPlayer');if(a){a.pause();a.currentTime=podcastPlayerKey==='tcc:1'?1:0;}toast('Reprodutor reiniciado.');return;}
  if(act.startsWith('chapter:'))return openChapter(+act.slice(8));
  if(act.startsWith('episode:'))return openEpisode(+act.slice(8));
@@ -10463,5 +10450,5 @@ window.addEventListener('pagehide',()=>{clearInterval(timer);stop()});window.add
 window.PsicoOtherMotion=Object.freeze({refresh:queue,cancel:stop});queue();
 })();
 </script>
-<script defer src="conceitos-cena.js?v=7"></script>
+<script defer src="conceitos-cena.js?v=8"></script>
 </body></html>

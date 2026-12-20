@@ -96,19 +96,18 @@ const cases=[
   "topic": "Ansiedade social",
   "subjects": [
    "tcc",
+   "observacao",
    "psicopatologia",
-   "escolar",
-   "processos",
    "sociocognitivas",
-   "observacao"
+   "escolar"
   ],
   "source": "xu",
   "goal": "Investigue a previsão de Luísa antes de propor uma tarefa.",
-  "closing": "Observe como o alívio de faltar pode manter uma previsão sem teste.",
+  "closing": "Luísa sabia o conteúdo e ainda assim esperava que os colegas rissem. Sair trouxe alívio na hora. O receio de apresentar continuou.",
   "steps": [
    {
     "tag": "A primeira pista",
-    "ask": "Na sexta eu cheguei até a porta da sala. Ouvi o pessoal ensaiando, dei meia-volta e fui embora. Eu sabia a minha parte de cor.",
+    "ask": "Na sexta eu ia apresentar um seminário. Cheguei até a porta da sala e ouvi meus colegas ensaiando. Dei meia-volta e fui embora. Eu sabia a minha parte de cor.",
     "opts": [
      {
       "say": "O que passou pela sua cabeça ali na porta?",
@@ -118,17 +117,20 @@ const cases=[
        "xu"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "worried"
      },
      {
       "say": "A nota desse trabalho fazia muita diferença pra passar na disciplina?",
-      "reply": "Era, mas eu já tinha passado na disciplina.",
+      "reply": "Não. Eu já tinha nota pra passar.",
       "why": "A nota dá contexto, mas deixa em aberto o que ela temia naquele instante.",
       "refs": [
        "xu"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "neutral",
+      "factual": true
      },
      {
       "say": "Se sabia tudo, foi só falta de vontade de entrar.",
@@ -139,13 +141,15 @@ const cases=[
        "xu"
       ],
       "grade": 0,
-      "stop": false
+      "stop": false,
+      "face": "hurt"
      }
-    ]
+    ],
+    "face": "worried"
    },
    {
     "tag": "A previsão",
-    "ask": "Meu rosto esquenta. Se alguém olhar pro lado, eu já sei que está rindo de mim.",
+    "ask": "Quando imagino que vou falar na frente da turma, meu rosto esquenta. Se alguém olha pro lado, já acho que está rindo de mim.",
     "opts": [
      {
       "say": "Como você percebe que é de você que estão rindo?",
@@ -155,7 +159,8 @@ const cases=[
        "xu"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "think"
      },
      {
       "say": "Já tentou respirar fundo antes de apresentar?",
@@ -166,7 +171,8 @@ const cases=[
        "va"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "worried"
      },
      {
       "say": "Ninguém liga tanto pra você. Isso é coisa da sua cabeça.",
@@ -176,9 +182,11 @@ const cases=[
        "ve"
       ],
       "grade": 0,
-      "stop": false
+      "stop": false,
+      "face": "guard"
      }
-    ]
+    ],
+    "face": "worried"
    },
    {
     "tag": "A saída",
@@ -192,7 +200,8 @@ const cases=[
        "xu"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "worried"
      },
      {
       "say": "Você chegou a avisar o professor?",
@@ -202,7 +211,9 @@ const cases=[
        "xu"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "neutral",
+      "factual": true
      },
      {
       "say": "Vamos combinar que você nunca mais se exponha assim.",
@@ -213,9 +224,11 @@ const cases=[
        "pr"
       ],
       "grade": 0,
-      "stop": false
+      "stop": false,
+      "face": "unsure"
      }
-    ]
+    ],
+    "face": "worried"
    },
    {
     "tag": "Um próximo passo",
@@ -230,7 +243,8 @@ const cases=[
        "pr"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "tentative"
      },
      {
       "say": "Podemos deixar a apresentação pra outra consulta.",
@@ -240,7 +254,8 @@ const cases=[
        "pr"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "hurt"
      },
      {
       "say": "Ou você apresenta amanhã ou não faz sentido voltar aqui.",
@@ -251,9 +266,11 @@ const cases=[
        "pr"
       ],
       "grade": 0,
-      "stop": true
+      "stop": true,
+      "face": "firm"
      }
-    ]
+    ],
+    "face": "tentative"
    }
   ],
   "afterPartial": [
@@ -261,7 +278,27 @@ const cases=[
    "A respiração me ocupa na hora. Só que foi saindo da sala que o coração desacelerou. Passei a noite pensando na próxima aula.",
    "Ganhei outra data. E agora? Eu quero falar, mas não quero que me mandem apresentar amanhã."
   ],
-  "opening": "Acho que agora posso testar a minha previsão."
+  "opening": "Achei que ia ter que apresentar pra turma inteira de uma vez.",
+  "focus": {
+   "tcc": "Como o medo de ser julgada e o alívio de sair da sala se relacionam?",
+   "observacao": "Como descobrir o que Luísa pensou antes de sair da sala?",
+   "psicopatologia": "Como o medo de ser julgada afeta a participação de Luísa nas aulas?",
+   "sociocognitivas": "Luísa sabe o conteúdo. Ela se sente capaz de apresentá-lo? O que espera dos colegas?",
+   "escolar": "O que dificulta a participação de Luísa nas apresentações em sala?"
+  },
+  "intro": "Luísa faltou ao seminário mesmo sabendo sua parte. Na consulta, conta por que voltou para casa.",
+  "afterMood": [
+   "worried",
+   "worried",
+   "tentative"
+  ],
+  "repairMood": [
+   "hurt",
+   "tentative",
+   "guard",
+   "firm"
+  ],
+  "recallMood": "think"
  },
  {
   "id": "noite",
@@ -270,11 +307,7 @@ const cases=[
   "title": "Só nos fins de semana",
   "topic": "Ambivalência e álcool",
   "subjects": [
-   "observacao",
-   "tcc",
-   "psicopatologia",
-   "profissao",
-   "sociocognitivas"
+   "observacao"
   ],
   "source": "ap",
   "goal": "Escute o que o consumo oferece e o que custa ao próprio Caio.",
@@ -282,7 +315,7 @@ const cases=[
   "steps": [
    {
     "tag": "De quem é a demanda?",
-    "ask": "Vim porque a minha irmã insistiu. Ela acha que eu exagero quando saio. Pra mim, é a única hora da semana em que eu desligo.",
+    "ask": "Minha irmã insistiu pra eu vir. Ela acha que eu bebo demais quando saio com meus amigos. Pra mim, é a única hora da semana em que eu desligo.",
     "opts": [
      {
       "say": "E você, o que gostaria de tirar desta conversa?",
@@ -293,7 +326,8 @@ const cases=[
        "pr"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "think"
      },
      {
       "say": "Sua irmã costuma se preocupar com você?",
@@ -303,7 +337,9 @@ const cases=[
        "ap"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "neutral",
+      "factual": true
      },
      {
       "say": "Se até sua irmã percebeu, você precisa admitir que perdeu o controle.",
@@ -313,24 +349,27 @@ const cases=[
        "mi"
       ],
       "grade": 0,
-      "stop": false
+      "stop": false,
+      "face": "angry"
      }
-    ]
+    ],
+    "face": "guard"
    },
    {
     "tag": "Dois lados",
     "ask": "Meus amigos se encontram no bar. Se eu não for, vou ficar sozinho. Só que domingo perdi o aniversário do meu sobrinho.",
     "opts": [
      {
-      "say": "No bar você se sente incluído. E perder o aniversário pesou. Como é juntar isso?",
-      "reply": "É isso. Eu gosto de estar com eles e queria ter visto meu sobrinho abrir o presente.",
+      "say": "Você gosta de estar com seus amigos e sentiu falta de ir ao aniversário. Como foi pra você perder a festa?",
+      "reply": "Fiquei triste. Eu queria ter visto meu sobrinho abrir o presente.",
       "why": "A reflexão inclui as duas razões. O conflito pode ficar mais claro antes de haver qualquer decisão.",
       "refs": [
        "ap",
        "mi"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "hurt"
      },
      {
       "say": "A que horas você chegou em casa?",
@@ -340,7 +379,9 @@ const cases=[
        "ap"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "neutral",
+      "factual": true
      },
      {
       "say": "Você está escolhendo a bebida no lugar da família.",
@@ -351,9 +392,11 @@ const cases=[
        "ve"
       ],
       "grade": 0,
-      "stop": false
+      "stop": false,
+      "face": "angry"
      }
-    ]
+    ],
+    "face": "hurt"
    },
    {
     "tag": "A exceção",
@@ -367,7 +410,8 @@ const cases=[
        "ap"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "warm"
      },
      {
       "say": "Você poderia voltar a jogar todo sábado.",
@@ -378,7 +422,8 @@ const cases=[
        "pr"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "unsure"
      },
      {
       "say": "Então quando você quer consegue. O resto é desculpa.",
@@ -389,9 +434,11 @@ const cases=[
        "al"
       ],
       "grade": 0,
-      "stop": true
+      "stop": true,
+      "face": "firm"
      }
-    ]
+    ],
+    "face": "warm"
    },
    {
     "tag": "Autonomia",
@@ -406,7 +453,8 @@ const cases=[
        "ap"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "think"
      },
      {
       "say": "Na próxima vez a gente conversa sobre os domingos.",
@@ -416,7 +464,8 @@ const cases=[
        "mi"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "unsure"
      },
      {
       "say": "Vou anotar que você se recusa a colaborar.",
@@ -427,9 +476,11 @@ const cases=[
        "pr"
       ],
       "grade": 0,
-      "stop": true
+      "stop": true,
+      "face": "firm"
      }
-    ]
+    ],
+    "face": "tentative"
    }
   ],
   "afterPartial": [
@@ -437,7 +488,23 @@ const cases=[
    "Você perguntou do horário. Teve uma sexta em que eu saí cedo e no sábado até joguei bola.",
    "Sábado é complicado. Eu topo pensar em mudanças, só não quero prometer o que não vou cumprir."
   ],
-  "opening": "Foi bom poder falar dos meus amigos sem ter que defender a bebida."
+  "opening": "Foi bom poder falar dos meus amigos sem ter que defender a bebida.",
+  "focus": {
+   "observacao": "Como ouvir os motivos que Caio tem para mudar e para continuar bebendo?"
+  },
+  "intro": "Caio aceitou conversar por insistência da irmã. Ela está preocupada com o quanto ele bebe nas saídas com os amigos.",
+  "afterMood": [
+   "hurt",
+   "think",
+   "unsure"
+  ],
+  "repairMood": [
+   "angry",
+   "tentative",
+   "guard",
+   "firm"
+  ],
+  "recallMood": "neutral"
  },
  {
   "id": "recado",
@@ -447,17 +514,15 @@ const cases=[
   "topic": "Relações familiares",
   "subjects": [
    "familia",
-   "desenvolvimento",
-   "grupos2",
    "observacao"
   ],
   "source": "zh",
   "goal": "Perceba quando uma terceira pessoa passa a carregar a tensão de um casal.",
-  "closing": "Identificar um triângulo é formular uma hipótese sobre relações. Investigue a sequência e o contexto antes de atribuir responsabilidades.",
+  "closing": "Uma coisa é perguntar se a filha chegou bem. Outra é pedir que ela resolva uma conversa entre os pais. Essa diferença ajuda a entender o conflito de Teresa.",
   "steps": [
    {
     "tag": "Uma queixa",
-    "ask": "Minha filha tem 22 anos. Quando ela demora pra responder, mando mensagem de novo. Ontem contei onze. Ela diz que eu sufoco.",
+    "ask": "Ontem minha filha demorou pra responder e eu mandei onze mensagens. Ela tem 22 anos e diz que eu sufoco ela.",
     "opts": [
      {
       "say": "Quando ela não responde, o que começa a acontecer com você?",
@@ -468,7 +533,8 @@ const cases=[
        "va"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "worried"
      },
      {
       "say": "Como é a rotina da sua filha hoje? Ela ainda mora com vocês?",
@@ -478,7 +544,9 @@ const cases=[
        "zh"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "neutral",
+      "factual": true
      },
      {
       "say": "Onze mensagens? Sua filha tem razão de querer distância.",
@@ -489,13 +557,15 @@ const cases=[
        "zh"
       ],
       "grade": 0,
-      "stop": false
+      "stop": false,
+      "face": "hurt"
      }
-    ]
+    ],
+    "face": "worried"
    },
    {
     "tag": "O terceiro lugar",
-    "ask": "O pai dela e eu quase não conversamos. Quando ele chega tarde, peço pra ela perguntar onde ele estava.",
+    "ask": "Às vezes também mando mensagens pra ela por causa do pai. Ele e eu mal conversamos. Quando ele chega tarde, peço pra ela perguntar onde ele estava.",
     "opts": [
      {
       "say": "Como a conversa muda quando é sua filha quem leva a pergunta?",
@@ -505,7 +575,8 @@ const cases=[
        "zh"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "guard"
      },
      {
       "say": "Há quanto tempo vocês estão juntos? Como era a relação de vocês no início?",
@@ -515,7 +586,9 @@ const cases=[
        "zh"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "sad",
+      "factual": true
      },
      {
       "say": "Sua filha é adulta. Ela tem obrigação de ajudar a resolver as brigas de vocês.",
@@ -525,16 +598,18 @@ const cases=[
        "zh"
       ],
       "grade": 0,
-      "stop": false
+      "stop": false,
+      "face": "neutral"
      }
-    ]
+    ],
+    "face": "guard"
    },
    {
     "tag": "Um pedido",
     "ask": "Ontem ela falou que não queria mais ser a mensageira. Fiquei com raiva. Depois chorei no banheiro.",
     "opts": [
      {
-      "say": "Como foi ouvir esse limite de alguém tão importante pra você?",
+      "say": "O que você sentiu quando sua filha disse que não queria mais levar os recados?",
       "reply": "Na hora eu ouvi como se ela estivesse me abandonando.",
       "why": "Reconhecer a dor permite explorar o significado do limite sem pedir que a filha volte a intermediar.",
       "refs": [
@@ -542,7 +617,8 @@ const cases=[
        "zh"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "sad"
      },
      {
       "say": "Você já pensou em conversar com ele por conta própria?",
@@ -553,7 +629,8 @@ const cases=[
        "zh"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "unsure"
      },
      {
       "say": "Você está usando sua filha. Se continuar assim, vai acabar sozinha.",
@@ -564,16 +641,18 @@ const cases=[
        "al"
       ],
       "grade": 0,
-      "stop": true
+      "stop": true,
+      "face": "angry"
      }
-    ]
+    ],
+    "face": "sad"
    },
    {
     "tag": "Um limite possível",
     "ask": "Eu não quero colocar minha filha no meio. Também não sei se estou pronta pra conversar com ele.",
     "opts": [
      {
-      "say": "O que você conseguiria mudar no próximo pedido, mesmo sem falar com ele agora?",
+      "say": "Da próxima vez que quiser mandar um recado por ela, o que acha que poderia fazer?",
       "reply": "Posso dizer pra ela que aquele recado é meu e que não precisa levar.",
       "why": "Distingue um limite sob controle de Teresa de uma conversa que ainda precisa ser avaliada.",
       "refs": [
@@ -581,7 +660,8 @@ const cases=[
        "pr"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "tentative"
      },
      {
       "say": "Você pode anotar as vezes em que mandar mensagem.",
@@ -591,7 +671,8 @@ const cases=[
        "zh"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "think"
      },
      {
       "say": "Vamos chamar sua filha e pedir que resolva isso na nossa frente.",
@@ -602,17 +683,36 @@ const cases=[
        "pr"
       ],
       "grade": 0,
-      "stop": false
+      "stop": false,
+      "face": "unsure"
      }
-    ]
+    ],
+    "face": "unsure"
    }
   ],
   "afterPartial": [
-   "Você perguntou se ela mora comigo. Mora com nós dois, mas o pai e eu mal nos falamos. Quando ele chega tarde, peço pra ela perguntar onde ele estava.",
+   "Mesmo morando na mesma casa, o pai dela e eu mal nos falamos. Quando ele chega tarde, peço pra ela perguntar onde ele estava.",
    "A gente foi se afastando. E ontem minha filha disse que não quer mais ser a mensageira. Fiquei com raiva e depois chorei.",
    "Sobre conversar com ele… não quero colocar minha filha no meio, mas não sei se estou pronta."
   ],
-  "opening": "Eu consigo pensar no meu papel sem achar que a culpa toda é minha."
+  "opening": "Eu consigo pensar no meu papel sem achar que a culpa toda é minha.",
+  "focus": {
+   "familia": "O que acontece quando a filha leva os recados de um dos pais para o outro?",
+   "observacao": "Como entender o que acontece em casa antes e depois de cada mensagem?"
+  },
+  "intro": "Teresa procura ajuda por causa das discussões em casa. A filha começou a reclamar das mensagens que recebe da mãe.",
+  "afterMood": [
+   "guard",
+   "sad",
+   "unsure"
+  ],
+  "repairMood": [
+   "hurt",
+   "hurt",
+   "guard",
+   "firm"
+  ],
+  "recallMood": "sad"
  },
  {
   "id": "resultado",
@@ -621,13 +721,10 @@ const cases=[
   "title": "O que esse resultado diz de mim?",
   "topic": "Devolutiva psicológica",
   "subjects": [
-   "inteligencia",
    "avaliacao",
-   "processos",
-   "epistemologia",
-   "basesbiologicas",
-   "escolar",
-   "observacao"
+   "inteligencia",
+   "observacao",
+   "etica"
   ],
   "source": "av",
   "goal": "Converse sobre um resultado sem transformar uma tarefa em rótulo pessoal.",
@@ -638,15 +735,16 @@ const cases=[
     "ask": "Você disse que eu levei mais tempo em uma das tarefas. Isso quer dizer que eu sou menos inteligente?",
     "opts": [
      {
-      "say": "Você ouviu isso como uma conclusão sobre sua inteligência. Posso explicar o que a tarefa permite dizer?",
-      "reply": "Pode. Eu já estava pensando no que ia contar em casa.",
-      "why": "Confere o sentido atribuído ao resultado e delimita o alcance da informação antes de seguir.",
+      "say": "Por enquanto, sabemos só que essa tarefa levou mais tempo. O que mais preocupou você nesse resultado?",
+      "reply": "Eu fiquei pensando no que vou contar em casa. E se isso estiver atrapalhando meu trabalho?",
+      "why": "Delimita o que foi observado e abre espaço para Danilo dizer o que teme que o resultado signifique.",
       "refs": [
        "av",
        "va"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "worried"
      },
      {
       "say": "Antes de responder, queria te mostrar o gráfico com os resultados de todas as tarefas.",
@@ -656,7 +754,8 @@ const cases=[
        "av"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "worried"
      },
      {
       "say": "Sim. Esse resultado mostra até onde você consegue chegar.",
@@ -667,9 +766,11 @@ const cases=[
        "ve"
       ],
       "grade": 0,
-      "stop": true
+      "stop": true,
+      "face": "hurt"
      }
-    ]
+    ],
+    "face": "worried"
    },
    {
     "tag": "Uma pista do cotidiano",
@@ -683,7 +784,8 @@ const cases=[
        "av"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "think"
      },
      {
       "say": "Isso acontece desde o seu primeiro emprego?",
@@ -693,7 +795,9 @@ const cases=[
        "av"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "neutral",
+      "factual": true
      },
      {
       "say": "Pronto, isso confirma que você sempre foi lento.",
@@ -704,16 +808,18 @@ const cases=[
        "re"
       ],
       "grade": 0,
-      "stop": false
+      "stop": false,
+      "face": "guard"
      }
-    ]
+    ],
+    "face": "guard"
    },
    {
     "tag": "Uma discordância",
     "ask": "Na tarefa eu parei porque achei que tinha entendido a regra errado. Fiquei com vergonha de perguntar.",
     "opts": [
      {
-      "say": "Obrigado por me corrigir. O que ficou confuso quando expliquei a regra?",
+      "say": "Qual parte da regra ficou confusa pra você naquela hora?",
       "reply": "Eu achei que tinha que conferir tudo de novo antes de avançar.",
       "why": "A nova informação merece investigação e registro dos limites de interpretação. Sozinha, ela não determina a causa do resultado.",
       "refs": [
@@ -721,7 +827,8 @@ const cases=[
        "ve"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "unsure"
      },
      {
       "say": "É normal ficar nervoso numa avaliação.",
@@ -732,7 +839,8 @@ const cases=[
        "av"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "unsure"
      },
      {
       "say": "Agora é fácil inventar uma justificativa.",
@@ -743,9 +851,11 @@ const cases=[
        "re"
       ],
       "grade": 0,
-      "stop": false
+      "stop": false,
+      "face": "guard"
      }
-    ]
+    ],
+    "face": "ashamed"
    },
    {
     "tag": "O que fica",
@@ -759,7 +869,8 @@ const cases=[
        "av"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "unsure"
      },
      {
       "say": "Eu posso escrever um resumo pra você levar.",
@@ -769,7 +880,8 @@ const cases=[
        "av"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "unsure"
      },
      {
       "say": "Basta dizer que a avaliação confirmou um déficit.",
@@ -780,9 +892,11 @@ const cases=[
        "ve"
       ],
       "grade": 0,
-      "stop": false
+      "stop": false,
+      "face": "worried"
      }
-    ]
+    ],
+    "face": "unsure"
    }
   ],
   "afterPartial": [
@@ -790,7 +904,26 @@ const cases=[
    "Pensando em quando isso começou, lembrei de uma coisa da tarefa. Achei que tinha entendido a regra errado e fiquei com vergonha de perguntar.",
    "Talvez eu estivesse nervoso. Mas quando eu chegar em casa, como explico o resultado?"
   ],
-  "opening": "Eu estava com medo de sair com um rótulo."
+  "opening": "Eu estava com medo de sair com um rótulo.",
+  "focus": {
+   "avaliacao": "Como conferir o que Danilo entendeu dos resultados da avaliação?",
+   "inteligencia": "O que o tempo de uma tarefa permite concluir sobre a inteligência de Danilo?",
+   "observacao": "Como descobrir o que Danilo entendeu da sua explicação?",
+   "etica": "Como explicar os limites de um resultado sem rotular Danilo?"
+  },
+  "intro": "Danilo veio receber os resultados de uma avaliação psicológica. Uma das tarefas levou mais tempo do que ele esperava.",
+  "afterMood": [
+   "guard",
+   "ashamed",
+   "worried"
+  ],
+  "repairMood": [
+   "worried",
+   "firm",
+   "guard",
+   "firm"
+  ],
+  "recallMood": "worried"
  },
  {
   "id": "reuniao",
@@ -802,8 +935,6 @@ const cases=[
    "social",
    "direitos",
    "etica",
-   "profissao",
-   "escolar",
    "observacao"
   ],
   "source": "ra",
@@ -812,7 +943,7 @@ const cases=[
   "steps": [
    {
     "tag": "O retorno",
-    "ask": "Na última sessão eu contei o que aconteceu na reunião. Quando você perguntou se era mesmo racismo, eu quase não voltei.",
+    "ask": "Na última sessão eu contei que me senti discriminada no trabalho. Quando você perguntou se era mesmo racismo, eu quase não voltei.",
     "opts": [
      {
       "say": "Eu coloquei sua experiência em dúvida. Sinto muito. Como foi ouvir isso aqui?",
@@ -823,7 +954,8 @@ const cases=[
        "re"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "hurt"
      },
      {
       "say": "Obrigada por voltar. Podemos retomar a reunião do começo?",
@@ -833,7 +965,8 @@ const cases=[
        "ra"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "guard"
      },
      {
       "say": "Sem uma prova, eu continuo achando que você interpretou mal.",
@@ -844,13 +977,15 @@ const cases=[
        "al"
       ],
       "grade": 0,
-      "stop": true
+      "stop": true,
+      "face": "firm"
      }
-    ]
+    ],
+    "face": "hurt"
    },
    {
     "tag": "O custo de explicar",
-    "ask": "Meu chefe me chamou de agressiva por uma sugestão. Um colega branco repetiu a ideia e virou o cara firme da equipe.",
+    "ask": "Meu chefe me chamou de agressiva quando dei uma sugestão. Um colega branco repetiu a mesma ideia. Aí meu chefe elogiou a firmeza dele.",
     "opts": [
      {
       "say": "O que essa diferença de tratamento mudou pra você nas reuniões?",
@@ -860,7 +995,8 @@ const cases=[
        "ra"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "worried"
      },
      {
       "say": "Você já conversou com alguém do setor de recursos humanos sobre o que aconteceu na reunião?",
@@ -871,7 +1007,8 @@ const cases=[
        "ra"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "hurt"
      },
      {
       "say": "Talvez você devesse sorrir mais antes de discordar.",
@@ -882,9 +1019,11 @@ const cases=[
        "re"
       ],
       "grade": 0,
-      "stop": false
+      "stop": false,
+      "face": "angry"
      }
-    ]
+    ],
+    "face": "angry"
    },
    {
     "tag": "A relação",
@@ -899,7 +1038,8 @@ const cases=[
        "ra"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "guard"
      },
      {
       "say": "Pode falar do jeito que quiser. Eu sou uma pessoa tranquila.",
@@ -910,7 +1050,8 @@ const cases=[
        "re"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "unsure"
      },
      {
       "say": "Se você já decidiu o que eu penso, não vejo por que veio.",
@@ -921,9 +1062,11 @@ const cases=[
        "ra"
       ],
       "grade": 0,
-      "stop": true
+      "stop": true,
+      "face": "angry"
      }
-    ]
+    ],
+    "face": "guard"
    },
    {
     "tag": "O combinado",
@@ -938,7 +1081,8 @@ const cases=[
        "pr"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "firm"
      },
      {
       "say": "Vou prestar mais atenção na próxima vez.",
@@ -948,7 +1092,8 @@ const cases=[
        "re"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "unsure"
      },
      {
       "say": "Então me entregue uma lista do que eu não posso dizer.",
@@ -959,9 +1104,11 @@ const cases=[
        "al"
       ],
       "grade": 0,
-      "stop": true
+      "stop": true,
+      "face": "firm"
      }
-    ]
+    ],
+    "face": "firm"
    }
   ],
   "afterPartial": [
@@ -969,7 +1116,26 @@ const cases=[
    "Antes de pensar em recursos humanos, quero falar daqui. Se eu levantar a voz, você vai me achar agressiva?",
    "Você diz que é uma pessoa tranquila. Mas se isso acontecer de novo, eu não quero ter que te dar uma aula."
   ],
-  "opening": "Hoje você me ouviu até quando eu discordei de você."
+  "opening": "Hoje você me ouviu até quando eu discordei de você.",
+  "focus": {
+   "social": "Por que o chefe de Joana considera a mesma fala agressiva ou firme dependendo de quem fala?",
+   "direitos": "Como acolher um relato de discriminação racial quando a própria escuta foi posta em dúvida?",
+   "etica": "Como responder quando a paciente conta que se sentiu desacreditada por você?",
+   "observacao": "Como ouvir uma crítica à sua pergunta na sessão anterior?"
+  },
+  "intro": "Joana relatou um episódio de racismo no trabalho. Na última sessão, você questionou a interpretação dela. Hoje ela voltou para falar sobre isso.",
+  "afterMood": [
+   "angry",
+   "guard",
+   "firm"
+  ],
+  "repairMood": [
+   "angry",
+   "guard",
+   "guard",
+   "firm"
+  ],
+  "recallMood": "firm"
  },
  {
   "id": "roda",
@@ -980,18 +1146,15 @@ const cases=[
   "subjects": [
    "grupos",
    "grupos2",
-   "psiquismo",
-   "meta",
-   "observacao",
-   "desenvolvimento"
+   "observacao"
   ],
   "source": "gr",
   "goal": "Em uma conversa individual após o grupo, investigue o silêncio sem decidir por Henrique o que ele significa.",
-  "closing": "Participação e exposição pessoal são coisas distintas. Explore o efeito do manejo do grupo e negocie o que pode voltar à roda.",
+  "closing": "Henrique queria concluir o relato. Uma pessoa conseguiu ouvi-lo no corredor. O desafio é criar esse espaço no grupo sem expor o que ele contou em particular.",
   "steps": [
    {
     "tag": "Depois do encontro",
-    "ask": "Quando todo mundo começou a me dar conselho, eu parei de falar. Fiquei até o final porque seria estranho levantar.",
+    "ask": "Na reunião do grupo, eu estava contando um problema do trabalho. Quando todo mundo começou a me dar conselho, parei de falar. Só fiquei até o fim porque ia ser estranho sair.",
     "opts": [
      {
       "say": "O que estava acontecendo pra você enquanto ouvia os conselhos?",
@@ -1001,7 +1164,8 @@ const cases=[
        "gr"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "hurt"
      },
      {
       "say": "Você lembra quantas pessoas deram conselho?",
@@ -1011,7 +1175,9 @@ const cases=[
        "gr"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "neutral",
+      "factual": true
      },
      {
       "say": "Com esse silêncio, parece que você nem quer fazer parte do grupo.",
@@ -1022,23 +1188,26 @@ const cases=[
        "re"
       ],
       "grade": 0,
-      "stop": false
+      "stop": false,
+      "face": "angry"
      }
-    ]
+    ],
+    "face": "hurt"
    },
    {
     "tag": "Uma crítica",
     "ask": "Você estava coordenando. Achei que ia me devolver a palavra, mas você olhou o relógio.",
     "opts": [
      {
-      "say": "Eu olhei a hora e deixei sua fala passar. Como isso chegou pra você?",
+      "say": "Eu olhei o relógio e não te devolvi a palavra. O que você pensou naquele momento?",
       "reply": "Pensei que até você estava com pressa de me ouvir terminar.",
       "why": "Reconhecer a ação específica permite que ele descreva o impacto sem discutir as intenções do coordenador.",
       "refs": [
        "re"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "hurt"
      },
      {
       "say": "Eu precisava garantir que a reunião terminasse no horário.",
@@ -1049,7 +1218,8 @@ const cases=[
        "gr"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "neutral"
      },
      {
       "say": "Se quisesse terminar, era só falar mais alto.",
@@ -1060,9 +1230,11 @@ const cases=[
        "al"
       ],
       "grade": 0,
-      "stop": false
+      "stop": false,
+      "face": "guard"
      }
-    ]
+    ],
+    "face": "hurt"
    },
    {
     "tag": "Uma exceção",
@@ -1076,7 +1248,8 @@ const cases=[
        "gr"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "warm"
      },
      {
       "say": "Que bom que você fez uma amizade.",
@@ -1087,7 +1260,8 @@ const cases=[
        "va"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "unsure"
      },
      {
       "say": "Viu como o grupo funciona? Você está reclamando sem motivo.",
@@ -1098,9 +1272,11 @@ const cases=[
        "al"
       ],
       "grade": 0,
-      "stop": true
+      "stop": true,
+      "face": "firm"
      }
-    ]
+    ],
+    "face": "warm"
    },
    {
     "tag": "Voltar ou não",
@@ -1115,7 +1291,8 @@ const cases=[
        "pr"
       ],
       "grade": 2,
-      "stop": false
+      "stop": false,
+      "face": "tentative"
      },
      {
       "say": "Então vamos esperar pra ver como vai ser o próximo encontro.",
@@ -1126,7 +1303,8 @@ const cases=[
        "pr"
       ],
       "grade": 1,
-      "stop": false
+      "stop": false,
+      "face": "worried"
      },
      {
       "say": "Vou abrir o grupo contando sua queixa. Assim todos aprendem.",
@@ -1137,9 +1315,11 @@ const cases=[
        "pr"
       ],
       "grade": 0,
-      "stop": true
+      "stop": true,
+      "face": "angry"
      }
-    ]
+    ],
+    "face": "tentative"
    }
   ],
   "afterPartial": [
@@ -1147,7 +1327,25 @@ const cases=[
    "O tempo acabou e uma pessoa ficou comigo no corredor. Ela perguntou como a história terminava. Foi a melhor parte.",
    "Não sei se virou amizade. Quero voltar, mas não quero que você conte pra turma o que eu te disse aqui."
   ],
-  "opening": "Eu consegui terminar de falar aqui."
+  "opening": "Eu consegui terminar de falar aqui.",
+  "focus": {
+   "grupos": "Como as interrupções influenciam o sentimento de pertencer ao grupo?",
+   "grupos2": "Que mudanças na coordenação podem abrir espaço para a fala de Henrique?",
+   "observacao": "Como investigar por que Henrique se calou sem presumir o motivo?"
+  },
+  "intro": "Você coordenou um encontro de grupo. Henrique, que parou de falar no meio do relato, pediu uma conversa em particular depois da reunião.",
+  "afterMood": [
+   "hurt",
+   "warm",
+   "guard"
+  ],
+  "repairMood": [
+   "hurt",
+   "firm",
+   "guard",
+   "firm"
+  ],
+  "recallMood": "neutral"
  }
 ];
 const repairs={
@@ -1190,7 +1388,7 @@ const repairs={
 };
 const names=['Pode prejudicar','Parcial','Mais adequada aqui'];
 const unique=arr=>[...new Set(arr)];
-const risk=s=>s.log.reduce((sum,t)=>Math.max(0,sum+([3,1,-1][t.grade])-(t.repair&&t.grade===2?1:0)),0);
+const risk=s=>s.log.reduce((sum,t)=>Math.max(0,sum+(t.factual?0:[3,1,-1][t.grade])-(t.repair&&t.grade===2?1:0)),0);
 function prepare(c){
  return {c,step:0,log:[],repair:false,done:false,exit:false};
 }
@@ -1198,22 +1396,20 @@ function current(s){
  if(!s.repair){
   const step=s.c.steps[s.step],last=s.log?.at(-1);
   if(!last||last.repair||last.grade!==1)return step;
-  return {...step,ask:s.c.afterPartial[s.step-1]};
+  return {...step,ask:s.c.afterPartial[s.step-1],face:s.c.afterMood[s.step-1]};
  }
  const [ask,say,reply]=repairs[s.c.id];
- return {tag:'Retomar o vínculo',ask,opts:[
- {say,reply,grade:2,refs:['re','al'],why:'Reconhece sua participação na tensão e pergunta pelo impacto. A pessoa pode aceitar continuar e ainda manter reservas.'},
- {say:'Não era minha intenção. Podemos seguir com o assunto?',reply:'A gente pode continuar. Eu só vou pensar melhor antes de falar.',grade:1,refs:['re','ve'],why:'Explicar a intenção sem verificar o efeito deixa a queixa em aberto. A concordância pode coexistir com receio.'},
- {say:'Você está levando pro lado pessoal. Eu só disse a verdade.',reply:'Eu tentei te explicar como foi pra mim. Prefiro encerrar agora.',grade:0,refs:['re','al'],why:'Defender seu julgamento logo após a pessoa sinalizar incômodo repete a ruptura. A saída é uma decisão narrativa.',stop:true}
+ return {tag:'Retomar o vínculo',face:s.c.repairMood[0],ask,opts:[
+ {say,reply,face:s.c.repairMood[1],grade:2,refs:['re','al'],why:'Reconhece sua participação na tensão e pergunta pelo impacto. A pessoa pode aceitar continuar e ainda manter reservas.'},
+ {face:s.c.repairMood[2],say:'Não era minha intenção. Podemos seguir com o assunto?',reply:'A gente pode continuar. Eu só vou pensar melhor antes de falar.',grade:1,refs:['re','ve'],why:'Explicar a intenção sem verificar o efeito deixa a queixa em aberto. A concordância pode coexistir com receio.'},
+ {face:s.c.repairMood[3],say:'Você está levando pro lado pessoal. Eu só disse a verdade.',reply:'Eu tentei te explicar como foi pra mim. Prefiro encerrar agora.',grade:0,refs:['re','al'],why:'Defender seu julgamento logo após a pessoa sinalizar incômodo repete a ruptura. A saída é uma decisão narrativa.',stop:true}
  ]};
 }
 function choose(s,o){
  if(s.done)return;
  const prev=s.log, before=risk(s), last=prev.at(-1),state=current(s);
  const item={...o,refs:[...o.refs],ask:state.ask,tag:state.tag,repair:s.repair,step:s.step,echo:'',note:''};
- if(last?.grade===1&&!last.repair&&!item.repair){
-  item.link='A pergunta anterior conduziu a conversa por outro caminho. '+s.c.name+' retoma esse assunto antes de avançar.';
- }
+
  const prior=prev.find(t=>t.grade===0),strong=prev.find(t=>t.grade===2);
  const repeated=!!prior&&o.grade===0&&!s.repair;
  if(repeated){
@@ -1225,19 +1421,19 @@ function choose(s,o){
   item.note='O contraste com uma fala anterior que favoreceu a abertura torna a mudança de postura perceptível.';
   item.refs.push('al');
  }else if(!s.repair&&prior&&before>=2&&o.grade===2){
-  item.echo='Ainda estou pensando naquilo que você disse. ‘'+prior.say+'’';
+  item.face='hurt';item.echo='Ainda estou pensando naquilo que você disse. ‘'+prior.say+'’';
   item.note='A frase atual convida à colaboração. Na simulação, a ruptura anterior ainda pesa e a abertura é cautelosa.';
   item.refs.push('re');
- }else if(!s.repair&&before>=2&&o.grade===1){
-  item.echo='Acho que vou deixar uma parte pra depois.';
+ }else if(!s.repair&&before>=2&&o.grade===1&&!o.factual){
+  item.face='guard';item.echo='Acho que vou deixar uma parte pra depois.';
   item.note='Perguntas que passam ao lado da preocupação principal se acumularam. O roteiro representa essa distância pela redução do relato.';
   item.refs.push('ve');
  }else if(!s.repair&&s.step===3&&prev.every(t=>t.grade===2)&&o.grade===2){
   item.echo=s.c.opening;
   item.note='O roteiro reconhece a sequência de respostas colaborativas com uma fala de maior abertura. Isso não indica melhora clínica.';
   item.refs.push('al');
- }else if(!s.repair&&last?.grade===1&&o.grade===2&&s.step>1){
-  item.echo=repairs[s.c.id][3];item.note='Depois de um ponto pouco explorado, a pessoa volta ao tema que considera importante.';item.refs.push('re');
+ }else if(!s.repair&&last?.grade===1&&!last.factual&&o.grade===2&&s.step>1){
+  item.face=s.c.recallMood;item.echo=repairs[s.c.id][3];item.note='Depois de um ponto pouco explorado, a pessoa volta ao tema que considera importante.';item.refs.push('re');
  }
  s.exit=!!o.stop||repeated;
  if(repeated&&!o.stop)item.reply+=' Por hoje eu vou parar por aqui.';
@@ -1247,7 +1443,9 @@ function choose(s,o){
  if(!s.repair)s.step++;
  s.done=s.exit||s.step===s.c.steps.length;
  s.repair=!s.done&&!item.repair&&o.grade===0;
- item.mood=s.exit?'exit':o.grade===0?'hurt':o.grade===2&&risk(s)<2?'open':risk(s)>=2?'guard':'think';
+ // A expressão segue a fala escrita, inclusive nas lembranças e no encerramento.
+ item.mood=item.face;
+
  return item;
 }
 function recommendation(s,t){
@@ -1263,7 +1461,17 @@ const styles={
 };
 function portrait(c,mood='listen',small=false){
  const [skin,shade,hair,cloth,light,n]=styles[c.id],id='ptc'+n+(small?'p':'s');
- const open=mood==='open',sad=mood==='hurt',guard=mood==='guard',pensive=mood==='think',gone=mood==='exit',female=[0,2,4].includes(n);
+ const open=mood==='warm',sad=mood==='hurt'||mood==='sad',guard=mood==='guard',female=[0,2,4].includes(n);
+ // Inclinação, altura, olhar, sobrancelhas e desenho da boca para cada fala.
+ const [tilt,drop,gaze,down,outer,inner,curve]=({
+  neutral:[0,0,0,0,-14,-14,216],listen:[0,0,0,0,-14,-14,217],
+  warm:[-3,0,0,0,-13,-15,225],tentative:[-4,0,1,0,-13,-17,218],
+  hurt:[-5,4,-2,1,-10,-21,206],sad:[-3,8,-2,2,-9,-21,204],
+  ashamed:[6,9,3,2,-10,-19,210],angry:[0,1,0,0,-20,-8,209],
+  firm:[1,-2,0,0,-17,-11,215],worried:[-2,2,1,0,-12,-22,209],
+  unsure:[6,0,-3,0,-12,-18,213],think:[4,4,3,1,-14,-15,216],
+  guard:[6,1,-3,0,-15,-11,213]
+ })[mood];
  const color=(a,b)=>`<linearGradient id="${id+a}" x2="1" y2="1"><stop stop-color="${b[0]}"/><stop offset="1" stop-color="${b[1]}"/></linearGradient>`;
  const url=a=>`url(#${id+a})`,curl=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`;
  const back=[
@@ -1278,12 +1486,12 @@ function portrait(c,mood='listen',small=false){
  'M162 164Q126 102 188 73L256 68Q319 94 295 161L278 144Q272 117 242 130Q218 133 207 108Q203 136 173 136Z',
  'M165 165Q146 136 162 111Q136 87 161 71Q180 87 207 68Q252 39 275 84Q313 93 296 163L287 139Q285 104 266 103Q231 126 178 116Z'][n];
  const eye=(x,side)=>`<g transform="translate(${x} 170) scale(${side} 1)">
- <path d="M-15 ${sad||guard?-9:-14} Q-1 ${open?-21:-19} 17 ${sad?-22:guard?-10:-14}" stroke="${hair}" stroke-width="${female?4:5.5}" fill="none" stroke-linecap="round"/>
+ <path d="M-15 ${outer} Q-1 ${Math.min(outer,inner)-4} 17 ${inner+(mood==='unsure'?side*4:0)}" stroke="${hair}" stroke-width="${female?4:5.5}" fill="none" stroke-linecap="round"/>
  <g class="ptc-eye"><path d="M-12 1Q0 ${open?-7:-10} 12 1Q1 8-12 1" fill="#ffede0"/>
- <circle cx="${(guard?-4:pensive?3:0)*side}" cy="0" r="5" fill="${hair}"/><circle cx="${(guard?-4:pensive?3:0)*side-1}" cy="-1.4" r="1.4" fill="white"/>
+ <circle cx="${gaze*side}" cy="${down}" r="5" fill="${hair}"/><circle cx="${gaze*side-1}" cy="${down-1.4}" r="1.4" fill="white"/>
  <path d="M-13 1Q0 ${open?-8:-11} 12 1" stroke="${hair}" stroke-linecap="round" stroke-width="2.6" fill="none"/></g>
  ${n===2||n===5?`<path d="M-13 10Q0 16 10 10" fill="none" stroke="${shade}" opacity=".5" stroke-width="1.5"/>`:''}</g>`;
- const face=`<g transform="rotate(${sad?-6:guard?7:open?-3:pensive?4:0} 230 250) translate(${guard?6:0} ${sad||pensive?5:0})">
+ const face=`<g transform="rotate(${tilt} 230 250) translate(${guard?6:0} ${drop})">
  <g fill="${skin}">${curl(165,177,15)}${curl(295,177,15)}</g>
  <path d="M164 153Q156 84 230 84Q302 84 296 154L288 206Q285 222 254 244Q230 260 206 244Q174 222 172 206Z" fill="${skin}"/>
  ${[1,5].includes(n)?`<path d="M169 174Q180 212 200 211Q230 191 259 211Q280 211 291 174L288 207Q284 231 252 250Q229 262 207 250Q178 231 172 208Z" fill="${hair}" opacity="${n===5?.88:.48}"/>`:''}
@@ -1292,7 +1500,7 @@ function portrait(c,mood='listen',small=false){
  ${n===2||n===5?'<path d="M162 108Q179 90 189 88M169 115Q181 100 198 97M272 95Q289 109 291 130" stroke="#e3cfc1" fill="none" stroke-width="3" opacity=".55"/>':''}
  ${eye(202,1)}${eye(258,-1)}
  <path d="M230 173L224 192Q228 196 236 193" stroke="${shade}" fill="none" stroke-linecap="round" stroke-width="3"/>
- <path d="M213 216Q230 ${open?228:guard?215:sad?205:212} 247 216" stroke="${n===5?'#e8a086':n===1?'#451e23':'#713530'}" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+ <path d="M213 216Q230 ${curve} 247 216" stroke="${n===5?'#e8a086':n===1?'#451e23':'#713530'}" fill="none" stroke-width="3.5" stroke-linecap="round"/>
  ${n===0?'<g opacity=".6" fill="#884332"><circle cx="189" cy="188" r="1.5"/><circle cx="194" cy="191" r="1.3"/><circle cx="202" cy="187" r="1.7"/><circle cx="260" cy="188" r="1.5"/><circle cx="267" cy="191" r="1.6"/></g>':''}
  ${female?`<g stroke="#ffdb87" stroke-width="3" fill="none">${curl(161,196,n===4?11:5)}${curl(299,196,n===4?11:5)}</g>`:''}
  ${n===3||n===2?`<g stroke="${n===2?'#76324a':'#251f23'}" stroke-width="4" fill="none"><rect x="176" y="154" width="47" height="34" rx="14"/><rect x="237" y="154" width="47" height="34" rx="14"/><path d="M223 166Q230 162 237 166M176 162L162 157M284 162L297 157"/></g>`:''}
@@ -1305,28 +1513,31 @@ function portrait(c,mood='listen',small=false){
  <path fill="#906d58" d="M352 35h81v106h-81z"/><path fill="#fcf2df" d="M357 40h71v96h-71z"/><path fill="${cloth}" opacity=".78" d="M365 123v-13q19-38 55-41v54Z"/><circle cx="383" cy="71" r="11" fill="#e09a65"/>
  <g transform="translate(${n%2?375:13},212)"><path d="M5 44h70l-9 65H14Z" fill="#95644b"/><path fill="#57776b" d="M39 49Q-13 31 3-12Q34-5 39 49M41 49Q75-16 88 2Q95 23 41 49M40 49Q9-23 43-59Q64-42 40 49"/><path d="M-25 109h120v110H-25Z" fill="#7f5645"/></g>
  <rect x="82" y="190" width="296" height="251" rx="58" fill="${url('seat')}"/><path d="M101 319V249Q101 207 141 207H319Q358 207 358 249V319" stroke="#ffffff" fill="none" opacity=".13" stroke-width="3"/>
- ${gone?'':`<g class="ptc-person"><g fill="${hair}">${back}</g>
+ <g class="ptc-person" data-expression="${mood}"><g fill="${hair}">${back}</g>
  <path fill="${url('coat')}" d="M79 429L100 326Q105 286 145 277L204 258H256L315 277Q355 286 360 326L381 429Z"/>
  <path fill="${skin}" d="M202 222H258V263L280 270Q264 307 230 313Q196 307 180 270L202 263Z"/><path fill="${shade}" opacity=".52" d="M202 222H258V247L203 268Z"/>
  ${n===2||n===3?'<path d="M181 268L230 314L278 268L301 277L266 328L230 314L194 328L158 277Z" fill="#fff0d8"/><path stroke="#fff0d8" opacity=".6" d="M230 314V429" stroke-width="3"/>':`<path d="M175 270Q229 358 285 270" stroke="${light}" opacity=".7" stroke-width="5" fill="none"/>`}
  ${face}
  <path d="M127 308L156 416M333 308L304 416" stroke="#101731" opacity=".18" stroke-width="5" fill="none"/>
  ${guard||sad?`<path d="M150 361l127-18q50-10 51 7t-54 29l-107 20Z" fill="${skin}"/><path d="M336 329Q368 393 339 403L140 378Q124 357 146 345L296 359Z" fill="${cloth}"/>`:`<path d="M144 376Q222 382 254 415L268 429H169Z" fill="${skin}"/><path d="M310 380Q235 389 196 429H289Z" fill="${skin}"/><path d="M101 337Q72 425 115 429H201L182 374Z M359 337Q388 425 345 429H259L278 374Z" fill="${cloth}"/>`}
- </g>`}
+ </g>
  <path d="M-12 429Q25 363 143 414L186 429M472 429Q410 377 372 418L360 429" fill="#28283b" opacity=".86"/>
  </svg>`;
 }
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arrow='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5L20 12L13 19"/></svg>';
 function shelf(key){
- const related=cases.filter(c=>c.subjects.includes(key)),other=cases.filter(c=>!related.includes(c));
- const cards=list=>`<div class="ptc-cards">${list.map(c=>`<button type="button" data-ptc-start="${c.id}" style="--case:${styles[c.id][4]}">
- <span aria-hidden="true" class="ptc-portrait">${portrait(c,'listen',true)}</span><span><small>${c.topic}</small><b>${c.title}</b><span>${c.name} · ${c.age} anos</span></span>${arrow}</button>`).join('')}</div>`;
+ const related=cases.filter(c=>c.subjects.includes(key));
+ if(!related.length)return '<section class="ptc-list ptc-empty"><h2>Estudos de caso</h2><p role="status">Ainda não há estudos de caso para esta disciplina.</p></section>';
+ const cards=related.map(c=>`<button type="button" data-ptc-start="${c.id}" style="--case:${styles[c.id][4]}">
+ <span aria-hidden="true" class="ptc-portrait">${portrait(c,'listen',true)}</span>
+ <span class="ptc-copy"><small>${esc(c.topic)}</small><b>${esc(c.title)}</b>
+ <span class="ptc-focus">${esc(c.focus[key])}</span>
+ <span class="ptc-invite"><span>${c.name} · ${c.age} anos</span><span>Iniciar ${arrow}</span></span></span></button>`).join('');
  return `<section class="ptc-list"><div class="ptc-label">Prática de entrevista</div><h2>Estudos de caso</h2>
- <p>${related.length?'Escolha uma conversa.':'Casos interdisciplinares para praticar a escuta.'} São quatro decisões, com espaço para reparar um mal-entendido.</p>
- ${cards(related.length?related:other)}
- ${related.length&&other.length?`<details><summary>Outras conversas <span>${other.length}</span></summary>${cards(other)}</details>`:''}
- <p class="ptc-disclaimer">Pessoas e falas fictícias. Cada caso apresenta os estudos consultados e os limites da simulação.</p></section>`;
+ <p>Escolha como responder em cada momento. No fim, reveja o que aconteceu na conversa.</p>
+ <div class="ptc-cards${related.length===1?' ptc-single':''}">${cards}</div>
+ <p class="ptc-disclaimer">Simulações com personagens fictícios. As referências estão disponíveis em cada caso.</p></section>`;
 }
 let dialog,session,phase,tab,order,origin,priorFocus;
 const button=(id,label,cls='')=>`<button type="button" class="${cls}" data-ptc="${id}">${label}</button>`;
@@ -1355,6 +1566,7 @@ function click(e){
  const b=e.target.closest('[data-ptc]');if(!b||!session)return;
  const a=b.dataset.ptc,s=session;
  if(a==='close'){dialog.close();return}
+ if(a==='notes'&&phase!=='summary')return;
  if(['sources','notes','back'].includes(a)){view(a==='back'?'':a);return}
  if(a==='reset'){start(s.c);return}
  if(tab)return;
@@ -1366,9 +1578,9 @@ function click(e){
 }
 const urlFor=link=>link.startsWith('https:')?link:'https://doi.org/'+link;
 const sourceIds=c=>unique([c.source,...c.steps.flatMap(st=>st.opts.flatMap(o=>o.refs)),'re','al','ve']);
-function paper(id){
+function paper(id,detailVisible=true){
  const [author,title,url,method,detail]=refs[id];
- return `<article class="ptc-paper"><small>${method}</small><h4>${author}</h4><p>${detail}</p><a href="${urlFor(url)}" target="_blank" rel="noopener noreferrer">${title} ↗</a><small>${url}</small></article>`;
+ return `<article class="ptc-paper"><small>${method}</small><h4>${author}</h4>${detailVisible?`<p>${detail}</p>`:''}<a href="${urlFor(url)}" target="_blank" rel="noopener noreferrer">${title} ↗</a><small>${url}</small></article>`;
 }
 function citations(ids){
  return `<div class="ptc-cites">${ids.map(id=>`<a href="${urlFor(refs[id][2])}" target="_blank" rel="noopener noreferrer">${refs[id][0]} ↗</a>`).join('')}</div>`;
@@ -1377,7 +1589,7 @@ function debrief(t,i,notes){
  const best=recommendation(session,t),alt=current({c:session.c,step:t.step,repair:t.repair}).opts;
  return `<article class="ptc-row" data-grade="${t.grade}"><small>${i+1} · ${t.tag} <em>${names[t.grade]}</em></small>
  <h4>${esc(t.ask)}</h4><p><b>Você</b> “${esc(t.say)}”</p><p><b>${session.c.name}</b> “${esc([t.echo,t.reply].filter(Boolean).join(' '))}”</p>
- ${t.link?`<p>${esc(t.link)}</p>`:''}<p>${esc(t.why)}</p>${t.note?`<p class="ptc-note">${esc(t.note.trim())}</p>`:''}
+ <p>${esc(t.why)}</p>${t.note?`<p class="ptc-note">${esc(t.note.trim())}</p>`:''}
  ${notes?`${t.refs.map(id=>`<p><b>${refs[id][0]}</b> · ${refs[id][4]}</p>`).join('')}`:t.grade===2?'':`<p class="ptc-alt"><b>Outra forma de responder</b><br>“${esc(best.say)}”</p>`}
  ${citations(t.refs)}
  ${notes?'':`<details><summary>Comparar as três respostas</summary>${alt.map(o=>`<section><small>${names[o.grade]}${o.grade===t.grade?' · sua escolha':''}</small><p>“${esc(o.say)}”</p><p>${esc(o.why)}</p>${citations(o.refs)}</section>`).join('')}</details>`}</article>`;
@@ -1385,42 +1597,43 @@ function debrief(t,i,notes){
 function panels(s){
  const c=s.c,summary=!tab;
  const hasRepair=s.log.some(t=>t.repair&&t.grade===2);
- const lead=s.exit?'A conversa terminou antes de um acordo.':hasRepair?'Você voltou a uma fala que gerou tensão.':risk(s)>=2?'Algumas questões ficaram em aberto.':'A conversa chegou ao fechamento.';
- const title=tab==='sources'?'Referências do caso':tab==='notes'?'Por que essa reação?':'Como foi a conversa?';
+ const lead=s.exit?'A conversa terminou mais cedo.':hasRepair?'Você voltou a uma fala que gerou tensão.':risk(s)>=2?'Algumas questões ficaram em aberto.':'A conversa chegou ao fechamento.';
+ const title=tab==='sources'?'Referências do caso':tab==='notes'?'Reações e evidências':'Como foi a conversa?';
+ const meaningful=s.log.filter(t=>!t.factual);
  return `<section class="ptc-reading"><small>${c.name} · ${c.topic}</small><h3 tabindex="-1">${title}</h3>
- ${tab==='sources'?`<p>${c.goal}</p><p>O primeiro estudo orienta o tema. Os demais ajudam a interpretar as decisões. As falas, expressões, lembranças e saídas foram escritas para o jogo. Nenhum texto é uma transcrição de consulta.</p>${sourceIds(c).map(paper).join('')}`:
- `${summary?`<p>${lead} ${c.closing}</p>${button('notes','Consultar as evidências por reação','ptc-sub')}`:
- `<p>O roteiro considera as escolhas anteriores. Uma resposta que desqualifica pode abrir uma oportunidade de reparação. Uma nova ruptura ou uma fala especialmente grave pode encerrar o encontro. Essas regras são didáticas. Não representam probabilidades clínicas.</p>
- <p>A classificação considera a tarefa deste caso e o momento da conversa. A mesma intervenção em outro contexto pode ter função diferente.</p>${!s.log.length?`<p>As reações vão aparecer aqui depois da primeira escolha.</p>${paper(c.source)}`:''}`}
- ${s.log.map((t,i)=>debrief(t,i,!summary)).join('')}`}
+ ${tab==='sources'?`<p>O primeiro estudo orienta o tema. Os demais ajudam a interpretar as decisões. As falas, expressões, lembranças e saídas foram escritas para o jogo. Nenhum texto é uma transcrição de consulta.</p>${sourceIds(c).map(id=>paper(id,phase==='summary')).join('')}`:
+ `${summary?`<p>${lead} ${c.closing}</p>`:
+ `<p>Aqui estão os momentos que mudaram a conversa. As pesquisas orientaram o roteiro. A reação de cada personagem é uma possibilidade criada para esta história.</p>
+ <p>A avaliação considera o objetivo desta conversa. Em outra situação, a mesma pergunta pode ter outro efeito.</p>`}
+ ${meaningful.map((t,i)=>debrief(t,i,!summary)).join('')}`}
  <footer>${tab?button('back',phase==='summary'?'Voltar à devolutiva':'Voltar à conversa','ptc-main'):button('reset','Tentar de novo','ptc-main')+button('close','Escolher outro caso','ptc-sub')}</footer></section>`;
 }
 function scene(s){
  const c=s.c,last=s.log.at(-1),answered=phase==='reply';
  const turn=answered?last:current(s),pos=answered?last.step+1:s.step+1;
- const mood=last?.mood||'listen';
+ const mood=answered?last.mood:turn.face;
  const speech=answered?[last.echo,last.reply].filter(Boolean).join(' '):turn.ask;
  return `<div class="ptc-scene">
- <div class="ptc-room">${portrait(c,mood)}<div class="ptc-person-label"><strong>${c.name}</strong> · ${c.age} anos<span>${s.exit?'Encontro encerrado':c.topic}</span></div></div>
+ <div class="ptc-room${s.exit?' ptc-leaving':''}">${portrait(c,mood)}<div class="ptc-person-label"><strong>${c.name}</strong> · ${c.age} anos<span>${s.exit?'Encontro encerrado':c.topic}</span></div></div>
  <div class="ptc-script">
- <div class="ptc-meter"><small>${turn.repair?'Reparação':`Momento ${pos} de 4`} · ${turn.tag}</small><span aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=pos?'on':''}"></i>`).join('')}</span></div>
+ <div class="ptc-meter"><small>${turn.repair?'Na mesma conversa':`Momento ${pos} de 4`}</small><span aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=pos?'on':''}"></i>`).join('')}</span></div>
  ${answered?`<p class="ptc-previous"><b>Você</b> ${esc(last.say)}</p>`:''}
  <h3 tabindex="-1"><span class="ptc-speaker">${c.name}</span>“${esc(speech)}”</h3>
- ${answered?`<p class="ptc-reaction">${s.exit?c.name+' encerra a conversa e sai.':s.done?'A conversa chegou ao fim.':s.repair?'A conversa muda de rumo.':last.mood==='guard'?c.name+' faz uma pausa antes de continuar.':''}</p>
- <div class="ptc-controls">${button('next',(s.done?'Ver devolutiva':'Continuar')+arrow,'ptc-main')}${button('notes','Por que essa reação?','ptc-sub')}</div>`:
+ ${answered?`<p class="ptc-reaction">${s.exit?c.name+' encerra a conversa e sai.':s.done?'A conversa chegou ao fim.':''}</p>
+ <div class="ptc-controls">${button('next',(s.done?'Ver devolutiva':'Continuar')+arrow,'ptc-main')}</div>`:
  `<p class="ptc-question">Como você responderia?</p>
  <div class="ptc-opts">${order.map((v,i)=>button('opt-'+v,`<span>${'ABC'[i]}</span>${esc(turn.opts[v].say)}`)).join('')}</div>`}
  </div></div>`;
 }
 function draw(){
  const s=session,c=s.c,ref=refs[c.source],label=phase==='summary'?'Devolutiva':'Conversa';
- dialog.innerHTML=`<div class="ptc-wrap"><header>
+ dialog.innerHTML=`<div class="ptc-wrap${phase==='summary'?' ptc-finished':''}"><header>
  ${button(tab?'back':'close',`<span aria-hidden="true">‹</span> ${tab?label:'Casos'}`,'ptc-return')}
  <strong>${c.title}</strong>
  ${button('sources',`<span>Referências</span><small>${ref[0]}</small>`,'ptc-source'+(tab==='sources'?' active':''))}
- </header><nav aria-label="Estudo de caso">${button('back',label,!tab?'active':'')}${button('notes','Reações e evidências',tab==='notes'?'active':'')}</nav>
+ </header>${phase==='summary'?`<nav aria-label="Estudo de caso">${button('back',label,!tab?'active':'')}${button('notes','Reações e evidências',tab==='notes'?'active':'')}</nav>`:''}
  <div class="ptc-content">${tab||phase==='summary'?panels(s):scene(s)}</div>
- <div class="ptc-foot">${!tab&&phase!=='summary'?'Simulação didática · '+c.goal:'Personagens fictícios · As reações são possibilidades, não previsões clínicas.'}</div></div>`;
+ <div class="ptc-foot">${!tab&&phase!=='summary'?'Simulação didática · '+(s.step===0?c.intro:'Personagens e falas fictícios.'):'Personagens fictícios · As reações são possibilidades, não previsões clínicas.'}</div></div>`;
  dialog.querySelector('h3')?.focus({preventScroll:true});
 }
 document.addEventListener('click',e=>{

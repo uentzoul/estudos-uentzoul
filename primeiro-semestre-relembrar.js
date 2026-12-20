@@ -217,6 +217,7 @@ function apply(db){
   if(!window.PSICO_GUIDES[id]?.some(g=>g.id==='relembrar-2026-1-'+id)){
    window.PSICO_GUIDES[id]=(window.PSICO_GUIDES[id]||[]).concat(guide(id,arr));
   }
+  if(window.PSICO_CONVERSAS)continue;
   const old=window.PSICO_CASES[id]||[];
   window.PSICO_CASES[id]=old.filter(c=>!String(c.id||'').startsWith('relembrar-2026-1-')).concat(cases(id,arr));
  }
@@ -226,7 +227,7 @@ const links=[
  ['guided','▣','Estudos dirigidos','Perguntas com explicações por tema'],
  ['tests','✦','Simulados','Cinco temas diferentes, com dificuldade equilibrada'],
  ['flash','▧','Flashcards','Recordação ativa e acompanhamento de progresso'],
- ['cases','◇','Estudos de casos','Aplicações e decisões explicadas por etapas'],
+ ['cases','◇','Estudos de caso','Conversas simuladas com devolutiva ao final'],
  ['topics','☷','Conteúdos para revisar','Conceitos com exemplos e erros frequentes'],
  ['podcasts','♫','Podcasts','A serem adicionados posteriormente']
 ];
@@ -294,7 +295,7 @@ function renderSubject(ctx){
  }else if(area==='topics')output=topicsView(ctx);
  else if(area==='docs')output=docsView(ctx);
  else if(area==='flash')output=panel('Flashcards',window.PSICO_PRACTICE?.flashcards(id,ctx.topics,'2026/1')||'<p>Flashcards indisponíveis.</p>');
- else if(area==='cases')output=panel('Estudos de casos',window.PSICO_PRACTICE?.cases(id)||'<p>Casos indisponíveis.</p>');
+ else if(area==='cases')output=window.PSICO_CONVERSAS?.shelf(id)||'<p>Casos indisponíveis.</p>';
  else if(area==='guided')output=panel('Estudos dirigidos',window.renderStudyGuide?.(id)||'<p>Estudos dirigidos indisponíveis.</p>');
  else if(area==='tests')output=examsView(ctx);
  else if(area==='podcasts')output=panel('Podcasts','<p class="s1-help">Esta área fica reservada para os episódios que serão enviados posteriormente. Nenhum áudio foi criado ou incluído nesta revisão.</p>');
