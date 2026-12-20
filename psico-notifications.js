@@ -22,6 +22,8 @@ bell.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0
 const badge=el('span','pn-badge');badge.hidden=true;bell.append(badge);
 const panel=el('section','pn-panel');panel.id='psicoNotificationPanel';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Central de notificações');panel.hidden=true;
 const head=el('header','pn-head');head.append(el('strong','','Notificações'),button('×','pn-close',()=>setOpen(false)));panel.append(head);
+head.querySelector('.pn-close').setAttribute('aria-label','Fechar notificações');
+bell.setAttribute('aria-controls',panel.id);
 const body=el('div','pn-body');panel.append(body);document.body.append(bell,panel);
 function placeBell(){
  const mobile=matchMedia('(max-width:760px)').matches;
@@ -36,43 +38,53 @@ function placeBell(){
  if(unavailable&&opened)setOpen(false);
 }
 function syncBadge(){const count=invites.length+news.filter(n=>!reads.has(n.id)).length+(pendingLink?1:0);badge.textContent=count>99?'99+':String(count);badge.hidden=count===0;bell.setAttribute('aria-label',count?'Notificações · '+count+' pendentes':'Notificações');placeBell()}
-function setOpen(value){opened=!!value;panel.hidden=!opened;bell.setAttribute('aria-expanded',String(opened));if(opened){render();void refresh(true);panel.querySelector('.pn-close')?.focus({preventScroll:true})}else{if(!bell.hidden)bell.focus({preventScroll:true});placeBell()}}
+function setOpen(value,returnFocus=true){opened=!!value;panel.hidden=!opened;bell.setAttribute('aria-expanded',String(opened));if(opened){render();void refresh(true);panel.querySelector('.pn-close')?.focus({preventScroll:true})}else{if(returnFocus&&!bell.hidden)bell.focus({preventScroll:true});placeBell()}}
 bell.addEventListener('click',()=>setOpen(!opened));
 function date(s){try{return new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'}).format(new Date(s))}catch(_){return ''}}
 function rowTitle(title,sub,unread){const row=el('article','pn-row'+(unread?' pn-unread':''));row.append(el('strong','',title),el('small','',sub));return row}
 function actButton(label,primary,fn){const b=button(label,'pn-action'+(primary?' pn-primary':''),fn);b.disabled=working;return b}
 function render(){
  if(!opened)return;
- body.replaceChildren();
- if(issue)body.append(el('p','pn-error',issue));
+ // O formulário permanece apenas na memória desta aba e desta conta.
+ const draft=admin&&uid&&uid===account()?body.querySelector('details'):null;
+ const scroll=panel.scrollTop;
+ const rows=document.createDocumentFragment();
+ // Preparar as linhas fora do DOM evita perder a seleção e o teclado do celular.
+ if(issue)rows.append(el('p','pn-error',issue));
  if(pendingLink){
   const box=el('div','pn-link-card');box.append(el('strong','','Arquivo compartilhado por link'),el('p','',uid?'Entre no compartilhamento com a permissão definida pelo proprietário. O arquivo ficará na sua biblioteca.':'Entre em uma conta cadastrada para abrir este arquivo.'));
-  const a=el('div','pn-actions');a.append(actButton(uid?'Abrir arquivo':'Entrar na conta',true,()=>uid?redeem():window.uentzoulAIAuth?.openLogin?.()),actButton('Cancelar',false,()=>{clearLink();render();syncBadge()}));box.append(a);body.append(box)
+  const a=el('div','pn-actions');a.append(actButton(uid?'Abrir arquivo':'Entrar na conta',true,()=>uid?redeem():window.uentzoulAIAuth?.openLogin?.()),actButton('Cancelar',false,()=>{clearLink();render();syncBadge()}));box.append(a);rows.append(box)
  }
- if(!uid){if(!pendingLink)body.append(el('p','pn-empty','Entre na sua conta para ver convites e novidades.'));return}
- body.append(el('h3','pn-section-title','Convites'));
- if(!invites.length)body.append(el('p','pn-empty','Nenhum convite pendente.'));
+ if(!uid){if(!pendingLink)rows.append(el('p','pn-empty','Entre na sua conta para ver convites e novidades.'));body.replaceChildren(rows);return}
+ rows.append(el('h3','pn-section-title','Convites'));
+ if(!invites.length)rows.append(el('p','pn-empty','Nenhum convite pendente.'));
  for(const inv of invites){
   const row=rowTitle(inv.title||'Arquivo compartilhado',(inv.kind==='deck'?'Apresentação':'Documento')+' · '+(inv.access_role==='reader'?'Leitor':'Editor')+(names.has(inv.owner_id)?' · '+names.get(inv.owner_id):''),true);
-  const actions=el('div','pn-actions');actions.append(actButton('Aceitar e abrir',true,()=>respond(inv,'accepted')),actButton('Recusar',false,()=>respond(inv,'declined')));row.append(actions);body.append(row)
+  const actions=el('div','pn-actions');actions.append(actButton('Aceitar e abrir',true,()=>respond(inv,'accepted')),actButton('Recusar',false,()=>respond(inv,'declined')));row.append(actions);rows.append(row)
  }
- body.append(el('h3','pn-section-title','Novidades da PsicoTeca'));
- if(!news.length)body.append(el('p','pn-empty','Nenhum comunicado publicado.'));
+ rows.append(el('h3','pn-section-title','Novidades da PsicoTeca'));
+ if(!news.length)rows.append(el('p','pn-empty','Nenhum comunicado publicado.'));
  for(const n of news){
   const seen=reads.has(n.id),row=rowTitle(n.title,date(n.created_at),!seen);row.append(el('p','',n.body));
-  const actions=el('div','pn-actions');if(!seen)actions.append(actButton('Marcar como lida',false,()=>markRead(n.id)));if(admin)actions.append(actButton('Excluir aviso',false,()=>removeAnnouncement(n.id)));if(actions.childElementCount)row.append(actions);body.append(row)
+  const actions=el('div','pn-actions');if(!seen)actions.append(actButton('Marcar como lida',false,()=>markRead(n.id)));if(admin)actions.append(actButton('Excluir aviso',false,()=>removeAnnouncement(n.id)));if(actions.childElementCount)row.append(actions);rows.append(row)
  }
- if(admin){
+ if(draft){
+  for(const child of [...body.children])if(child!==draft)child.remove();
+  body.insertBefore(rows,draft);
+  draft.querySelector('button[type="submit"]').disabled=working;
+ }else body.replaceChildren(rows);
+ if(!draft&&admin){
   const form=el('form','pn-form');const title=el('input');title.maxLength=120;title.required=true;title.id='pn-announcement-title';title.placeholder='Título da grande atualização';const label=el('label','','Título');label.htmlFor=title.id;
   const msg=el('textarea');msg.maxLength=2000;msg.required=true;msg.id='pn-announcement-body';msg.placeholder='Explique a novidade…';const msgLabel=el('label','','Mensagem');msgLabel.htmlFor=msg.id;
   const submit=el('button','pn-action pn-primary','Publicar para todos');submit.type='submit';submit.disabled=working;
   const details=el('details');details.append(el('summary','','Publicar comunicado (admin)'),form);form.append(label,title,msgLabel,msg,submit);body.append(details);
   form.addEventListener('submit',e=>{e.preventDefault();void publish(title.value,msg.value,submit)});
  }
+ panel.scrollTop=scroll;
 }
 async function refresh(force=false){
  const who=account(),c=client();
- if(who!==uid){uid=who;epoch++;busy=false;working=false;invites=[];news=[];reads=new Set();names=new Map();admin=false;issue='';last=0;render()}
+ if(who!==uid){body.replaceChildren();uid=who;epoch++;busy=false;working=false;invites=[];news=[];reads=new Set();names=new Map();admin=false;issue='';last=0;render()}
  syncBadge();if(!who||!c||busy||document.hidden)return;
  if(!force&&Date.now()-last<18000)return;
  const ticket=epoch;busy=true;last=Date.now();
@@ -83,9 +95,10 @@ async function refresh(force=false){
   const nextInv=i.data||[],nextNews=n.data||[],nextReads=new Set((r.data||[]).map(x=>x.announcement_id)),nextAdmin=!a.error&&a.data===true;
   const ids=[...new Set(nextInv.map(x=>x.owner_id))];let nextNames=new Map();if(ids.length){const p=await c.from('uentzoul_profiles').select('user_id,display_name').in('user_id',ids);if(account()!==who||ticket!==epoch)return;if(!p.error)nextNames=new Map((p.data||[]).map(x=>[x.user_id,x.display_name||'Usuário']))}
   const changed=JSON.stringify([invites,news,[...reads],admin,[...names],issue])!==JSON.stringify([nextInv,nextNews,[...nextReads],nextAdmin,[...nextNames],'']);
+  if(admin&&!nextAdmin)body.querySelector('details')?.remove();
   invites=nextInv;news=nextNews;reads=nextReads;admin=nextAdmin;names=nextNames;issue='';syncBadge();
-  if(changed&&opened&&!body.querySelector('.pn-form:focus-within'))render();
- }catch(_){if(ticket===epoch){issue='Não foi possível atualizar as notificações.';if(opened&&!body.querySelector('.pn-form:focus-within'))render()}}finally{if(ticket===epoch)busy=false}
+  if(changed&&opened)render();
+ }catch(_){if(ticket===epoch&&issue!=='Não foi possível atualizar as notificações.'){issue='Não foi possível atualizar as notificações.';if(opened)render()}}finally{if(ticket===epoch)busy=false}
 }
 async function openFile(id,kind,who){
  if(!uuid(id)||!['doc','deck'].includes(kind)||account()!==who)return false;
@@ -116,10 +129,12 @@ async function publish(title,msg,submit){
  const who=uid,c=client();if(!admin||!who||!c||working||!title.trim()||!msg.trim())return;
  if(!confirm('Publicar este comunicado para todas as contas cadastradas?'))return;
  working=true;submit.disabled=true;
- try{const r=await c.from('psico_site_announcements').insert({title:title.trim(),body:msg.trim()});if(r.error)throw Error();if(account()===who){issue='';body.querySelector('form')?.reset();await refresh(true)}}catch(_){if(account()===who){issue='Não foi possível publicar o comunicado.';alert(issue)}}finally{if(account()===who){working=false;submit.disabled=false;render()}}
+ try{const r=await c.from('psico_site_announcements').insert({title:title.trim(),body:msg.trim()});if(r.error)throw Error();if(account()===who){issue='';const form=submit.form;
+   if(form&&form.querySelector('input').value===title&&form.querySelector('textarea').value===msg)form.reset();
+   await refresh(true)}}catch(_){if(account()===who){issue='Não foi possível publicar o comunicado.';alert(issue)}}finally{if(account()===who){working=false;submit.disabled=false;render()}}
 }
 async function removeAnnouncement(id){const who=uid,c=client();if(!admin||!who||!c||working||!confirm('Excluir este comunicado para todos?'))return;working=true;try{const r=await c.from('psico_site_announcements').delete().eq('id',id);if(r.error)throw Error();if(account()===who){news=news.filter(x=>x.id!==id);syncBadge();issue=''}}catch(_){if(account()===who)issue='Não foi possível excluir o aviso.'}finally{if(account()===who){working=false;render()}}}
-document.addEventListener('click',e=>{if(opened&&!panel.contains(e.target)&&!bell.contains(e.target))setOpen(false)});
+document.addEventListener('click',e=>{if(opened&&!e.composedPath().includes(panel)&&!e.composedPath().includes(bell))setOpen(false,false)});
 document.addEventListener('keydown',e=>{if(opened&&e.key==='Escape'){setOpen(false);e.stopPropagation()}});
 window.addEventListener('uentzoul:auth',()=>{void refresh(true);if(pendingLink)setOpen(true)});
 window.addEventListener('uentzoul:route',placeBell);

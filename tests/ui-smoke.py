@@ -270,6 +270,80 @@ def run_case(browser,device,settings,semester):
         ERRORS.extend({"device":device,"semester":semester,"problem":x} for x in issues)
         ctx.close()
 
+def run_background_updates(browser):
+    issues=[]
+    ctx=browser.new_context(viewport={"width":1280,"height":800})
+    pending=[]
+    local="http://127.0.0.1:8765/"
+    def handle(route):
+        url=route.request.url
+        if url==local+"notification-test.html":
+            route.fulfill(content_type="text/html",body="""<!doctype html><input id="outside">
+              <script>
+               let id='test-one',offline=false;
+               const c={rpc:async()=>({data:true}),from(){
+                return {select(){return this},eq(){return this},order(){return this},limit(){return this},
+                 then(ok){ok(offline?{error:'offline'}:{data:[]})}};
+               }};
+               window.uentzoulAIAuth={user:()=>({id}),client:()=>c};
+              </script><script src="/psico-notifications.js"></script>""")
+        elif url.startswith(local):
+            route.continue_()
+        elif url.startswith("https://commons.wikimedia.org/") and route.request.resource_type=="image":
+            if "Main_Room" in url and "width=320" not in url and "width=480" not in url:
+                pending.append(route)
+            else:
+                route.fulfill(content_type="image/svg+xml",body='<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1600"></svg>')
+        else:
+            route.abort()
+    ctx.route("**/*",handle)
+    page=ctx.new_page()
+    page.set_default_timeout(6000)
+    page.on("pageerror",lambda error: issues.append(str(error)[:180]))
+    try:
+        page.goto(local+"notification-test.html")
+        page.locator("#psicoNotificationBell").click()
+        page.locator("#psicoNotificationPanel summary").click()
+        msg=page.locator("#pn-announcement-body")
+        msg.fill("Comunicado em edição")
+        page.evaluate("async()=>{offline=true;await window.PsicoNotifications.refresh()}")
+        page.locator("#psicoNotificationPanel .pn-error").wait_for(state="visible")
+        assert msg.evaluate("(el)=>document.activeElement===el"), "Foco saiu do comunicado"
+        page.locator("#outside").click()
+        assert page.locator("#outside").evaluate("(el)=>document.activeElement===el"), "Sino capturou o foco"
+        page.locator("#psicoNotificationBell").click()
+        assert msg.input_value()=="Comunicado em edição", "Rascunho perdido"
+        page.evaluate("async()=>{offline=false;id='test-two';await window.PsicoNotifications.refresh()}")
+        assert msg.input_value()=="", "O rascunho deveria ter sido encerrado com a troca de conta"
+
+        page.goto(local+"concentracao.html",wait_until="domcontentloaded")
+        page.locator('#photo.ready[data-scene="library"]').wait_for()
+        page.locator("#play").click()
+        page.locator("#sceneSelect").click()
+        page.locator(".scene-card").filter(has_text="Biblioteca 2").click()
+        page.wait_for_function("document.getElementById('sceneName').textContent==='Biblioteca 2'")
+        assert page.locator('#photo.ready[data-scene="library"]').count()==1, "Fundo sumiu no carregamento"
+        page.locator("#sceneSelect").click()
+        page.locator(".scene-card").filter(has_text="Biblioteca 3").click()
+        page.locator('#photo.ready[data-scene="library-3"]').wait_for()
+        assert pending, "Não houve solicitação de foto em espera"
+        for route in pending:
+            try:
+                route.abort()
+            except Exception:
+                pass  # O navegador pode já ter cancelado o pedido da foto anterior.
+        page.locator("#play").click()
+        assert page.locator('#photo[data-scene="library-3"]').count()==1, "Foto anterior reapareceu"
+        assert page.locator('#play').inner_text()=="Retomar", "O relógio reiniciou com o ambiente"
+        page.locator("#reset").click()
+        assert page.locator('#play').inner_text()=="Começar"
+    except Exception as exc:
+        issues.append("Atualizações em segundo plano: "+str(exc)[:360])
+    finally:
+        record("desktop_stability","local",issues=issues)
+        ERRORS.extend({"device":"desktop_stability","semester":"local","problem":x} for x in issues)
+        ctx.close()
+
 def run_mindmap(browser):
     issues=[]
     ctx=browser.new_context(viewport={"width":1280,"height":760},reduced_motion="no-preference")
@@ -366,6 +440,7 @@ with sync_playwright() as p:
         browser=engine.launch(headless=True)
         try:
             if device=="desktop_chromium":
+                run_background_updates(browser)
                 run_mindmap(browser)
                 run_native_extras(browser)
             for semester in SEMESTERS:

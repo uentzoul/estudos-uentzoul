@@ -388,15 +388,17 @@ function showShelf(animate=true){
  if(drawerOpen)closeDrawer();
  const source=!shelfOpen?wrap:null;
  const update=()=>{shelfOpen=true;renderShelf();syncNotebookUI();save();};
- if(animate&&source)animateShelfTransition('close',update,source,
+ if(animate&&source&&!document.documentElement.classList.contains('nb-tour-active'))animateShelfTransition('close',update,source,
   ()=>root.querySelector('.nb-shelf-book[data-nb-shelf-book="'+data.bookId+'"] .nb-shelf-cover'));
  else update();
 }
 function openShelfBook(bookId,button,record=true){
  if(!data.books.some(b=>b.id===bookId))return;
- const from=button?.querySelector('.nb-shelf-cover');
+ // No tutorial a capa e o destaque não devem competir nem criar histórico de leitura.
+ const touring=document.documentElement.classList.contains('nb-tour-active');
+ const from=!touring&&button?.querySelector('.nb-shelf-cover');
  const update=()=>{
-  if(record&&shelfOpen&&!studyMode){try{history.pushState({psicomoodleCaderno:'book',bookId},'','#caderno-livro')}catch(_){}}
+  if(record&&!touring&&shelfOpen&&!studyMode){try{history.pushState({psicomoodleCaderno:'book',bookId},'','#caderno-livro')}catch(_){}}
   shelfOpen=false;editEnabled=false;data.mode='none';
   switchBook(bookId,true);
   // Cadernos sem nenhuma anotação, data, desenho ou post-it abrem prontos para editar.

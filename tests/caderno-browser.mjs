@@ -970,13 +970,36 @@ try{
  await tourFrame.locator('#nbShelf').waitFor({state:'visible'});
  await tourFrame.locator('[data-nb-tour-start]').click();
  assert.equal(await tourFrame.locator('#nbNotebookTutorial').count(),1,'Tutorial inicia na estante');
+ const tourHistory=await tourFrame.locator('#nbRoot').evaluate(()=>history.length);
+ const nextTour=tourFrame.locator('[data-nb-tour-next]');
+ const total=Number((await tourFrame.locator('[data-nb-tour-count]').innerText()).split(' de ')[1]);
+ assert.ok(total>=20);
+ const seen=[];
+ for(let step=0;step<total;step++){
+  const title=await tourFrame.locator('[data-nb-tour-heading]').innerText();
+  seen.push(title);
+  if(title==='Abrir e editar')await tourFrame.locator('#nbSheet').waitFor({state:'visible',timeout:5000});
+  const view=await tourFrame.locator('#nbNotebookTutorial').evaluate(el=>{
+   const f=el.querySelector('.nb-tour-focus').getBoundingClientRect();
+   const card=el.querySelector('.nb-tour-card').getBoundingClientRect();
+   return {inside:f.width>8&&f.height>8&&f.x>=0&&f.y>=0&&f.right<=innerWidth&&f.bottom<=innerHeight,
+    overlap:f.right>card.left&&card.right>f.left&&f.bottom>card.top&&card.bottom>f.top};
+  });
+  assert.ok(view.inside&&!view.overlap,'Enquadramento do tutorial em '+title+' '+JSON.stringify(view));
+  if(step<total-1)await nextTour.click();
+ }
+ assert.ok(seen.includes('Recuperar um caderno salvo')&&seen.includes('Abrir e editar'));
+ assert.equal(await tourFrame.locator('#nbRoot').evaluate(()=>history.length),tourHistory);
+ await nextTour.click();
+ await tourFrame.locator('[data-nb-tour-start]').click();
  await tourFrame.locator('[data-nb-tour-next]').click();
  await tourFrame.locator('[data-nb-tour-next]').click();
- await tourFrame.locator('#nbSheet').waitFor({state:'visible'});
+ await tourFrame.locator('[data-nb-tour-next]').click();
+ await tourFrame.locator('#nbSheet').waitFor({state:'visible',timeout:5000});
  await tourFrame.locator('[data-nb-tour-exit]').click();
  await tourFrame.locator('#nbShelf').waitFor({state:'visible'});
  assert.equal(await tourFrame.locator('#nbNotebookTutorial').count(),0,'Tutorial termina na estante');
  await tourContext.close();
 
- console.log('Caderno browser QA OK: Enter, IA, post-it, seleção, borracha, Ctrl+Z, galeria, PDF, pan, acesso autenticado em celular e tablet');
+ console.log('Caderno browser QA OK: Enter, IA, post-it, seleção, borracha, Ctrl+Z, galeria, PDF, JSON, tutorial, pan, restrições no celular e edição no tablet');
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}

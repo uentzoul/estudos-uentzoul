@@ -137,11 +137,13 @@ function focusStop(){for(const a of focusAnimations.values())a.cancel();focusAni
 function focusSync(){document.documentElement.dataset.focusMotion=focusMotion()?'on':'off';if(!focusMotion())focusStop()}
 function focusPulse(el,frames,d=180){if(!el?.animate||!focusMotion())return;focusAnimations.get(el)?.cancel();const a=el.animate(frames,{duration:d,easing:'cubic-bezier(.2,.8,.2,1)'});focusAnimations.set(el,a);const done=()=>{if(focusAnimations.get(el)===a)focusAnimations.delete(el)};a.addEventListener('finish',done,{once:true});a.addEventListener('cancel',done,{once:true})}
 focusReduced.addEventListener?.('change',focusSync);
-if(focusHost)new MutationObserver(focusSync).observe(focusHost,{attributes:true,attributeFilter:['data-ps-motion']});
+const focusObserver=focusHost?new MutationObserver(focusSync):null;
+function observeFocus(){focusObserver?.observe(focusHost,{attributes:true,attributeFilter:['data-ps-motion']});focusSync()}
+observeFocus();
 window.addEventListener('storage',focusSync);document.addEventListener('visibilitychange',focusSync);window.addEventListener('pagehide',focusStop);
 focusSync();
 
-const $=id=>document.getElementById(id), stage=$('stage'),pic=$('photo'),clock=$('clock'),notice=$('notice');
+const $=id=>document.getElementById(id), stage=$('stage'),clock=$('clock'),notice=$('notice');
 const commons='https://commons.wikimedia.org/wiki/',file=(name,width)=>commons+'Special:FilePath/'+encodeURIComponent(name.replace(/ /g,'_'))+(width?'?width='+width:'');
 const scenes=[
  {id:'library',name:'Biblioteca 1',file:'The Portico Library Reading Room.jpg',author:'Michael D Beckwith',license:'CC0',resolution:[5788,8684],position:'50% 48%'},
@@ -185,13 +187,51 @@ function link(name,label){const a=document.createElement('a');a.href=commons+'Fi
 function licenseLink(item){let match=item.license.match(/^CC (BY(?:-SA)?) (\d\.\d)$/);if(!match&&item.license!=='CC0')return null;const a=document.createElement('a');a.href=match?'https://creativecommons.org/licenses/'+match[1].toLowerCase()+'/'+match[2]+'/':'https://creativecommons.org/publicdomain/zero/1.0/';a.target='_blank';a.rel='noopener noreferrer';a.textContent=item.license;return a}
 function credit(el,prefix,item,change){el.replaceChildren();if(!item?.file)return;const source=link(item.file,item.title?item.title+' — '+item.author:item.author);if(item.sourcePage)source.href=item.sourcePage;el.append(prefix,source,' · ');const l=licenseLink(item);el.append(l||item.license);if(change)el.append(' · '+change)}
 function option(select,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o)}
-let imageFallback=false;
+let pendingPhoto=null;
 function sceneWidth(item,w=window.innerWidth,h=window.innerHeight,dpr=window.devicePixelRatio||1){const [nativeW,nativeH]=item.resolution||[3840,2160];const needed=Math.max(w,h*nativeW/nativeH)*Math.min(dpr,1.5);const tier=needed<=960?960:needed<=1920?1920:3840;return Math.min(nativeW,tier);}
-function choose(id){const item=scenes.find(x=>x.id===id)||scenes[0];scene=item.id;imageFallback=false;pic.classList.remove('ready');pic.removeAttribute('src');pic.style.objectPosition=item.position||'center';syncScenePicker(item);
- if(item.file){pic.src=file(item.file,sceneWidth(item));credit($('credit'),'Foto: ',item,'recorte e sombreado')}else $('credit').textContent='Ambiente neutro PsicoTeca';
- try{localStorage.setItem('psico_focus_scene_v1',scene)}catch(_){}}
-pic.addEventListener('load',()=>{const item=scenes.find(x=>x.id===scene);if(item?.file&&!imageFallback&&pic.naturalWidth<Math.min(sceneWidth(item),1920)*.75){imageFallback=true;pic.src=file(item.file);return}pic.classList.add('ready');focusPulse(pic,[{opacity:.35},{opacity:1}],380)});
-pic.addEventListener('error',()=>{const item=scenes.find(x=>x.id===scene);if(item?.file&&!imageFallback){imageFallback=true;const size=sceneWidth(item);pic.src=file(item.file,size>=item.resolution?.[0]?undefined:Math.min(item.resolution?.[0]||3840,Math.max(1920,size)));return}pic.classList.remove('ready');if(item?.file)say('Fotografia indisponível; ambiente neutro ativo.')});
+function choose(id){
+ const item=scenes.find(x=>x.id===id)||scenes[0];
+ scene=item.id;syncScenePicker(item);
+ try{localStorage.setItem('psico_focus_scene_v1',scene)}catch(_){}
+ // Só substituir a foto visível quando a escolhida estiver pronta, mesmo com trocas rápidas.
+ if(pendingPhoto){pendingPhoto.onload=pendingPhoto.onerror=null;pendingPhoto.removeAttribute('src');pendingPhoto=null}
+ const pic=new Image();
+ pic.alt='';pic.className='photo';pic.referrerPolicy='no-referrer';
+ pic.style.objectPosition=item.position||'center';
+ const caption=$('credit');
+ if(!item.file){
+  pic.id='photo';$('photo').replaceWith(pic);caption.textContent='Ambiente neutro PsicoTeca';return;
+ }
+ pendingPhoto=pic;
+ let original=false;
+ const retry=()=>{
+  if(original)return false;
+  original=true;pic.src=file(item.file);return true;
+ };
+ pic.onload=()=>{
+  if(pendingPhoto!==pic)return;
+  if(pic.naturalWidth<Math.min(sceneWidth(item),1920)*.75&&retry())return;
+  pendingPhoto=null;pic.onload=pic.onerror=null;
+  const previous=$('photo');
+  previous.removeAttribute('id');pic.id='photo';pic.classList.add('ready');previous.after(pic);
+  credit(caption,'Foto: ',item,'recorte e sombreado');
+  focusPulse(pic,[{opacity:0},{opacity:1}],320);
+  const animation=focusAnimations.get(pic);
+  if(animation)animation.finished.then(()=>previous.remove(),()=>previous.remove());
+  else previous.remove();
+ };
+ pic.onerror=()=>{
+  if(pendingPhoto!==pic||retry())return;
+  pendingPhoto=null;pic.onload=pic.onerror=null;
+  const prior=$('photo').dataset.scene;
+  scene=prior||'plain';syncScenePicker(scenes.find(x=>x.id===scene));
+  if(!prior)caption.textContent='Ambiente neutro PsicoTeca';
+  try{localStorage.setItem('psico_focus_scene_v1',scene)}catch(_){}
+  say(prior?'Não foi possível carregar a nova foto. Mantivemos a anterior.':'Foto indisponível. Ambiente neutro ativo.');
+ };
+ pic.dataset.scene=item.id;
+ pic.src=file(item.file,sceneWidth(item));
+}
 const sceneDialog=$('sceneDialog'),sceneGrid=$('sceneGrid'),sceneTrigger=$('sceneSelect'),sceneCards=new Map();
 function sceneThumbnail(item,width){
  const img=document.createElement('img');img.alt='';img.decoding='async';img.loading='lazy';img.referrerPolicy='no-referrer';img.style.objectPosition=item.position||'center';
@@ -299,8 +339,9 @@ async function toggleImmersive(){
 $('quiet').onclick=toggleImmersive;
 document.addEventListener('fullscreenchange',()=>{if(!immersiveBusy&&quiet&&!immersiveFullscreen())setImmersive(false)});
 $('back').onclick=()=>{stopSounds();if(parent!==window)parent.postMessage({type:'psico-focus-back'},location.origin);else location.href='./meu-espaco.html'};
-window.addEventListener('pagehide',()=>{stopSounds();clearInterval(ticker)});
-let saved;try{saved=localStorage.getItem('psico_focus_scene_v1')}catch(_){}choose(saved||'library');const ticker=setInterval(tick,200);render();
+window.addEventListener('pagehide',()=>{stopSounds();clearInterval(ticker);focusObserver?.disconnect()});
+window.addEventListener('pageshow',e=>{if(e.persisted){observeFocus();tick();clearInterval(ticker);ticker=setInterval(tick,200)}});
+let saved;try{saved=localStorage.getItem('psico_focus_scene_v1')}catch(_){}choose(saved||'library');let ticker=setInterval(tick,200);render();
 const spHost=()=>{try{return window.top.location.origin===location.origin?window.top:null}catch(_){return null}};
 let spOpen=false,spPlaying=false,spOffset=0,spBusy=false,spUid=null,spPoll=null;
 const spStatus=t=>{$('spStatus').textContent=t||''};
@@ -315,8 +356,14 @@ async function spCommand(action,extra={}){if(spBusy)return;spBusy=true;spStatus(
 function spSetOpen(on){spOpen=on;$('spotifySide').classList.toggle('open',on);$('spotifySide').inert=!on;$('spotifyToggle').setAttribute('aria-expanded',String(on));if(on){void spInit();clearInterval(spPoll);spPoll=setInterval(()=>{if(spOpen&&!document.hidden&&!$('spPlayer').hidden&&!spBusy)void spRefresh()},20000)}else clearInterval(spPoll)}
 $('spotifyToggle').onclick=()=>spSetOpen(!spOpen);$('spotifyClose').onclick=()=>{spSetOpen(false);$('spotifyToggle').focus()};$('spMore').onclick=()=>spPlaylists();$('spotifySide').addEventListener('click',e=>{const action=e.target.closest('[data-sp-action]')?.dataset.spAction;if(action==='refresh')void spRefresh();else if(action==='toggle')void spCommand(spPlaying?'pause':'play');else if(action)void spCommand(action)});
 $('spEmbed').onclick=()=>{let id='';try{const u=new URL($('spLink').value.trim());const m=u.pathname.match(/^\/(?:intl-[a-z-]+\/)?playlist\/([A-Za-z0-9]{22})\/?$/i);if(u.protocol==='https:'&&u.hostname==='open.spotify.com'&&m)id=m[1]}catch(_){}if(!id){spStatus('Cole um link válido de playlist do Spotify.');return}stopSounds();soundUi();const iframe=document.createElement('iframe');iframe.className='sp-embed';iframe.title='Player oficial Spotify';iframe.src='https://open.spotify.com/embed/playlist/'+id;iframe.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';iframe.loading='lazy';$('spEmbedSlot').replaceChildren(iframe);spStatus('')};
-try{const h=spHost();h?.addEventListener('uentzoul:auth',()=>{if(spOpen)void spInit()});h?.addEventListener('psico:spotify-connected',()=>{if(spOpen)void spInit()});if(h?.sessionStorage.getItem('psico_spotify_focus_return')==='1'){h.sessionStorage.removeItem('psico_spotify_focus_return');spSetOpen(true)}}catch(_){}
-window.addEventListener('pagehide',()=>clearInterval(spPoll));
+function syncSpotifyAccount(){if(spOpen)void spInit()}
+function bindSpotify(h){h?.addEventListener('uentzoul:auth',syncSpotifyAccount);h?.addEventListener('psico:spotify-connected',syncSpotifyAccount)}
+try{const h=spHost();bindSpotify(h);if(h?.sessionStorage.getItem('psico_spotify_focus_return')==='1'){h.sessionStorage.removeItem('psico_spotify_focus_return');spSetOpen(true)}}catch(_){}
+window.addEventListener('pagehide',()=>{
+ clearInterval(spPoll);
+ const h=spHost();h?.removeEventListener('uentzoul:auth',syncSpotifyAccount);h?.removeEventListener('psico:spotify-connected',syncSpotifyAccount);
+});
+window.addEventListener('pageshow',e=>{if(e.persisted){bindSpotify(spHost());if(spOpen)spSetOpen(true)}});
 })();
 
 </script></body></html>
