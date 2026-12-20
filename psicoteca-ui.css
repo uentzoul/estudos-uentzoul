@@ -115,3 +115,239 @@ html[data-ws-economy="true"] .ws-editorial-art path{animation:none!important;str
  #main .pm-event-row .agenda-cal-event{min-height:44px;padding:9px 12px}
  #main .pm-event-row .agenda-cal-event :is(strong,small){font-size:13px;overflow-wrap:anywhere}
 }
+
+
+/* PsicoTeca | Luz suave. App surfaces only, leaving artwork and authored pages intact. */
+/* The books route owns its full palette, including the sidebar. */
+html[data-theme="light"]:where(:not([data-pm-route="books"])) {
+  --ps-ui-bg:#e5e9f4;
+  --ps-ui-surface:#f3f5fa;
+  --ps-ui-soft:#e3e5f6;
+  --ps-ui-ink:#222842;
+  --ps-ui-muted:#495470;
+  --ps-ui-line:#c6cee1;
+  --ps-ui-accent:#5143ab;
+  --ps-ui-shadow:0 4px 16px #2a336410;
+}
+html[data-theme="light"]:where(:not([data-pm-route="books"])):not([data-ps-surface]) {
+  --bg:var(--ps-ui-bg);
+  --paper:var(--ps-ui-surface);
+  --soft:var(--ps-ui-soft);
+  --ink:var(--ps-ui-ink);
+  --muted:var(--ps-ui-muted);
+  --line:var(--ps-ui-line);
+  --blue:var(--ps-ui-accent);
+  --shadow:var(--ps-ui-shadow);
+  --pt-panel:#eff2f9;
+  --pt-link:#4a3c93;
+  background-color:var(--bg);
+}
+/* Keep the faceted artwork behind the application. */
+html[data-theme="light"]:where(:not([data-pm-route="books"])) body:has(>.app>#main),
+html[data-theme="light"]:where(:not([data-pm-route="books"])) body:has(>.app>#main)::before {
+  background-color:#e6eaf6!important;
+  background-blend-mode:multiply;
+}
+html[data-theme="light"]:where(:not([data-pm-route="books"])) body .app #siteSidebar {
+  background:linear-gradient(155deg,#dee4f5,#e9edf7 55%,#e4e4f3)!important;
+  border-color:#bcc6db!important;
+}
+html[data-theme="light"]:where(:not([data-pm-route="books"])) #siteSidebar :is(#nav,#subjectNav).pm-nav-track::before {
+  background:linear-gradient(105deg,#cec9f6,#dcdff8);
+  box-shadow:inset 0 0 0 1px #b4b1df;
+}
+html[data-theme="light"]:where(:not([data-pm-route="books"])) #siteSidebar :is(#nav,#subjectNav) .sidebtn.active {color:#382e86!important}
+html[data-theme="light"]:where(:not([data-pm-route="books"])) #siteSidebar :is(.semester-current,#pmNavCollapse,.theme-toggle) {
+  background:#eef0fa!important;
+  border-color:#bec6de!important;
+  color:#353560;
+}
+html[data-theme="light"]:where(:not([data-pm-route="books"])) #main :is(.eyebrow,.kicker) {color:#4d448e}
+html[data-theme="light"]:where(:not([data-pm-route="books"])) #main :is(.library-card,.material-block,.doc,.topicunit,.examcard,.subject-hub-empty,.dm-shell) {
+  background-color:var(--paper);
+  border-color:var(--line);
+}
+html[data-theme="light"]:where(:not([data-pm-route="books"])) #main :is(.filter,.audio-tab,.profile-tabs button):not(.selected,.active,[aria-selected="true"]) {
+  background-color:#edf0f9;
+  border-color:#bfc8df;
+  color:#384463;
+}
+html[data-theme="light"]:where(:not([data-pm-route="books"])) #main :is(.filter.active,.audio-tab.selected,.profile-tabs button.selected) {
+  color:#392e85;
+  background:#dcd9fa;
+  border-color:#988fd5;
+}
+html[data-theme="light"]:where(:not([data-pm-route="books"])) #main .home-daily .pt-news {
+  background:linear-gradient(145deg,#e8e9f8,#e6ebf6)!important;
+  border-radius:0 21px 21px 0!important;
+}
+@media(max-width:900px) {
+  html[data-theme="light"]:where(:not([data-pm-route="books"])) #main .home-daily .pt-news {border-radius:0 0 21px 21px!important}
+}
+html[data-theme="light"]:where(:not([data-pm-route="books"])) #main .pt-course {
+  --pt-hair:#b5bfd9;
+  --pt-practice:#05645e;
+  --pt-review:#804607;
+}
+
+/* One accent per schedule view, with a distinct icon and selected state. */
+html[data-theme="light"] #main .agenda-switch-button {
+  --tab-ink:#5142ac;
+  --tab-tint:#dedafb;
+  --tab-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M7 3v4m10-4v4M3 10h18m-13 5 2.5 2.5 5-5'/%3E%3C/svg%3E");
+  border-color:#b9c4db;
+  background:linear-gradient(115deg,color-mix(in srgb,var(--tab-tint) 40%,var(--paper)),var(--paper));
+  box-shadow:0 2px 5px #23376109;
+}
+html[data-theme="light"] #main [data-action="agenda-tab:horarios"] {
+  --tab-ink:#116961;
+  --tab-tint:#cae9e6;
+  --tab-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 6.5V12l4 2.5'/%3E%3C/svg%3E");
+}
+html[data-theme="light"] #main [data-action="agenda-tab:conteudos"] {
+  --tab-ink:#265893;
+  --tab-tint:#d2e4fa;
+  --tab-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14'/%3E%3C/svg%3E");
+}
+html[data-theme="light"] #main .agenda-switch-icon {
+  color:var(--tab-ink);
+  background:var(--tab-tint);
+}
+@supports (mask-image:linear-gradient(black,black)) {
+  html[data-theme="light"] #main .agenda-switch-icon {font-size:0;display:flex;align-items:center;justify-content:center}
+  html[data-theme="light"] #main .agenda-switch-icon::before {
+    content:"";width:21px;height:21px;background:currentColor;forced-color-adjust:none;mask:var(--tab-icon) center/contain no-repeat;
+  }
+}
+@media(min-width:861px) and (max-width:1100px) {
+  html[data-theme="light"] #main .agenda-switch-button {gap:9px;padding:12px}
+  html[data-theme="light"] #main .agenda-switch-copy strong {line-height:1.25;font-size:14px}
+  html[data-theme="light"] #main .agenda-switch-copy {gap:5px}
+}
+html[data-theme="light"] #main .agenda-switch-copy small {font-size:12px;color:#43506a}
+html[data-theme="light"] #main .agenda-switch-button:hover {border-color:var(--tab-ink)}
+html[data-theme="light"] #main .agenda-switch-button[aria-selected="true"] {
+  background:linear-gradient(110deg,var(--tab-tint),color-mix(in srgb,var(--tab-tint) 63%,var(--paper)));
+  border-color:var(--tab-ink);
+  box-shadow:inset 0 0 0 1px var(--tab-ink),0 4px 12px #36457214;
+}
+html[data-theme="light"] #main .agenda-switch-button[aria-selected="true"] strong {color:var(--tab-ink)}
+html[data-theme="light"] #main .agenda-switch-button[aria-selected="true"] .agenda-switch-icon {background:var(--tab-ink);color:white}
+
+/* Month and navigation share one header where there is room. */
+html[data-theme="light"] #main .agenda-calendar-layout {gap:12px;grid-template-columns:minmax(0,1fr);margin-top:22px}
+html[data-theme="light"] #main .agenda-calendar-layout>.agenda-toolbar {margin:0}
+html[data-theme="light"] #main .agenda-toggle {
+  background:#f1f2fc;border-color:#aab4d0;color:#343861;
+  min-height:36px;font-size:12px;line-height:1.3;
+}
+html[data-theme="light"] #main .agenda-toggle:enabled:hover {border-color:#7364c1;background:#e6e3fc}
+html[data-theme="light"] #main .agenda-toggle:disabled {background:#e1e4ef;color:#606879;cursor:default}
+html[data-theme="light"] #main :is(.agenda-calendar,.agenda-calendar-details,.schedule-day) {
+  border-color:#b5bfd7;box-shadow:0 6px 20px #34466d0e;
+}
+html[data-theme="light"] #main .agenda-calendar-details>.agenda-calendar {box-shadow:none}
+html[data-theme="light"] #main .agenda-calendar-top {
+  background:linear-gradient(110deg,#d8d6f5,#dce2f8 52%,#d3e6f4);
+  padding:16px 22px;min-height:72px;
+}
+html[data-theme="light"] #main .agenda-calendar-top h2 {color:#282950;line-height:1.25}
+html[data-theme="light"] #main .agenda-calendar-top span {font-size:12px;font-weight:600;color:#414d70}
+@media(min-width:861px) {
+  html[data-theme="light"] #main .agenda-calendar-layout>.agenda-toolbar:has(+.agenda-calendar) {
+    grid-area:1/1;align-self:start;justify-self:end;z-index:1;
+    min-height:72px;padding:0 20px;flex-wrap:nowrap;
+  }
+  html[data-theme="light"] #main .agenda-calendar-layout>.agenda-toolbar+.agenda-calendar {grid-area:1/1}
+  html[data-theme="light"] #main .agenda-toolbar+.agenda-calendar .agenda-calendar-top {
+    padding:12px 240px 12px 22px;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;
+  }
+}
+html[data-theme="light"] #main .agenda-calendar-weekdays {background:#e4e8f5;border-color:#b9c3dd}
+html[data-theme="light"] #main .agenda-calendar-weekdays span {
+  color:#394661;font-size:11px;letter-spacing:.08em;padding-block:10px;
+}
+html[data-theme="light"] #main .agenda-calendar-weekdays span:nth-last-child(-n+2) {background:#dcdcf2;color:#50448a}
+html[data-theme="light"] #main .agenda-calendar-grid {background:#c1cade}
+html[data-theme="light"] #main .agenda-cal-day {background:#f1f4f9}
+html[data-theme="light"] #main .agenda-cal-day:is(:nth-child(7n+6),:nth-child(7n)) {background:#e9e9f6}
+html[data-theme="light"] #main .agenda-cal-day.is-other-month {
+  background:repeating-linear-gradient(135deg,transparent 0 6px,#576b9b0b 6px 7px),#e0e5f0;
+}
+html[data-theme="light"] #main .agenda-cal-number {
+  color:#36425f;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;
+}
+html[data-theme="light"] #main .agenda-cal-day:is(:nth-child(7n+6),:nth-child(7n)) .agenda-cal-number {color:#574c88}
+html[data-theme="light"] #main .agenda-calendar-grid .agenda-cal-day.is-today {
+  background:#e4e0fc;box-shadow:inset 0 0 0 2px #7969c4;
+}
+html[data-theme="light"] #main .agenda-calendar-grid .is-today .agenda-cal-number {background:#5143ab;color:white;border-radius:50%}
+html[data-theme="light"] #main .agenda-cal-event {
+  background:color-mix(in srgb,var(--calendar-accent) 13%,#f6f7fc);
+  border-color:color-mix(in srgb,var(--calendar-accent) 42%,var(--line));
+  border-inline-start:3px solid var(--calendar-accent);
+  text-align:left;
+}
+html[data-theme="light"] #main .agenda-cal-event::before {display:none}
+html[data-theme="light"] #main .agenda-cal-event strong {font-size:12px;hyphens:auto}
+@media(min-width:761px) and (max-width:1000px) {
+  html[data-theme="light"] #main .agenda-cal-event {padding:5px 3px}
+  html[data-theme="light"] #main .agenda-cal-event strong {font-size:11px;letter-spacing:-.015em}
+  html[data-theme="light"] #main .agenda-calendar .agenda-cal-day {padding-inline:3px}
+}
+html[data-theme="light"] #main .agenda-cal-event small {font-size:11px;color:#36415a}
+html[data-theme="light"] #main .agenda-calendar-notes-grid {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));
+}
+html[data-theme="light"] #main .agenda-examinfo {overflow-wrap:anywhere}
+html[data-theme="light"] #main .agenda-subject {font-size:12px;color:#414d6a}
+html[data-theme="light"] #main .agenda-examdate {color:#483a92}
+html[data-theme="light"] #main .agenda-calendar-note {font-size:12px}
+html[data-theme="light"] #main .agenda-calendar-details>summary {background:#e7eaf7}
+html[data-theme="light"] #main .agenda-calendar-details>summary:hover {background:#dbdff5}
+html[data-theme="light"] #main .agenda-calendar-details>summary::after {
+  content:"";width:8px;height:8px;flex:none;border:solid #494880;border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+html[data-theme="light"] #main .agenda-calendar-details[open]>summary::after {transform:rotate(225deg)}
+html[data-theme="light"] #main :is(.agenda-cal-event,.agenda-toggle,.agenda-switch-button):focus-visible {outline:3px solid #403295;outline-offset:2px}
+
+/* Weekly timetable and reading plan */
+html[data-theme="light"] #main .phone-days button {color:#294759;border-color:#afc5cf;background:#e6f0f4}
+html[data-theme="light"] #main .phone-days button[aria-pressed="true"] {background:#116961;color:white;border-color:#116961}
+html[data-theme="light"] #main .schedule-day-heading {background:linear-gradient(110deg,#d1e7ea,#dce8f3);border-color:#b9cfdc}
+html[data-theme="light"] #main .schedule-day-heading small {font-size:12px;color:#3b5366}
+html[data-theme="light"] #main .schedule-day.is-today .schedule-day-heading {background:#bfe0dc}
+html[data-theme="light"] #main .schedule-today {color:white;background:#116961}
+html[data-theme="light"] #main .schedule-day-content {background:#eff3f9}
+html[data-theme="light"] #main .schedule-lesson {
+  background:color-mix(in srgb,var(--class-color,#7388b8) 11%,#f5f7fb);
+  border-color:color-mix(in srgb,var(--class-color,#7388b8) 32%,var(--line));
+  border-left-color:var(--class-color,#7388b8);
+}
+html[data-theme="light"] #main .schedule-lesson time {font-size:12px;color:#33405a}
+html[data-theme="light"] #main .agenda-caveat {font-size:12px;background:#f7efd9;border-color:#dfcc9f;color:#654720}
+html[data-theme="light"] #main .agenda-readcolumn {background:#e5ebf7;border-color:#c4cfe4}
+html[data-theme="light"] #main .agenda-readcolumn h3 {font-size:11px;color:#344f7f}
+html[data-theme="light"] #main .agenda-reading {border-color:#c1cbe1}
+html[data-theme="light"] #main :is(.agenda-reading strong,.agenda-reading p,.agenda-reading-empty,.agenda-classnote,.agenda-examinfo small) {font-size:12px}
+html[data-theme="light"] #main .agenda-reading-action {background:#d4def4;color:#27477e}
+html[data-theme="light"] #main .agenda-reading-action:hover {background:#c7d5ef}
+html[data-theme="light"] #main .agenda-classnote.warn {color:#82501c}
+html[data-theme="light"] #main .agenda-daytitle {background:linear-gradient(105deg,#d6e3f9,#dceaf5)}
+html[data-theme="light"] #main .agenda-daytitle span {font-size:12px;color:#3d4e70}
+html[data-theme="light"] #main .agenda-daygroup .agenda-classrow:nth-child(odd) {background:#eaf0f9}
+@media(max-width:760px) {
+  html[data-theme="light"] #main .agenda-calendar-layout {margin-top:15px}
+  html[data-theme="light"] #main .agenda-calendar-notes-grid .agenda-examrow {
+    display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:6px;padding:14px 0;
+  }
+  html[data-theme="light"] #main .agenda-calendar-notes-grid .agenda-reading-action {min-height:40px;width:auto}
+  html[data-theme="light"] #main .agenda-calendar-top {min-height:56px;padding:12px 14px}
+  html[data-theme="light"] #main .agenda-calendar-top h2 {font-size:19px}
+  html[data-theme="light"] #main .agenda-calendar-top span {font-size:11px}
+  html[data-theme="light"] #main .agenda-toggle {min-height:44px}
+  html[data-theme="light"] #main .agenda-calendar-weekdays span {letter-spacing:0;font-size:10px}
+  html[data-theme="light"] #main .agenda-cal-number {align-self:center;width:24px;height:24px}
+  html[data-theme="light"] #main .pm-month-events {background:#e8edf7}
+  html[data-theme="light"] #main .pm-event-row .agenda-cal-event :is(strong,small) {font-size:13px}
+}
