@@ -51,6 +51,12 @@ def run(browser, name, settings):
             issues.append(f"Visitante móvel deveria ter 32 etapas, encontrou {step_count}")
         for step in range(step_count):
             page.wait_for_timeout(650)
+            # Os dados da revisão chegam pela rede. Não confundir um recorte oculto
+            # durante a preparação com a geometria final da etapa.
+            preparing_review = page.locator('html[data-pm-tour-scene^="vacation-"][data-pm-tour-preparing="true"]')
+            if preparing_review.locator(".pm-spotlight-ring:visible").count():
+                issues.append(f"Etapa {step+1}: recorte visível antes de a revisão estar pronta")
+            preparing_review.wait_for(state="detached", timeout=6000)
             state = page.evaluate("""() => {
                 const p=document.querySelector('.pm-spotlight-popover');
                 const a=p?.querySelector('.pm-spotlight-actions');
