@@ -2,7 +2,7 @@
 import {chromium,webkit,devices} from 'playwright';
 import fs from 'node:fs/promises';
 const legacy='https://uentzoul.github.io/estudos-uentzoul/';
-const url=process.env.SITE_URL&&process.env.SITE_URL!==legacy?process.env.SITE_URL:'https://estudospsico.com.br/';
+const url=process.env.SITE_URL&&process.env.SITE_URL!==legacy?process.env.SITE_URL:'https://psicoteca.com/';
 // O log público identifica a etapa e o tipo de recurso, sem imprimir textos de conta ou parâmetros.
 function resource(source){
  try{

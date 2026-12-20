@@ -37,9 +37,18 @@ export function checkBundle(source, name) {
     if (role === 'service_role' || role === 'supabase_admin') throw Error('Credencial privilegiada no pacote: ' + name);
   }
 }
+// O mesmo HTML é entregue pelo Pages e pelo domínio principal. Só o domínio
+// antigo navega. O destino é fixo, inclusive para caminhos iniciados por //.
+export function withDomainRedirect(html) {
+  const script = `<script id="psico-canonical-host">if(location.hostname==="estudospsico.com.br"||location.hostname==="www.estudospsico.com.br"){
+  location.replace("https://psicoteca.com"+location.pathname+location.search+location.hash);
+}</script>`;
+  return html.replace(/<head(?:\s[^>]*)?>/i,head=>head+'\n'+script+'\n');
+}
+
 export function protect(html, name) {
   // Use only for these first-party static templates, never for user HTML.
-  let page = html.replace(/\r\n?/g,'\n');
+  let page = withDomainRedirect(html.replace(/\r\n?/g,'\n'));
   if (!/<head>/i.test(page) || /<meta[^>]+Content-Security-Policy/i.test(page)) throw Error('Cabeçalho inesperado: ' + name);
   const hashes = new Set();
   const blocks = [...page.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
@@ -135,16 +144,22 @@ export function packStartup(html, read, write) {
 
 export function stage(src, dest) {
   if (existsSync(dest) || dest.startsWith(src + sep)) throw Error('Use um destino novo, fora do repositório');
+  const otherPages = [];
   cpSync(src,dest,{recursive:true,filter(file) {
     const path = relative(src,file);
     if (!path) return true;
     if (!isPublic(path)) return false;
     const stat = lstatSync(file);
+    if (stat.isFile() && /\.html$/i.test(path) && !routes.has(path)) otherPages.push(path);
     if (stat.isSymbolicLink()) throw Error('Link simbólico no pacote: ' + path);
     if (stat.isFile() && /\.(?:[cm]?js|html?|json|css|txt|xml|svg|webmanifest)$/i.test(path))
       checkBundle(readFileSync(file,'utf8'),path);
     return true;
   }});
+  for (const name of otherPages) {
+    const path = resolve(dest,name);
+    writeFileSync(path,withDomainRedirect(readFileSync(path,'utf8')));
+  }
   for (const name of routes) {
     const path = resolve(dest,name);
     if (!existsSync(path) && name !== 'index.html') continue;

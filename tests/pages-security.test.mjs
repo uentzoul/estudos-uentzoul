@@ -1,3 +1,4 @@
+import { runInNewContext } from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -72,4 +73,27 @@ test('primeira visita agrupa recursos síncronos sem reordenar a cascata ou os s
  }
  assert.match(protect(page,'index.html'),/Content-Security-Policy/);
  assert.throws(()=>packStartup(index.replace('href="revisao-ferias.css','href="../revisao-ferias.css'),read,()=>{}),/URL inesperada/);
+});
+test('domínio antigo encaminha uma vez, sem perder caminho, consulta ou fragmento',()=>{
+ const page=protect('<head><script>window.app=true</script></head>','index.html');
+ const script=page.match(/<script id="psico-canonical-host">([\s\S]*?)<\/script>/)[1];
+ const hash=createHash('sha256').update(script).digest('base64');
+ assert.ok(page.indexOf('Content-Security-Policy')<page.indexOf(script));
+ assert.ok(page.includes("'sha256-"+hash+"'"));
+ assert.ok(page.indexOf(script)<page.indexOf('window.app=true'));
+ function navigate(href){
+  const location=new URL(href),targets=[];
+  location.replace=url=>targets.push(url);
+  runInNewContext(script,{location});
+  return targets;
+ }
+ for(const path of ['/','/#books','/caderno.html?x=1&y=a%20b#abc','/?ps_connect=teste#home','//example.org/?next=https://example.org']){
+  for(const old of ['estudospsico.com.br','www.estudospsico.com.br']){
+   assert.deepEqual(navigate('https://'+old+path),['https://psicoteca.com'+path]);
+  }
+  assert.deepEqual(navigate('https://psicoteca.com'+path),[]);
+ }
+ for(const other of ['https://estudospsico.com.br.example.org/','http://localhost:8080/','file:///index.html']){
+  assert.deepEqual(navigate(other),[]);
+ }
 });

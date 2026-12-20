@@ -1,0 +1,13 @@
+{
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "https://estudospsico.com.br/index.html"
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://estudospsico.com.br/:path*"
+    }
+  ]
+}

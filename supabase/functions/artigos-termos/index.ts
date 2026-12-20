@@ -1,5 +1,5 @@
 // Só propõe descritores. Nenhum dado bibliográfico, histórico ou PDF passa pelo modelo.
-const origins = new Set(["https://estudospsico.com.br", "https://www.estudospsico.com.br", "https://uentzoul.github.io"]);
+const origins = new Set(["https://psicoteca.com","https://estudospsico.com.br", "https://www.estudospsico.com.br", "https://uentzoul.github.io"]);
 const schema = {
   type: "object", additionalProperties: false, required: ["pt","en"],
   properties: {

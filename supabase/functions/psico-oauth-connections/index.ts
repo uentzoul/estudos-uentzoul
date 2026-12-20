@@ -3,6 +3,7 @@ const url=Deno.env.get("SUPABASE_URL")!;
 const service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const anon=Deno.env.get("SUPABASE_ANON_KEY")!;
 const originPaths:Record<string,string>={
+ "https://psicoteca.com":"/",
  "https://estudospsico.com.br":"/","https://www.estudospsico.com.br":"/",
  "https://uentzoul.github.io":"/estudos-uentzoul/"
 };
