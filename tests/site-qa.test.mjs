@@ -3107,13 +3107,13 @@ test('Simulados por disciplina · 65 modelos autorais, IDs estáveis e correçã
  const api=context.window.PsicoSimulados;
  const db={subjects:Object.fromEntries(subjects.map(s=>[s,{}])),exams:[{id:'familia-1',subject:'familia'}]};
  api.install(db);api.install(db);
- assert.equal(db.exams.length,66);
+ assert.equal(db.exams.length,131);
  assert.equal(requests.length,0);
  for(const subject of subjects){
-  const exams=db.exams.filter(e=>e.practice&&e.subject===subject);
+  const exams=db.exams.filter(e=>e.practice&&!e.archived&&e.subject===subject);
   assert.equal(exams.length,5,subject);
   assert.equal(new Set(exams.map(e=>e.title)).size,5);
-  const bank=JSON.parse(read('simulados/'+subject+'.json'));
+  const bank=JSON.parse(read('simulados/conceitos/'+subject+'.json'));
   assert.equal(bank.length,5);
   await Promise.all([api.load(db,subject),api.load(db,subject)]);
   for(const e of exams){
@@ -3149,6 +3149,24 @@ test('Simulados por disciplina · 65 modelos autorais, IDs estáveis e correçã
  }
  assert.equal(seen.size,520);
  assert.equal(requests.length,13);
+ assert.ok(requests.every(url=>url.startsWith('simulados/conceitos/')));
+ for(const subject of subjects){
+  const old=db.exams.filter(e=>e.archived&&e.subject===subject);
+  assert.equal(old.length,5);
+  assert.ok(old.every(e=>!e.loaded));
+  await api.load(db,subject,true);
+  const bank=JSON.parse(read('simulados/'+subject+'.json'));
+  for(const e of old){
+   assert.equal(e.id,'pratica-01-'+subject+'-'+e.model);
+   assert.equal(e.title,bank[e.model-1].title);
+   for(const [i,q] of e.questions.entries()){
+    assert.equal(q.id,e.id+'-q'+(i+1));
+    assert.ok(!ids.has(q.id));
+    assert.equal(q.prompt,bank[e.model-1].items[i][1]);
+    assert.equal(q.options[q.answer].text,bank[e.model-1].items[i][2]);
+   }
+  }
+ }
 });
 
 test('Falha de rede nos simulados preserva os modelos e permite abrir de novo',async()=>{
@@ -3159,8 +3177,25 @@ test('Falha de rede nos simulados preserva os modelos e permite abrir de novo',a
  const e=db.exams[0];
  assert.match(api.test(e,{answers:{},results:{}},String),/data-sm-retry/);
  assert.ok(db.exams.every(x=>!x.loaded));
- context.fetch=async()=>({ok:true,json:async()=>JSON.parse(read('simulados/meta.json'))});
+ context.fetch=async()=>({ok:true,json:async()=>JSON.parse(read('simulados/conceitos/meta.json'))});
  await api.load(db,'meta');
- assert.ok(db.exams.every(x=>x.loaded));
+ assert.ok(db.exams.every(x=>x.archived?!x.loaded:x.loaded));
  assert.ok(!api.failures.has('meta'));
+});
+
+test('Um arquivo antigo indisponível não bloqueia as questões conceituais da disciplina',async()=>{
+ const context={window:{},AbortSignal,fetch:async url=>({
+  ok:url.startsWith('simulados/conceitos/'),
+  json:async()=>JSON.parse(read(url.split('?')[0]))
+ })};
+ vm.runInNewContext(read('simulados.js'),context);
+ const api=context.window.PsicoSimulados,db={subjects:{meta:{}},exams:[]};
+ api.install(db);
+ await Promise.all([api.load(db,'meta',true),api.load(db,'meta')]);
+ const current=db.exams.find(e=>!e.archived),old=db.exams.find(e=>e.archived);
+ const store={answers:{[old.id]:{_page:3}},results:{}};
+ assert.match(api.test(old,store,String),/data-sm-retry/);
+ assert.match(api.test(current,store,String),/type="radio"/);
+ assert.match(api.card(current,store,String),/data-status="new"/);
+ assert.equal(store.answers[old.id]._page,3);
 });

@@ -1,0 +1,77 @@
+[
+  {
+    "title": "Conhecimento e evidência",
+    "source": "Aulas de Epistemologia e Tipos de conhecimento · 1º semestre",
+    "items": [
+      ["Epistemologia", "Que área investiga os fundamentos, a validade e os limites do conhecimento?", "Epistemologia", "Ética", "Ontologia", "Estética", "Ela examina como se justificam afirmações e quais critérios permitem aceitá-las."],
+      ["Ontologia", "Qual área filosófica investiga o que existe e a natureza do ser?", "Ontologia", "Ética", "Epistemologia", "Estética", "A questão ontológica trata do tipo de realidade atribuído a um fenômeno."],
+      ["Ciência e senso comum", "O que diferencia a investigação científica do senso comum quanto à justificativa?", "Procedimentos explícitos sujeitos à crítica", "Concordância com a experiência pessoal", "Aceitação pela maioria das pessoas", "Transmissão de ideias entre gerações", "Uma crença cotidiana pode ser verdadeira. A investigação exige mostrar como foi avaliada."],
+      ["Operacionalização", "Como se chama traduzir um conceito abstrato em procedimentos observáveis de pesquisa?", "Operacionalização", "Replicação", "Revisão por pares", "Generalização", "Definir ansiedade por um escore especifica como ela será medida naquele estudo."],
+      ["Generalização", "Que processo estende uma conclusão da amostra a uma população mais ampla?", "Generalização", "Revisão por pares", "Replicação", "Operacionalização", "Sua justificativa depende da seleção dos participantes e das condições do estudo."],
+      ["Replicação", "Qual procedimento investiga se um resultado reaparece quando o estudo é realizado novamente?", "Replicação", "Generalização", "Operacionalização", "Revisão por pares", "Uma nova coleta testa a estabilidade do achado. Reexaminar os mesmos dados é uma reanálise."],
+      ["Teoria e observação", "Qual é o papel de uma teoria na escolha do que observar?", "Guiar perguntas e a seleção de dados", "Determinar os resultados antes da coleta", "Dispensar a comparação com hipóteses rivais", "Garantir concordância entre observadores", "Uma teoria organiza a observação e também pode ser revista diante de dados inesperados."],
+      ["Crítica pública", "Por que tornar públicos os métodos de uma pesquisa contribui para o conhecimento científico?", "Permite avaliar como os dados sustentam as conclusões", "Transforma uma hipótese em uma lei definitiva", "Garante que a amostra represente a população", "Elimina os vieses de medida já ocorridos", "A crítica pública permite identificar limitações do método e das inferências."]
+    ],
+    "reflection": ["Diferencie uma pergunta ontológica de uma epistemológica sobre a mente.", "Perguntar que tipo de realidade a mente tem é uma questão ontológica. Perguntar como justificar o conhecimento sobre ela é uma questão epistemológica."]
+  },
+  {
+    "title": "Do mito ao logos",
+    "source": "Passagem do pensamento mítico ao filosófico-científico · D. Marcondes, Iniciação à História da Filosofia",
+    "items": [
+      ["Mito e logos", "O que muda na passagem do mito ao logos na filosofia grega?", "Cresce a busca por explicações sustentadas por argumentos", "O relato tradicional se torna o critério da demonstração", "As explicações passam a depender de genealogias divinas", "A discussão racional dá lugar à autoridade poética", "O logos permite discutir razões publicamente. As narrativas míticas continuaram existindo."],
+      ["Arché", "Que termo grego designa o princípio originário procurado por vários pré-socráticos?", "Arché", "Doxa", "Episteme", "Éthos", "A pergunta pela arché busca explicar a origem e a unidade da diversidade natural."],
+      ["Pré-socráticos", "Qual era a preocupação comum de muitos filósofos pré-socráticos?", "Buscar princípios que expliquem a natureza", "Definir a verdade pela dúvida metódica", "Definir o conhecimento pela refutabilidade", "Explicar a natureza pela vontade divina", "A investigação da physis desloca a explicação para princípios naturais."],
+      ["Doxa e episteme", "Qual par corresponde, respectivamente, a opinião e conhecimento na distinção platônica?", "Doxa e episteme", "Episteme e doxa", "Arché e logos", "Logos e arché", "Doxa designa opinião. Episteme aponta para conhecimento fundamentado."],
+      ["Formas em Platão", "Em Platão, por que as Formas podem fundamentar conhecimento estável?", "São realidades inteligíveis e estáveis", "São cópias das sensações particulares", "Resultam de um acordo entre observadores", "Dependem da frequência das percepções", "Os objetos sensíveis mudam. As Formas são tomadas como referências inteligíveis estáveis."],
+      ["Experiência em Aristóteles", "Como Aristóteles relaciona percepção e conhecimento universal?", "A experiência de particulares permite chegar ao universal", "A percepção já oferece uma demonstração completa", "O conhecimento exige abandonar todos os particulares", "O universal resulta da autoridade da tradição", "A percepção e a memória permitem formar experiência. O intelecto apreende aspectos comuns."],
+      ["Premissas", "Qual função as premissas exercem em um argumento?", "Oferecem razões para aceitar a conclusão", "Indicam quem formulou o argumento", "Expressam o resultado que deve ser provado", "Medem a popularidade de uma ideia", "A conclusão é o que se pretende sustentar. As premissas dão o suporte."],
+      ["Validade dedutiva", "O que torna um argumento dedutivamente válido?", "Premissas verdadeiras garantem uma conclusão verdadeira", "A conclusão é aceita por grande parte dos leitores", "As premissas foram obtidas por observação direta", "A conclusão é provável diante dos exemplos", "A validade se refere à estrutura da inferência e pode ser examinada separadamente da verdade das premissas."]
+    ],
+    "reflection": ["Compare Platão e Aristóteles quanto ao papel da experiência sensível.", "Platão distingue o conhecimento das Formas da opinião sobre o sensível. Aristóteles toma a experiência como ponto de partida para conhecer o universal."]
+  },
+  {
+    "title": "Ciência moderna e positivismo",
+    "source": "O pensamento na Idade Moderna · Epistemologia Positiva · A. Comte, Curso de filosofia positiva",
+    "items": [
+      ["Dúvida metódica", "Qual era a função da dúvida metódica para Descartes?", "Buscar um fundamento resistente à dúvida", "Demonstrar que todo conhecimento é impossível", "Confirmar a tradição como fonte de certeza", "Estimar a frequência de erros sensoriais", "Descartes suspende provisoriamente crenças duvidosas para procurar uma certeza inicial."],
+      ["Racionalismo", "Que posição moderna admite a razão como fonte de conhecimentos independentes da experiência sensível?", "Racionalismo", "Falsificacionismo", "Positivismo de Comte", "Empirismo", "O racionalismo cartesiano atribui papel central à razão e admite ideias inatas."],
+      ["Empirismo", "Que corrente associada a Locke destaca a experiência como origem das ideias?", "Empirismo", "Positivismo de Comte", "Falsificacionismo", "Racionalismo", "Em Locke, sensação e reflexão fornecem materiais ao conhecimento."],
+      ["Indução", "Como se chama inferir uma regularidade geral a partir de casos particulares observados?", "Indução", "Dedução", "Definição nominal", "Contradição", "A conclusão se estende a casos não observados e permanece sujeita a revisão."],
+      ["Dedução", "Que raciocínio deriva uma previsão particular de uma teoria geral e condições iniciais?", "Dedução", "Indução enumerativa", "Analogia histórica", "Generalização estatística", "Da combinação de premissas se extrai uma consequência que pode ser confrontada com os dados."],
+      ["Experimento", "O que distingue uma pesquisa experimental de uma observacional quanto à variável independente?", "O pesquisador manipula seus níveis", "O pesquisador registra sua variação espontânea", "A variável é medida apenas no fim", "A variável equivale ao resultado observado", "O experimento modifica uma condição e acompanha seus efeitos. A observação registra condições existentes."],
+      ["Três estados de Comte", "Qual sequência corresponde à lei dos três estados de Comte?", "Teológico, metafísico e positivo", "Metafísico, teológico e positivo", "Positivo, metafísico e teológico", "Teológico, positivo e metafísico", "A explicação passa de agentes sobrenaturais a entidades abstratas e depois à busca de leis dos fenômenos."],
+      ["Positivismo", "No estado positivo de Comte, qual é a finalidade da investigação?", "Estabelecer leis das relações entre fenômenos", "Identificar causas primeiras e finais do universo", "Derivar a realidade de essências abstratas", "Interpretar eventos pela vontade divina", "A ciência positiva busca regularidades observáveis em vez de explicações últimas."]
+    ],
+    "reflection": ["Diferencie indução e dedução quanto ao alcance da conclusão.", "Na indução, observações apoiam uma conclusão que vai além delas. Na dedução válida, a conclusão decorre necessariamente das premissas."]
+  },
+  {
+    "title": "Popper, Kuhn e Lakatos",
+    "source": "Aulas sobre Popper e Kuhn · T. Kuhn, A estrutura das revoluções científicas · I. Lakatos, programas de pesquisa",
+    "items": [
+      ["Refutabilidade", "Que critério Popper propõe para distinguir teorias empíricas de afirmações não científicas?", "Refutabilidade", "Generalização indutiva", "Corroboração", "Verificação definitiva", "A teoria deve excluir pelo menos um resultado observável possível que contaria contra ela."],
+      ["Corroboração", "Como Popper chama o apoio provisório de uma teoria que resistiu a testes rigorosos?", "Corroboração", "Refutabilidade", "Generalização indutiva", "Verificação definitiva", "Superar testes não estabelece a verdade definitiva da teoria."],
+      ["Contraexemplo", "Qual contraexemplo basta para contradizer a frase “Todos os A são B”?", "Um A que não seja B", "Dois B que não sejam A", "Uma maioria de A que sejam B", "Um B que também seja A", "A afirmação abrange cada A. Um único caso fora da regra já contradiz a universalidade."],
+      ["Paradigma", "Em Kuhn, como se chama o conjunto compartilhado de modelos, problemas exemplares e práticas de uma comunidade científica?", "Paradigma", "Revolução científica", "Ciência normal", "Anomalia", "O paradigma fornece referências sobre quais perguntas e soluções são legítimas."],
+      ["Ciência normal", "Que período em Kuhn é marcado pela resolução de problemas dentro do paradigma vigente?", "Ciência normal", "Revolução científica", "Anomalia", "Paradigma", "A comunidade desenvolve o paradigma e procura resolver problemas segundo padrões já aceitos."],
+      ["Anomalia", "Em Kuhn, que nome recebe um resultado que contraria expectativas do paradigma e permanece sem explicação satisfatória?", "Anomalia", "Revolução científica", "Ciência normal", "Paradigma", "Uma anomalia pode persistir durante a ciência normal sem provocar crise imediata."],
+      ["Revolução científica", "Qual transformação caracteriza uma revolução científica em Kuhn?", "Mudança de paradigma e dos critérios de solução", "Acúmulo de medidas segundo o mesmo modelo", "Correção de um instrumento dentro das regras aceitas", "Solução rotineira de um problema previsto", "Uma revolução reorganiza pressupostos e práticas que orientam a comunidade."],
+      ["Programas de pesquisa", "O que caracteriza um programa de pesquisa progressivo para Lakatos?", "Alterações auxiliares geram previsões novas e confirmadas", "O núcleo é abandonado diante de qualquer dificuldade", "Ajustes apenas acomodam resultados já conhecidos", "O programa conserva todas as hipóteses auxiliares", "O núcleo é protegido por hipóteses auxiliares. O progresso empírico requer êxito em novas previsões."]
+    ],
+    "reflection": ["Diferencie uma anomalia em Kuhn de uma refutação lógica de uma lei universal.", "Uma anomalia é um problema que o paradigma ainda não resolveu. Um contraexemplo aceito contradiz uma afirmação universal, dadas as condições da lei."]
+  },
+  {
+    "title": "Métodos de pesquisa",
+    "source": "Pesquisa qualitativa versus pesquisa quantitativa · Atividades de Epistemologia do 1º semestre",
+    "items": [
+      ["Prevalência", "Qual pergunta pede uma estimativa quantitativa de prevalência?", "Que proporção apresenta o fenômeno hoje?", "Como os participantes descrevem o fenômeno?", "Que sentidos são atribuídos ao fenômeno?", "Como se construiu a categoria historicamente?", "A prevalência exige uma proporção com população e período definidos."],
+      ["Pesquisa qualitativa", "Que pergunta favorece uma investigação qualitativa?", "Que significado os alunos dão à mudança de curso?", "Qual é a média de idade dos estudantes?", "Que percentual trocou de curso neste ano?", "Qual a diferença de notas entre turmas?", "A análise de significados procura compreender experiências e seus contextos."],
+      ["Métodos mistos", "O que distingue um estudo de métodos mistos?", "Integração de dados quantitativos e qualitativos", "Uso de dois questionários de pontuação numérica", "Comparação de registros de duas entrevistas", "Repetição de uma coleta em dois semestres", "O ponto central é relacionar os resultados dos dois enfoques na resposta à pergunta."],
+      ["Casos divergentes", "Para que serve analisar casos que divergem do padrão em pesquisa qualitativa?", "Revisar os limites da interpretação proposta", "Estimar a margem de erro da amostra", "Confirmar que todas as experiências são iguais", "Calcular uma média mais representativa", "Casos divergentes podem revelar condições que a interpretação inicial não contemplou."],
+      ["Viés de seleção", "Qual viés surge quando a forma de recrutar participantes favorece sistematicamente um perfil?", "Viés de seleção", "Viés de recordação", "Erro de digitação", "Efeito de ordem", "A composição da amostra pode se afastar da população de interesse."],
+      ["Correlação e causa", "Por que uma correlação, sozinha, não demonstra causalidade?", "Pode haver causa comum ou direção inversa", "A correlação exige manipulação experimental", "Toda associação é resultado de erro amostral", "Variáveis associadas sempre têm a mesma unidade", "A relação observada pode ter diferentes explicações causais compatíveis com os dados."],
+      ["Entrevista aberta", "Qual pergunta de entrevista evita pressupor que a mudança de curso foi positiva ou negativa?", "Como foi a mudança de curso para você?", "Por que a mudança melhorou sua rotina?", "Qual foi o maior prejuízo da mudança?", "Que benefício justificou a troca?", "A pergunta aberta permite que o participante descreva sua experiência antes de atribuir um sentido a ela."],
+      ["Transferência de resultados", "O que ajuda a avaliar a transferência de achados qualitativos a outro contexto?", "Descrição do contexto e dos participantes", "Tamanho da amostra sem análise do contexto", "Frequência de cada tema tomada isoladamente", "Uso da mesma escala numérica em todas as respostas", "Conhecer o contexto permite comparar as condições de produção dos resultados com as do novo cenário."]
+    ],
+    "reflection": ["Como integrar métodos qualitativos e quantitativos em um estudo sobre evasão?", "Pode-se estimar a taxa de evasão e entrevistar estudantes sobre suas trajetórias. A integração ocorre ao relacionar os relatos aos padrões observados."]
+  }
+]

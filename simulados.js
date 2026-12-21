@@ -1,8 +1,101 @@
 // Uma edição por conjunto de respostas. A ordem das alternativas é estável entre acessos.
 window.PsicoSimulados=(()=>{
  'use strict';
- const edition='pratica-01';
+ const edition='conceitos-01';
  const titles={
+ "avaliacao": [
+  "Avaliação e devolutiva",
+  "Seleção e documentos psicológicos",
+  "Avaliação no hospital",
+  "Perícia e parecer psicológico",
+  "Ética e evidências"
+ ],
+ "desenvolvimento": [
+  "Desenvolvimento e ciclo vital",
+  "Gestação e primeira infância",
+  "Desenvolvimento na infância",
+  "Adolescência e vida adulta",
+  "Envelhecimento e luto"
+ ],
+ "direitos": [
+  "Fundamentos dos direitos humanos",
+  "Universalidade e cultura",
+  "Interseccionalidade e poder",
+  "Ditadura, memória e reparação",
+  "Políticas públicas e Agenda 2030"
+ ],
+ "epistemologia": [
+  "Conhecimento e evidência",
+  "Do mito ao logos",
+  "Ciência moderna e positivismo",
+  "Popper, Kuhn e Lakatos",
+  "Métodos de pesquisa"
+ ],
+ "familia": [
+  "Divórcio e reorganização familiar",
+  "Vínculos, adoção e segredos",
+  "Violência e proteção",
+  "Perdas, cuidado e redes",
+  "Família e instituições"
+ ],
+ "grupos": [
+  "Moreno e a sociometria",
+  "Psicodrama e sociodrama",
+  "As atitudes de Rogers",
+  "Processo no grupo de encontro",
+  "Moreno e Rogers no filme"
+ ],
+ "historia": [
+  "Historiografia da Psicologia",
+  "Alma, corpo e experiência",
+  "Laboratório, escolas e Gestalt",
+  "Abordagens da Psicologia",
+  "Psicologia no Brasil e na PUCRS"
+ ],
+ "meta": [
+  "As duas tópicas de Freud",
+  "Ego, superego e identificação",
+  "Édipo e sexualidade infantil",
+  "Os quatro termos da pulsão",
+  "Dualismos pulsionais e narcisismo"
+ ],
+ "processos": [
+  "Sensação e percepção",
+  "Atenção e representação mental",
+  "Sistemas de memória",
+  "Funções executivas",
+  "Julgamento e solução de problemas"
+ ],
+ "profissao": [
+  "Psicologia e pesquisa científica",
+  "Ética, Kant e Nietzsche",
+  "Sigilo e responsabilidade ética",
+  "Áreas de atuação",
+  "Formação e compromisso social"
+ ],
+ "social": [
+  "Subjetividade e identidade",
+  "Martín-Baró e libertação",
+  "Raça, gênero e desigualdade",
+  "Colonialismo digital",
+  "Algoritmos e polarização"
+ ],
+ "sociocognitivas": [
+  "Esquemas e assimilação",
+  "Equilibração e ação",
+  "Estágios e operações",
+  "Vygotsky e a mediação",
+  "Desenvolvimento e aprendizagem"
+ ],
+ "tcc": [
+  "Ellis e o modelo ABC",
+  "Beck e os níveis de cognição",
+  "Young e a terapia do esquema",
+  "ACT e flexibilidade psicológica",
+  "Modelos e processos de mudança"
+ ]
+};
+ const previousTitles={
  "avaliacao": [
   "A conversa de devolução",
   "Seleção e trabalho em equipe",
@@ -103,12 +196,14 @@ window.PsicoSimulados=(()=>{
  function install(db){
   for(const subject of Object.keys(db.subjects)){
    if(!titles[subject])continue;
-   titles[subject].forEach((title,i)=>{
-    const id=edition+'-'+subject+'-'+(i+1);
-    if(db.exams.some(e=>e.id===id))return;
-    db.exams.push({id,subject,model:i+1,title,practice:true,
-     questions:Array.from({length:8},(_,j)=>({id:id+'-q'+(j+1),type:'choice'}))});
-   });
+   for(const [version,names] of [[edition,titles],['pratica-01',previousTitles]]){
+    names[subject].forEach((title,i)=>{
+     const id=version+'-'+subject+'-'+(i+1);
+     if(db.exams.some(e=>e.id===id))return;
+     db.exams.push({id,subject,model:i+1,title,practice:true,archived:version!==edition,
+      questions:Array.from({length:8},(_,j)=>({id:id+'-q'+(j+1),type:'choice'}))});
+    });
+   }
   }
  }
  function shuffle(list,key){
@@ -135,18 +230,21 @@ window.PsicoSimulados=(()=>{
   return {questions,source:block.source,reflection:block.reflection,loaded:true};
  }
  // Só a disciplina aberta baixa questões. Não substitua dados de uma tentativa em andamento.
- function load(db,subject){
-  const exams=db.exams.filter(e=>e.practice&&e.subject===subject);
+ function loadKey(subject,archived){return archived?'pratica-01-'+subject:subject}
+ function load(db,subject,archived=false){
+  const key=loadKey(subject,archived);
+  const exams=db.exams.filter(e=>e.practice&&e.subject===subject&&e.archived===archived);
   if(!exams.length||exams[0].loaded)return Promise.resolve();
-  if(pending.has(subject))return pending.get(subject);
-  const task=fetch('simulados/'+subject+'.json?v='+edition,{signal:AbortSignal.timeout?.(18000)})
+  if(pending.has(key))return pending.get(key);
+  const url=archived?'simulados/'+subject+'.json?v=pratica-01':'simulados/conceitos/'+subject+'.json?v='+edition;
+  const task=fetch(url,{signal:AbortSignal.timeout?.(18000)})
    .then(r=>{if(!r.ok)throw Error('Arquivo indisponível');return r.json()})
    .then(blocks=>{
     const built=exams.map(e=>prepare(e,blocks[e.model-1]));
     exams.forEach((e,i)=>Object.assign(e,built[i]));
-    failures.delete(subject);
-   }).catch(()=>failures.add(subject)).finally(()=>pending.delete(subject));
-  pending.set(subject,task);
+    failures.delete(key);
+   }).catch(()=>failures.add(key)).finally(()=>pending.delete(key));
+  pending.set(key,task);
   return task;
  }
  const arrow='<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';
@@ -187,7 +285,7 @@ window.PsicoSimulados=(()=>{
  function test(exam,store,esc){
   const {id,subject,questions,title}=exam,answers=store.answers[id]||{},result=store.results[id];
   const back=`<button type="button" class="sm-back" data-action="subjectTests:${subject}">← Voltar aos simulados</button>`;
-  if(!exam.loaded)return back+(failures.has(subject)?'<div class="sm-sheet" role="alert">Não foi possível abrir as questões. <button class="sm-primary" data-sm-retry>Tentar de novo</button></div>':'<p role="status">Abrindo questões…</p>');
+  if(!exam.loaded)return back+(failures.has(loadKey(subject,exam.archived))?'<div class="sm-sheet" role="alert">Não foi possível abrir as questões. <button class="sm-primary" data-sm-retry>Tentar de novo</button></div>':'<p role="status">Abrindo questões…</p>');
   const heading=`<div class="sm-kicker">Simulado ${two(exam.model)}</div><h1>${esc(title)}</h1>`;
   if(result)return back+review(exam,answers,result,esc,heading);
   const pos=Number(answers._page)||0,i=questions[pos]?pos:0,q=questions[i],total=questions.length,n=count(exam,answers);
@@ -221,5 +319,5 @@ window.PsicoSimulados=(()=>{
   <details class="sm-details"><summary>Comparar com uma resposta possível</summary><p>${esc(model)}</p></details></section>
   <p class="sm-basis"><strong>Para aprofundar</strong> · ${esc(exam.source)}</p><button class="sm-primary" data-action="subjectTests:${exam.subject}">Voltar aos simulados</button></div>`;
  }
- return {install,load,failures,card,library,test,count};
+ return {install,load,loadKey,failures,card,library,test,count};
 })();

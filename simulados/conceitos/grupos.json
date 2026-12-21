@@ -1,0 +1,77 @@
+[
+  {
+    "title": "Moreno e a sociometria",
+    "source": "Moreno e sociometria nos slides de Psicodrama. Almeida, O que é Psicodrama. Filme Escritores da Liberdade (2007).",
+    "items": [
+      ["Sociometria", "O que a sociometria de Moreno investiga?", "Relações de escolha e rejeição entre integrantes", "Traços estáveis de personalidade individual", "Desenvolvimento de habilidades motoras", "Etapas universais de maturação grupal", "A unidade de interesse é a relação entre pessoas segundo uma situação definida."],
+      ["Critério sociométrico", "Qual termo designa a situação que orienta as escolhas em um teste sociométrico?", "Critério sociométrico", "Sociograma", "Átomo social", "Tele", "Escolher alguém para trabalhar ou para passear envolve critérios diferentes."],
+      ["Sociograma", "Como se chama a representação gráfica das escolhas entre membros de um grupo?", "Sociograma", "Tele", "Átomo social", "Critério sociométrico", "Os traços e setas indicam vínculos registrados sob um critério."],
+      ["Átomo social", "Que conceito de Moreno abrange a rede de relações afetivas significativas de uma pessoa?", "Átomo social", "Critério sociométrico", "Tele", "Sociograma", "O átomo social se organiza em torno da pessoa e de seus vínculos relevantes."],
+      ["Tele", "Qual conceito de Moreno se refere à percepção recíproca entre pessoas, distinta de projeções transferenciais?", "Tele", "Átomo social", "Sociograma", "Critério sociométrico", "A tele descreve uma dimensão relacional de mão dupla e pode envolver atração ou rejeição."],
+      ["Reciprocidade", "Num sociograma de preferências, o que representam duas setas positivas em sentidos opostos entre A e B?", "Escolha recíproca", "Escolha unilateral", "Ausência de vínculo", "Rejeição mútua", "Cada integrante escolheu o outro para o critério considerado."],
+      ["Escolha e rejeição", "O que se conclui quando um integrante não recebe escolhas positivas para uma tarefa?", "Não foi escolhido naquele critério", "Foi rejeitado explicitamente por todos", "Não mantém vínculos fora da tarefa", "Tem um papel social fixo de isolamento", "Não receber escolhas difere de receber rejeições. O critério limita a conclusão."],
+      ["Papéis sociais", "Como Moreno entende um papel social?", "Ação situada em relação a outros papéis", "Traço interno estável em qualquer relação", "Posição determinada pelo número de escolhas", "Reação biológica independente do contexto", "Os papéis se constituem em relação. O papel de professor, por exemplo, remete ao de aluno."]
+    ],
+    "reflection": ["Por que dois sociogramas do mesmo grupo podem ser diferentes?", "Cada sociograma registra escolhas segundo um critério e momento. A preferência para estudar pode diferir da preferência para viajar."]
+  },
+  {
+    "title": "Psicodrama e sociodrama",
+    "source": "Almeida, O que é Psicodrama. Slides da P2 e artigo “O Sociodrama como método de pesquisa qualitativa”, em Paidéia.",
+    "items": [
+      ["Etapas do psicodrama", "Qual é a sequência clássica de uma sessão de psicodrama?", "Aquecimento, dramatização e compartilhamento", "Dramatização, aquecimento e compartilhamento", "Aquecimento, compartilhamento e dramatização", "Compartilhamento, dramatização e aquecimento", "Preparar o grupo precede a ação. O compartilhamento permite elaborar as ressonâncias da cena."],
+      ["Ego auxiliar", "Qual instrumento do psicodrama representa personagens ou aspectos do mundo do protagonista?", "Ego auxiliar", "Protagonista", "Cenário", "Plateia", "O ego auxiliar dá forma a papéis necessários à dramatização."],
+      ["Direção", "Quem coordena o aquecimento e orienta a ação dramática?", "Diretor", "Ego auxiliar", "Protagonista", "Plateia", "A direção organiza o trabalho e escolhe recursos conforme a cena."],
+      ["Inversão de papéis", "Qual técnica permite ao protagonista assumir o lugar do outro na cena?", "Inversão de papéis", "Duplo", "Espelho", "Solilóquio", "A troca de posição permite explorar a relação de outro ponto de vista."],
+      ["Duplo", "Em qual técnica um auxiliar verbaliza sentimentos que o protagonista talvez não tenha conseguido expressar?", "Duplo", "Espelho", "Inversão de papéis", "Solilóquio", "A fala do duplo é uma hipótese que o protagonista pode reconhecer ou corrigir."],
+      ["Espelho", "Em qual técnica o protagonista observa outra pessoa reproduzir sua atuação?", "Espelho", "Inversão de papéis", "Duplo", "Solilóquio", "O protagonista sai da ação e observa sua maneira de agir a partir de fora."],
+      ["Solilóquio", "Qual técnica consiste em pensar em voz alta durante a cena?", "Solilóquio", "Espelho", "Inversão de papéis", "Duplo", "A própria pessoa verbaliza seu diálogo interno. No duplo, quem propõe palavras é um auxiliar."],
+      ["Sociodrama", "O que caracteriza o sociodrama de Moreno?", "Tema compartilhado pelo grupo como foco da ação", "Biografia individual como único eixo da ação", "Medição de escolhas sem dramatização", "Discussão teórica sem representação de papéis", "Um conflito social ou papel coletivo orienta a exploração dramática."]
+    ],
+    "reflection": ["Diferencie o foco do psicodrama e o do sociodrama.", "O psicodrama pode explorar o mundo de um protagonista. O sociodrama toma um tema ou conflito coletivo como foco da ação."]
+  },
+  {
+    "title": "As atitudes de Rogers",
+    "source": "Rogers, Grupos de Encontro, capítulos 1 e 2. Slides da abordagem centrada na pessoa e filme Escritores da Liberdade (2007).",
+    "items": [
+      ["Empatia", "Qual atitude envolve compreender o mundo vivido do outro sem perder a distinção entre eu e outro?", "Compreensão empática", "Congruência", "Não diretividade", "Consideração positiva incondicional", "A perspectiva é a da outra pessoa. A empatia preserva o sentido de que a experiência pertence a ela."],
+      ["Congruência", "Que termo indica coerência entre a experiência, a consciência dela e sua expressão na relação?", "Congruência", "Compreensão empática", "Não diretividade", "Consideração positiva incondicional", "Em Rogers, a autenticidade se contrapõe à manutenção de uma fachada."],
+      ["Consideração positiva incondicional", "Que atitude envolve valorizar a pessoa sem condicionar sua aceitação ao desempenho?", "Consideração positiva incondicional", "Não diretividade", "Congruência", "Compreensão empática", "A aceitação se dirige à pessoa e permite divergências sobre atos ou ideias."],
+      ["Não diretividade", "Que orientação evita impor ao grupo um rumo previamente decidido pelo facilitador?", "Não diretividade", "Consideração positiva incondicional", "Compreensão empática", "Congruência", "O facilitador participa e acompanha o processo, preservando a autonomia dos integrantes."],
+      ["Empatia e identificação", "Qual é a diferença entre empatia e identificação total?", "A empatia preserva a distinção entre as experiências", "A empatia exige viver a mesma história", "A identificação total amplia a distância entre as pessoas", "A identificação total exige discordância afetiva", "Compreender a experiência como se fosse própria implica preservar o limite do “como se”."],
+      ["Tendência atualizante", "Que conceito descreve o potencial de desenvolvimento atribuído ao organismo por Rogers?", "Tendência atualizante", "Conserva cultural", "Tele", "Catarse de integração", "A teoria rogeriana reconhece uma direção de desenvolvimento que condições relacionais favoráveis podem facilitar."],
+      ["Feedback descritivo", "O que caracteriza um feedback interpessoal descritivo?", "Relatar o efeito de uma conduta na interação", "Atribuir uma intenção oculta ao colega", "Estabelecer um traço definitivo de caráter", "Prescrever uma regra para todas as relações", "A descrição situa o efeito observado e permite discutir diferentes experiências do encontro."],
+      ["Autenticidade", "Qual relação existe entre congruência e expressão emocional?", "Reconhecer o que se sente e avaliar quando expressá-lo", "Autenticidade exige relatar imediatamente todo pensamento", "Congruência depende de ocultar sentimentos desagradáveis", "Congruência implica reproduzir a emoção do outro", "A comunicação genuína considera a relação. Expressão indiscriminada não define congruência."]
+    ],
+    "reflection": ["Como a consideração positiva incondicional pode coexistir com a discordância?", "O reconhecimento do valor da pessoa independe de aprovar cada opinião ou conduta. É possível discordar sem retirar esse reconhecimento."]
+  },
+  {
+    "title": "Processo no grupo de encontro",
+    "source": "Rogers, Grupos de Encontro, capítulos 1 e 2. Roteiro da P2 sobre processo grupal e facilitação.",
+    "items": [
+      ["Objetivos do grupo de encontro", "Qual é um objetivo central dos grupos de encontro descritos por Rogers?", "Ampliar a consciência de si e das relações", "Classificar cada integrante por traços fixos", "Construir uma hierarquia formal de liderança", "Produzir consenso sobre valores individuais", "A experiência interpessoal direta pode favorecer autoconhecimento e relações mais abertas."],
+      ["Hesitação inicial", "Que tendência aparece quando o grupo ainda busca saber quem vai definir o rumo das reuniões?", "Hesitação inicial", "Resistência à expressão pessoal", "Queda das fachadas", "Capacidade de ajuda mútua", "A pouca estrutura inicial pode produzir incerteza sobre objetivos e formas de participação."],
+      ["Resistência à exposição", "Que processo aparece quando os integrantes evitam expor experiências próprias e permanecem em temas impessoais?", "Resistência à expressão pessoal", "Queda das fachadas", "Hesitação inicial", "Capacidade de ajuda mútua", "O receio da exposição pode manter o diálogo afastado da experiência pessoal."],
+      ["Queda das fachadas", "Como Rogers descreve o abandono gradual de imagens sociais defensivas no grupo?", "Queda das fachadas", "Hesitação inicial", "Resistência à expressão pessoal", "Capacidade de ajuda mútua", "A pessoa se permite expressar algo mais próximo de sua experiência."],
+      ["Ajuda mútua", "O que se evidencia quando os próprios membros passam a apoiar a elaboração das dificuldades uns dos outros?", "Capacidade de ajuda mútua", "Resistência à expressão pessoal", "Hesitação inicial", "Queda das fachadas", "Os recursos de facilitação podem surgir entre os integrantes do grupo."],
+      ["Expressão de sentimentos", "Por que sentimentos negativos podem aparecer antes dos positivos em grupos de encontro?", "Expressar afeto positivo pode envolver maior risco de intimidade", "O grupo precisa resolver toda hostilidade antes de sentir afeto", "O facilitador exige uma sequência fixa de emoções", "A expressão de incômodo encerra o processo de aproximação", "Rogers observou que uma reação de irritação pode expor menos a pessoa que uma declaração de proximidade."],
+      ["Tendências do processo grupal", "Como interpretar as tendências do processo grupal descritas por Rogers?", "Podem coexistir e aparecer em ordens diferentes", "São fases cronológicas de duração igual", "Indicam níveis fixos de personalidade", "São tarefas obrigatórias de cada encontro", "As tendências descrevem processos observados, com variação entre grupos."],
+      ["Mudança no cotidiano", "O que indica que uma mudança no grupo se estendeu a outras relações?", "Aparecer também nas interações do cotidiano", "Ser anunciada ao final de um encontro", "Receber concordância de toda a turma", "Gerar uma emoção intensa na reunião", "Persistência em outros contextos fornece evidência de mudança além da situação imediata."]
+    ],
+    "reflection": ["Por que o surgimento de divergências pode indicar maior confiança no grupo?", "Quando cresce a segurança, as pessoas podem expressar diferenças que antes escondiam por medo de rejeição. A forma de lidar com elas também importa."]
+  },
+  {
+    "title": "Moreno e Rogers no filme",
+    "source": "Filme Escritores da Liberdade (2007), guia de análise da disciplina e leituras de Moreno e Rogers. As cenas são educativas.",
+    "items": [
+      ["Critério de escolha", "Por que o jogo da linha de Escritores da Liberdade não equivale a um teste sociométrico de escolhas?", "Revela vivências comuns, sem escolhas entre pares", "Usa movimento em vez de respostas escritas", "Reúne pessoas que já se conhecem", "Trabalha com mais de um tema", "Para identificar escolhas relacionais seria preciso perguntar quem cada colega escolheria sob um critério."],
+      ["Conserva cultural", "Qual conceito de Moreno descreve uma regra de lealdade que se torna uma resposta social cristalizada?", "Conserva cultural", "Tele", "Aquecimento", "Sociometria", "Uma resposta cultural estabelecida pode ser transmitida e repetida mesmo diante de novas condições."],
+      ["Espontaneidade", "Que conceito de Moreno indica a capacidade de dar uma resposta nova e adequada a uma situação conhecida?", "Espontaneidade", "Impulsividade", "Conserva cultural", "Conformidade", "A adequação à situação diferencia a espontaneidade de agir por impulso."],
+      ["Criatividade", "Qual conceito descreve a criação de uma obra original a partir dos diários da turma, em contraste com a prontidão para agir?", "Criatividade", "Espontaneidade", "Tele", "Inversão de papéis", "A espontaneidade mobiliza a ação. A criatividade envolve a produção de algo novo."],
+      ["Repertório de papéis", "Que conceito de Moreno explica o fato de Marcus assumir novos papéis além dos que já exercia no grupo de rua?", "Ampliação do repertório de papéis", "Fixação de uma identidade única", "Perda de toda referência grupal", "Substituição da tele pela imitação", "Diferentes relações permitem desenvolver e exercer papéis distintos."],
+      ["Aceitação e discordância", "Que atitude rogeriana permite reconhecer o valor dos estudantes enquanto se rejeita a caricatura racista?", "Consideração positiva incondicional", "Concordância incondicional", "Neutralidade diante da agressão", "Identificação com o autor do ato", "O valor da pessoa não depende de aprovar a conduta que causou dano."],
+      ["Compreensão empática", "Que atitude rogeriana está em jogo ao compreender o medo de outro estudante a partir da história dele?", "Compreensão empática", "Inversão formal de papéis", "Conserva cultural", "Escolha sociométrica", "A compreensão parte do referencial do outro e pode ocorrer sem dramatização."],
+      ["Interpretação de cenas", "Qual limite existe ao usar uma cena do filme como evidência sobre mudança grupal?", "A sequência narrativa não isola causas da mudança", "A sequência temporal garante causalidade", "A intensidade da cena mede a duração da mudança", "A identificação com a turma confirma a teoria", "O filme serve para analisar conceitos. Atribuir o efeito a uma atividade isolada exigiria outras evidências."]
+    ],
+    "reflection": ["Compare duas leituras do jogo da linha em Escritores da Liberdade.", "Com Moreno, pode-se examinar a aproximação entre subgrupos. Com Rogers, pode-se examinar a abertura à experiência do outro. A atividade não equivale a um teste sociométrico formal."]
+  }
+]

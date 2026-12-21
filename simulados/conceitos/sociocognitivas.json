@@ -1,0 +1,77 @@
+[
+  {
+    "title": "Esquemas e assimilação",
+    "source": "Slides de Piaget e Conceitos Centrais. OpenStax, Psychology 2e, seção 9.2.",
+    "items": [
+      ["Epistemologia genética", "O que significa genética em epistemologia genética de Piaget?", "Gênese do conhecimento", "Herança cromossômica", "Transmissão de aptidões", "Seleção de características", "Piaget investiga como formas de conhecimento se constituem e se transformam."],
+      ["Esquemas", "Que conceito piagetiano designa a organização de uma ação que pode se repetir em diferentes situações?", "Esquema", "Estágio", "Equilíbrio", "Representação coletiva", "Um esquema de preensão pode ser aplicado a muitos objetos."],
+      ["Assimilação", "Como Piaget chama a incorporação de um objeto a um esquema já disponível?", "Assimilação", "Imitação diferida", "Equilibração", "Acomodação", "O objeto é interpretado com os recursos atuais. A mudança desses recursos corresponde à acomodação."],
+      ["Classificação e assimilação", "Uma criança chama a zebra de cavalo ao vê-la pela primeira vez. Qual processo predomina?", "Assimilação", "Imitação diferida", "Acomodação", "Equilibração", "Ela usa uma categoria conhecida para interpretar o animal novo, mesmo que a classificação seja imprecisa."],
+      ["Construção ativa", "Por que o sujeito é considerado ativo no construtivismo de Piaget?", "Organiza o conhecimento ao agir sobre o meio", "Recebe do meio esquemas já concluídos", "Reproduz ideias fornecidas pela linguagem", "Revela estruturas prontas pelo amadurecimento", "A ação e a coordenação de ações participam da construção de novas estruturas."],
+      ["Adaptação", "Qual relação define a adaptação cognitiva em Piaget?", "Equilíbrio entre assimilação e acomodação", "Alternância entre memória e atenção", "Substituição da ação pela linguagem", "Repetição de respostas reforçadas", "O sujeito tanto interpreta o meio por seus esquemas quanto modifica esses esquemas."],
+      ["Representação", "O que distingue uma representação de uma ação sensório-motora imediata?", "Poder evocar um objeto ausente", "Depender do contato físico atual", "Exigir coordenação entre visão e tato", "Repetir um movimento já aprendido", "A representação permite tratar mentalmente algo que não está presente."],
+      ["Método clínico de Piaget", "Por que o método clínico de Piaget investiga a justificativa de uma resposta?", "Para identificar o raciocínio que a produziu", "Para calcular a velocidade de resposta", "Para comparar a pontuação com a média", "Para medir a frequência de cada palavra", "Dois acertos podem resultar de operações mentais distintas."]
+    ],
+    "reflection": ["Explique como uma assimilação pode levar a um erro.", "O esquema disponível é aplicado a um objeto novo. Chamar uma baleia de peixe mostra assimilação mesmo que a classificação esteja incorreta."]
+  },
+  {
+    "title": "Equilibração e ação",
+    "source": "Piaget, Conceitos Centrais. Aulas investigativas e a construção de conceitos de matemática: um estudo a partir da teoria de Piaget (Psicologia USP).",
+    "items": [
+      ["Acomodação", "Que processo modifica o esquema quando ele já não dá conta do objeto?", "Acomodação", "Desequilíbrio cognitivo", "Assimilação", "Equilibração", "A mudança recai sobre o esquema usado pelo sujeito."],
+      ["Desequilíbrio", "Como se chama o conflito entre uma previsão do esquema e o resultado observado?", "Desequilíbrio cognitivo", "Assimilação", "Acomodação", "Equilibração", "A discrepância pode provocar revisão. A reorganização é um passo distinto."],
+      ["Equilibração", "Qual processo regula a passagem para formas de organização mais estáveis e abrangentes?", "Equilibração", "Assimilação", "Desequilíbrio cognitivo", "Acomodação", "Piaget descreve uma regulação que pode produzir novas formas de compreender o problema."],
+      ["Permanência do objeto", "Que aquisição permite compreender que algo continua existindo quando sai do campo visual?", "Permanência do objeto", "Imitação diferida", "Coordenação de meios e fins", "Reação circular terciária", "A existência do objeto deixa de depender da percepção imediata."],
+      ["Meios e fins", "Que capacidade aparece ao puxar um pano para alcançar o brinquedo apoiado nele?", "Coordenação de meios e fins", "Reação circular terciária", "Imitação diferida", "Permanência do objeto", "Uma ação sobre o pano serve de meio para atingir outro objetivo."],
+      ["Reações circulares", "Como se chama variar intencionalmente uma ação para explorar novos efeitos no estágio sensório-motor?", "Reação circular terciária", "Permanência do objeto", "Imitação diferida", "Coordenação de meios e fins", "A variação distingue a experimentação ativa da repetição do mesmo efeito."],
+      ["Imitação diferida", "Como Piaget chama a reprodução de um gesto algum tempo depois, na ausência do modelo?", "Imitação diferida", "Permanência do objeto", "Coordenação de meios e fins", "Reação circular terciária", "O intervalo e a ausência do modelo indicam capacidade de representação."],
+      ["Limites da tarefa", "Por que uma falha ao buscar um objeto escondido não basta para concluir que falta a noção de permanência?", "A busca também exige memória e coordenação motora", "A busca mede apenas vocabulário receptivo", "A permanência exige raciocínio hipotético formal", "O objeto precisa continuar visível para ser lembrado", "Uma tarefa pode mobilizar mais capacidades do que aquela que se pretende investigar."]
+    ],
+    "reflection": ["Diferencie acomodação e equilibração.", "A acomodação modifica esquemas em função do objeto. A equilibração regula reorganizações que permitem superar desequilíbrios."]
+  },
+  {
+    "title": "Estágios e operações",
+    "source": "Slides de Piaget e Conceitos Centrais. OpenStax, Psychology 2e, seção 9.2.",
+    "items": [
+      ["Estágio sensório-motor", "Em qual estágio de Piaget a inteligência se organiza inicialmente por percepções e ações práticas?", "Sensório-motor", "Pré-operatório", "Operatório concreto", "Operatório formal", "O bebê conhece o meio coordenando ações antes do domínio da representação simbólica."],
+      ["Estágio pré-operatório", "Em qual estágio há função simbólica, mas ainda faltam operações reversíveis consolidadas?", "Pré-operatório", "Operatório concreto", "Sensório-motor", "Operatório formal", "A criança já usa símbolos em palavras e brincadeiras, embora possa se prender a um aspecto perceptivo."],
+      ["Operações concretas", "Em qual estágio se consolidam conservação e classificação lógica de objetos concretos?", "Operatório concreto", "Pré-operatório", "Sensório-motor", "Operatório formal", "As operações já podem ser revertidas mentalmente quando apoiadas em relações concretas."],
+      ["Operações formais", "Em qual estágio surge o raciocínio hipotético-dedutivo sistemático?", "Operatório formal", "Sensório-motor", "Pré-operatório", "Operatório concreto", "Ele permite deduzir consequências de hipóteses e controlar variáveis."],
+      ["Centração", "Que tendência leva a julgar a quantidade de líquido apenas pela altura no copo?", "Centração", "Inclusão de classes", "Compensação", "Reversibilidade", "O foco em uma dimensão deixa de lado a largura do recipiente."],
+      ["Reversibilidade", "Que operação permite imaginar o líquido voltando ao recipiente original?", "Reversibilidade", "Seriação", "Inclusão de classes", "Compensação", "O sujeito pode desfazer mentalmente a transformação, conservando a quantidade."],
+      ["Seriação", "Como se chama ordenar varetas da mais curta à mais longa?", "Seriação", "Reversibilidade", "Inclusão de classes", "Centração", "A seriação organiza elementos segundo relações de ordem em uma dimensão."],
+      ["Inclusão de classes", "Qual operação permite entender que há mais flores do que rosas num buquê de rosas e margaridas?", "Inclusão de classes", "Centração", "Compensação", "Reversibilidade", "A classe flores inclui a subclasse rosas e também as margaridas."]
+    ],
+    "reflection": ["Compare operações concretas e formais quanto ao tipo de problema resolvido.", "Operações concretas coordenam relações em situações concretas. As formais permitem raciocinar sistematicamente sobre hipóteses e possibilidades."]
+  },
+  {
+    "title": "Vygotsky e a mediação",
+    "source": "Vygotsky, A formação social da mente. Aulas de Mediação e Funções Psicológicas Superiores.",
+    "items": [
+      ["Origem social das funções", "De acordo com Vygotsky, em que plano aparecem primeiro as funções psicológicas superiores?", "Interpsicológico", "Intrapsicológico", "Reflexo inato", "Maturacional isolado", "A função aparece entre pessoas antes de ser reorganizada no plano individual."],
+      ["Funções superiores", "O que caracteriza uma função psicológica superior na perspectiva histórico-cultural?", "Mediação cultural e regulação voluntária", "Resposta reflexa a um estímulo intenso", "Maturação sem interação com o meio", "Reação orgânica automática", "Linguagem e outros signos permitem planejar e regular a própria atividade."],
+      ["Instrumentos", "Na distinção de Vygotsky, como se classifica um martelo usado para transformar um objeto físico?", "Instrumento técnico", "Reflexo incondicionado", "Signo", "Estímulo inato", "A ação está orientada para a transformação material do ambiente."],
+      ["Signos", "Como se classifica uma marca no papel usada para lembrar uma tarefa?", "Signo", "Instrumento técnico", "Reflexo incondicionado", "Estímulo inato", "A marca ganha uma função psicológica ao ajudar a organizar a memória."],
+      ["Memória mediada", "O que distingue memória mediada de recordação direta?", "Uso de recursos simbólicos como pistas", "Maior duração de qualquer lembrança", "Repetição automática de uma reação", "Ausência de intenção de recordar", "A mediação diz respeito aos recursos empregados na recordação, como uma lista."],
+      ["Fala privada", "Qual é a função da fala privada no desenvolvimento segundo Vygotsky?", "Orientar a própria atividade", "Substituir a interação social inicial", "Registrar palavras sem significado", "Expressar exclusivamente estados afetivos", "Ao falar para si, a criança usa um recurso social para planejar e controlar ações."],
+      ["Atenção voluntária", "Como se forma a atenção voluntária na perspectiva histórico-cultural?", "Pela internalização de orientações sociais", "Pelo aumento da intensidade dos estímulos", "Pela repetição de respostas reflexas", "Pela redução do uso da linguagem", "Indicações de outras pessoas podem se tornar meios de autorregulação."],
+      ["Escrita e cultura", "Por que a escrita é um sistema de mediação cultural?", "Usa signos compartilhados para organizar o pensamento", "Reproduz diretamente as propriedades físicas das coisas", "Dispensa o domínio de convenções sociais", "Depende da memória imediata de sons", "O significado de marcas gráficas depende de práticas aprendidas socialmente."]
+    ],
+    "reflection": ["Diferencie instrumento e signo pela função predominante em Vygotsky.", "O instrumento orienta a ação sobre o objeto externo. O signo organiza a atividade psicológica própria ou de outras pessoas."]
+  },
+  {
+    "title": "Desenvolvimento e aprendizagem",
+    "source": "Vygotsky, A formação social da mente. Aulas sobre Zona de Desenvolvimento Iminente e Paradigmas do Desenvolvimento Cognitivo.",
+    "items": [
+      ["Desenvolvimento atual", "Qual conceito se refere às capacidades demonstradas em tarefas realizadas sem ajuda?", "Nível de desenvolvimento atual", "Internalização", "Mediação por signos", "Zona de desenvolvimento iminente", "Ele indica capacidades já consolidadas no momento da avaliação."],
+      ["Zona de desenvolvimento iminente", "Qual conceito descreve a distância entre o desempenho independente e o alcançado com orientação ou colaboração competente?", "Zona de desenvolvimento iminente", "Nível de desenvolvimento atual", "Mediação por signos", "Internalização", "Também chamada de zona de desenvolvimento proximal, indica funções em formação."],
+      ["Internalização", "Qual processo transforma uma atividade inicialmente compartilhada em uma forma de organização interna?", "Internalização", "Nível de desenvolvimento atual", "Mediação por signos", "Zona de desenvolvimento iminente", "A atividade muda de estrutura e de função ao passar ao plano individual."],
+      ["Desenvolvimento potencial", "Na expressão “zona de desenvolvimento iminente”, por que o avanço não é garantido?", "A aprendizagem depende das condições de apoio", "A capacidade já está consolidada sem apoio", "A zona corresponde a uma idade fixa", "A assistência impede a ação autônoma", "A zona expressa possibilidades em formação e não um resultado garantido."],
+      ["Avaliação dinâmica", "Qual comparação é central na avaliação dinâmica inspirada em Vygotsky?", "Desempenho independente e com mediação", "Idade cronológica e altura corporal", "Tempos de duas tarefas sem apoio", "Notas individuais e média da turma", "A resposta à ajuda informa o que está em vias de desenvolvimento."],
+      ["Transferência", "Que resultado fornece evidência mais forte de transferência de uma estratégia aprendida com ajuda?", "Usá-la sozinho em um problema novo", "Copiar o exemplo ainda visível", "Repetir a explicação do colega", "Terminar a mesma tarefa com orientação", "O uso autônomo em outra tarefa mostra que a estratégia pode ir além do exemplo inicial."],
+      ["Piaget e Vygotsky", "Qual ênfase distingue Vygotsky na comparação com Piaget?", "A origem social das funções superiores", "A equilibração de esquemas de ação", "A sequência dos estágios operatórios", "A reversibilidade na conservação de quantidade", "Ambos reconhecem atividade do sujeito. Os mecanismos explicativos ocupam lugares diferentes em cada teoria."],
+      ["Ensino e aprendizagem", "Na perspectiva histórico-cultural, que tipo de ensino pode impulsionar o desenvolvimento?", "O que mobiliza funções em formação com apoio adequado", "O que repete apenas habilidades já consolidadas", "O que aguarda o fim de toda mudança cognitiva", "O que apresenta tarefas inacessíveis mesmo com apoio", "A orientação pode mobilizar uma capacidade ainda indisponível de modo independente."]
+    ],
+    "reflection": ["O que duas crianças com igual desempenho independente podem mostrar de diferente com ajuda?", "Podem responder de formas distintas à orientação. Isso revela diferenças nas capacidades em desenvolvimento que o desempenho independente não mostrou."]
+  }
+]

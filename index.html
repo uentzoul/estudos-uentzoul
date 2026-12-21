@@ -2251,7 +2251,7 @@ html[data-theme="dark"] .tz-pending-icon{background:#40375e;color:#d6c4ff}
 <script src="estudos-dirigidos-finais-2026.js?v=20261124-grupos-filme-v2"></script>
 <link rel="stylesheet" href="simulados-finais-2026.css?v=20261114-grupos-info-v2">
 <link rel="stylesheet" href="simulados.css?v=pratica-01">
-<script src="simulados.js?v=pratica-01"></script>
+<script src="simulados.js?v=conceitos-01"></script>
 <link rel="stylesheet" href="chat-whatsapp.css?v=20261202-communication-fix1">
 <style id="tz-overlap-fix">
 /* Mantém o botão de nova conversa fora da faixa da barra superior e do histórico. */
@@ -4639,7 +4639,7 @@ function organizedSubjectMaterials(materials,libraryView=false,subjectId=''){
 // A edição publicada tem IDs próprios. Tentativas anteriores seguem no arquivo da disciplina.
 function readyExamsFor(subject){
  const base=DB.exams.filter(e=>e.subject===subject);
- const currentSet=base.filter(e=>e.practice);
+ const currentSet=base.filter(e=>e.practice&&!e.archived);
  if(currentSet.length)return currentSet;
  const currentRevision=subject==='familia'?window.PSICO_FINAL_EXAMS?.familyVersion:
   subject==='meta'?window.PSICO_FINAL_EXAMS?.metaVersion:
@@ -4904,14 +4904,14 @@ function continueCourse(){
 }
 
 function renderExams(){return `${head('Simulados','Provas para praticar','Simulados das disciplinas com questões comentadas e conteúdos correspondentes à revisão atual de cada matéria.')}
-<p class="small muted" style="margin-top:19px">Responda aos simulados e consulte a correção depois da entrega.</p>${Object.keys(DB.subjects).sort((a,b)=>DB.subjects[a].date.localeCompare(DB.subjects[b].date)).map(k=>`<section class="section"><div class="sectiontop"><h2 style="border-left:4px solid ${color(k)};padding-left:10px">${esc(getSubject(k).name)}</h2><button class="plainlink" data-action="subject:${k}">Ver matéria</button></div><div class="examgrid exam-grid-5">${DB.exams.filter(e=>e.subject===k).map(examCard).join('')}</div></section>`).join('')}`}
+<p class="small muted" style="margin-top:19px">Responda aos simulados e consulte a correção depois da entrega.</p>${Object.keys(DB.subjects).sort((a,b)=>DB.subjects[a].date.localeCompare(DB.subjects[b].date)).map(k=>`<section class="section"><div class="sectiontop"><h2 style="border-left:4px solid ${color(k)};padding-left:10px">${esc(getSubject(k).name)}</h2><button class="plainlink" data-action="subject:${k}">Ver matéria</button></div><div class="examgrid exam-grid-5">${readyExamsFor(k).map(examCard).join('')}</div></section>`).join('')}`}
 function getAnswers(id){return store.answers[id]||{};}
 function renderTest(id){
  const exam=DB.exams.find(e=>e.id===id);
  if(!exam)return renderHome();
  if(exam.practice){
-  if(!exam.loaded&&!practice.failures.has(exam.subject)){
-   practice.load(DB,exam.subject).then(()=>{
+  if(!exam.loaded&&!practice.failures.has(practice.loadKey(exam.subject,exam.archived))){
+   practice.load(DB,exam.subject,exam.archived).then(()=>{
     if(current.page==='test'&&current.exam===id)render();
    });
   }
@@ -6926,7 +6926,7 @@ document.addEventListener('click',event=>{
  const exam=DB.exams.find(e=>e.id===current.exam);
  if(!exam?.practice)return;
  if(control.hasAttribute('data-sm-retry')){
-  practice.failures.delete(exam.subject);render();return;
+  practice.failures.delete(practice.loadKey(exam.subject,exam.archived));render();return;
  }
  if(control.hasAttribute('data-sm-filter')){
   const filter=control.getAttribute('aria-pressed')!=='true';

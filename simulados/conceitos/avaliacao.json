@@ -1,0 +1,77 @@
+[
+  {
+    "title": "Avaliação e devolutiva",
+    "source": "Roteiros P2 e P3 de Avaliação Psicológica. Slides de Maísa Rigoni sobre devolução. Resolução CFP 31/2022.",
+    "items": [
+      ["Avaliação e testagem", "O que distingue avaliação psicológica de testagem?", "Integração de dados para responder a uma demanda", "Cálculo de escores a partir de respostas", "Comparação com tabelas normativas", "Aplicação de instrumentos padronizados", "A testagem pode integrar a avaliação. O processo avaliativo vai da compreensão da demanda à interpretação dos dados."],
+      ["Anamnese", "Qual é a função da anamnese?", "Levantar a história ligada à demanda", "Comunicar os resultados da avaliação", "Padronizar os escores obtidos", "Comparar índices de precisão", "A anamnese reúne informações sobre desenvolvimento, contexto e trajetória."],
+      ["Entrevista devolutiva", "Qual é a finalidade central da entrevista devolutiva?", "Comunicar e discutir os resultados da avaliação", "Recolher a história inicial da demanda", "Aplicar novamente os testes usados", "Registrar a concordância com o diagnóstico", "A devolutiva permite esclarecer conclusões, limites e orientações em linguagem compreensível."],
+      ["Precisão", "Que propriedade se refere à consistência das medidas de um teste?", "Precisão", "Padronização", "Validade", "Normatização", "Uma medida consistente pode avaliar outra coisa que não o atributo pretendido. Consistência não garante validade."],
+      ["Validade", "Qual conceito se refere ao suporte das evidências para interpretar escores em um uso específico?", "Validade", "Precisão", "Padronização", "Normatização", "Uma interpretação sustentada para um grupo ou finalidade precisa de justificativa para outro uso."],
+      ["Normatização", "Que processo estabelece referências para comparar um escore com o de um grupo?", "Normatização", "Validade", "Padronização", "Precisão", "As normas situam o desempenho em relação à amostra de referência."],
+      ["Padronização", "Qual processo uniformiza instruções, aplicação e correção de um teste?", "Padronização", "Normatização", "Precisão", "Validade", "Controlar as condições de aplicação favorece a comparação. Construir tabelas de referência é normatizar."],
+      ["Percentis", "O que indica o percentil 80 em uma tabela normativa contínua?", "Cerca de 80% obteve esse valor ou menos", "A pessoa acertou 80% das questões", "O instrumento tem 80% de precisão", "A probabilidade de diagnóstico é de 80%", "O percentil indica posição relativa no grupo de referência, independentemente da proporção de acertos."]
+    ],
+    "reflection": ["Diferencie testagem e avaliação psicológica.", "A testagem usa testes para obter medidas. A avaliação integra informações de diferentes fontes para responder a uma demanda."]
+  },
+  {
+    "title": "Seleção e documentos psicológicos",
+    "source": "Roteiro P3, itens 4 a 7 e 21. Entrevista por competências e modelo CAR. Resoluções CFP 06/2019 e 31/2022.",
+    "items": [
+      ["Análise do cargo", "O que orienta a escolha das competências avaliadas em uma seleção profissional?", "As exigências das atividades do cargo", "A média das notas dos candidatos", "Os testes disponíveis no serviço", "A experiência do primeiro candidato", "A análise do cargo liga critérios a tarefas pertinentes antes da comparação dos candidatos."],
+      ["Modelo CAR", "Que sequência corresponde ao modelo CAR da entrevista por competências?", "Contexto, ação e resultado", "Conhecimento, atitude e rendimento", "Critério, análise e referência", "Comportamento, aptidão e resposta", "O contexto situa o episódio, a ação identifica a contribuição da pessoa e o resultado mostra o efeito obtido."],
+      ["Entrevista por competências", "Qual dado distingue a entrevista comportamental por competências de uma pergunta hipotética?", "Relato de um episódio real anterior", "Opinião sobre um cenário futuro", "Descrição de um candidato ideal", "Declaração de intenção profissional", "A entrevista comportamental procura evidências de ações anteriores ligadas à competência investigada."],
+      ["Indicadores comportamentais", "O que caracteriza um indicador comportamental de liderança?", "Distribuir tarefas e verificar acordos", "Ter personalidade de líder", "Possuir perfil influente", "Demonstrar vocação para comandar", "Uma ação observável pode ser registrada por avaliadores. Os outros termos já são interpretações gerais."],
+      ["Laudo psicológico", "Qual documento decorre de avaliação psicológica e apresenta a análise que fundamenta suas conclusões?", "Laudo psicológico", "Declaração", "Relatório psicológico", "Atestado psicológico", "O laudo articula demanda, procedimento, análise, conclusão e referências, além da identificação."],
+      ["Declaração", "Qual documento registra comparecimento e horários sem descrever sintomas?", "Declaração", "Relatório psicológico", "Laudo psicológico", "Atestado psicológico", "A declaração registra fatos objetivos da prestação do serviço."],
+      ["Atestado psicológico", "Qual documento certifica uma condição psicológica com base em diagnóstico psicológico para uma finalidade específica?", "Atestado psicológico", "Relatório psicológico", "Laudo psicológico", "Declaração", "O atestado certifica uma condição fundamentada. A declaração se limita a informações objetivas de atendimento."],
+      ["Relatório psicológico", "Qual documento comunica a atuação profissional desenvolvida sem ter como finalidade produzir diagnóstico psicológico?", "Relatório psicológico", "Atestado psicológico", "Declaração", "Laudo psicológico", "O relatório descreve o trabalho e pode trazer recomendações ou encaminhamentos."]
+    ],
+    "reflection": ["Compare laudo e relatório quanto à finalidade.", "O laudo apresenta resultados de uma avaliação psicológica. O relatório comunica um trabalho desenvolvido e pode incluir orientações sem ter por finalidade produzir diagnóstico."]
+  },
+  {
+    "title": "Avaliação no hospital",
+    "source": "Roteiro P3, itens 8 a 13. Fluxo do PROTIG apresentado em aula. NICE, diretriz CG103 sobre delirium.",
+    "items": [
+      ["Modelo biopsicossocial", "O que o modelo biopsicossocial integra?", "Aspectos físicos, psicológicos e sociais", "Sinais físicos, exames e resposta medicamentosa", "Memória, atenção e linguagem", "Renda, escolaridade e acesso a serviços", "Cada uma das outras combinações privilegia um domínio. O modelo investiga a interação entre os três."],
+      ["Exame do Estado Mental", "Qual é o foco do Exame do Estado Mental?", "Descrição do funcionamento psíquico atual", "Reconstrução da história familiar", "Medida de traços estáveis de personalidade", "Levantamento das internações anteriores", "O exame registra funções observadas naquele momento. A anamnese reconstrói a trajetória."],
+      ["Orientação", "Reconhecer a data e o local da avaliação informa principalmente sobre qual função?", "Orientação", "Atenção", "Sensopercepção", "Memória", "São referências temporal e espacial. A atenção ajuda na tarefa, mas o dado investigado é a localização da pessoa."],
+      ["Atenção", "Qual função permite selecionar e sustentar o foco durante uma tarefa?", "Atenção", "Orientação", "Sensopercepção", "Memória", "Manter o foco favorece o registro de informação. Dificuldades nessa etapa podem prejudicar a recordação."],
+      ["Delirium", "Que característica favorece a identificação de delirium em relação a um declínio cognitivo progressivo?", "Alteração aguda e flutuante da atenção", "Perda gradual de memória ao longo dos anos", "Dificuldade estável em um único domínio", "Redução lenta da autonomia cotidiana", "A mudança em horas ou dias e a flutuação em relação ao funcionamento habitual são pistas importantes."],
+      ["Delirium hipoativo", "Qual conjunto é típico do delirium hipoativo?", "Retraimento, lentificação e menor atividade", "Agitação, inquietação e aumento da atividade", "Euforia estável e planos de longo prazo", "Medo persistente restrito a um objeto", "A baixa atividade pode passar despercebida. O início e a flutuação também precisam ser considerados."],
+      ["Fluxo do PROTIG", "Quais áreas fazem as entrevistas iniciais do PROTIG no fluxo apresentado em aula?", "Psiquiatria, Serviço Social e Psicologia", "Psicologia, Nutrição e Fisioterapia", "Enfermagem, Farmácia e Nutrição", "Serviço Social, Neurologia e Pediatria", "O fluxo estudado combina entrevistas multiprofissionais e exames. É uma descrição do programa abordado em aula."],
+      ["Condições de avaliação", "Por que dor e sedação são relevantes na interpretação de um teste hospitalar?", "Podem alterar temporariamente o desempenho", "Definem o nível cognitivo anterior", "Aumentam a estabilidade dos escores", "Substituem os dados da evolução clínica", "Condições transitórias influenciam o desempenho e limitam inferências sobre capacidades duradouras."]
+    ],
+    "reflection": ["Por que o estado mental observado no hospital pode variar ao longo do dia?", "Dor, medicação, sono e condições clínicas afetam a atenção e a consciência. O exame descreve o funcionamento naquele momento."]
+  },
+  {
+    "title": "Perícia e parecer psicológico",
+    "source": "Roteiro P3, itens 14 a 17. Código de Processo Civil, arts. 465, 466 e 473. Resoluções CFP 08/2010 e 06/2019.",
+    "items": [
+      ["Perito", "Quem é nomeado pelo juiz para esclarecer uma questão que exige conhecimento especializado?", "Perito do juízo", "Advogado da parte", "Assistente técnico", "Magistrado", "O perito produz a prova técnica e deve atuar com imparcialidade."],
+      ["Assistente técnico", "Quem é indicado pela parte para acompanhar a perícia e analisar o laudo tecnicamente?", "Assistente técnico", "Advogado da parte", "Magistrado", "Perito do juízo", "O assistente é de confiança da parte e mantém responsabilidade técnica pelas próprias conclusões."],
+      ["Decisão judicial", "Quem aprecia a prova pericial e fundamenta a decisão judicial?", "Magistrado", "Perito do juízo", "Assistente técnico", "Advogado da parte", "O laudo oferece subsídios. A conclusão técnica não transfere o poder de decisão ao perito."],
+      ["Quesitos", "Como se chamam as perguntas formais submetidas ao perito?", "Quesitos", "Pareceres", "Diligências", "Depoimentos", "Os quesitos delimitam pontos que exigem esclarecimento especializado."],
+      ["Parecer psicológico", "Qual documento responde tecnicamente a uma questão-problema ou analisa um documento psicológico questionado?", "Parecer psicológico", "Atestado psicológico", "Declaração", "Registro de sessão", "O parecer é um posicionamento técnico fundamentado sobre uma consulta específica."],
+      ["Limites da perícia", "O que delimita o alcance das conclusões de uma perícia?", "Objeto da perícia e evidências disponíveis", "Interesse de quem apresentou os quesitos", "Gravidade atribuída ao conflito pelas partes", "Número de páginas dos autos", "O perito deve explicitar os limites dos métodos e evitar extrapolações."],
+      ["Conflito de papéis", "Qual problema ético pode decorrer de acumular os papéis de psicoterapeuta e perito da mesma pessoa?", "Conflito de papéis e comprometimento da imparcialidade", "Ausência de vínculo com a pessoa avaliada", "Falta de continuidade do atendimento em equipe", "Incompatibilidade entre métodos quantitativos e qualitativos", "As finalidades e os compromissos de sigilo e de produção de prova são diferentes."],
+      ["Análise técnica do laudo", "O que caracteriza uma crítica técnica fundamentada a um laudo?", "Examinar a relação entre método, dados e conclusão", "Comparar a conclusão com o interesse da parte", "Contar quantas entrevistas aparecem no documento", "Comparar os títulos profissionais dos envolvidos", "Uma crítica precisa mostrar como um limite do procedimento afeta determinada inferência."]
+    ],
+    "reflection": ["Qual é a diferença entre perito e assistente técnico na perícia judicial?", "O perito é nomeado pelo juízo para esclarecer matéria técnica. O assistente é indicado por uma parte para acompanhar e analisar a perícia."]
+  },
+  {
+    "title": "Ética e evidências",
+    "source": "Roteiro P3, itens 18 a 21. Relatório Belmont. Código de Ética Profissional do Psicólogo. Resolução CFP 31/2022 e SATEPSI.",
+    "items": [
+      ["Respeito pelas pessoas", "Qual princípio do Relatório Belmont fundamenta a autonomia e a proteção de pessoas com autonomia reduzida?", "Respeito pelas pessoas", "Justiça", "Fidelidade", "Beneficência", "Esse princípio sustenta o consentimento voluntário e a proteção de pessoas em situação de vulnerabilidade."],
+      ["Beneficência", "Que princípio de Belmont orienta a redução de danos e a ampliação de benefícios possíveis?", "Beneficência", "Justiça", "Fidelidade", "Respeito pelas pessoas", "A avaliação da relação entre riscos e benefícios decorre desse princípio."],
+      ["Justiça", "Qual princípio de Belmont orienta a distribuição dos riscos e benefícios entre grupos?", "Justiça", "Respeito pelas pessoas", "Beneficência", "Fidelidade", "A justiça também exige examinar quem é recrutado e quais grupos terão acesso aos benefícios."],
+      ["Assentimento", "Que termo designa a concordância de uma criança com a pesquisa, conforme sua compreensão?", "Assentimento", "Consentimento do responsável", "Autorização institucional", "Aprovação ética", "O assentimento expressa a vontade da criança e se distingue da autorização do responsável."],
+      ["Consentimento", "Por que o consentimento em pesquisa é considerado contínuo?", "A participação pode ser revista durante o estudo", "A autorização inicial se estende a novas pesquisas", "A assinatura vale até a publicação do artigo", "A equipe assume a decisão após o recrutamento", "A pessoa pode retirar sua concordância e deve receber informações relevantes ao longo do processo."],
+      ["Fontes fundamentais", "Qual é uma fonte fundamental na avaliação psicológica segundo a Resolução CFP 31/2022?", "Entrevista psicológica", "Relatório pedagógico", "Parecer de outra profissão", "Exame laboratorial", "Entrevistas e anamnese são fontes fundamentais. Documentos de outras áreas podem complementar a análise."],
+      ["SATEPSI", "Qual é a função do SATEPSI?", "Avaliar a qualidade científica e técnica dos testes", "Definir o diagnóstico a partir dos escores", "Autorizar cada avaliação psicológica realizada", "Produzir normas únicas para todos os instrumentos", "O sistema informa a situação dos testes. Cabe ao profissional verificar a adequação a cada demanda."],
+      ["Amostra normativa", "O que indica uma amostra normativa adequada à população avaliada?", "Uma referência pertinente para interpretar escores", "A eliminação do erro de medida individual", "A confirmação de validade para toda finalidade", "A dispensa de outras fontes de informação", "Normas oferecem uma base de comparação. A precisão e a validade exigem evidências próprias."]
+    ],
+    "reflection": ["Por que um parecer favorável no SATEPSI não basta para selecionar um teste?", "É preciso verificar se a finalidade, a população e as condições de aplicação correspondem às evidências e normas do instrumento."]
+  }
+]

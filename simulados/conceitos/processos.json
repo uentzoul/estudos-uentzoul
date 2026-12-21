@@ -1,0 +1,77 @@
+[
+  {
+    "title": "Sensação e percepção",
+    "source": "Aulas de Sensação e Percepção e Sensopercepção e suas alterações. OpenStax, Psychology 2e, cap. 5.",
+    "items": [
+      ["Transdução", "Que processo converte energia física do estímulo em sinais neurais?", "Transdução", "Adaptação sensorial", "Constância perceptiva", "Organização perceptiva", "O receptor converte a energia em atividade neural antes do reconhecimento do objeto."],
+      ["Constância de tamanho", "O que permite perceber o tamanho de um objeto como estável apesar da mudança da imagem na retina?", "Constância perceptiva", "Organização perceptiva", "Transdução", "Adaptação sensorial", "A distância varia e altera a projeção na retina. Ainda assim, o tamanho percebido pode se manter."],
+      ["Limiar absoluto", "Como se chama a intensidade mínima de estímulo detectada em 50% das tentativas?", "Limiar absoluto", "Critério de resposta", "Limiar diferencial", "Adaptação sensorial", "O limiar absoluto trata da detecção. O diferencial trata da distinção entre estímulos."],
+      ["Limiar diferencial", "Como se chama a menor diferença entre dois estímulos detectada em metade das tentativas?", "Limiar diferencial", "Adaptação sensorial", "Critério de resposta", "Limiar absoluto", "Também chamado de diferença apenas perceptível, compara intensidades."],
+      ["Critério de resposta", "Na teoria da detecção de sinais, o que muda quando aumenta a disposição de dizer que o sinal estava presente, com a mesma sensibilidade?", "Critério de resposta", "Adaptação sensorial", "Limiar absoluto", "Limiar diferencial", "Um critério mais liberal pode aumentar tanto os acertos de detecção quanto os alarmes falsos."],
+      ["Ilusão e alucinação", "O que distingue uma ilusão perceptiva de uma alucinação?", "A ilusão distorce um estímulo presente", "A ilusão exige ausência de estímulo externo", "A ilusão se restringe à visão", "A ilusão é uma lembrança voluntária", "Na ilusão há um estímulo correspondente. Na alucinação falta esse estímulo externo."],
+      ["Proximidade", "Qual princípio da Gestalt explica agrupar pontos pela pequena distância entre eles?", "Proximidade", "Semelhança", "Fechamento", "Boa continuidade", "O agrupamento espacial pode ocorrer mesmo que todos os pontos tenham a mesma cor e forma."],
+      ["Fechamento", "Qual princípio explica perceber uma figura completa mesmo com lacunas no contorno?", "Fechamento", "Boa continuidade", "Proximidade", "Semelhança", "A organização perceptiva completa limites ausentes e favorece uma forma íntegra."]
+    ],
+    "reflection": ["Diferencie sensação e percepção usando a visão.", "Detectar luz pelos receptores faz parte da sensação. Organizar o padrão de luz como um rosto envolve percepção."]
+  },
+  {
+    "title": "Atenção e representação mental",
+    "source": "Aulas de Atenção e Representação Mental. Simons e Chabris, Gorillas in our midst (1999). OpenStax, Psychology 2e, cap. 5.",
+    "items": [
+      ["Atenção seletiva", "Qual tipo de atenção prioriza um estímulo entre vários concorrentes?", "Seletiva", "Dividida", "Alternada", "Sustentada", "A seleção mantém o foco na informação relevante e reduz a interferência de distratores."],
+      ["Atenção sustentada", "Qual tipo de atenção permite manter a vigilância por um intervalo prolongado?", "Sustentada", "Seletiva", "Alternada", "Dividida", "Aqui o critério é a duração do foco, mesmo com poucos eventos relevantes."],
+      ["Atenção alternada", "Que tipo de atenção envolve trocar sucessivamente o foco entre tarefas?", "Alternada", "Seletiva", "Sustentada", "Dividida", "Na alternância há mudança de foco. Na divisão há demandas simultâneas."],
+      ["Atenção dividida", "Duas tarefas simultâneas disputam recursos. Que tipo de atenção está sendo exigido?", "Dividida", "Seletiva", "Alternada", "Sustentada", "Uma queda de desempenho em relação às tarefas isoladas indica custo da dupla tarefa."],
+      ["Cegueira por desatenção", "Que fenômeno o experimento do gorila inesperado de Simons e Chabris ilustra?", "Cegueira por desatenção", "Cegueira à mudança", "Interferência de Stroop", "Habituação", "Concentrar-se na contagem de passes pode impedir que um evento visível e inesperado seja notado."],
+      ["Cegueira à mudança", "Como se chama a dificuldade de notar uma alteração entre duas versões de uma cena?", "Cegueira à mudança", "Cegueira por desatenção", "Habituação", "Interferência de Stroop", "A tarefa exige comparar estados da cena, enquanto a desatenção pode envolver um evento novo."],
+      ["Efeito Stroop", "Em qual condição a nomeação da tinta costuma ser mais lenta na tarefa de Stroop?", "Palavra e cor incompatíveis", "Palavra e cor coincidentes", "Mancha de cor sem texto", "Sequência neutra de símbolos", "A leitura automática ativa uma resposta concorrente quando a palavra indica outra cor."],
+      ["Rotação mental", "O que tende a aumentar o tempo de resposta numa tarefa clássica de rotação mental?", "Maior diferença angular até o alinhamento", "Maior contraste da figura com o fundo", "Menor diferença angular entre figuras", "Repetição do mesmo par já treinado", "A relação entre ângulo e tempo é evidência de transformação gradual da representação espacial."]
+    ],
+    "reflection": ["Explique a interferência no teste de Stroop.", "A leitura automática da palavra compete com a nomeação da cor da tinta. Quando divergem, a resposta costuma demorar mais."]
+  },
+  {
+    "title": "Sistemas de memória",
+    "source": "Aula de Memória e texto O legado do paciente H. M. para a neurociência, de Larry Squire (2009). OpenStax, Psychology 2e, cap. 8.",
+    "items": [
+      ["Memória semântica", "Em qual sistema se armazenam conhecimentos gerais, como o significado de uma palavra?", "Memória semântica", "Memória de trabalho", "Memória episódica", "Memória procedural", "Saber o significado independe de lembrar a ocasião em que foi aprendido."],
+      ["Memória episódica", "Qual memória permite recordar um acontecimento pessoal situado no tempo e no espaço?", "Memória episódica", "Memória de trabalho", "Memória semântica", "Memória procedural", "O contexto de quando e onde o fato ocorreu integra a lembrança."],
+      ["Memória procedural", "Qual sistema sustenta habilidades motoras adquiridas com a prática?", "Memória procedural", "Memória semântica", "Memória episódica", "Memória de trabalho", "O desempenho pode melhorar sem lembrança consciente das sessões de treino, como no caso H. M."],
+      ["Amnésia anterógrada", "Qual alteração descreve a dificuldade de formar novas memórias declarativas após uma lesão, como em H. M.?", "Amnésia anterógrada", "Interferência proativa", "Amnésia retrógrada", "Interferência retroativa", "Anterógrada aponta para a aprendizagem após o evento. Retrógrada atinge lembranças anteriores."],
+      ["Interferência proativa", "Como se chama a interferência de um aprendizado antigo sobre um novo?", "Interferência proativa", "Amnésia anterógrada", "Amnésia retrógrada", "Interferência retroativa", "A informação anterior atrapalha a posterior, como uma senha antiga que invade a recordação da nova."],
+      ["Interferência retroativa", "Uma lista recém-aprendida atrapalha a recordação da primeira lista. Que efeito ocorreu?", "Interferência retroativa", "Amnésia anterógrada", "Interferência proativa", "Amnésia retrógrada", "O aprendizado mais recente prejudica a recuperação do material anterior."],
+      ["Codificação", "Qual processo transforma informação recebida em uma representação que pode ser armazenada?", "Codificação", "Recuperação", "Extinção", "Armazenamento", "A codificação é a entrada da informação. A recuperação dá acesso ao que já foi registrado."],
+      ["Reconhecimento", "Que tarefa exige identificar um conteúdo já estudado entre opções apresentadas?", "Reconhecimento", "Evocação livre", "Evocação serial sem pistas", "Reaprendizagem", "No reconhecimento, o item está presente. A evocação livre exige produzi-lo sem a lista de alternativas."]
+    ],
+    "reflection": ["O que o caso H. M. revelou sobre os sistemas de memória?", "H. M. conseguia aprender certas habilidades mesmo com grande dificuldade para formar novas lembranças declarativas. Isso sustenta a distinção entre os sistemas."]
+  },
+  {
+    "title": "Funções executivas",
+    "source": "Aulas de Funções Executivas e Representação Mental. Texto sobre o legado de Phineas Gage. Macmillan e Lena, Rehabilitating Phineas Gage (2010).",
+    "items": [
+      ["Inibição", "Qual função permite interromper uma resposta dominante inadequada à tarefa?", "Controle inibitório", "Flexibilidade cognitiva", "Planejamento", "Monitoramento", "O controle inibitório reduz a interferência de respostas automáticas, como a leitura na tarefa de Stroop."],
+      ["Flexibilidade cognitiva", "Que função permite mudar o critério de classificação de cor para forma?", "Flexibilidade cognitiva", "Planejamento", "Memória de trabalho", "Controle inibitório", "A função central é mudar a regra usada para organizar a resposta."],
+      ["Memória de trabalho", "Que função mantém e manipula informações por alguns segundos, como ao inverter uma sequência de números?", "Memória de trabalho", "Flexibilidade cognitiva", "Monitoramento", "Planejamento", "Repetir na ordem inversa exige transformar a sequência, além de mantê-la disponível."],
+      ["Planejamento", "Qual função organiza antecipadamente etapas para atingir uma meta?", "Planejamento", "Flexibilidade cognitiva", "Monitoramento", "Memória de trabalho", "Planejar envolve prever passos, recursos e obstáculos antes de executar a ação."],
+      ["Monitoramento", "Qual função compara o desempenho em curso com a meta e detecta erros?", "Monitoramento", "Controle inibitório", "Planejamento", "Flexibilidade cognitiva", "A diferença entre o resultado esperado e o obtido indica quando rever a estratégia."],
+      ["Perseveração", "Como se chama a repetição da regra anterior mesmo depois de ela deixar de valer?", "Perseveração", "Rotação mental", "Generalização semântica", "Evocação livre", "A persistência inadequada sugere dificuldade de abandonar uma estratégia que antes funcionava."],
+      ["Phineas Gage", "Que região cerebral ficou especialmente associada à regulação social e ao planejamento no estudo de Phineas Gage?", "Córtex pré-frontal", "Córtex visual primário", "Córtex auditivo primário", "Córtex somatossensorial primário", "A lesão frontal contribuiu para o estudo dessas funções. Um caso isolado não localiza toda a personalidade."],
+      ["Custo de alternância", "O que permite estimar o custo de alternância de tarefas?", "Comparar tentativas de troca e de repetição de regra", "Comparar resultados de duas tarefas sem troca", "Contar o total de estímulos exibidos", "Medir o tempo médio sem separar condições", "A diferença de tempo ou erros entre as condições estima o custo adicional de trocar de regra."]
+    ],
+    "reflection": ["Como inibição e flexibilidade cooperam numa mudança de regra?", "A inibição ajuda a suspender a resposta antiga. A flexibilidade permite passar a usar o novo critério."]
+  },
+  {
+    "title": "Julgamento e solução de problemas",
+    "source": "Resolução de problemas, julgamento e tomada de decisão, partes 1 e 2. OpenStax, Psychology 2e, cap. 7.",
+    "items": [
+      ["Disponibilidade", "Que heurística estima a frequência de um evento pela facilidade de lembrar exemplos?", "Disponibilidade", "Ancoragem", "Viés de confirmação", "Efeito do custo afundado", "A facilidade de lembrar pode refletir destaque ou recência, mesmo sem aumento da frequência real."],
+      ["Representatividade", "Qual heurística julga a probabilidade pela semelhança com um protótipo?", "Representatividade", "Efeito do custo afundado", "Viés de confirmação", "Ancoragem", "A semelhança pode levar a ignorar a frequência de base da categoria."],
+      ["Ancoragem", "Como se chama a influência de um valor inicial sobre uma estimativa posterior?", "Ancoragem", "Efeito do custo afundado", "Representatividade", "Efeito de enquadramento", "O ajuste a partir do número inicial pode ser insuficiente mesmo quando ele é pouco informativo."],
+      ["Viés de confirmação", "Que viés leva a procurar preferencialmente evidências favoráveis à hipótese inicial?", "Viés de confirmação", "Ancoragem", "Disponibilidade", "Efeito de enquadramento", "Dar menos peso aos dados que contrariam a hipótese dificulta revisá-la."],
+      ["Enquadramento", "Qual efeito ocorre quando descrever o mesmo resultado como ganho ou perda muda a decisão?", "Efeito de enquadramento", "Efeito do custo afundado", "Viés de confirmação", "Representatividade", "O conteúdo objetivo permanece equivalente. Muda a maneira de apresentá-lo."],
+      ["Custo afundado", "Como se chama insistir num plano por causa de gastos passados irrecuperáveis?", "Efeito do custo afundado", "Ancoragem", "Representatividade", "Disponibilidade", "O investimento passado já não pode ser recuperado e pode desviar a atenção dos custos futuros."],
+      ["Fixidez funcional", "O que é fixidez funcional?", "Dificuldade de usar um objeto fora da função habitual", "Tendência a estimar por semelhança", "Facilidade para recuperar uma solução recente", "Preferência por ganhos imediatos", "O uso conhecido do objeto restringe a busca de usos alternativos."],
+      ["Algoritmos e heurísticas", "O que distingue um algoritmo correto de uma heurística em problemas bem definidos?", "Oferece um caminho com solução garantida", "Prioriza rapidez sem assegurar acerto", "Baseia a decisão na primeira impressão", "Depende da familiaridade do problema", "A heurística economiza esforço, mas pode falhar. O algoritmo correto oferece um procedimento sistemático."]
+    ],
+    "reflection": ["Diferencie disponibilidade e representatividade.", "A disponibilidade usa a facilidade de lembrar exemplos. A representatividade avalia a semelhança com um modelo ou categoria."]
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "title": "As duas tópicas de Freud",
+    "source": "Estudo dirigido P2 de Metapsicologia, questões 1 a 6. Freud, O eu e o id (1923).",
+    "items": [
+      ["Primeira tópica", "Quais sistemas formam a primeira tópica de Freud?", "Inconsciente, pré-consciente e consciente", "Id, ego e superego", "Inconsciente, ego e consciente", "Id, pré-consciente e superego", "A primeira organiza sistemas segundo o acesso à consciência. A segunda distingue instâncias com funções próprias."],
+      ["Pré-consciente", "O que caracteriza um conteúdo pré-consciente?", "Pode chegar à consciência sem vencer forte resistência", "Foi afastado pelo recalque e exige elaboração", "Está no foco atual da atenção", "Pertence exclusivamente ao id", "O pré-consciente está disponível, embora fora do foco atual. Um conteúdo recalcado encontra resistência."],
+      ["Formação do ego", "Qual instância se diferencia do id pelo contato com a realidade externa?", "Ego", "Superego", "Id", "Pré-consciente", "A percepção do mundo externo participa da formação do ego e da mediação das exigências pulsionais."],
+      ["Processo primário", "Em que instância desejos opostos podem coexistir sem anular um ao outro, segundo Freud?", "Id", "Ego", "Superego", "Pré-consciente", "No id predomina o processo primário, que não segue a lógica da não contradição."],
+      ["Id e inconsciente", "Por que o id e o inconsciente têm extensões diferentes?", "Partes do ego e do superego são inconscientes", "Todo o ego pertence ao pré-consciente", "O id contém a consciência moral", "O superego pertence ao sistema consciente", "O id é inconsciente, mas uma defesa do ego ou uma exigência do superego também pode ser inconsciente."],
+      ["Defesas inconscientes", "Que descoberta ajuda a explicar a passagem à segunda tópica?", "A resistência do ego pode ser inconsciente", "O sonho depende de estímulos externos", "O id se torna consciente na infância", "A consciência antecede a percepção", "Se o próprio ego resiste sem saber, o conflito não cabe numa divisão simples entre consciente e inconsciente."],
+      ["Ego corporal", "Por que Freud descreve o ego como corporal?", "Ele se forma também por sensações corporais", "Ele equivale aos órgãos dos sentidos", "Ele resulta da interiorização das proibições", "Ele reúne as fontes de todas as pulsões", "A superfície corporal ajuda a constituir os limites do eu. A definição é psíquica, não anatômica."],
+      ["Primeira e segunda tópicas", "O que muda da primeira para a segunda tópica?", "De sistemas psíquicos para instâncias em conflito", "De instâncias morais para fases da sexualidade", "De pulsões sexuais para sistemas de memória", "De fases do desenvolvimento para zonas corporais", "As tópicas respondem a perguntas diferentes. Uma descreve o acesso aos conteúdos e a outra, as forças em jogo."]
+    ],
+    "reflection": ["Por que o ego não equivale ao consciente?", "A segunda tópica descreve instâncias. O ego tem funções conscientes e também defesas inconscientes."]
+  },
+  {
+    "title": "Ego, superego e identificação",
+    "source": "Estudo dirigido P2 de Metapsicologia, questões 3 a 9 e 21. Freud, O eu e o id (1923) e A dissecção da personalidade psíquica (1933).",
+    "items": [
+      ["Três senhores do ego", "Quais são os três senhores do ego, na expressão de Freud?", "Id, superego e realidade externa", "Id, consciente e pré-consciente", "Superego, ideal do ego e censura", "Libido, recalque e inconsciente", "O ego concilia exigências pulsionais, exigências morais e condições externas."],
+      ["Princípio da realidade", "Qual princípio permite adiar a satisfação e levar em conta as condições externas?", "Princípio da realidade", "Princípio do prazer", "Princípio de constância", "Princípio de Nirvana", "O adiamento preserva a busca de satisfação, mas admite desvios e espera."],
+      ["Consciência moral", "Que função do superego julga as ações do ego e pode produzir culpa?", "Consciência moral", "Prova de realidade", "Satisfação pulsional", "Atenção perceptiva", "A consciência moral compara as ações com exigências internalizadas. A prova de realidade distingue percepções e representações."],
+      ["Ideal do ego", "Qual é a função do ideal do ego?", "Oferecer um modelo a alcançar", "Avaliar a existência de um objeto externo", "Produzir a pressão de uma pulsão", "Controlar a motricidade voluntária", "O ideal fornece a referência pela qual o ego se avalia e à qual procura corresponder."],
+      ["Identificação", "O que Freud chama de identificação?", "Incorporar ao ego um traço de outra pessoa", "Dirigir libido a um objeto de desejo", "Deslocar afeto para outra representação", "Manter uma representação fora da consciência", "Na identificação, o ego se modifica segundo um modelo. O investimento de objeto diz respeito a quem se deseja."],
+      ["Severidade do superego", "Como a severidade do superego se relaciona com a dos pais?", "Pode superar a severidade exercida pelos pais", "Reproduz na mesma medida as punições recebidas", "Diminui na proporção da culpa sentida", "Depende da força da percepção consciente", "A constituição do superego envolve a própria agressividade do sujeito. A educação recebida não explica sozinha seu rigor."],
+      ["Sentimento de culpa", "De que tensão surge a culpa na segunda tópica?", "Entre o ego e as exigências do superego", "Entre o id e os órgãos dos sentidos", "Entre a percepção e a memória", "Entre dois estímulos externos", "O ego pode se sentir em falta diante do superego mesmo sem uma condenação externa."],
+      ["Prova de realidade", "O que distingue a prova de realidade do juízo moral?", "Distinguir a representação da realidade externa", "Comparar uma ação com um ideal internalizado", "Julgar se um desejo merece punição", "Medir o grau de culpa após uma ação", "A prova de realidade trata da existência externa. O juízo moral trata do valor atribuído ao ato ou desejo."]
+    ],
+    "reflection": ["Diferencie a consciência moral do ideal do ego.", "A consciência moral avalia e censura atos. O ideal do ego oferece um modelo ao qual o ego aspira."]
+  },
+  {
+    "title": "Édipo e sexualidade infantil",
+    "source": "Estudo dirigido P2 de Metapsicologia, questões 10 a 21. Freud, A organização genital infantil (1923) e A dissolução do complexo de Édipo (1924).",
+    "items": [
+      ["Triangulação edípica", "Por que a relação edípica é chamada de triangular?", "A presença de um terceiro na relação de desejo", "A passagem por três zonas de satisfação", "O surgimento de três sistemas de memória", "A sucessão de três fases de identificação", "O terceiro introduz outras relações de desejo, rivalidade e identificação. O que importa são as posições na relação."],
+      ["Ambivalência", "Qual termo indica amor e hostilidade dirigidos à mesma pessoa?", "Ambivalência", "Deslocamento", "Sublimação", "Formação reativa", "Na ambivalência, os afetos opostos coexistem. Na formação reativa, uma atitude encobre a tendência contrária."],
+      ["Investimento de objeto", "O que distingue um investimento de objeto de uma identificação?", "A libido se dirige ao objeto", "O ego assume um traço do objeto", "O ego se transforma segundo um modelo", "A autoridade do objeto se torna interna", "Investir libido diz respeito a desejar o objeto. Identificar-se diz respeito a constituir o ego à semelhança dele."],
+      ["Fase fálica", "Em qual fase Freud situa o ponto central do complexo de Édipo infantil?", "Fálica", "Anal", "Oral", "Genital adulta", "No modelo freudiano, a organização fálica antecede a latência e difere da organização genital adulta."],
+      ["Monismo fálico", "O que significa monismo fálico na teoria de Freud de 1923?", "A primazia de um único referencial sexual, o falo", "A ausência de interesse sexual na infância", "A integração adulta das pulsões parciais", "A primazia da reprodução desde o nascimento", "O termo descreve uma hipótese histórica de Freud sobre a representação infantil da diferença sexual."],
+      ["Latência", "Que período sucede a fase fálica no esquema freudiano clássico?", "Latência", "Fase anal", "Organização oral", "Fase genital adulta", "A latência se situa entre a organização fálica infantil e a reorganização da puberdade."],
+      ["Recalque e dissolução", "Qual é a diferença entre recalcar e dissolver o complexo de Édipo no texto de 1924?", "O recalque pode manter o complexo ativo no inconsciente", "A dissolução preserva os desejos edípicos intactos", "O recalque torna o complexo pré-consciente", "A dissolução impede que se formem identificações", "Freud distingue a persistência inconsciente do complexo de uma transformação mais ampla dos investimentos."],
+      ["Origem do superego", "Que instância Freud chama de herdeira do complexo de Édipo?", "Superego", "Id", "Pré-consciente", "Sistema perceptivo", "As identificações e a internalização das proibições parentais ajudam a explicar a origem do superego."]
+    ],
+    "reflection": ["Como Freud relaciona o declínio do Édipo à formação do superego?", "Parte dos investimentos dá lugar a identificações. A autoridade parental é internalizada e participa da formação do superego."]
+  },
+  {
+    "title": "Os quatro termos da pulsão",
+    "source": "Estudo dirigido P2 de Metapsicologia, questões 22, 23, 27 e 28. Freud, As pulsões e seus destinos (1915).",
+    "items": [
+      ["Pulsão como conceito-limite", "Entre quais domínios Freud situa a pulsão como conceito-limite?", "Somático e psíquico", "Consciente e pré-consciente", "Individual e coletivo", "Perceptivo e motor", "Uma excitação de origem corporal impõe ao psiquismo uma exigência de trabalho."],
+      ["Fonte da pulsão", "Como se chama o processo corporal que dá origem à excitação pulsional?", "Fonte", "Finalidade", "Objeto", "Pressão", "A fonte indica de onde parte a excitação. A pressão indica a força da exigência."],
+      ["Pressão da pulsão", "Qual termo corresponde à medida da exigência de trabalho imposta ao psiquismo?", "Pressão", "Finalidade", "Fonte", "Objeto", "A pressão é o fator motor da pulsão, também traduzido como impulso."],
+      ["Objeto da pulsão", "Qual componente designa aquilo por meio do qual a pulsão se satisfaz?", "Objeto", "Fonte", "Finalidade", "Pressão", "O objeto pode ser externo ou parte do próprio corpo. Ele é o meio de satisfação."],
+      ["Finalidade da pulsão", "A qual termo da pulsão corresponde a satisfação em si?", "Finalidade", "Objeto", "Pressão", "Fonte", "A finalidade, também chamada de meta, é a satisfação obtida com a redução da excitação na fonte."],
+      ["Estímulo e pulsão", "O que distingue a pulsão de um estímulo externo pontual?", "Sua força é constante e vem do interior do organismo", "Sua ação termina com a fuga do ambiente", "Sua origem depende da percepção de um objeto", "Sua pressão ocorre apenas na presença do objeto", "Afastar-se pode interromper um estímulo externo. A exigência interna persiste e requer satisfação."],
+      ["Variabilidade do objeto", "Qual termo Freud considera o mais variável entre os quatro componentes da pulsão?", "Objeto", "Fonte", "Pressão", "Finalidade", "Diferentes objetos podem servir à satisfação da mesma pulsão. Uma ligação rígida a certo objeto caracteriza fixação."],
+      ["Objeto e finalidade", "Uma pulsão mantém a mesma fonte e busca satisfação por outro meio. O que mudou?", "Objeto", "Pressão", "Fonte", "Finalidade última", "A substituição do meio muda o objeto. A satisfação continua sendo a finalidade última."]
+    ],
+    "reflection": ["Por que objeto e finalidade não são sinônimos?", "A finalidade é a satisfação. O objeto é aquilo por meio do qual a pulsão pode alcançá-la e pode mudar."]
+  },
+  {
+    "title": "Dualismos pulsionais e narcisismo",
+    "source": "Estudo dirigido P2 de Metapsicologia, questões 24 a 26. Freud, Introdução ao narcisismo (1914) e Além do princípio do prazer (1920).",
+    "items": [
+      ["Primeiro dualismo", "Que oposição define o primeiro dualismo pulsional de Freud?", "Pulsões sexuais e de autoconservação", "Pulsões de vida e de morte", "Libido do ego e libido de objeto", "Princípios do prazer e da realidade", "Na primeira teoria, as pulsões de autoconservação também são chamadas de pulsões do ego."],
+      ["Apoio", "O que significa apoio na teoria freudiana das pulsões?", "A satisfação sexual inicial se liga a funções vitais", "O superego substitui as funções do ego", "A libido passa do ego para o mundo externo", "O recalque transforma desejo em proibição", "A sucção é um exemplo clássico. A satisfação oral surge ligada à alimentação e pode ganhar autonomia."],
+      ["Narcisismo", "Como Freud define o narcisismo em termos de investimento?", "Investimento libidinal no próprio ego", "Retirada de toda a energia sexual", "Investimento exclusivo em objetos externos", "Conversão da libido em autoconservação", "O conceito identifica o ego como alvo possível da libido, inclusive no desenvolvimento comum."],
+      ["Destinos da libido", "O que diferencia libido do ego de libido de objeto?", "O destino do investimento", "A fonte corporal da excitação", "A intensidade da pressão", "A fase de organização sexual", "Nos dois casos se trata de libido. A distinção indica se o investimento recai no ego ou em outro objeto."],
+      ["Compulsão à repetição", "Qual fenômeno levou Freud a discutir os limites do princípio do prazer em 1920?", "Compulsão à repetição de experiências penosas", "Satisfação oral apoiada na alimentação", "Identificação com figuras parentais", "Adiamento voluntário de uma gratificação", "A insistência de experiências que produzem desprazer exigia uma explicação além da busca imediata de prazer."],
+      ["Segundo dualismo", "Como se organiza o segundo dualismo pulsional?", "Pulsões de vida e de morte", "Pulsões sexuais e do ego", "Libido do ego e de objeto", "Processos primário e secundário", "Eros reúne tendências de ligação e conservação. A pulsão de morte aponta na direção da desligação."],
+      ["Pulsão de morte", "Na hipótese freudiana de 1920, qual tendência caracteriza a pulsão de morte?", "Retorno ao estado inorgânico", "Formação de unidades mais complexas", "Investimento amoroso no ego", "Adaptação ao ambiente externo", "Freud propõe uma tendência ao retorno a um estado anterior à vida. Trata-se de uma hipótese metapsicológica."],
+      ["Eros", "O que passa a integrar Eros na segunda teoria pulsional?", "Sexualidade e autoconservação", "Recalque e formação reativa", "Id e superego", "Consciência e pré-consciência", "As forças antes opostas no primeiro dualismo passam a integrar o polo das pulsões de vida."]
+    ],
+    "reflection": ["Por que o narcisismo complica o primeiro dualismo pulsional?", "O ego também pode receber investimento libidinal. Isso dificulta separar o que é sexual do que diz respeito ao ego usando apenas o alvo do investimento."]
+  }
+]
