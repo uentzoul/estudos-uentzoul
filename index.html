@@ -3563,6 +3563,7 @@ document.addEventListener('click',event=>{
 </button>
 
 <button class="sidebtn" data-page="extras" id="navExtrasGames" aria-label="Extras — jogos de Psicologia"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.3"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.3"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.3"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.3"/></svg> Extras</button>
+<button type="button" class="sidebtn" data-page="laboratorio" id="navLaboratorio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8m-7 0v6L3 19a1.5 1.5 0 0 0 1.4 2h15.2a1.5 1.5 0 0 0 1.4-2L15 9V3M6 14c4-3 8 3 12 0"/><circle cx="10" cy="17" r=".6"/></svg><span class="nav-label">Laboratório</span></button>
 <button type="button" class="sidebtn" data-page="settings" id="navSettings"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.4 3h3.2l.6 2.2 2 .9 2-.9 2.3 2.3-.9 2 .9 2 2.1.5v3.2l-2.1.6-.9 2 .9 2-2.3 2.3-2-.9-2 .9-.6 2.1h-3.2l-.6-2.1-2-.9-2 .9-2.3-2.3.9-2-.9-2L2 15.2V12l2.2-.5.9-2-.9-2 2.3-2.3 2 .9 2-.9z" transform="translate(0 -1) scale(.96)"/><circle cx="11.5" cy="12" r="3"/></svg><span class="nav-label">Configurações</span></button>
 <button type="button" class="sidebtn" data-page="help" id="navHelp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.3-3 4M12 17h.01"/></svg><span class="nav-label">Ajuda</span></button>
 </nav>
@@ -4001,7 +4002,7 @@ function pmNavSnapshot(){
  const chat=window.uentzoulChatNavigation?.snapshot?.()||null;
  return {
   [PM_HISTORY_KEY]:true,semester,
-  screen:{page:current.page,bookGate:current.page==='books'&&!!current.bookGate,
+  screen:{page:current.page,...(current.page==='laboratorio'?{experiment:current.experiment||null}:{}),bookGate:current.page==='books'&&!!current.bookGate,
    articleView:current.page==='artigos'?window.PsicoArticles?.view?.()||'start':null,subject:current.subject||null,subjectArea:current.subjectArea||null,
    exam:current.exam||null,libraryCourse:current.libraryCourse||null,peerId:current.peerId||null,
    audioSubject:current.audioSubject||'tcc',libraryQuery:current.libraryQuery||''},
@@ -4023,7 +4024,7 @@ function pmNavSave(previousScroll){
    history.replaceState({...previous,scrollY:Math.max(0,previousScroll||0)},'',location.href);
   }
   const p=current.page;
-  const anchor=p==='subject'?(current.subject||'home'):p==='test'?(current.exam||'exams'):p||'home';
+  const anchor=p==='laboratorio'&&current.experiment?'laboratorio-'+current.experiment:p==='subject'?(current.subject||'home'):p==='test'?(current.exam||'exams'):p||'home';
   next.scrollY=0;
   if(p==='notebook'&&previous?.screen?.page==='workspace')next.notebookReturn=true;
   history.pushState(next,'','#'+encodeURIComponent(anchor));
@@ -4049,7 +4050,7 @@ function pmNavRestore(state){
   if(current.page==='books'&&screen.page!=='books')window.PSICO_BOOK_LIBRARY?.reset?.();
   current={...current,...screen};
   if(current.page==='artigos')window.PsicoArticles?.restore?.(screen.articleView);
-  if(!['home','subject','test','exams','calendar','audio','audiobooks','messages','admin','extras','books','artigos','workspace','notebook','settings','help'].includes(current.page))current.page='home';
+  if(!['home','subject','test','exams','calendar','audio','audiobooks','messages','admin','extras','books','artigos','workspace','notebook','settings','help','laboratorio'].includes(current.page))current.page='home';
   if(current.page==='subject'&&!DB.subjects[current.subject])current.page='home';
   if(current.page==='test'&&!DB.exams.some(x=>x.id===current.exam))current.page='exams';
   if(current.page==='admin'&&!window.uentzoulAdminConfig?.isAdmin?.())current.page='home';
@@ -4126,7 +4127,7 @@ const go=(page,extra={})=>{
  const previousScroll=window.scrollY||0;
  if(current.page==='books'&&page!=='books')window.PSICO_BOOK_LIBRARY?.reset?.();
  if(page==='home')current.libraryCourse=null;
- current={...current,bookGate:page==='books',...extra,page};
+ current={...current,experiment:null,bookGate:page==='books',...extra,page};
  // Navegação solicitada pelo usuário pode trocar a tela do Caderno.
  window.PSICO_NOTEBOOK_CLOSE?.();
  // Registre a rota do Caderno antes de trocar o iframe do Meu Espaço.
@@ -4172,6 +4173,7 @@ function subjectCard(id){
 }
 window.PSICO_COMMUNICATION=Object.freeze({blocked:id=>['96c59c8c-3d61-4e55-88f8-23a3e04759db','b3bbd131-5c97-46bd-b711-c1cff3348bfb'].includes(String(id||'')),denied:()=>window.PSICO_COMMUNICATION.blocked(window.uentzoulAIAuth?.user?.()?.id)});
 function renderNav(){
+ if(current.page!=='laboratorio')window.PsicoLab?.unmount();
  document.querySelectorAll('[data-page="messages"]').forEach(el=>{el.hidden=window.PSICO_COMMUNICATION.denied();el.style.display=el.hidden?'none':'';});
  document.documentElement.dataset.pmRoute=current.page==='artigos'?'books':current.page;
  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",document.documentElement.dataset.pmRoute==='books'?"#231911":document.documentElement.dataset.theme==="dark"?"#111322":"#f6f5fb");
@@ -6543,12 +6545,39 @@ async function openExtras(slot){
   slot.replaceChildren('Não foi possível abrir Extras. ',retry);
  }finally{slot.removeAttribute('aria-busy')}
 }
+// Só carrega o acervo de experimentos quando a seção é aberta.
+let labAssets;
+function renderLaboratory(){
+ if(psAudioElement&&psAudioElement.isConnected&&$('main').contains(psAudioElement))document.body.appendChild(psAudioElement);
+ const main=$('main');
+ const mount=()=>{
+  if(current.page==='laboratorio'&&!document.getElementById('vr-root')){
+   window.PsicoLab.mount(main,current.experiment||null,experiment=>go('laboratorio',{experiment}));
+  }
+ };
+ if(!labAssets){
+  main.innerHTML='<p role="status">Abrindo o laboratório…</p>';
+  const load=file=>new Promise((resolve,reject)=>{
+   const css=file.endsWith('.css'),el=document.createElement(css?'link':'script');
+   const uri='laboratorio/'+file+'?v=20261221-l1';
+   if(css){el.rel='stylesheet';el.href=uri}else el.src=uri;
+   el.onload=resolve;el.onerror=()=>{el.remove();reject(new Error(file))};
+   document.head.appendChild(el);
+  });
+  labAssets=Promise.all([load('sala.css'),load('sala.js'),load('arte.js')]).catch(err=>{labAssets=null;throw err});
+ }
+ labAssets.then(mount).catch(()=>{
+  if(current.page!=='laboratorio')return;
+  main.innerHTML='<section class="panel" role="alert"><p>Não foi possível abrir o laboratório.</p><button class="btn" data-page="laboratorio">Tentar novamente</button></section>';
+ });
+}
 function render(){
  if(current.page==='ai'||current.page==='exams')current.page='home';
  if(current.page==='messages'&&window.PSICO_COMMUNICATION.denied()){current.page='home';current.peerId=null;}
  if(current.page==='extras'&&(isExtrasPhone()||!window.uentzoulAIAuth?.user?.()))current.page='home';
   // Não desmontar o iframe do Caderno quando outras seções atualizarem em segundo plano.
  if(window.PSICO_NOTEBOOK_ACTIVE?.()&&document.getElementById('uentzoulCadernoFrame'))return;
+ if(current.page==='laboratorio'){renderNav();renderLaboratory();return}
  // Extras é uma seção nativa: preserva o estado do jogo durante atualizações do painel.
  if(current.page==='extras'&&document.getElementById('psicoExtrasSlot')){renderNav();window.PSICO_EXTRAS_NATIVE?.mount(document.getElementById('psicoExtrasSlot'));return;}
  if(current.page==='calendar'&&!agendaAvailable())current.page='home';
@@ -7208,7 +7237,7 @@ else if(academicReturn){
  }
  current={...current,...(previous.screen||{})};
  if(previous.agenda){calendarView=previous.agenda.view||'provas';calendarShowPast=!!previous.agenda.showPast}
-}else if(location.hash.startsWith('#')){const h=decodeURIComponent(location.hash.slice(1));if(DB.subjects[h]){current.page='subject';current.subject=h}else if(DB.exams.some(e=>e.id===h)){current.page='test';current.exam=h}else if(['home','exams','library','audio','calendar','schedule','ai','admin','workspace','books','artigos'].includes(h)){if(h==='schedule'){current.page='calendar';calendarView='horarios'}else current.page=h==='library'?'home':h}}
+}else if(location.hash.startsWith('#')){const h=decodeURIComponent(location.hash.slice(1));if(/^laboratorio(?:-[a-z]+)?$/.test(h)){current.page='laboratorio';current.experiment=h.split('-')[1]||null}else if(DB.subjects[h]){current.page='subject';current.subject=h}else if(DB.exams.some(e=>e.id===h)){current.page='test';current.exam=h}else if(['home','exams','library','audio','calendar','schedule','ai','admin','workspace','books','artigos'].includes(h)){if(h==='schedule'){current.page='calendar';calendarView='horarios'}else current.page=h==='library'?'home':h}}
 try{
  render();
  if(!history.state?.[PM_HISTORY_KEY])history.replaceState(pmNavSnapshot(),'',location.href);
