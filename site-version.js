@@ -108,7 +108,7 @@ function setup(){
  if(!document.getElementById('pm-tutorial-script')){
   const script=document.createElement('script');
   script.id='pm-tutorial-script';
-  script.src='spotlight-tour.js?v=20261220-pratica-01';
+  script.src='spotlight-tour.js?v=20261221-disciplinas';
   script.async=true;
   document.head.appendChild(script);
  }
@@ -295,7 +295,7 @@ setTimeout(check,15000);
   }
   return semesters.includes(value)?value:'2026/2';
  }
- const notebookUrl=()=>('./caderno.html?v=20261220-p15&semester='+
+ const notebookUrl=()=>('./caderno.html?v=20261221-disciplinas&semester='+
    encodeURIComponent(selectedSemester()));
  function addStyles(){
   if(document.getElementById(STYLE_ID))return;

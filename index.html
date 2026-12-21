@@ -2240,7 +2240,7 @@ html[data-theme="dark"] .tz-pending-icon{background:#40375e;color:#d6c4ff}
 <script src="metapsicologia-p2-pratica.js?v=20261119-28q-v1"></script>
 <script src="estudos-dirigidos.js?v=20261126-respostas-diretas-v1"></script>
 <link rel="stylesheet" href="casos-conversa.css?v=20261219-2">
-<script src="casos-conversa.js?v=20261219-2"></script>
+<script src="casos-conversa.js?v=20261221-disciplinas"></script>
 <script src="estudo-ativo.js?v=20261124-grupos-filme-v2"></script>
 <link rel="stylesheet" href="primeiro-semestre-relembrar.css?v=20261117-clareza-v2">
 <script src="primeiro-semestre-dados.js?v=20261117-clareza-v2"></script>
@@ -4829,7 +4829,7 @@ function courseResume(k){
  if(typeof store==='undefined'||!store||!k)return null;
  let last=null;
  try{last=JSON.parse(localStorage.getItem(courseMarkKey(k))||'null')}catch{}
- if(last?.area==='guided'&&typeof last.id==='string'&&last.id.startsWith('sd-question-')&&Number.isInteger(last.index)&&last.index>=0){
+ if(semester!=='2027/1'&&last?.area==='guided'&&typeof last.id==='string'&&last.id.startsWith('sd-question-')&&Number.isInteger(last.index)&&last.index>=0){
   return {area:'guided',id:last.id,title:'Estudo dirigido',desc:'Questão '+(last.index+1)};
  }
  const topics=DB.topics[k]||[];
@@ -6351,17 +6351,16 @@ function renderThirdSemester(){
    '<div class="home-privacy"><a href="privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a></div>';
  }
  if(current.page==='subject'&&subj){
-  // A tela de simulados dentro da matéria compartilha o mesmo componente
-  // em todos os períodos; as outras áreas mantêm os materiais do semestre.
-  if(current.subjectArea==='tests')return renderSubject(subjectId);
   // Reutilizar o acabamento e os controles do segundo semestre sem trocar o banco ativo.
   if(firstSemester)return renderSubject(subjectId);
-  const titles={lab:'Laboratório de Psicologia',guided:'Estudos dirigidos',tests:'Simulados',flash:'Flashcards',cases:'Estudos de casos',podcasts:'Podcasts',topics:'Conteúdos para revisar',docs:'Materiais e textos'};
+  // No período preliminar, só abrir recursos já cadastrados na disciplina.
+  if(current.subjectArea==='tests'&&DB.exams.some(e=>e.subject===subjectId))return renderSubject(subjectId);
+  const titles={lab:'Laboratório de Psicologia',guided:'Estudos dirigidos',tests:'Simulados',flash:'Flashcards',cases:'Estudos de caso',podcasts:'Podcasts',topics:'Conteúdos para revisar',docs:'Materiais e textos'};
   const area=current.subjectArea;
   const top=subjectCover(subjectId,subj,!!area);
   if(area==='scene')return top+subjectScenesEmpty();
 
-  if(area==='docs'){
+  if(area==='docs'&&DB.materials.some(m=>m.subject===subjectId&&m.available)){
    const docs=visibleMaterialVersions(DB.materials.filter(m=>m.subject===subjectId&&m.available));
    const organizer=window.PSICO_COURSE_MANAGER?.weeklyView?.(period,subjectId,docs,docCard);
    return top+'<div class="subject-hub-area">'+
@@ -6374,7 +6373,7 @@ function renderThirdSemester(){
   if(area&&titles[area])return top+'<div class="subject-hub-area">'+
     '<button type="button" class="subject-hub-back" data-action="subjectArea:home">← Voltar às opções</button>'+
     '<section class="section"><div class="sectiontop"><h2>'+esc(titles[area])+'</h2></div>'+
-    '<div class="subject-hub-empty">Ainda não há registros nesta área para '+period+'.</div></section></div></div>';
+    '<div class="subject-hub-empty">Ainda não há conteúdo nesta área para o '+ordinal+' semestre.</div></section></div></div>';
   return top+subjectIndex(subjectId,subj);
  }
  if(current.page==='calendar'){
@@ -10544,9 +10543,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-togg
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
-<script id="pm-tutorial-script" src="spotlight-tour.js?v=20261220-pratica-01" defer></script>
+<script id="pm-tutorial-script" src="spotlight-tour.js?v=20261221-disciplinas" defer></script>
 <script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261201-fullview2" defer></script><script src="podcast-studio.js?v=20261215-fluid-v1" defer></script>
-<script src="site-version.js?v=20261220-p15"></script>
+<script src="site-version.js?v=20261221-disciplinas"></script>
 <script src="psico-notifications.js?v=20261220-rascunho" defer></script>
 <script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261220-foco" defer></script>
 

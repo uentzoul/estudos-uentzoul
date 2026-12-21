@@ -96,10 +96,7 @@ const cases=[
   "topic": "Ansiedade social",
   "subjects": [
    "tcc",
-   "observacao",
-   "psicopatologia",
-   "sociocognitivas",
-   "escolar"
+   "sociocognitivas"
   ],
   "source": "xu",
   "goal": "Investigue a previsão de Luísa antes de propor uma tarefa.",
@@ -281,10 +278,7 @@ const cases=[
   "opening": "Achei que ia ter que apresentar pra turma inteira de uma vez.",
   "focus": {
    "tcc": "Como o medo de ser julgada e o alívio de sair da sala se relacionam?",
-   "observacao": "Como descobrir o que Luísa pensou antes de sair da sala?",
-   "psicopatologia": "Como o medo de ser julgada afeta a participação de Luísa nas aulas?",
-   "sociocognitivas": "Luísa sabe o conteúdo. Ela se sente capaz de apresentá-lo? O que espera dos colegas?",
-   "escolar": "O que dificulta a participação de Luísa nas apresentações em sala?"
+   "sociocognitivas": "Luísa sabe o conteúdo. Ela se sente capaz de apresentá-lo? O que espera dos colegas?"
   },
   "intro": "Luísa faltou ao seminário mesmo sabendo sua parte. Na consulta, conta por que voltou para casa.",
   "afterMood": [
@@ -306,9 +300,7 @@ const cases=[
   "age": 24,
   "title": "Só nos fins de semana",
   "topic": "Ambivalência e álcool",
-  "subjects": [
-   "observacao"
-  ],
+  "subjects": [],
   "source": "ap",
   "goal": "Escute o que o consumo oferece e o que custa ao próprio Caio.",
   "closing": "Uma pessoa pode defender e questionar um hábito na mesma conversa. Escute as razões dela antes de negociar um plano.",
@@ -489,9 +481,7 @@ const cases=[
    "Sábado é complicado. Eu topo pensar em mudanças, só não quero prometer o que não vou cumprir."
   ],
   "opening": "Foi bom poder falar dos meus amigos sem ter que defender a bebida.",
-  "focus": {
-   "observacao": "Como ouvir os motivos que Caio tem para mudar e para continuar bebendo?"
-  },
+  "focus": {},
   "intro": "Caio aceitou conversar por insistência da irmã. Ela está preocupada com o quanto ele bebe nas saídas com os amigos.",
   "afterMood": [
    "hurt",
@@ -513,8 +503,7 @@ const cases=[
   "title": "O recado que sobrou pra ela",
   "topic": "Relações familiares",
   "subjects": [
-   "familia",
-   "observacao"
+   "familia"
   ],
   "source": "zh",
   "goal": "Perceba quando uma terceira pessoa passa a carregar a tensão de um casal.",
@@ -697,8 +686,7 @@ const cases=[
   ],
   "opening": "Eu consigo pensar no meu papel sem achar que a culpa toda é minha.",
   "focus": {
-   "familia": "O que acontece quando a filha leva os recados de um dos pais para o outro?",
-   "observacao": "Como entender o que acontece em casa antes e depois de cada mensagem?"
+   "familia": "O que acontece quando a filha leva os recados de um dos pais para o outro?"
   },
   "intro": "Teresa procura ajuda por causa das discussões em casa. A filha começou a reclamar das mensagens que recebe da mãe.",
   "afterMood": [
@@ -721,10 +709,7 @@ const cases=[
   "title": "O que esse resultado diz de mim?",
   "topic": "Devolutiva psicológica",
   "subjects": [
-   "avaliacao",
-   "inteligencia",
-   "observacao",
-   "etica"
+   "avaliacao"
   ],
   "source": "av",
   "goal": "Converse sobre um resultado sem transformar uma tarefa em rótulo pessoal.",
@@ -906,10 +891,7 @@ const cases=[
   ],
   "opening": "Eu estava com medo de sair com um rótulo.",
   "focus": {
-   "avaliacao": "Como conferir o que Danilo entendeu dos resultados da avaliação?",
-   "inteligencia": "O que o tempo de uma tarefa permite concluir sobre a inteligência de Danilo?",
-   "observacao": "Como descobrir o que Danilo entendeu da sua explicação?",
-   "etica": "Como explicar os limites de um resultado sem rotular Danilo?"
+   "avaliacao": "Como conferir o que Danilo entendeu dos resultados da avaliação?"
   },
   "intro": "Danilo veio receber os resultados de uma avaliação psicológica. Uma das tarefas levou mais tempo do que ele esperava.",
   "afterMood": [
@@ -933,9 +915,7 @@ const cases=[
   "topic": "Racismo e ruptura do vínculo",
   "subjects": [
    "social",
-   "direitos",
-   "etica",
-   "observacao"
+   "direitos"
   ],
   "source": "ra",
   "goal": "Escute uma crítica dirigida a você sem exigir que Joana prove o que viveu.",
@@ -1119,9 +1099,7 @@ const cases=[
   "opening": "Hoje você me ouviu até quando eu discordei de você.",
   "focus": {
    "social": "Por que o chefe de Joana considera a mesma fala agressiva ou firme dependendo de quem fala?",
-   "direitos": "Como acolher um relato de discriminação racial quando a própria escuta foi posta em dúvida?",
-   "etica": "Como responder quando a paciente conta que se sentiu desacreditada por você?",
-   "observacao": "Como ouvir uma crítica à sua pergunta na sessão anterior?"
+   "direitos": "Como acolher um relato de discriminação racial quando a própria escuta foi posta em dúvida?"
   },
   "intro": "Joana relatou um episódio de racismo no trabalho. Na última sessão, você questionou a interpretação dela. Hoje ela voltou para falar sobre isso.",
   "afterMood": [
@@ -1144,9 +1122,7 @@ const cases=[
   "title": "O silêncio depois da roda",
   "topic": "Pertencimento e grupos",
   "subjects": [
-   "grupos",
-   "grupos2",
-   "observacao"
+   "grupos"
   ],
   "source": "gr",
   "goal": "Em uma conversa individual após o grupo, investigue o silêncio sem decidir por Henrique o que ele significa.",
@@ -1329,9 +1305,7 @@ const cases=[
   ],
   "opening": "Eu consegui terminar de falar aqui.",
   "focus": {
-   "grupos": "Como as interrupções influenciam o sentimento de pertencer ao grupo?",
-   "grupos2": "Que mudanças na coordenação podem abrir espaço para a fala de Henrique?",
-   "observacao": "Como investigar por que Henrique se calou sem presumir o motivo?"
+   "grupos": "Como as interrupções influenciam o sentimento de pertencer ao grupo?"
   },
   "intro": "Você coordenou um encontro de grupo. Henrique, que parou de falar no meio do relato, pediu uma conversa em particular depois da reunião.",
   "afterMood": [

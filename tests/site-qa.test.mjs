@@ -341,7 +341,7 @@ test('Tutorial de férias cobre os dois semestres e não muda à força para o p
  assert.match(tour,/Escolha o cartão do 1º ou do 2º semestre/);
  assert.doesNotMatch(tour,/27\/11|segundo ainda está em preparação|temporaryVacationSemester/);
  assert.match(tour,/currentSemester\?\.\(\)===1\?3:8/);
- assert.match(loader,/spotlight-tour\.js\?v=20261220-pratica-01/);
+ assert.match(loader,/spotlight-tour\.js\?v=20261221-disciplinas/);
  assert.match(vacation,/const MONTHS=\{1:\[3,4,5,6\],2:\[8,9,10,11\]\}/);
 });
 
@@ -442,7 +442,7 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  const tour=read('spotlight-tour.js');
  const vacation=read('revisao-ferias.js');
  const loader=read('site-version.js');
- const currentScript='spotlight-tour.js?v=20261220-pratica-01';
+ const currentScript='spotlight-tour.js?v=20261221-disciplinas';
  const currentCSS='spotlight-tour.css?v=20261219-campus-v3';
  assert.ok(html.includes(currentScript),'HTML precisa carregar o tutorial corrigido');
  assert.ok(html.includes(currentCSS),'HTML deve usar a mesma versão dos estilos');
@@ -2942,7 +2942,7 @@ test('Revisão de Férias tem conceitos essenciais nos 45 marcos e preserva os a
  assert.doesNotMatch(review.slice(review.indexOf('function previewContent'),review.indexOf('function hidePreview')),/recapHTML|REVIEW_POINTS/);
 });
 
-test('Tutorial mantém o 3º semestre como base e isola os exemplos de Metapsicologia',()=>{
+test('Tutorial mantém o 3º semestre como base e usa os exemplos de Família e Metapsicologia no 2º',()=>{
  const src=read('spotlight-tour.js');
  const guide=vm.runInNewContext(src.slice(src.indexOf('const THIRD='),src.indexOf('function workspaceCard('))+';expandGuide',{q:()=>null});
  for(const mobile of [true,false])for(const logged of [true,false])for(const phone of [false,true]){
@@ -2951,7 +2951,7 @@ test('Tutorial mantém o 3º semestre como base e isola os exemplos de Metapsico
   assert.equal(steps.at(-1).tourScene,'finish');
   assert.equal(new Set(steps.map(s=>s.tourScene)).size,steps.length);
   assert.ok(steps.every(s=>s.find&&s.body&&s.section&&s.title));
-  assert.deepEqual(steps.filter(s=>s.semester!=='2027/1').map(s=>[s.tourScene,s.semester,s.subject]),['story','videos','exams'].map(key=>[key,'2026/2','meta']));
+  assert.deepEqual(steps.filter(s=>s.semester!=='2027/1').map(s=>[s.tourScene,s.semester,s.subject]),[['interview','2026/2','familia'],...['story','videos','exams'].map(key=>[key,'2026/2','meta'])]);
   for(const key of ['today','news','reading','layout','learn','practice','review','interview','group','library','extras-games'])assert.ok(steps.some(s=>s.tourScene===key),key);
   assert.equal(steps.filter(s=>s.workspaceTarget).length,6);
   if(mobile)assert.equal(steps.find(s=>s.tourScene==='layout').title,'Disciplinas do semestre');
@@ -3201,4 +3201,31 @@ test('Um arquivo antigo indisponível não bloqueia as questões conceituais da 
  assert.match(api.test(current,store,String),/type="radio"/);
  assert.match(api.card(current,store,String),/data-status="new"/);
  assert.equal(store.answers[old.id]._page,3);
+});
+
+test('As oito disciplinas do terceiro semestre abrem sem recursos de outros períodos',()=>{
+ const win={addEventListener(){}};
+ vm.runInNewContext(read('casos-conversa.js'),{window:win,document:{addEventListener(){}}});
+ const semester='2027/1',current={page:'subject'};
+ const DB=vm.runInNewContext('({'+html.slice(html.indexOf("'2027/1':{",html.indexOf('const SEMESTER_DB=')),html.indexOf('\n};',html.indexOf('const SEMESTER_DB=')))+'})')[semester];
+ assert.equal(Object.keys(DB.subjects).length,8);
+ assert.equal(DB.exams.length+DB.materials.length+Object.keys(DB.audio).length,0);
+ const functions=html.slice(html.indexOf('function subjectScenesEmpty()'),html.indexOf('// Marcador local por perfil'))+
+   html.slice(html.indexOf('function renderThirdSemester()'),html.indexOf('/* Atualização localizada de Materiais'));
+ const render=vm.runInNewContext(functions+'\nrenderThirdSemester',{DB,current,window:win,semester,esc:String,subjectCover:()=>'',subjectGlyph:()=>'',overallProgress:()=>({n:0,pct:0})});
+ for(const subject of Object.keys(DB.subjects)){
+  current.subject=subject;
+  assert.equal(DB.topics[subject].length,0);
+  for(const area of ['cases','docs','tests','guided','podcasts','flash','topics','scene']){
+   current.subjectArea=area;
+   const result=render();
+   assert.match(result,/Ainda não há/,subject+' '+area);
+   assert.match(result,/data-action="subjectArea:home"/);
+   assert.doesNotMatch(result,/data-ptc-start|data-ps-scene|subjectCreateExam|data-exam=|data-active-mode/);
+  }
+ }
+ const shelf=win.PSICO_CONVERSAS.shelf;
+ for(const [key,id] of Object.entries({familia:'recado',tcc:'seminario',grupos:'roda',avaliacao:'resultado',social:'reuniao',direitos:'reuniao',sociocognitivas:'seminario'})){
+  assert.ok(shelf(key).includes('data-ptc-start="'+id+'"'),key);
+ }
 });
