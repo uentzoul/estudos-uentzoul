@@ -248,17 +248,6 @@ window.PsicoSimulados=(()=>{
   return task;
  }
  const arrow='<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';
- function cover(n){
-  const repeat=(length,fn)=>Array.from({length},(_,i)=>fn(i)).join('');
-  const illustrations=[
-   ()=>repeat(10,i=>`<path d="M${9+i*5} 97V52a${51-i*5} ${51-i*5} 0 0 1 ${102-i*10} 0v45"/>`)+'<circle cx="60" cy="58" r="9" fill="currentColor"/>',
-   ()=>repeat(13,i=>`<ellipse cx="60" cy="50" rx="45" ry="21" transform="rotate(${i*14} 60 50)"/>`)+'<circle cx="60" cy="50" r="6" fill="currentColor"/>',
-   ()=>repeat(13,i=>`<path d="M3 ${42+i*4}Q33 ${-9+i*6} 59 ${38+i*4}T118 ${20+i*5}"/>`)+'<circle cx="77" cy="24" r="14" fill="currentColor" opacity=".72"/>',
-   ()=>repeat(8,i=>`<circle cx="${42+i*2}" cy="50" r="${39-i*4}"/><circle cx="${78-i*2}" cy="50" r="${39-i*4}"/>`),
-   ()=>repeat(11,i=>`<path transform="rotate(${i*7} 60 50)" d="M60 4 107 50 60 96 13 50Z"/>`)+'<circle cx="60" cy="50" r="14" fill="currentColor"/>'
-  ];
-  return `<svg class="sm-art" aria-hidden="true" viewBox="0 0 120 100" stroke="currentColor" stroke-width="1.3" fill="none">${illustrations[(n-1)%5]()}</svg>`;
- }
  function card(e,store,esc){
   const result=store.results[e.id],answers=store.answers[e.id],n=count(e,answers||{});
   const state=result?'done':answers?'active':'new';
@@ -266,7 +255,7 @@ window.PsicoSimulados=(()=>{
   const action=result?'Ver correção':answers?'Continuar':'Começar';
   const status=result?'Concluído':answers?'Em andamento':'Simulado '+two(e.model);
   return `<button type="button" class="sm-card" data-status="${state}" data-action="test:${esc(e.id)}">
-   <span class="sm-top"><span>${status}</span>${e.practice?cover(e.model):''}</span>
+   <span class="sm-top">${status}</span>
    <strong>${esc(e.title)}</strong><span class="sm-info">${info}</span>
    <span class="sm-open">${action}${arrow}</span></button>`;
  }

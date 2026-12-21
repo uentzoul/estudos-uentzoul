@@ -3130,7 +3130,10 @@ test('Simulados por disciplina · 65 modelos autorais, IDs estáveis e correçã
     assert.ok(!seen.has(q.prompt),q.prompt);seen.add(q.prompt);
    }
    const store={answers:{},results:{},completed:{['sim:'+e.id]:true}};
-   assert.match(api.card(e,store,String),/data-status="new"/);
+   const card=api.card(e,store,String);
+   assert.match(card,/data-status="new"/);
+   assert.match(card,/<span class="sm-top">Simulado \d{2}<\/span>/);
+   assert.doesNotMatch(card,/sm-art|<img/);
    const draft=store.answers[e.id]={_page:0};
    assert.equal(api.count(e,draft),0);
    assert.match(api.card(e,store,String),/data-status="active"/);
