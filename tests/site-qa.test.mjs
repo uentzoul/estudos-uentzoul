@@ -341,7 +341,7 @@ test('Tutorial de férias cobre os dois semestres e não muda à força para o p
  assert.match(tour,/Escolha o cartão do 1º ou do 2º semestre/);
  assert.doesNotMatch(tour,/27\/11|segundo ainda está em preparação|temporaryVacationSemester/);
  assert.match(tour,/currentSemester\?\.\(\)===1\?3:8/);
- assert.match(loader,/spotlight-tour\.js\?v=20261219-campus-v3/);
+ assert.match(loader,/spotlight-tour\.js\?v=20261220-pratica-01/);
  assert.match(vacation,/const MONTHS=\{1:\[3,4,5,6\],2:\[8,9,10,11\]\}/);
 });
 
@@ -442,7 +442,7 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  const tour=read('spotlight-tour.js');
  const vacation=read('revisao-ferias.js');
  const loader=read('site-version.js');
- const currentScript='spotlight-tour.js?v=20261219-campus-v3';
+ const currentScript='spotlight-tour.js?v=20261220-pratica-01';
  const currentCSS='spotlight-tour.css?v=20261219-campus-v3';
  assert.ok(html.includes(currentScript),'HTML precisa carregar o tutorial corrigido');
  assert.ok(html.includes(currentCSS),'HTML deve usar a mesma versão dos estilos');
@@ -728,7 +728,8 @@ test('Revisão dos simulados mantém identificadores e exige conhecimento da dis
  const oldIDs=preserved.map(e=>e.id);
  const oldQuestionIds=preserved.map(e=>e.questions.map(q=>q.id));
  assert.match(html,/store\.results\[e\.id\]/,'Progresso continua indexado pelo mesmo ID');
- assert.match(html,/doneBox\('sim:'\+e\.id/,'Marcações de visto continuam ligadas ao mesmo ID');
+ assert.doesNotMatch(html,/doneBox\(['`"]sim:/,'O status dos simulados depende da tentativa');
+ assert.ok(html.includes("id.startsWith('sim:')?!!store.results[id.slice(4)]"),'Só a entrega conta como conclusão');
  assert.doesNotMatch(html,/Sentir vergonha uma vez é suficiente para confirmar um esquema persistente/);
  const defectividade=original.topics.tcc.find(t=>t.title==='Defectividade e vergonha');
  assert.match(defectividade.myth,/crença.+próprio valor/,'O erro exige conhecer a formulação de defectividade/vergonha');
@@ -1542,7 +1543,10 @@ test('PsicoTeca mantém simulados nas disciplinas e renomeia ferramentas',()=>{
  const nav=html.slice(html.indexOf('<nav class="menu" id="nav">'),html.indexOf('</nav>',html.indexOf('<nav class="menu" id="nav">')));
  assert.doesNotMatch(nav,/data-page="exams"/);
  assert.match(nav,/<span class="nav-label">Comunicação<\/span>/);
- assert.ok(html.includes('data-action="subjectCreateExam"'));
+ const sim={window:{}};vm.runInNewContext(read('simulados.js'),sim);
+ const library=logged=>sim.window.PsicoSimulados.library([],[],'',logged,{},String);
+ assert.match(library(true),/data-action="subjectCreateExam"/);
+ assert.match(library(false),/data-action="tz-login"/);
  assert.ok(html.includes('geRenderList(k)'));
  const space=read('meu-espaco.html');
  assert.match(space,/>PsicoDocs</);
@@ -2389,8 +2393,8 @@ test('Materiais por semanas usam quadrados fechados e expansão após a linha se
  assert.match(styles,/\.pm-week-panel\{grid-column:1\/-1/);
  assert.match(source,/new ResizeObserver/);
  assert.doesNotMatch(html,/Cai na prova<\/(?:span|small)>/);
- assert.match(html,/pm-exam-neon 3.8s ease-in-out infinite/);
- assert.match(html,/#main #tests \.examcard/);
+ assert.doesNotMatch(html,/pm-exam-neon/);
+ assert.match(read('spotlight-tour.js'),/\.subject-sim-ready \.sm-card/);
  assert.doesNotThrow(()=>new vm.Script(source));
 });
 
@@ -2409,7 +2413,8 @@ test('Concentração usa um único botão para imersão e tela cheia, com saída
  await btn.onclick();assert.equal(exits,1);assert.equal(quietClass,false);
  await btn.onclick();document.fullscreenElement=null;event();assert.equal(quietClass,false);
  stage.requestFullscreen=async()=>{throw Error('blocked')};await btn.onclick();assert.equal(quietClass,true);await btn.onclick();assert.equal(quietClass,false);
- assert.match(html,/drop-shadow\(0 0 9px color-mix\(in srgb,var\(--subject-accent,var\(--accent,var\(--blue\)\)\) 40%,transparent\)\)/);
+ assert.ok(read('simulados.css').includes('.sm-card[data-status=active]'));
+ assert.ok(read('simulados.css').includes('.sm-card[data-status=done]'));
 });
 
 
@@ -3089,4 +3094,73 @@ test('Revisão de Férias oculta os participantes até a Comunicação voltar à
  setActive(true);root.dataset.pmRoute='home';setActive(false);check(true);
  assert.match(html,/#profileSidebar\[aria-hidden="true"\]\{display:none!important\}/);
  assert.doesNotMatch(read('chat-mobile-refinement.css'),/\.app:has\(> \.main > \.dm-shell\)/);
+});
+
+test('Simulados por disciplina · 65 modelos autorais, IDs estáveis e correção sem pistas no enunciado',async()=>{
+ const subjects='profissao processos direitos epistemologia historia sociocognitivas desenvolvimento meta grupos avaliacao social tcc familia'.split(' ');
+ const seen=new Set(),ids=new Set(),requests=[];
+ const context={window:{},AbortSignal,fetch:async url=>{
+  requests.push(url);
+  return {ok:true,json:async()=>JSON.parse(read(url.split('?')[0]))};
+ }};
+ vm.runInNewContext(read('simulados.js'),context);
+ const api=context.window.PsicoSimulados;
+ const db={subjects:Object.fromEntries(subjects.map(s=>[s,{}])),exams:[{id:'familia-1',subject:'familia'}]};
+ api.install(db);api.install(db);
+ assert.equal(db.exams.length,66);
+ assert.equal(requests.length,0);
+ for(const subject of subjects){
+  const exams=db.exams.filter(e=>e.practice&&e.subject===subject);
+  assert.equal(exams.length,5,subject);
+  assert.equal(new Set(exams.map(e=>e.title)).size,5);
+  const bank=JSON.parse(read('simulados/'+subject+'.json'));
+  assert.equal(bank.length,5);
+  await Promise.all([api.load(db,subject),api.load(db,subject)]);
+  for(const e of exams){
+   assert.ok(e.loaded,e.id);
+   const block=bank[e.model-1];
+   assert.equal(e.questions.length,8);
+   assert.ok(e.source&&e.reflection.length===2&&e.reflection.every(t=>t.trim().length>10));
+   for(const [i,q] of e.questions.entries()){
+    const raw=block.items[i];
+    assert.ok(raw.length===7&&raw.every(t=>typeof t==='string'&&t.trim()),q.id);
+    assert.equal(new Set(q.options.map(o=>o.text.trim())).size,4);
+    assert.equal(q.options[q.answer].text,raw[2]);
+    assert.ok(!ids.has(q.id));ids.add(q.id);
+    assert.ok(!seen.has(q.prompt),q.prompt);seen.add(q.prompt);
+   }
+   const store={answers:{},results:{},completed:{['sim:'+e.id]:true}};
+   assert.match(api.card(e,store,String),/data-status="new"/);
+   const draft=store.answers[e.id]={_page:0};
+   assert.equal(api.count(e,draft),0);
+   assert.match(api.card(e,store,String),/data-status="active"/);
+   for(const q of e.questions)draft[q.id]=String(q.answer);
+   assert.equal(api.count(e,draft),8);
+   assert.match(api.card(e,store,String),/data-status="active"/);
+   const before=api.test(e,store,String);
+   assert.equal((before.match(/type="radio"/g)||[]).length,4);
+   assert.ok(!before.includes(e.questions[0].comment));
+   store.results[e.id]={total:8,correct:8};
+   assert.match(api.card(e,store,String),/data-status="done"/);
+   const after=api.test(e,store,String);
+   assert.equal((after.match(/data-correct="true"/g)||[]).length,8);
+   assert.ok(after.includes(e.reflection[1]));
+  }
+ }
+ assert.equal(seen.size,520);
+ assert.equal(requests.length,13);
+});
+
+test('Falha de rede nos simulados preserva os modelos e permite abrir de novo',async()=>{
+ const context={window:{},AbortSignal,fetch:async()=>({ok:false})};
+ vm.runInNewContext(read('simulados.js'),context);
+ const api=context.window.PsicoSimulados,db={subjects:{meta:{}},exams:[]};
+ api.install(db);await api.load(db,'meta');
+ const e=db.exams[0];
+ assert.match(api.test(e,{answers:{},results:{}},String),/data-sm-retry/);
+ assert.ok(db.exams.every(x=>!x.loaded));
+ context.fetch=async()=>({ok:true,json:async()=>JSON.parse(read('simulados/meta.json'))});
+ await api.load(db,'meta');
+ assert.ok(db.exams.every(x=>x.loaded));
+ assert.ok(!api.failures.has('meta'));
 });

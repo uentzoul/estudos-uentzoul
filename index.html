@@ -2250,6 +2250,8 @@ html[data-theme="dark"] .tz-pending-icon{background:#40375e;color:#d6c4ff}
 <script src="simulados-grupos-filme-2026.js?v=20261119-grupos-p2-duas-discursivas-v3"></script>
 <script src="estudos-dirigidos-finais-2026.js?v=20261124-grupos-filme-v2"></script>
 <link rel="stylesheet" href="simulados-finais-2026.css?v=20261114-grupos-info-v2">
+<link rel="stylesheet" href="simulados.css?v=pratica-01">
+<script src="simulados.js?v=pratica-01"></script>
 <link rel="stylesheet" href="chat-whatsapp.css?v=20261202-communication-fix1">
 <style id="tz-overlap-fix">
 /* Mantém o botão de nova conversa fora da faixa da barra superior e do histórico. */
@@ -3302,10 +3304,6 @@ html:is([data-ps-motion="off"],[data-ps-motion="minimal"]) #main :is(.dm-message
 #main :is(#docs,.s1-library-organized,.course-detail-resources) :is(.docicon,.library-resource-icon){background:color-mix(in srgb,var(--mt-accent) 22%,var(--paper))!important;color:var(--mt-accent)!important;border-color:color-mix(in srgb,var(--mt-accent) 45%,var(--line))!important}
 #main :is(#docs,.s1-library-organized,.course-detail-resources) :is(.doc-compact,.library-resource){background:color-mix(in srgb,var(--mt-accent) 6%,var(--paper))!important}
 #main :is(#docs,.s1-library-organized,.course-detail-resources) :is(.doc-compact,.library-resource):hover{background:color-mix(in srgb,var(--mt-accent) 13%,var(--paper))!important}
-/* Glow restrained to the subject's simulation area and its entry card. */
-#main #tests .examcard{border-color:color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 62%,var(--line))!important;box-shadow:0 0 14px color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 27%,transparent)!important}
-@keyframes pm-exam-neon{0%,100%{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 15%,transparent))}50%{filter:drop-shadow(0 0 9px color-mix(in srgb,var(--subject-accent,var(--accent,var(--blue))) 40%,transparent))}}
-@media(prefers-reduced-motion:no-preference){html:not([data-ps-motion="off"]):not([data-ps-motion="minimal"]) #main #tests .examcard{animation:pm-exam-neon 3.8s ease-in-out infinite!important}}
 </style>
 
 <style id="psico-home-faceted-glass">
@@ -3655,6 +3653,9 @@ window.PSICOMOODLE_NEW_CONTENT?.apply(SEMESTER_DB['2026/2']);
 window.PSICO_FIRST_SEMESTER?.apply(SEMESTER_DB['2026/1']);
 window.PSICO_FINAL_EXAMS?.apply(SEMESTER_DB['2026/2']);
 window.PSICO_FINAL_GUIDES?.apply(SEMESTER_DB['2026/2']);
+const practice=window.PsicoSimulados;
+practice.install(SEMESTER_DB['2026/1']);
+practice.install(SEMESTER_DB['2026/2']);
 // Abertura nova do site começa sempre no terceiro semestre.
  // Histórico, atualização da aba e retornos OAuth continuam a restaurar a tela real.
 let semester='2027/1';
@@ -3870,7 +3871,7 @@ const subjectKeys=k=>[
 ];
 const overallKeys=()=>Object.keys(DB.subjects).flatMap(k=>subjectKeys(k));
 const fmtPct=(n,total)=>total?Math.round(n/total*100):0;
-const isProgressDone=id=>isDone(id)||(id.startsWith('sim:')&&!!store.results[id.slice(4)]);
+const isProgressDone=id=>id.startsWith('sim:')?!!store.results[id.slice(4)]:isDone(id);
 const subjectProgress=k=>{
  const keys=[...new Set(subjectKeys(k))],manual=keys.filter(isProgressDone).length;
  const flash=window.PSICO_PRACTICE?.flashProgress?.(k,DB.topics[k]||[],semester)||{completed:0,total:0};
@@ -4439,21 +4440,7 @@ function examDifficulty(exam){if(exam?.sameDifficulty)return '<div class="exam-d
  const level=difficultyStep(exam),data=DIFFICULTY_STEPS[level-1];
  return '<div class="exam-difficulty" aria-label="Dificuldade '+level+' de 5 estrelas: '+data.label+'">'+difficultyStars(level)+'<span class="difficulty-caption">'+esc(data.label)+'</span></div>';
 }
-function examCard(e){
- const result=store.results[e.id];
- const total=e.questions.length;
- const essay=e.questions.filter(q=>q.type==='essay').length;
- const count=total+' '+(total===1?'questão':'questões')+(essay?' · '+essay+' '+(essay===1?'dissertativa':'dissertativas'):'');
- return '<article class="examcard ge-clean-card" style="--accent:'+color(e.subject)+'">'+
-  '<div class="ge-clean-head"><h3>'+esc(e.title)+'</h3>'+
-  '<div class="ge-clean-mark">'+doneBox('sim:'+e.id,'Visto')+'</div></div>'+
-  '<p class="ge-clean-specs">'+esc(count)+'</p>'+
-  (result?'<p class="ge-clean-result">✓ Entregue · '+(result.total===0?'respostas para revisar':result.correct+'/'+result.total+' acertos')+'</p>':'')+
-  '<button class="btn ge-clean-launch" type="button" data-action="test:'+esc(e.id)+'">'+
-   (result?'Ver correção':'Iniciar simulado')+
-   '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'+
-  '</button></article>';
-}
+function examCard(e){return practice.card(e,store,esc)}
 function materialFold(value){
  return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
 }
@@ -4649,9 +4636,11 @@ function organizedSubjectMaterials(materials,libraryView=false,subjectId=''){
  });
  return materials.some(m=>m.available)?organizedMaterialBlock(materials,false,libraryView):'<div class="empty">Nenhum material publicado nesta disciplina.</div>';
 }
-// Uma prova publicada por nível; os registros extras continuam guardados sem aparecer nesta aba.
+// A edição publicada tem IDs próprios. Tentativas anteriores seguem no arquivo da disciplina.
 function readyExamsFor(subject){
  const base=DB.exams.filter(e=>e.subject===subject);
+ const currentSet=base.filter(e=>e.practice);
+ if(currentSet.length)return currentSet;
  const currentRevision=subject==='familia'?window.PSICO_FINAL_EXAMS?.familyVersion:
   subject==='meta'?window.PSICO_FINAL_EXAMS?.metaVersion:
   subject==='grupos'?window.PSICO_FINAL_EXAMS?.groupVersion:
@@ -4857,9 +4846,9 @@ function courseResume(k){
  if(last?.area==='test')exams.sort((a,b)=>Number(b.id===last.id)-Number(a.id===last.id));
  for(const ex of exams){
   const answers=getAnswers(ex.id),filled=q=>String(answers[q.id]??'').trim()!=='',done=ex.questions.filter(filled).length;
-  if(!done)continue;
-  const pos=ex.questions.findIndex(q=>!filled(q)),total=ex.questions.length;
-  return {area:'test',id:ex.id,qid:pos>=0?ex.questions[pos].id:null,title:ex.title||'Simulado '+ex.model,desc:done+' de '+total+' '+(done===1?'respondida':'respondidas')+(pos<0?' · Falta entregar':''),done,total};
+  if(!done&&!store.answers[ex.id])continue;
+  const pos=ex.practice?Number(answers._page)||0:ex.questions.findIndex(q=>!filled(q)),total=ex.questions.length;
+  return {area:'test',id:ex.id,qid:pos>=0?ex.questions[pos].id:null,title:ex.title||'Simulado '+ex.model,desc:done+' de '+total+' '+(done===1?'respondida':'respondidas')+(done===total?' · Falta entregar':''),done,total};
  }
  if(topics.some((_,i)=>isDone(topicProgressKey(k,i))))return review(0);
  return null;
@@ -4917,7 +4906,23 @@ function continueCourse(){
 function renderExams(){return `${head('Simulados','Provas para praticar','Simulados das disciplinas com questões comentadas e conteúdos correspondentes à revisão atual de cada matéria.')}
 <p class="small muted" style="margin-top:19px">Responda aos simulados e consulte a correção depois da entrega.</p>${Object.keys(DB.subjects).sort((a,b)=>DB.subjects[a].date.localeCompare(DB.subjects[b].date)).map(k=>`<section class="section"><div class="sectiontop"><h2 style="border-left:4px solid ${color(k)};padding-left:10px">${esc(getSubject(k).name)}</h2><button class="plainlink" data-action="subject:${k}">Ver matéria</button></div><div class="examgrid exam-grid-5">${DB.exams.filter(e=>e.subject===k).map(examCard).join('')}</div></section>`).join('')}`}
 function getAnswers(id){return store.answers[id]||{};}
-function renderTest(id){const exam=DB.exams.find(e=>e.id===id);if(!exam)return renderHome();const subj=getSubject(exam.subject),ans=getAnswers(id),r=store.results[id];const answered=exam.questions.filter(q=>String(ans[q.id]??'').trim()!=='').length;return `<button class="back" data-action="subjectTests:${exam.subject}">← Voltar para ${esc(subj.name)}</button><div class="panel" style="border-top:3px solid ${color(exam.subject)}"><div class="eyebrow">${esc(subj.name)} · ${esc(exam.title)}</div><h1 class="h1">Simulado ${exam.model}</h1><div class="exam-test-difficulty">${exam.sameDifficulty?'Padrão de dificuldade equivalente à prova':difficultyStars(difficultyStep(exam))+' <span>'+esc(DIFFICULTY_STEPS[difficultyStep(exam)-1].label)+'</span>'}</div><div style="margin:10px 0 14px">${doneBox(`sim:${id}`)}</div><p class="lead">${exam.subject==="grupos"&&exam.revision===window.PSICO_FINAL_EXAMS?.groupVersion?"Relacione cenas de Escritores da Liberdade aos conceitos de Moreno e Carl Rogers. Justifique cada análise. Este simulado tem cinco questões dissertativas, com critérios e respostas orientativas após a entrega.":esc(subj.style)}</p><div class="statline"><span>${answered} de ${exam.questions.length} respondidas</span><span>${r?'Correção liberada':'Em andamento'}</span></div><div class="progressline"><div style="width:${answered/exam.questions.length*100}%"></div></div></div>
+function renderTest(id){
+ const exam=DB.exams.find(e=>e.id===id);
+ if(!exam)return renderHome();
+ if(exam.practice){
+  if(!exam.loaded&&!practice.failures.has(exam.subject)){
+   practice.load(DB,exam.subject).then(()=>{
+    if(current.page==='test'&&current.exam===id)render();
+   });
+  }
+  if(exam.loaded&&!store.answers[id]&&!store.results[id]){
+   store.answers[id]={_page:0};
+   courseRemember(exam.subject,{area:'test',id});
+   persist();
+  }
+  return practice.test(exam,store,esc);
+ }
+ const subj=getSubject(exam.subject),ans=getAnswers(id),r=store.results[id];const answered=exam.questions.filter(q=>String(ans[q.id]??'').trim()!=='').length;return `<button class="back" data-action="subjectTests:${exam.subject}">← Voltar para ${esc(subj.name)}</button><div class="panel" style="border-top:3px solid ${color(exam.subject)}"><div class="eyebrow">${esc(subj.name)} · ${esc(exam.title)}</div><h1 class="h1">Simulado ${exam.model}</h1><div class="exam-test-difficulty">${exam.sameDifficulty?'Padrão de dificuldade equivalente à prova':difficultyStars(difficultyStep(exam))+' <span>'+esc(DIFFICULTY_STEPS[difficultyStep(exam)-1].label)+'</span>'}</div><p class="lead">${exam.subject==="grupos"&&exam.revision===window.PSICO_FINAL_EXAMS?.groupVersion?"Relacione cenas de Escritores da Liberdade aos conceitos de Moreno e Carl Rogers. Justifique cada análise. Este simulado tem cinco questões dissertativas, com critérios e respostas orientativas após a entrega.":esc(subj.style)}</p><div class="statline"><span>${answered} de ${exam.questions.length} respondidas</span><span>${r?'Correção liberada':'Em andamento'}</span></div><div class="progressline"><div style="width:${answered/exam.questions.length*100}%"></div></div></div>
 ${r?`<section class="section"><div class="panel"><h2 style="margin:0 0 12px">Resultado da tentativa</h2><div class="resultstats"><div class="resultstat"><strong>${r.total===0?exam.questions.length:[r.correct,r.total].join("/")}</strong><span class="small">${r.total===0?"Dissertativas entregues":"Objetivas / V-F"}</span></div><div class="resultstat"><strong>${r.total===0?"—":Math.round(100*r.correct/(r.total||1))+"%"}</strong><span class="small">${r.total===0?"Revisão orientativa":"Aproveitamento objetivo"}</span></div><div class="resultstat"><strong>${exam.questions.filter(q=>q.type==='essay').length}</strong><span class="small">Dissertativas para revisar</span></div></div><p class="small muted" style="margin-top:12px">Dissertativas: consulte os critérios e a resposta orientativa para revisar.</p><div class="actions" style="margin-top:14px">${button('Imprimir correção','print','btn ghost')}</div></div></section>`:''}
 <section class="section">${exam.questions.map((q,i)=>questionHTML(q,i,ans[q.id],!!r)).join('')}</section>
 <div class="panel" style="display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap"><span class="small">${answered}/${exam.questions.length} questões respondidas · ${exam.questions.filter(q=>q.type==='essay').length} dissertativas</span><div class="actions">${button('Salvar andamento','save','btn ghost')}${button(r?'Voltar aos simulados':'Entregar e corrigir',r?`subjectTests:${exam.subject}`:`submit:${id}`,'btn')}</div></div><div class="footer">As correções objetivas explicam todas as opções. As respostas dissertativas exigem julgamento contextual, por isso disponibilizamos critérios e avaliação via ChatGPT em etapa manual.</div>`}
@@ -5773,14 +5778,16 @@ function geFinishDraft(id){
 function geSubjectName(id){return DB.subjects[id]?.name||id}
 function geExamCard(exam){
  const submitted=geSubmission(exam.id),mine=exam.creator_id===geUser()?.id,sharing=ge.shareExamId===exam.id;
+ let started=!!ge.answers[exam.id];
+ if(!started&&geUser())try{started=!!localStorage.getItem('uentzoul_exam_draft_'+geUser().id+'_'+exam.id)}catch(_){}
  const recipients=ge.profiles.filter(p=>p.user_id!==geUser()?.id);
  const sent=ge.invites.filter(x=>x.exam_id===exam.id&&x.sender_id===geUser()?.id);
- return '<article class="ge-card" style="--accent:'+color(exam.subject)+'">'+
+ return '<article class="ge-card" data-status="'+(submitted?'done':started?'active':'new')+'" style="--accent:'+color(exam.subject)+'">'+
   '<div class="ge-card-head"><span class="pill">'+(mine?'Meu simulado':'Compartilhado comigo')+'</span><span class="ge-difficulty">'+(exam.difficulty==='dificil'?'Difícil':'Normal')+'</span></div>'+
   '<h3>'+esc(String(exam.title||'').startsWith('Simulado de trabalho — ')?exam.title:geSubjectName(exam.subject))+'</h3><p>'+(exam.questions.every(q=>q.type==='essay')?exam.questions.length+' dissertativas':exam.questions.filter(q=>q.type==='choice').length+' objetivas'+(exam.questions.some(q=>q.type==='essay')?' e '+exam.questions.filter(q=>q.type==='essay').length+' dissertativas':''))+'</p><small>'+
   new Date(exam.created_at).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'})+
-  '</small><div class="ge-card-foot"><span class="pill '+(submitted?'ok':'')+'">'+(submitted?'Entregue':'Não entregue')+'</span>'+
-  '<button type="button" data-ge-open="'+esc(exam.id)+'">'+(submitted?'Rever':'Responder')+'</button></div>'+
+  '</small><div class="ge-card-foot"><span class="pill '+(submitted?'ok':'')+'">'+(submitted?'Entregue':started?'Em andamento':'Não iniciado')+'</span>'+
+  '<button type="button" data-ge-open="'+esc(exam.id)+'">'+(submitted?'Rever':started?'Continuar':'Responder')+'</button></div>'+
   '<div class="ge-card-actions">'+
   (mine?'<button type="button" class="btn sm light" data-ge-share-open="'+esc(exam.id)+'">Compartilhar'+(sent.length?' ('+sent.length+')':'')+'</button>':'')+
   '<button type="button" class="btn sm light" data-ge-hide="'+esc(exam.id)+'">Retirar da minha lista</button></div>'+
@@ -5930,6 +5937,7 @@ function geRenderList(subjectScope=null){
 function geRenderExam(){
  const exam=ge.exams.find(e=>e.id===ge.selected&&e.semester===semester);if(!exam){ge.selected=null;return geRenderList()}
  const submission=geSubmission(exam.id),review=!!submission,answers=review?submission.answers:geDraft(exam.id);
+ if(!review)geSaveDraft(exam.id);
  const objectiveCount=exam.questions.filter(q=>q.type==='choice').length,essayCount=exam.questions.length-objectiveCount;
  const details=review?(submission.feedback?.details||[]):[];
  const complete=answers.filter((v,i)=>i<objectiveCount?["0","1","2","3","4"].includes(String(v)):String(v).trim().length>=20).length;
@@ -6127,35 +6135,17 @@ renderSubject=function(k){
    html.slice(end+'</section>'.length);
  }
  if(ge.creatingSubject===k){return html.slice(0,start)+'<section class="section" id="tests"><button type="button" class="back" data-ge-cancel-create>← Voltar aos simulados da disciplina</button>'+geRenderList(k)+'</section>'+html.slice(end+'</section>'.length);}
- const archived=DB.exams.filter(e=>e.subject===k&&!ready.some(item=>item.id===e.id)&&store.results[e.id]);
- const readyGroup='<div class="subject-sim-group"><div class="subject-sim-heading"><div><h3>Simulados prontos</h3>'+
-  '<p>Provas já preparadas para praticar e revisar o conteúdo.</p></div>'+
-  '<span class="subject-sim-count">'+ready.length+' '+(ready.length===1?'simulado':'simulados')+'</span></div>'+
-  (ready.length?'<div class="subject-sim-ready">'+ready.map(examCard).join('')+'</div>':
-   '<div class="subject-sim-status">Ainda não há simulados prontos para esta matéria.</div>')+'</div>';
+ const archived=DB.exams.filter(e=>e.subject===k&&!ready.some(item=>item.id===e.id)&&(store.results[e.id]||store.answers[e.id]));
+ if(ready[0]?.practice&&!practice.failures.has(k))practice.load(DB,k);
  let created='';
- if(!user)created='<div class="subject-sim-status">Entre na sua conta para consultar os simulados criados ou recebidos.'+
-  '<div><button type="button" class="subject-sim-create" data-action="tz-login">Entrar na conta</button></div></div>';
- else if(ge.loading&&!ge.loaded)created='<div class="subject-sim-status">Carregando os simulados da sua conta…</div>';
- else if(ge.error&&!ge.loaded)created='<div class="subject-sim-status">'+esc(ge.error)+'</div>';
+ if(user&&ge.error&&!ge.loaded)created='<div class="subject-sim-status">'+esc(ge.error)+' <button type="button" class="sm-back" data-ge-refresh>Atualizar</button></div>';
  else if(visible.length)created='<div class="subject-sim-created">'+visible.map(geExamCard).join('')+'</div>';
- else created='<div class="subject-sim-status">Nenhum simulado criado ou compartilhado nesta disciplina até agora.</div>';
- const createdGroup='<div class="subject-sim-group"><div class="subject-sim-heading"><div><h3>Simulados criados</h3>'+
-  '<p>Provas geradas por ti ou compartilhadas contigo.</p></div>'+
-  (user?'<button type="button" class="subject-sim-create" data-action="subjectCreateExam">+ Criar simulado</button>':'')+
-  '</div>'+created+'</div>';
- const section='<section class="section" id="tests"><div class="sectiontop"><h2>Simulados</h2></div>'+geOriginDetails()+
-  '<div class="subject-sim-groups">'+readyGroup+createdGroup+'</div>'+(archived.length?'<details class="ge-old-archive"><summary>Simulados anteriores concluídos · consultar correções</summary><div class="examgrid">'+archived.map(examCard).join('')+'</div></details>':'')+'</section>';
+ else if(user&&ge.loading&&!ge.loaded)created='<p role="status">Consultando sua conta…</p>';
+ const section=practice.library(ready,archived,created,user,store,esc);
  return html.slice(0,start)+section+html.slice(end+'</section>'.length);
 };
 function geOriginDetails(){
- if(semester==='2026/1')return '<details class="ge-origin-explain"><summary><span class="ge-origin-icon" aria-hidden="true">?</span> Como foram feitos os simulados?</summary>'+
- '<div class="ge-origin-copy"><p>Os cinco simulados de cada disciplina foram criados como exercícios de retomada do primeiro semestre a partir dos conceitos, exemplos e referências do acervo cadastrado. A dificuldade é equivalente entre os modelos, sem aumentar artificialmente a cada prova.</p>'+
- '<p>São exercícios autorais para relembrar, e não avaliações oficiais nem reprodução de provas aplicadas. Os simulados personalizados usam a mesma tela e as mesmas opções do segundo semestre, mas consultam apenas a base temática do primeiro.</p></div></details>';
- return '<details class="ge-origin-explain"><summary><span class="ge-origin-icon" aria-hidden="true">?</span> Como foram feitos os simulados?</summary>'+
- '<div class="ge-origin-copy"><p>Estudantes compartilharam provas e exemplos de avaliações anteriores. Eles foram analisados para entender o estilo de cobrança de cada professor, como a forma dos enunciados, os conceitos mais explorados, a aplicação de casos e o nível de justificativa pedido. Com essas referências e os conteúdos previstos para a avaliação final, foram criadas questões inéditas que procuram se aproximar desse estilo.</p>'+
- '<p>Nem todas as disciplinas tiveram a mesma quantidade de provas como referência. <strong>Os simulados não são provas oficiais nem uma previsão do que será cobrado.</strong> São ferramentas de treino e revisão.</p>'+
- '<p>Em Psicologia de Grupos, os cinco simulados prontos relacionam cenas de <em>Escritores da Liberdade</em> com conceitos de Moreno e Carl Rogers. Cada modelo tem cinco questões dissertativas e respostas orientativas.</p></div></details>';
+ return '<p>Exercícios autorais com correção comentada e desafio opcional.</p>';
 }
 function geReadyLibrary(){
  const subjects=Object.keys(DB.subjects);
@@ -6920,11 +6910,49 @@ function onAction(act,source=null){
  if(act==='prevAudio')return current.audioSubject==='tcc'?openChapter(currentChapter-1):openEpisode(currentEpisode-1);
  if(act==='nextAudio')return current.audioSubject==='tcc'?openChapter(currentChapter+1):openEpisode(currentEpisode+1);
  if(act.startsWith('ai:'))return copyForAI(act.slice(3));}
+function movePractice(exam,i){
+ if(!exam?.practice||!exam.loaded||store.results[exam.id]||!exam.questions[i])return;
+ store.answers[exam.id]._page=i;
+ persist();
+ render();
+ const question=document.querySelector('.sm-reader legend');
+ question?.focus({preventScroll:true});
+ if(question&&question.getBoundingClientRect().top<90)document.querySelector('.sm-tracker')?.scrollIntoView({block:'start',behavior:'instant'});
+}
+document.addEventListener('click',event=>{
+ if(current.page!=='test')return;
+ const control=event.target.closest('[data-sm-page],[data-sm-filter],[data-sm-retry]');
+ if(!control)return;
+ const exam=DB.exams.find(e=>e.id===current.exam);
+ if(!exam?.practice)return;
+ if(control.hasAttribute('data-sm-retry')){
+  practice.failures.delete(exam.subject);render();return;
+ }
+ if(control.hasAttribute('data-sm-filter')){
+  const filter=control.getAttribute('aria-pressed')!=='true';
+  control.setAttribute('aria-pressed',String(filter));
+  control.textContent=filter?'Mostrar todas':'Mostrar só os erros ('+document.querySelectorAll('.sm-review [data-correct="false"]').length+')';
+  control.closest('.sm-review').classList.toggle('sm-errors',filter);
+  return;
+ }
+ movePractice(exam,Number(control.dataset.smPage));
+});
+document.addEventListener('input',e=>{
+ if(current.page==='test'&&e.target.matches('[data-sm-note]')&&store.results[current.exam]){
+  const answers=store.answers[current.exam]??={};
+  answers._note=e.target.value;persist();
+ }
+});
 async function submit(id){
  if(store.results[id]){toast('Este simulado já foi entregue e só pode ser consultado.');return;}
  const exam=DB.exams.find(e=>e.id===id);if(!exam)return;
  const answers=getAnswers(id),objective=exam.questions.filter(q=>q.type!=='essay');
  const blanks=exam.questions.filter(q=>String(answers[q.id]??'').trim()==='').length;
+ if(exam.practice&&blanks){
+  movePractice(exam,exam.questions.findIndex(q=>!String(answers[q.id]??'').trim()));
+  toast(blanks===1?'Falta uma resposta.':`Faltam ${blanks} respostas.`);
+  return;
+ }
  if(blanks&&!confirm(blanks+' questão(ões) ainda não respondida(s). Corrigir mesmo assim?'))return;
  const correct=objective.filter(q=>String(answers[q.id])===String(q.answer)).length;
  store.results[id]={correct,total:objective.length,date:new Date().toISOString()};
@@ -7051,7 +7079,23 @@ document.addEventListener('change',e=>{if(!e.target.matches('[data-complete]'))r
   }
  }
 });
-document.addEventListener('change',e=>{const q=e.target.dataset.qid;if(!q||current.page!=='test')return;if(!store.answers[current.exam])store.answers[current.exam]={};store.answers[current.exam][q]=e.target.value;persist();let line=document.querySelector('.statline span');if(line){const ex=DB.exams.find(x=>x.id===current.exam);let n=ex.questions.filter(x=>String(store.answers[current.exam][x.id]??'').trim()).length;line.textContent=`${n} de ${ex.questions.length} respondidas`;let pb=document.querySelector('.progressline>div');if(pb)pb.style.width=`${n/ex.questions.length*100}%`}});
+document.addEventListener('change',e=>{const q=e.target.dataset.qid;if(!q||current.page!=='test'||store.results[current.exam])return;if(!store.answers[current.exam])store.answers[current.exam]={};store.answers[current.exam][q]=e.target.value;persist();
+ const tracker=document.querySelector('.sm-tracker');
+ if(tracker){
+  const ex=DB.exams.find(x=>x.id===current.exam),answers=getAnswers(current.exam);
+  const n=practice.count(ex,answers);
+  tracker.querySelector('.sm-count').textContent=n+' de '+ex.questions.length+' respondidas';
+  const next=document.querySelector('.sm-sheet footer .sm-primary[data-sm-page]');
+  if(next&&n===ex.questions.length){
+   next.removeAttribute('data-sm-page');
+   next.dataset.action='submit:'+ex.id;
+   next.textContent='Entregar e corrigir';
+  }
+  const step=tracker.querySelector('[aria-current]');
+  step.classList.add('filled');step.setAttribute('aria-label','Questão '+step.textContent+', respondida');
+  return;
+ }
+ let line=document.querySelector('.statline span');if(line){const ex=DB.exams.find(x=>x.id===current.exam);let n=ex.questions.filter(x=>String(store.answers[current.exam][x.id]??'').trim()).length;line.textContent=`${n} de ${ex.questions.length} respondidas`;let pb=document.querySelector('.progressline>div');if(pb)pb.style.width=`${n/ex.questions.length*100}%`}});
 document.addEventListener('change',e=>{if(e.target.id==='chooseAllAudio'){addAudioFiles(e.target.files);return}if(e.target.id==='chooseAudio'){addAudioFiles(e.target.files,true);return}if(e.target.id==='importProgress'){const f=e.target.files?.[0];if(!f)return;f.text().then(x=>{try{const d=JSON.parse(x);if(!d||typeof d!=='object'||!d.answers||!d.results)throw 0;store.answers={...store.answers,...d.answers};store.results={...store.results,...d.results};persist();render();toast('Progresso importado.')}catch{toast('Arquivo de progresso inválido.')}});return}},true);
 document.addEventListener('input',e=>{if(e.target.id==='matSearch'){current.search=e.target.value;
  const q=current.search.toLocaleLowerCase();
@@ -9863,7 +9907,9 @@ document.addEventListener('keydown',e=>{
 
 window.uentzoulAIAuth={user:()=>onlineUser,client:()=>client,getSession:async()=>{if(!client)return null;const r=await client.auth.getSession();return r?.data?.session||null},openLogin:()=>showModal('login')};
 window.uentzoulSettingsAccount=()=>onlineUser?{name:remoteProfile?.display_name||'Estudante',email:onlineUser.email||'',avatar:remoteProfile?.avatar_url||'',createdAt:remoteProfile?.created_at||onlineUser.created_at||'',bio:remoteProfile?.bio||'',studySemester:remoteProfile?.study_semester||null,studyShift:remoteProfile?.study_shift||''}:null;
-bridge.switchTo('guest-session',{answers:{},results:{},bookmarks:{},completed:{}});
+// Recupera apenas as tentativas do visitante, nunca as respostas de um perfil conectado.
+const guestProgress=bridge.readSaved('guest-session');
+bridge.switchTo('guest-session',{answers:guestProgress.answers,results:guestProgress.results});
 /* Módulos do chat integrados no mesmo escopo da sessão autenticada. */
 /* Fonte: chat-admin-maintenance.js */
 /* PsicoMoodle — anotações de manutenção, só do administrador. */
@@ -10498,7 +10544,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-togg
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
-<script id="pm-tutorial-script" src="spotlight-tour.js?v=20261219-campus-v3" defer></script>
+<script id="pm-tutorial-script" src="spotlight-tour.js?v=20261220-pratica-01" defer></script>
 <script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261201-fullview2" defer></script><script src="podcast-studio.js?v=20261215-fluid-v1" defer></script>
 <script src="site-version.js?v=20261220-p15"></script>
 <script src="psico-notifications.js?v=20261220-rascunho" defer></script>
