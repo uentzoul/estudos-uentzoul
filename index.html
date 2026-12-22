@@ -2389,7 +2389,7 @@ html[data-theme="dark"] .tz-library-download{background:#26374c;border-color:#45
 <script src="trilha-integrada.js?v=20261117-clareza-v2"></script>
 <link rel="stylesheet" href="materiais-editor.css?v=20261118-library-sync-v4">
 <link id="pm-course-manager-style" rel="stylesheet" href="course-week-manager.css?v=20261204-moodle-grid-v1">
-<script src="materiais-editor.js?v=20261118-no-blink-v6"></script>
+<script src="materiais-editor.js?v=20261222-reading-v1"></script>
 <script id="pm-course-manager-script" src="course-week-manager.js?v=20261220-retain-week"></script>
 <script src="psico-study.js?v=20261215-fluid-v1"></script>
 <link rel="stylesheet" href="members-drawer-tab.css?v=20261113-1">
@@ -2892,6 +2892,59 @@ html .dashboard-hero.slogan-hero .slogan-title-accent{color:var(--blue)}
 .daily-reading-list{display:grid;gap:7px;margin:12px 0}
 .daily-reading-list>div{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;font-size:12px}
 .daily-reading-list small{display:block;color:var(--muted);overflow-wrap:anywhere}
+/* O arquivo usa a miniatura privada da disciplina. A folha ocupa o mesmo espaço até carregar. */
+.home-reading-file{cursor:pointer;gap:clamp(14px,1.35vw,24px);align-items:center}
+.home-reading-file[data-opening=true]{cursor:progress}
+.home-reading-file:disabled{cursor:default}
+.home-reading-file .reading-paper{position:relative;isolation:isolate;display:block;width:var(--cover,74px);flex:0 0 var(--cover,74px);aspect-ratio:1/1.34;margin:5px 4px 7px 3px}
+.reading-paper:before,.reading-paper .reading-page{position:absolute;inset:0;display:block;overflow:hidden;border-radius:3px 5px 5px 3px;border:1px solid #988cab50;background:#fff;box-shadow:0 4px 10px #100b2b20,0 1px 2px #100b2b1f}
+.reading-paper:before{content:"";background:#e4dff4;transform:rotate(6deg) translate(2%,-1%);box-shadow:0 5px 14px #130d3329}
+.reading-page:empty:before{content:"";position:absolute;inset:14% 14% 20%;background:linear-gradient(#655599,#655599) 0 0/70% 8% no-repeat,linear-gradient(#ab9fd0,#ab9fd0) 0 14%/48% 5% no-repeat,repeating-linear-gradient(#d4d0e1 0 2px,transparent 2px 7px) 0 100%/100% 68% no-repeat}
+.reading-page img{height:100%;width:100%;display:block;object-fit:cover;object-position:center top}
+.reading-format{position:absolute;bottom:6%;left:-5%;font:750 10px/1.2 system-ui,sans-serif;letter-spacing:.05em;color:#fff;background:#5d479a;box-shadow:0 2px 5px #110c3226;padding:3px 6px;border-radius:4px}
+.home-reading-row .home-reading-copy>.reading-kind,.home-reading-row .home-reading-copy>.reading-file-action{color:var(--pt-link,var(--blue));line-height:1.35;font-size:13px;font-weight:650}
+.home-reading-file .home-reading-copy>.reading-file-action{display:flex;align-items:center;gap:5px;margin-top:4px}
+.home-reading-file .reading-file-action svg{width:15px;height:15px;flex:0 0 15px}
+#main .home-reading-primary.has-more .home-reading-file .home-reading-description{display:block;line-height:1.35}
+.home-reading-file:disabled .reading-file-action{color:var(--muted)}
+#homeReadingPopover .home-reading-file{--cover:48px;padding-block:13px!important}
+#homeReadingPopover .reading-format{font-size:8px;padding:2px 4px}
+#homeReadingPopover .home-reading-file .home-reading-copy>span{font-size:12px}
+@container leitura (max-width:510px){
+ #main .home-reading-file{--cover:60px}
+ #main .home-reading-file .home-reading-copy>.reading-kind{font-size:12px}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ button.home-reading-file .reading-paper{transition:transform .18s ease}
+ button.home-reading-file:enabled:hover .reading-paper{transform:translateY(-3px)}
+ button.home-reading-file:enabled:hover .reading-file-action{text-decoration:underline;text-underline-offset:3px}
+}
+#dailyReadingDialog,#dailyReadingAccess{box-sizing:border-box;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:clamp(15px,3vw,26px);border-radius:20px;overscroll-behavior:contain;max-width:calc(100vw - 24px);max-height:90dvh}
+#dailyReadingAccess{width:min(590px,calc(100% - 24px))}
+#dailyReadingAccess::backdrop,#dailyReadingDialog::backdrop{background:#09051f88}
+#dailyReadingAccess .academic-access{min-height:0;padding:12px 0}
+#dailyReadingAccess [data-close]{float:right}
+#dailyReadingDialog [data-close],#dailyReadingAccess [data-close]{font:400 22px/1 system-ui;color:var(--ink);background:transparent;border:0;width:34px;height:34px;border-radius:50%;cursor:pointer}
+#dailyReadingDialog p{line-height:1.5;font-size:13px}
+#dailyReadingDialog :is(form,fieldset,label,.daily-reading-list>div>div){min-width:0}
+#dailyReadingDialog fieldset{display:grid;gap:12px;padding:0;border:none;margin:0}
+#dailyReadingDialog [hidden]{display:none!important}
+#dailyReadingDialog .daily-source,#dailyReadingDialog .daily-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#dailyReadingDialog .daily-source{gap:4px;padding:4px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
+#dailyReadingDialog .daily-source button{border:1px solid transparent;border-radius:9px;color:var(--muted);background:transparent;min-height:40px;font:inherit;font-size:13px;font-weight:600;padding:6px}
+#dailyReadingDialog .daily-source [aria-pressed=true]{background:var(--paper);color:var(--pt-link,var(--blue));border-color:var(--line);box-shadow:0 1px 4px #100b2b11}
+#dailyReadingDialog input,#dailyReadingDialog select{font:inherit;font-size:14px;font-weight:450;min-height:41px;max-width:100%;text-overflow:ellipsis}
+#dailyReadingDialog [data-filename]{overflow-wrap:anywhere;margin:-6px 0 0;font-size:12px}
+#dailyReadingDialog [data-example] .home-reading-file{padding:14px 0;cursor:default}
+#dailyReadingDialog [data-status]:empty{display:none}
+#dailyReadingDialog .daily-reading-list{overflow-wrap:anywhere}
+#dailyReadingDialog .daily-reading-list button{color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+#dailyReadingDialog [type=submit]:disabled{opacity:.55;cursor:default}
+@media(max-width:520px){
+ #dailyReadingDialog input,#dailyReadingDialog select{font-size:16px}
+ #dailyReadingDialog .daily-pair{grid-template-columns:minmax(0,1fr)}
+ #dailyReadingDialog .home-reading-file{--cover:52px}
+}
 @media(max-width:480px){.home-reading-actions{gap:6px}.home-reading-add span{display:none}}
 .home-day-head .home-section-link{display:inline-flex;align-items:center;justify-content:flex-end;gap:7px;flex:none;white-space:nowrap;padding:5px 0;border:0;background:transparent!important;box-shadow:none!important;border-radius:0;color:var(--muted);font-size:12px;font-weight:600;line-height:1.4;transition:color .18s ease}
 .home-section-link .home-link-label{border-bottom:1px solid transparent;transition:border-color .18s ease}
@@ -3712,6 +3765,7 @@ for(const m of LIBRARY_MATERIALS){
  if(m._libraryWasLocal){m.available=false;m.url='';}
 }
 window.uentzoulLibraryApp={
+ readingSubjects:()=>Object.fromEntries(Object.entries(SEMESTER_DB).map(([term,db])=>[term,Object.fromEntries(Object.entries(db.subjects).map(([id,s])=>[id,s.name]))])),
  semester:()=>semester,
  subjects:()=>Object.fromEntries([['geral','Cadernos integrados'],...Object.entries(DB.subjects).map(([k,v])=>[k,v.name])]),
  items:()=> (semester==='2026/1'?SEMESTER_DB['2026/1'].materials:LIBRARY_MATERIALS).filter(m=>!/^https?:\/\//i.test(m._libraryLegacyUrl) && (m._libraryWasLocal||!m._libraryBaseAvailable)).map(m=>({
@@ -4283,7 +4337,7 @@ function renderHomeToday(){
   preview=false,admin=false,scheduled=[],readings=[],addReading='',multi=false,
   readingContent='<p class="home-day-empty" aria-hidden="true"></p>'}={}){
   return '<div class="home-daily" data-home-archive="'+archived+'" data-pt-date="'+esc(classDay?.date||'')+'" data-home-schedule-ready="'+scheduleReady+'" data-home-reading-ready="'+readingReady+'" data-home-preview="'+(preview?'true':'false')+'" data-home-admin="'+String(admin)+'" data-reading-date="'+esc(date)+'"><section class="home-day-panel home-schedule" aria-labelledby="homeDayHeading">'+(globalThis.PTInicio?.panorama||'')+'<div class="home-day-head"><div><h2 id="homeDayHeading">' + (classDay?.date===date?'Aulas de hoje':classDay?'Próximas aulas':'Aulas')+'</h2>'+(archived?'':'<p>'+(classDay?esc(dateLabel)+' · Turma '+selectedClassGroup:'Turma '+selectedClassGroup)+'</p>')+'</div>'+(!archived&&agendaAvailable()?'<button class="home-section-link" type="button" data-action="agenda-tab:horarios"><svg class="pt-week-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 15h2M14 15h2"/></svg><span class="home-link-label">Ver semana</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button>':'')+'</div><div class="home-day-body home-schedule-body">'+schedule+'</div></section>'+
-  '<section class="home-day-panel home-reading" aria-labelledby="homeReadingHeading"><div class="home-day-head"><div><h2 id="homeReadingHeading">Leitura do dia</h2>'+(archived?'':'<p>'+(scheduled.length?scheduled.length+(scheduled.length===1?' leitura programada':' leituras programadas')+(preview?' · inclui prévia administrativa':''):preview?'Simulação administrativa · leituras fictícias':readings.some(r=>r.official)?'Referência do cronograma':readings.length?'Sugestão de revisão · sem leitura indicada hoje':'Hoje não há leitura programada.')+'</p>')+'</div><div class="home-reading-actions">'+addReading+'<button class="home-section-link" type="button" data-action="page:books"><span class="home-link-label">Biblioteca</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button></div></div>'+ '<div class="home-day-body home-reading-body">'+readingContent+(multi?'':'</div>')+'</section>'+(globalThis.PTInicio?.news()||'')+'</div>';
+  '<section class="home-day-panel home-reading" aria-labelledby="homeReadingHeading"><div class="home-day-head"><div><h2 id="homeReadingHeading">Leitura do dia</h2>'+(archived?'':'<p>'+(scheduled.length?scheduled.length+(scheduled.length===1?' leitura programada':' leituras programadas'):preview?'Simulação administrativa · exemplos de leitura':readings.some(r=>r.official)?'Referência do cronograma':readings.length?'Sugestão de revisão · sem leitura indicada hoje':'Hoje não há leitura programada.')+'</p>')+'</div><div class="home-reading-actions">'+addReading+'<button class="home-section-link" type="button" data-action="page:books"><span class="home-link-label">Biblioteca</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button></div></div>'+ '<div class="home-day-body home-reading-body">'+readingContent+(multi?'':'</div>')+'</section>'+(globalThis.PTInicio?.news()||'')+'</div>';
  }
  if(archived){homeRenderedDate='';return panels()}
  const date=homeLocalDate();homeRenderedDate=date;
@@ -4291,9 +4345,9 @@ function renderHomeToday(){
  const classDay=homeClassDate2027(date);
  const dateLabel=classDay?new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Sao_Paulo'}).format(new Date(classDay.date+'T12:00:00-03:00')):'';
  // Prévia temporária: administradores confirmados e conta individual de demonstração; sem gravar na agenda.
- const preview=date<'2027-01-01'&&homePreviewAllowed();
+ const previewAllowed=date<'2027-01-01'&&homePreviewAllowed();
  const known=semester==='2026/2';
- const plan=preview&&date>='2026-12-05'?homePreviewPlan(date):null;
+ const plan=previewAllowed&&date>='2026-12-05'?homePreviewPlan(date):null;
  const officialBlocks=classDay?.blocks||[];
  const timeline=homeClassTimeline(officialBlocks,officialBlocks.map(b=>({start:CLASS_PERIODS_2026_2[b.first].start,end:CLASS_PERIODS_2026_2[b.first+b.span-1].end})));
  const pos=n=>((n-timeline.start)/(timeline.end-timeline.start)*100).toFixed(5)+'%';
@@ -4304,19 +4358,22 @@ function renderHomeToday(){
  }).join('')+'</div>':'<p class="home-day-empty">'+'Nenhuma próxima aula cadastrada para a turma '+selectedClassGroup+'.'+'</p>';
  const dailyAPI=typeof window!=='undefined'?window.PSICO_DAILY_READINGS:null;
  const admin=typeof window!=='undefined'&&window.uentzoulAdminConfig?.isAdmin?.()===true;
- const scheduled=dailyAPI?.items(date)||[];
+ const scheduled=dailyAPI?.items(date,selectedClassGroup)||[];
  const scheduleReady=typeof window==='undefined'||(window.PSICO_HOME_AUTH_PENDING!==true&&(window.uentzoulAdminConfig?.isResolved?.()??true));
  const readingReady=scheduleReady&&(dailyAPI?.ready?.(date)??!(typeof window!=='undefined'&&window.uentzoulAIAuth?.client?.()));
+ const preview=previewAllowed;
  const baseReadings=preview?(plan?plan.readings:['demo','demo2'].filter(key=>HOME_READING_CHAPTERS[key]).map(key=>({...HOME_READING_CHAPTERS[key],key,official:false}))):known?homeReadingChoice(date,weekday,AGENDA_LESSONS_2026_2,Object.keys(DB.subjects).map(s=>({s,d:DB.subjects[s].date})).concat(AGENDA_EXTRA_EXAMS_2026_2.filter(e=>e.kind!=='original'))):[];
- const readings=[...scheduled,...baseReadings.filter(r=>!scheduled.some(x=>x.book===r.book&&x.chapter===r.chapter))];
+ const example=preview&&!scheduled.length?dailyAPI?.sample?.(date):null;
+ const readings=scheduled.length?scheduled:example?[example,...baseReadings.slice(0,2)]:baseReadings;
  const addReading=admin?'<button class="home-reading-add" type="button" data-action="home-reading-manage" aria-label="Adicionar ou gerenciar leituras do dia" title="Adicionar leitura">+ <span>Leitura</span></button>':'';
  const readingRows=readings.map(r=>{
+  if(r.materialId)return dailyAPI.fileRow(r);
   const item=r.key?HOME_READING_CHAPTERS[r.key]:null;
   const book=r.book||item?.book,cover=book?window.PSICO_BOOK_LIBRARY?.previewCover?.(book):'';
   const mini=cover|| (r.cover?'<span class="psb-cover-frame" style="--b0:#65146f;--b1:#aa238a;--b2:#dbb6d9"><span class="psb-spine"></span><span class="psb-cover-face"><span class="psb-cover-design"><span class="psb-cover-type">'+esc(r.title)+'</span></span><img class="psb-original-cover" src="'+esc(r.cover)+'" alt="" decoding="async" referrerpolicy="no-referrer" data-psico-fallback="hide"></span></span>':'');
   return '<button type="button" class="home-reading-row'+(mini?' home-reading-book-row':'')+'" '+(r.subject?'data-action="subject:'+esc(r.subject)+'"':r.key?'data-action="home-reading:'+esc(r.key)+'"':'data-action="agenda-tab:conteudos"'+(!agendaAvailable()?' disabled':''))+'>'+
   (mini?'<span class="home-reading-mini psb-book" aria-hidden="true">'+mini+'</span>':'')+
-  '<span class="home-reading-copy"><strong>'+esc(r.title)+'</strong>'+(r.author?'<span class="home-reading-author">'+esc(r.author)+'</span>':'')+'<span class="home-reading-chapter">'+esc(r.readingLabel||r.chapter)+'</span>'+(r.description?'<span class="home-reading-description">'+esc(r.description)+'</span>':'')+'</span>'+
+  '<span class="home-reading-copy">'+(r.subjectName?'<span class="reading-kind">'+esc(r.subjectName)+'</span>':'')+'<strong>'+esc(r.title)+'</strong>'+(r.author?'<span class="home-reading-author">'+esc(r.author)+'</span>':'')+'<span class="home-reading-chapter">'+esc(r.readingLabel||r.chapter)+'</span>'+(r.description?'<span class="home-reading-description">'+esc(r.description)+'</span>':'')+'</span>'+
   '<svg class="home-reading-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button>';
  });
  const multi=readingRows.length>1;
@@ -4341,6 +4398,7 @@ function setHomeReadingPopover(open,restoreFocus=false){
  if(open){
   panel.dataset.open='true';trigger.setAttribute('aria-expanded','true');homeReadingPopoverPosition();
   try{panel.showPopover?.()}catch(_){}
+  void window.PSICO_DAILY_READINGS?.hydrate?.(panel);
  }else{
   try{panel.hidePopover?.()}catch(_){}
   panel.dataset.open='false';trigger.setAttribute('aria-expanded','false');
@@ -4399,6 +4457,7 @@ function syncHomeChildren(parent,incoming,start=parent.firstChild){
  while(cursor){const following=cursor.nextSibling;cursor.remove();cursor=following}
 }
 function renderHomeContent(markup){
+ if(markup.includes('data-reading-thumbnail='))queueMicrotask(()=>window.PSICO_DAILY_READINGS?.hydrate?.());
  const main=$('main'),old=main.querySelector(':scope > .home-brand-hero');
  // Atualizações do início não podem desmontar uma revisão em andamento.
  if(main.classList.contains('vr-active')&&main.querySelector(':scope > #vr-root'))return;
@@ -6507,7 +6566,7 @@ async function refreshAcademicAccess(retry=false){
  academicAccess={owner,verified,failed,loading:false};
  const changed=!known||previous.verified!==verified||!!previous.failed!==failed;
  if(changed&&(restrictedAcademicPage()||current.page==='settings'))render();
- if(changed)window.uentzoulLibraryManager?.refresh?.();
+ if(changed){window.uentzoulLibraryManager?.refresh?.();window.PSICO_DAILY_READINGS?.accessChanged?.();}
 }
 document.addEventListener('click',event=>{
  if(event.target.closest('[data-academic-retry]')&&academicAccess.failed)void refreshAcademicAccess(true);
@@ -6813,13 +6872,19 @@ function downloadEpisodeAction(k,i){if(!DB.audio[k]||!Number.isInteger(i)||i<0||
 /* Recuperar os episódios baixados quando o site é aberto novamente. */
 const podcastDBOpening=openPodcastDB().then(()=>{const tx=podcastDB.transaction(POD_DB_STORE,'readonly'),req=tx.objectStore(POD_DB_STORE).getAllKeys();req.onsuccess=()=>{req.result.forEach(key=>episodeReady.add(key));if(isPodcastView())updatePickedAudioLabels()};return podcastDB}).catch(e=>{console.warn('Cache local indisponível',e);return null;});
 function openHomeReading(key,source=null){
- const simulated=key==='demo'||key==='demo2'||key.startsWith('preview-');
+ const sample=key.startsWith('sample-');
+ const simulated=sample||key==='demo'||key==='demo2'||key.startsWith('preview-');
  const date=homeLocalDate();
  if(simulated&&(semester!=='2027/1'||date>='2027-01-01'||!homePreviewAllowed()))return;
- const item=key.startsWith('preview-')?homePreviewPlan(date)?.readings.find(r=>r.key===key):Object.hasOwn(HOME_READING_CHAPTERS,key)?HOME_READING_CHAPTERS[key]:window.PSICO_DAILY_READINGS?.item(key,date);
- if(!item)return;
+ const daily=window.PSICO_DAILY_READINGS;
+ const item=sample?daily?.sample?.(date):key.startsWith('preview-')?homePreviewPlan(date)?.readings.find(r=>r.key===key):Object.hasOwn(HOME_READING_CHAPTERS,key)?HOME_READING_CHAPTERS[key]:daily?.item(key,date,selectedClassGroup);
+ if(!item||(sample&&item.key!==key))return;
  const row=source||document.querySelector('[data-action="home-reading:'+key+'"]');
  if(current.page!=='home'||row?.dataset.opening==='true')return;
+ if(item.materialId){
+  setHomeReadingPopover(false,!!row?.closest?.('#homeReadingPopover'));
+  void daily.openFile(item,row,toast);return;
+ }
  const library=window.PSICO_BOOK_LIBRARY;
  if(window.PSICO_ACADEMIC_ACCESS?.verified?.()&&!library?.openChapter){toast('Biblioteca ainda carregando. Tente novamente.');return;}
  let entered=false;
@@ -6870,7 +6935,7 @@ document.addEventListener('click',event=>{
 });
 function onAction(act,source=null){
  if(act==='courseResume')return continueCourse();
- if(act==='home-reading-manage'){if(window.uentzoulAdminConfig?.isAdmin?.()===true)void window.PSICO_DAILY_READINGS?.manage(homeLocalDate());return;}
+ if(act==='home-reading-manage'){if(window.uentzoulAdminConfig?.isAdmin?.()===true)void window.PSICO_DAILY_READINGS?.manage(homeLocalDate(),{groups:Object.keys(CLASS_GROUPS_2027_1),subjects:Object.values(DB.subjects).map(s=>s.name)});return;}
  if(act.startsWith('home-reading:')){
   openHomeReading(act.slice('home-reading:'.length),source);
   return;
@@ -10489,7 +10554,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-togg
 })();
 </script>
 <script src="library-content-analyzer.js?v=20261116-meta-p2"></script>
-<script src="library-manager.js?v=20261202-academic-gate"></script>
+<script src="library-manager.js?v=20261222-reading-v1"></script>
 <template id="psicoExtrasTemplate"><section id="psicoExtrasNative" aria-label="Jogos de Psicologia"><div class="extras-wrap">
  <section id="extrasGate" class="extras-gate" role="status">
   <div class="gate-symbol">✦</div>
@@ -10537,7 +10602,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-togg
 <script src="biblioteca-review.js?v=20261120-review-v1" defer></script>
 <script src="biblioteca-upload.js?v=20261120-member-release-v1" defer></script>
 <script src="biblioteca-livros.js?v=20261220-acesso1" defer></script>
-<script src="daily-readings.js?v=20261208-visible-v1" defer></script>
+<script src="daily-readings.js?v=20261222-reading-v1" defer></script>
 <script src="biblioteca-audiobooks.js?v=20261120-members-v1" defer></script>
 <script id="pm-chat-mobile-js" src="chat-mobile-viewport.js?v=20261117-group-call-v5" defer></script>
 <!-- Extensão integrada ao núcleo de mensagens. -->

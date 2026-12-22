@@ -276,6 +276,16 @@ function planBackfill(){
 window.addEventListener('uentzoul:library-updated',planBackfill);
 window.addEventListener('uentzoul:auth',planBackfill);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)planBackfill();});
-window.UentzoulMaterialPreviews={saveFromFile,backfill,previewRecord:rowFor};
+window.UentzoulMaterialPreviews={saveFromFile,backfill,previewRecord:rowFor,
+ async thumbnail(key){
+  if(!window.PSICO_ACADEMIC_ACCESS?.verified?.())return null;
+  const path=rowFor(key)?.preview_path;
+  if(!path)return null;
+  const image=await warmImage(path);
+  if(!image||!window.PSICO_ACADEMIC_ACCESS?.verified?.()||rowFor(key)?.preview_path!==path)return null;
+  const copy=image.cloneNode(false);copy.alt='';return copy;
+ }
+};
+window.dispatchEvent(new Event('uentzoul:material-previews-ready'));
 planBackfill();
 })();

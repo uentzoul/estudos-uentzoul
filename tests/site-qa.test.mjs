@@ -3229,3 +3229,54 @@ test('As oito disciplinas do terceiro semestre abrem sem recursos de outros per�
   assert.ok(shelf(key).includes('data-ptc-start="'+id+'"'),key);
  }
 });
+
+test('Leitura do dia reúne arquivo e capítulo por turma sem expor o caminho do material',async()=>{
+ const date='2027-03-01',opened=[],rows=[
+  {id:'1',material_id:'a',material_kind:'text',title:'Grécia',author:'Jefferson Silva Krug',subject_name:'História da Psicologia'},
+  {id:'2',material_id:'b',material_kind:'article',title:'Grécia 2 <img src=x>',subject_name:'História da Psicologia',class_group:'357',reading_label:'p. 2–4'},
+  {id:'3',book_id:'livro',title:'Psicologia',chapter:'Capítulo 3'},
+  {id:'4',material_id:'a',material_kind:'extra',title:'Grécia para a turma',class_group:'347'}
+ ];
+ const docs=['a','b'].map(id=>({material_id:id,resource_key:'chave-'+id,storage_path:'materials/'+id+'.pdf',file_subject:'2026/1::historia'}));
+ const db={from:()=>db,select:()=>db,eq:(key,value)=>{assert.equal(key,'reading_date');assert.equal(value,date);return db},order:()=>db,limit:async()=>({data:rows})};
+ let hidden=false,verified=true;
+ const w={addEventListener(){},uentzoulAIAuth:{client:()=>db},PSICO_ACADEMIC_ACCESS:{verified:()=>verified},
+  uentzoulLibraryManager:{ready:()=>true,previewItems:()=>docs,openMaterial:key=>opened.push(key)},
+  PSICO_MATERIAL_EDITOR:{placementsReady:()=>true,placementFor:()=>({is_hidden:hidden})}};
+ const document={querySelector:()=>null,addEventListener(){}};
+ vm.runInNewContext(read('daily-readings.js'),{window:w,document,setInterval(){},console});
+ const api=w.PSICO_DAILY_READINGS;
+ api.items(date,'357');await new Promise(resolve=>setImmediate(resolve));
+ assert.deepEqual(Array.from(api.items(date,'357'),r=>r.key),['scheduled-1','scheduled-2','scheduled-3']);
+ assert.deepEqual(Array.from(api.items(date,'347'),r=>r.key),['scheduled-3','scheduled-4']);
+ assert.equal(api.item('scheduled-2',date,'347'),null);
+ const reading=api.item('scheduled-2',date,'357'),row=api.fileRow(reading);
+ assert.match(row,/Artigo · História da Psicologia/);assert.match(row,/p\. 2–4/);assert.match(row,/Abrir PDF/);
+ assert.doesNotMatch(row,/<img|materials\/|chave-b|data-action="page:books"/);
+ assert.equal(api.item('scheduled-3',date,'357').chapter,'Capítulo 3');
+ const open=html.match(/function openHomeReading\(key,source=null\)\{[\s\S]*?\n\}/)[0];
+ const context={window:w,document,homeLocalDate:()=>date,current:{page:'home'},selectedClassGroup:'357',HOME_READING_CHAPTERS:{},setHomeReadingPopover(){},toast(){},go(){assert.fail('O arquivo não deve abrir a estante')}};
+ vm.runInNewContext(open+';openHomeReading("scheduled-2")',context);
+ assert.deepEqual(opened,['chave-b']);
+ hidden=true;assert.match(api.fileRow(reading),/Arquivo indisponível/);
+ await api.openFile(reading,null,()=>{});hidden=false;
+ docs[1].publish_at='2099-10-10';await api.openFile(reading,null,()=>{});
+ docs[1].publish_at=null;verified=false;await api.openFile(reading,null,()=>{});
+ assert.deepEqual(opened,['chave-b']);assert.doesNotMatch(api.fileRow(reading),/chave-b|materials\//);
+ assert.equal(api.sample('2026-12-22'),null);
+});
+
+test('Leitura do dia abre somente a versão autorizada do arquivo em uma aba com link temporário',async()=>{
+ const source=read('library-manager.js').match(/async function openMaterial\(key\)\{[\s\S]*?\n\}/)[0];
+ let verified=false,owner='A',prompts=0,changed=false;const paths=[],targets=[];
+ const db={storage:{from:()=>({createSignedUrl:async (path,seconds)=>{
+  paths.push([path,seconds]);if(changed)owner='B';return {data:{signedUrl:'https://site.test/temporario'}};
+ }})}};
+ const w={PSICO_ACADEMIC_ACCESS:{verified:()=>verified},PSICO_SHOW_ACADEMIC_GATE:()=>prompts++,open:()=>({document:{body:{}},location:{replace:url=>targets.push(url)},close(){}})};
+ const ctx={window:w,BUCKET:'arquivos',api:()=>({record:k=>k==='certo'?{storage_path:'materials/t.pdf'}:null}),auth:()=>({client:()=>db,user:()=>({id:owner})}),alert(){}};
+ vm.runInNewContext(source,ctx);
+ await ctx.openMaterial('certo');assert.equal(prompts,1);assert.equal(paths.length,0);
+ verified=true;await ctx.openMaterial('ausente');assert.equal(paths.length,0);
+ await ctx.openMaterial('certo');assert.deepEqual(paths,[['materials/t.pdf',300]]);assert.deepEqual(targets,['https://site.test/temporario']);
+ changed=true;await ctx.openMaterial('certo');assert.equal(targets.length,1);
+});

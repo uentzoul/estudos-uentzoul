@@ -190,10 +190,10 @@ async function refresh(force=false){
  if(!c||(!force&&Date.now()-lastFetch<12000))return;
  fetching=true;
  try{
-  const r=await c.from(TABLE).select('semester,subject,resource_key,category,position,display_title,is_hidden').in('semester',['2026/1','2026/2']).limit(3000);
+  const r=await c.from(TABLE).select('semester,subject,resource_key,category,position,display_title,is_hidden').in('semester',['2026/1','2026/2','2027/1']).limit(3000);
   if(r.error)throw r.error;
   const next=new Map((r.data||[]).map(x=>[placementKey(x.subject,x.resource_key,x.semester),x]));
-  const changed=JSON.stringify([...placements])!==JSON.stringify([...next]);
+  const changed=!lastFetch||JSON.stringify([...placements])!==JSON.stringify([...next]);
   placements=next;lastFetch=Date.now();
   // Recebe a organização nova sem desmontar o material que alguém está lendo.
   // Uma navegação ou edição explícita aplica os dados no próximo render.
@@ -280,6 +280,8 @@ let attempts=0;
 function start(){if(client())refresh(true);else if(attempts++<60)setTimeout(start,900);}
 start();
 window.PSICO_MATERIAL_EDITOR={render:renderGroups,editButton,setRerender,refresh,
+ placementFor:(semester,subject,key)=>placements.get(placementKey(subject,key,semester)),
+ placementsReady:()=>lastFetch>0,
  getMaterials:null,classify:null,categories:CATEGORIES,titleFor,isEditing:()=>!!editing};
 })();
 
@@ -290,7 +292,7 @@ window.PSICO_MATERIAL_EDITOR={render:renderGroups,editButton,setRerender,refresh
  style.rel='stylesheet';style.href='material-preview-popover.css?v=20261118-preview-v1';
  document.head.appendChild(style);
  const script=document.createElement('script');
- script.src='material-preview-popover.js?v=20261118-preview-v3';
+ script.src='material-preview-popover.js?v=20261222-reading-v1';
  script.dataset.materialPreview='1';
  document.head.appendChild(script);
 })();

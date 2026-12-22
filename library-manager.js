@@ -208,15 +208,15 @@ async function refresh(){
    }
   }
   if(isAdmin!==lastAdmin){lastAdmin=isAdmin;api().setAdmin(isAdmin);}
-  const {data,error}=await c.from(TABLE).select('resource_key,storage_path,filename,mime_type,size_bytes,updated_at,file_subject,display_title,content_summary,content_tags,exam_scope,scan_quality,publish_at,library_public,preview_path').order('resource_key');
+  const {data,error}=await c.from(TABLE).select('material_id,resource_key,storage_path,filename,mime_type,size_bytes,updated_at,file_subject,display_title,content_summary,content_tags,exam_scope,scan_quality,publish_at,library_public,preview_path').order('resource_key');
   if(error)throw error;
   const rows=(data||[]).filter(r=>typeof r.storage_path==='string'&&r.storage_path.startsWith('materials/'));
   previewRows=new Map(rows.map(row=>[row.resource_key,row]));
   // Uma miniatura nova não desmonta os cartões nem interrompe a leitura.
   const signature=JSON.stringify(rows.map(({preview_path,...row})=>row));
-  if(signature!==lastRowsSignature){lastRowsSignature=signature;api().applyRows(rows);window.dispatchEvent(new Event('uentzoul:library-updated'));}
   const needsInitialPaint=!initialized;
   initialized=true;
+  if(signature!==lastRowsSignature){lastRowsSignature=signature;api().applyRows(rows);window.dispatchEvent(new Event('uentzoul:library-updated'));}
   // Atualizações do catálogo não devem destruir seleções e comentários em edição.
   if(needsInitialPaint&&!reviewed.length)paint();
  }catch(err){console.warn('Não foi possível atualizar os arquivos da Biblioteca:',err);if(isAdmin)show('Falha ao consultar a Biblioteca: '+(err?.message||'tente novamente'))}
@@ -502,25 +502,29 @@ async function submit(event){
  const feedback=document.getElementById('libraryUploadFeedback');
  if(feedback){const summary=document.createElement('strong');summary.textContent='Envio concluído: '+passed+' arquivo(s) processado(s)'+(failed?' · '+failed+' pendência(s)':'')+'.';feedback.prepend(summary)}
 }
+async function openMaterial(key){
+  if(!window.PSICO_ACADEMIC_ACCESS?.verified?.()){window.PSICO_SHOW_ACADEMIC_GATE?.();return;}
+  const record=api()?.record?.(key);
+  if(!record?.storage_path){alert('Arquivo ainda não foi anexado.');return;}
+  const a=auth(),c=a?.client?.(),u=a?.user?.();
+  if(!c){alert('O serviço de arquivos está indisponível. Tente novamente.');return;}
+  // A janela é criada sincronamente para que celulares não bloqueiem a abertura.
+  const tab=window.open('','_blank');
+  if(tab){try{tab.opener=null;tab.document.title='Abrindo material…';tab.document.body.textContent='Carregando o material…';}catch(_){}}
+  try{
+   const {data,error}=await c.storage.from(BUCKET).createSignedUrl(record.storage_path,300);
+   if(error||!data?.signedUrl)throw error||Error('Link temporário indisponível.');
+   if(!window.PSICO_ACADEMIC_ACCESS?.verified?.()||auth()?.user?.()?.id!==u?.id||api()?.record?.(key)?.storage_path!==record.storage_path)throw Error('Acesso ou material alterado. Tente novamente.');
+   if(tab&&!tab.closed)tab.location.replace(data.signedUrl);else window.location.assign(data.signedUrl);
+  }catch(err){if(tab&&!tab.closed)tab.close();alert('Não foi possível abrir o material: '+(err?.message||'tente novamente'))}
+}
 document.addEventListener('click',async e=>{
  const packageTrigger=e.target.closest('[data-library-package-choose]');
  if(packageTrigger){e.preventDefault();document.getElementById('libraryPackageInput')?.click();return;}
  const open=e.target.closest('a[data-library-file]');
  if(open){
   e.preventDefault();
-  if(!window.PSICO_ACADEMIC_ACCESS?.verified?.()){window.PSICO_SHOW_ACADEMIC_GATE?.();return;}
-  const key=open.dataset.libraryFile,record=api()?.record?.(key);
-  if(!record?.storage_path){alert('Arquivo ainda não foi anexado.');return;}
-  const a=auth(),c=a?.client?.(),u=a?.user?.();
-  if(!c){alert('O serviço de arquivos está indisponível. Tente novamente.');return;}
-  // A janela é criada sincronamente para que celulares não bloqueiem a abertura.
-  const tab=window.open('','_blank');
-  if(tab){try{tab.document.title='Abrindo material…';tab.document.body.textContent='Carregando o material…';}catch(_){}}
-  try{
-   const {data,error}=await c.storage.from(BUCKET).createSignedUrl(record.storage_path,300);
-   if(error||!data?.signedUrl)throw error||Error('Link temporário indisponível.');
-   if(tab&&!tab.closed)tab.location.replace(data.signedUrl);else window.location.assign(data.signedUrl);
-  }catch(err){if(tab&&!tab.closed)tab.close();alert('Não foi possível abrir o material: '+(err?.message||'tente novamente'))}
+  await openMaterial(open.dataset.libraryFile);
   return;
  }
  const drop=e.target.closest('[data-library-upload-drop]');
@@ -600,7 +604,7 @@ function tryStart(){
  if(attempts++<35)setTimeout(tryStart,1000);
 }
 tryStart();
-window.uentzoulLibraryManager={refresh,ready:()=>initialized,isAdmin:()=>isAdmin,batchSubject:()=>batchSubjectValue,
+window.uentzoulLibraryManager={refresh,openMaterial,ready:()=>initialized,isAdmin:()=>isAdmin,batchSubject:()=>batchSubjectValue,
  previewRecord:key=>previewRows.get(key)||null,
  previewItems:()=>Array.from(previewRows.values()),
  notePreview:(key,path)=>{const row=previewRows.get(key);if(row)row.preview_path=path||null;}
