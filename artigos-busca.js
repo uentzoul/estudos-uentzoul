@@ -1,7 +1,31 @@
 // Adaptadores públicos. A IA só fornece descritores, nunca títulos, links ou resumos.
 (() => {
 'use strict';
-const sources={scielo:'SciELO',pubmed:'PubMed',doaj:'DOAJ'};
+// O navegador só consulta as fontes públicas. Scopus e Web of Science exigem
+// credenciais de aplicação e ficam disponíveis em seus próprios portais.
+const sources=Object.freeze({scielo:'SciELO',pubmed:'PubMed',scopus:'Scopus',wos:'Web of Science'});
+const liveSources=Object.freeze(['scielo','pubmed']);
+const languages=Object.freeze({pt:'Português',en:'Inglês',es:'Espanhol',fr:'Francês'});
+const pubmedCodes={pt:'por',en:'eng',es:'spa',fr:'fre'};
+const allLanguages=Object.keys(languages);
+function selectedLanguages(f={}){
+ const choice=f.language||f.languages;
+ if(!choice||Array.isArray(choice)&&!choice.length)return allLanguages;
+ return allLanguages.filter(k=>Array.isArray(choice)?choice.includes(k):choice===k);
+}
+const codes=new Map([
+ ['pt','pt'],['por','pt'],['en','en'],['eng','en'],['es','es'],['spa','es'],
+ ['fr','fr'],['fre','fr'],['fra','fr']
+]);
+function languageOf(value,allowed){
+ // O idioma é o do registro, não o da pergunta, da revista ou da interface.
+ const parts=Array.isArray(value)?value:String(value||'').split(/[,;/|]/);
+ const langs=parts.map(v=>{
+  const m=/^([a-z]{2,3})(?:[-_](?:[a-z]{2}|\d{3}))?$/.exec(String(v).trim().toLowerCase());
+  return m&&codes.get(m[1]);
+ });
+ return langs.every(Boolean)&&langs.find(k=>allowed.includes(k))||'';
+}
 const norm=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/&(amp|lt|gt|quot|apos|nbsp|#39);/g,(_,k)=>({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ','#39':"'"}[k])).replace(/\s+/g,' ').trim();
 const terms=a=>Array.isArray(a)?a.slice(0,5).map(v=>String(v).replace(/[^\p{L}\p{N} -]/gu,' ').replace(/\s+/g,' ').trim().slice(0,64)).filter(t=>t&&!/^(and|or|not)$/i.test(t)):[];
@@ -66,6 +90,7 @@ const lexicon=[
 ];
 const noise=new Set('o a de da do na no nos nas em para como que qual quais pode por com tem ter sobre um uma uns umas os as e ou dos das entre mais menos quero saber entender encontrar preciso artigos artigo cientificos cientifico estudos estudo pesquisa pesquisas existe relacao efeitos efeito influencia influenciam afetam afeta afetar impacto impactos causa causam causar piora melhora risco faz ajudam ajuda interfere se eh me mostre gostaria trabalhos busca procure ha the of on in for is how does and to with are what effect impact affects'.split(' '));
 function local(query){
+ const direct=standard(query);if(direct)return direct;
  let text=' '+norm(query).replace(/[^\p{L}\p{N}]+/gu,' ')+' ';
  const pairs=[];
  for(const [pattern,p,e] of lexicon){
@@ -87,7 +112,7 @@ async function interpret(q,signal){
  if(!pt.length||!en.length)throw Error('ai');
  return {pt,en,ai:true};
 }
-const doiOf=s=>/^10\.\d{4,9}\/[^\s<>"?#]+$/i.test(s||'')?s.toLowerCase():'';
+const doiOf=s=>typeof s==='string'&&/^10\.\d{4,9}\/[^\s<>"?#\\]+$/i.test(s)?s.toLowerCase():'';
 // O periódico e o assunto indexado pesam mais que uma menção no resumo.
 // Termos ambíguos isolados, como "memória" ou "estresse", não indicam a área.
 const discipline=/\b(?:(?:neuro|socio|bio)?(?:psicol|psychol|psiquiatr|psychiatr|psicoterap|psychotherap|psicopatol|psychopathol|psicofarmacol|psychopharmacol|psicanal|psicoanal|psychoanal|psicometr|psychometr|psicossocial|psicosocial|psychosocial|psychotrauma|psychophysiol)\w*|mental health|saude mental|salud mental|sante mentale|mental disorders?|transtorno mental|transtornos mentais|trastornos? mentales?)\b/;
@@ -114,22 +139,89 @@ function pubmedSubjects(b){
  ]);
  return [...main,...list(b.keywordList?.keyword)].filter(Boolean).join(' ');
 }
-function record(source,id,title,abstract,journal,authors,year,doi,open,pmc,subjects){
- title=clean(title);doi=doiOf(doi);
- if(!title||/^(retract(ed|ion)|errat(um|a)|retrataç[aã]o|withdrawn|correction)\b/i.test(title))return null;
- if(source==='pubmed'&&!/^\d+$/.test(id))return null;
- if(source==='scielo'&&!doi.startsWith('10.1590/'))return null;
- if(source==='doaj'&&!/^[a-f\d]{32}$/i.test(id))return null;
- return {title,subjects:clean(subjects).slice(0,1200),abstract:clean(abstract).slice(0,9000),journal:clean(journal),authors:clean(authors).slice(0,600),year:Number(year)||0,doi,open:!!open,
-  ids:{[source]:id},pmc:/^PMC\d+$/.test(pmc)?pmc:''};
+// Coleções nacionais da rede e Saúde Pública. Um prefixo DOI, por si só,
+// não comprova que o registro está disponível na coleção.
+const collections=new Set([
+ 'scielo.br','scielo.cl','scielo.org.ar','scielo.org.bo','scielo.org.co',
+ 'scielo.sa.cr','scielo.sld.cu','scielo.org.ec','scielo.isciii.es','scielo.org.mx',
+ 'scielo.org.pe','scielo.org.py','scielo.pt','scielo.org.uy','scielo.org.za',
+ 'scielo.org.ve','scielosp.org'
+]);
+function articleUrl(value){
+ if(typeof value!=='string')return null;
+ let u;try{u=new URL(value)}catch{return null}
+ if(!/^https?:$/.test(u.protocol)||u.port||u.username||u.password||
+    !collections.has(u.hostname.replace(/^www\./,'')))return null;
+ const params=u.searchParams;
+ const legacy=/^\/scielo\.php$/i.test(u.pathname)&&
+  /^sci_(?:arttext|abstract|pdf)$/i.test(params.get('script'))&&/^S[\dX-]{12,30}$/i.test(params.get('pid'));
+ if(!legacy&&!/^\/(?:j\/[\w.-]+\/a\/[\w-]+|article\/[\w./-]+|pdf\/[\w./-]+\.pdf)\/?$/i.test(u.pathname))return null;
+ u.protocol='https:';u.hash='';
+ for(const name of [...params.keys()])if(!['script','pid','lang','tlng','format'].includes(name))params.delete(name);
+ return u;
+}
+const nonLatin=/[\p{Script=Arabic}\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Cyrillic}\p{Script=Hebrew}\p{Script=Devanagari}\p{Script=Thai}]/u;
+function isArticle(a,f={}){
+ if(!a?.ids||typeof a.title!=='string'||!a.title.trim()||!selectedLanguages(f).includes(a.language))return false;
+ if(nonLatin.test(a.title)||nonLatin.test(a.abstract||'')||
+  /^(retract(ed|ion)|errat(um|a)|retrataç[aã]o|withdrawn|correction)\b/i.test(a.title))return false;
+ if((f.year&&!(a.year>=f.year))||(f.open&&!a.open))return false;
+ const keys=Object.keys(a.ids);
+ return !!keys.length&&keys.every(k=>{
+  if(k==='pubmed')return /^[1-9]\d{0,8}$/.test(a.ids.pubmed);
+  if(k==='scielo')return !!doiOf(a.doi)&&doiOf(a.ids.scielo)===doiOf(a.doi)&&!!articleUrl(a.scieloUrl);
+  return false;
+ });
+}
+function record(source,id,data){
+ return {title:clean(data.title),subjects:clean(data.subjects).slice(0,1200),abstract:clean(data.abstract).slice(0,9000),
+  journal:clean(data.journal),authors:clean(data.authors).slice(0,600),year:Number(data.year)||0,doi:doiOf(data.doi),
+  open:!!data.open,language:data.language,ids:{[source]:String(id)},scieloUrl:data.scieloUrl||'',
+  pmc:/^PMC\d+$/.test(data.pmc)?data.pmc:''};
 }
 function links(a){
+ if(!isArticle(a))return {};
  const out={};
- if(doiOf(a.doi))out['Publicação']='https://doi.org/'+encodeURI(a.doi);
- if(/^PMC\d+$/.test(a.pmc))out['Texto no PMC']='https://pmc.ncbi.nlm.nih.gov/articles/'+a.pmc+'/';
- if(/^\d+$/.test(a.ids.pubmed))out.PubMed='https://pubmed.ncbi.nlm.nih.gov/'+a.ids.pubmed+'/';
- if(/^[a-f\d]{32}$/i.test(a.ids.doaj))out.DOAJ='https://doaj.org/article/'+a.ids.doaj;
+ if(a.ids.scielo)out.SciELO=articleUrl(a.scieloUrl).href;
+ if(a.ids.pubmed)out.PubMed='https://pubmed.ncbi.nlm.nih.gov/'+a.ids.pubmed+'/';
  return out;
+}
+// O interpretador produz pares em português e inglês. Acrescentar variantes
+// regionais ao mesmo conceito evita exigir idiomas diferentes no mesmo artigo.
+const variants=new Map([
+ ['anxiety',['ansiedad','anxiété']],['depression',['depresión','dépression']],
+ ['mental health',['salud mental','santé mentale']],['sleep',['sueño','sommeil']],
+ ['memory',['memoria','mémoire']],['working memory',['memoria de trabajo','mémoire de travail']],
+ ['postpartum depression',['depresión posparto','dépression post-partum']],
+ ['major depression',['depresión mayor','dépression majeure']],
+ ['bipolar disorder',['trastorno bipolar','trouble bipolaire']],
+ ['psychology',['psicología','psychologie']],['psychiatry',['psiquiatría','psychiatrie']],
+ ['stress',['estrés','stress']],['social media',['redes sociales','réseaux sociaux']],
+ ['children',['niños','enfants']],['adolescents',['adolescentes','adolescents']],
+ ['students',['estudiantes','étudiants']],['university students',['estudiantes universitarios','étudiants universitaires']],
+ ['autism spectrum disorder',['trastorno del espectro autista','trouble du spectre de l’autisme']],
+ ['cognitive behavioral therapy',['terapia cognitivo-conductual','thérapie cognitivo-comportementale']],
+ ['learning',['aprendizaje','apprentissage']],['self esteem',['autoestima','estime de soi']],
+ ['insomnia',['insomnio','insomnie']],['psychotherapy',['psicoterapia','psychothérapie']],
+ ['burnout',['agotamiento profesional','épuisement professionnel']]
+]);
+// Descritores exatos e combinações simples não precisam de uma chamada ao interpretador.
+const dictionary=new Map();
+for(const [,pt,en] of lexicon){
+ const c=aliases.get(normalized(en));
+ const pair=[c?.[0]||pt,c?.[1]||en];
+ for(const label of [pt,en,...(c?[...c[2],...c[3]]:[]),...(variants.get(normalized(pair[1]))||[])]){
+  const key=normalized(label);
+  if(key&&!dictionary.has(key))dictionary.set(key,pair);
+ }
+}
+function standard(query){
+ const key=normalized(query);
+ if(!key||/[^\p{Script=Latin}\p{M}\s\-.,?]/u.test(query))return null;
+ const words=dictionary.has(key)?[key]:key.split(/ (?:e|and|y|et) /);
+ if(words.length>5||!words.every(w=>dictionary.has(w)))return null;
+ const entries=[...new Set(words.map(w=>dictionary.get(w)))];
+ return {pt:entries.map(p=>p[0]),en:entries.map(p=>p[1])};
 }
 // A consulta interpretada pode separar um conceito composto em dois descritores.
 function groups(plan){
@@ -152,16 +244,16 @@ function groups(plan){
   const alt=pt.length===en.length?pt[i]:null;
   c=c||alt?.c;
   const words=c?[c[1],...c[3],c[0],...c[2]]:[one,alt?.one];
-  return {c,words:[...new Set(words.filter(Boolean))]};
+  const [es,fr]=variants.get(normalized(words[0]))||[];
+  return {c,words:[...new Set([...words,es,fr].filter(Boolean))],
+   preferred:{en:words[0],pt:c?.[0]||alt?.one||words[0],es,fr}};
  });
 }
 function any(list){return list.length===1?list[0]:'('+list.join(' OR ')+')'}
 const quote=t=>'"'+t+'"';
-const doajLimit=1000;
-
-function pubmed(plan,f,cursor){
+function pubmed(plan,f,cursor,allowed){
  const size=plan.selected?.length>1?15:20;
- const q=['SRC:MED',...groups(plan).map(({words,c})=>{
+ const q=['SRC:MED',any(allowed.map(k=>'LANG:'+pubmedCodes[k])),...groups(plan).map(({words,c})=>{
   const choices=words.map(t=>'TITLE_ABS:'+quote(t));
   if(c===concepts[0])choices.push('MESH:"Depression, Postpartum"');
   return any(choices);
@@ -172,32 +264,38 @@ function pubmed(plan,f,cursor){
   query:q.join(' AND ')+' NOT PUB_TYPE:"Retracted Publication" NOT PUB_TYPE:"Retraction of Publication"'+(f.newest?' sort_date:y':''),
   format:'json',resultType:'core',pageSize:size,cursorMark:cursor||'*'
  },data=>{
-  const rows=data.resultList.result;
-  return [rows.map(b=>b.source==='MED'&&record('pubmed',b.pmid,b.title,b.abstractText,b.journalInfo?.journal?.title,b.authorString,b.pubYear,b.doi,b.isOpenAccess==='Y'||b.inPMC==='Y',b.pmcid,pubmedSubjects(b))),
+  const rows=data.resultList?.result;
+  if(!Array.isArray(rows))throw Error('source');
+  return [rows.map(b=>{
+   if(b?.source!=='MED'||!b.pmid||(b.id!=null&&String(b.id)!==String(b.pmid)))return null;
+   const language=languageOf(b.language,allowed);
+   if(!language)return null;
+   return record('pubmed',b.pmid,{title:b.title,abstract:b.abstractText,journal:b.journalInfo?.journal?.title,
+    authors:b.authorString,year:b.pubYear,doi:b.doi,open:b.isOpenAccess==='Y'||b.inPMC==='Y',
+    pmc:b.pmcid,subjects:pubmedSubjects(b),language});
+  }),
    rows.length>0&&data.nextCursorMark!==(cursor||'*')&&(data.hitCount==null||(data.hitCount>rows.length&&(!cursor||rows.length===size)))?data.nextCursorMark||null:null,data.hitCount];
  }];
 }
-function doaj(plan,f,page=1){
- const size=plan.selected?.length>1?10:20;
- const phrase=groups(plan).map(({words})=>{
-  const expr=any(words.map(quote));
-  return any(['title','abstract','keywords'].map(field=>'bibjson.'+field+':'+expr));
- }).join(' AND ');
- const search=phrase+(f.year?' AND bibjson.year:['+f.year+' TO '+new Date().getFullYear()+']':'');
- return ['https://doaj.org/api/search/articles/'+encodeURIComponent(search),{pageSize:size,page},data=>[
-  data.results.map(({id,bibjson:b})=>record('doaj',id,b.title,b.abstract,b.journal?.title,b.author?.map(a=>a.name).join(', '),b.year,b.identifier?.find(i=>i.type==='doi')?.id,true,'',
-   [...list(b.subject).map(s=>s.term),...list(b.keywords)].join(' '))),
-  page*size<Math.min(data.total,doajLimit)?page+1:null,data.total]];
-}
-function scielo(plan,f,cursor='*'){
- const size=plan.selected?.length>1?20:30;
- const filter='member:530,type:journal-article'+(f.year?',from-pub-date:'+f.year+'-01-01':'');
- // O registro SciELO no Crossref também contém publicações fora da coleção.
- return ['https://api.crossref.org/works',{'query.title':plan.pt.join(' '),filter,rows:size,cursor,sort:'relevance',select:'title,abstract,author,container-title,published,DOI,resource'},data=>{
-  const rows=data.message.items,termsByConcept=groups(plan);
+// Os prefixos delimitam candidatos de várias coleções. A identificação vem
+// do endereço do artigo na rede SciELO, nunca apenas do prefixo ou da revista.
+const prefixes=['10.1590','10.4067','10.17159','10.14349','10.17711','10.18800','10.22235','10.16888'];
+function scielo(plan,f,cursor='*',allowed){
+ const size=plan.selected?.length>1?15:20;
+ const filter=prefixes.map(v=>'prefix:'+v).join(',')+',type:journal-article'+(f.year?',from-pub-date:'+f.year+'-01-01':'');
+ const termsByConcept=groups(plan);
+ const query=[...new Set(termsByConcept.flatMap(({preferred:p})=>allowed.map(k=>p[k]||p.en)))].join(' ');
+ // O idioma não é um filtro do Crossref e nem sempre está nos campos
+ // selecionáveis. Conferir o registro e o idioma explícito do texto na URL.
+ return ['https://api.crossref.org/works',{'query.title':query,filter,rows:size,cursor,sort:'relevance'},data=>{
+  const rows=data.message?.items;
+  if(!Array.isArray(rows))throw Error('source');
   const items=rows.map(b=>{
-   let host;try{host=new URL(b.resource.primary.URL).hostname}catch{return null}
-   if(!/^(www\.)?scielo\.(br|org|cl|org\.(ar|mx|co|pe|uy|za))$/.test(host))return null;
+   if(!doiOf(b?.DOI)||b.type&&b.type!=='journal-article')return null;
+   const url=articleUrl(b.resource?.primary?.URL)||list(b.link).map(l=>articleUrl(l?.URL)).find(Boolean);
+   if(!url)return null;
+   const language=languageOf(b.language||url.searchParams.get('lang')||url.searchParams.get('tlng'),allowed);
+   if(!language)return null;
    const title=b.title?.[0]||'',haystack=norm(title+' '+clean(b.abstract));
    const matches=t=>{
     const words=norm(t).split(/[ -]+/).filter(w=>w.length>2);
@@ -205,21 +303,30 @@ function scielo(plan,f,cursor='*'){
    };
    const hits=termsByConcept.filter(({words})=>words.some(matches));
    if(hits.length<Math.min(2,termsByConcept.length))return null;
-   return record('scielo',b.DOI,title,b.abstract,b['container-title']?.[0],b.author?.map(a=>[a.given,a.family].filter(Boolean).join(' ')).join(', '),b.published?.['date-parts']?.[0]?.[0],b.DOI,true);
+   return record('scielo',doiOf(b.DOI),{title,abstract:b.abstract,journal:b['container-title']?.[0],
+    authors:list(b.author).map(a=>[a.given,a.family||a.name].filter(Boolean).join(' ')).join(', '),
+    year:b.published?.['date-parts']?.[0]?.[0],doi:b.DOI,open:true,scieloUrl:url.href,
+    subjects:list(b.subject).join(' '),language});
   });
   const next=data.message['next-cursor'];
   return [items,rows.length===size&&next&&next!==cursor?next:null,data.message['total-results']];
  }];
 }
-async function search(source,plan,f,cursor,signal){
- const [url,params,parse]=({scielo,pubmed,doaj})[source](plan,f,cursor);
+async function search(source,plan,f={},cursor,signal){
+ if(!liveSources.includes(source))throw Error('source');
+ const allowed=selectedLanguages(f);
+ if(!allowed.length)return {items:[],next:null,total:0};
+ const [url,params,parse]=({scielo,pubmed})[source](plan,f,cursor,allowed);
  const r=await fetch(url+'?'+new URLSearchParams(params),{signal,credentials:'omit',referrerPolicy:'no-referrer'});
  if(!r.ok)throw Error('source');
  const [items,next,total]=parse(await r.json());
- return {items:items.filter(a=>a&&(!f.year||a.year>=f.year)&&(!f.open||a.open)),next,total:Number.isFinite(total)?total:null};
+ return {items:items.filter(a=>isArticle(a,f)),next,total:Number.isFinite(total)?total:null};
 }
 function identity(a){
- return [a.doi,'t:'+norm(a.title).replace(/[^\p{L}\p{N}]/gu,'')+'|'+a.year,...Object.entries(a.ids).map(([k,id])=>k+':'+id)].filter(Boolean);
+ // Títulos curtos e anos podem coincidir em trabalhos distintos. Não transferir
+ // o selo de uma coleção para outro artigo apenas por coincidência de título.
+ const ids=[doiOf(a.doi),...Object.entries(a.ids).map(([k,id])=>k+':'+id)].filter(Boolean);
+ return ids.length?ids:['t:'+norm(a.title).replace(/[^\p{L}\p{N}]/gu,'')+'|'+a.year];
 }
 function merge(list,groups){
  const rows=list.slice(),index=new Map();
@@ -233,7 +340,7 @@ function merge(list,groups){
    prev.area=Math.max(specialty(prev),specialty(a),prev.area||0,a.area||0);
    prev.subjects=[prev.subjects,a.subjects].filter(Boolean).join(' ').slice(0,2400);
    Object.assign(prev.ids,a.ids);prev.open||=a.open;prev.pmc||=a.pmc;prev.doi||=a.doi;
-   for(const k of ['abstract','journal','authors'])prev[k]||=a[k];
+   for(const k of ['abstract','journal','authors','scieloUrl','language'])prev[k]||=a[k];
   }else rows.push(a);
   keys(a).forEach(k=>index.set(k,prev||a));
  }
@@ -263,9 +370,11 @@ function rankedBatch(batches,plan){
 // Só os cursores e as chaves de deduplicação acompanham toda a pesquisa.
 // As páginas recentes podem ser revisitadas sem baixar os resumos de novo.
 function createPager(plan,request=search){
- const starts=[Object.fromEntries(plan.selected.map(k=>[k,undefined]))];
+ const selected=(plan.selected||liveSources).filter(k=>liveSources.includes(k));
+ const starts=[Object.fromEntries(selected.map(k=>[k,undefined]))];
  const recent=new Map(),seen=new Map(),totals={};
  async function load(index,signal,retry=false){
+  if(signal?.aborted)return;
   if(!starts[index])throw RangeError('Página inexistente');
   const cached=recent.get(index);
   if(cached&&!retry)return cached;
@@ -277,7 +386,7 @@ function createPager(plan,request=search){
   for(let round=0;round<3;round++){
    const keys=Object.keys(cursors),groups=[];
    const results=await Promise.allSettled(keys.map(async k=>request(k,plan,plan.f,cursors[k],signal)));
-   if(signal.aborted)return;
+   if(signal?.aborted)return;
    results.forEach((r,i)=>{
     const k=keys[i];
     if(r.status==='rejected'){
@@ -285,7 +394,7 @@ function createPager(plan,request=search){
     }
     const {items,next,total}=r.value;
     if(Number.isFinite(total))totals[k]=total;
-    groups.push(items);
+    groups.push(items.filter(a=>isArticle(a,plan.f)));
     if(next!=null&&next!==cursors[k])resume[k]=next;
     else delete resume[k];
    });
@@ -301,7 +410,7 @@ function createPager(plan,request=search){
    for(const i of recent.keys())if(i>index)recent.delete(i);
    for(const [k,i] of seen)if(i>index)seen.delete(k);
   }
-  if(hasNext&&index===starts.length-1)starts.push(resume);
+  if(hasNext&&index===starts.length-1)starts.push(cursors);
   const page={index,articles,totals,resume,failed,hasNext:!!starts[index+1]};
   recent.set(index,page);
   if(recent.size>4)recent.delete(recent.keys().next().value);
@@ -309,5 +418,5 @@ function createPager(plan,request=search){
  }
  return {load};
 }
-window.PsicoArticleSearch=Object.freeze({createPager,sources,local,interpret,links,merge,rankedBatch,search,terms,identity,doajLimit});
+window.PsicoArticleSearch=Object.freeze({createPager,sources,liveSources,languages,isArticle,standard,local,interpret,groups,links,merge,rankedBatch,search,terms,identity});
 })();

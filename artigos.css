@@ -38,19 +38,28 @@
 #artigos .ar-tools{gap:12px;margin:14px 0 0}
 #artigos .ar-tools button{color:#f9ead6;background:#ffe8c70a;border:1px solid #f4c07766;border-radius:30px;padding:6px 13px;font-size:13px}
 #artigos .ar-tools button:is(:hover,[aria-expanded=true],[aria-pressed=true]){background:#f9d79715;border-color:#e9bd7da1;color:#ffe1ad}
-#artigos .ar-trust{position:static;margin:0;display:flex;align-items:center;color:#e9d2ae;font-size:13px;letter-spacing:.02em;font-weight:620}
+#artigos .ar-trust{position:static;margin:0;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;color:#e9d2ae;font-size:13px;letter-spacing:.02em;font-weight:620}
+#artigos .ar-trust span{display:inline-flex;align-items:center}
+#artigos .ar-trust svg,#artigos .ar-original svg{width:14px;height:14px}
 #artigos .ar-trust span+span:before{content:"·";padding:0 12px;color:#c69a65}
 #artigos .ar-hero:has(.ar-options:not([hidden])) .ar-trust{display:none}
-#artigos .ar-options{border-top:1px solid #e2f1ff33;display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;padding-top:16px;align-items:flex-end;animation:ar-in .25s ease}
-#artigos .ar-options label{display:grid;gap:4px;margin:0;color:#edd9bb;font-size:13px;font-weight:560}
-#artigos .ar-options :is(select,[name=year]){border:1px solid #ffffff4d;padding:8px 10px;border-radius:9px;min-height:40px;background:#2d1d12;color:#fff}
-#artigos .ar-options [name=year]{width:146px;min-width:0;box-shadow:none}
+#artigos .ar-options{border-top:1px solid #e2f1ff33;display:grid;grid-template-columns:1fr 1fr .85fr;gap:12px 18px;margin-top:18px;padding-top:16px;align-items:end;animation:ar-in .25s ease}
+#artigos .ar-options label{display:grid;gap:4px;min-width:0;margin:0;color:#edd9bb;font-size:13px;font-weight:560}
+#artigos .ar-options :is(select,[name=year]){width:100%;min-width:0;box-shadow:none;border:1px solid #ffffff4d;padding:8px 10px;border-radius:9px;min-height:42px;background:#2d1d12;color:#fff}
+#artigos #ar-scope{grid-column:1/-1;color:#e5ccab;font-size:13px;line-height:1.5}
 #artigos .ar-options [name=year]::placeholder{color:#ddc9b1;opacity:1}
 #artigos .ar-options [name=year]:invalid{border-color:#ffa687}
-#artigos #ar-year-error{flex-basis:100%;color:#ffd7c2;font-size:13px}
+#artigos #ar-year-error{grid-column:1/-1;color:#ffd7c2;font-size:13px}
 #artigos .ar-options .ar-toggle{display:flex;align-items:center;gap:7px;min-height:40px;cursor:pointer}
 #artigos .ar-toggle input{width:17px;height:17px;margin:0;accent-color:#b8834a}
-#artigos .ar-options button{color:#ebc68f;font-size:13px;margin-left:auto}
+#artigos .ar-options button{grid-column:-2/-1;color:#ebc68f;font-size:13px;margin-left:auto}
+#artigos .ar-external{margin-top:12px;padding:clamp(15px,2vw,26px);background:var(--ar-bg);border:1px solid var(--ar-line);border-radius:16px}
+#artigos .ar-external p:first-child{margin-top:0}
+#artigos .ar-external code{display:block;font:14px/1.65 ui-monospace,Consolas,monospace;color:var(--ar-text);overflow-wrap:anywhere;white-space:pre-wrap;padding:12px 0;user-select:all}
+#artigos .ar-original{display:flex;gap:4px 16px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--ar-dim);padding:12px 0}
+#artigos .ar-original a{color:var(--ar-accent);gap:4px;font-size:13px}
+#artigos .ar-original a:hover{text-decoration:underline}
+#artigos .ar-original small{font-size:12px}
 #artigos.ar-compact .ar-intro p{display:none}
 #artigos.ar-compact .ar-hero{padding-block:26px 19px}
 #artigos.ar-compact h1{font-size:36px;margin-bottom:18px}
@@ -107,7 +116,9 @@
  #artigos.ar-compact .ar-hero{padding:24px 20px 20px}
  #artigos .ar-hero::before{inset:6px}
  #artigos .ar-hero::after{inset:10px}
- #artigos .ar-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #artigos .ar-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #artigos .ar-options label:has([name=source]){grid-column:1/-1}
+ #artigos #ar-scope{font-size:12px}
  #artigos .ar-options label{font-size:12px;min-width:0}
  #artigos .ar-options :is(select,[name=year]),#artigos .ar-options [name=year]{padding:5px;min-width:0;width:100%}
  #artigos .ar-options button,#artigos #ar-year-error{grid-column:1/-1;margin:0}
@@ -147,3 +158,9 @@ html[data-pm-route="books"] .psb-return{display:inline-flex;align-items:center;m
  #artigos .ar-pages button{font-size:13px;padding:8px;gap:3px}
 }
 @media(max-width:370px){#artigos .ar-pages svg{display:none}}
+@media(max-width:460px){
+ #artigos .ar-options label:has([name=language]){grid-column:1/-1}
+ #artigos .ar-options label:has([name=year]){grid-column:1/-1}
+ #artigos .ar-tools{flex-wrap:wrap}
+ #artigos .ar-external .ar-links>*{width:100%}
+}

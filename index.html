@@ -160,6 +160,7 @@ html[data-ps-opening="skip"] #psicoOpening :is(.po-mark,.po-title span){animatio
 })();
 </script>
 <script src="chat-e2ee.js?v=20261203-storage-4"></script>
+<script id="workspace-hub-js" src="workspace-hub.js?v=20261222-estudo-1" async></script>
 <style>
 /* O botão de Caderno ocupa a posição definitiva desde o primeiro paint.
    O estado inicial é bloqueado; a autenticação só habilita o clique. */
@@ -3077,9 +3078,9 @@ html[data-theme="dark"] .library-page .course-grid[data-course-semester="2027/1"
 </style>
 <script src="psicoteca-motion.js?v=20261220-abertura3"></script>
 <link rel="stylesheet" href="psicoteca-navigation.css?v=20261207-sidebar-aware-3">
-<link rel="stylesheet" href="artigos.css?v=20261220-paginas1">
-<script src="artigos-busca.js?v=20261220-prioridade1" defer></script>
-<script src="artigos.js?v=20261220-prioridade1" defer></script>
+<link rel="stylesheet" href="artigos.css?v=20261222-estudo-1">
+<script src="artigos-busca.js?v=20261222-estudo-1" defer></script>
+<script src="artigos.js?v=20261222-estudo-1" defer></script>
 <style id="pm-home-motion-css">
 /* Motion 03 — efeitos exclusivos da página inicial, sem alterar o layout. */
 html[data-pm-route="home"] #homeCourses .course-card{transition:box-shadow var(--pm-tab,240ms),border-color var(--pm-icon,180ms)}
@@ -6645,9 +6646,15 @@ function render(){
  if(current.page==='workspace'){
   if(!document.getElementById('psicoWorkspaceFrame')){
    const frame=document.createElement('iframe');
-   frame.id='psicoWorkspaceFrame';frame.title='Meu Espaço · PsicoDocs, PsicoSlides, Caderno e Concentração';frame.allow='fullscreen; microphone';frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='same-origin';
+   frame.id='psicoWorkspaceFrame';frame.title='Meu Espaço · Ferramentas de estudo';frame.allow='fullscreen; microphone';frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='same-origin';
    frame.addEventListener('load',()=>{try{const d=frame.contentDocument;if(d?.getElementById('app')?.childElementCount&&d.documentElement.dataset.theme===document.documentElement.dataset.theme)frame.dataset.workspaceReady='true';else if(d?.readyState==='complete'&&!d?.getElementById('app'))frame.dataset.workspaceReady='true'}catch(_){frame.dataset.workspaceReady='true'}});
-   frame.src='./meu-espaco.html?v=20261220-foco-mapas';$('main').replaceChildren(frame);
+   const editorURL='./meu-espaco.html?v=20261222-estudo-1',hub=window.PsicoWorkspaceHub;
+   if(hub&&!hub.needsRestore()){
+    $('main').replaceChildren(frame);
+    hub.launch(frame,editorURL,isExtrasPhone());
+   }else{
+    frame.src=editorURL;$('main').replaceChildren(frame);
+   }
   }
   return;
  }
@@ -10601,7 +10608,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-togg
 <script id="pm-visit-path-js" src="visit-path.js?v=20261217-native-extras-v1" defer></script>
 <script src="biblioteca-review.js?v=20261120-review-v1" defer></script>
 <script src="biblioteca-upload.js?v=20261120-member-release-v1" defer></script>
-<script src="biblioteca-livros.js?v=20261220-acesso1" defer></script>
+<script src="biblioteca-livros.js?v=20261222-estudo-1" defer></script>
 <script src="daily-readings.js?v=20261222-reading-v1" defer></script>
 <script src="biblioteca-audiobooks.js?v=20261120-members-v1" defer></script>
 <script id="pm-chat-mobile-js" src="chat-mobile-viewport.js?v=20261117-group-call-v5" defer></script>

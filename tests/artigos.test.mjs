@@ -25,6 +25,9 @@ test('Busca inicial sem temas e sem controles de interpretação, com ano livre 
  assert.match(ui,/name="year" type="text" inputmode="numeric"/);
  assert.doesNotMatch(ui,/data-ar="ai"|Ativar IA|Explore por tema|Termos da IA|select name="year"/);
  assert.match(ui,/api.interpret\(q,s\)/);
+ assert.match(ui,/name="language"/);
+ assert.match(ui,/www\.scopus\.com\//);assert.match(ui,/www\.webofscience\.com\//);
+ assert.doesNotMatch(ui+read('biblioteca-livros.js'),/\bDOAJ\b/);
  assert.match(ui,/Voltar à busca/);
  assert.match(ui,/class="ar-home" data-page="books"/);
 });
@@ -35,8 +38,19 @@ test('Perguntas comuns geram descritores em dois idiomas sem depender de sessão
  assert.deepEqual([...a.local('Como o sono influencia a memória?').en],['sleep','memory']);
  assert.deepEqual([...a.terms(['"memory"','OR','(x)','>'])],['memory','x']);
 });
+test('Descritores exatos dispensam chamada remota e perguntas abertas seguem para interpretação',()=>{
+ const api=init();
+ for(const q of ['sono e memória','sleep and memory','sueño y memoria','sommeil et mémoire']){
+  assert.deepEqual([...api.standard(q).en],['sleep','memory']);
+  assert.deepEqual([...api.local(q).pt],['sono','memória']);
+ }
+ assert.equal(api.standard('Como o sono influencia a memória?'),null);
+ assert.equal(api.standard('sono e algo ainda não reconhecido'),null);
+ assert.equal(api.standard(''),null);
+ assert.match(read('artigos.js'),/api\.standard/);
+});
 test('PubMed restringe o Europe PMC a MED e mantém cursores, resumo e acesso aberto',async()=>{
- const b={source:'MED',title:'Sleep',pmid:'12345',pubYear:'2023',abstractText:'<p>Study</p>',doi:'10.1234/AB',pmcid:'PMC1234',inPMC:'Y'};
+ const b={source:'MED',language:'eng',title:'Sleep',pmid:'12345',pubYear:'2023',abstractText:'<p>Study</p>',doi:'10.1234/AB',pmcid:'PMC1234',inPMC:'Y'};
  const api=init({nextCursorMark:'next+',resultList:{result:[b,{...b,source:'PPR'},{...b,title:'Retracted article'},...Array(7).fill({...b,pmid:'javascript:foo'})]}},(url,o)=>{
   assert.equal(url.host,'www.ebi.ac.uk');assert.equal(o.credentials,'omit');
   assert.match(url.searchParams.get('query'),/SRC:MED.*TITLE_ABS:"sleep".*OPEN_ACCESS.*2022/);
@@ -47,18 +61,43 @@ test('PubMed restringe o Europe PMC a MED e mantém cursores, resumo e acesso ab
  assert.equal(api.links(r.items[0]).PubMed,'https://pubmed.ncbi.nlm.nih.gov/12345/');
 });
 test('SciELO usa uma coleção delimitada e não aceita endereços de preprints ou de terceiros',async()=>{
- const item={title:['Sono e memória'],DOI:'10.1590/TEST',published:{'date-parts':[[2024]]}};
- const items=['www.scielo.br','preprints.scielo.org','www.scielo.br.example.org'].map(h=>({...item,resource:{primary:{URL:'https://'+h+'/a'}}}));
- const a=init({message:{items,'total-results':3}},u=>assert.match(u.searchParams.get('filter'),/member:530,type:journal-article/));
+ const item={language:'pt',title:['Sono e memória'],DOI:'10.1590/TEST',published:{'date-parts':[[2024]]}};
+ const items=['www.scielo.br','preprints.scielo.org','www.scielo.br.example.org'].map(h=>({...item,resource:{primary:{URL:'https://'+h+'/j/psic/a/Xy12z/'}}}));
+ const a=init({message:{items,'total-results':3}},u=>{
+  const f=u.searchParams.get('filter');
+  for(const term of ['prefix:10.1590','prefix:10.4067','type:journal-article'])assert.ok(f.includes(term));
+ });
  const out=await a.search('scielo',a.local('sono e memória'),{});
- assert.equal(out.items.length,1);assert.equal(a.links(out.items[0]).Publicação,'https://doi.org/10.1590/test');
+ assert.equal(out.items.length,1);assert.equal(a.links(out.items[0]).SciELO,'https://www.scielo.br/j/psic/a/Xy12z/');
 });
-test('DOAJ preserva registro de origem sem seguir links arbitrários e une DOIs repetidos',async()=>{
- const id='a'.repeat(32);
- const a=init({total:1,results:[{id,bibjson:{title:'New title',identifier:[{type:'doi',id:'10.1590/AbC'}],link:[{url:'javascript:bad'}],abstract:'Evidence'}}]});
- const {items}=await a.search('doaj',a.local('test'),{});
- const combined=a.merge([],[items,[{...items[0],title:'Outro título',ids:{pubmed:'8888'}}]]);
- assert.equal(combined.length,1);const links=a.links(combined[0]);assert.ok(links.DOAJ&&links.PubMed&&links.Publicação);assert.ok(Object.values(links).every(s=>s.startsWith('https://')));
+test('A lista só oferece quatro bases e a busca interna rejeita fontes não integradas',async()=>{
+ const a=init();
+ assert.deepEqual(Object.keys(a.sources).sort(),['pubmed','scielo','scopus','wos']);
+ assert.deepEqual([...a.liveSources].sort(),['pubmed','scielo']);
+ assert.deepEqual(Object.keys(a.languages).sort(),['en','es','fr','pt']);
+ for(const name of ['doaj','scopus','wos','constructor'])await assert.rejects(a.search(name,a.local('sono'),{}));
+ assert.equal(a.isArticle({...article(1),ids:{doaj:'a'.repeat(32)}}),false);
+ assert.equal(a.isArticle({...article(2),ids:{pubmed:'javascript:bad'}}),false);
+ assert.equal(a.isArticle({...article(3),ids:{scielo:'10.1590/3'},scieloUrl:'https://www.scielo.br.test.org/j/a/a/xyz/'}),false);
+});
+test('Idiomas incluem apenas português, inglês, espanhol e francês e respeitam o filtro individual',async()=>{
+ const records=['eng','por','spa','fre','fra','ara','rus','deu',undefined].map((language,i)=>({source:'MED',title:'Sleep',language,pmid:String(21+i)}));
+ records.push({source:'MED',title:'موضوع البحث',language:'eng',pmid:'99'});
+ const a=init({resultList:{result:records}});
+ const plan=a.local('sono');
+ const all=(await a.search('pubmed',plan,{})).items;
+ assert.deepEqual(Array.from(all,b=>b.language).sort(),['en','es','fr','fr','pt']);
+ for(const [language,n] of [['pt',1],['en',1],['es',1],['fr',2]]){
+  const data=await a.search('pubmed',plan,{language});
+  assert.equal(data.items.length,n);
+  assert.ok(data.items.every(row=>row.language===language));
+ }
+});
+test('Um mesmo DOI une os dois registros e preserva somente links oficiais',()=>{
+ const a=init(),combined=a.merge([],[[article(1)],[scieloArticle(1)]]);
+ assert.equal(combined.length,1);
+ const links=a.links(combined[0]);assert.deepEqual(Object.keys(links).sort(),['PubMed','SciELO']);
+ assert.ok(Object.values(links).every(s=>s.startsWith('https://')));
 });
 test('A IA só interpreta com autenticação e cota. Resposta estruturada não pode prover artigos.',async()=>{
  const src=stripTypeScriptTypes(read('supabase/functions/artigos-termos/index.ts'));
@@ -88,7 +127,7 @@ test('A ordem de chegada não promove um texto tangencial acima dos conceitos ce
  }
 });
 test('Depressão pós-parto mantém a expressão, inclui sinônimos e não exige resumo',async()=>{
- const a=init({hitCount:10360,nextCursorMark:'next',resultList:{result:[{source:'MED',title:'Postnatal depression',pmid:'43'}]}},u=>{
+ const a=init({hitCount:10360,nextCursorMark:'next',resultList:{result:[{source:'MED',language:'eng',title:'Postnatal depression',pmid:'43'}]}},u=>{
   const query=u.searchParams.get('query');
   assert.match(query,/TITLE_ABS:"postpartum depression" OR TITLE_ABS:"postnatal depression"/);
   assert.match(query,/MESH:"Depression, Postpartum"/);
@@ -102,31 +141,26 @@ test('Depressão pós-parto mantém a expressão, inclui sinônimos e não exige
  }
  await a.search('pubmed',{pt:['depressão','pós-parto'],en:['postpartum','depression']},{});
 });
-test('DOAJ usa o limite da base e SciELO envia o cursor de relevância sem alterar caracteres',async()=>{
- const a=init({results:[],total:4500},u=>{
-  assert.match(decodeURIComponent(u.pathname),/postnatal depression/);
-  assert.match(decodeURIComponent(u.pathname),/bibjson.keywords/);
- });
- const plan=a.local('depressão pós-parto');
- assert.equal((await a.search('doaj',plan,{},49)).next,50);
- assert.equal((await a.search('doaj',plan,{},50)).next,null);
+test('SciELO envia o cursor de relevância sem alterar caracteres',async()=>{
+ const plan=init().local('depressão pós-parto');
  const b=init({message:{items:[],'next-cursor':'end'}},u=>{
   assert.equal(u.searchParams.get('cursor'),'+A/B=');
   assert.equal(u.searchParams.get('sort'),'relevance');assert.equal(u.searchParams.has('offset'),false);
  });
  assert.equal((await b.search('scielo',plan,{},'+A/B=')).next,null);
 });
-const article=n=>({title:'Artigo '+n,year:2025,doi:'10.1590/'+n,ids:{pubmed:String(n)}});
+const article=n=>({language:'en',title:'Artigo '+n,year:2025,doi:'10.1590/'+n,ids:{pubmed:String(n)}});
+const scieloArticle=n=>({...article(n),ids:{scielo:'10.1590/'+n},scieloUrl:'https://www.scielo.br/j/psic/a/Xy12z'+n+'/'});
 test('Paginação independente por base, sem repetir DOI, com retorno mesmo após liberar resumos',async()=>{
  const a=init(),signal=new AbortController().signal,calls=[];
- const p=a.createPager({...a.local('sono'),selected:['pubmed','doaj'],f:{}},async(k,plan,f,cursor=1)=>{
+ const p=a.createPager({...a.local('sono'),selected:['pubmed','scielo'],f:{}},async(k,plan,f,cursor=1)=>{
   calls.push([k,cursor]);
-  return k==='doaj'?{items:[{...article(1),title:'Outro idioma',ids:{doaj:'a'.repeat(32)}}],next:null,total:1}:
+  return k==='scielo'?{items:[scieloArticle(1)],next:null,total:1}:
    {items:[article(cursor),article(cursor+1)],next:cursor<7?cursor+1:null,total:8};
  });
  assert.equal(calls.length,0);
  const first=await p.load(0,signal);
- assert.equal(first.articles.length,2);assert.ok(first.articles[0].ids.doaj);
+ assert.equal(first.articles.length,2);assert.ok(first.articles[0].ids.scielo);
  for(let i=1;i<=6;i++){
   const page=await p.load(i,signal);
   assert.deepEqual(Array.from(page.articles,r=>r.title),['Artigo '+(i+2)]);
@@ -140,7 +174,7 @@ test('Uma falha parcial pode ser retomada sem refazer a consulta da base que já
  const p=a.createPager({...a.local('memória'),selected:['scielo','pubmed'],f:{}},async k=>{
   calls.push(k);
   if(k==='scielo'&&calls.length===1)throw Error('unavailable');
-  return {items:[article(k==='scielo'?1:2)],next:null,total:1};
+  return {items:[k==='scielo'?scieloArticle(1):article(2)],next:null,total:1};
  });
  const page=await p.load(0,signal);assert.deepEqual([...page.failed],['scielo']);
  const recovered=await p.load(0,signal,true);
@@ -174,19 +208,19 @@ test('Psicologia e psiquiatria vêm antes dos outros campos sem perder resultado
   assert.equal(sorted.at(-1),unrelated);
  }
 });
-test('Assuntos do DOAJ e descritores principais do PubMed contam mesmo em revistas gerais',async()=>{
- const a=init({resultList:{result:[{source:'MED',pmid:'777',title:'Sleep duration',meshHeadingList:{meshHeading:[
+test('Assuntos da SciELO e descritores principais do PubMed contam mesmo em revistas gerais',async()=>{
+ const a=init({resultList:{result:[{source:'MED',language:'eng',pmid:'777',title:'Sleep duration',meshHeadingList:{meshHeading:[
   {majorTopic_YN:'Y',descriptorName:'Sleep',meshQualifierList:{meshQualifier:[{majorTopic_YN:'Y',qualifierName:'psychology'}]}}
  ]}}]}});
- const b=init({results:[{id:'f'.repeat(32),bibjson:{title:'Sleep hygiene',subject:[{term:'Psychiatry'}]}}]});
+ const sci={...scieloArticle(3),title:'Sleep hygiene',subjects:'Psychiatry'};
  const plan=a.local('sono'),general={...article(1),title:'Sleep in adults',abstract:'Sleep research'};
- const pub=(await a.search('pubmed',plan,{})).items,doaj=(await b.search('doaj',plan,{})).items;
- const result=a.rankedBatch([[general],pub,doaj],plan);
+ const pub=(await a.search('pubmed',plan,{})).items;
+ const result=a.rankedBatch([[general],pub,[sci]],plan);
  assert.equal(result.length,3);assert.equal(result.at(-1),general);
- const same={...article(2),title:'Sono e saúde',ids:{scielo:'exemplo'}};
- const extra={...doaj[0],doi:same.doi};
+ const same={...article(2),title:'Sono e saúde'};
+ const extra={...scieloArticle(2),title:sci.title,subjects:sci.subjects};
  const merged=a.rankedBatch([[general,same],[extra]],plan);
- assert.equal(merged.length,2);assert.ok(merged[0].ids.scielo&&merged[0].ids.doaj);
+ assert.equal(merged.length,2);assert.ok(merged[0].ids.scielo&&merged[0].ids.pubmed);
 });
 test('Mais recentes ordena por ano dentro da prioridade por área em cada página',async()=>{
  const a=init(),p={...a.local('memória'),selected:['pubmed'],f:{newest:true}};

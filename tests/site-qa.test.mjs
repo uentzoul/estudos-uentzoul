@@ -1549,15 +1549,16 @@ test('PsicoTeca mantém simulados nas disciplinas e renomeia ferramentas',()=>{
  assert.match(library(false),/data-action="tz-login"/);
  assert.ok(html.includes('geRenderList(k)'));
  const space=read('meu-espaco.html');
- assert.match(space,/>PsicoDocs</);
+ assert.match(read('workspace-hub.js'),/>PsicoDocs</);
  assert.match(space,/ps-tool-brand-doc/);
- assert.match(space,/>PsicoSlides</);
+ assert.match(read('workspace-hub.js'),/>PsicoSlides</);
  assert.match(space,/ps-tool-brand-deck/);
 });
 
 test('Meu Espaço é um lançador e cada editor tem uma biblioteca independente',()=>{
  const source=read('meu-espaco.html');
- const hub=source.slice(source.indexOf('function home(){'),source.indexOf('function library(kind)'));
+ const hub=read('workspace-hub.js');
+ assert.match(source,/PsicoWorkspaceHub\.mount\(app,phoneWorkspace\)/);
  assert.match(hub,/data-do="library-doc"/);
  assert.match(hub,/data-do="library-deck"/);
  assert.doesNotMatch(hub,/id="filelist"|data-do="new-doc"|data-do="new-deck"/);
@@ -1778,7 +1779,7 @@ test('Revisão de Férias desenha o eixo e expande meses sem reconstruir os cart
 });
 test('Concentração abre em rota própria e usa fotos e gravações com créditos',()=>{
  const ws=read('meu-espaco.html'),focus=read('concentracao.html');
- assert.match(ws,/data-do="focus"/);assert.match(ws,/recordRoute\('focus'\)/);assert.match(ws,/psico-focus-back/);assert.match(ws,/e\.source===frame\.contentWindow/);
+ assert.match(read('workspace-hub.js'),/data-do="focus"/);assert.match(ws,/recordRoute\('focus'\)/);assert.match(ws,/psico-focus-back/);assert.match(ws,/e\.source===frame\.contentWindow/);
  assert.match(focus,/Special:FilePath/);assert.match(focus,/The Portico Library Reading Room\.jpg/);assert.match(focus,/Sound of rain\.ogg/);assert.match(focus,/Oceanwavescrushing\.ogg/);
  assert.match(focus,/deadline-Date\.now\(\)/);assert.match(focus,/audio\.loop=true/);assert.match(focus,/pagehide/);
  assert.doesNotThrow(()=>new vm.Script(focus.slice(focus.indexOf('<script>')+8,focus.lastIndexOf('</script>'))));
@@ -1918,7 +1919,25 @@ test('Meu Espaço aplica o tema antes da renderização e evita o primeiro paint
  assert.match(html,/#psicoWorkspaceFrame:not\(\[data-workspace-ready="true"\]\)\{visibility:hidden\}/);
  assert.match(html,/html\[data-theme="dark"\] #psicoWorkspaceFrame\{background:#181723;color-scheme:dark\}/);
  assert.match(html,/frame\.addEventListener\('load'/);
- assert.match(html,/frame\.src='\.\/meu-espaco\.html\?v=[\w-]+'/);
+ assert.match(html,/const editorURL='\.\/meu-espaco\.html\?v=[\w-]+'/);
+ assert.match(html,/if\(hub&&!hub\.needsRestore\(\)\)\{\s*\$\('main'\)\.replaceChildren\(frame\);\s*hub\.launch\(frame,editorURL,isExtrasPhone\(\)\);\s*\}else\{\s*frame\.src=editorURL/);
+ assert.match(space,/recordRoute\('home'\);act\(launch\)/);
+});
+
+test('Meu Espaço preserva a restauração dos editores e o retorno do Spotify',()=>{
+ const store=new Map(),ctx={window:{},document:{getElementById:()=>null},sessionStorage:{getItem:key=>store.get(key)},performance:{getEntriesByType:()=>[{type:'reload'}]}};
+ vm.runInNewContext(read('workspace-hub.js'),ctx);
+ const hub=ctx.window.PsicoWorkspaceHub;
+ assert.equal(hub.needsRestore(),false);
+ for(const view of ['library','editor','mindmap','focus','home']){
+  store.set('psico_workspace_reload_v2',JSON.stringify({view}));
+  assert.equal(hub.needsRestore(),view!=='home');
+ }
+ ctx.performance.getEntriesByType=()=>[{type:'navigate'}];
+ store.set('psico_workspace_reload_v2',JSON.stringify({view:'editor'}));
+ assert.equal(hub.needsRestore(),false);
+ store.set('psico_spotify_focus_return','1');assert.equal(hub.needsRestore(),true);
+ ctx.window.__psicoWorkspaceReloadConsumed=true;assert.equal(hub.needsRestore(),false);
 });
 
 
@@ -2364,7 +2383,16 @@ test('Integração visual mantém os editores sem moldura externa e preserva as 
  for(const name of ['index.html','caderno.html','meu-espaco.html','mapa-mental.html','concentracao.html'])assert.match(read(name),/psicoteca-ui\.css\?v=20261203-coherence-v2/);
  assert.match(css,/#main #uentzoulCadernoFrame\{border:0!important;border-radius:0!important;box-shadow:none!important/);
  assert.match(loader,/padding:0!important;overflow:hidden;background:var\(--ps-ui-bg,var\(--bg\)\)/);
- assert.match(space,/ws-editorial-art/);assert.match(space,/wsEditorialTrace/);
+ const hub=read('workspace-hub.js');
+ assert.doesNotMatch(space+hub,/ws-editorial-art|wsEditorialTrace/);
+ assert.doesNotMatch(hub,/animation:|transition:|\.animate\(/);
+ const images=[...hub.matchAll(/<img src="(assets\/meu-espaco\/[\w-]+\.png)" alt="" width="256" height="256"/g)];
+ assert.equal(new Set(images.map(m=>m[1])).size,6);
+ for(const [,url] of images){
+  const png=fs.readFileSync(path.join(root,url));
+  assert.equal(png.readUInt32BE(0),0x89504e47);
+  assert.equal(png.readUInt32BE(16),256);assert.equal(png.readUInt32BE(20),256);
+ }
  assert.match(css,/prefers-reduced-motion:reduce/);
  assert.match(read('caderno.js'),/ps-rail-chevron/);
 });
@@ -2572,7 +2600,7 @@ test('Modo Aula unificado conecta caderno e materiais sem misturar permissões',
  assert.match(source,/if\(!access\(\)\|\|user\(\)!==s\.user\)/);
  assert.match(source,/ResizeObserver/);assert.match(source,/devicePixelRatio/);assert.match(source,/setPointerCapture/);
  assert.match(notebook,/studyOriginalLayout/);assert.match(notebook,/PSICO_NOTEBOOK_STUDY/);
- assert.match(workspace,/data-do="study"/);assert.match(workspace,/<strong>Modo Aula<\/strong>/);assert.doesNotMatch(workspace,/Mesa de Estudos/);assert.match(workspace,/PSICO_STUDY\.open\(\x27class\x27\)/);
+ assert.match(read('workspace-hub.js'),/data-do="study"/);assert.match(read('workspace-hub.js'),/<strong>Modo Aula<\/strong>/);assert.doesNotMatch(workspace,/Mesa de Estudos/);assert.match(workspace,/PSICO_STUDY\.open\(\x27class\x27\)/);
  assert.match(notebook,/railOpen=!studyMode/);assert.match(notebook,/studyManualZoom\|\|editing/);assert.match(notebook,/commit:\(\)=>\{if\(editing\)saveEditor\(false\)/);assert.match(source,/\.st-file-title/);assert.match(source,/base\.width>base\.height\?Math\.min/);
 });
 
