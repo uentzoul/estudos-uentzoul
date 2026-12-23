@@ -160,7 +160,7 @@ html[data-ps-opening="skip"] #psicoOpening :is(.po-mark,.po-title span){animatio
 })();
 </script>
 <script src="chat-e2ee.js?v=20261203-storage-4"></script>
-<script id="workspace-hub-js" src="workspace-hub.js?v=20261222-estudo-1" async></script>
+<script id="workspace-hub-js" src="workspace-hub.js?v=20261223-mesa1" async></script>
 <style>
 /* O botão de Caderno ocupa a posição definitiva desde o primeiro paint.
    O estado inicial é bloqueado; a autenticação só habilita o clique. */
@@ -5887,6 +5887,12 @@ async function geWorkLocal(uid){
   req.onsuccess=()=>{const db=req.result;const q=db.transaction('snapshots','readonly').objectStore('snapshots').get(key);q.onsuccess=()=>{db.close();try{resolve(JSON.parse(q.result||'[]'))}catch(e){reject(e)}};q.onerror=()=>{db.close();reject(q.error)}};
  });
 }
+// Reutiliza a leitura do navegador (inclusive IndexedDB) sem iniciar os editores.
+window.psicoLocalFiles=uid=>{
+ const u=geUser();
+ if(!uid||!u||u.is_anonymous||String(u.id)!==uid)return Promise.resolve([]);
+ return geWorkLocal(uid);
+};
 function geWorkFill(){
  const root=document.getElementById('geWorkForm');if(!root)return;
  for(const kind of ['deck','doc']){
@@ -6648,7 +6654,7 @@ function render(){
    const frame=document.createElement('iframe');
    frame.id='psicoWorkspaceFrame';frame.title='Meu Espaço · Ferramentas de estudo';frame.allow='fullscreen; microphone';frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='same-origin';
    frame.addEventListener('load',()=>{try{const d=frame.contentDocument;if(d?.getElementById('app')?.childElementCount&&d.documentElement.dataset.theme===document.documentElement.dataset.theme)frame.dataset.workspaceReady='true';else if(d?.readyState==='complete'&&!d?.getElementById('app'))frame.dataset.workspaceReady='true'}catch(_){frame.dataset.workspaceReady='true'}});
-   const editorURL='./meu-espaco.html?v=20261222-estudo-1',hub=window.PsicoWorkspaceHub;
+   const editorURL='./meu-espaco.html?v=20261223-mesa1',hub=window.PsicoWorkspaceHub;
    if(hub&&!hub.needsRestore()){
     $('main').replaceChildren(frame);
     hub.launch(frame,editorURL,isExtrasPhone());

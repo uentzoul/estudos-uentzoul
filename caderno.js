@@ -413,6 +413,41 @@ function openShelfBook(bookId,button,record=true){
  else update();
 }
 
+// O atalho pertence apenas ao iframe aberto pelo Meu Espaço, nunca à próxima sessão.
+function workspaceOwnerActive(){
+ try{
+  const host=window.parent,user=host.uentzoulAIAuth?.user?.();
+  const semester=host.uentzoulProfileBridge?.semester?.()||host.uentzoulLibraryApp?.semester?.()||window.frameElement?.dataset.nbSemester;
+  return !studyMode&&window.frameElement?.isConnected&&user?.id===userId&&!user.is_anonymous&&
+   semester===SEMESTER&&!host.uentzoulContestAccess?.isOnlyContest?.()&&!isNotebookPhone();
+ }catch(_){return false}
+}
+async function loadWorkspaceBook(){
+ const frame=window.frameElement;
+ if(studyMode||!frame?.dataset.wsBook)return loadCloud();
+ const raw=frame.dataset.wsBook;
+ delete frame.dataset.wsBook;
+ let target;
+ try{target=JSON.parse(raw)}catch(_){}
+ if(target?.uid!==userId||target.sem!==SEMESTER||typeof target.id!=='string'||!target.id||!workspaceOwnerActive())return loadCloud();
+
+ // A estante continua disponível se a rede demorar. Qualquer escolha manual tem prioridade.
+ const pending=new AbortController();
+ const caption=root.querySelector('.nb-shelf-heading-row p'),original=caption?.textContent;
+ const cancel=()=>{
+  pending.abort();
+  if(caption)caption.textContent=original;
+ };
+ for(const type of ['pointerdown','click','keydown','wheel','popstate','pagehide'])
+  window.addEventListener(type,cancel,{signal:pending.signal,capture:true,passive:true});
+ if(caption)caption.textContent='Abrindo caderno…';
+ try{
+  await loadCloud();
+  if(!pending.signal.aborted&&shelfOpen&&workspaceOwnerActive()&&data.books.some(book=>book.id===target.id))
+   openShelfBook(target.id,null);
+ }finally{cancel()}
+}
+
 function persistNow(){
  clearTimeout(saveTimer);
  try{
@@ -480,7 +515,14 @@ async function loadCloud(){
   if(valid&&stamp>localStamp&&!cloudDirty){
    try{if(data.books.some(book=>book.pages?.some(hasPageContent))&&!localStorage.getItem(STORE+':backup-before-cloud'))
     localStorage.setItem(STORE+':backup-before-cloud',JSON.stringify(serializable()));}catch(_){}
+   // Uma resposta tardia não deve trocar o caderno que a pessoa já escolheu na estante.
+   const reading=!studyMode&&!shelfOpen?{id:data.bookId,page:data.page}:null;
    restoreState(JSON.stringify(remote.content));
+   if(reading){
+    const book=data.books.find(b=>b.id===reading.id);
+    if(book){data.bookId=book.id;data.pages=book.pages;data.page=Math.min(reading.page,Math.max(0,book.pages.length-1));}
+    else shelfOpen=true;
+   }
    cloudDirty=false;lastContentSignature=JSON.stringify(data.books);
    data.mode='none';editEnabled=false;selected=null;selectedStroke=-1;
    localStamp=stamp;
@@ -1937,6 +1979,9 @@ function switchBook(bookId,fromHistory=false){
  renderPage();renderDrawer();renderPageRail();if(galleryOpen)renderGallery();
  if(!shelfOpen){editEnabled=studyMode;data.mode=studyMode?'text':'none';refreshTools();syncNotebookUI();if(studyMode){railOpen=false;renderPageRail();studyManualZoom=false;requestAnimationFrame(()=>studyFit());}}
  save();closeDrawer();
+ if(!shelfOpen&&!document.documentElement.classList.contains('nb-tour-active')&&workspaceOwnerActive()){
+  try{window.parent.PsicoWorkspaceHub?.remember?.(userId,'notebook',bookId,SEMESTER)}catch(_){}
+ }
  if(!fromHistory&&!studyMode){
   // Trocar de disciplina dentro do editor não cria mais uma entrada intermediária.
   try{
@@ -3316,7 +3361,7 @@ setZoom(data.zoom,false);
 function studyFit(){if(!studyMode||shelfOpen||studyManualZoom||editing||!view.clientWidth)return;const width=view.clientWidth,margin=Math.max(42,Math.min(92,width*.13)),count=data.layout==='book'?2:1;const fit=Math.max(.25,Math.min(1.15,(width-margin)/(W*count)));if(Math.abs(data.zoom-fit)>.004)setZoom(fit,false);}
 function openStudyBook(){if(!studyMode||studyOpened)return;studyOpened=true;studySyncKeys();studyOriginalLayout=data.layout;studyOriginalZoom=data.zoom;data.layout='single';railOpen=false;studyManualZoom=false;const id=SUBJECT_BOOKS.find(b=>b.id.replace(/^materia-(?:20\d{2}-[12]-)?/,'').replace(/^metapsicologia$/,'meta')===studySubject)?.id;if(id&&data.books.some(b=>b.id===id)){openShelfBook(id,null,false);setEditEnabled(true);data.mode='text';refreshTools();syncNotebookUI();}else showShelf(false);studyFit();}
 if(studyMode){window.PSICO_NOTEBOOK_STUDY={tools(hidden){studyToolsHidden=!!hidden;syncNotebookUI()},fit:()=>{studyManualZoom=false;studyFit()},syncKeys:studySyncKeys,isOpen:()=>!shelfOpen,commit:()=>{if(editing)saveEditor(false);persistNow();if(cloudReady&&cloudDirty)void flushCloud();}};const resetStudyKeys=()=>{try{parent.PSICO_STUDY?.resetMaterialKeys(window)}catch(_){}};for(const type of ['keydown','keyup'])document.addEventListener(type,event=>{if(listening||root.querySelector('.nb-book-custom-dialog[open]')||!$('nbShortcutsDialog').hidden){resetStudyKeys();return}try{parent.PSICO_STUDY?.handleMaterialKey(event,window)}catch(_){}},true);document.addEventListener('pointerdown',resetStudyKeys,true);document.addEventListener('visibilitychange',resetStudyKeys);window.addEventListener('blur',resetStudyKeys);const ro=new ResizeObserver(()=>{clearTimeout(studyResizeTimer);studyResizeTimer=setTimeout(studyFit,100)});ro.observe(view);if(!notebookClient())openStudyBook();}
-void loadCloud();
+void loadWorkspaceBook();
 window.addEventListener('online',()=>{
  if(!cloudReady)void loadCloud();
  else if(cloudDirty){clearTimeout(retryTimer);retryTimer=null;scheduleCloudSave(100);}

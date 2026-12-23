@@ -1558,7 +1558,7 @@ test('PsicoTeca mantém simulados nas disciplinas e renomeia ferramentas',()=>{
 test('Meu Espaço é um lançador e cada editor tem uma biblioteca independente',()=>{
  const source=read('meu-espaco.html');
  const hub=read('workspace-hub.js');
- assert.match(source,/PsicoWorkspaceHub\.mount\(app,phoneWorkspace\)/);
+ assert.match(source,/PsicoWorkspaceHub\.mount\(app,phoneWorkspace,wsHubOpen\)/);
  assert.match(hub,/data-do="library-doc"/);
  assert.match(hub,/data-do="library-deck"/);
  assert.doesNotMatch(hub,/id="filelist"|data-do="new-doc"|data-do="new-deck"/);
@@ -2378,7 +2378,7 @@ test('Biblioteca: leitor mobile ocupa a largura, controla páginas sem rolar a i
 });
 
 
-test('Integração visual mantém os editores sem moldura externa e preserva as artes do Meu Espaço',()=>{
+test('Integração visual mantém os editores sem moldura externa e usa seis ícones vetoriais no Meu Espaço',()=>{
  const css=read('psicoteca-ui.css'),loader=read('site-version.js'),space=read('meu-espaco.html');
  for(const name of ['index.html','caderno.html','meu-espaco.html','mapa-mental.html','concentracao.html'])assert.match(read(name),/psicoteca-ui\.css\?v=20261203-coherence-v2/);
  assert.match(css,/#main #uentzoulCadernoFrame\{border:0!important;border-radius:0!important;box-shadow:none!important/);
@@ -2386,13 +2386,12 @@ test('Integração visual mantém os editores sem moldura externa e preserva as 
  const hub=read('workspace-hub.js');
  assert.doesNotMatch(space+hub,/ws-editorial-art|wsEditorialTrace/);
  assert.doesNotMatch(hub,/animation:|transition:|\.animate\(/);
- const images=[...hub.matchAll(/<img src="(assets\/meu-espaco\/[\w-]+\.png)" alt="" width="256" height="256"/g)];
- assert.equal(new Set(images.map(m=>m[1])).size,6);
- for(const [,url] of images){
-  const png=fs.readFileSync(path.join(root,url));
-  assert.equal(png.readUInt32BE(0),0x89504e47);
-  assert.equal(png.readUInt32BE(16),256);assert.equal(png.readUInt32BE(20),256);
- }
+ const tools=[...hub.matchAll(/class="ws-tool" data-do="([\w-]+)"[^>]*><svg [^>]+>(.*?)<\/svg>/g)];
+ assert.deepEqual(tools.map(m=>m[1]),['library-doc','library-deck','notebook','mindmap','focus','study']);
+ assert.equal(new Set(tools.map(m=>m[2])).size,6);
+ assert.doesNotMatch(hub,/assets\/meu-espaco\/|<img /);
+ const build=html.match(/workspace-hub\.js\?v=([\w-]+)/)?.[1];
+ assert.ok(build&&space.includes('workspace-hub.js?v='+build));
  assert.match(css,/prefers-reduced-motion:reduce/);
  assert.match(read('caderno.js'),/ps-rail-chevron/);
 });
@@ -3307,4 +3306,47 @@ test('Leitura do dia abre somente a versão autorizada do arquivo em uma aba com
  verified=true;await ctx.openMaterial('ausente');assert.equal(paths.length,0);
  await ctx.openMaterial('certo');assert.deepEqual(paths,[['materials/t.pdf',300]]);assert.deepEqual(targets,['https://site.test/temporario']);
  changed=true;await ctx.openMaterial('certo');assert.equal(targets.length,1);
+});
+
+test('Meu Espaço reúne só arquivos visíveis e ordena por abertura ou alteração',()=>{
+ const source=read('workspace-hub.js');
+ const {fileIndex,filtered,token}=vm.runInNewContext(source.slice(source.indexOf('const apps='),source.indexOf('function shortDate('))+';({fileIndex,filtered,token})');
+ const files=fileIndex([
+  {kind:'doc',id:'d',title:'Avaliação',updated:40,html:'<p>privado</p>'},
+  {kind:'doc',id:'blank',title:'Documento sem título',html:'<p><br></p>'},
+  {kind:'deck',id:'temp',title:'Em edição',_draft:true},
+  {kind:'deck',id:'copy',title:'Original local',sharedSource:'s'},
+  {kind:'deck',id:'offline',title:'Disponível',sharedSource:'missing',updated:25}
+ ],[{id:'s',kind:'deck',title:'Slides',updated_at:new Date(50).toISOString()}],
+ [{id:'m',title:'Apego',nodes:[],edges:[],updated:30}],
+ [{id:'vazio',pages:[]},{id:'n',name:'Grupos',pages:[{}]}],'2027/1',new Map([[token('notebook','n','2027/1'),60]]));
+ const ids=(term='',only=false,order='date')=>Array.from(filtered(files,new Set([token('mind','m')]),only,term,order),f=>f.id);
+ assert.deepEqual(ids(),['n','s','d','m','offline']);
+ assert.deepEqual(ids('avaliacao'),['d']);
+ assert.deepEqual(ids('',true),['m']);
+ assert.deepEqual(ids('PsicoSlides',false,'name'),['offline','s']);
+ assert.doesNotMatch(JSON.stringify(files),/privado/);
+ assert.notEqual(token('notebook','n','2026/2'),token('notebook','n','2027/1'));
+ assert.notEqual(token('doc','m'),token('mind','m'));
+});
+
+test('Recentes e Favoritos guardam referências por conta, sem gravar títulos nem conteúdo',()=>{
+ const source=read('workspace-hub.js'),db=new Map();
+ const api=vm.runInNewContext(source.slice(source.indexOf('const apps='),source.indexOf('function fileIndex('))+';({remember,preferences,savePreferences,token})',{localStorage:{getItem:k=>db.get(k),setItem:(k,v)=>db.set(k,v)}});
+ const first=api.preferences('a'),key=api.token('doc','doc1');
+ first.stars.add(key);
+ assert.ok(api.savePreferences('a',first));
+ api.remember('a','doc','doc1');
+ assert.ok(api.preferences('a').stars.has(key));
+ assert.ok(api.preferences('a').seen.has(key));
+ assert.equal(api.preferences('b').stars.size,0);
+ assert.equal(api.preferences('b').seen.size,0);
+ api.remember(null,'doc','doc1');
+ assert.equal(db.size,1);
+ assert.match(source,/select\('id,kind,title,updated_at'\)/);
+ assert.match(source,/ticket===revision&&valid\(\)/);
+ assert.match(source,/link\.querySelector\('b'\)\.textContent=f\.title/);
+ assert.match(read('meu-espaco.html'),/target\?\.uid!==owner\|\|account\(\)!==owner/);
+ assert.match(read('mapa-mental.html'),/owner===account\(\)&&request\?\.uid===owner/);
+ assert.match(read('caderno.js'),/target\?\.uid!==userId\|\|target\.sem!==SEMESTER/);
 });
