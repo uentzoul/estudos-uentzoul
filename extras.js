@@ -2436,6 +2436,386 @@ const QUALITY_CONEXO_DAYS=[
     "Separação"
    ]
   }
+ ],
+ [
+  {
+   "title": "Memória: modalidades e sistemas",
+   "terms": [
+    "Memória de trabalho",
+    "Memória episódica",
+    "Memória semântica",
+    "Memória procedural"
+   ]
+  },
+  {
+   "title": "Transições no ciclo de vida familiar",
+   "terms": [
+    "Nascimento do primeiro filho",
+    "Saída dos filhos de casa",
+    "Aposentadoria",
+    "Chegada de netos"
+   ]
+  },
+  {
+   "title": "Hábitos de higiene do sono",
+   "terms": [
+    "Horário regular",
+    "Luz baixa à noite",
+    "Evitar cafeína à noite",
+    "Quarto silencioso"
+   ]
+  },
+  {
+   "title": "Vieses cognitivos conhecidos",
+   "terms": [
+    "Confirmação",
+    "Ancoragem",
+    "Disponibilidade",
+    "Retrospectiva"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Registro de situações na TCC",
+   "terms": [
+    "Situação",
+    "Pensamento automático",
+    "Emoção",
+    "Comportamento"
+   ]
+  },
+  {
+   "title": "Formas de violência intrafamiliar",
+   "terms": [
+    "Física",
+    "Psicológica",
+    "Sexual",
+    "Patrimonial"
+   ]
+  },
+  {
+   "title": "Atividades de expressão artística",
+   "terms": [
+    "Pintura",
+    "Dança",
+    "Música",
+    "Escrita criativa"
+   ]
+  },
+  {
+   "title": "Comunicação não verbal",
+   "terms": [
+    "Gesto",
+    "Postura",
+    "Olhar",
+    "Expressão facial"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Atitudes de escuta humanista",
+   "terms": [
+    "Empatia",
+    "Congruência",
+    "Aceitação incondicional",
+    "Escuta ativa"
+   ]
+  },
+  {
+   "title": "Sinais de dificuldade de manter a atenção (sem diagnóstico)",
+   "terms": [
+    "Distração frequente",
+    "Perder objetos",
+    "Esquecer compromissos",
+    "Abandonar tarefas"
+   ]
+  },
+  {
+   "title": "Cuidados éticos em pesquisa com pessoas",
+   "terms": [
+    "Consentimento livre",
+    "Voluntariedade",
+    "Privacidade",
+    "Minimização de riscos"
+   ]
+  },
+  {
+   "title": "Conceitos da aprendizagem por condicionamento clássico",
+   "terms": [
+    "Estímulo neutro",
+    "Estímulo incondicionado",
+    "Estímulo condicionado",
+    "Resposta condicionada"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Documentos psicológicos",
+   "terms": [
+    "Laudo",
+    "Relatório",
+    "Parecer",
+    "Atestado"
+   ]
+  },
+  {
+   "title": "Estratégias de aprendizagem",
+   "terms": [
+    "Revisão espaçada",
+    "Prática de recuperação",
+    "Mapa conceitual",
+    "Autoexplicação"
+   ]
+  },
+  {
+   "title": "Reações comuns à frustração",
+   "terms": [
+    "Irritação",
+    "Desânimo",
+    "Decepção",
+    "Impaciência"
+   ]
+  },
+  {
+   "title": "Papéis em uma reunião de grupo",
+   "terms": [
+    "Facilitador",
+    "Relator",
+    "Participante",
+    "Observador"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Conceitos freudianos sobre o sonho",
+   "terms": [
+    "Conteúdo manifesto",
+    "Conteúdo latente",
+    "Condensação",
+    "Deslocamento"
+   ]
+  },
+  {
+   "title": "Sensações corporais que podem acompanhar ansiedade",
+   "terms": [
+    "Palpitação",
+    "Tremor",
+    "Suor",
+    "Tensão muscular"
+   ]
+  },
+  {
+   "title": "Elementos da pesquisa quantitativa",
+   "terms": [
+    "Amostra",
+    "Variável",
+    "Hipótese",
+    "Mensuração"
+   ]
+  },
+  {
+   "title": "Relações de parentesco",
+   "terms": [
+    "Tia",
+    "Primo",
+    "Avó",
+    "Sobrinho"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Operações do condicionamento operante",
+   "terms": [
+    "Reforço positivo",
+    "Reforço negativo",
+    "Punição positiva",
+    "Punição negativa"
+   ]
+  },
+  {
+   "title": "Exemplos de autocuidado cotidiano",
+   "terms": [
+    "Pausa para descansar",
+    "Hidratação",
+    "Alimentação regular",
+    "Atividade física"
+   ]
+  },
+  {
+   "title": "Processos de percepção social",
+   "terms": [
+    "Formação de impressão",
+    "Atribuição causal",
+    "Estereótipo",
+    "Categorização social"
+   ]
+  },
+  {
+   "title": "Áreas de atuação da Psicologia",
+   "terms": [
+    "Escolar",
+    "Hospitalar",
+    "Organizacional",
+    "Jurídica"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Componentes da avaliação psicológica",
+   "terms": [
+    "Definição da demanda",
+    "Entrevista inicial",
+    "Aplicação de instrumentos",
+    "Devolutiva"
+   ]
+  },
+  {
+   "title": "Padrões de apego descritos na infância",
+   "terms": [
+    "Seguro",
+    "Evitativo",
+    "Ambivalente",
+    "Desorganizado"
+   ]
+  },
+  {
+   "title": "Exemplos de modalidades sensoriais",
+   "terms": [
+    "Visão",
+    "Audição",
+    "Olfato",
+    "Paladar"
+   ]
+  },
+  {
+   "title": "Comportamentos que ajudam a estabelecer limites",
+   "terms": [
+    "Dizer não",
+    "Expressar necessidades",
+    "Recusar pressão",
+    "Negociar acordos"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Conceitos centrais da Psicologia Social Crítica",
+   "terms": [
+    "Ideologização",
+    "Fatalismo",
+    "Conscientização",
+    "Libertação"
+   ]
+  },
+  {
+   "title": "Funções executivas",
+   "terms": [
+    "Controle inibitório",
+    "Planejamento",
+    "Flexibilidade cognitiva",
+    "Monitoramento de erros"
+   ]
+  },
+  {
+   "title": "Atitudes e sentimentos de valorização do outro",
+   "terms": [
+    "Admiração",
+    "Gratidão",
+    "Respeito",
+    "Apreço"
+   ]
+  },
+  {
+   "title": "Formas de violência entre colegas na escola",
+   "terms": [
+    "Apelidos ofensivos",
+    "Ameaças",
+    "Agressão física",
+    "Exclusão intencional"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Quatro etapas de desenvolvimento cognitivo de Piaget",
+   "terms": [
+    "Sensório-motor",
+    "Pré-operatório",
+    "Operatório concreto",
+    "Operatório formal"
+   ]
+  },
+  {
+   "title": "Maneiras de reduzir conflitos em uma conversa",
+   "terms": [
+    "Evitar interrupções",
+    "Validar a perspectiva",
+    "Usar tom calmo",
+    "Buscar acordo"
+   ]
+  },
+  {
+   "title": "Exemplos de demandas em avaliação psicológica",
+   "terms": [
+    "Orientação profissional",
+    "Seleção de pessoal",
+    "Avaliação forense",
+    "Investigação cognitiva"
+   ]
+  },
+  {
+   "title": "Fontes de informação em uma pesquisa qualitativa",
+   "terms": [
+    "Diário de campo",
+    "Entrevista aberta",
+    "Grupo focal",
+    "Documento histórico"
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Mecanismos de defesa psíquica",
+   "terms": [
+    "Projeção",
+    "Recalque",
+    "Racionalização",
+    "Sublimação"
+   ]
+  },
+  {
+   "title": "Fatores que favorecem o bem-estar no trabalho",
+   "terms": [
+    "Autonomia",
+    "Reconhecimento",
+    "Apoio da chefia",
+    "Carga adequada"
+   ]
+  },
+  {
+   "title": "Atividades que favorecem vínculos de amizade",
+   "terms": [
+    "Conversar",
+    "Compartilhar experiências",
+    "Oferecer ajuda",
+    "Celebrar conquistas"
+   ]
+  },
+  {
+   "title": "Processos psicológicos básicos",
+   "terms": [
+    "Sensação",
+    "Percepção",
+    "Atenção",
+    "Memória"
+   ]
+  }
  ]
 ];
 function getConnectionGroupsFor(targetDay){

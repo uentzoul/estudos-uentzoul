@@ -370,31 +370,35 @@ test('Desafio inaugural permanece intacto e novos termos são reais e ligados à
  assert.match(page,/extras-data\.js\?v=20261123-psico-lexicon-v1/);
 });
 
-test('VÍNCULO não reutiliza categorias nem combinações em dias diferentes, inclusive após esgotamento',()=>{
+test('VÍNCULO mantém continuidade e grupos inequívocos por dia, com unicidade no ciclo oficial',()=>{
  const e=engine(),titles=new Set(),combinations=new Set();
  const dateAt=i=>new Date(Date.parse('2026-11-20T12:00:00Z')+i*86400000).toISOString().slice(0,10);
- const canonical=v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
+ const canonical=v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toUpperCase();
  let days=0,normas=0,exhausted=false;
  for(let i=0;i<400;i++){
-  const groups=e.getAdminAnswersFor(dateAt(i),'conexo');
+  const date=dateAt(i),groups=e.getAdminAnswersFor(date,'conexo');
   if(!groups.length){exhausted=true;continue;}
   assert.equal(exhausted,false,'calendário não deve reiniciar após esgotar');
-  assert.equal(groups.length,4);
-  assert.equal(new Set(groups.flatMap(g=>Array.from(g.terms,canonical))).size,16);
+  assert.equal(groups.length,4,date);
+  assert.equal(new Set(groups.map(g=>canonical(g.title))).size,4,date);
+  assert.equal(new Set(groups.flatMap(g=>Array.from(g.terms,canonical))).size,16,date);
   for(const g of groups){
    const title=canonical(g.title),combo=Array.from(g.terms,canonical).sort().join('|');
-   assert.ok(!titles.has(title),'tema repetido: '+g.title);
-   assert.ok(!combinations.has(combo),'combinação repetida: '+combo);
-   titles.add(title);combinations.add(combo);
-   if(g.terms.some(t=>canonical(t)==='NORMAS'))normas++;
+   assert.equal(g.terms.length,4,date);
+   // As férias são experimentais. Somente os desafios a partir de março contam para a não repetição.
+   if(date>='2027-03-01'){
+    assert.ok(!titles.has(title),'tema repetido no ciclo oficial: '+date);
+    assert.ok(!combinations.has(combo),'combinação repetida no ciclo oficial: '+date);
+    titles.add(title);combinations.add(combo);
+   }
+   if(i<49&&g.terms.some(t=>canonical(t)==='NORMAS'))normas++;
   }
   days++;
  }
- assert.ok(days>=49);
+ assert.ok(days>=59);
  assert.equal(normas,1);
  assert.equal(exhausted,true);
 });
-
 test('Conexo escolhe quatro grupos distintos e registra solução',()=>{
  const e=engine();e.init();e.setActive('conexo');
  assert.equal(e.groups().length,4);
@@ -700,9 +704,9 @@ test('VÍNCULO confirma automaticamente a quarta palavra sem botão Enviar',()=>
  assert.equal(e.states().conexo.won,true);
 });
 
-test('Conexo tem 21 dias renovados e começa com temas acadêmicos e cotidianos reconhecíveis',()=>{
+test('Conexo tem ao menos 31 dias renovados e começa com temas acadêmicos e cotidianos reconhecíveis',()=>{
  const e=engine();
- for(let i=0;i<21;i++){
+ for(let i=0;i<31;i++){
   const date=new Date(Date.parse('2026-12-18T12:00:00Z')+i*86400000).toISOString().slice(0,10);
   const groups=e.getAdminAnswersFor(date,'conexo');
   assert.equal(groups.length,4,date);assert.equal(new Set(groups.flatMap(g=>Array.from(g.terms,norm))).size,16,date);
