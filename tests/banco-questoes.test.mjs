@@ -31,6 +31,9 @@ test('Banco completo preserva chaves, gabaritos, explicações e respostas abert
  assert.equal(new Set(all.map(q=>q.term)).size,2);
  assert.ok(all.filter(q=>q.options).length>=2462);
  assert.ok(all.filter(q=>q.model).length>=1435);
+ const social=all.find(q=>q.prompt.startsWith('Como a história e as relações sociais constituem a subjetividade'));
+ assert.match(social.model,/Ana Bock|constitui-se nas relações/);
+ assert.match(all.find(q=>q.prompt.startsWith('Por que não são três etapas rígidas')).context,/subjetividade/);
  for(const q of all){
   assert.ok(q.prompt.trim()&&q.id);
   const form=bank.sheet(q,names);

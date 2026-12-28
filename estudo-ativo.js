@@ -46,9 +46,12 @@ function cards(id,topicsForReview){
   }));
  }
  const all=[];
- (topicsForReview||S(id).topics).forEach((t,index)=>{
+ const rows=topicsForReview||S(id).topics;
+ // O acervo completo inclui o módulo de algoritmos antes do roteiro sócio-histórico.
+ const offset=id==='social'&&topicsForReview?rows.findIndex(t=>t.title.startsWith('Psicologia Sócio-Histórica: sujeito')):0;
+ rows.forEach((t,index)=>{
   if(!t?.title||!t?.definition)return;
-  const entry=id==='social'&&t.supplement?[t.question,t.critQuestion,t.critAnswer,t.answer]:(advancedPrompts[id]?.[index]||[]);
+  const entry=id==='social'&&t.supplement?[t.question,t.critQuestion,t.critAnswer,t.answer]:(advancedPrompts[id]?.[index-offset]||[]);
   const key=id+':'+n(t.title).toLowerCase();
   const answer=entry[3]||(id==='grupos'?(shortGroups[t.title]||t.definition):t.definition);
   const core=entry[0]||('Como definir '+n(t.title)+' e qual sua relevância na disciplina?');
@@ -59,7 +62,7 @@ function cards(id,topicsForReview){
     back:n(t.title)+'. '+n(answer)});
   }
   if(entry[1]&&entry[2]){
-   all.push({key:key+':mito',tag:'Análise crítica',front:entry[1],back:entry[2]});
+   all.push({key:key+':mito',tag:'Análise crítica',context:t.title,front:entry[1],back:entry[2]});
   }
  });
  return all;

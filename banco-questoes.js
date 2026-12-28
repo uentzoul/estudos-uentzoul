@@ -104,7 +104,7 @@ async function collect(data){
     }
    }
    for(const card of window.PSICO_PRACTICE.reviewCards(subject,topics[subject]||[])){
-    if(card.front&&card.back)put(term,subject,{prompt:card.front,model:card.back},'Flashcards · '+term);
+    if(card.front&&card.back)put(term,subject,{prompt:card.front,model:card.back,context:card.context},'Flashcards · '+term);
    }
    const cases=term==='2026/1'?window.PSICO_FIRST_SEMESTER.reviewCases(subject):notes.cases[subject];
    for(const c of cases){
@@ -160,7 +160,7 @@ function essayKey(q){
   (q.contrast?'<div>'+esc(q.contrast)+'</div>':'')+'</div>';
 }
 function sheet(q,names,row,comparison=null,review=false){
- const prompt='<h2 class="bq-prompt" tabindex="-1">'+normalizeLines(q.prompt)+'</h2>';
+ const prompt=(q.context?'<div class="bq-progress">'+esc(q.context)+'</div>':'')+'<h2 class="bq-prompt" tabindex="-1">'+normalizeLines(q.prompt)+'</h2>';
  const assertions=q.assertions?.map(a=>'<div class="bq-assert"><strong>'+esc(a.label)+'.</strong><span>'+esc(a.text)+'</span></div>').join('')||'';
  let content;
  if(row)content=answerView(q,row);
