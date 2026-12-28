@@ -1,4 +1,4 @@
-/* PsicoMoodle · Revisão de Férias — visual editorial, com movimento progressivo.
+/* PsicoMoodle · Revisão — visual editorial, com movimento progressivo.
    Linha dos meses: tom de prata-azulado (não compete com o fundo roxo escuro).
    Marcadores: cores vinculadas às respectivas disciplinas. */
 #vr-root{
@@ -279,7 +279,7 @@ html[data-theme="dark"] #vr-root .vr-material-feedback[data-state="success"]{col
  #vr-root .vr-material-button,#vr-root .vr-material-arrow{transition:none!important;transform:none!important}
 }
 
-/* Revisão de Férias não pertence ao ambiente de Concursos. */
+/* Revisão não pertence ao ambiente de Concursos. */
 html.pm-concurso-mode #navVacationReview,html.pm-concurso-user #navVacationReview{display:none!important}
 
 
@@ -301,7 +301,7 @@ html.pm-concurso-mode #navVacationReview,html.pm-concurso-user #navVacationRevie
 @media(prefers-reduced-motion:reduce){#vr-root .vr-semester-card{transition:none}}
 
 
-/* Revisão de Férias · sequência cinematográfica do título ao eixo.
+/* Revisão · sequência cinematográfica do título ao eixo.
    Nenhum fade global: o menu e os controles permanecem estáveis. */
 #vr-root .vr-axis-view{min-width:0;padding:0 0 38px;position:relative;isolation:isolate}
 #vr-root .vr-axis-heading{position:relative;text-align:center;isolation:isolate;margin:clamp(34px,7vh,76px) 0 clamp(35px,7vh,75px);padding:8px 5px 12px}

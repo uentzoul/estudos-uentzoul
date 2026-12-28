@@ -108,7 +108,7 @@ function setup(){
  if(!document.getElementById('pm-tutorial-script')){
   const script=document.createElement('script');
   script.id='pm-tutorial-script';
-  script.src='spotlight-tour.js?v=20261221-disciplinas';
+  script.src='spotlight-tour.js?v=20261228-revisao1';
   script.async=true;
   document.head.appendChild(script);
  }
@@ -231,20 +231,20 @@ setTimeout(check,15000);
  else setup();
 })();
 
-/* Revisão de Férias: entrada única; segue o semestre selecionado no menu existente. */
+/* Revisão: entrada única; segue o semestre selecionado no menu existente. */
 (()=>{
  'use strict';
  const setup=()=>{
   if(!document.getElementById('pm-vacation-timeline-css')){
    const css=document.createElement('link');
    css.id='pm-vacation-timeline-css';css.rel='stylesheet';
-   css.href='revisao-ferias.css?v=20261217-timeline-stable-v5';
+   css.href='revisao-ferias.css?v=20261228-revisao1';
    document.head.appendChild(css);
   }
   if(!document.getElementById('pm-vacation-timeline-js')){
    const js=document.createElement('script');
    js.id='pm-vacation-timeline-js';
-   js.src='revisao-ferias.js?v=20261220-painel-v7';
+   js.src='revisao-ferias.js?v=20261228-revisao1';
    js.async=true;document.head.appendChild(js);
   }
  };
@@ -295,7 +295,7 @@ setTimeout(check,15000);
   }
   return semesters.includes(value)?value:'2026/2';
  }
- const notebookUrl=()=>('./caderno.html?v=20261221-disciplinas&semester='+
+ const notebookUrl=()=>('./caderno.html?v=20261228-revisao1&semester='+
    encodeURIComponent(selectedSemester()));
  function addStyles(){
   if(document.getElementById(STYLE_ID))return;

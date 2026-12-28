@@ -1,0 +1,73 @@
+/* Revisão e banco usam o mesmo painel de leitura dos simulados. */
+#vr-root .vr-overview .vr-semester-grid{max-width:1040px;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+#vr-root .vr-overview .vr-semester-card{padding:clamp(12px,1.7vw,26px)}
+#vr-root .vr-overview .vr-semester-card-label strong{font-size:clamp(20px,2.1vw,31px);text-wrap:balance}
+#vr-root .vr-overview .vr-semester-card-label>span{font-size:clamp(13px,1.4vw,17px)}
+#vr-root .vr-overview .vr-bank-entry{--vr-accent:#8175cb;border-color:color-mix(in srgb,var(--vr-accent) 46%,var(--vr-border));background:linear-gradient(145deg,color-mix(in srgb,var(--vr-accent) 20%,var(--vr-paper)),var(--vr-paper))}
+#vr-root .vr-overview .vr-bank-entry .vr-semester-arrow{color:color-mix(in srgb,var(--vr-ink) 40%,var(--vr-accent))}
+#vr-root .bq{--bq-red:#ae293f;--bq-line:color-mix(in srgb,var(--sm-base) 23%,var(--vr-border));overflow-wrap:anywhere;min-width:0}
+html[data-theme="dark"] #vr-root .bq{--bq-red:#ff99a6}
+#vr-root .bq header{margin:10px 0 24px}
+#vr-root .bq h1{font:600 clamp(28px,3vw,40px)/1.1 Georgia,serif;letter-spacing:-.6px;color:var(--vr-ink)}
+#vr-root .bq :is(.bq-tabs,.bq-controls,.bq-list-tools,.bq-grade){display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#vr-root .bq .bq-tabs{border-bottom:1px solid var(--bq-line);gap:24px;margin:0 0 18px}
+#vr-root .bq-tabs button{display:flex;align-items:center;gap:8px;min-height:44px;border:none;padding:0 3px 10px;cursor:pointer;font-weight:650;font-size:15px;color:var(--sm-secondary);background:none;border-bottom:3px solid transparent}
+#vr-root .bq-tabs button[aria-pressed="true"]{color:var(--sm-base);border-color:currentColor}
+#vr-root .bq-tabs button span{background:color-mix(in srgb,var(--sm-base) 13%,transparent);border-radius:14px;padding:3px 8px;font-size:12px}
+#vr-root .bq select{background:var(--vr-paper);color:var(--vr-ink);border:1px solid var(--bq-line);border-radius:11px;font:inherit;font-size:14px;width:auto;min-width:0;min-height:42px;max-width:100%;padding:7px 12px;cursor:pointer}
+#vr-root .bq :is(select,textarea):focus-visible{outline:2px solid var(--sm-base);outline-offset:3px}
+#vr-root .bq :is(.bq-progress,.bq-hint,.bq-meta,.bq-list-tools,.bq-source){color:var(--sm-secondary);font-size:13px;line-height:1.55}
+#vr-root .bq-progress{margin:14px 0 9px}
+#vr-root .bq-list-tools{margin:14px 0;justify-content:space-between}
+#vr-root .bq-hint{margin:16px 0}
+#vr-root .bq .bq-source{border-top:1px solid var(--bq-line);padding-top:14px;margin-top:20px}
+#vr-root .bq .sm-sheet{background:var(--vr-paper);color:var(--vr-ink);margin-top:10px;text-align:left;min-width:0}
+#vr-root .bq .sm-kicker{font-size:12px;line-height:1.45;letter-spacing:1.3px}
+#vr-root .bq .bq-prompt{font:500 clamp(19px,1.6vw,24px)/1.4 Georgia,serif;color:var(--vr-ink);padding:0;border:0;margin:0 0 20px;white-space:pre-line;letter-spacing:0;text-align:left}
+#vr-root .bq :is(.bq-prompt,.bq-result,.bq-note,select){scroll-margin-top:104px;outline-offset:4px}
+#vr-root .bq :is(.bq-prompt,.bq-result):focus{outline:0}
+#vr-root .bq-assert{display:flex;align-items:baseline;gap:8px;margin:0 0 14px;font-size:16px;line-height:1.55}
+#vr-root .bq-assert strong{color:var(--sm-base);min-width:2em}
+#vr-root .bq .sm-choice{width:100%;text-align:left;font-weight:400;background:transparent;color:var(--vr-ink);border-color:var(--bq-line);min-height:54px}
+#vr-root .bq .sm-choice:hover,#vr-root .bq-item:hover{border-color:var(--sm-base);background:color-mix(in srgb,var(--sm-base) 8%,var(--vr-paper))}
+#vr-root .bq .sm-choice span{min-width:0}
+#vr-root .bq .good,#vr-root .bq [data-bq="right"]{--mark:var(--sm-green)}
+#vr-root .bq .miss,#vr-root .bq [data-bq="wrong"]{--mark:var(--bq-red)}
+#vr-root .bq .bq-result{margin:20px 0 14px;font-size:19px;font-weight:750;line-height:1.4;color:var(--mark)}
+#vr-root .bq .sm-answer{padding:14px;align-items:flex-start;line-height:1.55;background:transparent;border:1px solid var(--vr-border);margin-top:10px}
+#vr-root .bq .sm-answer:is(.good,.miss),#vr-root .bq .bq-grade button{background:color-mix(in srgb,var(--mark) 10%,var(--vr-paper));border:1px solid color-mix(in srgb,var(--mark) 60%,var(--vr-border))}
+#vr-root .bq .sm-answer:is(.good,.miss)>b{color:var(--vr-paper);background:var(--mark)}
+#vr-root .bq .sm-answer small{color:var(--mark,var(--sm-secondary));font-weight:700;margin:0 0 3px}
+#vr-root .bq .bq-why{font-size:14px;color:var(--sm-secondary);margin-top:6px;white-space:pre-line}
+#vr-root .bq .bq-note{border-top:1px solid var(--bq-line);margin:16px 0 0;padding-top:14px;font-size:15px;white-space:pre-line;line-height:1.62}
+#vr-root .bq .bq-note>div{margin:8px 0}
+#vr-root .bq .bq-write{display:block;font-size:15px;font-weight:600}
+#vr-root .bq .bq-write textarea{display:block;font-weight:400;background:var(--vr-surface);color:var(--vr-ink)}
+#vr-root .bq .bq-grade{margin-top:16px}
+#vr-root .bq .bq-grade button{color:var(--mark);font-size:15px;font-weight:700;padding:10px 14px;border-radius:12px;cursor:pointer;min-height:44px}
+#vr-root .bq .sm-sheet footer{display:flex;justify-content:space-between;gap:6px}
+#vr-root .bq .sm-primary{background:var(--sm-base)}
+#vr-root .bq-item{position:relative;width:100%;display:block;text-align:left;padding:20px 48px 20px 20px;margin:0 0 12px;background:var(--vr-paper);border:1px solid var(--bq-line);border-radius:16px;color:var(--vr-ink);cursor:pointer}
+#vr-root .bq-item svg{position:absolute;right:16px;top:calc(50% - 10px);color:var(--sm-base)}
+#vr-root .bq-item .bq-excerpt{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;margin-bottom:10px;font:500 18px/1.4 Georgia,serif}
+#vr-root .bq-meta strong{color:var(--mark)}
+@media(max-width:850px){
+ #vr-root .vr-overview .vr-semester-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:600px}
+ #vr-root .vr-overview .vr-bank-entry{grid-column:1/-1;aspect-ratio:auto;min-height:130px}
+}
+@media(max-width:540px){
+ #vr-root .vr-overview .vr-semester-grid{gap:10px}
+ #vr-root .vr-overview .vr-semester-card-label strong{font-size:clamp(16px,4.8vw,21px)}
+ #vr-root .vr-overview .vr-semester-card{border-radius:16px}
+ #vr-root .vr-overview .vr-bank-entry{min-height:110px}
+ #vr-root .bq .bq-tabs{gap:14px}
+ #vr-root .bq-tabs button{font-size:14px}
+ #vr-root .bq .bq-controls{display:grid;gap:8px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+ #vr-root .bq .bq-controls select{font-size:14px;width:100%;padding-inline:6px}
+ #vr-root .bq .bq-controls select:only-child{grid-column:1/-1}
+ #vr-root .bq .sm-answer{padding:12px 10px;gap:8px}
+ #vr-root .bq .sm-back{padding-inline:0}
+ #vr-root .bq .sm-sheet footer button{font-size:13px;gap:6px}
+ #vr-root .bq .bq-grade strong{width:100%}
+ #vr-root .bq-assert{font-size:15px}
+}

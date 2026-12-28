@@ -139,7 +139,7 @@ test('Três semestres continuam cadastrados com suas disciplinas',()=>{
  for(const name of ['tcc','familia','meta','grupos','social','avaliacao'])assert.ok(data.subjects[name],name);
 });
 
-test('Revisão de Férias já existe no HTML inicial e não pisca no refresh',()=>{
+test('Revisão já existe no HTML inicial e não pisca no refresh',()=>{
  const elementIndex=html.indexOf('id="navVacationReview"'),extrasIndex=html.indexOf('id="navExtrasGames"');
  assert.ok(elementIndex>0&&extrasIndex>elementIndex,'item na posição final antes do HTML ser exibido');
  assert.match(html,/<script id="pm-vacation-timeline-js"[^>]+defer><\/script>/,'script carregado sem injeção tardia');
@@ -330,18 +330,21 @@ test('Site só exibe celular na vertical, sem restringir tablets',()=>{
  assert.match(version,/phone-portrait-only\.css/);
 });
 
-test('Tutorial de férias cobre os dois semestres e não muda à força para o primeiro',()=>{
+test('Tutorial de revisão cobre os dois semestres e não muda à força para o primeiro',()=>{
  const tour=read('spotlight-tour.js');
  const loader=read('site-version.js');
  const vacation=read('revisao-ferias.js');
- assert.match(tour,/Revisão de Férias: escolha o semestre/);
+ assert.match(tour,/'Revisão','Escolha o cartão/);
+ assert.match(tour,/Banco de questões.+Respondidas/);
+ assert.match(vacation,/data-vr-bank/);
+ assert.doesNotMatch(html+tour+vacation,/Revisão de Férias/);
  assert.match(tour,/vr-semester-grid/);
  assert.match(tour,/sem trocar o semestre do site/);
  assert.match(tour,/overview\?api\.show\(\):api\.show\(period\)/);
  assert.match(tour,/Escolha o cartão do 1º ou do 2º semestre/);
  assert.doesNotMatch(tour,/27\/11|segundo ainda está em preparação|temporaryVacationSemester/);
  assert.match(tour,/currentSemester\?\.\(\)===1\?3:8/);
- assert.match(loader,/spotlight-tour\.js\?v=20261221-disciplinas/);
+ assert.match(loader,/spotlight-tour\.js\?v=20261228-revisao1/);
  assert.match(vacation,/const MONTHS=\{1:\[3,4,5,6\],2:\[8,9,10,11\]\}/);
 });
 
@@ -442,15 +445,15 @@ test('Tour mobile não pisca ao avançar e voltar nas etapas 6, 9 e 19',()=>{
  const tour=read('spotlight-tour.js');
  const vacation=read('revisao-ferias.js');
  const loader=read('site-version.js');
- const currentScript='spotlight-tour.js?v=20261221-disciplinas';
+ const currentScript='spotlight-tour.js?v=20261228-revisao1';
  const currentCSS='spotlight-tour.css?v=20261219-campus-v3';
  assert.ok(html.includes(currentScript),'HTML precisa carregar o tutorial corrigido');
  assert.ok(html.includes(currentCSS),'HTML deve usar a mesma versão dos estilos');
  assert.ok(loader.includes(currentScript),'Carregador não pode depender de uma versão antiga');
  assert.ok(loader.includes(currentCSS),'Estilos do carregador devem ser iguais aos do HTML');
- assert.ok(loader.includes('revisao-ferias.js?v=20261220-painel-v7'));
-  assert.ok(html.includes('id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261220-painel-v7" defer'));
-  assert.ok(html.includes('id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261217-timeline-stable-v5"'));
+ assert.ok(loader.includes('revisao-ferias.js?v=20261228-revisao1'));
+  assert.ok(html.includes('id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261228-revisao1" defer'));
+  assert.ok(html.includes('id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261228-revisao1"'));
  assert.match(tour,/dataset\.pmTourPreparing='true'/);
  assert.match(tour,/dataset\.pmTourPreparing='false'/);
  assert.match(tour,/delete document\.documentElement\.dataset\.pmTourPreparing/);
@@ -665,7 +668,7 @@ test('Caderno não expõe o iframe branco antes de carregar',()=>{
  assert.match(html,/site-version\.js\?v=[a-z0-9-]+/,'carregamento da versão atualizada');
 });
 
-test('Revisão de Férias: clique delegado, botão destravado e sem fade global',()=>{
+test('Revisão: clique delegado, botão destravado e sem fade global',()=>{
  const review=read('revisao-ferias.js');
  assert.match(review,/if\(b\.disabled\)b\.disabled=false/);
  assert.match(review,/removeAttribute\('aria-disabled'\)/);
@@ -1714,7 +1717,7 @@ test('Perfil direciona Google e Outlook à conexão escolhida, sem iniciar autor
  assert.equal(ui.connectionShortcuts(),'');
 });
 
-test('Revisão de Férias permite consultar ambos os períodos sem mudar o semestre acadêmico',async()=>{
+test('Revisão permite consultar ambos os períodos sem mudar o semestre acadêmico',async()=>{
  let root=null,active='2027/1',contest=false;
  const requests=[],routes=[];
  const main={classList:{toggle(){}},appendChild(node){root=node;node.parentNode=this;}};
@@ -1752,7 +1755,7 @@ test('Revisão de Férias permite consultar ambos os períodos sem mudar o semes
 });
 
 
-test('Revisão de Férias desenha o eixo e expande meses sem reconstruir os cartões ou a linha',()=>{
+test('Revisão desenha o eixo e expande meses sem reconstruir os cartões ou a linha',()=>{
  const sheet=read('revisao-ferias.css');
  assert.match(sheet,/vr-axis-draw/);
  assert.match(sheet,/vr-axis-title/);
@@ -2949,7 +2952,7 @@ test('Extras integrado ao documento principal mantém sessão, jogos e isolament
  assert.doesNotThrow(()=>new vm.Script(tracker));
 });
 
-test('Revisão de Férias tem conceitos essenciais nos 45 marcos e preserva os anexos',()=>{
+test('Revisão tem conceitos essenciais nos 45 marcos e preserva os anexos',()=>{
  const start=review.indexOf('const REVIEW_POINTS=');
  const end=review.indexOf('function render(){',start);
  assert.ok(start>=0&&end>start);
@@ -3100,7 +3103,7 @@ test('Extras só busca seus arquivos ao abrir, compartilha downloads e permite n
  assert.deepEqual(requests,['extras-native.css','extras-data.js','extras.js','extras.js']);
 });
 
-test('Revisão de Férias oculta os participantes até a Comunicação voltar à frente',()=>{
+test('Revisão oculta os participantes até a Comunicação voltar à frente',()=>{
  const classes=new Set();
  const main={classList:{contains:name=>classes.has(name),toggle(name,on){if(on)classes.add(name);else classes.delete(name)}}};
  const aside={setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]}};

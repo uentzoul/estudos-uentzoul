@@ -63,5 +63,5 @@ existing.apply=function(db){
   if(!db.exams.some(x=>x.id===exam.id))db.exams.push(exam);
  }
 };
-window.PSICO_GRUPOS_FILME_EXAMS={version:VERSION,generate,questionBankCount:bank.length};
+window.PSICO_GRUPOS_FILME_EXAMS={concepts,scenes:bank,version:VERSION,generate,questionBankCount:bank.length};
 })();

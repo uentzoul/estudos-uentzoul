@@ -2215,11 +2215,11 @@ html[data-theme="dark"] .tz-pending-icon{background:#40375e;color:#d6c4ff}
 }
 .agenda-reading-unavailable{display:block;font-size:11px;color:var(--muted);margin-top:8px}
 </style>
-<link id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261217-timeline-stable-v5">
+<link id="pm-vacation-timeline-css" rel="stylesheet" href="revisao-ferias.css?v=20261228-revisao1">
 <!-- A barra móvel e o menu definem a geometria antes dos demais módulos adiados. -->
 <script id="pm-mobile-drawer-js" src="mobile-drawer.js?v=20261203-motion-nav-1" defer></script>
 <script src="psicoteca-navigation.js?v=20261220-sugestao1" defer></script>
-<script id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261220-painel-v7" defer></script>
+<script id="pm-vacation-timeline-js" src="revisao-ferias.js?v=20261228-revisao1" defer></script>
 <link rel="stylesheet" href="library-manager.css?v=20261114-batch-recovery-v1">
 <link rel="stylesheet" href="biblioteca-livros.css?v=20261207-stable-zoom-v3">
 <link rel="stylesheet" href="biblioteca-audiobooks.css?v=20261120-members-v1">
@@ -2242,16 +2242,18 @@ html[data-theme="dark"] .tz-pending-icon{background:#40375e;color:#d6c4ff}
 <script src="estudos-dirigidos.js?v=20261126-respostas-diretas-v1"></script>
 <link rel="stylesheet" href="casos-conversa.css?v=20261219-2">
 <script src="casos-conversa.js?v=20261221-disciplinas"></script>
-<script src="estudo-ativo.js?v=20261124-grupos-filme-v2"></script>
+<script src="estudo-ativo.js?v=20261228-revisao1"></script>
 <link rel="stylesheet" href="primeiro-semestre-relembrar.css?v=20261117-clareza-v2">
 <script src="primeiro-semestre-dados.js?v=20261117-clareza-v2"></script>
-<script src="primeiro-semestre-relembrar.js?v=20261119-simetria-v3"></script>
+<script src="primeiro-semestre-relembrar.js?v=20261228-revisao1"></script>
 <script src="psicomoodle-new-content.js?v=20261117-clareza-v2"></script>
 <script src="simulados-finais-2026.js?v=20261119-avaliacao-p3-21-v1"></script>
-<script src="simulados-grupos-filme-2026.js?v=20261119-grupos-p2-duas-discursivas-v3"></script>
+<script src="simulados-grupos-filme-2026.js?v=20261228-revisao1"></script>
 <script src="estudos-dirigidos-finais-2026.js?v=20261124-grupos-filme-v2"></script>
 <link rel="stylesheet" href="simulados-finais-2026.css?v=20261114-grupos-info-v2">
 <link rel="stylesheet" href="simulados.css?v=20261221-cartoes">
+<link rel="stylesheet" href="banco-questoes.css?v=20261228-revisao1">
+<script src="banco-questoes.js?v=20261228-revisao1"></script>
 <script src="simulados.js?v=20261221-cartoes"></script>
 <link rel="stylesheet" href="chat-whatsapp.css?v=20261202-communication-fix1">
 <style id="tz-overlap-fix">
@@ -3612,8 +3614,8 @@ document.addEventListener('click',event=>{
 
 
 
-<button type="button" class="sidebtn" id="navVacationReview" aria-label="Revisão de Férias">
-<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l4-4 4 3 6-9 2 2"/><path d="M3 21h18"/><circle cx="6" cy="7" r="2"/></svg><span class="nav-label"><span class="nav-label-full">Revisão de Férias</span><span class="nav-label-short">Férias</span></span>
+<button type="button" class="sidebtn" id="navVacationReview" aria-label="Revisão">
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l4-4 4 3 6-9 2 2"/><path d="M3 21h18"/><circle cx="6" cy="7" r="2"/></svg><span class="nav-label"><span class="nav-label-full">Revisão</span><span class="nav-label-short">Revisão</span></span>
 </button>
 
 <button class="sidebtn" data-page="extras" id="navExtrasGames" aria-label="Extras — jogos de Psicologia"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.3"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.3"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.3"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.3"/></svg> Extras</button>
@@ -3710,6 +3712,12 @@ window.PSICO_FINAL_GUIDES?.apply(SEMESTER_DB['2026/2']);
 const practice=window.PsicoSimulados;
 practice.install(SEMESTER_DB['2026/1']);
 practice.install(SEMESTER_DB['2026/2']);
+// Capture as fontes públicas antes dos filtros temporários das provas de novembro.
+const reviewSources=['2026/1','2026/2'].map(term=>{
+ const db=SEMESTER_DB[term];
+ return {term,topics:{...db.topics},subjects:{...db.subjects},exams:[...db.exams,...(db.archivedExams||[])].filter(e=>!e.practice)};
+});
+const reviewGuides=Object.fromEntries(Object.entries(window.PSICO_GUIDES||{}).map(([s,g])=>[s,g.slice()]));
 // Abertura nova do site começa sempre no terceiro semestre.
  // Histórico, atualização da aba e retornos OAuth continuam a restaurar a tela real.
 let semester='2027/1';
@@ -3959,6 +3967,28 @@ function switchSemester(next){
  window.dispatchEvent(new Event('uentzoul:semester'));
  window.dispatchEvent(new Event('uentzoul:progress'));
 }
+// Registra tentativas do banco sem misturar gabaritos dos simulados nem alterar notas.
+window.PsicoReviewData={
+ sources:reviewSources,guides:reviewGuides,
+ owner:()=>activeProfileId||'guest-session',
+ history(){
+  const byId=Object.create(null);
+  for(const term of Object.keys(SEMESTER_DB)){
+   const data=semester===term?store:readSavedProfile(activeProfileId,term);
+   for(const [id,row] of Object.entries(data.reviewBank||{})){
+    if(Array.isArray(row)&&Number.isFinite(row[0])&&(!(id in byId)||row[0]>byId[id][0]))byId[id]=row;
+   }
+  }
+  return byId;
+ },
+ record(owner,id,row){
+  if(owner!==this.owner())return false;
+  store.reviewBank??={};
+  store.reviewBank[id]=row;
+  persist();
+  return true;
+ }
+};
 window.uentzoulProfileBridge={
  openConnection:key=>{
   go('settings');
@@ -7511,7 +7541,7 @@ async function initCloud(){
      window.uentzoulMessenger?.onLogout();
      onlineUser=null;remoteProfile=null;cloudSnapshot=null;rankData=[];rankingSemester=null;
      window.dispatchEvent(new Event('uentzoul:auth'));
-     bridge.switchTo('guest-session',{answers:{},results:{},bookmarks:{},completed:{}});
+     bridge.switchTo('guest-session',{answers:{},results:{},bookmarks:{},completed:{},reviewBank:bridge.readSaved('guest-session').reviewBank||{}});
      renderAside();
      if(!$('profileOverlay').hidden)renderModal();
     }
@@ -7708,7 +7738,7 @@ document.addEventListener('click',async e=>{
   if(action==='settings-logout'&&!confirm('Sair da sua conta neste navegador?'))return;
   try{
    window.uentzoulMessenger?.onLogout();await client?.auth.signOut();onlineUser=null;remoteProfile=null;cloudSnapshot=null;rankData=[];rankingSemester=null;
-   bridge.switchTo('guest-session',{answers:{},results:{},bookmarks:{},completed:{}});
+   bridge.switchTo('guest-session',{answers:{},results:{},bookmarks:{},completed:{},reviewBank:bridge.readSaved('guest-session').reviewBank||{}});
    renderAside();window.dispatchEvent(new Event('uentzoul:auth'));closeModal();
   }catch(err){const message=err.message||'Não foi possível sair da conta.';if(action==='settings-logout'){const status=document.getElementById('settingsSessionStatus');if(status)status.textContent=message;}else msg(message)}
  }
@@ -9986,7 +10016,7 @@ window.uentzoulAIAuth={user:()=>onlineUser,client:()=>client,getSession:async()=
 window.uentzoulSettingsAccount=()=>onlineUser?{name:remoteProfile?.display_name||'Estudante',email:onlineUser.email||'',avatar:remoteProfile?.avatar_url||'',createdAt:remoteProfile?.created_at||onlineUser.created_at||'',bio:remoteProfile?.bio||'',studySemester:remoteProfile?.study_semester||null,studyShift:remoteProfile?.study_shift||''}:null;
 // Recupera apenas as tentativas do visitante, nunca as respostas de um perfil conectado.
 const guestProgress=bridge.readSaved('guest-session');
-bridge.switchTo('guest-session',{answers:guestProgress.answers,results:guestProgress.results});
+bridge.switchTo('guest-session',{answers:guestProgress.answers,results:guestProgress.results,reviewBank:guestProgress.reviewBank||{}});
 /* Módulos do chat integrados no mesmo escopo da sessão autenticada. */
 /* Fonte: chat-admin-maintenance.js */
 /* PsicoMoodle — anotações de manutenção, só do administrador. */
@@ -10610,7 +10640,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-togg
   <section id="gameHost" role="tabpanel" aria-live="polite" aria-label="Jogo selecionado"></section>
  </section>
 </div></section></template>
-<script src="admin-config.js?v=20261207-ready-fade-v1"></script>
+<script src="admin-config.js?v=20261228-revisao1"></script>
 <script id="pm-visit-path-js" src="visit-path.js?v=20261217-native-extras-v1" defer></script>
 <script src="biblioteca-review.js?v=20261120-review-v1" defer></script>
 <script src="biblioteca-upload.js?v=20261120-member-release-v1" defer></script>
@@ -10621,9 +10651,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-theme-togg
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
 <!-- Extensão integrada ao núcleo de mensagens. -->
-<script id="pm-tutorial-script" src="spotlight-tour.js?v=20261221-disciplinas" defer></script>
+<script id="pm-tutorial-script" src="spotlight-tour.js?v=20261228-revisao1" defer></script>
 <script id="pm-podcast-mini-script" src="podcast-mini.js?v=20261201-fullview2" defer></script><script src="podcast-studio.js?v=20261215-fluid-v1" defer></script>
-<script src="site-version.js?v=20261221-disciplinas"></script>
+<script src="site-version.js?v=20261228-revisao1"></script>
 <script src="psico-notifications.js?v=20261220-rascunho" defer></script>
 <script id="pm-chat-sticker-personal" src="chat-sticker-personal.js?v=20261220-foco" defer></script>
 

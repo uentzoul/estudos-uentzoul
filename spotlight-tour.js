@@ -55,7 +55,7 @@ function expandGuide(mobile,logged,phone){
  if(!q('#nav [data-page="messages"]')?.hidden){
   add('messages',logged?'communication':'guest-message',logged?'.dm-list-head':'.dm-login-panel', 'Comunicação',logged?'Pesquise um colega para conversar em particular, crie um grupo ou abra o Chat Geral. Dentro da conversa, compartilhe materiais e atividades.':'Entre na conta para conversar com colegas, criar grupos de estudo, participar do Chat Geral e compartilhar materiais.',{fallback:'.dm-channel-tabs, .dm-list, .dm-login-panel, .dm-chat-head'});
  }
- add('vacation','vacation-months','#vr-root .vr-semester-grid','Revisão de Férias: escolha o semestre','Escolha o cartão do 1º ou do 2º semestre para rever o que estudou na linha do tempo, sem trocar o semestre do site.',{baseIndex:16,fallback:'#vr-root .vr-overview, #navVacationReview'});
+ add('vacation','vacation-months','#vr-root .vr-semester-grid','Revisão','Escolha o cartão do 1º ou do 2º semestre sem trocar o semestre do site. No Banco de questões, pratique e veja as correções em Respondidas.',{baseIndex:16,fallback:'#vr-root .vr-overview, #navVacationReview'});
  add('vacation','vacation-materials','#vr-root .vr-axis-segment.is-expanded','Explore a linha do tempo',phone?'Em agosto do 2º semestre, os assuntos aparecem por data e disciplina. Toque em um deles para abrir a explicação e os materiais.':'Veja agosto do 2º semestre. Escolha um ponto colorido para abrir a explicação do tema e consultar os materiais disponíveis.',{baseIndex:17,fallback:'#vr-root .vr-axis-scroll, #vr-root .vr-months'});
  add('home','extras-games','#navExtrasGames','Extras',phone?'Os jogos de Extras ficam disponíveis no computador ou tablet. Entre na conta nesses aparelhos para jogar.':'Entre na conta e abra Extras para jogar. No PSICO, comece a digitar sem clicar no tabuleiro. Para mudar de jogo, use as abas.',{drawer:mobile,fallback:'#siteSidebar'});
  add('settings','settings','.sh-section','Configurações','Gerencie seu perfil, a aparência, a privacidade e as conexões disponíveis, como e-mail acadêmico e Google Drive.',{fallback:'.sh-header, #main h1'});
@@ -431,7 +431,7 @@ function positionMobileTarget(node){
 }
 function layout(scrollTarget=false){
  if(!active||!shell||shell.hidden||document.documentElement.dataset.pmTourPreparing==='true')return;
- // Ao abrir a Revisão de Férias, a API pode mostrar um carregador por alguns
+ // Ao abrir a Revisão, a API pode mostrar um carregador por alguns
  // instantes. Nunca desenhar o recorte ao redor desse carregador transitório.
  // O destaque real aparece depois que os meses terminarem de carregar.
  if(runSteps[index]?.page==='vacation'&&!q(runSteps[index].tourScene==='vacation-months'?'#main #vr-root .vr-semester-grid':'#main #vr-root .vr-months')){
@@ -503,7 +503,7 @@ function layout(scrollTarget=false){
 function renderCopy(step){
  shell.querySelector('.pm-spotlight-jump').value=String(index);
  shell.querySelector('.pm-jump-name').textContent=step.section;
- shell.querySelector('.pm-spotlight-period').textContent=step.page==='vacation'?'Férias':step.semester===SECOND?'2º semestre':'3º semestre';
+ shell.querySelector('.pm-spotlight-period').textContent=step.page==='vacation'?'Revisão':step.semester===SECOND?'2º semestre':'3º semestre';
  shell.querySelector('#pmSpotlightTitle').textContent=step.title;
  const mobile=tourMobile;
  const extra=mobile?'':step.tip||'';

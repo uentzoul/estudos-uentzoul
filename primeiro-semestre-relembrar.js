@@ -307,5 +307,5 @@ function renderExams(db){
  (db.exams||[]).filter(e=>e.subject===id).map(e=>'<button type="button" data-action="test:'+esc(e.id)+'">'+esc(e.title)+' →</button>').join('')+
  '</article>').join('')+'</div></section>';
 }
-window.PSICO_FIRST_SEMESTER={apply,renderSubject,renderExams,topics,sources:SOURCES};
+window.PSICO_FIRST_SEMESTER={reviewCases:id=>cases(id,topics(id)),apply,renderSubject,renderExams,topics,sources:SOURCES};
 })();
