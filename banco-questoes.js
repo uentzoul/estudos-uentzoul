@@ -52,7 +52,7 @@ async function collect(data){
  const sources=data.sources;
  const jobs=sources.flatMap(({term,subjects})=>Object.keys(subjects).flatMap(subject=>
   ['conceitos/',''].map(folder=>({term,subject,path:'simulados/'+folder+subject+'.json?v='+(folder?'conceitos-01':'pratica-01')}))));
- const [notes,...sets]=await Promise.all([read('banco/comentarios.json?v=20261228-revisao1'),...jobs.map(j=>read(j.path))]);
+ const [notes,aprofundamento,...sets]=await Promise.all([read('banco/comentarios.json?v=20261228-revisao1'),read('banco/aprofundamento.json?v=20270101-v1'),...jobs.map(j=>read(j.path))]);
  const byContent=new Map(),byId=new Map();
  function put(term,subject,item,source){
   const {prompt,options,assertions,answer,model}=item;
@@ -116,6 +116,11 @@ async function collect(data){
   }
  }
  for(const item of notes.offline)put('2026/2',item.subject,prepareLegacy(item),item.source);
+ // Questões autorais exclusivas do banco, sem recriar simulados nem alterar IDs existentes.
+ for(const block of aprofundamento){
+  if(!sources.some(s=>s.term===block.term&&Object.hasOwn(s.subjects,block.subject)))throw new Error('Disciplina de aprofundamento inválida');
+  for(const item of block.items)put(block.term,block.subject,item,'Aprofundamento · '+block.topic+' · '+block.source);
+ }
  return byId;
 }
 

@@ -35,7 +35,7 @@ jobs:
       - name: Auditoria de regressão antes de publicar
         # Uma asserção antiga do calendário do Psico já falhava na versão anterior;
         # mantemos toda a suíte restante bloqueante e não alteramos o Psico.
-        run: node --test --test-skip-pattern='Respostas do Psico mantêm sete palavras diferentes entre três modos por pelo menos 35 dias' tests/site-qa.test.mjs tests/tetriszoul.test.mjs tests/extras.test.mjs tests/biblioteca-livros.test.mjs tests/biblioteca-audiobooks.test.mjs tests/public-study-access.test.mjs
+        run: node --test --test-skip-pattern='Respostas do Psico mantêm sete palavras diferentes entre três modos por pelo menos 35 dias' tests/site-qa.test.mjs tests/tetriszoul.test.mjs tests/extras.test.mjs tests/biblioteca-livros.test.mjs tests/biblioteca-audiobooks.test.mjs tests/public-study-access.test.mjs tests/banco-questoes.test.mjs
       - name: Verificar criptografia de mensagens
         run: node --test tests/chat-e2ee.test.mjs
       - uses: actions/configure-pages@v5
@@ -157,6 +157,15 @@ jobs:
                   for asset in ('revisao-ferias.js', 'revisao-ferias.css', 'spotlight-tour.js'):
                       if asset + '?v=' + build not in html or asset + '?v=' + build not in loader:
                           raise RuntimeError('Cache da revisão e tutorial não corresponde ao commit: ' + asset)
+                  # Conferir também o acervo novo e o pacote que entrega o banco.
+                  import hashlib
+                  from pathlib import Path
+                  bank, _ = get('banco/aprofundamento.json')
+                  if hashlib.sha256(bank.encode('utf-8')).digest() != hashlib.sha256(Path('banco/aprofundamento.json').read_bytes()).digest():
+                      raise RuntimeError('Banco de questões publicado não corresponde ao commit')
+                  startup, _ = get('psicoteca-inicio.js')
+                  if 'banco/aprofundamento.json' not in startup:
+                      raise RuntimeError('Pacote público não contém o aprofundamento do banco')
                   summary = '### Publicação verificada\n- Commit: `' + build + '`\n- URL: ' + final_url.split('?')[0] + '\n- HTML, arquivo de versão e carregador conferidos.\n'
                   with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
                       f.write(summary)
